@@ -1761,6 +1761,7 @@ export const PHYSICISTS: readonly Physicist[] = [
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "work-and-pv-diagrams" },
       { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
+      { branchSlug: "thermodynamics", topicSlug: "heat-and-the-caloric-theory" },
     ],
   },
   // ─── Module 3 second-law (thermo sprint 2026-06-20) ───
@@ -1771,6 +1772,8 @@ export const PHYSICISTS: readonly Physicist[] = [
     nationality: "French",
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
+      { branchSlug: "classical-mechanics", topicSlug: "energy-and-work" },
+      { branchSlug: "classical-mechanics", topicSlug: "momentum-and-collisions" },
     ],
   },
   {
@@ -1781,6 +1784,8 @@ export const PHYSICISTS: readonly Physicist[] = [
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-second-law" },
       { branchSlug: "thermodynamics", topicSlug: "entropy-and-the-clausius-inequality" },
+      { branchSlug: "thermodynamics", topicSlug: "internal-energy-and-the-first-law" },
+      { branchSlug: "thermodynamics", topicSlug: "pressure-from-molecular-collisions" },
     ],
   },
   {
@@ -1791,6 +1796,9 @@ export const PHYSICISTS: readonly Physicist[] = [
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-second-law" },
       { branchSlug: "quantum", topicSlug: "black-body-radiation" },
+      { branchSlug: "thermodynamics", topicSlug: "entropy-and-the-clausius-inequality" },
+      { branchSlug: "thermodynamics", topicSlug: "boltzmanns-entropy-formula" },
+      { branchSlug: "quantum", topicSlug: "the-photoelectric-effect" },
     ],
   },
   {
@@ -2274,6 +2282,9 @@ export const PHYSICISTS: readonly Physicist[] = [
     nationality: "German",
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "engine-cycles" },
+      { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
+      { branchSlug: "thermodynamics", topicSlug: "isothermal-and-adiabatic-processes" },
+      { branchSlug: "thermodynamics", topicSlug: "work-and-pv-diagrams" },
     ],
   },
   {
@@ -2283,6 +2294,9 @@ export const PHYSICISTS: readonly Physicist[] = [
     nationality: "German",
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "engine-cycles" },
+      { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
+      { branchSlug: "thermodynamics", topicSlug: "isothermal-and-adiabatic-processes" },
+      { branchSlug: "thermodynamics", topicSlug: "work-and-pv-diagrams" },
     ],
   },
   {

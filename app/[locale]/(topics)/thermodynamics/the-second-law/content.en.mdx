@@ -4,6 +4,7 @@ import { SceneCard } from "@/components/layout/scene-card";
 import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { EnergyAllowsEntropyForbidsScene } from "@/components/physics/the-second-law/energy-allows-entropy-forbids-scene";
 import { ClausiusVsKelvinScene } from "@/components/physics/the-second-law/clausius-vs-kelvin-scene";
 import { PerpetualMotionScene } from "@/components/physics/the-second-law/perpetual-motion-scene";
 
@@ -11,11 +12,13 @@ import { PerpetualMotionScene } from "@/components/physics/the-second-law/perpet
   { type: "physicist", label: "Rudolf Clausius", href: "/physicists/rudolf-clausius" },
   { type: "physicist", label: "Lord Kelvin", href: "/physicists/lord-kelvin" },
   { type: "physicist", label: "Max Planck", href: "/physicists/max-planck" },
+  { type: "physicist", label: "Sadi Carnot", href: "/physicists/sadi-carnot" },
   { type: "term", label: "Second law of thermodynamics", href: "/dictionary/second-law-of-thermodynamics" },
   { type: "term", label: "Clausius statement", href: "/dictionary/clausius-statement" },
   { type: "term", label: "Kelvin–Planck statement", href: "/dictionary/kelvin-planck-statement" },
   { type: "term", label: "Perpetual motion", href: "/dictionary/perpetual-motion" },
-  { type: "term", label: "Clausius inequality", href: "/dictionary/clausius-inequality" },
+  { type: "term", label: "Heat reservoir", href: "/dictionary/heat-reservoir" },
+  { type: "term", label: "Irreversible process", href: "/dictionary/irreversible-process" },
   { type: "term", label: "Entropy", href: "/dictionary/entropy" },
 ]}>
 
@@ -25,85 +28,129 @@ import { PerpetualMotionScene } from "@/components/physics/the-second-law/perpet
   subtitle="The energy of the universe is constant; its entropy tends to a maximum."
 />
 
-<Section index={1} title="Two sentences in Zürich">
+<Section index={1} title="Edinburgh, 17 March 1851">
 
-In 1865, lecturing in Zürich, <PhysicistLink slug="rudolf-clausius" /> needed a name for a quantity he had been tracking for a decade. He took it from the Greek *trope*, "transformation," and shaped the word so that it would echo *Energie* — the two great words of physics made to rhyme. He called it *Entropie*. Then he wrote a pair of sentences that have unsettled readers ever since:
+On 17 March 1851 a paper by the Glasgow professor William Thomson, later <PhysicistLink slug="lord-kelvin">Lord Kelvin</PhysicistLink>, was read to the Royal Society of Edinburgh. It set out to rebuild the theory of engines on two propositions. The first came from Joule: heat and work turn into each other at a fixed rate. The second was <PhysicistLink slug="sadi-carnot">Carnot's</PhysicistLink>: no engine beats a reversible one. Carnot had proved it by assuming that heat is never used up, and Joule had shown that it is. The theorem needed a new proof, and the new proof needed something to stand on.
 
-> *Die Energie der Welt ist constant. Die Entropie der Welt strebt einem Maximum zu.*
+Thomson offered an axiom: "It is impossible, by means of inanimate material agency, to derive mechanical effect from any portion of matter by cooling it below the temperature of the coldest of the surrounding objects." A footnote says what would follow if it were false. A machine could work by cooling the sea or the earth, with no limit until the heat of the whole material world was gone.
 
-"The energy of the universe is constant. The entropy of the universe tends to a maximum." The first sentence is the first law, the conservation of energy. The second is something genuinely new — a law not of *how much* but of *which way*. It is the only fundamental law of physics that singles out a direction in time, and the whole of this topic is an unpacking of what it forbids and why.
+He then gave away the credit. <PhysicistLink slug="rudolf-clausius">Rudolf Clausius</PhysicistLink> had published a proof in Berlin the year before, and he had started from a different axiom, about heat passing from cold bodies to hot ones. Thomson added one more sentence: although the two axioms differ in form, "either is a consequence of the other". This page is about those two axioms, and about why he was right.
 
 </Section>
 
-<Section index={2} title="The problem the first law leaves open">
+<Section index={2} title="What the first law does not forbid">
 
-The first law is a perfect accountant and a useless guide. It tells you energy is never created or destroyed, but it has nothing whatever to say about *direction*. Drop an ice cube into warm water and it melts, the warmth spreading until everything is lukewarm. Run that film backward — lukewarm water spontaneously separating into ice and hot water, energy flowing from cool to warm — and not a single joule goes missing. The first law is perfectly content with the reversed film.
+The [first law](/thermodynamics/internal-energy-and-the-first-law) keeps an account of energy. Put a hot block of copper against a cold one, sealed off from everything else. The hot block loses heat, the cold one gains exactly as much, and the account closes at zero. Now run the film backwards. Two lukewarm blocks touch, and one cools while the other warms. The account still closes at zero. Nothing in the first law says which film is the real one.
 
-Yet we never see it. Coffee cools; it does not reheat itself by drawing warmth from the kitchen. A dropped glass shatters; shards do not leap back into a glass. The world has a grain to it, an arrow, and the first law cannot see the arrow at all. The Second Law is the statement of that arrow, and remarkably it can be written in two very different-looking sentences that turn out to be the same sentence.
+<SceneCard caption="FIG.11a — one film, two accounts. Two copper blocks exchange heat, and the figure adds up what each has gained in energy and in entropy. Run forwards or backwards, the energy account ends at zero. The entropy account ends above zero only in the film that really happens." className="w-full">
+  <EnergyAllowsEntropyForbidsScene />
+</SceneCard>
+
+Everybody knows which film is real. Coffee left on a table cools and never takes heat from the room to warm itself. A sliding box warms the floor and stops, and a warm floor never gathers its heat to set a box moving. Processes like these are <Term slug="irreversible-process">irreversible</Term>. The second law puts that experience into words precise enough to calculate with.
+
+The figure keeps a second account beside the first. It counts <Term slug="entropy">entropy</Term>, which for heat arriving at a fixed temperature is the heat divided by that temperature. Its proper definition has [a page of its own](/thermodynamics/entropy-and-the-clausius-inequality). For now, notice only that this account tells the two films apart and the energy account does not.
+
+The direction is remarkable because the laws beneath it have almost none. A film of two colliding molecules looks as natural backwards as forwards. The known exception is the weak interaction, where in 2012 the BaBar experiment directly observed processes that run at slightly different rates in the two directions of time. That is a subtle effect in the decay of short-lived particles, and it is not why coffee cools. The page on [the arrow of time](/thermodynamics/the-arrow-of-time) takes up the question.
 
 </Section>
 
 <Section index={3} title="The Clausius statement">
 
-Clausius's own version is about heat and temperature. The <Term slug="clausius-statement" /> says: **heat does not pass spontaneously from a colder body to a hotter one.** Left alone, warmth always trickles downhill, from hot to cold, never the reverse.
+In the paper of 1850 Clausius did not yet announce a law. He imagined a machine that could carry any amount of heat from a cold body to a hot one, "without expenditure of force or other alteration whatever" (as the translation of 1851 has it), and rejected it because it contradicts how heat behaves everywhere: it tends to even out differences of temperature. In 1854 he gave the principle a sentence of its own, in English translation:
 
-This is not to say heat can *never* be moved uphill — your refrigerator does it every second, pumping heat out of cold food into the warm kitchen. The crucial words are *spontaneously* and *with no other effect*. The fridge moves heat the wrong way only by consuming electrical work, and it warms the room more than it cools the food. Remove the work — unplug it — and the flow reverses to its natural downhill direction. There is no machine that shuttles heat from cold to hot for free.
+> Heat can never pass from a colder to a warmer body without some other change, connected therewith, occurring at the same time.
+
+This is the <Term slug="clausius-statement">Clausius statement</Term>. It does not say that heat never moves from cold to hot. A refrigerator does that all day: it takes heat from the food and releases it into a warmer kitchen. But a motor has to run while it does so. The work that goes in, and comes out again as extra heat in the kitchen, is the "other change". Pull the plug, and heat leaks back from the kitchen to the food.
+
+So the statement forbids one particular machine. Such a machine would take heat $Q$ from a cold <Term slug="heat-reservoir">reservoir</Term>, deliver the same $Q$ to a hot one, return to its starting state, and need nothing else.
 
 </Section>
 
 <Section index={4} title="The Kelvin–Planck statement">
 
-<PhysicistLink slug="lord-kelvin" />'s version is about heat and work, later sharpened into its modern form by a young <PhysicistLink slug="max-planck" /> in the 1880s. The <Term slug="kelvin-planck-statement" /> says: **no cyclic process can take heat from a single reservoir and convert it entirely into work, with no other effect.** Some heat must always be rejected; the cold reservoir of the [previous topic](/thermodynamics/heat-engines-and-carnot) is mandatory, not optional.
+Thomson's axiom is about work. The form used in textbooks today is close to one that <PhysicistLink slug="max-planck">Max Planck</PhysicistLink> chose for his *Vorlesungen über Thermodynamik* of 1897. In the English translation of 1903: "It is impossible to construct an engine which will work in a complete cycle, and produce no effect except the raising of a weight and the cooling of a heat-reservoir." Planck said that his starting point was in substance that of Clausius and of Thomson. He preferred this wording because of its technical meaning: it speaks of an engine someone might try to build.
 
-This is why a perfectly efficient engine is impossible. For any engine running in a cycle, the rejected heat $Q_c$ is strictly positive, so the work it delivers always falls short of the heat it swallows:
+This is the <Term slug="kelvin-planck-statement">Kelvin–Planck statement</Term>. Take an engine that draws heat $Q_h$ from a hot reservoir in each cycle and gives heat $Q_c$ to a cold one. After a complete cycle its internal energy is back where it began, so the first law gives $W = Q_h - Q_c$. The second law adds that $Q_c$ cannot be zero:
 
-<EquationBlock id="EQ.01">$$W = Q_h - Q_c < Q_h \qquad (Q_c > 0)$$</EquationBlock>
+<EquationBlock id="EQ.01">
+$$W = Q_h - Q_c < Q_h$$
+</EquationBlock>
 
-In words: you can never get all your heat back as work — a leftover always escapes to the cold side. An engine that defied this would be a <Term slug="perpetual-motion" /> machine of the second kind: not one that creates energy (that breaks the first law) but one that turns a single reservoir's heat fully into work. The ocean holds an unimaginable store of thermal energy; a ship that could drive itself by cooling the sea by a fraction of a degree would violate no conservation law at all. It would violate the Second Law, and so it cannot be built.
+The words "complete cycle" matter. A gas that [expands at constant temperature](/thermodynamics/isothermal-and-adiabatic-processes) can turn all the heat it receives into work, once. Afterwards it fills a larger volume at a lower pressure, and that is an effect other than the raising of a weight. To do it again the gas must be compressed, and the compression takes back work and gives off heat. An engine has to come round to its starting state, and that is where the bill arrives.
 
-<SceneCard caption="FIG.11b — the ocean engine. With only the warm surface to draw on, it stalls: extracting work from a single reservoir is perpetual motion of the second kind, and the efficiency bound is exactly zero. Switch on a colder deep-water reservoir and it runs, now capped by (T_surface − T_deep)/T_surface — a few percent, but real: this is the principle of ocean-thermal energy conversion. Drag the two temperatures to see the bound open and close.">
-  <PerpetualMotionScene />
-</SceneCard>
+The statement says that some heat must be given up. It does not say how much. That is the work of <Term slug="carnots-theorem">Carnot's theorem</Term>, proved on the page about [heat engines](/thermodynamics/heat-engines-and-carnot): between 600 K and 300 K, at least half.
 
 </Section>
 
-<Section index={5} title="Why the two statements are one">
+<Section index={5} title="Each statement implies the other">
 
-Clausius talks about heat flowing uphill; Kelvin and Planck talk about heat becoming work. They sound unrelated. They are logically identical: assume a machine that breaks one, and you can build a machine that breaks the other. This is the same *reductio* that powered Carnot's theorem, run in both directions.
+One statement speaks of heat climbing from cold to hot, the other of heat becoming work. To show that they are one law, suppose that someone owns a machine that breaks one of them, and join it to an ordinary machine that breaks nothing.
 
-<SceneCard caption="FIG.11a — the equivalence, made mechanical. Start with the two independently forbidden engines. Then 'wire Kelvin → Clausius': feed a Kelvin–Planck violator's free work into an ordinary refrigerator, and the pair moves heat cold → hot with nothing else changing — a Clausius violation. Or 'wire Clausius → Kelvin': let a Clausius pump return an engine's waste heat, and the cold reservoir breaks even while work pours out of the hot one alone — a Kelvin–Planck violation. Drag the temperatures and watch the ledger rebalance.">
+First, suppose the Kelvin–Planck statement is false. Then there is an engine that takes heat $Q$ from the hot reservoir and turns all of it into work, $W = Q$. Use that work to drive an ordinary refrigerator, which takes heat $Q_c$ from the cold reservoir and delivers $Q_c + W$ to the hot one. The hot reservoir has lost $Q$ and gained $Q_c + W$, so the pair of machines leaves it with
+
+<EquationBlock id="EQ.02">
+$$-Q + (Q_c + W) = +Q_c$$
+</EquationBlock>
+
+The cold reservoir has lost the same $Q_c$. No work came from outside and both machines are back in their starting state. Heat has passed from cold to hot and nothing else has changed, which Clausius forbids.
+
+Now suppose the Clausius statement is false. Then there is a device that carries heat from cold to hot for nothing. Run an ordinary engine beside it, taking in $Q_h$, giving off $Q_c$ and delivering $W = Q_h - Q_c$. Let the device carry exactly that $Q_c$ back up. The cold reservoir is as it was, and the hot one has gained
+
+<EquationBlock id="EQ.03">
+$$-Q_h + Q_c = -W$$
+</EquationBlock>
+
+A single reservoir has been cooled, all the heat it lost has become work, and nothing else has changed. That is what Kelvin and Planck forbid.
+
+<SceneCard caption="FIG.11b — break one statement, and the other breaks too. Start with the two forbidden machines side by side. Then join either one to an ordinary perfect machine and follow the heat and the work in joules. The crossed-out machines cannot exist." className="w-full">
   <ClausiusVsKelvinScene />
 </SceneCard>
 
-Take a Kelvin–Planck violator — an engine that turns heat fully into work — and use its free work to drive a normal refrigerator. The refrigerator pumps heat from cold to hot; since no net work was supplied from outside, the combination moves heat uphill with no other effect, which Clausius forbids. Run the argument the other way and a Clausius violator, wired to an ordinary engine, manufactures a Kelvin–Planck violation. To forbid either is to forbid both. They are two faces of one law.
+If breaking either statement breaks the other, then each follows from the other. The figure puts numbers to it, with reservoirs at 400 K and 300 K. An impossible engine that makes 100 J of work can drive a perfect refrigerator that lifts 300 J from the cold side. The proof itself needs no perfect machines and no temperatures: any working refrigerator and any working engine will do.
 
 <Callout variant="intuition">
-The Second Law is not a statement about engines or refrigerators in particular. Those are just the cleanest machines to argue with. It is a statement about the *direction* of every spontaneous process — a constraint that sits underneath all the bookkeeping of the first law and quietly decides which of two energy-conserving futures actually happens.
+Neither statement can be proved from mechanics or from the first law. Each is a summary of experience, and the proof shows only that they summarise the same experience. The law is trusted because every attempt to break it has failed, and because so much that was derived from it has turned out right.
 </Callout>
 
 </Section>
 
-<Section index={6} title="The Clausius inequality — the seed of entropy">
+<Section index={6} title="Two kinds of perpetual motion">
 
-Clausius found a way to turn the verbal law into a single inequality. Follow any engine around a complete cycle, adding up the heat $dQ$ it exchanges at each step divided by the temperature $T$ at which the exchange happens. The sum can never be positive:
+People had tried to build <Term slug="perpetual-motion">perpetual motion</Term> machines for centuries before either law was written down. In 1775 the Paris Academy of Sciences formally condemned the search as a waste of skill, time and money. The two laws of thermodynamics later sorted the machines into two kinds.
 
-<EquationBlock id="EQ.02">$$\oint \frac{dQ}{T} \le 0$$</EquationBlock>
+A machine of the **first kind** delivers work out of nothing: overbalanced wheels, pumps that drive their own water wheel. Its energy account does not close, and the first law rejects it.
 
-This says that over any closed cycle, the heat-weighted-by-inverse-temperature ledger always comes out zero or negative — never in your favour. The <Term slug="clausius-inequality" /> is the Second Law compressed into one line of calculus. And it carries a gift: the inequality becomes an *equality* precisely when the cycle is reversible.
+A machine of the **second kind** has a perfectly good energy account. It takes in heat from the air, the ground or the sea and turns all of it into work. Planck took the name from a proposal by the chemist Wilhelm Ostwald, and he saw the attraction: such a machine would have all the practical benefit of perpetual motion, "the supply of work without cost". The amounts are not small. Cooling one cubic kilometre of water by one degree releases about $4.2 \times 10^{15}$ J, the output of a one-gigawatt power station over 48 days.
 
-<EquationBlock id="EQ.03">$$\oint \frac{dQ_{\text{rev}}}{T} = 0$$</EquationBlock>
-
-A quantity whose integral around every closed loop vanishes is the differential of a *state function* — something that depends only on where you are, not on how you got there, exactly as a conservative force has a potential. Clausius gave that state function the name he had coined:
-
-<EquationBlock id="EQ.04">$$dS = \frac{dQ_{\text{rev}}}{T}$$</EquationBlock>
-
-— entropy changes by the reversible heat added divided by the temperature. The cancellation of logarithms that fixed Carnot's efficiency was this same quantity, $Q/T$, surfacing for the first time.
+One nearly found a sponsor. In the early 1880s John Gamgee, working in Washington, designed the Zeromotor. Liquid ammonia would boil on the warmth of its surroundings, drive a piston, and then condense by itself for the next stroke. Benjamin Isherwood, the chief engineer of the US Navy, recommended it to "the serious attention of the Department". It could not work. At atmospheric pressure ammonia condenses at about −33 °C, and nothing around the engine is that cold. Keeping a condenser at that temperature would take at least as much work as the piston gives.
 
 </Section>
 
-<Section index={7} title="What's next">
+<Section index={7} title="An engine that runs on the sea">
 
-We now have the Second Law in three equivalent forms — Clausius's, Kelvin and Planck's, and the inequality $\oint dQ/T \le 0$ — and we have glimpsed the state function hiding inside it. The next step is to take that function seriously: to define [entropy](/thermodynamics/entropy-and-the-clausius-inequality) properly, compute it for real processes, and watch $\Delta S_{\text{universe}} \ge 0$ become the sharpest and most general statement of the arrow of time. The two sentences from Zürich are about to acquire their full mathematical force.
+Nothing forbids an engine that runs on the heat of the sea, provided it has somewhere colder to send the rest. In the tropics it has. The surface may be at 25 °C while the water a kilometre down is near 5 °C. Between those two temperatures Carnot's limit on the efficiency $\eta = W/Q_h$ is
+
+<EquationBlock id="EQ.04">
+$$\eta \le \frac{T_h - T_c}{T_h} = \frac{298 - 278}{298} \approx 6.7\,\%$$
+</EquationBlock>
+
+<SceneCard caption="FIG.11c — an engine that cools the sea. With the surface water alone it stands still: it can take in no heat, because it has nowhere to send any. Add cold water from the deep and it runs, within the limit the two temperatures set. The scale also marks what real plants would reach." className="w-full">
+  <PerpetualMotionScene />
+</SceneCard>
+
+Such plants exist. The idea is called ocean thermal energy conversion, and Georges Claude ran a small one in Cuba in 1930. Of every 1000 J taken from the surface water, at most 67 J can become work and at least 933 J must go into the deep water. Real plants lose more, because heat needs a temperature difference to cross each heat exchanger. The engineer Luis Vega puts the conversion at 3 to 4 percent, for water at 26 °C and 4 °C. Then the pumps take their share. An experimental plant in Hawaii in the 1990s reached 255 kW and kept 103 kW after running its own machinery. Claude's plant made less than its pumps used.
+
+The difference between Gamgee's engine and Claude's is a pipe to cold water. Neither breaks the first law. Only one of them respects the second.
+
+</Section>
+
+<Section index={8} title="What's next">
+
+Two sentences now stand where Thomson's axiom stood, and they are one law. But they answer only yes or no. They cannot say how far a process is from being reversible, or how much work was wasted when 1000 J of heat slipped from 600 K to 300 K without passing through an engine.
+
+For that Clausius found a quantity, and in 1865 he named it entropy. With it he could state both laws in the line at the head of this page. Read as a forecast, its second half is the idea of the heat death, a universe with no temperature differences left to drive anything, which extends a law tested in laboratories to everything there is.
+
+The next page, [entropy as heat over temperature](/thermodynamics/entropy-and-the-clausius-inequality), defines the quantity, shows why it depends only on the state of a body, and turns the two statements of this page into one inequality.
 
 </Section>
 

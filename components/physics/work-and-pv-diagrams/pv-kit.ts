@@ -176,6 +176,8 @@ export function drawStateGuides(
   f: PvFrame,
   pointer: { x: number; y: number } | null,
   bounds: { width: number; height: number },
+  /** Amount of gas, mol. */
+  amount = 1,
 ) {
   if (!pointer || !f.inside(pointer.x, pointer.y)) return;
   const u = (n: number) => n * tokens.scale;
@@ -193,7 +195,7 @@ export function drawStateGuides(
   const plate = { bounds, color: tokens.textBright, font: tokens.fontHudSmall, plate: tokens.bg1, scale: tokens.scale };
   drawLabel(ctx, `${(P / 1000).toFixed(0)} kPa`, f.left + u(3), pointer.y - u(10), plate);
   drawLabel(ctx, `${(V * 1000).toFixed(1)} L`, pointer.x, f.top + f.height - u(10), { ...plate, align: "center" });
-  drawLabel(ctx, `${idealTemperature(1, P, V).toFixed(0)} K`, pointer.x + u(10), pointer.y - u(12), plate);
+  drawLabel(ctx, `${idealTemperature(amount, P, V).toFixed(0)} K`, pointer.x + u(10), pointer.y - u(12), plate);
 }
 
 /**

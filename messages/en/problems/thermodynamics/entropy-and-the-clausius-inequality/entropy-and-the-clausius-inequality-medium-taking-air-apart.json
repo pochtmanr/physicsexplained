@@ -1,0 +1,47 @@
+{
+  "statement": "Treat dry air as an ideal mixture of 79 % nitrogen and 21 % oxygen by amount. One mole of it, at 300 K, is separated into the two pure gases, each at the same temperature and pressure as the air. The surroundings are at 300 K too. Find the entropy that mixing the two gases had added, and the least work the separation can take. Use R = 8.314 J/(mol·K).",
+  "steps": {
+    "approach": {
+      "prompt": "What sets the least work?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nothing. Mixing took no energy, so undoing it takes none.",
+          "why": "The energy balance allows that, but the entropy of the air falls on separation. Something else must gain at least as much, and that has a price in work."
+        },
+        {
+          "id": "b",
+          "text": "The energy needed to pull the molecules apart, since they attract one another.",
+          "why": "In an ideal mixture the molecules do not attract one another. The work would be needed all the same."
+        },
+        {
+          "id": "c",
+          "text": "The heat needed to boil the air, because air is separated by distillation.",
+          "why": "Distillation is one method. The least work is a limit for every method, and depends only on the two states."
+        },
+        {
+          "id": "d",
+          "text": "The total entropy must not fall, so the surroundings must gain what the air loses."
+        }
+      ]
+    },
+    "DS_mix": {
+      "prompt": "Find the entropy of mixing for one mole of air, in J/K.",
+      "hint": "ΔS = −R (0.79 ln 0.79 + 0.21 ln 0.21) for one mole.",
+      "commonMistakes": [
+        "used the formula for equal amounts, R ln 2 = 5.76 J/K",
+        "used log base 10, which gives 1.86 J/K"
+      ]
+    },
+    "W_min": {
+      "prompt": "Find the least work, in joules.",
+      "hint": "The energy of the ideal gases does not change, so the work leaves as heat W at 300 K and must bring W/300 of entropy with it.",
+      "commonMistakes": [
+        "divided by the temperature in place of multiplying",
+        "gave the entropy as the answer: work is in joules"
+      ]
+    }
+  },
+  "finalAnswerProse": "Mixing had added 4.27 J/K, and taking a mole of air apart costs at least 1282 J.",
+  "walkthrough": "On separation the entropy of the gases falls by what mixing had added. For one mole with fractions 0.79 and 0.21,\nΔS = −8.314 × (0.79 ln 0.79 + 0.21 ln 0.21) = −8.314 × (−0.1862 − 0.3277) = 4.27 J/K.\n\nThe total entropy must not fall, so the surroundings must gain at least 4.27 J/K. At 300 K that takes heat of at least 300 × 4.27 = 1282 J.\n\nThe energy of an ideal gas depends only on its temperature, which is the same before and after. The heat given to the surroundings must therefore come from work: at least 1282 J per mole of air, whatever the method."
+}

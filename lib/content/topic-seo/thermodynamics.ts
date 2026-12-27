@@ -55,6 +55,12 @@ export const thermodynamicsSeo: BranchTopicSeo = {
       en: "A heat engine turns heat into work by running between hot and cold. The Carnot cycle sets the ceiling on efficiency: η = 1 − T_c/T_h. Why no engine beats it.",
     },
   },
+  "engine-cycles": {
+    title: { en: "Engine Cycles: Otto, Diesel and Rankine Efficiency" },
+    description: {
+      en: "An engine cycle is the loop an engine's gas runs through. Otto, Diesel and Rankine cycles, their efficiency formulas, and why combined plants pass 60%.",
+    },
+  },
   "the-second-law": {
     title: { en: "Second Law of Thermodynamics: Statements and Meaning" },
     description: {

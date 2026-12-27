@@ -1,0 +1,13 @@
+{
+  "name": "Compression Ratio",
+  "whatItSolves": "Gives the ratio of the largest to the smallest volume of the gas in a piston engine: the volume with the piston at its lowest divided by the volume with the piston at its highest.",
+  "whenToUse": "Describing a piston engine, and finding the pressure and temperature at the end of its compression stroke. It is the only property of the engine that enters the ideal Otto efficiency.",
+  "whenNotTo": "As a ratio of pressures. For turbines and jet engines, which are described by a pressure ratio.",
+  "commonMistakes": "Taking a ratio of 10:1 to mean ten times the pressure: compressed without losing heat, air reaches about 25 times. Using the volume the piston sweeps instead of the full volume, which also includes the space left above the piston.",
+  "validity": "A definition, set by the shape of the cylinder. In an engine that closes its intake valve late, the gas is compressed less than this geometric ratio says.",
+  "symbols": {
+    "r": "Compression ratio, a number larger than 1.",
+    "V1": "Volume of the gas with the piston at its lowest.",
+    "V2": "Volume of the gas with the piston at its highest."
+  }
+}

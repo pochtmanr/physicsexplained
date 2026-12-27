@@ -1,0 +1,15 @@
+{
+  "name": "Entropy Change on Heating at Constant Pressure",
+  "whatItSolves": "Gives the change in entropy of n moles whose temperature goes from T₁ to T₂ at constant pressure. It is negative for cooling.",
+  "whenToUse": "Warming or cooling a gas, liquid or solid in the open air or under any steady pressure, when its heat capacity is nearly constant.",
+  "whenNotTo": "Across melting or boiling, where heat enters at a fixed temperature; add the latent heat divided by the temperature. Over a range in which the heat capacity changes much. At constant volume, where C_V takes the place of C_P.",
+  "commonMistakes": "Using temperatures in degrees Celsius. Using C_V, which leaves out the entropy of the expansion. Using the difference of the temperatures in place of the logarithm of their ratio.",
+  "validity": "Holds when the pressure at the end equals the pressure at the start and C_P is constant between the two temperatures. The result depends only on the two states, not on how the heating was done.",
+  "symbols": {
+    "DS": "Change in the entropy of the substance.",
+    "n": "Amount of substance.",
+    "C_P": "Molar heat capacity at constant pressure.",
+    "T1": "Absolute temperature at the start.",
+    "T2": "Absolute temperature at the end."
+  }
+}

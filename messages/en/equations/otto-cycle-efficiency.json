@@ -1,0 +1,13 @@
+{
+  "name": "Efficiency of the Otto Cycle",
+  "whatItSolves": "Gives the share of the heat that an ideal petrol engine turns into work. It depends on the compression ratio and on the heat capacity ratio of the gas, and on nothing else.",
+  "whenToUse": "Finding how much a higher compression ratio can gain. As an upper estimate for a spark-ignition engine of known compression ratio.",
+  "whenNotTo": "As the efficiency of a real engine, which reaches roughly half to two thirds of it. For a diesel engine, whose heat comes in at nearly constant pressure.",
+  "commonMistakes": "Using a pressure ratio in place of the volume ratio. Writing the exponent as γ − 1, which gives a value below zero. Expecting more fuel to raise the efficiency: it raises the work.",
+  "validity": "Holds for an ideal gas with constant heat capacities taken round two adiabatic and two constant-volume legs, without friction. For cold air γ is 1.4; at the temperatures of a flame it is lower, and so is the efficiency.",
+  "symbols": {
+    "eta": "Efficiency: net work divided by heat taken in, as a fraction.",
+    "r": "Compression ratio, largest volume over smallest.",
+    "gamma": "Heat capacity ratio of the gas, 1.4 for air."
+  }
+}

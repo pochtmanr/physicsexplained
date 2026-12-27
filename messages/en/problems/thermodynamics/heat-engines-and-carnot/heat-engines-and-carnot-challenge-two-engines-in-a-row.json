@@ -1,0 +1,66 @@
+{
+  "statement": "A Carnot engine takes 2000 J per cycle from a reservoir at 800 K and rejects its waste heat at a middle temperature Tm. A second Carnot engine takes in exactly that waste heat at Tm and rejects heat at 300 K. Find the total work. Then find the Tm for which both engines do the same work, the Tm for which both have the same efficiency, and that efficiency.",
+  "steps": {
+    "approach": {
+      "prompt": "How does the total work depend on the middle temperature?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It is largest when Tm is halfway between 800 K and 300 K.",
+          "why": "Halfway makes the two works equal. It does not change their sum."
+        },
+        {
+          "id": "b",
+          "text": "It is the work of one engine from 800 K to 300 K, less a loss for every extra stage.",
+          "why": "A reversible stage loses nothing. A loss appears only where heat crosses a gap in temperature, and here there is none."
+        },
+        {
+          "id": "c",
+          "text": "It does not: two reversible engines in a row are one reversible engine between 800 K and 300 K."
+        },
+        {
+          "id": "d",
+          "text": "It is twice the work of a single engine.",
+          "why": "The second engine lives on the waste heat of the first. Together they cannot beat a single reversible engine."
+        }
+      ]
+    },
+    "W_formula": {
+      "prompt": "Write the total work as a formula in Qh, Th and Tc.",
+      "hint": "The heats obey Qh/Th = Qm/Tm = Qc/Tc, so Tm drops out of Qh − Qc.",
+      "commonMistakes": [
+        "added the two efficiencies"
+      ]
+    },
+    "W_total": {
+      "prompt": "Find the total work.",
+      "hint": "2000 × (1 − 300/800).",
+      "commonMistakes": [
+        "left out the second engine"
+      ]
+    },
+    "T_work": {
+      "prompt": "For which Tm do both engines do the same work?",
+      "hint": "The works are proportional to Th − Tm and Tm − Tc.",
+      "commonMistakes": [
+        "set the efficiencies equal instead of the works"
+      ]
+    },
+    "T_eff": {
+      "prompt": "For which Tm do both engines have the same efficiency?",
+      "hint": "Tm/Th = Tc/Tm.",
+      "commonMistakes": [
+        "took the average of the two temperatures"
+      ]
+    },
+    "eta_each": {
+      "prompt": "Find the efficiency of each engine in that case, in per cent.",
+      "hint": "1 − Tm/Th with the Tm just found.",
+      "commonMistakes": [
+        "halved the efficiency of the pair, getting 31 %"
+      ]
+    }
+  },
+  "finalAnswerProse": "The pair does 1250 J of work, whatever the middle temperature. The works are equal at 550 K. The efficiencies are equal at 490 K, and each is then 38.8 %.",
+  "walkthrough": "For a Carnot engine the heats are proportional to the temperatures. The first engine rejects Qm = Qh Tm/Th, and the second rejects Qc = Qm Tc/Tm = Qh Tc/Th. The middle temperature has dropped out.\n\nThe total work is Qh − Qc = Qh (1 − Tc/Th) = 2000 × 0.625 = 1250 J.\n\nThe first engine does Qh (Th − Tm)/Th and the second Qh (Tm − Tc)/Th. They are equal when Tm = (800 + 300)/2 = 550 K, 625 J each.\n\nThe efficiencies are equal when Tm/Th = Tc/Tm, so Tm = √(800 × 300) = 490 K. Each is then 1 − 490/800 = 0.388.\n\nEfficiencies of engines in a row do not add. The shares that are rejected multiply: 0.612 × 0.612 = 0.375, which leaves 0.625 for the pair. Power stations that put a steam turbine behind a gas turbine use the same idea."
+}

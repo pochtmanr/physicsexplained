@@ -1,0 +1,52 @@
+{
+  "statement": "An ocean power plant takes heat at a rate of 8500 kW from surface water at 25 °C (298.15 K) and gives heat to deep water at 5 °C (278.15 K). Its generator delivers 255 kW, of which 152 kW drives the plant's own pumps. Find the greatest efficiency the second law allows, the power that would give, and the share of the heat that leaves the plant as useful electricity.",
+  "steps": {
+    "approach": {
+      "prompt": "Why does the plant need the deep water at all?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "To keep the generator from overheating.",
+          "why": "That is a detail of construction. Even a machine with no friction and no electrical losses would need the deep water."
+        },
+        {
+          "id": "b",
+          "text": "Because an engine working in a cycle has to give part of its heat to something colder."
+        },
+        {
+          "id": "c",
+          "text": "Because the deep water supplies most of the energy.",
+          "why": "The energy comes from the warm surface water. The deep water takes heat in."
+        },
+        {
+          "id": "d",
+          "text": "To add its own heat to that of the surface water.",
+          "why": "Heat would have to pass from cold to hot by itself, which the Clausius statement forbids."
+        }
+      ]
+    },
+    "eta": {
+      "prompt": "Find the greatest possible efficiency, in per cent.",
+      "hint": "η = 1 − T_c/T_h, with both temperatures in kelvin.",
+      "commonMistakes": [
+        "used degrees Celsius: 1 − 5/25 = 80%"
+      ]
+    },
+    "Pmax": {
+      "prompt": "Find the greatest possible power, in kW.",
+      "hint": "Multiply the heat taken in each second by the efficiency as a fraction.",
+      "commonMistakes": [
+        "used the percentage as if it were a fraction"
+      ]
+    },
+    "net": {
+      "prompt": "Find the share of the heat that leaves the plant as useful electricity, in per cent.",
+      "hint": "Subtract what the pumps use, then divide by the heat taken in.",
+      "commonMistakes": [
+        "forgot the power used by the pumps"
+      ]
+    }
+  },
+  "finalAnswerProse": "The limit is 6.71%, or 570 kW. The plant delivers 103 kW of useful power, 1.21% of the heat it takes in.",
+  "walkthrough": "The limit is 1 − 278.15/298.15 = 0.0671, or 6.71%. For 8500 kW of heat that is 570 kW at most.\n\nThe generator delivers 255 kW, which is 3.0% of the heat, less than half the limit. The pumps take 152 kW and leave 103 kW, and 103/8500 = 0.0121, or 1.21%.\n\nThe two powers, 255 kW and 103 kW, are those reached by an experimental plant in Hawaii in the 1990s. The heat flow is chosen for this problem. The fuel is free, so the low efficiency costs no fuel, but it means that large amounts of water must be pumped for little power."
+}

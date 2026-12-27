@@ -1,0 +1,54 @@
+{
+  "statement": "One cylinder of a petrol engine holds 540 cm³ when the piston is at its lowest and 60 cm³ when it is at its highest. In each cycle the burning fuel gives the gas 800 J of heat. Treat the engine as an ideal Otto cycle of air with γ = 1.40. Find the compression ratio, the efficiency and the net work of one cycle.",
+  "steps": {
+    "approach": {
+      "prompt": "What decides the efficiency of an ideal Otto cycle?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The amount of fuel burned in each cycle.",
+          "why": "More fuel gives more work, but also more waste heat, in the same proportion. The share that becomes work stays as it was."
+        },
+        {
+          "id": "b",
+          "text": "The ratio of the two volumes, and γ of the gas."
+        },
+        {
+          "id": "c",
+          "text": "The ratio of the highest pressure to the lowest.",
+          "why": "That pressure ratio depends on the fuel as well. The formula contains the ratio of volumes."
+        },
+        {
+          "id": "d",
+          "text": "The number of cycles per minute.",
+          "why": "Speed sets the power. The efficiency of the ideal cycle has no time in it."
+        }
+      ]
+    },
+    "r": {
+      "prompt": "Find the compression ratio.",
+      "hint": "Largest volume over smallest volume, V1/V2.",
+      "commonMistakes": [
+        "used the volume swept by the piston, 480 cm³, and got 8",
+        "inverted the ratio"
+      ]
+    },
+    "eta": {
+      "prompt": "Find the efficiency, in percent.",
+      "hint": "η = 1 − r^(1 − γ), and 1 − γ = −0.40.",
+      "commonMistakes": [
+        "used r^(1 − γ) itself, 41.5 %, which is the share that is wasted",
+        "used 1/r in place of r^(−0.40), getting 88.9 %"
+      ]
+    },
+    "W": {
+      "prompt": "Find the net work of one cycle.",
+      "hint": "W = η Q_h.",
+      "commonMistakes": [
+        "multiplied by the share that is wasted, getting 332 J"
+      ]
+    }
+  },
+  "finalAnswerProse": "The compression ratio is 9.0, the ideal efficiency 58.5 %, and one cycle gives 468 J of work.",
+  "walkthrough": "The compression ratio compares the full volume of gas with the smallest: r = 540/60 = 9.0. The volume the piston sweeps, 480 cm³, is not the full volume, because 60 cm³ remain above the piston at its highest point.\n\nThe share of the heat that is wasted is r^(1 − γ) = 9.0^(−0.40) = 0.415. The efficiency is the rest: 1 − 0.415 = 0.585, or 58.5 %.\n\nThe work is 0.585 × 800 J = 468 J, and the remaining 332 J leave with the exhaust.\n\nA real engine of this ratio does far less: friction, heat lost to the walls and the time the flame needs bring the figure down to about 25 to 40 %."
+}

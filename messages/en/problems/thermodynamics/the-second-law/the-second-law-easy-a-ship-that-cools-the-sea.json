@@ -1,0 +1,45 @@
+{
+  "statement": "An inventor offers a ship without fuel. It is to take in sea water, cool it by 1 K, turn all the heat into 20 MW of work and pour the cooler water back. Say what is wrong with the offer. Then find the energy the engines would need for one day (86 400 s) and the mass of water that would have to be cooled. Take c = 4186 J/(kg·K).",
+  "steps": {
+    "approach": {
+      "prompt": "What rules out this ship?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The first law: the ship makes energy out of nothing.",
+          "why": "The energy comes from the sea water, which gets cooler. The energy account closes, so the first law has no objection."
+        },
+        {
+          "id": "b",
+          "text": "Nothing: the sea holds more than enough heat.",
+          "why": "There is plenty of heat, but the amount is not the difficulty. With no colder place to send part of it, no engine can turn it into work."
+        },
+        {
+          "id": "c",
+          "text": "The second law: an engine cannot turn heat from a single reservoir entirely into work."
+        },
+        {
+          "id": "d",
+          "text": "Friction: without friction it would work.",
+          "why": "Friction makes real engines worse, but even a perfect engine needs somewhere colder to give off heat."
+        }
+      ]
+    },
+    "E": {
+      "prompt": "Find the energy the engines would need for one day, in joules.",
+      "hint": "Energy is power times time, with the power in watts.",
+      "commonMistakes": [
+        "left the power in megawatts"
+      ]
+    },
+    "m": {
+      "prompt": "Find the mass of water that would have to be cooled by 1 K, in kilograms.",
+      "hint": "Q = m·c·ΔT, solved for the mass.",
+      "commonMistakes": [
+        "multiplied by the specific heat instead of dividing"
+      ]
+    }
+  },
+  "finalAnswerProse": "The second law rules the ship out. Its engines would need 1.73 × 10¹² J a day, the heat given up by 4.13 × 10⁸ kg of water that cools by 1 K.",
+  "walkthrough": "The ship takes heat from one reservoir, the sea, and turns all of it into work. The first law allows that and the Kelvin–Planck statement forbids it. It would be perpetual motion of the second kind.\n\nEnergy for a day: 20 × 10⁶ W × 86 400 s = 1.728 × 10¹² J.\n\nMass of water: 1.728 × 10¹² / (4186 × 1) = 4.13 × 10⁸ kg, about 413 000 tonnes. That is a cube of water 74 m on a side, a tiny part of the sea. If the second law allowed it, no ship would ever need fuel."
+}

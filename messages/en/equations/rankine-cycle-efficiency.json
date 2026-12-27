@@ -1,0 +1,15 @@
+{
+  "name": "Efficiency of the Rankine Cycle",
+  "whatItSolves": "Gives the share of the heat that a steam cycle turns into work, from the enthalpy of one kilogram of water at four points: before and after the pump, and before and after the turbine.",
+  "whenToUse": "Steam power stations, with enthalpies read from steam tables. It also holds for other fluids that boil and condense on the way round.",
+  "whenNotTo": "For gas engines and gas turbines, whose fluid never condenses. For a plant that takes steam out of the turbine halfway or reheats it: each stream then needs its own terms.",
+  "commonMistakes": "Taking the enthalpy after the turbine as that of dry steam although part has condensed. Leaving the pump out of the work but not out of the heat. Mixing kJ and J.",
+  "validity": "It is the energy balance of steady flow, so it holds with losses too, as long as the four enthalpies are the real ones. Changes of speed and height of the fluid are neglected.",
+  "symbols": {
+    "eta": "Efficiency: net work divided by heat taken in, as a fraction.",
+    "h1": "Specific enthalpy of the water leaving the condenser.",
+    "h2": "Specific enthalpy of the water entering the boiler.",
+    "h3": "Specific enthalpy of the steam entering the turbine.",
+    "h4": "Specific enthalpy of the steam leaving the turbine."
+  }
+}

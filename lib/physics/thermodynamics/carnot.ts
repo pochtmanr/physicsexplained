@@ -1,5 +1,5 @@
 /**
- * FIG.08 HEAT ENGINES AND SADI CARNOT — pure-TS helpers.
+ * FIG.09 HEAT ENGINES AND SADI CARNOT — pure-TS helpers.
  *
  * Sadi Carnot, Paris, 1824: *Réflexions sur la puissance motrice du feu*. He
  * asked whether there is a ceiling on how much work an engine can wring from a
@@ -232,6 +232,8 @@ export function tsRectangleArea(params: TSRectParams): number {
 
 /** A real-world engine measured against its Carnot ceiling. */
 export interface EngineComparison {
+  /** Key of the strings of this entry. */
+  id: "ocean" | "petrol" | "coal" | "combined" | "muscle";
   /** Display name. */
   name: string;
   /** Measured real-world efficiency, fraction in [0, 1]. */
@@ -242,7 +244,7 @@ export interface EngineComparison {
   tCold: number;
   /** Whether the device is genuinely a heat engine (bounded by Carnot). */
   isHeatEngine: boolean;
-  /** One-line teaching note shown on hover. */
+  /** One-line note on the machine. */
   note: string;
 }
 
@@ -252,42 +254,60 @@ export function carnotLimitOf(c: EngineComparison): number {
 }
 
 /**
- * Real engines against the Carnot limit. Every genuine heat engine sits below
- * its ceiling; muscle is included as the instructive exception — it is *not* a
- * heat engine (it converts chemical energy directly), so it sidesteps the
- * Carnot bound that body-vs-air temperatures would impose.
+ * Real engines against the Carnot limit, with T_h the highest temperature the
+ * working gas or steam reaches. Efficiencies are rounded typical or best values:
+ * - ocean: 3 to 4 % before the pumps (L. A. Vega, 2002, for 26/4 °C); limit for 25/5 °C.
+ * - petrol: road cars about 20 to 40 % (Wikipedia, Engine efficiency); flame about 2300 K.
+ * - coal: single-cycle steam plants 35 to 42 % (Wikipedia, Combined-cycle power plant).
+ * - combined: 62.22 % certified at Bouchain, 2016; record 64.18 % at Keadby, 2024 (Guinness); firing at about 1430 to 1590 °C (same article).
+ * - muscle: 18 to 26 % measured in rowing and cycling (Wikipedia, Skeletal muscle).
+ * Muscle is the instructive exception: it is *not* a heat engine (it converts
+ * chemical energy directly), so body and air temperatures set it no limit.
  */
 export const ENGINE_COMPARISONS: readonly EngineComparison[] = [
   {
-    name: "Coal power plant",
-    actualEfficiency: 0.4,
-    tHot: 810,
-    tCold: 300,
+    id: "ocean",
+    name: "Ocean plant",
+    actualEfficiency: 0.03,
+    tHot: 298.15,
+    tCold: 278.15,
     isHeatEngine: true,
-    note: "Supercritical steam at ~540 °C; about 40% of the coal's heat reaches the grid, against a Carnot ceiling near 63%.",
+    note: "Runs on the difference between warm surface water and cold deep water.",
   },
   {
-    name: "Car engine",
+    id: "petrol",
+    name: "Petrol engine",
     actualEfficiency: 0.25,
     tHot: 2300,
     tCold: 300,
     isHeatEngine: true,
-    note: "Petrol burns near 2300 K, but friction, brief expansion, and hot exhaust leave only ~25% as motion.",
+    note: "The flame is very hot, but friction, cooling and hot exhaust leave about 25 % as motion.",
   },
   {
-    name: "Steam turbine",
-    actualEfficiency: 0.45,
-    tHot: 820,
+    id: "coal",
+    name: "Coal plant",
+    actualEfficiency: 0.4,
+    tHot: 810,
     tCold: 300,
     isHeatEngine: true,
-    note: "A large turbine recovers ~45% — the closest mass-market machine to its Carnot limit.",
+    note: "Steam at about 540 °C.",
   },
   {
+    id: "combined",
+    name: "Combined cycle",
+    actualEfficiency: 0.62,
+    tHot: 1700,
+    tCold: 300,
+    isHeatEngine: true,
+    note: "A gas turbine whose exhaust boils water for a steam turbine.",
+  },
+  {
+    id: "muscle",
     name: "Human muscle",
     actualEfficiency: 0.25,
     tHot: 310,
     tCold: 295,
     isHeatEngine: false,
-    note: "Not a heat engine: muscle converts chemical energy directly, sidestepping the Carnot limit (a mere ~5% between body heat and the air).",
+    note: "Not a heat engine: it converts chemical energy directly.",
   },
 ];

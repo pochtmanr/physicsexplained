@@ -8491,4 +8491,667 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
     ],
     terms: ["pv-diagram", "carnot-cycle", "clausius-clapeyron-relation", "equation-of-state", "ideal-gas-law", "latent-heat-of-vaporisation", "vapour-pressure", "heat-engine", "adiabatic-process"],
   },
+  "sadi-carnot": {
+    figures: [
+      figure("sadi-carnot/reflexions-title-page.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The only book he published", he: "הספר היחיד שפרסם" },
+        caption: {
+          en: "Title page of the Réflexions, Paris, 1824. The author gives no rank or office. He is only “S. Carnot, former student of the École polytechnique”. The copy is in the Library of Catalonia in Barcelona.",
+          he: "עמוד השער של ״הרהורים״, פריז, 1824. המחבר לא מציין דרגה או תפקיד. הוא רק ״S. Carnot, תלמיד לשעבר של האקול פוליטכניק״. העותק נמצא בספריית קטלוניה בברצלונה.",
+        },
+        alt: {
+          en: "Printed French title page with the title in capitals, the author's name, the bookseller Bachelier and the year 1824.",
+          he: "עמוד שער מודפס בצרפתית: הכותר באותיות גדולות, שם המחבר, שם המוכר בשלייה והשנה 1824.",
+        },
+        term: "heat-engine",
+      }),
+      figure("sadi-carnot/reflexions-plate.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The first Carnot engine", he: "מנוע קרנו הראשון" },
+        caption: {
+          en: "The plate at the end of the book. In Fig. 1 air is shut in the cylinder abcd under the piston cd. A is the hot body and B the cold one, and the cylinder can be set on either or on neither. The dotted lines are the heights that the piston reaches in the four steps. The book has no diagram of pressure against volume. Clapeyron drew that ten years later.",
+          he: "לוח האיורים שבסוף הספר. באיור 1 אוויר כלוא בגליל abcd מתחת לבוכנה cd. ‏A הוא הגוף החם ו־B הגוף הקר, ואפשר להעמיד את הגליל על אחד מהם או על אף אחד. הקווים המקווקווים הם הגבהים שהבוכנה מגיעה אליהם בארבעת השלבים. אין בספר דיאגרמה של לחץ מול נפח. קלפרון שרטט אותה עשר שנים אחר כך.",
+        },
+        alt: {
+          en: "Engraved plate with five small line drawings of cylinders with pistons and, under the first, two blocks lettered A and B.",
+          he: "לוח מודפס עם חמישה שרטוטי קו קטנים של גלילים ובוכנות, ומתחת לראשון שני גושים המסומנים A ו־B.",
+        },
+        term: "carnot-cycle",
+      }),
+      figure("sadi-carnot/note-on-heat.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "“Heat is simply motive power”", he: "״החום אינו אלא כוח מניע״" },
+        caption: {
+          en: "Facsimile of one of his notes, bound into the same copy of the book. It begins: “La chaleur n'est autre chose que la puissance motrice”, heat is nothing other than motive power that has changed form. Lower down stands the number: one unit of motive power needs the destruction of 2.70 units of heat. The unit is a cubic metre of water raised one metre, so a kilocalorie is worth 370 kg·m.",
+          he: "פקסימיליה של אחת הרשימות שלו, הכרוכה באותו עותק של הספר. היא נפתחת במילים ״La chaleur n'est autre chose que la puissance motrice״: החום אינו אלא כוח מניע ששינה צורה. בהמשך מופיע המספר: יחידה אחת של כוח מניע דורשת השמדה של 2.70 יחידות חום. היחידה היא מטר מעוקב של מים שמורם לגובה מטר, ולכן קילוקלוריה שווה ⁦370 kg·m⁩.",
+        },
+        alt: {
+          en: "A page of quick French handwriting with crossed-out words, ending in a calculation with the numbers 20, 2.7 and 7000.",
+          he: "עמוד בכתב יד צרפתי מהיר עם מילים מחוקות, שמסתיים בחישוב עם המספרים 20, 2.7 ו־7000.",
+        },
+        term: "mechanical-equivalent-of-heat",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\eta_{\\max} = 1 - \\frac{T_c}{T_h}",
+        text: {
+          en: "His result as we write it now. No engine that takes heat at the temperature T_h and gives heat up at T_c, both in kelvin, can turn a larger part of it into work. Between 600 K and 300 K the limit is 50 %. The formula is not in the book: Carnot proved that only the two temperatures count, but he had neither an absolute scale nor the idea that heat turns into work.",
+          he: "התוצאה שלו כפי שאנחנו כותבים אותה היום. שום מנוע שקולט חום בטמפרטורה T_h ומוסר חום בטמפרטורה T_c, שתיהן בקלווין, לא יכול להפוך לעבודה חלק גדול יותר ממנו. בין ⁦600 K⁩ ל־⁦300 K⁩ הגבול הוא ⁦50%⁩. הנוסחה לא מופיעה בספר: קרנו הוכיח שרק שתי הטמפרטורות קובעות, אבל לא היו לו סולם מוחלט ולא הרעיון שחום הופך לעבודה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
+      },
+      {
+        tex: "\\frac{W}{Q} = \\frac{\\Delta T}{T}",
+        text: {
+          en: "The same limit for a small difference of temperature ΔT. One degree is worth more when T is low. Carnot stated this in words and tested it with the few data he had. The table shows his numbers.",
+          he: "אותו גבול להפרש קטן של טמפרטורה ΔT. מעלה אחת שווה יותר כש־T נמוכה. קרנו אמר זאת במילים ובדק את זה במעט הנתונים שהיו לו. הטבלה מציגה את המספרים שלו.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
+      },
+      {
+        tex: "1\\ \\text{kcal} = \\frac{1000}{2.70}\\ \\text{kg·m} \\approx 370\\ \\text{kg·m}",
+        text: {
+          en: "The rate of exchange between heat and work in his private notes. It is 3.6 joules for a calorie, where the modern value is 4.186. Julius von Mayer printed 365 in 1842. Carnot's figure stayed unknown until 1878.",
+          he: "שער החליפין בין חום לעבודה ברשימות הפרטיות שלו. זה ⁦3.6⁩ ג׳אול לקלוריה, והערך המודרני הוא ⁦4.186⁩. יוליוס פון מאייר הדפיס 365 ב־1842. המספר של קרנו נשאר לא ידוע עד 1878.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "heat-and-the-caloric-theory" },
+      },
+    ],
+    table: {
+      title: { en: "What one degree is worth, 1824", he: "כמה שווה מעלה אחת, 1824" },
+      intro: {
+        en: "The most work from 1000 kilocalories that fall by 1 °C, in cubic metres of water raised one metre. Carnot's numbers are from the Réflexions. The last column is 427/T, with T in kelvin at the middle of the interval.",
+        he: "העבודה הגדולה ביותר מ־1000 קילוקלוריות שיורדות ב־⁦1 °C⁩, במטרים מעוקבים של מים שמורמים לגובה מטר. המספרים של קרנו הם מתוך ״הרהורים״. הטור האחרון הוא ⁦427/T⁩, כש־T בקלווין באמצע הקטע.",
+      },
+      header: [
+        { en: "Working substance", he: "חומר העבודה" },
+        { en: "Between", he: "בין" },
+        { en: "Carnot", he: "קרנו" },
+        { en: "Today", he: "היום" },
+      ],
+      rows: [
+        [{ en: "Air", he: "אוויר" }, "1 °C, 0 °C", "1.395", "1.56"],
+        [{ en: "Steam", he: "קיטור" }, "1 °C, 0 °C", "1.290", "1.56"],
+        [{ en: "Alcohol vapour", he: "אדי כוהל" }, "78.7 °C, 77.7 °C", "1.230", "1.22"],
+        [{ en: "Steam", he: "קיטור" }, "78 °C, 77 °C", "1.212", "1.22"],
+        [{ en: "Steam", he: "קיטור" }, "100 °C, 99 °C", "1.112", "1.15"],
+      ],
+    },
+    links: [
+      {
+        url: "https://www.gutenberg.org/ebooks/78610",
+        label: { en: "Reflections on the Motive Power of Heat: Thurston's translation, with his brother's memoir and the notes", he: "Reflections on the Motive Power of Heat‏: התרגום של ת׳רסטון, עם תולדות חייו מאת אחיו ועם הרשימות" },
+        publisher: "Project Gutenberg",
+      },
+      {
+        url: "https://books.google.com/books?id=QX9iIWF3yOMC",
+        label: { en: "Réflexions sur la puissance motrice du feu, 1824: the first edition, in French", he: "Réflexions sur la puissance motrice du feu‏, 1824: המהדורה הראשונה, בצרפתית" },
+        publisher: "Google Books, from the Library of Catalonia",
+      },
+      {
+        url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/carnot-nicolas-leonard-sadi",
+        label: { en: "Sadi Carnot: life, book and manuscripts", he: "סאדי קרנו: חייו, הספר וכתבי היד" },
+        publisher: "Dictionary of Scientific Biography, on Encyclopedia.com",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Carnot_Sadi/",
+        label: { en: "Sadi Carnot: biography", he: "סאדי קרנו: ביוגרפיה" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["carnot-cycle", "carnots-theorem", "carnot-efficiency", "heat-engine", "working-substance", "reversible-process", "caloric-theory", "mechanical-equivalent-of-heat", "second-law-of-thermodynamics"],
+  },
+  "lazare-carnot": {
+    figures: [
+      figure("lazare-carnot/essai-title-page.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "A theory for every machine", he: "תאוריה לכל מכונה" },
+        caption: {
+          en: "Title page of the Essay on Machines in General, in the new edition of 1786, Dijon. The author is a captain in the Corps of Engineers and a member of the Academy of Dijon. In this copy the word “royal” in the name of the corps has been inked out.",
+          he: "עמוד השער של ״מסה על המכונות בכלל״, במהדורה החדשה מ־1786, דיז׳ון. המחבר הוא סרן בחיל ההנדסה וחבר האקדמיה של דיז׳ון. בעותק הזה נמחקה בדיו המילה ״המלכותי״ משמו של החיל.",
+        },
+        alt: {
+          en: "Printed French title page with a small ornament, library stamps and the year M. DCC. LXXXVI.",
+          he: "עמוד שער מודפס בצרפתית עם עיטור קטן, חותמות ספרייה והשנה M. DCC. LXXXVI.",
+        },
+        term: "work",
+      }),
+      figure("lazare-carnot/carnot-front.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "Carnot's fortress", he: "המבצר של קרנו" },
+        caption: {
+          en: "Plan of a front fortified by Carnot's system, from a Russian military encyclopedia of 1913. He set it out in his book on the defence of fortified places, written for Napoleon. A free-standing wall at the foot of the rampart, the Carnot wall, was built into many European fortresses in the nineteenth century.",
+          he: "תוכנית של חזית מבוצרת לפי השיטה של קרנו, מתוך אנציקלופדיה צבאית רוסית מ־1913. הוא תיאר אותה בספרו על ההגנה של מקומות מבוצרים, שכתב בשביל נפוליאון. חומה עצמאית לרגלי הסוללה, חומת קרנו, נבנתה במבצרים רבים באירופה במאה ה־19.",
+        },
+        alt: {
+          en: "Line drawing of a fortress front from above: pointed bastions and ditches one behind another, with a scale at the top.",
+          he: "שרטוט קווי של חזית מבצר במבט מלמעלה: מעוזים מחודדים ותעלות זה מאחורי זה, וקנה מידה למעלה.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\tfrac12\\sum m\\,v^2 - \\tfrac12\\sum m\\,v'^2 = \\tfrac12\\sum m\\,|\\mathbf{v}-\\mathbf{v}'|^2",
+        text: {
+          en: "What a blow costs, for bodies that do not bounce apart. The kinetic energy that is lost equals the kinetic energy of the lost velocities: v is the velocity of each part before the impact and v′ after it. A ball that hits an equal one at rest and sticks to it loses half its energy. If the change is spread over many tiny steps the loss goes to zero, and that is his rule for a good machine.",
+          he: "המחיר של מכה, לגופים שלא ניתזים זה מזה. האנרגיה הקינטית שאובדת שווה לאנרגיה הקינטית של המהירויות שאבדו: v היא המהירות של כל חלק לפני הפגיעה, ו־⁦v′⁩ אחריה. כדור שפוגע בכדור שווה לו ונח, ונדבק אליו, מאבד חצי מהאנרגיה. אם מפזרים את השינוי על הרבה צעדים זעירים, האובדן שואף לאפס, וזה הכלל שלו למכונה טובה.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "momentum-and-collisions" },
+      },
+      {
+        tex: "W = M g H = \\tfrac12 M v^2",
+        text: {
+          en: "The two sides of his accounts. A weight Mg raised through a height H is what he called a moment of activity, our work. The speed v that the same weight gains by falling through H can carry it back up again. In a perfect machine the two always balance.",
+          he: "שני הצדדים של החשבון שלו. משקל Mg שמורם לגובה H הוא מה שקרא לו מומנט הפעילות, ואנחנו קוראים לו עבודה. המהירות v שאותו משקל צובר כשהוא נופל מגובה H יכולה להחזיר אותו למעלה. במכונה מושלמת שני הצדדים תמיד מאוזנים.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "energy-and-work" },
+      },
+      {
+        tex: "d_a + d_b + d_c = R + r",
+        text: {
+          en: "The theorem on triangles that has his name. The distances from the centre of the circumscribed circle to the three sides add up to the sum of the radii of the circumscribed and the inscribed circles. If the centre lies outside the triangle, the distance to the longest side counts as negative. The triangle with sides 3, 4 and 5 has distances 2, 1.5 and 0, and R + r = 2.5 + 1.",
+          he: "המשפט על משולשים שנושא את שמו. המרחקים ממרכז המעגל החוסם אל שלוש הצלעות מסתכמים לסכום הרדיוסים של המעגל החוסם והמעגל החסום. אם המרכז נמצא מחוץ למשולש, המרחק אל הצלע הארוכה נחשב שלילי. במשולש שצלעותיו 3, 4 ו־5 המרחקים הם 2, ⁦1.5⁩ ו־0, ו־⁦R + r = 2.5 + 1⁩.",
+        },
+      },
+    ],
+    links: [
+      {
+        url: "https://gallica.bnf.fr/ark:/12148/bpt6k65435732",
+        label: { en: "Essai sur les machines en général, edition of 1786, in French", he: "Essai sur les machines en général‏, מהדורת 1786, בצרפתית" },
+        publisher: "Gallica, Bibliothèque nationale de France",
+      },
+      {
+        url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/carnot-lazare-nicolas-marguerite",
+        label: { en: "Lazare Carnot: politics, machines and geometry", he: "לזאר קרנו: פוליטיקה, מכונות וגאומטריה" },
+        publisher: "Dictionary of Scientific Biography, on Encyclopedia.com",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Carnot/",
+        label: { en: "Lazare Carnot: biography", he: "לזאר קרנו: ביוגרפיה" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["work", "kinetic-energy", "inelastic-collision", "conservation-of-energy", "reversible-process", "perpetual-motion", "efficiency"],
+  },
+  "rudolf-clausius": {
+    figures: [
+      figure("rudolf-clausius/the-word-entropy.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "Entropy gets its name", he: "האנטרופיה מקבלת את שמה" },
+        caption: {
+          en: "The passage in the English edition of his memoirs, 1867. He takes the word from the Greek tropē, transformation, and forms it “so as to be as similar as possible to the word energy”. Equation (64) above it says that heat over temperature, added up along a reversible path, gives the change of S.",
+          he: "הקטע במהדורה האנגלית של מאמריו, 1867. הוא לוקח את המילה מ־tropē היוונית, תמורה, ויוצר אותה כך שתהיה ״דומה ככל האפשר למילה אנרגיה״. משוואה (64) שמעליו אומרת שחום חלקי טמפרטורה, מסוכם לאורך מסלול הפיך, נותן את השינוי של S.",
+        },
+        alt: {
+          en: "Part of a printed English page with an integral of dQ over T and a paragraph in which the word entropy is in italics.",
+          he: "חלק מעמוד מודפס באנגלית, עם אינטגרל של dQ חלקי T ופסקה שבה המילה entropy מודפסת באותיות נטויות.",
+        },
+        term: "entropy",
+      }),
+      figure("rudolf-clausius/entropy-paper-1865.avif", {
+        beside: "formulas",
+        at: 1,
+        title: { en: "First and last page, 1865", he: "העמוד הראשון והאחרון, 1865" },
+        caption: {
+          en: "The paper as it appeared in the Annalen der Physik und Chemie, volume 125, after he had read it in Zurich on 24 April 1865. The last two lines of page 400 are the two laws for the whole universe: “Die Energie der Welt ist constant” and “Die Entropie der Welt strebt einem Maximum zu”.",
+          he: "המאמר כפי שהופיע ב־Annalen der Physik und Chemie‏, כרך 125, אחרי שקרא אותו בציריך ב־24 באפריל 1865. שתי השורות האחרונות בעמוד 400 הן שני החוקים ליקום כולו: ״האנרגיה של היקום קבועה״ ו״האנטרופיה של היקום שואפת למקסימום״.",
+        },
+        alt: {
+          en: "Two printed German pages side by side: the opening of the article under the journal's name, and page 400 with two numbered lines at the end.",
+          he: "שני עמודים מודפסים בגרמנית זה לצד זה: פתיחת המאמר מתחת לשם כתב העת, ועמוד 400 עם שתי שורות ממוספרות בסופו.",
+        },
+        term: "second-law-of-thermodynamics",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\delta Q = dU + \\delta W",
+        text: {
+          en: "The first law as he set it up in 1850. Heat put into a body raises its energy U or leaves as work. U depends only on the state of the body, while the heat and the work each depend on the way it got there.",
+          he: "החוק הראשון כפי שניסח אותו ב־1850. חום שמכניסים לגוף מעלה את האנרגיה שלו U, או יוצא כעבודה. U תלויה רק במצב של הגוף, ואילו החום והעבודה תלויים כל אחד בדרך שבה הגיע אליו.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "internal-energy-and-the-first-law" },
+      },
+      {
+        tex: "dS = \\frac{\\delta Q_{\\text{rev}}}{T}",
+        text: {
+          en: "His definition of entropy. Take the body from one state to another reversibly, divide every bit of heat by the temperature at which it enters, and add up. The result is the same for every reversible path. One mole of an ideal gas that doubles its volume gains 5.76 J/K.",
+          he: "ההגדרה שלו לאנטרופיה. מעבירים את הגוף ממצב למצב באופן הפיך, מחלקים כל כמות קטנה של חום בטמפרטורה שבה היא נכנסת, ומסכמים. התוצאה זהה בכל מסלול הפיך. מול אחד של גז אידאלי שמכפיל את נפחו מרוויח ⁦5.76 J/K⁩.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "entropy-and-the-clausius-inequality" },
+      },
+      {
+        tex: "\\oint \\frac{\\delta Q}{T} \\le 0",
+        text: {
+          en: "The Clausius inequality. Go once round any cycle and divide each bit of heat taken in by the temperature of the reservoir that gives it. The sum is zero for a reversible cycle and negative for every other. Clausius counted heat with the opposite sign in 1854, so his sum “can only be positive”.",
+          he: "אי־שוויון קלאוזיוס. עוברים פעם אחת על מחזור כלשהו ומחלקים כל כמות קטנה של חום שנקלטת בטמפרטורה של מאגר החום שנותן אותה. הסכום הוא אפס במחזור הפיך ושלילי בכל מחזור אחר. ב־1854 ספר קלאוזיוס את החום בסימן ההפוך, ולכן אצלו הסכום ״יכול להיות רק חיובי״.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "entropy-and-the-clausius-inequality" },
+      },
+      {
+        tex: "P V = \\tfrac13 N m\\,\\overline{v^2}",
+        text: {
+          en: "Pressure from N molecules of mass m that hit the walls, in the paper of 1857. The pressure and the density of a gas are easy to measure, so the formula gives the speed of molecules that nobody could see. The table shows what he found.",
+          he: "הלחץ של N מולקולות במסה m שפוגעות בדפנות, במאמר של 1857. קל למדוד את הלחץ ואת הצפיפות של גז, ולכן הנוסחה נותנת את המהירות של מולקולות שאיש לא יכול היה לראות. הטבלה מציגה מה שמצא.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "pressure-from-molecular-collisions" },
+      },
+      {
+        tex: "\\ell = \\frac{3}{4\\,n\\,\\pi d^2}",
+        text: {
+          en: "The mean free path as he gave it in 1858. Here n is the number of molecules in a unit of volume and d the distance between two centres at which they collide. He let all molecules move at the same speed. Maxwell's spread of speeds puts 1/√2 = 0.707 in place of 3/4. In air at room temperature and pressure the path is about 67 nanometres.",
+          he: "המהלך החופשי הממוצע כפי שנתן אותו ב־1858. כאן n הוא מספר המולקולות ביחידת נפח, ו־d המרחק בין שני המרכזים שבו הן מתנגשות. הוא הניח שכל המולקולות נעות באותה מהירות. התפלגות המהירויות של מקסוול שמה ⁦1/√2 = 0.707⁩ במקום ⁦3/4⁩. באוויר בטמפרטורת החדר ובלחץ רגיל המהלך הוא בערך 67 ננומטר.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "pressure-from-molecular-collisions" },
+      },
+      {
+        tex: "\\frac{dP}{dT} = \\frac{L}{T\\,\\Delta v}",
+        text: {
+          en: "The Clausius–Clapeyron relation: how steeply the boiling pressure rises with temperature. Clapeyron had an unknown function in 1834 where the T stands. Clausius put it on the new theory of heat. L is the latent heat and Δv the change of volume, both for a kilogram.",
+          he: "משוואת קלאוזיוס–קלפרון: כמה תלולה העלייה של לחץ הרתיחה עם הטמפרטורה. אצל קלפרון עמדה ב־1834 פונקציה לא ידועה במקום T. קלאוזיוס ביסס אותה על תורת החום החדשה. L הוא החום הכמוס ו־Δv השינוי בנפח, שניהם לקילוגרם.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "How fast molecules fly, 1857", he: "כמה מהר עפות מולקולות, 1857" },
+      intro: {
+        en: "Speeds at the melting point of ice from the paper of 1857, in metres a second. The last column is the modern root-mean-square speed at 0 °C.",
+        he: "מהירויות בנקודת ההתכה של הקרח מתוך המאמר של 1857, במטרים לשנייה. הטור האחרון הוא מהירות ה־rms המודרנית ב־⁦0 °C⁩.",
+      },
+      header: [
+        { en: "Gas", he: "גז" },
+        { en: "Clausius", he: "קלאוזיוס" },
+        { en: "Today", he: "היום" },
+      ],
+      rows: [
+        [{ en: "Oxygen", he: "חמצן" }, "461", "461"],
+        [{ en: "Nitrogen", he: "חנקן" }, "492", "493"],
+        [{ en: "Hydrogen", he: "מימן" }, "1844", "1838"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/mechanicaltheor04claugoog/page/n378/mode/1up",
+        label: { en: "The Mechanical Theory of Heat, 1867: his memoirs in English, open at the word entropy", he: "The Mechanical Theory of Heat‏, 1867: מאמריו באנגלית, פתוח במקום שבו מופיעה המילה אנטרופיה" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://web.lemoyne.edu/GIUNTA/CLAUSIUS57.html",
+        label: { en: "On the nature of the motion which we call heat, 1857, in English", he: "On the nature of the motion which we call heat‏, 1857, באנגלית" },
+        publisher: "Classic Chemistry, Le Moyne College",
+      },
+      {
+        url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/clausius-rudolf",
+        label: { en: "Rudolf Clausius: life and papers", he: "רודולף קלאוזיוס: חייו ומאמריו" },
+        publisher: "Dictionary of Scientific Biography, on Encyclopedia.com",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Clausius/",
+        label: { en: "Rudolf Clausius: biography", he: "רודולף קלאוזיוס: ביוגרפיה" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["entropy", "clausius-inequality", "clausius-statement", "second-law-of-thermodynamics", "internal-energy", "first-law-of-thermodynamics", "mean-free-path", "clausius-clapeyron-relation", "kinetic-theory"],
+  },
+  "max-planck": {
+    figures: [
+      figure("max-planck/second-law-1897.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The second law in one sentence", he: "החוק השני במשפט אחד" },
+        caption: {
+          en: "Page 80 of Planck's Lectures on Thermodynamics, first edition, 1897. The words in quotation marks are his starting point: no engine that works in cycles can do nothing except raise a weight and cool a heat reservoir. The lines that follow add that such an engine would be motor and refrigerator at once. It would not contradict the conservation of energy, yet it would supply work for nothing, from the heat of the ground, the air and the sea.",
+          he: "עמוד 80 ב״הרצאות על תרמודינמיקה״ של פלאנק, במהדורה הראשונה מ־1897. המילים שבמירכאות הן נקודת המוצא שלו: שום מכונה שפועלת במחזורים לא יכולה רק להרים משקולת ולקרר מאגר חום. השורות הבאות מוסיפות שמכונה כזאת הייתה מנוע ומקרר בבת אחת. היא לא הייתה סותרת את שימור האנרגיה, אבל הייתה מספקת עבודה בחינם, מהחום של הקרקע, האוויר והים.",
+        },
+        alt: {
+          en: "The upper half of a printed German page, headed Der zweite Hauptsatz der Wärmetheorie, with the start of section 116.",
+          he: "חצי עליון של עמוד מודפס בגרמנית, שכותרתו Der zweite Hauptsatz der Wärmetheorie, עם תחילת סעיף 116.",
+        },
+        term: "kelvin-planck-statement",
+      }),
+      figure("max-planck/constants-1906.avif", {
+        beside: "formulas",
+        at: 5,
+        title: { en: "h, k and the entropy", he: "h,‏ k והאנטרופיה" },
+        caption: {
+          en: "Page 162 of Planck's Lectures on the Theory of Heat Radiation, 1906. Equation 252 gives h and k, both found from measurements of radiation. The text says that the physical meaning of h will need much more research. Equation 253 then puts the number into Boltzmann's relation between entropy S and probability W, and Planck calls it the most general definition of entropy so far.",
+          he: "עמוד 162 ב״הרצאות על התאוריה של קרינת החום״ של פלאנק, 1906. משוואה 252 נותנת את h ואת k, ששניהם נמצאו ממדידות של קרינה. בטקסט כתוב שהמשמעות הפיזיקלית של h עוד תדרוש מחקר רב. אחר כך משוואה 253 מציבה את המספר בקשר של בולצמן בין האנטרופיה S להסתברות W, ופלאנק קורא לה ההגדרה הכללית ביותר של אנטרופיה שיש עד כה.",
+        },
+        alt: {
+          en: "The upper half of a printed German page, headed Entropie und Wahrscheinlichkeit, with the numbered equations 252 and 253.",
+          he: "חצי עליון של עמוד מודפס בגרמנית, שכותרתו Entropie und Wahrscheinlichkeit, עם המשוואות הממוספרות 252 ו־253.",
+        },
+        term: "planck-constant",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "W_{\\text{cycle}} \\le 0 \\quad \\text{(one reservoir)}",
+        text: {
+          en: "His sentence of 1897 as a formula. W is the work an engine gives in one complete cycle while it exchanges heat with a single reservoir. It can take in work and turn it into heat, as friction does, but it can never give any. To gain work, an engine needs a second, colder place to leave part of the heat.",
+          he: "המשפט שלו מ־1897 כנוסחה. W היא העבודה שמנוע נותן במחזור שלם אחד, כשהוא מחליף חום עם מאגר אחד בלבד. הוא יכול לקלוט עבודה ולהפוך אותה לחום, כמו שעושה חיכוך, אבל לעולם לא יכול לתת עבודה. כדי להרוויח עבודה, המנוע צריך מקום שני, קר יותר, שבו ישאיר חלק מהחום.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-second-law" },
+      },
+      {
+        tex: "\\Delta S_{\\text{total}} \\ge 0",
+        text: {
+          en: "What he derived from it. It is impossible, he wrote, to lower the entropy of a system of bodies without leaving changes in other bodies. Add up the entropy of everything that takes part and the sum never falls. It stays the same only in a process that can be completely undone, and he noted that no real process is of that kind.",
+          he: "מה שגזר מתוכו. אי אפשר, כתב, להקטין את האנטרופיה של מערכת גופים בלי להשאיר שינויים בגופים אחרים. סכמו את האנטרופיה של כל מה שמשתתף, והסכום לעולם לא יורד. הוא נשאר קבוע רק בתהליך שאפשר לבטל לגמרי, ופלאנק העיר ששום תהליך ממשי אינו כזה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "entropy-and-the-clausius-inequality" },
+      },
+      {
+        tex: "\\Psi = S - \\frac{U + pV}{T}",
+        text: {
+          en: "The function he used for chemical equilibrium. At a fixed temperature and pressure Ψ can only grow, and at equilibrium it is as large as it can be. It counts the entropy of the system and of its surroundings together. In today's notation it is −G/T, where G is the free energy of Gibbs.",
+          he: "הפונקציה שבה השתמש לשיווי משקל כימי. בטמפרטורה ובלחץ קבועים Ψ יכולה רק לגדול, ובשיווי משקל היא גדולה ככל האפשר. היא סופרת יחד את האנטרופיה של המערכת ושל הסביבה. בסימון של היום זה ⁦−G/T⁩, כש־G היא האנרגיה החופשית של גיבס.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "free-energies-and-maxwells-demon" },
+      },
+      {
+        tex: "E = h\\nu",
+        text: {
+          en: "The energy element of 14 December 1900. An oscillator of frequency ν can take part in the count only with whole portions of this size. At a frequency of 5 × 10¹⁴ Hz, in visible light, one portion is 3.3 × 10⁻¹⁹ J, about 80 times the thermal energy kT at room temperature. That is why a warm stone does not shine.",
+          he: "יסוד האנרגיה מ־14 בדצמבר 1900. מתנד בתדירות ν נכנס לספירה רק עם מנות שלמות בגודל הזה. בתדירות של ⁦5 × 10¹⁴ Hz⁩, באור הנראה, מנה אחת היא ⁦3.3 × 10⁻¹⁹ J⁩, בערך פי 80 מהאנרגיה התרמית ⁦kT⁩ בטמפרטורת החדר. לכן אבן חמימה אינה זוהרת.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "black-body-radiation" },
+      },
+      {
+        tex: "u(\\nu, T) = \\frac{8\\pi h\\nu^3}{c^3}\\,\\frac{1}{e^{h\\nu/kT} - 1}",
+        text: {
+          en: "His law for the radiation in a hot cavity: the energy in each cubic metre for each unit of frequency. At low frequencies it agrees with classical physics. At high ones the portions hν are too large for the heat to supply, and the radiation dies away. The formula of October 1900 had this form before he knew the reason for it.",
+          he: "החוק שלו לקרינה בחלל חם: האנרגיה בכל מטר מעוקב לכל יחידת תדירות. בתדירויות נמוכות הוא מתאים לפיזיקה הקלאסית. בגבוהות המנות ⁦hν⁩ גדולות מכדי שהחום יספק אותן, והקרינה דועכת. לנוסחה של אוקטובר 1900 הייתה הצורה הזאת עוד לפני שידע את הסיבה לה.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "black-body-radiation" },
+      },
+      {
+        tex: "S = k \\ln W",
+        text: {
+          en: "Boltzmann's idea in Planck's hand: the entropy S of a state grows with the logarithm of W, the number of arrangements that make it up. He needed it to count his energy elements, and he was the one who gave the constant k a number. In 1906 he printed the relation with 1.346 × 10⁻¹⁶ erg per degree, 2.5 per cent below today's value.",
+          he: "הרעיון של בולצמן בכתיבה של פלאנק: האנטרופיה S של מצב גדלה עם הלוגריתם של W, מספר הסידורים שמרכיבים אותו. הוא נזקק לו כדי לספור את יסודות האנרגיה, והוא זה שנתן לקבוע k מספר. ב־1906 הדפיס את הקשר עם ⁦1.346 × 10⁻¹⁶⁩ ארג למעלה, 2.5 אחוזים מתחת לערך של היום.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "boltzmanns-entropy-formula" },
+      },
+    ],
+    table: {
+      title: { en: "Constants of nature from the light of a hot body", he: "קבועי טבע מתוך האור של גוף חם" },
+      intro: {
+        en: "Planck's numbers are those of his book of 1906, pages 162 and following, changed here to today's units. All of them come from two measured properties of black-body radiation and the known behaviour of gases. The modern values are those in use since 2019.",
+        he: "המספרים של פלאנק הם מספרו מ־1906, עמוד 162, ביחידות של היום. כולם באים משתי תכונות מדודות של קרינת גוף שחור ומההתנהגות המוכרת של גזים. הערכים המודרניים הם אלה שבשימוש מאז 2019.",
+      },
+      header: [
+        { en: "Constant", he: "הקבוע" },
+        { en: "Planck, 1906", he: "פלאנק, 1906" },
+        { en: "Today", he: "היום" },
+        { en: "Difference", he: "ההפרש" },
+      ],
+      rows: [
+        [{ en: "Planck's constant h", he: "קבוע פלאנק h" }, "6.548 × 10⁻³⁴ J·s", "6.626 × 10⁻³⁴ J·s", "−1.2 %"],
+        [{ en: "Boltzmann's constant k", he: "קבוע בולצמן k" }, "1.346 × 10⁻²³ J/K", "1.381 × 10⁻²³ J/K", "−2.5 %"],
+        [{ en: "Molecules in a mole", he: "מולקולות במול" }, "6.175 × 10²³", "6.022 × 10²³", "+2.5 %"],
+        [{ en: "Molecules in 1 cm³ of gas at 0 °C and 1 atm", he: "מולקולות ב־⁦1 cm³⁩ של גז ב־⁦0 °C⁩ וב־⁦1 atm⁩" }, "2.76 × 10¹⁹", "2.687 × 10¹⁹", "+2.7 %"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/vorlesungenbert00plangoog",
+        label: { en: "Vorlesungen über Thermodynamik, first edition, 1897, in German", he: "Vorlesungen über Thermodynamik‏, המהדורה הראשונה, 1897, בגרמנית" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.gutenberg.org/ebooks/50880",
+        label: { en: "Treatise on Thermodynamics: the same book in English", he: "Treatise on Thermodynamics‏: אותו ספר באנגלית" },
+        publisher: "Project Gutenberg",
+      },
+      {
+        url: "https://archive.org/details/uberdietheoewarm00planrich",
+        label: { en: "Vorlesungen über die Theorie der Wärmestrahlung, 1906, in German", he: "Vorlesungen über die Theorie der Wärmestrahlung‏, 1906, בגרמנית" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.nobelprize.org/prizes/physics/1918/planck/lecture/",
+        label: { en: "Planck's Nobel lecture: how he came to the quantum", he: "הרצאת הנובל של פלאנק: איך הגיע לקוונט" },
+        publisher: "The Nobel Prize",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Planck/",
+        label: { en: "Max Planck: a biography", he: "מקס פלאנק: ביוגרפיה" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["kelvin-planck-statement", "planck-constant", "planck-radiation-law", "second-law-of-thermodynamics", "entropy", "black-body", "irreversible-process", "boltzmann-constant", "perpetual-motion"],
+  },
+  "nikolaus-otto": {
+    figures: [
+      figure("nikolaus-otto/atmospheric-engine.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "The atmospheric gas engine", he: "מנוע הגז האטמוספרי" },
+        caption: {
+          en: "An engine by Otto and Langen in a Danish collection of old engines. The tall column is the cylinder. A burning charge of gas throws the piston up it, and the piston carries a toothed rack. On the way down, pushed by the air outside, the rack turns the gear wheels and the flywheel at the top.",
+          he: "מנוע של אוטו ולנגן באוסף דני של מנועים ישנים. העמוד הגבוה הוא הצילינדר. מטען גז בוער זורק בו את הבוכנה כלפי מעלה, והבוכנה נושאת פס שיניים. בדרך למטה, כשהאוויר בחוץ דוחף, הפס מסובב את גלגלי השיניים ואת גלגל התנופה שלמעלה.",
+        },
+        alt: {
+          en: "A tall iron engine with an upright column, a large spoked flywheel at the top and gear wheels behind it.",
+          he: "מנוע ברזל גבוה עם עמוד זקוף, גלגל תנופה גדול עם חישורים בראשו וגלגלי שיניים מאחוריו.",
+        },
+      }),
+      figure("nikolaus-otto/deutz-engine-1876.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The four-stroke engine from Deutz", he: "מנוע ארבע הפעימות מדויץ" },
+        caption: {
+          en: "An early four-stroke Otto engine, 1876/77. The Gasmotoren-Fabrik Deutz built it, and it is now in the Deutsches Museum in Munich. The cylinder lies flat. The piston does work in only one stroke out of four, so the heavy flywheel must carry it through the other three. The rubber bag evens out the flow of gas from the mains.",
+          he: "מנוע אוטו מוקדם בעל ארבע פעימות, 1876/77. ⁦Gasmotoren-Fabrik Deutz⁩ בנתה אותו, והוא נמצא היום במוזאון הגרמני במינכן. הצילינדר שוכב. הבוכנה עושה עבודה רק בפעימה אחת מתוך ארבע, ולכן גלגל התנופה הכבד צריך לשאת אותה דרך שלוש האחרות. שק הגומי מאזן את זרימת הגז מהרשת.",
+        },
+        alt: {
+          en: "A horizontal engine on a stone base in a museum, with a large spoked flywheel at one end and a dark rubber gas bag beside the cylinder.",
+          he: "מנוע אופקי על בסיס אבן במוזאון, עם גלגל תנופה גדול בעל חישורים בקצה אחד ושק גז כהה מגומי ליד הצילינדר.",
+        },
+        term: "otto-cycle",
+      }),
+      figure("nikolaus-otto/patent-1877-charge.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The layered charge, drawn as dots", he: "המטען המרובד, מצויר בנקודות" },
+        caption: {
+          en: "Figure 1 of Otto's American patent 194,047, dated 14 August 1877. The dots between the piston B and the bottom of the cylinder stand for the particles of gas, close together near the inlet and thin next to the piston. Otto believed that this layering made the burning gentle and saved the gas. The saving came from the compression.",
+          he: "איור 1 בפטנט האמריקני 194,047 של אוטו, מ־14 באוגוסט 1877. הנקודות בין הבוכנה B לתחתית הצילינדר מייצגות את חלקיקי הגז, צפופים ליד הכניסה ודלילים ליד הבוכנה. אוטו האמין שהריבוד הזה עושה את הבעירה עדינה וחוסך גז. החיסכון בא מהדחיסה.",
+        },
+        alt: {
+          en: "A patent drawing of an upright cylinder in section with a piston inside it. The space under the piston is filled with dots that become denser towards the bottom.",
+          he: "שרטוט פטנט של צילינדר זקוף בחתך ובתוכו בוכנה. החלל שמתחת לבוכנה מלא נקודות שנעשות צפופות יותר לכיוון התחתית.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "r = \\frac{V_{\\max}}{V_{\\min}}",
+        text: {
+          en: "The compression ratio: the volume of the gas with the piston fully out, divided by the volume with the piston fully in. The engine tested at Deutz in 1881 had a compression space of 4,770 cm³, and its piston swept 7,888 cm³ more. So r = 12,658/4,770 = 2.65. It is a ratio of volumes, not of pressures.",
+          he: "יחס הדחיסה: נפח הגז כשהבוכנה בחוץ עד הסוף, חלקי הנפח כשהיא בפנים עד הסוף. במנוע שנבדק בדויץ ב־1881 היה נפח הדחיסה ⁦4,770 cm³⁩, והבוכנה עברה עוד ⁦7,888 cm³⁩. לכן ⁦r = 12,658/4,770 = 2.65⁩. זה יחס של נפחים, לא של לחצים.",
+        },
+      },
+      {
+        tex: "\\eta = 1 - r^{\\,1-\\gamma}",
+        text: {
+          en: "The efficiency of the ideal Otto cycle, with γ = 1.4 for air. It depends on the compression alone, not on how much gas is burned. For r = 2.65 it gives 32 per cent. The real engine of 1881 reached 16, because heat escaped into the cylinder walls and the burning took time.",
+          he: "הנצילות של מחזור אוטו האידאלי, עם ⁦γ = 1.4⁩ לאוויר. היא תלויה רק בדחיסה, ולא בכמות הגז שנשרף. עבור ⁦r = 2.65⁩ מתקבלים 32 אחוזים. המנוע הממשי מ־1881 הגיע ל־16, כי חום ברח לדפנות הצילינדר והבעירה ארכה זמן.",
+        },
+      },
+      {
+        tex: "T_2 = T_1\\, r^{\\,\\gamma-1}",
+        text: {
+          en: "How hot the mixture becomes when it is squeezed quickly, before anything burns. Starting at 20 °C, or 293 K, a ratio of 2.65 brings it to about 433 K, which is 160 °C. That is too cool to light coal gas, so Otto's engine carried a small flame in through a slide at the right moment.",
+          he: "כמה מתחממת התערובת כשדוחסים אותה מהר, לפני שמשהו בוער. מ־⁦20 °C⁩, כלומר ⁦293 K⁩, יחס של 2.65 מביא אותה לכ־⁦433 K⁩, שהם ⁦160 °C⁩. זה קר מדי להצתת גז פחם, ולכן המנוע של אוטו הכניס להבה קטנה דרך מגלש ברגע הנכון.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "isothermal-and-adiabatic-processes" },
+      },
+      {
+        tex: "W = \\oint P\\,dV",
+        text: {
+          en: "What Rings's first diagram of May 1876 showed. The pressure in the cylinder, drawn against the volume, makes a closed loop, and the area inside it is the work of one cycle. Engineers call it the indicated work. The brake on the shaft measures less, since the engine must also overcome its own friction.",
+          he: "מה שהראתה הדיאגרמה הראשונה של רינגס ממאי 1876. הלחץ בצילינדר, משורטט מול הנפח, יוצר לולאה סגורה, והשטח שבתוכה הוא העבודה של מחזור אחד. המהנדסים קוראים לה העבודה האינדיקטורית. הבלם על הציר מודד פחות, כי המנוע צריך להתגבר גם על החיכוך של עצמו.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "work-and-pv-diagrams" },
+      },
+    ],
+    table: {
+      title: { en: "More compression, more work", he: "יותר דחיסה, יותר עבודה" },
+      intro: {
+        en: "Otto engines built by Deutz and by its British licensee Crossley. The ratio comes from the measured volumes. The ideal value is that of the formula above for air, and the measured one is the share of the gas's heat that became work on the piston. The first row is Slaby's test, the others are from Clerk.",
+        he: "מנועי אוטו שנבנו בדויץ ואצל בעלת הרישיון הבריטית, קרוסלי. היחס מחושב מהנפחים שנמדדו. הערך האידאלי הוא של הנוסחה שלמעלה עבור אוויר, והערך הנמדד הוא החלק מחום הגז שהפך לעבודה על הבוכנה. השורה הראשונה היא מהבדיקה של סלבי, והאחרות מקלרק.",
+      },
+      header: [
+        { en: "Engine", he: "המנוע" },
+        { en: "Compression ratio", he: "יחס הדחיסה" },
+        { en: "Ideal", he: "אידאלי" },
+        { en: "Measured", he: "נמדד" },
+      ],
+      rows: [
+        [{ en: "Deutz, 1881", he: "דויץ, 1881" }, "2.65", "32 %", "16 %"],
+        [{ en: "Crossley, 1882", he: "קרוסלי, 1882" }, "2.7", "33 %", "17 %"],
+        [{ en: "Crossley, 1888", he: "קרוסלי, 1888" }, "3.5", "40 %", "21 %"],
+        [{ en: "Crossley, 1894", he: "קרוסלי, 1894" }, "3.9", "43 %", "25 %"],
+      ],
+    },
+    links: [
+      {
+        url: "https://patents.google.com/patent/US194047A/en",
+        label: { en: "US patent 194,047 of 1877: drawings and full text", he: "פטנט אמריקני 194,047 מ־1877: שרטוטים וטקסט מלא" },
+        publisher: "Google Patents",
+      },
+      {
+        url: "https://www.deutsche-biographie.de/sfz74255.html",
+        label: { en: "Otto: two biographies, of 1906 and 1999, in German", he: "אוטו: שתי ביוגרפיות, מ־1906 ומ־1999, בגרמנית" },
+        publisher: "Deutsche Biographie",
+      },
+      {
+        url: "https://archive.org/details/gasoilengine00clerrich/page/n392/mode/1up",
+        label: { en: "Dugald Clerk, The Gas and Oil Engine: the table of efficiencies", he: "דוגלד קלרק, The Gas and Oil Engine‏: טבלת הנצילויות" },
+        publisher: "Internet Archive, from the University of California",
+      },
+      {
+        url: "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/otto-nikolaus-august-1832-1891",
+        label: { en: "Otto: his engines and the patent case", he: "אוטו: המנועים שלו ומשפט הפטנט" },
+        publisher: "Macmillan Encyclopedia of Energy, on Encyclopedia.com",
+      },
+    ],
+    terms: ["otto-cycle", "heat-engine", "efficiency", "adiabatic-process", "isochoric-process", "pv-diagram", "working-substance"],
+  },
+  "rudolf-diesel": {
+    figures: [
+      figure("rudolf-diesel/ideal-diagram-1893.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The engine as Diesel first planned it", he: "המנוע כפי שדיזל תכנן אותו בתחילה" },
+        caption: {
+          en: "Plate I of Diesel's book of 1893: pressure against volume. The scale is in atmospheres. Figure 1, the upper loop, is the perfect engine, which climbs to 250 atmospheres. Figure 2, the lower one, is a simpler version. The work of a cycle is the shaded area, and it is a thin sliver between two steep curves. Even a little friction would have used it up.",
+          he: "לוח I בספר של דיזל מ־1893: לחץ מול נפח. קנה המידה הוא באטמוספרות. איור 1, הלולאה העליונה, הוא המנוע המושלם, שמטפס ל־250 אטמוספרות. איור 2, התחתונה, הוא גרסה פשוטה יותר. העבודה של מחזור היא השטח המקווקו, והוא רצועה דקה בין שתי עקומות תלולות. גם חיכוך קטן היה בולע אותה.",
+        },
+        alt: {
+          en: "A printed plate titled Indicator Diagramm with two graphs on squared paper. In each a narrow shaded loop falls steeply from a great height and flattens out.",
+          he: "לוח מודפס שכותרתו Indicator Diagramm ובו שני גרפים על נייר משבצות. בכל אחד לולאה צרה ומקווקוות יורדת בתלילות מגובה רב ומשתטחת.",
+        },
+        term: "pv-diagram",
+      }),
+      figure("rudolf-diesel/engine-1897.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The engine of 1897", he: "המנוע מ־1897" },
+        caption: {
+          en: "The third test engine from Augsburg. It is now in the Deutsches Museum in Munich. It has one upright cylinder and gives 20 horsepower, or 14.7 kW, from a swept volume of 19.6 litres. The tall bottle beside it holds the compressed air that blows the fuel into the cylinder and starts the engine.",
+          he: "מנוע הניסוי השלישי מאוגסבורג, היום במוזאון הגרמני במינכן. יש לו צילינדר זקוף אחד, והוא נותן 20 כוחות סוס, כלומר ⁦14.7 kW⁩, מנפח של 19.6 ליטר. הבקבוק הגבוה שלידו מכיל את האוויר הדחוס שמזריק את הדלק לצילינדר ומתניע את המנוע.",
+        },
+        alt: {
+          en: "A tall dark engine on a stepped stone base in a museum hall, with a flywheel low at its side and a narrow gas bottle standing next to it.",
+          he: "מנוע גבוה וכהה על בסיס אבן מדורג באולם של מוזאון, עם גלגל תנופה נמוך בצידו ובקבוק גז צר שעומד לידו.",
+        },
+        term: "diesel-cycle",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\eta_{\\text{Carnot}} = 1 - \\frac{T_c}{T_h}",
+        text: {
+          en: "The limit he set out to reach. Burning at 800 °C, or 1073 K, and starting from air at 293 K, Carnot's formula gives 1 − 293/1073 = 0.727. His own calculation of 1893 for the planned engine came to 0.730. The small excess comes from the gases of the fuel. The engine he built reached about a third of that.",
+          he: "הגבול שיצא להשיג. כשהבעירה ב־⁦800 °C⁩, כלומר ⁦1073 K⁩, והאוויר נכנס ב־⁦293 K⁩, הנוסחה של קרנו נותנת ⁦1 − 293/1073 = 0.727⁩. החישוב שלו מ־1893 למנוע המתוכנן נתן 0.730. העודף הקטן בא מהגזים של הדלק. המנוע שבנה הגיע לכשליש מזה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
+      },
+      {
+        tex: "T_2 = T_1 \\left(\\frac{P_2}{P_1}\\right)^{(\\gamma-1)/\\gamma}",
+        text: {
+          en: "How squeezing makes air hot enough to light the fuel. Air at 293 K that is compressed quickly from 1 to 35 atmospheres, with γ = 1.4, reaches about 810 K, or 540 °C. Its volume shrinks to one thirteenth. In a real cylinder some heat is lost to the walls, and the air is a little cooler.",
+          he: "איך דחיסה מחממת אוויר מספיק להצתת הדלק. אוויר ב־⁦293 K⁩ שנדחס מהר מאטמוספרה אחת ל־35, עם ⁦γ = 1.4⁩, מגיע לכ־⁦810 K⁩, שהם ⁦540 °C⁩. הנפח שלו קטן פי 13. בצילינדר ממשי חלק מהחום אובד לדפנות, והאוויר קצת פחות חם.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "isothermal-and-adiabatic-processes" },
+      },
+      {
+        tex: "\\eta = 1 - r^{\\,1-\\gamma}\\,\\frac{\\rho^{\\gamma} - 1}{\\gamma(\\rho - 1)}",
+        text: {
+          en: "The efficiency of the ideal cycle that bears his name today, in which the fuel burns at constant pressure. r is the compression ratio and ρ says by what factor the gas expands while it burns. The longer it burns, the larger ρ and the lower the efficiency. With r = 13 and ρ = 2 it is 58 per cent.",
+          he: "הנצילות של המחזור האידאלי שנושא היום את שמו, שבו הדלק בוער בלחץ קבוע. r הוא יחס הדחיסה, ו־ρ אומר פי כמה מתפשט הגז בזמן הבעירה. ככל שהבעירה ארוכה יותר, ρ גדול יותר והנצילות קטנה יותר. עם ⁦r = 13⁩ ו־⁦ρ = 2⁩ היא 58 אחוזים.",
+        },
+      },
+      {
+        tex: "\\eta_{\\text{eff}} = \\frac{W_{\\text{shaft}}}{m\\,H}",
+        text: {
+          en: "What Schröter measured: the work at the shaft divided by the heat of the fuel, its mass m times its heating value H. In one hour the engine burned 0.238 kg of petroleum of 10,206 kcal/kg for each horsepower. That is 2,429 kcal of heat for a horsepower-hour of work, worth about 636 kcal, or 26.2 per cent.",
+          he: "מה ששרטר מדד: העבודה על הציר חלקי החום של הדלק, כלומר המסה שלו m כפול ערך ההיסק H. בשעה אחת שרף המנוע ⁦0.238 kg⁩ נפט של ⁦10,206 kcal/kg⁩ לכל כוח סוס. אלה ⁦2,429 kcal⁩ של חום עבור כוח סוס־שעה של עבודה, ששווה כ־⁦636 kcal⁩, כלומר 26.2 אחוזים.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "Engines compared in 1897", he: "השוואת מנועים ב־1897" },
+      intro: {
+        en: "The share of the fuel's heat that reached the shaft as work. The steam engines are from the table in Diesel's lecture and include the losses of the boiler. The diesel rows are Schröter's runs of February 1897. At half load the figure is the mean of two runs.",
+        he: "החלק מחום הדלק שהגיע לציר כעבודה. מנועי הקיטור הם מהטבלה שבהרצאה של דיזל, וההפסדים של הדוד כלולים בהם. שורות הדיזל הן ההרצות של שרטר מפברואר 1897. בחצי עומס המספר הוא הממוצע של שתי הרצות.",
+      },
+      header: [
+        { en: "Engine", he: "המנוע" },
+        { en: "Power", he: "הספק" },
+        { en: "Efficiency", he: "נצילות" },
+      ],
+      rows: [
+        [{ en: "Steam, triple expansion", he: "קיטור, התפשטות משולשת" }, "700 hp", "12.1 %"],
+        [{ en: "Steam, superheated to 350 °C", he: "קיטור, מחומם ל־⁦350 °C⁩" }, "76 hp", "13.1 %"],
+        [{ en: "Diesel, full load, 172 turns a minute", he: "דיזל, עומס מלא, 172 סיבובים בדקה" }, "19.9 hp", "25.2 %"],
+        [{ en: "Diesel, full load, 154 turns a minute", he: "דיזל, עומס מלא, 154 סיבובים בדקה" }, "17.8 hp", "26.2 %"],
+        [{ en: "Diesel, half load", he: "דיזל, חצי עומס" }, "9.7 hp", "22.4 %"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/11650204bsb",
+        label: { en: "Theorie und Konstruktion eines rationellen Wärmemotors, 1893, with its plates, in German", he: "Theorie und Konstruktion eines rationellen Wärmemotors‏, 1893, עם הלוחות, בגרמנית" },
+        publisher: "Internet Archive, from the Bayerische Staatsbibliothek",
+      },
+      {
+        url: "https://archive.org/details/dieselsrational00diesgoog",
+        label: { en: "Diesel's Rational Heat Motor: the lecture of 1897 and Schröter's report", he: "Diesel's Rational Heat Motor‏: ההרצאה מ־1897 והדוח של שרטר" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.deutsche-biographie.de/sfz69644.html",
+        label: { en: "Diesel: his life, by his son Eugen, in German", he: "דיזל: חייו, מאת בנו אויגן, בגרמנית" },
+        publisher: "Deutsche Biographie",
+      },
+      {
+        url: "https://spectrum.ieee.org/the-diesel-engine-at-120",
+        label: { en: "The diesel engine at 120: the test of 1897 and what came of it", he: "מנוע הדיזל בן 120: הבדיקה מ־1897 ומה שבא אחריה" },
+        publisher: "IEEE Spectrum",
+      },
+    ],
+    terms: ["diesel-cycle", "heat-engine", "efficiency", "carnot-cycle", "carnot-efficiency", "adiabatic-process", "isobaric-process", "pv-diagram"],
+  },
 };

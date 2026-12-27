@@ -1,184 +1,185 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
-  FONT_HUD,
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneStage,
+  drawLabel,
   hexToRgba,
-  drawSectionTitle,
+  syncCanvas,
+  useSceneHover,
   useSceneSize,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
-import {
-  ENGINE_COMPARISONS,
-  carnotLimitOf,
-} from "@/lib/physics/thermodynamics/carnot";
+} from "@/components/physics/_shared";
+import { OptionRow } from "@/components/physics/how-heat-travels/option-row";
+import { ENGINE_COMPARISONS, carnotLimitOf, type EngineComparison } from "@/lib/physics/thermodynamics/carnot";
+
+const percent = (fraction: number) => `${Math.round(fraction * 100)} %`;
+/** Small limits need a decimal. */
+const limitPercent = (fraction: number) => (fraction < 0.1 ? `${(fraction * 100).toFixed(1)} %` : percent(fraction));
 
 /**
- * FIG.08b — Real engines against the Carnot ceiling.
- *
- * Each entry shows a faint bar up to its Carnot limit, 1 − T_c/T_h, and a solid
- * bar to its actual efficiency. Every genuine heat engine sits below its
- * ceiling — the coal plant reaches about two-thirds of its limit, the car
- * engine far less. Muscle is the deliberate exception: it overshoots the tiny
- * limit that body-versus-air temperatures would set, because it is not a heat
- * engine at all but a direct chemical converter. Hover any pair for the story.
+ * FIG.09c — real engines against 1 − T_c/T_h for the hottest and coldest
+ * temperatures they work with. Dashed outline: the limit. Solid bar: the
+ * efficiency. Muscle is not a heat engine and is drawn hatched.
  */
-
 export function EngineEfficiencyBarsScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const t = useTranslations("scenes.engineEfficiencyBars");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const [hovered, setHovered] = useState<number | null>(null);
-
   const { width, height } = useSceneSize(containerRef, {
     ratio: 0.55,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 300,
+    maxHeight: 380,
+    minHeight: 310,
+    initialWidth: 600,
+    fullView: "fill",
+  });
+  const [picked, setPicked] = useState<EngineComparison["id"]>("coal");
+  const engine = ENGINE_COMPARISONS.find((c) => c.id === picked) ?? ENGINE_COMPARISONS[0];
+  const limit = carnotLimitOf(engine);
+
+  // ---- Layout: one row per machine, its name above its bar ----
+  const u = (n: number) => n * tokens.scale;
+  const left = u(16);
+  const right = width - u(20);
+  const top = u(8);
+  const axisY = height - u(26);
+  const row = (axisY - top) / ENGINE_COMPARISONS.length;
+  const barH = Math.min(row - u(26), u(34));
+  const toX = (fraction: number) => left + fraction * (right - left);
+  const rowAt = (y: number) => {
+    const i = Math.floor((y - top) / row);
+    return i >= 0 && i < ENGINE_COMPARISONS.length ? i : -1;
+  };
+
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    const i = rowAt(y);
+    if (i < 0) return null;
+    const c = ENGINE_COMPARISONS[i];
+    if (y < top + i * row + u(20)) return "machine";
+    const actual = toX(c.actualEfficiency);
+    if (x <= actual) return "actual";
+    return x <= toX(carnotLimitOf(c)) ? "limit" : null;
   });
 
+  // A static drawing: it repaints whenever the component renders.
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
+    const ctx = syncCanvas(canvas, width, height);
     if (!ctx) return;
-    draw(ctx, tokens, hovered, width, height);
-  }, [hovered, tokens, width, height]);
+    const bounds = { width, height };
+    const small = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall } as const;
 
-  const onMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    setHovered(barIndexAt(x, width));
-  };
-
-  const active = hovered != null ? ENGINE_COMPARISONS[hovered] : null;
-
-  return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        onMouseMove={onMove}
-        onMouseLeave={() => setHovered(null)}
-        aria-label="Bar chart comparing the actual efficiency of four engines with their Carnot limits. Coal plant, car engine, and steam turbine sit below their ceilings; human muscle exceeds its tiny limit because it is not a heat engine."
-      />
-      <p className="mt-2 font-mono text-xs text-[var(--color-fg-3)]">
-        {active
-          ? `${active.name}: ${(active.actualEfficiency * 100).toFixed(0)}% actual vs ${(
-              carnotLimitOf(active) * 100
-            ).toFixed(0)}% Carnot — ${active.note}`
-          : "hover a pair for its actual efficiency, its Carnot limit, and the reason for the gap"}
-      </p>
-    </div>
-  );
-}
-
-const PAD = 16;
-
-function plotRect(W: number, H: number) {
-  return { x0: PAD + 34, x1: W - PAD, y0: PAD + 22, y1: H - PAD - 26 };
-}
-
-function barIndexAt(x: number, W: number): number | null {
-  const { x0, x1 } = plotRect(W, 0);
-  const n = ENGINE_COMPARISONS.length;
-  const slot = (x1 - x0) / n;
-  if (x < x0 || x > x1) return null;
-  const idx = Math.floor((x - x0) / slot);
-  return idx >= 0 && idx < n ? idx : null;
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  hovered: number | null,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-  drawSectionTitle(ctx, PAD, 4, "EFFICIENCY  vs CARNOT LIMIT", tokens.textMute);
-
-  const { x0, x1, y0, y1 } = plotRect(W, H);
-  const n = ENGINE_COMPARISONS.length;
-  const slot = (x1 - x0) / n;
-
-  // axis + percent gridlines
-  ctx.strokeStyle = tokens.axes;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(x0, y0);
-  ctx.lineTo(x0, y1);
-  ctx.lineTo(x1, y1);
-  ctx.stroke();
-
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "right";
-  ctx.textBaseline = "middle";
-  for (let g = 0; g <= 4; g++) {
-    const frac = g / 4;
-    const y = y1 - frac * (y1 - y0);
-    ctx.strokeStyle = hexToRgba(tokens.gridHeavy, 0.22);
+    ctx.strokeStyle = tokens.grid;
+    ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(x0, y);
-    ctx.lineTo(x1, y);
+    for (const f of [0, 0.25, 0.5, 0.75, 1]) {
+      ctx.moveTo(toX(f), top);
+      ctx.lineTo(toX(f), axisY);
+    }
     ctx.stroke();
-    ctx.fillStyle = tokens.textFaint;
-    ctx.fillText(`${frac * 100}%`, x0 - 4, y);
-  }
-
-  for (let i = 0; i < n; i++) {
-    const c = ENGINE_COMPARISONS[i];
-    const limit = carnotLimitOf(c);
-    const cx = x0 + i * slot + slot / 2;
-    const bw = slot * 0.46;
-    const isHot = hovered === i;
-
-    // Carnot-limit bar (faint, behind)
-    const limH = limit * (y1 - y0);
-    ctx.fillStyle = hexToRgba(tokens.amber, isHot ? 0.4 : 0.22);
-    ctx.fillRect(cx - bw / 2, y1 - limH, bw, limH);
-    // dashed cap at the limit
-    ctx.strokeStyle = hexToRgba(tokens.amber, 0.9);
-    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = tokens.gridHeavy;
     ctx.beginPath();
-    ctx.moveTo(cx - bw / 2 - 3, y1 - limH);
-    ctx.lineTo(cx + bw / 2 + 3, y1 - limH);
+    ctx.moveTo(left, axisY);
+    ctx.lineTo(right, axisY);
     ctx.stroke();
-    ctx.setLineDash([]);
-
-    // actual-efficiency bar (solid, front, narrower)
-    const actH = c.actualEfficiency * (y1 - y0);
-    const color = c.isHeatEngine ? tokens.cyan : tokens.magenta;
-    ctx.fillStyle = hexToRgba(color, isHot ? 0.95 : 0.6);
-    ctx.fillRect(cx - bw / 4, y1 - actH, bw / 2, actH);
-
-    if (isHot) {
-      ctx.fillStyle = tokens.textBright;
-      ctx.font = FONT_HUD;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "bottom";
-      ctx.fillText(`${(c.actualEfficiency * 100).toFixed(0)}%`, cx, y1 - actH - 3);
+    for (const f of [0, 0.25, 0.5, 0.75, 1]) {
+      drawLabel(ctx, `${f * 100} %`, toX(f), axisY + u(13), { ...small, align: "center" });
     }
 
-    // labels
-    ctx.fillStyle = isHot ? tokens.textBright : tokens.textMute;
-    ctx.font = FONT_HUD_SMALL;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "top";
-    const words = c.name.split(" ");
-    words.forEach((wd, k) => ctx.fillText(wd, cx, y1 + 4 + k * 11));
-  }
+    ENGINE_COMPARISONS.forEach((c, i) => {
+      const y = top + i * row;
+      const barY = y + u(20);
+      const chosen = c.id === picked;
+      if (chosen) {
+        ctx.fillStyle = hexToRgba(tokens.cyan, activeKey === "machine" ? 0.16 : 0.08);
+        ctx.fillRect(left - u(8), y, right - left + u(16), row - u(2));
+      }
+      const color = c.isHeatEngine ? tokens.cyan : tokens.amber;
+      const w = toX(c.actualEfficiency) - left;
+      ctx.fillStyle = hexToRgba(color, (c.isHeatEngine ? 0.55 : 0.22) + (chosen && activeKey === "actual" ? 0.3 : 0));
+      ctx.fillRect(left, barY, w, barH);
+      if (!c.isHeatEngine) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(left, barY, w, barH);
+        ctx.clip();
+        ctx.strokeStyle = hexToRgba(color, 0.7);
+        ctx.lineWidth = u(1);
+        ctx.beginPath();
+        for (let d = 0; d < w + barH; d += u(8)) {
+          ctx.moveTo(left + d, barY + barH);
+          ctx.lineTo(left + d - barH, barY);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.strokeStyle = chosen && (activeKey === "limit" || activeKey === "share") ? tokens.textBright : tokens.textDim;
+      ctx.lineWidth = u(chosen && activeKey === "limit" ? 2.5 : 1.5);
+      ctx.setLineDash([u(5), u(3)]);
+      ctx.strokeRect(left, barY, toX(carnotLimitOf(c)) - left, barH);
+      ctx.setLineDash([]);
 
-  // legend
-  ctx.textAlign = "left";
-  ctx.textBaseline = "middle";
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillStyle = tokens.textFaint;
-  ctx.fillText("dashed = Carnot limit · solid = actual", x0 + 2, y0 - 8);
+      drawLabel(ctx, t(c.id), left, y + u(10), {
+        bounds,
+        color: chosen ? tokens.textBright : tokens.textLabel,
+        font: tokens.fontLabel,
+        direction: "inherit",
+      });
+      drawLabel(ctx, `${percent(c.actualEfficiency)} / ${limitPercent(carnotLimitOf(c))}`, right, y + u(10), {
+        ...small,
+        color: chosen ? tokens.textBright : tokens.textLabel,
+        align: "right",
+      });
+    });
+  });
+
+  return (
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height, cursor: "pointer" }}
+            onClick={(e) => {
+              const i = rowAt(e.clientY - e.currentTarget.getBoundingClientRect().top);
+              if (i >= 0) setPicked(ENGINE_COMPARISONS[i].id);
+            }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: t("temperatures"), value: `${Math.round(engine.tHot)} K / ${Math.round(engine.tCold)} K`, guideKey: "temperatures" },
+              { label: t("actual"), value: percent(engine.actualEfficiency), color: engine.isHeatEngine ? "var(--color-cyan)" : "var(--color-amber)", guideKey: "actual" },
+              { label: t("limit"), value: limitPercent(limit), guideKey: "limit" },
+              {
+                label: t("share"),
+                value: engine.isHeatEngine ? `${Math.round((engine.actualEfficiency / limit) * 100)} %` : <span dir="auto">{t("noLimit")}</span>,
+                guideKey: "share",
+              },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <OptionRow
+            guideKey="machine"
+            label={t("machine")}
+            options={ENGINE_COMPARISONS.map((c) => ({ key: c.id, label: t(c.id) }))}
+            value={picked}
+            onChange={setPicked}
+          />
+        </SceneControlGroup>
+      </div>
+    </div>
+  );
 }

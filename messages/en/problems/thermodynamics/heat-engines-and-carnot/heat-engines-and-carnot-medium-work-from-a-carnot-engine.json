@@ -1,0 +1,66 @@
+{
+  "statement": "A Carnot engine works between 450 K and 300 K and does 1200 J of work per cycle. Find its efficiency and the two heats. Then find how far the cold reservoir would have to be cooled, with the hot one unchanged, to reach an efficiency of 40 %, and how far the hot one would have to be heated instead, with the cold one at 300 K.",
+  "steps": {
+    "approach": {
+      "prompt": "For a Carnot engine, how are the two heats related?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "They are equal, because the cycle is reversible.",
+          "why": "Equal heats would leave no work. Reversible means that the cycle can be run backwards, not that the heats are the same."
+        },
+        {
+          "id": "b",
+          "text": "Qc/Qh equals Th/Tc.",
+          "why": "This is upside down. It would make the rejected heat larger than the heat taken in."
+        },
+        {
+          "id": "c",
+          "text": "Their difference is proportional to Th·Tc.",
+          "why": "The difference is the work, and it is proportional to Th − Tc."
+        },
+        {
+          "id": "d",
+          "text": "Qc/Qh equals Tc/Th."
+        }
+      ]
+    },
+    "eta": {
+      "prompt": "Find the efficiency, in per cent.",
+      "hint": "1 − Tc/Th.",
+      "commonMistakes": [
+        "used Celsius temperatures, getting 85 %"
+      ]
+    },
+    "Qh": {
+      "prompt": "Find the heat taken from the hot reservoir per cycle.",
+      "hint": "Qh = W/η.",
+      "commonMistakes": [
+        "multiplied the work by the efficiency, getting 400 J"
+      ]
+    },
+    "Qc": {
+      "prompt": "Find the heat given to the cold reservoir per cycle.",
+      "hint": "Qc = Qh − W.",
+      "commonMistakes": [
+        "added the work to the heat taken in"
+      ]
+    },
+    "Tc_new": {
+      "prompt": "With the hot reservoir at 450 K, which cold temperature gives 40 %?",
+      "hint": "Solve 0.40 = 1 − Tc/450.",
+      "commonMistakes": [
+        "took 40 % of 450 K, getting 180 K"
+      ]
+    },
+    "Th_new": {
+      "prompt": "With the cold reservoir at 300 K, which hot temperature gives 40 %?",
+      "hint": "Solve 0.40 = 1 − 300/Th.",
+      "commonMistakes": [
+        "raised 450 K by 40 %, getting 630 K"
+      ]
+    }
+  },
+  "finalAnswerProse": "The efficiency is 33.3 %, with 3600 J taken in and 2400 J given out per cycle. To reach 40 %, the cold reservoir would have to be at 270 K, or the hot one at 500 K.",
+  "walkthrough": "The efficiency is 1 − 300/450 = 1/3.\n\nThe heat taken in is W/η = 1200 × 3 = 3600 J, and the rest, 3600 − 1200 = 2400 J, goes to the cold reservoir. Check: 2400/3600 = 300/450.\n\nFor 40 % the ratio Tc/Th must be 0.60. With Th = 450 K this means Tc = 270 K, 30 K lower. With Tc = 300 K it means Th = 300/0.60 = 500 K, 50 K higher.\n\nA kelvin taken off the cold side does more than a kelvin added to the hot side. In practice engineers still raise the hot side, because nothing in the surroundings is at 270 K for them to use."
+}

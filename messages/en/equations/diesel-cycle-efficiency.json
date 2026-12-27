@@ -1,0 +1,14 @@
+{
+  "name": "Efficiency of the Diesel Cycle",
+  "whatItSolves": "Gives the share of the heat that an ideal diesel engine turns into work, from its compression ratio and the cut-off ratio, which says how long heat goes on being added.",
+  "whenToUse": "Comparing a diesel engine with a petrol engine, and finding what a longer injection costs in efficiency.",
+  "whenNotTo": "For fast modern diesel engines without care: part of their fuel burns at nearly constant volume, which lies between this cycle and Otto's. As a prediction for a real engine.",
+  "commonMistakes": "Mixing up the cut-off ratio V₃/V₂ with the compression ratio V₁/V₂. Forgetting the γ in the denominator, which comes from heating at constant pressure. Concluding that diesel engines are less efficient: at an equal ratio the cycle is, but they compress much more.",
+  "validity": "Holds for an ideal gas with constant heat capacities, heated at constant pressure and cooled at constant volume, with adiabatic compression and expansion. The cut-off ratio lies between 1 and r. As it approaches 1, the result becomes the Otto efficiency.",
+  "symbols": {
+    "eta": "Efficiency: net work divided by heat taken in, as a fraction.",
+    "r": "Compression ratio, largest volume over smallest.",
+    "rho": "Cut-off ratio: volume at the end of the heating over volume at its start.",
+    "gamma": "Heat capacity ratio of the gas, 1.4 for air."
+  }
+}

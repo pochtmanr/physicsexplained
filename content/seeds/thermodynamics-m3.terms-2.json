@@ -1,0 +1,92 @@
+{
+  "glossary": [
+    {
+      "slug": "carnot-cycle",
+      "title": "Carnot cycle",
+      "subtitle": "The ideal engine cycle: two steps at constant temperature and two without heat, all of them reversible.",
+      "definition": [
+        "The Carnot cycle is an ideal way to turn heat into work. A gas expands while a hot body keeps it at the high temperature T_h, expands further without heat until it has cooled to the low temperature T_c, is squeezed while a cold body keeps it there, and is squeezed further without heat until it is back at the start.",
+        "Every step is reversible, so no engine between the same two temperatures can turn a larger share of its heat into work. The share is 1 − T_c/T_h with both temperatures in kelvin: between 600 K and 300 K, 1000 J of heat gives 500 J of work. On a graph of temperature against entropy the cycle is a rectangle, and its area is the work.",
+        "No engine runs on it. Heat needs a difference of temperature to flow, so a true Carnot cycle would take for ever. It is a measuring rod for real engines, and run backwards it is the ideal refrigerator."
+      ],
+      "history": "Sadi Carnot described the cycle in 1824, still thinking of heat as a substance. Benoît Clapeyron drew it as a graph in 1834, and Rudolf Clausius brought it into line with the conservation of energy in 1850. Josiah Willard Gibbs showed in 1873 that on axes of entropy and temperature it is a rectangle.",
+      "category": "concept",
+      "relatedPhysicists": ["sadi-carnot", "benoit-clapeyron"],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "heat-engines-and-carnot"
+        }
+      ]
+    },
+    {
+      "slug": "isentropic-process",
+      "title": "Isentropic process",
+      "subtitle": "A change in which the entropy stays the same: no heat exchanged, and no losses inside.",
+      "definition": [
+        "In an isentropic process the entropy stays the same from start to finish. For a closed amount of gas this usually means two things at once: no heat goes in or out, and nothing inside is wasted by friction or turbulence.",
+        "It is not the same as an adiabatic process. Adiabatic means only that no heat is exchanged. A gas that rushes into an empty vessel, or pushes a piston that rubs, exchanges no heat and still gains entropy. An isentropic process is adiabatic and reversible as well.",
+        "For an ideal gas with constant heat capacities, p times V to the power γ stays constant. On a graph of temperature against entropy the process is a vertical line. Turbines and compressors are judged against it: an isentropic efficiency of 85 % means that a turbine delivers 85 % of the work of a perfect one."
+      ],
+      "history": "William Rankine named the curves of a gas that exchanges no heat adiabatic in 1859. After Rudolf Clausius had introduced the word entropy in 1865, Josiah Willard Gibbs proposed in 1873 to call the lines of constant entropy isentropic.",
+      "category": "concept",
+      "relatedPhysicists": [],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "entropy-and-the-clausius-inequality"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "heat-engines-and-carnot"
+        }
+      ]
+    },
+    {
+      "slug": "otto-cycle",
+      "title": "Otto cycle",
+      "subtitle": "The ideal cycle of a petrol engine: squeeze, heat at constant volume, expand, cool at constant volume.",
+      "definition": [
+        "The Otto cycle is the ideal cycle behind the petrol engine. Air is squeezed without heat, heated while its volume stands still, allowed to expand without heat, and cooled while its volume stands still. The heating stands for the burning fuel and the cooling for the exhaust.",
+        "Its efficiency is 1 − r^(1−γ). It depends only on the compression ratio r, the largest volume divided by the smallest, and on the exponent γ of the gas. For air, γ = 1.4, a ratio of 10:1 gives 60.2 %.",
+        "Real petrol engines turn about a quarter of the energy of their fuel into work. Heat is lost to the walls, burning takes time, parts rub, and hot gas has a lower γ. Knock, the early lighting of part of the mixture, keeps the ratio mostly between 8:1 and 12:1."
+      ],
+      "history": "Alphonse Beau de Rochas described the four strokes in a pamphlet in 1862. Nikolaus Otto and Franz Rings had a four-stroke engine running in 1876. In 1882 Dugald Clerk proposed the ideal cycle with plain air as the standard for judging gas engines.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "nikolaus-otto"
+      ],
+      "relatedTopics": []
+    },
+    {
+      "slug": "diesel-cycle",
+      "title": "Diesel cycle",
+      "subtitle": "The ideal cycle of a diesel engine: squeeze air hard, add heat at constant pressure, expand, cool.",
+      "definition": [
+        "The Diesel cycle is the ideal cycle behind the diesel engine. Air is squeezed without heat until it is very hot, takes in heat while it expands at constant pressure, goes on expanding without heat, and is cooled at constant volume. The step at constant pressure stands for oil that burns while it is sprayed in.",
+        "The engine has no spark. Air at 20 °C squeezed 18 times without losing heat reaches about 658 °C, and the oil lights in it by itself. Because the engine squeezes air alone, nothing can light too early, and the ratio can be 14:1 to 23:1.",
+        "The efficiency depends on the compression ratio and on the cut-off ratio, the growth of the volume during the heating. At 18:1 with a cut-off ratio of 2 it is 63.2 %. At the same compression ratio the Otto cycle does better, but petrol engines cannot squeeze as hard."
+      ],
+      "history": "Rudolf Diesel received his patent in 1893 for an engine that would burn fuel at constant temperature, and soon changed the plan to constant pressure. In the official test of 17 February 1897 his engine turned 26.2 % of the heat in its fuel into work, more than any other heat engine of the time.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "rudolf-diesel"
+      ],
+      "relatedTopics": []
+    },
+    {
+      "slug": "rankine-cycle",
+      "title": "Rankine cycle",
+      "subtitle": "The ideal cycle of a steam power station: pump, boiler, turbine, condenser.",
+      "definition": [
+        "The Rankine cycle is the ideal cycle of a steam power station. A pump pushes water to a high pressure, a boiler turns it into steam, the steam drives a turbine, and a condenser cools it until it is water again.",
+        "The water changes between liquid and steam, and that makes the cycle practical. Liquid water takes little room, so the pump needs less than one per cent of the turbine's work. Turned back into water, the steam also leaves a very low pressure behind the turbine and gives more work.",
+        "With a boiler at 10 MPa, steam at 500 °C and a condenser at 45 °C the ideal efficiency is 40.3 %. A Carnot cycle between the same temperatures would reach 58.9 %. The difference comes from the heat taken in while the water is still warming and boiling."
+      ],
+      "history": "James Watt gave the steam engine a separate condenser, an idea of 1765. William Rankine analysed the ideal steam engine and published a manual of steam engines in 1859. Charles Parsons built the first modern steam turbine in 1884. The first commercial plant above the critical point of water started in Ohio in 1957.",
+      "category": "concept",
+      "relatedPhysicists": [],
+      "relatedTopics": []
+    }
+  ]
+}

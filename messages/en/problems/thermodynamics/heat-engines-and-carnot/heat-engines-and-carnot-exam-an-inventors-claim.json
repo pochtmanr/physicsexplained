@@ -1,0 +1,66 @@
+{
+  "statement": "An inventor offers an engine that takes 1500 J per cycle from a reservoir at 480 K, does 750 J of work, and rejects the rest at 300 K. Test the claim. Find the claimed efficiency and the Carnot limit. Then let all the work drive a Carnot engine backwards between the same reservoirs. Find the heat this engine returns to the hot reservoir and the net heat carried from cold to hot. Finally, find the most work that an engine could really get from 1500 J here.",
+  "steps": {
+    "approach": {
+      "prompt": "Does the claim break the first law, the second law, or neither?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Only the second: the energy balances, but the efficiency is above the Carnot limit."
+        },
+        {
+          "id": "b",
+          "text": "Only the first: work cannot be half of the heat.",
+          "why": "The first law asks only that 1500 J in equals 750 J of work plus 750 J of waste heat. It does."
+        },
+        {
+          "id": "c",
+          "text": "Both.",
+          "why": "The energy account is in order: 1500 = 750 + 750. Only the share is impossible at these temperatures."
+        },
+        {
+          "id": "d",
+          "text": "Neither: half of the heat is rejected, so everything is in order.",
+          "why": "Rejecting some heat is not enough. At 480 K and 300 K at least 62.5 % must be rejected."
+        }
+      ]
+    },
+    "eta": {
+      "prompt": "Find the claimed efficiency, in per cent.",
+      "hint": "W/Qh.",
+      "commonMistakes": [
+        "divided the heat by the work"
+      ]
+    },
+    "eta_max": {
+      "prompt": "Find the Carnot limit, in per cent.",
+      "hint": "1 − Tc/Th.",
+      "commonMistakes": [
+        "used Celsius temperatures"
+      ]
+    },
+    "Q_back": {
+      "prompt": "The Carnot engine, run backwards, uses 750 J of work. How much heat does it return to the hot reservoir?",
+      "hint": "For the Carnot engine W = ηCarnot × heat at the hot side, in either direction.",
+      "commonMistakes": [
+        "multiplied the work by the efficiency, getting 281 J"
+      ]
+    },
+    "uphill": {
+      "prompt": "Find the net heat the pair carries from the cold to the hot reservoir.",
+      "hint": "Heat returned minus the 1500 J drawn.",
+      "commonMistakes": [
+        "compared with the 750 J of waste heat"
+      ]
+    },
+    "W_max": {
+      "prompt": "What is the most work an engine could get from 1500 J between these reservoirs?",
+      "hint": "ηCarnot × Qh.",
+      "commonMistakes": [
+        "used the claimed efficiency again"
+      ]
+    }
+  },
+  "finalAnswerProse": "The claim is 50.0 % where the limit is 37.5 %. Coupled to a reversed Carnot engine, the machine would carry 500 J from cold to hot with no work from outside, which is impossible. The most work possible is about 563 J.",
+  "walkthrough": "The claimed efficiency is 750/1500 = 0.500. The limit is 1 − 300/480 = 0.375. The claim is too high, and the coupled engines show what would go wrong.\n\nRun backwards on 750 J of work, a Carnot engine returns 750/0.375 = 2000 J to the hot reservoir, of which it takes 2000 − 750 = 1250 J from the cold one.\n\nHot side: 2000 J comes back and 1500 J was drawn, a gain of 500 J. Cold side: 1250 J is taken and 750 J was dropped there, a loss of 500 J. The two agree.\n\nNo work comes from outside and both engines return to their first state. The only result is that 500 J has gone from 300 K to 480 K. That never happens, so the engine cannot exist.\n\nThe best real offer is 0.375 × 1500 = 562.5 J, with 937.5 J rejected."
+}

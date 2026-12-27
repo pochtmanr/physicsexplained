@@ -1,0 +1,140 @@
+{
+  "glossary": [],
+  "physicists": [
+    {
+      "slug": "nikolaus-otto",
+      "name": "Nikolaus Otto",
+      "subtitle": "The travelling salesman who built the four-stroke engine that worked, in Deutz in 1876, and lost the German patent on it ten years later.",
+      "born": "1832",
+      "died": "1891",
+      "nationality": "German",
+      "bio": [
+        "Nicolaus August Otto was born on 10 June 1832 in Holzhausen auf der Haide, a village in the Taunus hills. His father, who kept the inn and the post station, died the same year. The boy did well at school and would have liked to become a technician, but his mother thought trade the better career. He was apprenticed to a merchant, and from the early 1850s he worked in Frankfurt and Cologne and travelled through western Germany selling coffee, tea, rice and sugar. He never studied engineering.",
+        "In 1860 Étienne Lenoir patented a gas engine in Paris. It needed no boiler and no chimney, and Otto saw in it a machine for small workshops that could not afford steam. He had a mechanic in Cologne, Michael Zons, build him a small engine and experimented with it. When he compressed the mixture of gas and air before lighting it, the flywheel was driven round several times. In the winter of 1861/62 Zons built him an engine with four cylinders that worked in four strokes: draw in, compress, burn and expand, push out. The explosions were so violent that it soon broke up. A patent was refused.",
+        "Otto went back to a gentler machine. In his atmospheric engine the explosion throws a free piston up the cylinder, and the pressure of the outside air pushes it back and does the work. In 1864 he formed a company with Eugen Langen, an engineer from a family of sugar makers, who brought money and ideas. For years they had little to show. Then the Paris exhibition of 1867 measured how much gas each engine burned. For the same work Lenoir's took ten parts, Hugon's six and Otto and Langen's four, and they won the gold medal. The engine was loud and gave three horsepower at most, but about five thousand were sold.",
+        "In 1872 the firm became the Gasmotoren-Fabrik Deutz, across the Rhine from Cologne, with Otto as commercial director, Gottlieb Daimler in charge of the works and Wilhelm Maybach as designer. Customers wanted more power than the atmospheric engine could give. Otto did not get on with Daimler, so Langen gave him a separate test department and an engineer, Franz Rings. There he returned to the four strokes of 1862, now in a single cylinder. The new engine first ran at the beginning of March 1876, and in the middle of May Rings drew its first pressure diagram. It ran quietly. At the Paris exhibition of 1878 the engineer Franz Reuleaux called it the greatest invention in the field of engines since Watt.",
+        "Otto's explanation of his success was mistaken. He thought that a layer of air next to the piston softened the explosion, because the gas lay in it more and more thinly, and he made this the heart of his patents. The British engineer Dugald Clerk argued that the gain came from the compression, and the later engines agreed with him: each time the mixture was squeezed harder before burning, more of the heat became work. A test at Deutz in August 1881 found that the engine turned 16 per cent of the heat of its gas into work on the piston. About half was lost to the cylinder walls.",
+        "The German patent, No. 532 of 4 August 1877, gave Deutz a hold on the four-stroke engine, and the firm defended it hard. Its competitors went to court. They had found a pamphlet, printed in Paris in 1862, in which the engineer Alphonse Beau de Rochas set out the same four strokes and the reasons for them. He had never built the engine. In 1886 the Reichsgericht, the highest German court, held that most of Otto's claims had been known before and struck them out, the four-stroke cycle among them. In Britain and Austria the patents stood. The British one ran out in 1890. So many British makers then took up the Otto cycle that a few years later gas engines cost 40 to 50 per cent less than in 1886.",
+        "He also worked on lighting the mixture by electricity. A magneto for stationary engines that he built about 1885 was patented in 1887, and it made it easier to run on liquid fuel, away from the gas pipe. The University of Würzburg gave him an honorary doctorate. In 1889, when he and Langen marked 25 years together, about 30,000 of their engines were in use. He died in Cologne on 26 January 1891, aged 58. His name came to the engine late: in Germany the petrol engine has been called the Ottomotor since 1936. In thermodynamics the Otto cycle is the ideal version of his four strokes, with the heat added while the piston stands at the top."
+      ],
+      "contributions": [
+        "Built an experimental engine with four strokes in Cologne in the winter of 1861/62; it broke up under its own explosions",
+        "Developed the atmospheric gas engine with Eugen Langen, which won the gold medal in Paris in 1867",
+        "Built the first four-stroke engine that ran reliably, in Deutz (1876)",
+        "Showed in practice that compressing the mixture before burning it gives a quiet engine that uses little gas",
+        "Built a magneto that lit the mixture in stationary engines by electricity (about 1885, patented 1887)"
+      ],
+      "majorWorks": [
+        {
+          "title": "Atmospheric gas engine (with Eugen Langen)",
+          "year": "1867",
+          "description": "Shown at the Paris exhibition. A free piston is thrown up by the explosion and pushed back by the air. About five thousand were sold."
+        },
+        {
+          "title": "Otto's New Engine (Ottos neuer Motor)",
+          "year": "1876",
+          "description": "The four-stroke gas engine, first run in March 1876 and sold from Deutz in sizes up to 8 horsepower."
+        },
+        {
+          "title": "German patent No. 532: Gasmotor",
+          "year": "1877",
+          "description": "The patent of 4 August 1877 on the engine, struck out in large part by the Reichsgericht in 1886."
+        },
+        {
+          "title": "Improvement in Gas-Motor Engines, US patent 194,047",
+          "year": "1877",
+          "description": "The same engine for the United States, with four sheets of drawings and his theory of the layered charge."
+        },
+        {
+          "title": "German patent No. 40 335: ignition device",
+          "year": "1887",
+          "description": "An igniting device for gas engines, fed with the compressed charge."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "heat-engines-and-carnot"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "isothermal-and-adiabatic-processes"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "work-and-pv-diagrams"
+        }
+      ]
+    },
+    {
+      "slug": "rudolf-diesel",
+      "name": "Rudolf Diesel",
+      "subtitle": "The engineer who set out to build Carnot's ideal engine, and after four years of tests in Augsburg had one that turned 26 per cent of its fuel's heat into work.",
+      "born": "1858",
+      "died": "1913",
+      "nationality": "German",
+      "bio": [
+        "Rudolf Christian Karl Diesel was born in Paris on 18 March 1858. His parents were Germans, and his father, a bookbinder from Augsburg, made fine leather goods with little success. The boy helped in the workshop, and at eleven he was drawing the machines in the city's technical museum. In 1870 the war with Prussia drove the family to London, where they lived in poverty. At the end of that year the twelve-year-old travelled alone to relatives in Augsburg to go to school. Two years later he wrote to his parents that he could never become anything but an engineer.",
+        "From 1875 he studied machine building in Munich on scholarships and money from private lessons, and he finished with the best examination in the school's history. In 1878 he heard Carl Linde lecture on thermodynamics. The best large steam engines, Linde said, turned only 10 to 12 per cent of the heat of their coal into work, and small ones did three or four times worse. Yet Sadi Carnot had shown in 1824 how an ideal engine could do far better, and nobody had built one. Diesel decided that he would. He also hoped that a cheap small engine would help craftsmen to hold their own against big factories.",
+        "In 1880 he joined Linde's ice factory in Paris and soon ran it. For years he tried to build an engine worked by highly compressed ammonia vapour, and in 1890 he gave it up. The new idea was to use air. Compress it so hard that it becomes hotter than the fuel needs to catch fire, then add the fuel little by little, so that it burns while the gas expands. No mixture can explode too early, because during the compression there is no fuel in the cylinder. His German patent, No. 67 207, counts from 28 February 1892 and was granted on 23 February 1893. In the same year he published a book that promised an efficiency of 73 per cent in theory.",
+        "The engine in the book was to follow Carnot. The burning should hold the gas at a constant 800 °C, and the pressure would reach 250 atmospheres, far beyond any engine of the time. Heinrich Buz, director of the Maschinenfabrik Augsburg, agreed to try something more modest, and the Krupp works helped to pay. The first test, on 10 August 1893, ended with a violent explosion that destroyed the pressure gauge. The second engine ran without load in 1894. Then came ten months without progress. The fuel had to be blown in by compressed air, at the right moment and in the right amount, and it took until 1896 to learn how.",
+        "The third engine had one cylinder, gave 20 horsepower and compressed its air to between 30 and 40 atmospheres. On 17 February 1897 Moritz Schröter, professor in Munich, tested it. In the best run at full load it gave 17.8 horsepower and burned 238 grams of petroleum for each horsepower and hour. That is 26.2 per cent of the heat in the fuel, about twice what the best steam engines gave. On 16 June Diesel presented the engine to the German engineers in Kassel. The gas no longer burned at one temperature, as Carnot's plan asks, but the high compression had stayed.",
+        "He became rich and famous at once, and fell ill. The engine was not yet ready for customers. Years passed before it was reliable, while Diesel fought patent cases and attacks on his claim to the invention. After a nervous breakdown he sold his rights, and later lost much of the money in bad investments. In 1903 he published Solidarismus, a plan for an economy of workers' cooperatives, and hardly anyone took notice. When the patents ran out in 1908 he went back to the workshop, and built a small engine and one for lorries. In 1912 the Danish cargo ship Selandia went to sea with diesel engines.",
+        "In 1912 he was celebrated on a tour of the United States, but his fortune was gone. On the evening of 29 September 1913 he boarded a steamer in Antwerp for Harwich, on his way to London, and talked with his companions about the future of the engine. In the morning he was not on board. Days later a Dutch pilot boat came upon a body in the sea and did not keep it; his son recognised the things taken from the clothes. His son Eugen, who wrote his biography, had no doubt that he had jumped. Stories of a plot have been told ever since, but nobody saw what happened. He was 55."
+      ],
+      "contributions": [
+        "Invented an engine that compresses pure air until it is hot enough to light the fuel (patent of 1892, granted 1893)",
+        "Set out in a book, with calculations and drawings, how far an engine could follow Carnot's ideal cycle (1893)",
+        "Developed the working engine at the Maschinenfabrik Augsburg (1893–1897)",
+        "Reached an efficiency of 26.2 per cent in Schröter's test, about twice that of the best steam engines (17 February 1897)",
+        "Built a small diesel engine and one of the first for lorries, after his patents had expired (from 1908)"
+      ],
+      "majorWorks": [
+        {
+          "title": "Arbeitsverfahren und Ausführungsart für Verbrennungskraftmaschinen, German patent No. 67 207",
+          "year": "1893",
+          "description": "Working method and design for combustion engines: the patent, valid from 28 February 1892."
+        },
+        {
+          "title": "Theorie und Konstruktion eines rationellen Wärmemotors zum Ersatz der Dampfmaschinen und der heute bekannten Verbrennungsmotoren",
+          "year": "1893",
+          "description": "Theory and construction of a rational heat engine to replace the steam engines and the combustion engines known today. Published by Julius Springer, Berlin."
+        },
+        {
+          "title": "Third test engine, Augsburg",
+          "year": "1897",
+          "description": "20 horsepower, one cylinder; the engine that Schröter tested on 17 February 1897."
+        },
+        {
+          "title": "Diesel's Rational Heat Motor",
+          "year": "1897",
+          "description": "The English translation of his lecture in Kassel on 16 June, with Schröter's report on the tests."
+        },
+        {
+          "title": "Solidarismus: Natürliche wirtschaftliche Erlösung des Menschen",
+          "year": "1903",
+          "description": "Solidarism, the natural economic salvation of mankind: his plan for workers' cooperatives."
+        },
+        {
+          "title": "The Present Status of the Diesel Engine in Europe",
+          "year": "1912",
+          "description": "A lecture given in St Louis on 13 April and at Cornell University on 18 April."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "heat-engines-and-carnot"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "isothermal-and-adiabatic-processes"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "work-and-pv-diagrams"
+        }
+      ]
+    }
+  ]
+}

@@ -1,24 +1,44 @@
-// Thermodynamics · entropy-and-the-clausius-inequality — structure only: equations.
-// Wording lives in messages/<locale>/equations/<slug>.json.
+// Thermodynamics · entropy-and-the-clausius-inequality — (FIG.12) structure only: guides, equations, problems.
+// Wording lives in messages/<locale>/{scenes.json,equations,problems}.
 import type { Equation, Problem } from "../types";
 import type { FigureGuide } from "../figure-guides";
 import { R } from "./constants";
 
 const TOPIC = "entropy-and-the-clausius-inequality";
+const SOLVERS = `lib/problems/thermodynamics/${TOPIC}`;
+
+const P_EASY = `${TOPIC}-easy-heat-off-a-hot-stove`;
+const P_MEDIUM = `${TOPIC}-medium-taking-air-apart`;
+const P_HARD = `${TOPIC}-hard-expansion-against-a-fixed-pressure`;
+const P_CHALLENGE = `${TOPIC}-challenge-work-from-two-tanks`;
+const P_EXAM = `${TOPIC}-exam-where-a-power-station-loses-work`;
 
 export const equations: readonly Equation[] = [
   {
+    slug: "clausius-integral-reversible-cycle",
+    latex: "\\oint \\frac{\\delta Q_{\\text{rev}}}{T} = 0",
+    relatedTopicSlugs: [TOPIC, "the-second-law"],
+    kind: "law",
+    symbols: [
+      { key: "dQ_rev", tex: "\\delta Q_{\\text{rev}}", unit: "J" },
+      { key: "T", tex: "T", unit: "K" },
+    ],
+    forms: [],
+    relatedEquations: ["clausius-inequality", "clausius-entropy-definition", "carnot-efficiency"],
+    terms: ["entropy", "reversible-process", "state-function", "carnot-cycle"],
+  },
+  {
     slug: "clausius-entropy-definition",
-    latex: "dS = \\frac{dQ_{\\text{rev}}}{T}",
+    latex: "dS = \\frac{\\delta Q_{\\text{rev}}}{T}",
     relatedTopicSlugs: [TOPIC, "the-second-law", "the-third-law"],
     kind: "definition",
     symbols: [
       { key: "dS", tex: "dS", unit: "J/K" },
-      { key: "dQ_rev", tex: "dQ_{\\text{rev}}", unit: "J" },
+      { key: "dQ_rev", tex: "\\delta Q_{\\text{rev}}", unit: "J" },
       { key: "T", tex: "T", unit: "K" },
     ],
-    forms: [{ solvesFor: "dQ_rev", tex: "dQ_{\\text{rev}} = T\\,dS" }],
-    relatedEquations: ["clausius-inequality", "entropy-never-decreases", "boltzmann-entropy", "third-law-absolute-entropy"],
+    forms: [{ solvesFor: "dQ_rev", tex: "\\delta Q_{\\text{rev}} = T\\,dS" }],
+    relatedEquations: ["clausius-integral-reversible-cycle", "clausius-inequality", "entropy-never-decreases", "boltzmann-entropy", "third-law-absolute-entropy"],
     terms: ["entropy", "reversible-process", "state-function", "isentropic-process"],
   },
   {
@@ -43,23 +63,23 @@ export const equations: readonly Equation[] = [
   },
   {
     slug: "entropy-change-constant-volume-heating",
-    latex: "\\Delta S = n C_v \\ln\\frac{T_2}{T_1}",
+    latex: "\\Delta S = n C_V \\ln\\frac{T_2}{T_1}",
     relatedTopicSlugs: [TOPIC],
     kind: "derived",
     symbols: [
       { key: "DS", tex: "\\Delta S", unit: "J/K" },
       { key: "n", tex: "n", unit: "mol" },
-      { key: "C_v", tex: "C_v", unit: "J/(mol·K)" },
+      { key: "C_v", tex: "C_V", unit: "J/(mol·K)" },
       { key: "T1", tex: "T_1", unit: "K" },
       { key: "T2", tex: "T_2", unit: "K" },
     ],
     forms: [
-      { solvesFor: "T2", tex: "T_2 = T_1\\, e^{\\Delta S/(n C_v)}" },
-      { solvesFor: "T1", tex: "T_1 = T_2\\, e^{-\\Delta S/(n C_v)}" },
-      { solvesFor: "C_v", tex: "C_v = \\frac{\\Delta S}{n\\ln(T_2/T_1)}" },
-      { solvesFor: "n", tex: "n = \\frac{\\Delta S}{C_v\\ln(T_2/T_1)}" },
+      { solvesFor: "T2", tex: "T_2 = T_1\\, e^{\\Delta S/(n C_V)}" },
+      { solvesFor: "T1", tex: "T_1 = T_2\\, e^{-\\Delta S/(n C_V)}" },
+      { solvesFor: "C_v", tex: "C_V = \\frac{\\Delta S}{n\\ln(T_2/T_1)}" },
+      { solvesFor: "n", tex: "n = \\frac{\\Delta S}{C_V\\ln(T_2/T_1)}" },
     ],
-    relatedEquations: ["clausius-entropy-definition", "entropy-change-isothermal-ideal-gas", "mayers-relation"],
+    relatedEquations: ["entropy-change-constant-pressure-heating", "clausius-entropy-definition", "entropy-change-isothermal-ideal-gas", "mayers-relation"],
     terms: ["entropy", "isochoric-process", "molar-heat-capacity", "cv-cp"],
   },
   {
@@ -108,11 +128,278 @@ export const equations: readonly Equation[] = [
       { solvesFor: "T_c", tex: "T_c = \\left(\\frac{\\Delta S_{\\text{universe}}}{Q} + \\frac{1}{T_h}\\right)^{-1}" },
       { solvesFor: "T_h", tex: "T_h = \\left(\\frac{1}{T_c} - \\frac{\\Delta S_{\\text{universe}}}{Q}\\right)^{-1}" },
     ],
-    relatedEquations: ["entropy-never-decreases", "clausius-entropy-definition"],
+    relatedEquations: ["lost-work", "entropy-never-decreases", "clausius-entropy-definition"],
     terms: ["entropy", "heat-reservoir", "clausius-statement", "arrow-of-time"],
+  },
+  {
+    slug: "entropy-change-constant-pressure-heating",
+    latex: "\\Delta S = n C_P \\ln\\frac{T_2}{T_1}",
+    relatedTopicSlugs: [TOPIC],
+    kind: "derived",
+    symbols: [
+      { key: "DS", tex: "\\Delta S", unit: "J/K" },
+      { key: "n", tex: "n", unit: "mol" },
+      { key: "C_P", tex: "C_P", unit: "J/(mol·K)" },
+      { key: "T1", tex: "T_1", unit: "K" },
+      { key: "T2", tex: "T_2", unit: "K" },
+    ],
+    forms: [
+      { solvesFor: "T2", tex: "T_2 = T_1\\, e^{\\Delta S/(n C_P)}" },
+      { solvesFor: "T1", tex: "T_1 = T_2\\, e^{-\\Delta S/(n C_P)}" },
+      { solvesFor: "C_P", tex: "C_P = \\frac{\\Delta S}{n\\ln(T_2/T_1)}" },
+      { solvesFor: "n", tex: "n = \\frac{\\Delta S}{C_P\\ln(T_2/T_1)}" },
+    ],
+    relatedEquations: ["entropy-change-constant-volume-heating", "clausius-entropy-definition", "mayers-relation"],
+    terms: ["entropy", "isobaric-process", "molar-heat-capacity", "cv-cp"],
+  },
+  {
+    slug: "cycle-work-temperature-entropy",
+    latex: "W = \\oint T\\,dS",
+    relatedTopicSlugs: [TOPIC, "heat-engines-and-carnot"],
+    kind: "derived",
+    symbols: [
+      { key: "W", tex: "W", unit: "J" },
+      { key: "T", tex: "T", unit: "K" },
+      { key: "dS", tex: "dS", unit: "J/K" },
+    ],
+    forms: [],
+    relatedEquations: ["clausius-entropy-definition", "carnot-efficiency"],
+    terms: ["entropy", "carnot-cycle", "heat-engine", "isentropic-process"],
+  },
+  {
+    slug: "lost-work",
+    latex: "W_{\\text{lost}} = W_{\\text{max}} - W = T_c\\,\\Delta S_{\\text{total}}",
+    relatedTopicSlugs: [TOPIC, "heat-engines-and-carnot"],
+    kind: "derived",
+    symbols: [
+      { key: "W_lost", tex: "W_{\\text{lost}}", unit: "J" },
+      { key: "W_max", tex: "W_{\\text{max}}", unit: "J" },
+      { key: "W", tex: "W", unit: "J" },
+      { key: "T_c", tex: "T_c", unit: "K" },
+      { key: "DS_total", tex: "\\Delta S_{\\text{total}}", unit: "J/K" },
+    ],
+    forms: [
+      { solvesFor: "W", tex: "W = W_{\\text{max}} - T_c\\,\\Delta S_{\\text{total}}" },
+      { solvesFor: "W_max", tex: "W_{\\text{max}} = W + T_c\\,\\Delta S_{\\text{total}}" },
+      { solvesFor: "T_c", tex: "T_c = \\frac{W_{\\text{lost}}}{\\Delta S_{\\text{total}}}" },
+      { solvesFor: "DS_total", tex: "\\Delta S_{\\text{total}} = \\frac{W_{\\text{lost}}}{T_c}" },
+    ],
+    relatedEquations: ["entropy-never-decreases", "entropy-of-heat-flow", "carnot-efficiency"],
+    terms: ["entropy", "irreversible-process", "heat-engine", "carnot-efficiency"],
   },
 ];
 
-export const problems: readonly Problem[] = [];
+export const problems: readonly Problem[] = [
+  {
+    id: P_EASY,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["the-second-law"],
+    difficulty: "easy",
+    equationSlugs: ["clausius-entropy-definition", "entropy-of-heat-flow", "entropy-never-decreases"],
+    inputs: {
+      Q: { value: 5000, units: "J" },
+      T_h: { value: 500, units: "K" },
+      T_c: { value: 293, units: "K" },
+    },
+    steps: [
+      { id: "DS_h", varName: "ΔS of the plate", canonicalExpr: "-Q / T_h", units: "J/K",
+        inputDomain: { Q: [1000, 9000], T_h: [400, 700] }, toleranceRel: 1e-6 },
+      { id: "DS_c", varName: "ΔS of the room", canonicalExpr: "Q / T_c", units: "J/K",
+        inputDomain: { Q: [1000, 9000], T_c: [270, 310] }, toleranceRel: 1e-6 },
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "b" } },
+      { id: "DS", varName: "ΔS in total", canonicalExpr: "Q / T_c - Q / T_h", units: "J/K",
+        inputDomain: { Q: [1000, 9000], T_h: [400, 700], T_c: [270, 310] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "DS",
+    solverPath: `${SOLVERS}/${P_EASY}.ts`,
+  },
+  {
+    id: P_MEDIUM,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["boltzmanns-entropy-formula"],
+    difficulty: "medium",
+    equationSlugs: ["entropy-of-mixing", "entropy-never-decreases"],
+    inputs: {
+      n: { value: 1, units: "mol" },
+      x: { value: 0.79, units: "" },
+      T: { value: 300, units: "K" },
+      R: { value: 8.314, units: "J/(mol·K)" },
+    },
+    steps: [
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "d" } },
+      { id: "DS_mix", varName: "ΔS_mix", canonicalExpr: "-n * R * (x * log(x) + (1 - x) * log(1 - x))", units: "J/K",
+        inputDomain: { n: [0.5, 3], R: [8, 8.6], x: [0.6, 0.9] }, toleranceRel: 1e-6 },
+      { id: "W_min", varName: "W_min", canonicalExpr: "-n * R * T * (x * log(x) + (1 - x) * log(1 - x))", units: "J",
+        inputDomain: { n: [0.5, 3], R: [8, 8.6], x: [0.6, 0.9], T: [250, 350] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "W_min",
+    solverPath: `${SOLVERS}/${P_MEDIUM}.ts`,
+  },
+  {
+    id: P_HARD,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["work-and-pv-diagrams", "isothermal-and-adiabatic-processes"],
+    difficulty: "hard",
+    equationSlugs: ["entropy-change-isothermal-ideal-gas", "entropy-never-decreases", "lost-work"],
+    inputs: {
+      n: { value: 1, units: "mol" },
+      T: { value: 300, units: "K" },
+      V_1: { value: 10, units: "L" },
+      V_2: { value: 25, units: "L" },
+      R: { value: 8.314, units: "J/(mol·K)" },
+    },
+    steps: [
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "a" } },
+      { id: "DS_gas", varName: "ΔS of the gas", canonicalExpr: "n * R * log(V_2 / V_1)", units: "J/K",
+        inputDomain: { n: [0.5, 3], R: [8, 8.6], V_1: [5, 15], V_2: [20, 40] }, toleranceRel: 1e-6 },
+      { id: "DS_bath", varName: "ΔS of the bath", canonicalExpr: "-n * R * (1 - V_1 / V_2)", units: "J/K",
+        inputDomain: { n: [0.5, 3], R: [8, 8.6], V_1: [5, 15], V_2: [20, 40] }, toleranceRel: 1e-6 },
+      { id: "W_lost", varName: "W_lost", canonicalExpr: "n * R * T * (log(V_2 / V_1) - 1 + V_1 / V_2)", units: "J",
+        inputDomain: { n: [0.5, 3], R: [8, 8.6], T: [250, 400], V_1: [5, 15], V_2: [20, 40] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "W_lost",
+    solverPath: `${SOLVERS}/${P_HARD}.ts`,
+  },
+  {
+    id: P_CHALLENGE,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["heat-engines-and-carnot"],
+    difficulty: "challenge",
+    equationSlugs: ["entropy-never-decreases", "clausius-entropy-definition", "entropy-change-constant-pressure-heating"],
+    inputs: {
+      m: { value: 10, units: "kg" },
+      c: { value: 4186, units: "J/(kg·K)" },
+      T_1: { value: 353, units: "K" },
+      T_2: { value: 293, units: "K" },
+    },
+    steps: [
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "c" } },
+      { id: "T_f", varName: "T_f", canonicalExpr: "sqrt(T_1 * T_2)", units: "K",
+        inputDomain: { T_1: [330, 370], T_2: [275, 310] }, toleranceRel: 1e-6 },
+      { id: "W", varName: "W_max", canonicalExpr: "m * c * (T_1 + T_2 - 2 * sqrt(T_1 * T_2)) / 1000", units: "kJ",
+        inputDomain: { m: [5, 20], c: [4000, 4300], T_1: [330, 370], T_2: [275, 310] }, toleranceRel: 1e-6 },
+      { id: "DS", varName: "ΔS on mixing", canonicalExpr: "2 * m * c * log((T_1 + T_2) / (2 * sqrt(T_1 * T_2)))", units: "J/K",
+        inputDomain: { m: [5, 20], c: [4000, 4300], T_1: [330, 370], T_2: [275, 310] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "DS",
+    solverPath: `${SOLVERS}/${P_CHALLENGE}.ts`,
+  },
+  {
+    id: P_EXAM,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["heat-engines-and-carnot"],
+    difficulty: "exam",
+    equationSlugs: ["lost-work", "entropy-never-decreases", "carnot-efficiency"],
+    inputs: {
+      Q_h: { value: 1000, units: "MJ" },
+      T_h: { value: 810, units: "K" },
+      T_c: { value: 300, units: "K" },
+      eta: { value: 0.4, units: "" },
+    },
+    steps: [
+      { id: "W", varName: "W", canonicalExpr: "eta * Q_h", units: "MJ",
+        inputDomain: { Q_h: [500, 2000], eta: [0.2, 0.5] }, toleranceRel: 1e-6 },
+      { id: "DS", varName: "ΔS in total", canonicalExpr: "Q_h * (1 - eta) / T_c - Q_h / T_h", units: "MJ/K",
+        inputDomain: { Q_h: [500, 2000], eta: [0.2, 0.5], T_h: [750, 900], T_c: [280, 310] }, toleranceRel: 1e-6 },
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "d" } },
+      { id: "W_lost", varName: "W_lost", canonicalExpr: "Q_h * (1 - eta) - T_c * Q_h / T_h", units: "MJ",
+        inputDomain: { Q_h: [500, 2000], eta: [0.2, 0.5], T_h: [750, 900], T_c: [280, 310] }, toleranceRel: 1e-6 },
+      { id: "share", varName: "W/W_max", canonicalExpr: "eta / (1 - T_c / T_h)", units: "",
+        inputDomain: { eta: [0.2, 0.5], T_h: [750, 900], T_c: [280, 310] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "share",
+    solverPath: `${SOLVERS}/${P_EXAM}.ts`,
+  },
+];
 
-export const guides: Readonly<Record<string, FigureGuide>> = {};
+export const guides: Readonly<Record<string, FigureGuide>> = {
+  EntropyTwoPathsScene: {
+    namespace: "entropyTwoPaths",
+    prose: { before: 0, after: 1 },
+    readouts: [
+      { key: "gas", color: "var(--color-cyan)" },
+      { key: "surroundings", color: "var(--color-blue)" },
+      { key: "total", color: "var(--color-amber)" },
+      { key: "work" },
+    ],
+    controls: [{ key: "ratio" }, { key: "run" }],
+    formulas: [
+      { key: "gas", tex: "\\Delta S = nR\\ln\\dfrac{V_2}{V_1}" },
+      { key: "bath", tex: "\\Delta S_{\\text{bath}} = -\\dfrac{Q}{T}" },
+    ],
+    trySteps: 4,
+    terms: ["free-expansion", "entropy", "reversible-process", "state-function"],
+    physicists: ["rudolf-clausius", "james-prescott-joule"],
+    equations: ["entropy-change-isothermal-ideal-gas", "clausius-entropy-definition", "entropy-never-decreases"],
+    problems: [P_HARD],
+  },
+  TsDiagramReduxScene: {
+    namespace: "tsCycles",
+    prose: { before: 0, after: 1 },
+    readouts: [
+      { key: "heatIn" },
+      { key: "heatOut", color: "var(--color-blue)" },
+      { key: "work", color: "var(--color-amber)" },
+      { key: "efficiency" },
+      { key: "limit" },
+    ],
+    controls: [{ key: "cycle" }, { key: "tHot" }, { key: "tCold" }, { key: "span" }],
+    formulas: [
+      { key: "area", tex: "W = \\oint T\\,dS" },
+      { key: "capacity", tex: "T = T_1\\,e^{(S-S_1)/(nC)}" },
+    ],
+    trySteps: 4,
+    terms: ["isentropic-process", "carnot-cycle", "entropy", "heat-engine"],
+    physicists: ["sadi-carnot", "nikolaus-otto", "rudolf-diesel"],
+    equations: ["cycle-work-temperature-entropy", "carnot-efficiency", "entropy-change-constant-volume-heating", "entropy-change-constant-pressure-heating"],
+    problems: [],
+  },
+  EntropyMixingScene: {
+    namespace: "entropyMixing",
+    prose: { before: 0, after: 1 },
+    readouts: [
+      { key: "aFirst", color: "var(--color-red)" },
+      { key: "bFirst", color: "var(--color-cyan)" },
+      { key: "gained", color: "var(--color-amber)" },
+      { key: "limit", color: "var(--color-mint)" },
+      { key: "heat" },
+    ],
+    controls: [{ key: "gases" }, { key: "share" }, { key: "run" }],
+    formulas: [
+      { key: "limit", tex: "\\Delta S_{\\text{mix}} = -R\\,(n_A\\ln x_A + n_B\\ln x_B)" },
+      { key: "fraction", tex: "\\dfrac{\\Delta S}{nR} = -f\\ln f - (1-f)\\ln(1-f)" },
+    ],
+    trySteps: 4,
+    terms: ["entropy-of-mixing", "entropy", "free-expansion"],
+    physicists: ["ludwig-boltzmann"],
+    equations: ["entropy-of-mixing", "entropy-change-isothermal-ideal-gas"],
+    problems: [P_MEDIUM],
+  },
+  ReversibleVsIrreversibleDsScene: {
+    namespace: "lostWork",
+    prose: { before: 0, after: 1 },
+    readouts: [
+      { key: "total", color: "var(--color-amber)" },
+      { key: "lost" },
+      { key: "work", color: "var(--color-mint)" },
+      { key: "rejected" },
+      { key: "engineTotal", color: "var(--color-amber)" },
+      { key: "engineLost" },
+    ],
+    controls: [{ key: "tHot" }, { key: "tCold" }, { key: "share" }],
+    formulas: [
+      { key: "direct", tex: "\\Delta S = Q\\left(\\dfrac{1}{T_c} - \\dfrac{1}{T_h}\\right)" },
+      { key: "lost", tex: "W_{\\text{lost}} = T_c\\,\\Delta S_{\\text{total}}" },
+    ],
+    trySteps: 4,
+    terms: ["irreversible-process", "carnot-efficiency", "heat-engine", "entropy"],
+    physicists: ["rudolf-clausius", "lord-kelvin"],
+    equations: ["lost-work", "entropy-of-heat-flow", "entropy-never-decreases"],
+    problems: [P_EASY, P_EXAM],
+  },
+};

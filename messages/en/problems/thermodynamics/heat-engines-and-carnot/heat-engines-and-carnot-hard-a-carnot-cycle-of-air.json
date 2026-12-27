@@ -1,0 +1,67 @@
+{
+  "statement": "Half a mole of air, treated as an ideal gas with γ = 1.4, is taken round a Carnot cycle between 500 K and 300 K. On the hot isotherm it expands from 2.00 L to 5.00 L. Find the heat it takes in, the volumes at the two ends of the cold isotherm, the heat it gives out, and the net work. Use R = 8.314 J/(mol·K).",
+  "steps": {
+    "approach": {
+      "prompt": "What links the volumes on the cold isotherm to those on the hot one?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "On each adiabat TV^(γ−1) is constant, so both hot volumes are multiplied by the same factor."
+        },
+        {
+          "id": "b",
+          "text": "The pressures at the two ends of each adiabat are equal.",
+          "why": "Pressure falls steeply along an adiabatic expansion. What stays constant is PV^γ, or TV^(γ−1)."
+        },
+        {
+          "id": "c",
+          "text": "The product PV is the same at all four corners.",
+          "why": "PV = nRT, so it is the same only at corners with the same temperature."
+        },
+        {
+          "id": "d",
+          "text": "The volume grows in proportion to 1/T, so by the factor 500/300.",
+          "why": "For γ = 1.4 the factor is (500/300)^2.5. The power 1/(γ − 1) has been left out."
+        }
+      ]
+    },
+    "Qh": {
+      "prompt": "Find the heat taken in on the hot isotherm.",
+      "hint": "Qh = nRTh ln(V2/V1).",
+      "commonMistakes": [
+        "used the logarithm to base 10",
+        "used the change of volume instead of the ratio"
+      ]
+    },
+    "V3": {
+      "prompt": "Find the volume at the end of the adiabatic expansion, in litres.",
+      "hint": "V3 = V2 (Th/Tc)^(1/(γ−1)).",
+      "commonMistakes": [
+        "used the power γ − 1 instead of 1/(γ − 1)"
+      ]
+    },
+    "V4": {
+      "prompt": "Find the volume at which the cold compression has to stop, in litres.",
+      "hint": "The same factor, applied to V1.",
+      "commonMistakes": [
+        "went on compressing to 5.00 L"
+      ]
+    },
+    "Qc": {
+      "prompt": "Find the heat given out on the cold isotherm.",
+      "hint": "nRTc ln(V3/V4), and V3/V4 = V2/V1.",
+      "commonMistakes": [
+        "used Th again"
+      ]
+    },
+    "W_net": {
+      "prompt": "Find the net work of the cycle.",
+      "hint": "Heat in minus heat out.",
+      "commonMistakes": [
+        "added the work of the adiabatic expansion, which the adiabatic compression takes back"
+      ]
+    }
+  },
+  "finalAnswerProse": "The air takes in 1.90 kJ and gives out 1.14 kJ. The cold isotherm runs from 17.9 L to 7.17 L, and the net work is 762 J per cycle.",
+  "walkthrough": "On the hot isotherm the internal energy does not change, so Qh = nRTh ln(V2/V1) = 0.500 × 8.314 × 500 × ln 2.5 = 1905 J.\n\nOn both adiabats TV^(γ−1) is constant. The volume grows by (500/300)^(1/0.4) = 3.586. So V3 = 5.00 × 3.586 = 17.9 L and V4 = 2.00 × 3.586 = 7.17 L. Their ratio is 2.5 again.\n\nOn the cold isotherm the same logarithm appears with Tc: Qc = 0.500 × 8.314 × 300 × ln 2.5 = 1143 J.\n\nThe net work is 1905 − 1143 = 762 J, or 40 % of the heat, which is 1 − 300/500.\n\nThe adiabats each involve about 2.08 kJ of work, more than the whole net result. One gives it and the other takes it back. That is one reason why nobody builds this engine: small losses in the two large works would eat up the small difference."
+}

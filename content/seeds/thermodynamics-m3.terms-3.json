@@ -1,0 +1,114 @@
+{
+  "glossary": [
+    {
+      "slug": "clausius-statement",
+      "title": "Clausius statement",
+      "subtitle": "Heat cannot pass from a colder body to a warmer one if nothing else changes. One of the two classic forms of the second law.",
+      "definition": [
+        "The Clausius statement is a form of the second law of thermodynamics: heat cannot pass from a colder body to a warmer one if nothing else changes. No machine can have the uphill transfer of heat as its only result.",
+        "A refrigerator does not break it. It moves heat from cold to warm, but a motor runs meanwhile, and the work arrives in the kitchen as extra heat. To lift 1000 J from −18 °C to 25 °C takes at least 169 J of work. The least work is Q(T_h − T_c)/T_c, so it shrinks with the difference of temperature and is zero only when there is none.",
+        "The statement means the same as the Kelvin–Planck statement, that no engine working in a cycle can turn the heat of a single source wholly into work. A machine that broke either rule could be joined to an ordinary engine or refrigerator to break the other."
+      ],
+      "history": "Rudolf Clausius used the idea in a paper read in Berlin on 18 February 1850, to rebuild Sadi Carnot's theory of engines. In 1851 William Thomson restated it and showed that it and his own axiom follow from each other. The well-known sentence is of 1854: heat can never pass from a colder to a warmer body without some other change, connected therewith, occurring at the same time.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "rudolf-clausius"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-second-law"
+        }
+      ]
+    },
+    {
+      "slug": "kelvin-planck-statement",
+      "title": "Kelvin–Planck statement",
+      "subtitle": "No engine working in a cycle can turn heat from a single source wholly into work. Some must go to something colder.",
+      "definition": [
+        "The Kelvin–Planck statement is a form of the second law of thermodynamics: no engine working in a cycle can take heat from a single source and turn all of it into work with no other effect. Some of the heat must always be passed on to something colder.",
+        "The words \"in a cycle\" matter. A gas that expands at a steady temperature turns all the heat it receives into work, once. To go on it has to be compressed again, and at the same temperature that takes back all the work. Between 600 K and 300 K at least half of the heat has to be given up, and in general at least the share T_c/T_h.",
+        "An engine that broke the rule would conserve energy. A ship could sail by cooling the sea. Such a machine is called perpetual motion of the second kind. The statement means the same as the Clausius statement, that heat does not climb from cold to hot by itself."
+      ],
+      "history": "William Thomson, later Lord Kelvin, took a rule of this kind as his axiom in 1851: no lifeless machine can get work out of matter by cooling it below the temperature of its coldest surroundings. Max Planck gave the form used today in his textbook of 1897, as an engine that cannot be built because it would do nothing but raise a weight and cool a reservoir.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "lord-kelvin",
+        "max-planck"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-second-law"
+        }
+      ]
+    },
+    {
+      "slug": "perpetual-motion",
+      "title": "Perpetual motion",
+      "subtitle": "A machine that would run for ever and do work without a supply. The first and second laws of thermodynamics rule it out.",
+      "definition": [
+        "A perpetual motion machine is a device that would keep running and doing work for ever without using anything up. None has ever worked. Motion that never ends is allowed, as with a planet on its orbit; what is impossible is to draw work from it for ever, or to beat friction without a supply.",
+        "A machine of the first kind would make energy from nothing, which the first law of thermodynamics forbids. The classic example is a wheel with weights that swing outwards on the side going down. The weights there pull harder, but there are more of them on the side going up, and over a full turn the wheel gains nothing.",
+        "A machine of the second kind would take heat from the air or the sea and turn all of it into work. Its energy adds up, but the second law forbids it: an engine must pass part of its heat to something colder. Clocks and bells that seem to run for ever have a hidden supply, such as a battery or changes in air pressure."
+      ],
+      "history": "Bhāskara II described a self-turning wheel in India about 1150. In 1717 the wheel of Johann Bessler, called Orffyreus, turned for weeks in a sealed room near Kassel; his maid later said that people had turned it from the next room. The Academy of Sciences in Paris stopped accepting proposals in 1775. The name \"second kind\" is in Max Planck's textbook of 1897, after a proposal by Wilhelm Ostwald.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "lord-kelvin"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-second-law"
+        }
+      ]
+    },
+    {
+      "slug": "clausius-inequality",
+      "title": "Clausius inequality",
+      "subtitle": "Heat divided by the temperature of its source, added up over a cycle, is never above zero: ∮ δQ/T ≤ 0.",
+      "definition": [
+        "The Clausius inequality is a test for every machine that runs in a cycle. Divide each portion of heat it receives by the temperature of the body it comes from, count heat given off as negative, and add up over the cycle. The sum is never above zero: ∮ δQ/T ≤ 0. It is zero for a reversible cycle.",
+        "An engine that takes 1000 J at 600 K and gives off 500 J at 300 K scores zero and is the best possible. If it gives off 636 J the sum is −0.45 J/K. If it gave off only 400 J the sum would be positive, and no such engine can exist. T is the temperature of the reservoir at the boundary, not of the substance inside the machine.",
+        "The sum with its sign reversed is the entropy the machine leaves behind in its surroundings. Times the temperature of the cold side it is the work lost. Because the sum is zero for every reversible cycle, heat over temperature along a reversible path depends only on its two ends, and that defines the entropy."
+      ],
+      "history": "Rudolf Clausius and William Thomson found independently in 1854 that the sum is zero for reversible cycles, and Clausius added that for others it has a definite sign. He printed the relation as an integral in 1862 and named the quantity behind it entropy in 1865. His sign was the opposite of today's.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "rudolf-clausius"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-second-law"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "entropy-and-the-clausius-inequality"
+        }
+      ]
+    },
+    {
+      "slug": "entropy-of-mixing",
+      "title": "Entropy of mixing",
+      "subtitle": "The entropy gained when different substances spread into one another, with no heat flowing: 11.5 J/K for a mole each of two gases.",
+      "definition": [
+        "The entropy of mixing is the entropy gained when different substances spread into one another. A mole each of two different ideal gases at the same temperature and pressure gains 11.5 J/K when the wall between them is removed. No heat enters, no work is done and the temperature stays the same.",
+        "Each gas simply expands into the whole volume, so its molecules can be in more places. For amounts n_A and n_B that make up the shares x_A and x_B of the mixture, ΔS = −R(n_A ln x_A + n_B ln x_B). Which gases they are does not matter, as long as they differ. With the same gas on both sides nothing is gained, which is known as the Gibbs paradox.",
+        "To separate an ideal mixture again takes at least the work TΔS. Shared among the molecules of a rare substance this becomes large, which is one reason why it costs more to take carbon dioxide from open air than from a chimney."
+      ],
+      "history": "Lord Rayleigh showed in 1875 that two gases that mix freely throw away work they could have done. Josiah Willard Gibbs gave the entropy in 1876, noted that identical gases gain none, and concluded that a fall of entropy is not impossible but improbable. Ludwig Boltzmann used that sentence as the motto of the second volume of his lectures on gas theory.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "ludwig-boltzmann"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "entropy-and-the-clausius-inequality"
+        }
+      ]
+    }
+  ]
+}

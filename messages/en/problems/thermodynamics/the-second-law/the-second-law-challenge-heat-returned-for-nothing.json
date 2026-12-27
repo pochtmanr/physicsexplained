@@ -1,0 +1,59 @@
+{
+  "statement": "A real engine takes 1200 J of heat per cycle from a reservoir at 600 K and turns 35% of it into work. The rest goes to a cold reservoir. Suppose a device existed that carried heat from cold to hot without any work, and let it return exactly the engine's waste heat to the hot reservoir. Find the work, the waste heat, the net heat the hot reservoir gains, and the total change of entropy in one cycle.",
+  "steps": {
+    "approach": {
+      "prompt": "The engine is not a perfect one. Does the argument that the pair breaks the Kelvin–Planck statement still hold?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes: any engine that gives work and waste heat will do."
+        },
+        {
+          "id": "b",
+          "text": "No: only a reversible engine can be used in the proof.",
+          "why": "Reversible engines are needed for Carnot's theorem. Here it is enough that the device returns whatever heat the engine rejects."
+        },
+        {
+          "id": "c",
+          "text": "No: the engine must be at least 50% efficient.",
+          "why": "The efficiency only sets how much work comes out. Any amount above zero, from a single reservoir, breaks the statement."
+        },
+        {
+          "id": "d",
+          "text": "Yes, but only if the device moves more heat than the engine rejects.",
+          "why": "It has to move exactly as much, so that the cold reservoir ends as it began."
+        }
+      ]
+    },
+    "W": {
+      "prompt": "Find the work the engine delivers in one cycle, in joules.",
+      "hint": "W = η·Q_h.",
+      "commonMistakes": [
+        "used 65% instead of 35%"
+      ]
+    },
+    "Qc": {
+      "prompt": "Find the heat the engine gives to the cold reservoir, in joules.",
+      "hint": "The first law for a cycle: Q_c = Q_h − W.",
+      "commonMistakes": [
+        "used the Carnot ratio, which holds only for a reversible engine"
+      ]
+    },
+    "net": {
+      "prompt": "Find the net heat the hot reservoir gains from both machines, in joules, with a minus sign for a loss.",
+      "hint": "It gives Q_h to the engine and gets Q_c back from the device.",
+      "commonMistakes": [
+        "left out the minus sign"
+      ]
+    },
+    "dS": {
+      "prompt": "Find the total change of entropy in one cycle, in J/K.",
+      "hint": "The cold reservoir and both machines end as they began, so only the hot reservoir counts: its net heat divided by its temperature.",
+      "commonMistakes": [
+        "counted the cold reservoir, whose net heat is zero"
+      ]
+    }
+  },
+  "finalAnswerProse": "The engine delivers 420 J and rejects 780 J. The hot reservoir loses 420 J net, all of it turned into work, and the total entropy falls by 0.70 J/K.",
+  "walkthrough": "The work is 0.35 × 1200 = 420 J, and the waste heat is 1200 − 420 = 780 J.\n\nThe device returns the 780 J, so the cold reservoir is unchanged. The hot reservoir gives 1200 J and gets 780 J back: a net change of −420 J. The pair has taken 420 J from one reservoir and turned all of it into work, which the Kelvin–Planck statement forbids.\n\nThe entropy account shows the same fault. Only the hot reservoir has changed, by −420/600 = −0.70 J/K. A total that falls marks a process that cannot happen."
+}

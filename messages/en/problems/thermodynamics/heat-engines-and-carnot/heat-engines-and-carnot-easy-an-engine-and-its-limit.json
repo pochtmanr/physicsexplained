@@ -1,0 +1,53 @@
+{
+  "statement": "In each cycle an engine takes 2400 J of heat from a reservoir at 500 K and gives 1560 J to one at 300 K. Find the work per cycle, the efficiency, and the highest efficiency possible between these two temperatures.",
+  "steps": {
+    "approach": {
+      "prompt": "What fixes the work done in one full cycle?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The two temperatures alone.",
+          "why": "They fix the most the engine could do. What it really does follows from the heats it exchanges."
+        },
+        {
+          "id": "b",
+          "text": "The difference between the heat taken in and the heat given out."
+        },
+        {
+          "id": "c",
+          "text": "The sum of the two heats.",
+          "why": "Heat given to the cold reservoir has left the engine and is not available as work."
+        },
+        {
+          "id": "d",
+          "text": "The change of internal energy of the gas over the cycle.",
+          "why": "That change is zero: the gas is back in its first state."
+        }
+      ]
+    },
+    "W": {
+      "prompt": "Find the work done in one cycle.",
+      "hint": "W = Qh − Qc.",
+      "commonMistakes": [
+        "added the two heats, getting 3960 J"
+      ]
+    },
+    "eta": {
+      "prompt": "Find the efficiency, in per cent.",
+      "hint": "Divide the work by the heat taken in.",
+      "commonMistakes": [
+        "divided by the heat given out, getting 54 %"
+      ]
+    },
+    "eta_max": {
+      "prompt": "Find the Carnot limit, in per cent.",
+      "hint": "1 − Tc/Th, with both temperatures in kelvin.",
+      "commonMistakes": [
+        "divided the hot temperature by the cold one",
+        "gave Tc/Th = 60 %, which is the smallest share that must be rejected"
+      ]
+    }
+  },
+  "finalAnswerProse": "The engine does 840 J of work per cycle, with an efficiency of 35.0 %. The limit between 500 K and 300 K is 40.0 %.",
+  "walkthrough": "Over a full cycle the internal energy of the gas does not change, so the work is the difference of the heats: W = 2400 − 1560 = 840 J.\n\nThe efficiency is the share of the heat taken in that became work: 840 / 2400 = 0.350.\n\nThe limit depends only on the temperatures: 1 − 300/500 = 0.400. The engine stays below it, as it must.\n\nA reversible engine would have rejected 2400 × 300/500 = 1440 J. This one rejects 120 J more, and those 120 J are the work it fails to do."
+}

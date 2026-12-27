@@ -1953,6 +1953,18 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ChooseBoundaryScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/choose-boundary-scene").then((m) => ({ default: m.ChooseBoundaryScene })),
   ),
+  LoadLiftingEngineScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/load-lifting-engine-scene").then((m) => ({ default: m.LoadLiftingEngineScene })),
+  ),
+  ThreeFillingsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/three-fillings-scene").then((m) => ({ default: m.ThreeFillingsScene })),
+  ),
+  EfficiencyChainScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/efficiency-chain-scene").then((m) => ({ default: m.EfficiencyChainScene })),
+  ),
+  CarnotLimitCurveScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/carnot-limit-curve-scene").then((m) => ({ default: m.CarnotLimitCurveScene })),
+  ),
   EnthalpyLevelsScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/enthalpy-levels-scene").then((m) => ({ default: m.EnthalpyLevelsScene })),
   ),
@@ -2026,6 +2038,18 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   TwoRoutesSameEnergyScene: lazyScene(() =>
     import("@/components/physics/internal-energy-and-the-first-law/two-routes-same-energy-scene").then((m) => ({ default: m.TwoRoutesSameEnergyScene })),
   ),
+  FourStrokeScene: lazyScene(() =>
+    import("@/components/physics/engine-cycles/four-stroke-scene").then((m) => ({ default: m.FourStrokeScene })),
+  ),
+  EngineCyclesScene: lazyScene(() =>
+    import("@/components/physics/engine-cycles/engine-cycles-scene").then((m) => ({ default: m.EngineCyclesScene })),
+  ),
+  RankineCycleScene: lazyScene(() =>
+    import("@/components/physics/engine-cycles/rankine-cycle-scene").then((m) => ({ default: m.RankineCycleScene })),
+  ),
+  CombinedCycleScene: lazyScene(() =>
+    import("@/components/physics/engine-cycles/combined-cycle-scene").then((m) => ({ default: m.CombinedCycleScene })),
+  ),
   IsothermalVsAdiabaticScene: lazyScene(() =>
     import("@/components/physics/isothermal-and-adiabatic-processes/isothermal-vs-adiabatic-scene").then((m) => ({ default: m.IsothermalVsAdiabaticScene })),
   ),
@@ -2049,17 +2073,23 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   CarnotCycleScene: lazyScene(() =>
     import("@/components/physics/heat-engines-and-carnot/carnot-cycle-scene").then((m) => ({ default: m.CarnotCycleScene })),
   ),
+  CarnotTheoremScene: lazyScene(() =>
+    import("@/components/physics/heat-engines-and-carnot/carnot-theorem-scene").then((m) => ({ default: m.CarnotTheoremScene })),
+  ),
   EngineEfficiencyBarsScene: lazyScene(() =>
     import("@/components/physics/heat-engines-and-carnot/engine-efficiency-bars-scene").then((m) => ({ default: m.EngineEfficiencyBarsScene })),
-  ),
-  TsDiagramScene: lazyScene(() =>
-    import("@/components/physics/heat-engines-and-carnot/ts-diagram-scene").then((m) => ({ default: m.TsDiagramScene })),
   ),
   ClausiusVsKelvinScene: lazyScene(() =>
     import("@/components/physics/the-second-law/clausius-vs-kelvin-scene").then((m) => ({ default: m.ClausiusVsKelvinScene })),
   ),
+  EnergyAllowsEntropyForbidsScene: lazyScene(() =>
+    import("@/components/physics/the-second-law/energy-allows-entropy-forbids-scene").then((m) => ({ default: m.EnergyAllowsEntropyForbidsScene })),
+  ),
   PerpetualMotionScene: lazyScene(() =>
     import("@/components/physics/the-second-law/perpetual-motion-scene").then((m) => ({ default: m.PerpetualMotionScene })),
+  ),
+  EntropyTwoPathsScene: lazyScene(() =>
+    import("@/components/physics/entropy-and-the-clausius-inequality/entropy-two-paths-scene").then((m) => ({ default: m.EntropyTwoPathsScene })),
   ),
   EntropyMixingScene: lazyScene(() =>
     import("@/components/physics/entropy-and-the-clausius-inequality/entropy-mixing-scene").then((m) => ({ default: m.EntropyMixingScene })),
@@ -2815,6 +2845,38 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   RoundTripCostScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/round-trip-cost-scene").then((m) => ({ default: m.RoundTripCostScene })),
+  ),
+  // Thermodynamics dictionary, wave 3 set 3
+  UphillHeatScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/uphill-heat-scene").then((m) => ({ default: m.UphillHeatScene })),
+  ),
+  ReturnStrokeScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/return-stroke-scene").then((m) => ({ default: m.ReturnStrokeScene })),
+  ),
+  OverbalancedWheelScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/overbalanced-wheel-scene").then((m) => ({ default: m.OverbalancedWheelScene })),
+  ),
+  ClausiusSumScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/clausius-sum-scene").then((m) => ({ default: m.ClausiusSumScene })),
+  ),
+  UnmixingCostScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/unmixing-cost-scene").then((m) => ({ default: m.UnmixingCostScene })),
+  ),
+  // Thermodynamics dictionary, wave 3 set 2
+  RubbingPistonScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/rubbing-piston-scene").then((m) => ({ default: m.RubbingPistonScene })),
+  ),
+  IsentropicEfficiencyScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/isentropic-efficiency-scene").then((m) => ({ default: m.IsentropicEfficiencyScene })),
+  ),
+  DieselCycleScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/diesel-cycle-scene").then((m) => ({ default: m.DieselCycleScene })),
+  ),
+  CompressionIgnitionScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/compression-ignition-scene").then((m) => ({ default: m.CompressionIgnitionScene })),
+  ),
+  SteamPlantScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/steam-plant-scene").then((m) => ({ default: m.SteamPlantScene })),
   ),
 };
 

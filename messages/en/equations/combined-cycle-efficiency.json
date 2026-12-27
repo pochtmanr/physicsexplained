@@ -1,0 +1,13 @@
+{
+  "name": "Efficiency of a Combined Cycle",
+  "whatItSolves": "Gives the efficiency of two heat engines in series, where the second runs on the heat the first gives out.",
+  "whenToUse": "Gas turbine and steam turbine in one power plant, or any engine whose waste heat drives another.",
+  "whenNotTo": "When each engine has its own supply of heat: then the works and the heats have to be added separately. When part of the exhaust heat is lost on the way, unless the second efficiency is reduced to match.",
+  "commonMistakes": "Adding the two efficiencies and forgetting the product. Counting the second efficiency on the heat of the fuel, when it applies to what the first engine leaves.",
+  "validity": "Follows from the energy balance alone when all the heat given out by the first engine reaches the second. The result can never exceed the Carnot limit between the highest and the lowest temperature.",
+  "symbols": {
+    "eta": "Efficiency of the two engines together, as a fraction.",
+    "eta1": "Efficiency of the first engine.",
+    "eta2": "Efficiency of the second engine, counted on the heat it receives."
+  }
+}

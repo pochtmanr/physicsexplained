@@ -4264,7 +4264,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "heat-engine",
     category: "concept",
-    relatedPhysicists: ["lord-kelvin"],
+    relatedPhysicists: ["sadi-carnot", "lord-kelvin"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
     ],
@@ -4366,7 +4366,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "carnot-cycle",
     category: "concept",
-    relatedPhysicists: ["lazare-carnot"],
+    relatedPhysicists: ["sadi-carnot", "benoit-clapeyron"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
     ],
@@ -4374,7 +4374,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "carnot-efficiency",
     category: "concept",
-    relatedPhysicists: ["lazare-carnot", "lord-kelvin"],
+    relatedPhysicists: ["sadi-carnot", "lord-kelvin"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
     ],

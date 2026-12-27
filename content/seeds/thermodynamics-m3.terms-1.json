@@ -1,0 +1,100 @@
+{
+  "glossary": [
+    {
+      "slug": "heat-engine",
+      "title": "Heat engine",
+      "subtitle": "A machine that works in a cycle, takes heat from something hot, turns part of it into work and gives the rest to something colder.",
+      "definition": [
+        "A heat engine is a machine that works in a cycle, takes heat Q_h from something hot, turns part of it into work W and gives the rest, Q_c, to something colder. Steam turbines, petrol and diesel engines and jet engines are heat engines. The engine ends each cycle as it began, so W = Q_h − Q_c.",
+        "The cold side is not a fault of construction. A heated gas pushes a piston only once; to bring the piston back for less work than it gave, the gas must be cooled. The second law says the same for every engine: heat brings entropy with it, and the engine can get rid of it only by giving some heat to a colder body. A power station that sends out 1000 MW at 40 % efficiency has to get rid of 1500 MW.",
+        "The best efficiency between two temperatures is 1 − T_c/T_h in kelvin, 50 % between 600 K and 300 K. Real engines stay below their limits: a petrol engine reaches about 25 %, a coal plant about 40 %, a combined-cycle gas plant about 62 %. Run backwards, a heat engine is a refrigerator or a heat pump. Electric motors and muscles are not heat engines."
+      ],
+      "history": "Thomas Newcomen's engine of 1712 pumped water from a coal mine and turned about half a per cent of the fuel's energy into work. James Watt gave the steam a separate condenser in 1765, and Robert Stirling patented an air engine in 1816. In 1824 Sadi Carnot described what all heat engines have in common and asked for the first time how good one can be.",
+      "category": "concept",
+      "relatedPhysicists": ["sadi-carnot", "lord-kelvin"],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "heat-engines-and-carnot"
+        }
+      ]
+    },
+    {
+      "slug": "working-substance",
+      "title": "Working substance",
+      "subtitle": "The body inside an engine that takes in heat, expands, pushes and is cooled again: steam, burnt gas, a refrigerant.",
+      "definition": [
+        "The working substance is the body inside an engine that takes in the heat, expands, pushes and is cooled again. In a steam turbine it is water and steam, in a petrol engine air and burnt gas, in a refrigerator the refrigerant. Engineers call it the working fluid when it is a gas or a liquid. After each cycle it is back in its first state, so it is not used up, as fuel is.",
+        "The choice decides how large and strong an engine must be. A cylinder of one litre that goes round a Carnot cycle between 450 K and 373 K gives 14.5 J of work in each lap when it is filled with air, and 236 J when it is filled with water, because boiling takes in so much heat. The efficiency is 17.1 % in both cases.",
+        "At its best, an engine is equally efficient with any filling: that is Carnot's theorem. In practice the substance still matters, since it decides how hot the engine can be run and at what pressure. Steam is cheap and takes up much heat, but its pressure climbs steeply with temperature. Burnt gas can be far hotter. In a thermoelectric generator the working substance is the electrons in a solid."
+      ],
+      "history": "Early engines used steam; Robert Stirling's of 1816 used air. Around 1820 vapours such as that of alcohol were tried in the hope of more work. Sadi Carnot showed in 1824 that the advantage was imaginary, because the best result depends only on the temperatures. From 1922 to 1950 a few power plants ran on mercury vapour, and since the late 1950s organic liquids have been used where the heat is only lukewarm.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "heat-engines-and-carnot"
+        }
+      ]
+    },
+    {
+      "slug": "efficiency",
+      "title": "Thermal efficiency",
+      "subtitle": "The share of the energy put into a machine that comes out in the form you want. For a heat engine, work divided by heat taken in.",
+      "definition": [
+        "Efficiency is the share of the energy put into a machine that comes out in the form you want. A motor that takes 1000 J from the socket and does 940 J of work has an efficiency of 94 %. For a heat engine it is called thermal efficiency: the work divided by the heat taken from the hot side, η = W/Q_h = 1 − Q_c/Q_h.",
+        "The rest of the energy does not disappear; nearly all of it ends as heat near the temperature of the surroundings. When machines work in a row, their efficiencies multiply. A coal plant at 40 %, a grid at 95 % and a motor at 94 % turn 1000 J of coal into 357 J of work.",
+        "Motors, transformers and water turbines have no limit but friction and resistance, and large ones lose only a few per cent. A heat engine must give away part of its heat even without friction, because heat brings entropy with it. Its efficiency cannot exceed 1 − T_c/T_h, the Carnot efficiency. Muscles, at 18 to 26 %, and fuel cells are not heat engines, and that limit does not apply to them."
+      ],
+      "history": "In 1759 John Smeaton compared the work of model water wheels with the weight of the water times its fall. James Watt rated his engines by their duty, the work done by burning a bushel of coal. Sadi Carnot asked in 1824 whether heat engines have a limit. Work divided by heat became a pure number once heat was accepted as a form of energy, around 1850.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "heat-engines-and-carnot"
+        }
+      ]
+    },
+    {
+      "slug": "carnot-efficiency",
+      "title": "Carnot efficiency",
+      "subtitle": "The largest share of heat that any engine between two temperatures can turn into work: 1 − T_c/T_h, in kelvin.",
+      "definition": [
+        "Carnot efficiency is the largest share of heat that can be turned into work by an engine between a hot body at T_h and a cold one at T_c. It is 1 − T_c/T_h, with both temperatures in kelvin, and depends on nothing else. Between 600 K and 300 K it is 50 %: of every 1000 J taken in, at least 500 J must be given to the cold side.",
+        "The limit is zero when the temperatures are equal. Every doubling of T_h halves what is missing from 100 %. A colder cold side helps more than a hotter hot side: from 600 K and 300 K, ten degrees less at the bottom add 1.7 percentage points, ten degrees more at the top 0.8. But the cold side is the river, the sea or the air, so engineers raise T_h.",
+        "An engine that reached the limit would run infinitely slowly, because heat needs a difference of temperature to flow. Real ones stay below: about 40 % for a coal plant whose limit is 63 %, about 62 % for a combined-cycle plant whose limit is 82 %, about 25 % for a petrol engine whose limit is 87 %."
+      ],
+      "history": "Sadi Carnot showed in 1824 that the limit depends only on the two temperatures. William Thomson, later Lord Kelvin, used this in 1848 to define temperature without any substance, and in 1854 chose his scale so that the limit became 1 − T_c/T_h. An estimate for engines run at full power, 1 − √(T_c/T_h), was found by Henri Reitlinger in 1929 and became known through F. L. Curzon and B. Ahlborn in 1975.",
+      "category": "concept",
+      "relatedPhysicists": ["sadi-carnot", "lord-kelvin"],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "heat-engines-and-carnot"
+        }
+      ]
+    },
+    {
+      "slug": "carnots-theorem",
+      "title": "Carnot's theorem",
+      "subtitle": "No heat engine between two temperatures is more efficient than a reversible one, and all reversible ones are equally efficient.",
+      "definition": [
+        "Carnot's theorem says that no heat engine working between two given temperatures can be more efficient than a reversible one, and that all reversible engines between those temperatures are equally efficient, whatever they are filled with. A reversible engine has no friction and lets no heat cross a gap of temperature, so it could run backwards through the same states.",
+        "The proof needs no knowledge of the engine. If a better engine existed, it could drive a reversible one backwards. The pair would carry heat from the cold side to the hot side with nothing else changed, and that never happens. An engine claimed to reach 60 % between 600 K and 300 K would lift 200 J in this way for every 1000 J it takes in.",
+        "The common value of all reversible engines is the Carnot efficiency, 1 − T_c/T_h. The theorem rules out engines that beat it, and engines that run on the heat of a single body such as the sea. It says nothing about machines that do not start from heat, such as electric motors, fuel cells and muscles."
+      ],
+      "history": "Sadi Carnot published the theorem in 1824, with a proof that took heat for a substance that is never used up. When this proved wrong, Rudolf Clausius in 1850 and William Thomson in 1851 gave the theorem new proofs, and in doing so wrote down the second law of thermodynamics. In 1849 James Thomson had already used it to predict that pressure lowers the melting point of ice.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "sadi-carnot",
+        "rudolf-clausius"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "heat-engines-and-carnot"
+        }
+      ]
+    }
+  ]
+}

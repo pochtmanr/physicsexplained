@@ -131,7 +131,7 @@ describe("figureMarkdown", () => {
     expect(play).toContain("מעבדה אינטראקטיבית");
     const figure = figureMarkdown(figureCard(getFigure("figures/CarnotCycleScene")!, "he"), "he");
     expect(figure).toContain("איור אינטראקטיבי");
-    expect(figure).toContain("מחזור קרנו במישור לחץ–נפח");
+    expect(figure).toContain("מחזור קרנו: שתי איזותרמות ושתי אדיאבטות");
     expect(figure).toContain("לפתיחה חיה: https://physics.it.com/he/embed/figure/CarnotCycleScene");
   });
 });

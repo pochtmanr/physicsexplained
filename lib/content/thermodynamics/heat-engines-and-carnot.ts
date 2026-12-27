@@ -1,9 +1,85 @@
-// Thermodynamics · heat-engines-and-carnot — structure only: equations.
-// Wording lives in messages/<locale>/equations/<slug>.json.
+// Thermodynamics · heat-engines-and-carnot — structure only: figure guides, equations, problems.
+// Wording lives in messages/<locale>/scenes.json, messages/<locale>/equations/<slug>.json
+// and messages/<locale>/problems/thermodynamics/heat-engines-and-carnot/<id>.json. Standards: docs/thermodynamics/charter.md.
 import type { Equation, Problem } from "../types";
 import type { FigureGuide } from "../figure-guides";
+import { R } from "./constants";
 
 const TOPIC = "heat-engines-and-carnot";
+const SOLVERS = `lib/problems/thermodynamics/${TOPIC}`;
+
+const P_EASY = `${TOPIC}-easy-an-engine-and-its-limit`;
+const P_MEDIUM = `${TOPIC}-medium-work-from-a-carnot-engine`;
+const P_HARD = `${TOPIC}-hard-a-carnot-cycle-of-air`;
+const P_CHALLENGE = `${TOPIC}-challenge-two-engines-in-a-row`;
+const P_EXAM = `${TOPIC}-exam-an-inventors-claim`;
+
+export const guides: Readonly<Record<string, FigureGuide>> = {
+  CarnotCycleScene: {
+    namespace: "carnotCycle",
+    prose: { before: 1, after: 0 },
+    readouts: [
+      { key: "legs", color: "var(--color-amber)" },
+      { key: "gas" },
+      { key: "heatIn" },
+      { key: "heatOut" },
+      { key: "work", color: "var(--color-cyan)" },
+      { key: "efficiency" },
+      { key: "limit" },
+    ],
+    controls: [{ key: "hot" }, { key: "cold" }, { key: "ratio" }, { key: "scrub" }],
+    formulas: [
+      { key: "heats", tex: "Q_h = nRT_h\\ln\\dfrac{V_2}{V_1}, \\quad Q_c = nRT_c\\ln\\dfrac{V_3}{V_4}" },
+      { key: "closing", tex: "TV^{\\gamma-1} = \\text{const} \\;\\Longrightarrow\\; \\dfrac{V_2}{V_1} = \\dfrac{V_3}{V_4}" },
+      { key: "efficiency", tex: "\\eta = \\dfrac{W}{Q_h} = 1 - \\dfrac{T_c}{T_h}" },
+    ],
+    trySteps: 3,
+    terms: ["carnot-cycle", "carnot-efficiency", "isothermal-process", "adiabatic-process", "working-substance", "heat-reservoir"],
+    physicists: ["sadi-carnot", "benoit-clapeyron"],
+    equations: ["carnot-cycle-work", "carnot-heat-ratio", "carnot-efficiency", "isothermal-work-ideal-gas", "adiabatic-temperature-volume"],
+    problems: [P_MEDIUM, P_HARD],
+  },
+  CarnotTheoremScene: {
+    namespace: "carnotTheorem",
+    prose: { before: 2, after: 0 },
+    readouts: [
+      { key: "claimed", color: "var(--color-magenta)" },
+      { key: "reversed", color: "var(--color-cyan)" },
+      { key: "limit" },
+      { key: "hotNet" },
+      { key: "coldNet" },
+      { key: "work", color: "var(--color-mint)" },
+      { key: "net" },
+    ],
+    controls: [{ key: "claim" }, { key: "view" }],
+    formulas: [
+      { key: "returned", tex: "Q_h' = \\dfrac{W}{\\eta_{\\text{Carnot}}}" },
+      { key: "uphill", tex: "Q_h' - Q_h = Q_h\\left(\\dfrac{\\eta}{\\eta_{\\text{Carnot}}} - 1\\right)" },
+    ],
+    trySteps: 3,
+    terms: ["carnots-theorem", "clausius-statement", "reversible-process", "refrigerator", "perpetual-motion"],
+    physicists: ["rudolf-clausius", "lord-kelvin", "sadi-carnot"],
+    equations: ["carnots-theorem", "thermal-efficiency", "heat-engine-work"],
+    problems: [P_EXAM],
+  },
+  EngineEfficiencyBarsScene: {
+    namespace: "engineEfficiencyBars",
+    prose: { before: 1, after: 2 },
+    readouts: [
+      { key: "temperatures" },
+      { key: "actual", color: "var(--color-cyan)" },
+      { key: "limit" },
+      { key: "share" },
+    ],
+    controls: [{ key: "machine" }],
+    formulas: [{ key: "limit", tex: "\\eta \\le 1 - \\dfrac{T_c}{T_h}" }],
+    trySteps: 3,
+    terms: ["efficiency", "carnot-efficiency", "heat-engine", "irreversible-process"],
+    physicists: ["sadi-carnot"],
+    equations: ["carnot-efficiency", "carnots-theorem", "thermal-efficiency"],
+    problems: [P_EASY, P_CHALLENGE],
+  },
+};
 
 export const equations: readonly Equation[] = [
   {
@@ -75,11 +151,185 @@ export const equations: readonly Equation[] = [
       { solvesFor: "T_c", tex: "T_c = T_h\\,(1 - \\eta_{\\text{Carnot}})" },
       { solvesFor: "T_h", tex: "T_h = \\frac{T_c}{1 - \\eta_{\\text{Carnot}}}" },
     ],
-    relatedEquations: ["thermal-efficiency", "carnot-heat-ratio", "carnot-cop-refrigerator", "carnot-cop-heat-pump"],
+    relatedEquations: ["carnots-theorem", "thermal-efficiency", "carnot-heat-ratio", "carnot-cop-refrigerator", "carnot-cop-heat-pump"],
     terms: ["carnot-efficiency", "carnot-cycle", "reversible-process", "heat-engine"],
+  },
+  {
+    slug: "carnot-cycle-work",
+    latex: "W = nR\\,(T_h - T_c)\\,\\ln\\frac{V_2}{V_1}",
+    relatedTopicSlugs: [TOPIC, "isothermal-and-adiabatic-processes"],
+    kind: "derived",
+    symbols: [
+      { key: "W", tex: "W", unit: "J" },
+      { key: "n", tex: "n", unit: "mol" },
+      R,
+      { key: "T_h", tex: "T_h", unit: "K" },
+      { key: "T_c", tex: "T_c", unit: "K" },
+      { key: "V1", tex: "V_1", unit: "m³" },
+      { key: "V2", tex: "V_2", unit: "m³" },
+    ],
+    forms: [
+      { solvesFor: "n", tex: "n = \\frac{W}{R\\,(T_h - T_c)\\,\\ln(V_2/V_1)}" },
+      { solvesFor: "V2", tex: "V_2 = V_1\\,\\exp\\!\\left(\\frac{W}{nR\\,(T_h - T_c)}\\right)" },
+    ],
+    relatedEquations: ["isothermal-work-ideal-gas", "carnot-heat-ratio", "net-work-of-a-cycle", "adiabatic-temperature-volume"],
+    terms: ["carnot-cycle", "isothermal-process", "adiabatic-process", "pv-diagram"],
+  },
+  {
+    slug: "carnots-theorem",
+    latex: "\\eta \\le 1 - \\frac{T_c}{T_h}",
+    relatedTopicSlugs: [TOPIC, "the-second-law", "entropy-and-the-clausius-inequality"],
+    kind: "law",
+    symbols: [
+      { key: "eta", tex: "\\eta", unit: "1" },
+      { key: "T_c", tex: "T_c", unit: "K" },
+      { key: "T_h", tex: "T_h", unit: "K" },
+    ],
+    forms: [],
+    relatedEquations: ["carnot-efficiency", "thermal-efficiency", "carnot-heat-ratio", "clausius-inequality"],
+    terms: ["carnots-theorem", "carnot-efficiency", "reversible-process", "clausius-statement"],
   },
 ];
 
-export const problems: readonly Problem[] = [];
+const CHOICE = { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6 } as const;
 
-export const guides: Readonly<Record<string, FigureGuide>> = {};
+export const problems: readonly Problem[] = [
+  {
+    id: P_EASY,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["the-second-law"],
+    difficulty: "easy",
+    equationSlugs: ["heat-engine-work", "thermal-efficiency", "carnot-efficiency"],
+    inputs: {
+      Qh: { value: 2400, units: "J" },
+      Qc: { value: 1560, units: "J" },
+      Th: { value: 500, units: "K" },
+      Tc: { value: 300, units: "K" },
+    },
+    steps: [
+      { ...CHOICE, answer: { kind: "choice", correct: "b" } },
+      { id: "W", varName: "W", canonicalExpr: "Qh - Qc", units: "J",
+        inputDomain: { Qh: [2000, 4000], Qc: [800, 1900] }, toleranceRel: 1e-6 },
+      { id: "eta", varName: "η", canonicalExpr: "100 * (Qh - Qc) / Qh", units: "%",
+        inputDomain: { Qh: [2000, 4000], Qc: [800, 1900] }, toleranceRel: 1e-6 },
+      { id: "eta_max", varName: "η_Carnot", canonicalExpr: "100 * (1 - Tc / Th)", units: "%",
+        inputDomain: { Th: [450, 700], Tc: [250, 350] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "eta_max",
+    solverPath: `${SOLVERS}/${P_EASY}.ts`,
+  },
+  {
+    id: P_MEDIUM,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["the-second-law"],
+    difficulty: "medium",
+    equationSlugs: ["carnot-efficiency", "carnot-heat-ratio", "thermal-efficiency"],
+    inputs: {
+      Th: { value: 450, units: "K" },
+      Tc: { value: 300, units: "K" },
+      W: { value: 1200, units: "J" },
+      goal: { value: 40, units: "%" },
+    },
+    steps: [
+      { ...CHOICE, answer: { kind: "choice", correct: "d" } },
+      { id: "eta", varName: "η", canonicalExpr: "100 * (1 - Tc / Th)", units: "%",
+        inputDomain: { Th: [450, 700], Tc: [250, 350] }, toleranceRel: 1e-6 },
+      { id: "Qh", varName: "Q_h", canonicalExpr: "W / (1 - Tc / Th)", units: "J",
+        inputDomain: { W: [500, 2000], Th: [450, 700], Tc: [250, 350] }, toleranceRel: 1e-6 },
+      { id: "Qc", varName: "Q_c", canonicalExpr: "W * Tc / (Th - Tc)", units: "J",
+        inputDomain: { W: [500, 2000], Th: [450, 700], Tc: [250, 350] }, toleranceRel: 1e-6 },
+      { id: "Tc_new", varName: "new T_c", canonicalExpr: "Th * (1 - goal / 100)", units: "K",
+        inputDomain: { Th: [450, 700], goal: [30, 60] }, toleranceRel: 1e-6 },
+      { id: "Th_new", varName: "new T_h", canonicalExpr: "Tc / (1 - goal / 100)", units: "K",
+        inputDomain: { Tc: [250, 350], goal: [30, 60] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "Th_new",
+    solverPath: `${SOLVERS}/${P_MEDIUM}.ts`,
+  },
+  {
+    id: P_HARD,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["isothermal-and-adiabatic-processes", "work-and-pv-diagrams"],
+    difficulty: "hard",
+    equationSlugs: ["carnot-cycle-work", "isothermal-work-ideal-gas", "adiabatic-temperature-volume", "carnot-heat-ratio"],
+    inputs: {
+      n: { value: 0.5, units: "mol" },
+      R: { value: 8.314, units: "J/(mol·K)" },
+      gamma: { value: 1.4, units: "" },
+      Th: { value: 500, units: "K" },
+      Tc: { value: 300, units: "K" },
+      V1: { value: 2, units: "L" },
+      V2: { value: 5, units: "L" },
+    },
+    steps: [
+      { ...CHOICE, answer: { kind: "choice", correct: "a" } },
+      { id: "Qh", varName: "Q_h", canonicalExpr: "n * R * Th * log(V2 / V1)", units: "J",
+        inputDomain: { n: [0.2, 2], R: [8.3, 8.33], Th: [450, 700], V1: [1, 3], V2: [4, 8] }, toleranceRel: 1e-6 },
+      { id: "V3", varName: "V₃", canonicalExpr: "V2 * (Th / Tc)^(1 / (gamma - 1))", units: "L",
+        inputDomain: { V2: [4, 8], Th: [450, 700], Tc: [250, 350], gamma: [1.3, 1.67] }, toleranceRel: 1e-6 },
+      { id: "V4", varName: "V₄", canonicalExpr: "V1 * (Th / Tc)^(1 / (gamma - 1))", units: "L",
+        inputDomain: { V1: [1, 3], Th: [450, 700], Tc: [250, 350], gamma: [1.3, 1.67] }, toleranceRel: 1e-6 },
+      { id: "Qc", varName: "Q_c", canonicalExpr: "n * R * Tc * log(V2 / V1)", units: "J",
+        inputDomain: { n: [0.2, 2], R: [8.3, 8.33], Tc: [250, 350], V1: [1, 3], V2: [4, 8] }, toleranceRel: 1e-6 },
+      { id: "W_net", varName: "W_net", canonicalExpr: "n * R * (Th - Tc) * log(V2 / V1)", units: "J",
+        inputDomain: { n: [0.2, 2], R: [8.3, 8.33], Th: [450, 700], Tc: [250, 350], V1: [1, 3], V2: [4, 8] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "W_net",
+    solverPath: `${SOLVERS}/${P_HARD}.ts`,
+  },
+  {
+    id: P_CHALLENGE,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["entropy-and-the-clausius-inequality"],
+    difficulty: "challenge",
+    equationSlugs: ["carnot-heat-ratio", "carnot-efficiency", "heat-engine-work"],
+    inputs: {
+      Qh: { value: 2000, units: "J" },
+      Th: { value: 800, units: "K" },
+      Tc: { value: 300, units: "K" },
+    },
+    steps: [
+      { ...CHOICE, answer: { kind: "choice", correct: "c" } },
+      { id: "W_formula", varName: "W_total", canonicalExpr: "Qh * (1 - Tc / Th)", units: "J",
+        inputDomain: { Qh: [2000, 4000], Th: [450, 700], Tc: [250, 350] }, toleranceRel: 1e-6, answer: { kind: "formula" } },
+      { id: "W_total", varName: "W_total", canonicalExpr: "Qh * (1 - Tc / Th)", units: "J",
+        inputDomain: { Qh: [2000, 4000], Th: [450, 700], Tc: [250, 350] }, toleranceRel: 1e-6 },
+      { id: "T_work", varName: "T_m", canonicalExpr: "(Th + Tc) / 2", units: "K",
+        inputDomain: { Th: [450, 700], Tc: [250, 350] }, toleranceRel: 1e-6 },
+      { id: "T_eff", varName: "T_m", canonicalExpr: "sqrt(Th * Tc)", units: "K",
+        inputDomain: { Th: [450, 700], Tc: [250, 350] }, toleranceRel: 1e-6 },
+      { id: "eta_each", varName: "η", canonicalExpr: "100 * (1 - sqrt(Tc / Th))", units: "%",
+        inputDomain: { Th: [450, 700], Tc: [250, 350] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "eta_each",
+    solverPath: `${SOLVERS}/${P_CHALLENGE}.ts`,
+  },
+  {
+    id: P_EXAM,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["the-second-law"],
+    difficulty: "exam",
+    equationSlugs: ["carnots-theorem", "carnot-efficiency", "thermal-efficiency"],
+    inputs: {
+      Qh: { value: 1500, units: "J" },
+      W: { value: 750, units: "J" },
+      Th: { value: 480, units: "K" },
+      Tc: { value: 300, units: "K" },
+    },
+    steps: [
+      { ...CHOICE, answer: { kind: "choice", correct: "a" } },
+      { id: "eta", varName: "claimed η", canonicalExpr: "100 * W / Qh", units: "%",
+        inputDomain: { W: [600, 1500], Qh: [2000, 4000] }, toleranceRel: 1e-6 },
+      { id: "eta_max", varName: "η_Carnot", canonicalExpr: "100 * (1 - Tc / Th)", units: "%",
+        inputDomain: { Th: [450, 700], Tc: [250, 350] }, toleranceRel: 1e-6 },
+      { id: "Q_back", varName: "heat returned", canonicalExpr: "W / (1 - Tc / Th)", units: "J",
+        inputDomain: { W: [600, 1500], Th: [450, 700], Tc: [250, 350] }, toleranceRel: 1e-6 },
+      { id: "uphill", varName: "net heat", canonicalExpr: "W / (1 - Tc / Th) - Qh", units: "J",
+        inputDomain: { W: [1500, 1900], Qh: [1000, 1400], Th: [450, 700], Tc: [250, 350] }, toleranceRel: 1e-6 },
+      { id: "W_max", varName: "W_max", canonicalExpr: "Qh * (1 - Tc / Th)", units: "J",
+        inputDomain: { Qh: [2000, 4000], Th: [450, 700], Tc: [250, 350] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "W_max",
+    solverPath: `${SOLVERS}/${P_EXAM}.ts`,
+  },
+];

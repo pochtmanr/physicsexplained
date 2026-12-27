@@ -1,0 +1,68 @@
+{
+  "statement": "In an ideal Diesel cycle air (γ = 1.40) starts at 310 K and is compressed 20:1. Heat is then added at constant pressure until the air is at 2054 K. Find the temperature after the compression, the cut-off ratio, the temperature at the end of the expansion, and the efficiency. Then find the efficiency of an ideal petrol engine (Otto cycle) with a compression ratio of 10, for comparison.",
+  "steps": {
+    "approach": {
+      "prompt": "How do the heats of a Diesel cycle differ from those of an Otto cycle?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Both heats are exchanged at constant pressure.",
+          "why": "The cooling is at constant volume in both cycles: the piston stands at its lowest point when the exhaust valve opens."
+        },
+        {
+          "id": "b",
+          "text": "There is no waste heat, because the fuel lights itself.",
+          "why": "How the fuel is lit does not matter to the balance. The exhaust is still hot, so heat is given out."
+        },
+        {
+          "id": "c",
+          "text": "Both are the same as in the Otto cycle; only the compression ratio differs.",
+          "why": "In a Diesel cycle the gas expands while it is heated, so part of the heat becomes work at once. That calls for C_P."
+        },
+        {
+          "id": "d",
+          "text": "Heat comes in at constant pressure, with C_P, and goes out at constant volume, with C_V."
+        }
+      ]
+    },
+    "T2": {
+      "prompt": "Find the temperature after the compression.",
+      "hint": "T2 = T1 r^(γ − 1), with 20^0.40 = 3.31.",
+      "commonMistakes": [
+        "used the exponent γ instead of γ − 1"
+      ]
+    },
+    "rho": {
+      "prompt": "Find the cut-off ratio ρ = V3/V2.",
+      "hint": "At constant pressure V is proportional to T.",
+      "commonMistakes": [
+        "divided T3 by T1",
+        "took the ratio of the compression, 20"
+      ]
+    },
+    "T4": {
+      "prompt": "Find the temperature at the end of the expansion.",
+      "hint": "The expansion starts at V3 = ρV2, so it covers only r/ρ. The result can be written T4 = T1 ρ^γ.",
+      "commonMistakes": [
+        "used the full ratio 20 for the expansion, getting 620 K"
+      ]
+    },
+    "eta": {
+      "prompt": "Find the efficiency of the Diesel cycle, in percent.",
+      "hint": "1 − C_V(T4 − T1) / [C_P(T3 − T2)], and C_P/C_V = γ.",
+      "commonMistakes": [
+        "left out γ, getting 50.6 %",
+        "used the Otto formula, getting 69.8 %"
+      ]
+    },
+    "eta_petrol": {
+      "prompt": "Find the efficiency of the petrol engine, in percent.",
+      "hint": "1 − r^(1 − γ) with r = 10.",
+      "commonMistakes": [
+        "used r = 20"
+      ]
+    }
+  },
+  "finalAnswerProse": "The air is at 1027 K after the compression, the cut-off ratio is 2.00, and the expansion ends at 818 K. The Diesel cycle reaches 64.7 %, the Otto cycle at 10:1 60.2 %.",
+  "walkthrough": "Compression without heat: T2 = 310 × 20^0.40 = 310 × 3.314 = 1027 K. That is well above the temperature at which the oil lights by itself, so no spark is needed.\n\nHeating at constant pressure: volume and temperature grow together, so ρ = 2054/1027 = 2.00.\n\nExpansion without heat, from V3 to V1. The volume grows by the factor 20/2.00 = 10.0, so T4 = 2054 / 10.0^0.40 = 818 K. The short form gives the same: 310 × 2.00^1.40 = 818 K.\n\nHeat in is C_P(2054 − 1027), heat out is C_V(818 − 310). Their ratio is 508 / (1.40 × 1027) = 0.353, and the efficiency is 64.7 %.\n\nAn Otto cycle at 20:1 would reach 69.8 %, so at an equal ratio the Diesel cycle loses. But petrol cannot be compressed 20:1 without knocking. At its usual 10:1 the petrol engine gets 60.2 %, and the diesel engine wins."
+}

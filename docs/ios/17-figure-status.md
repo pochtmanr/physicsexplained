@@ -380,32 +380,45 @@ FIG.08 in `branches.ts`, module `first-law`. Hebrew article: written in this wav
 
 ### thermodynamics/heat-engines-and-carnot
 
-FIG.09 in `branches.ts`, module `second-law`. Hebrew article: no.
+FIG.09 in `branches.ts`, module `second-law`. Hebrew article: yes.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 09a | `CarnotCycleScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+E; `SceneTicker`; raw `Slider`; 5 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 09b | `EngineEfficiencyBarsScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 2 formatted numbers; web lacks: cards, hover link, strings, guide |
-| 09c | `TsDiagramScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 4 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 09a | `CarnotCycleScene` | current | done | yes | duration 12 s, scrub | yes | web | `CarnotTests`, `ThermodynamicsM3PartAGoldenTests` (golden) | no | rewritten 2026-12-27; probe left out |
+| 09b | `CarnotTheoremScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartAGoldenTests` (golden) | no | new port 2026-12-27; the two views are a menu; two readout names break into two lines |
+| 09c | `EngineEfficiencyBarsScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartAGoldenTests` (golden) | no | was 09b; rewritten 2026-12-27; machines are a menu, a tap on a row picks it |
+
+### thermodynamics/engine-cycles
+
+FIG.10 in `branches.ts`, module `second-law`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 10a | `FourStrokeScene` | current | done | yes | duration 9.6 s, scrub | yes | web | `ThermodynamicsM3PartAGoldenTests` (golden) | no | new port 2026-12-27; engines are a menu; optional prop `engine` |
+| 10b | `EngineCyclesScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartAGoldenTests` (golden) | no | new port 2026-12-27; cycles and axes are menus; optional prop `engine`; probe left out |
+| 10c | `RankineCycleScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartAGoldenTests` (golden) | no | new port 2026-12-27; kinds of steam are a menu; probe left out |
+| 10d | `CombinedCycleScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartAGoldenTests` (golden) | no | new port 2026-12-27 |
 
 ### thermodynamics/the-second-law
 
-FIG.11 in `branches.ts`, module `second-law`. Hebrew article: no.
+FIG.11 in `branches.ts`, module `second-law`. Hebrew article: yes.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 11a | `ClausiusVsKelvinScene` | current | todo | no | static | no | web | to check | no | group A+E; raw `Slider`; 8 formatted numbers |
-| 11b | `PerpetualMotionScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 6 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 11a | `EnergyAllowsEntropyForbidsScene` | current | done | yes | duration 300 s at 20×, scrub | yes | web | `ThermodynamicsM3PartBGoldenTests` (golden) | no | new port 2026-12-27; direction is a menu |
+| 11b | `ClausiusVsKelvinScene` | current | done | yes | static | yes | web | `SecondLawTests` | no | was 11a; rewritten 2026-12-27; wirings are a menu |
+| 11c | `PerpetualMotionScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartBGoldenTests` (golden) | no | was 11b; rewritten 2026-12-27; the two waters are a menu |
 
 ### thermodynamics/entropy-and-the-clausius-inequality
 
-FIG.12 in `branches.ts`, module `second-law`. Hebrew article: no.
+FIG.12 in `branches.ts`, module `second-law`. Hebrew article: yes.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 12a | `EntropyMixingScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 3 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 12b | `ReversibleVsIrreversibleDsScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 6 formatted numbers; web lacks: cards, hover link, strings, guide |
-| 12c | `TsDiagramReduxScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 12a | `EntropyTwoPathsScene` | current | done | yes | duration 8 s, scrub | yes | web | `ThermodynamicsM3PartBGoldenTests` (golden) | no | new port 2026-12-27; round ratios are a menu |
+| 12b | `TsDiagramReduxScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartBGoldenTests` (golden) | no | was 12c; rewritten 2026-12-27; cycles are a menu; probe left out |
+| 12c | `EntropyMixingScene` | current | done | yes | duration 18 s, scrub | yes | web | `ThermodynamicsM3PartBGoldenTests` (golden) | no | was 12a; rewritten 2026-12-27; gases are a menu; probe left out |
+| 12d | `ReversibleVsIrreversibleDsScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartBGoldenTests` (golden) | no | was 12b; rewritten 2026-12-27 |
 
 ### thermodynamics/microstates-and-macrostates
 
@@ -1153,3 +1166,24 @@ Registered in `SceneRegistry+ThermodynamicsM2.swift`; Swift files in `Scenes/dic
 | second-law-of-thermodynamics | `HeatFlowBlocksScene` | current | done | yes | duration 300 s at 20×, scrub | yes | web | `ThermodynamicsM2PartCGoldenTests` (golden) | no | new port 2026-12-27; also in the articles that share it; menu instead of buttons; pointer guideline left out |
 | entropy | `GasSpreadingScene` | current | done | yes | duration 60 s at 2×, scrub | yes | web | `ThermodynamicsM2PartCGoldenTests` (golden) | no | new port 2026-12-27; also in the articles that share it; same seeded run as the web; presets are a menu; pointer guideline left out |
 | second-law-of-thermodynamics | `HeatEngineLimitScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartCGoldenTests` (golden) | no | new port 2026-12-27; also in the articles that share it; stations are a menu; pointer guideline left out |
+
+### dictionary, Thermodynamics module 3
+
+Registered in `SceneRegistry+ThermodynamicsM3PartC.swift` and `…PartD.swift`; Swift files in `Scenes/dictionary/`, maths in `PXMath/Thermodynamics/`.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| heat-engine | `LoadLiftingEngineScene` | current | done | yes | duration 12 s, scrub | yes | web | `ThermodynamicsM3PartCGoldenTests` (golden) | no | new port 2026-12-27 |
+| working-substance, carnots-theorem | `ThreeFillingsScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartCGoldenTests` (golden) | no | new port 2026-12-27; fillings are a menu; probe left out |
+| efficiency | `EfficiencyChainScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartCGoldenTests` (golden) | no | new port 2026-12-27; two menus instead of buttons |
+| carnot-efficiency | `CarnotLimitCurveScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartCGoldenTests` (golden) | no | new port 2026-12-27; probe left out |
+| isentropic-process | `RubbingPistonScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartCGoldenTests` (golden) | no | new port 2026-12-27; probe left out |
+| isentropic-process | `IsentropicEfficiencyScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartCGoldenTests` (golden) | no | new port 2026-12-27; menu instead of buttons; probe left out |
+| diesel-cycle | `DieselCycleScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartAGoldenTests` (golden) | no | new port 2026-12-27; `EngineCyclesScene` opened on Diesel, with a guide of its own |
+| diesel-cycle | `CompressionIgnitionScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartCGoldenTests` (golden) | no | new port 2026-12-27; menu instead of buttons; probe left out |
+| rankine-cycle | `SteamPlantScene` | current | done | yes | duration 16 s, scrub | yes | web | `ThermodynamicsM3PartCGoldenTests` (golden) | no | new port 2026-12-27; menu instead of buttons |
+| clausius-statement | `UphillHeatScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartDGoldenTests` (golden) | no | new port 2026-12-27; probe left out |
+| kelvin-planck-statement | `ReturnStrokeScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartDGoldenTests` (golden) | no | new port 2026-12-27; path is a menu; probe left out |
+| perpetual-motion | `OverbalancedWheelScene` | current | done | yes | duration 16 s, scrub | yes | web | `ThermodynamicsM3PartDGoldenTests` (golden) | no | new port 2026-12-27; probe left out |
+| clausius-inequality | `ClausiusSumScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartDGoldenTests` (golden) | no | new port 2026-12-27; probe left out |
+| entropy-of-mixing | `UnmixingCostScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartDGoldenTests` (golden) | no | new port 2026-12-27; probe left out |

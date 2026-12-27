@@ -8,6 +8,8 @@ import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import type { AsideLink } from "@/components/layout/aside-links";
 import { makeTopicMetadata } from "@/lib/seo/topic-metadata";
 import { TopicPageSeo } from "@/components/seo/topic-page-seo";
+import { ProblemsSection } from "@/components/problems/problems-section";
+import { PlaygroundLink } from "@/components/content/playground-link";
 
 const SLUG = "thermodynamics/heat-engines-and-carnot";
 
@@ -47,7 +49,9 @@ export default async function Page({
           Translation pending. Showing English.
         </p>
       ) : null}
+      <ProblemsSection topicSlug="heat-engines-and-carnot" branchSlug="thermodynamics" locale={locale} />
       <ContentBlocks blocks={entry.blocks} />
+      <PlaygroundLink slug="gas-lab" locale={locale} />
     </TopicPageLayout>
   );
 }

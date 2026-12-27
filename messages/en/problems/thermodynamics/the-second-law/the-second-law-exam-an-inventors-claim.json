@@ -1,0 +1,53 @@
+{
+  "statement": "An inventor asks for money to build an engine that works in a cycle between reservoirs at 800 K and 320 K. She claims that for every 2000 J of heat taken from the hot reservoir it delivers 1400 J of work. Decide whether the claim can be true. Find the heat rejected if it were, the total change of entropy in one cycle, and the most work the second law allows.",
+  "steps": {
+    "approach": {
+      "prompt": "Which laws does the claim have to satisfy, and how can each be checked?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Only the first law: the work must be less than the heat taken in.",
+          "why": "That test is passed, and it is not enough. The second law sets a lower ceiling."
+        },
+        {
+          "id": "b",
+          "text": "Both: the heat rejected must make up the energy, and the total entropy must not fall."
+        },
+        {
+          "id": "c",
+          "text": "Only the Kelvin–Planck statement: some heat is rejected, so the claim is fine.",
+          "why": "That some heat is rejected is necessary but not sufficient. Between two given temperatures a definite share has to be rejected."
+        },
+        {
+          "id": "d",
+          "text": "Neither can be checked without knowing the working substance.",
+          "why": "The limit depends on the two temperatures alone, whatever the engine is filled with."
+        }
+      ]
+    },
+    "Qc": {
+      "prompt": "Find the heat rejected to the cold reservoir if the claim were true, in joules.",
+      "hint": "Over a complete cycle Q_c = Q_h − W.",
+      "commonMistakes": [
+        "added the work to the heat"
+      ]
+    },
+    "dS": {
+      "prompt": "Find the total change of entropy in one cycle, in J/K.",
+      "hint": "The hot reservoir changes by −Q_h/T_h and the cold one by +Q_c/T_c. The engine itself returns to its first state.",
+      "commonMistakes": [
+        "swapped the two temperatures",
+        "left out the minus sign for the hot reservoir"
+      ]
+    },
+    "Wmax": {
+      "prompt": "Find the most work the second law allows from 2000 J, in joules.",
+      "hint": "W = Q_h·(1 − T_c/T_h).",
+      "commonMistakes": [
+        "used T_h/T_c"
+      ]
+    }
+  },
+  "finalAnswerProse": "The claim cannot be true. The engine would reject 600 J, and the total entropy would fall by 0.625 J/K. The most work the second law allows is 1200 J.",
+  "walkthrough": "If the claim were true, the heat rejected would be 2000 − 1400 = 600 J. The first law is satisfied.\n\nThe hot reservoir changes by −2000/800 = −2.5 J/K and the cold one by +600/320 = +1.875 J/K. The total is −0.625 J/K. It is negative, so the second law forbids the engine.\n\nThe greatest efficiency between these temperatures is 1 − 320/800 = 60%, so at most 1200 J of the 2000 J can become work. The inventor claims 70%. No improvement in the design can close that gap."
+}

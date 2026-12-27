@@ -1,0 +1,63 @@
+{
+  "statement": "A coal-fired power station takes in 1000 MJ of heat at 810 K and turns 40 % of it into work. The rest goes into a river at 300 K. Find the work, the entropy made, the work lost, and the work done as a share of the most that is possible.",
+  "steps": {
+    "W": {
+      "prompt": "Find the work done, in megajoules.",
+      "hint": "Forty percent of 1000 MJ.",
+      "commonMistakes": [
+        "gave the heat rejected, 600 MJ",
+        "used the Carnot efficiency, which gives 630 MJ"
+      ]
+    },
+    "DS": {
+      "prompt": "Find the total change of entropy, in MJ/K.",
+      "hint": "The river gains 600/300 and the hot side loses 1000/810. The station itself runs in a cycle.",
+      "commonMistakes": [
+        "gave the river 1000 MJ in place of 600 MJ",
+        "added an entropy change for the steam, which returns to its first state"
+      ]
+    },
+    "approach": {
+      "prompt": "Which temperature turns this entropy into lost work?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "810 K, the temperature at which the heat was supplied.",
+          "why": "That would give 620 MJ, and with the 400 MJ delivered more work than there was heat."
+        },
+        {
+          "id": "b",
+          "text": "The mean of the two temperatures, 555 K.",
+          "why": "No heat is given off at 555 K. The lost work ends up in the river, at the temperature of the river."
+        },
+        {
+          "id": "c",
+          "text": "The difference of the two temperatures, 510 K.",
+          "why": "The difference belongs to the efficiency. Lost work follows from the heat added to the cold side, which is divided by the temperature there."
+        },
+        {
+          "id": "d",
+          "text": "300 K, the temperature of the river."
+        }
+      ]
+    },
+    "W_lost": {
+      "prompt": "Find the work lost, in megajoules.",
+      "hint": "300 K times the entropy made.",
+      "commonMistakes": [
+        "took all of the 600 MJ as lost: 370 MJ of it had to go to the river in any case",
+        "left the answer in MJ/K"
+      ]
+    },
+    "share": {
+      "prompt": "Find the work done as a share of the greatest possible work.",
+      "hint": "W/(W + W_lost), or 0.40 divided by 1 − 300/810.",
+      "commonMistakes": [
+        "gave 0.40, the share of the heat",
+        "divided the lost work by the heat"
+      ]
+    }
+  },
+  "finalAnswerProse": "The station does 400 MJ of work and makes 0.765 MJ/K of entropy. It loses 230 MJ of work, and reaches 64 % of the limit.",
+  "walkthrough": "The work is 0.40 × 1000 = 400 MJ, and 600 MJ go to the river.\n\nThe station runs in a cycle, so only the two sides change. The total entropy grows by 600/300 − 1000/810 = 2.000 − 1.235 = 0.765 MJ/K.\n\nLost work is this entropy times the temperature of the cold side: 300 × 0.765 = 230 MJ.\n\nCheck: the ideal engine would do 1000 × (1 − 300/810) = 630 MJ, and 630 − 400 = 230 MJ.\n\nThe station therefore delivers 400/630 = 0.635 of what is possible. Of the 600 MJ in the river, 370 MJ had to go there. Only 230 MJ could have been work."
+}

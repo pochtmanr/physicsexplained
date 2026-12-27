@@ -1,0 +1,60 @@
+{
+  "statement": "A gas turbine turns 40 % of its fuel's heat into work. Of the heat in its exhaust, 85 % reaches a boiler; the rest is lost up the chimney. The steam cycle behind the boiler turns 35 % of the heat it receives into work. Together the two engines deliver 600 MW. Find the efficiency of the whole plant, the heat its fuel must supply per second, and the heat thrown away per second.",
+  "steps": {
+    "approach": {
+      "prompt": "The steam cycle has an efficiency of 35 %. Of what is it 35 %?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Of the heat that reaches the boiler, which is part of what the gas turbine leaves."
+        },
+        {
+          "id": "b",
+          "text": "Of the fuel's heat, so the plant reaches 40 % + 35 % = 75 %.",
+          "why": "That counts the same energy twice. The gas turbine has already turned 40 % of the heat into work, and work cannot be used again as heat for the steam."
+        },
+        {
+          "id": "c",
+          "text": "Of the work of the gas turbine.",
+          "why": "The work leaves the plant through the shaft. What drives the steam cycle is the hot exhaust."
+        },
+        {
+          "id": "d",
+          "text": "Of all the heat in the exhaust.",
+          "why": "15 % of the exhaust heat never reaches the boiler. The steam cycle can only work with what it gets."
+        }
+      ]
+    },
+    "eta_formula": {
+      "prompt": "Write the efficiency of the plant as a formula in eta_1, eta_2 and f, the share of the exhaust heat that reaches the boiler.",
+      "hint": "For one unit of fuel heat the exhaust carries 1 − eta_1. The boiler gets f times that.",
+      "commonMistakes": [
+        "left out the factor 1 − eta_1",
+        "applied f to the gas turbine as well"
+      ]
+    },
+    "eta": {
+      "prompt": "Find the efficiency of the plant, in percent.",
+      "hint": "0.40 + 0.85 × 0.35 × 0.60.",
+      "commonMistakes": [
+        "left out the loss up the chimney, getting 61 %"
+      ]
+    },
+    "fuel": {
+      "prompt": "Find the heat the fuel must supply, in MW.",
+      "hint": "Power delivered divided by the efficiency.",
+      "commonMistakes": [
+        "multiplied by the efficiency, getting 347 MW"
+      ]
+    },
+    "waste": {
+      "prompt": "Find the heat thrown away, in MW, chimney and cooling together.",
+      "hint": "The first law: what goes in and does not come out as work.",
+      "commonMistakes": [
+        "counted the cooling water only and forgot the chimney"
+      ]
+    }
+  },
+  "finalAnswerProse": "The plant turns 57.9 % of the heat into work. Its fuel supplies 1037 MW, and 437 MW are thrown away.",
+  "walkthrough": "Follow 100 J of fuel heat. The gas turbine makes 40 J of work and leaves 60 J in the exhaust. Of these, 85 % or 51 J reach the boiler. The steam cycle turns 35 % of 51 J into work: 17.85 J.\n\nIn all 57.85 J of work come from 100 J. As a formula: η = η1 + f η2 (1 − η1). With f = 1 it becomes η1 + η2 − η1η2, which would give 61.0 %. The chimney costs three points.\n\nFor 600 MW of work the fuel supplies 600/0.5785 = 1037 MW. The rest, 437 MW, is thrown away: 9 J of every 100 J up the chimney and 33.15 J into the cooling water.\n\nA steam plant of 40 % would throw away 900 MW for the same power, about twice as much."
+}

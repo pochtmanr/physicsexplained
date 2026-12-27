@@ -1,0 +1,55 @@
+{
+  "statement": "Two tanks hold 10 kg of water each, one at 353 K and one at 293 K. An ideal engine runs between them until they have the same temperature and it stops. Find that temperature and the work done. Then find how much entropy is made if the two tanks are simply poured together instead. The specific heat of water is 4186 J/(kg·K).",
+  "steps": {
+    "approach": {
+      "prompt": "What decides the final temperature when the engine is ideal?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It is the mean of the two, 323 K, by conservation of energy.",
+          "why": "That holds when all the heat that leaves one tank reaches the other. Here part of it leaves as work, so the tanks end colder."
+        },
+        {
+          "id": "b",
+          "text": "The efficiency 1 − 293/353, applied to all the heat.",
+          "why": "The efficiency falls while the tanks approach each other. It has its first value only at the first moment."
+        },
+        {
+          "id": "c",
+          "text": "The total entropy of the two tanks does not change."
+        },
+        {
+          "id": "d",
+          "text": "The work must equal the heat given off by the hot tank.",
+          "why": "Then the cold tank would receive nothing. An engine that turns all its heat into work is forbidden by the second law."
+        }
+      ]
+    },
+    "T_f": {
+      "prompt": "Find the final temperature T_f, in kelvins.",
+      "hint": "mc ln(T_f/T₁) + mc ln(T_f/T₂) = 0, so T_f² = T₁T₂.",
+      "commonMistakes": [
+        "took the arithmetic mean, 323 K",
+        "took the root of the temperatures in °C, which gives 40 °C"
+      ]
+    },
+    "W": {
+      "prompt": "Find the work done by the engine, in kilojoules.",
+      "hint": "W is the heat given off by the hot tank minus the heat taken in by the cold one: mc(T₁ + T₂ − 2T_f).",
+      "commonMistakes": [
+        "gave the heat from the hot tank, 1314 kJ",
+        "rounded T_f to a whole kelvin, which spoils the small difference"
+      ]
+    },
+    "DS": {
+      "prompt": "Now the tanks are poured together. Find the total change of entropy, in J/K.",
+      "hint": "Both end at 323 K. Add mc ln(323/353) and mc ln(323/293).",
+      "commonMistakes": [
+        "gave zero, because no heat came from outside",
+        "added the sizes of the two changes"
+      ]
+    }
+  },
+  "finalAnswerProse": "The engine stops at 321.6 K after 117 kJ of work. Poured together, the water makes 363 J/K of new entropy.",
+  "walkthrough": "An ideal engine makes no entropy. The hot tank changes by mc ln(T_f/T₁) and the cold one by mc ln(T_f/T₂), and the sum is zero: T_f² = T₁T₂, T_f = √(353 × 293) = 321.6 K.\n\nThe work is the energy that is missing from the tanks at the end: 10 × 4186 × (353 + 293 − 2 × 321.604) = 41860 × 2.793 = 117 kJ. It is a small part of the 1314 kJ that left the hot tank, because the two temperatures were never far apart.\n\nPoured together, the water ends at 323 K. The total change of entropy is 41860 × [ln(323/353) + ln(323/293)] = 41860 × 0.00866 = 363 J/K.\n\nCheck: 363 J/K times about 322 K is 117 kJ, the work that was given up."
+}

@@ -9,10 +9,12 @@ import { NextIntlClientProvider } from "next-intl";
 import scenes from "@/messages/en/scenes.json";
 
 import { CarnotCycleScene } from "@/components/physics/heat-engines-and-carnot/carnot-cycle-scene";
+import { CarnotTheoremScene } from "@/components/physics/heat-engines-and-carnot/carnot-theorem-scene";
 import { EngineEfficiencyBarsScene } from "@/components/physics/heat-engines-and-carnot/engine-efficiency-bars-scene";
-import { TsDiagramScene } from "@/components/physics/heat-engines-and-carnot/ts-diagram-scene";
 import { ClausiusVsKelvinScene } from "@/components/physics/the-second-law/clausius-vs-kelvin-scene";
+import { EnergyAllowsEntropyForbidsScene } from "@/components/physics/the-second-law/energy-allows-entropy-forbids-scene";
 import { PerpetualMotionScene } from "@/components/physics/the-second-law/perpetual-motion-scene";
+import { EntropyTwoPathsScene } from "@/components/physics/entropy-and-the-clausius-inequality/entropy-two-paths-scene";
 import { EntropyMixingScene } from "@/components/physics/entropy-and-the-clausius-inequality/entropy-mixing-scene";
 import { ReversibleVsIrreversibleDsScene } from "@/components/physics/entropy-and-the-clausius-inequality/reversible-vs-irreversible-ds-scene";
 import { TsDiagramReduxScene } from "@/components/physics/entropy-and-the-clausius-inequality/ts-diagram-redux-scene";
@@ -28,6 +30,13 @@ beforeAll(() => {
     }
     (globalThis as unknown as { ResizeObserver: typeof ROShim }).ResizeObserver = ROShim;
   }
+  // Animated scenes ask for the reader's motion setting.
+  window.matchMedia ??= ((query: string) => ({
+    matches: false,
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  })) as unknown as typeof window.matchMedia;
   // Stubbed 2D context so applyDpr() returns truthy and draw() runs in full.
   const ctxStub = new Proxy(
     {},
@@ -57,10 +66,12 @@ afterEach(() => {
 
 const SCENES = [
   ["CarnotCycleScene", CarnotCycleScene],
+  ["CarnotTheoremScene", CarnotTheoremScene],
   ["EngineEfficiencyBarsScene", EngineEfficiencyBarsScene],
-  ["TsDiagramScene", TsDiagramScene],
   ["ClausiusVsKelvinScene", ClausiusVsKelvinScene],
+  ["EnergyAllowsEntropyForbidsScene", EnergyAllowsEntropyForbidsScene],
   ["PerpetualMotionScene", PerpetualMotionScene],
+  ["EntropyTwoPathsScene", EntropyTwoPathsScene],
   ["EntropyMixingScene", EntropyMixingScene],
   ["ReversibleVsIrreversibleDsScene", ReversibleVsIrreversibleDsScene],
   ["TsDiagramReduxScene", TsDiagramReduxScene],

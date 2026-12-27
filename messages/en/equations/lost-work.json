@@ -1,0 +1,15 @@
+{
+  "name": "Lost Work",
+  "whatItSolves": "Gives the work an engine fails to deliver, compared with an ideal engine that takes in the same heat, from the entropy made in all.",
+  "whenToUse": "Heat engines and power stations that give off heat to surroundings at one temperature. Heat that simply flows from hot to cold is the case W = 0. It shows which part of a plant wastes the most work.",
+  "whenNotTo": "With the entropy change of one body alone; it needs the total. When heat is given off at several temperatures. As a loss of energy: the energy is still there, as heat on the cold side.",
+  "commonMistakes": "Multiplying by the hot temperature or by the difference of temperatures. Calling entropy itself lost work: entropy is in J/K and work in J. Taking all the rejected heat as lost, although part of it must be given off by any engine.",
+  "validity": "Holds for the same heat taken in at the same temperature, with the cold side at the constant absolute temperature T_c. It is zero for a reversible engine and never negative.",
+  "symbols": {
+    "W_lost": "Work that is not delivered.",
+    "W_max": "Work an ideal, reversible engine would do with the same heat.",
+    "W": "Work really done.",
+    "T_c": "Absolute temperature of the cold side.",
+    "DS_total": "Change in the entropy of everything that takes part."
+  }
+}

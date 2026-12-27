@@ -378,12 +378,6 @@ export const TERM_SEO: Record<string, TermSeo> = {
       en: "Total internal reflection happens when light in glass or water meets the surface beyond the critical angle, sin θ_c = n₂/n₁, and all of it reflects.",
     },
   },
-  "clausius-statement": {
-    title: { en: "Clausius Statement of the Second Law of Thermodynamics" },
-    description: {
-      en: "The Clausius statement: heat does not flow by itself from a colder body to a hotter one. A fridge can move heat that way only because work is put in.",
-    },
-  },
   "running-coupling": {
     title: { en: "Running Coupling: Why the Strength of a Force Changes" },
     description: {

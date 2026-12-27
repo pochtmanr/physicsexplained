@@ -1,0 +1,68 @@
+{
+  "statement": "One mole of air (C_V = 20.8 J/(mol·K), γ = 1.40) goes round an ideal Otto cycle with a compression ratio of 8.0. It is at 300 K before the compression and reaches 2000 K at the end of the heating. Find the temperatures after the compression and after the expansion, the heat taken in, the heat given out, and the efficiency.",
+  "steps": {
+    "approach": {
+      "prompt": "Which relation gives the temperature at the end of the compression?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "PV = nRT with constant T, since the gas is only squeezed.",
+          "why": "A fast compression without heat raises the temperature. Constant temperature would need the heat to be led away."
+        },
+        {
+          "id": "b",
+          "text": "T proportional to V, as for a gas heated at constant pressure.",
+          "why": "Here the volume shrinks and the temperature rises, the opposite of that law. The pressure is not constant."
+        },
+        {
+          "id": "c",
+          "text": "T V^(γ − 1) constant, since no heat is exchanged."
+        },
+        {
+          "id": "d",
+          "text": "T V^γ constant, since no heat is exchanged.",
+          "why": "The exponent γ belongs to the relation between pressure and volume, P V^γ. For the temperature it is γ − 1."
+        }
+      ]
+    },
+    "T2": {
+      "prompt": "Find the temperature after the compression.",
+      "hint": "T2 = T1 r^(γ − 1), with 8.0^0.40 = 2.30.",
+      "commonMistakes": [
+        "used the exponent γ, getting 5510 K",
+        "divided instead of multiplying"
+      ]
+    },
+    "T4": {
+      "prompt": "Find the temperature after the expansion.",
+      "hint": "The expansion covers the same volume ratio backwards: T4 = T3 / r^(γ − 1).",
+      "commonMistakes": [
+        "assumed the gas returns to 300 K by expanding; it is still hot when the exhaust valve opens"
+      ]
+    },
+    "Q_h": {
+      "prompt": "Find the heat taken in, in kJ.",
+      "hint": "No work is done at constant volume: Q_h = C_V (T3 − T2).",
+      "commonMistakes": [
+        "used T3 − T1, which counts the warming done by the compression as heat",
+        "used C_P although the volume is constant"
+      ]
+    },
+    "Q_c": {
+      "prompt": "Find the heat given out, in kJ, as a positive amount.",
+      "hint": "Q_c = C_V (T4 − T1).",
+      "commonMistakes": [
+        "used T3 − T4, which is the cooling by expansion"
+      ]
+    },
+    "eta": {
+      "prompt": "Find the efficiency, in percent.",
+      "hint": "1 − Q_c/Q_h. Compare it with 1 − r^(1 − γ).",
+      "commonMistakes": [
+        "divided Q_c by Q_h and forgot to subtract from 1"
+      ]
+    }
+  },
+  "finalAnswerProse": "The air reaches 689 K after the compression and 871 K after the expansion. It takes in 27.3 kJ and gives out 11.9 kJ, so the efficiency is 56.5 %.",
+  "walkthrough": "Neither the compression nor the expansion exchanges heat, so T V^(γ − 1) is constant on both, and both cover the volume ratio 8.0. The factor is 8.0^0.40 = 2.297.\n\nAfter the compression: 300 × 2.297 = 689 K. After the expansion: 2000 / 2.297 = 871 K.\n\nThe heats belong to the two legs at constant volume. In: 20.8 × (2000 − 689) = 27.3 kJ. Out: 20.8 × (871 − 300) = 11.9 kJ.\n\nThe efficiency is 1 − 11.87/27.26 = 0.565. The short formula agrees: 1 − 8.0^(−0.40) = 0.565.\n\nThe agreement is no accident. T3 and T2 are 2.297 times T4 and T1, so their difference is 2.297 times as large as well, whatever the highest temperature. Try 1500 K in place of 2000 K: the heats change and the efficiency does not."
+}

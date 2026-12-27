@@ -1,211 +1,343 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
-  FONT_HUD,
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
-  hexToRgba,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
   drawArrow,
-  drawSectionTitle,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useFigureLinkTarget,
+  useSceneHover,
   useSceneSize,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
-import { oceanEngine } from "@/lib/physics/thermodynamics/second-law";
+} from "@/components/physics/_shared";
+import { ZERO_CELSIUS } from "@/lib/physics/thermodynamics/entropy-ledger";
+import { REAL_OCEAN_PLANT, oceanLedger } from "@/lib/physics/thermodynamics/second-law-figures";
 
-/**
- * FIG.09b — Perpetual motion of the second kind, and its cure.
- *
- * An engine that draws heat from a single warm reservoir — the ocean surface —
- * and turns it entirely into work would violate the Kelvin–Planck statement. It
- * does not break energy conservation; the ocean is vast. It breaks the Second
- * Law, and so it cannot run. Switch on a colder deep-water reservoir and the
- * machine springs to life, now bounded by (T_surface − T_deep)/T_surface — the
- * principle behind real ocean-thermal power.
- */
+/** Heat taken from the surface water while the engine runs, J. */
+const HEAT = 1000;
+/** Smallest gap kept between the two temperatures, K. */
+const GAP = 1;
+/** End of the scale of efficiencies. */
+const SCALE_TOP = 0.1;
+/** The published range holds for a gap near 22 K; below this limit it is left out. */
+const REAL_FROM = 0.06;
 
-export function PerpetualMotionScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const tokens = useSceneTokens();
-  const [coldOn, setColdOn] = useState(false);
-  const [tSurface, setTSurface] = useState(298); // ~25 °C
-  const [tDeep, setTDeep] = useState(278); // ~5 °C
-
-  const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.58,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 320,
-  });
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
-    if (!ctx) return;
-    draw(ctx, tokens, { coldOn, tSurface, tDeep }, width, height);
-  }, [coldOn, tSurface, tDeep, tokens, width, height]);
-
-  const effectiveDeep = coldOn ? tDeep : tSurface;
-  const result = oceanEngine(tSurface, effectiveDeep);
-
+function LinkedRow({ guideKey, children }: { guideKey: string; children: React.ReactNode }) {
+  const { props } = useFigureLinkTarget(guideKey, "scene");
   return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="An ocean engine. With only a warm surface reservoir it cannot run — perpetual motion of the second kind. With a colder deep reservoir switched on, it runs, bounded by the temperature difference."
-      />
-      <div className="mt-3 flex flex-wrap items-center gap-2 font-mono text-xs">
-        <button
-          type="button"
-          onClick={() => setColdOn((c) => !c)}
-          className="cursor-pointer rounded-sm border px-2 py-0.5"
-          style={
-            coldOn
-              ? { borderColor: "var(--color-blue)", color: "var(--color-blue)" }
-              : { borderColor: "var(--color-fg-4)", color: "var(--color-fg-3)" }
-          }
-        >
-          {coldOn ? "deep-ocean reservoir: ON" : "deep-ocean reservoir: OFF"}
-        </button>
-        <span className="text-[var(--color-fg-3)]">
-          {result.works
-            ? `runs · η ≤ ${(result.efficiencyBound * 100).toFixed(1)}%`
-            : "stalled · η ≤ 0% (forbidden)"}
-        </span>
-      </div>
-      <div className="mt-2 flex flex-col gap-2 font-mono text-xs text-[var(--color-fg-2)]">
-        <div className="flex items-center gap-3">
-          <span className="w-28 shrink-0" style={{ color: "var(--color-red)" }}>
-            surface: {(tSurface - 273).toFixed(0)} °C
-          </span>
-          <input
-            type="range"
-            min={283}
-            max={303}
-            step={1}
-            value={tSurface}
-            onChange={(e) => setTSurface(Math.max(tDeep + 1, parseFloat(e.target.value)))}
-            className="flex-1"
-            style={{ accentColor: "var(--color-red)" }}
-          />
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="w-28 shrink-0" style={{ color: "var(--color-blue)" }}>
-            deep: {(tDeep - 273).toFixed(0)} °C
-          </span>
-          <input
-            type="range"
-            min={275}
-            max={297}
-            step={1}
-            value={tDeep}
-            disabled={!coldOn}
-            onChange={(e) => setTDeep(Math.min(tSurface - 1, parseFloat(e.target.value)))}
-            className="flex-1"
-            style={{ accentColor: "var(--color-blue)", opacity: coldOn ? 1 : 0.4 }}
-          />
-        </div>
-      </div>
+    <div className="figure-link flex flex-wrap items-center gap-2" {...props}>
+      {children}
     </div>
   );
 }
 
-interface DrawState {
-  coldOn: boolean;
-  tSurface: number;
-  tDeep: number;
-}
+/**
+ * An engine that takes its heat from the sea. With the surface water alone it
+ * stands still. With cold water from the deep it runs, and the two temperatures
+ * limit the share of the heat it can turn into work.
+ */
+export function PerpetualMotionScene() {
+  const t = useTranslations("scenes.perpetualMotion");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tokens = useSceneTokens();
+  const [deepOn, setDeepOn] = useState(false);
+  const [surface, setSurface] = useState(25);
+  const [deep, setDeep] = useState(5);
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.58,
+    maxHeight: 390,
+    minHeight: 350,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const ledger = oceanLedger(HEAT, surface + ZERO_CELSIUS, deepOn ? deep + ZERO_CELSIUS : null);
+  const showReal = ledger.limit >= REAL_FROM;
 
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  s: DrawState,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-  drawSectionTitle(ctx, 16, 4, "THE OCEAN ENGINE", tokens.textMute);
+  // ---- Layout: the engine between two layers of water, then the scale ----
+  const u = (n: number) => n * tokens.scale;
+  const bar = u(28);
+  const surfaceTop = u(10);
+  const scaleH = u(76);
+  const deepTop = height - scaleH - bar;
+  const midY = (surfaceTop + bar + deepTop) / 2;
+  const r = u(24);
+  const cx = width * 0.3;
+  const workFrom = cx + r + u(5);
+  const workTo = Math.min(width - u(10), workFrom + u(180));
+  const scaleX0 = u(16);
+  const scaleX1 = width - u(28);
+  const scaleY = height - u(30);
+  const toX = (share: number) => scaleX0 + (share / SCALE_TOP) * (scaleX1 - scaleX0);
 
-  const PAD = 16;
-  const surfY = PAD + 30;
-  const barH = 18;
-  const engY = H * 0.5;
-  const deepY = H - PAD - 30;
-  const cx = W * 0.42;
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    if (y <= surfaceTop + bar) return "surface";
+    if (y >= deepTop && y <= deepTop + bar) return "deep";
+    if (y > deepTop + bar) {
+      const inReal =
+        showReal && x >= toX(REAL_OCEAN_PLANT.low) - u(4) && x <= toX(REAL_OCEAN_PLANT.high) + u(4);
+      return inReal ? "real" : "limit";
+    }
+    if (ledger.runs && x >= workFrom && x <= workTo && Math.abs(y - midY) <= u(24)) return "work";
+    if (ledger.runs && y > midY + r && x >= cx - u(12) && x <= cx + u(76)) return "rejected";
+    return null;
+  });
 
-  // surface (warm) reservoir
-  ctx.fillStyle = hexToRgba(tokens.red, 0.22);
-  ctx.fillRect(PAD, surfY, W - 2 * PAD, barH);
-  ctx.fillStyle = tokens.red;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillText(`WARM SURFACE  T = ${(s.tSurface - 273).toFixed(0)} °C`, PAD + 4, surfY - 4);
+  // A static drawing: it repaints whenever the component renders.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const bounds = { width, height };
+    const on = (key: string) => activeKey === key;
+    const hud = { bounds, font: tokens.fontHud } as const;
+    const small = { bounds, font: tokens.fontHudSmall, color: tokens.textLabel } as const;
 
-  // deep (cold) reservoir — only if on
-  if (s.coldOn) {
-    ctx.fillStyle = hexToRgba(tokens.blue, 0.22);
-    ctx.fillRect(PAD, deepY, W - 2 * PAD, barH);
-    ctx.fillStyle = tokens.blue;
-    ctx.fillText(`COLD DEEP  T = ${(s.tDeep - 273).toFixed(0)} °C`, PAD + 4, deepY + barH + 11);
-  } else {
-    ctx.strokeStyle = hexToRgba(tokens.textFaint, 0.6);
-    ctx.setLineDash([4, 4]);
-    ctx.strokeRect(PAD, deepY, W - 2 * PAD, barH);
-    ctx.setLineDash([]);
-    ctx.fillStyle = tokens.textFaint;
-    ctx.fillText("no cold reservoir", PAD + 4, deepY + barH + 11);
-  }
+    // ---- The two layers of water ----
+    for (const [key, top, color, celsius, present] of [
+      ["surface", surfaceTop, tokens.red, surface, true],
+      ["deep", deepTop, tokens.blue, deep, deepOn],
+    ] as const) {
+      if (present) {
+        ctx.fillStyle = hexToRgba(color, on(key) ? 0.4 : 0.25);
+        ctx.fillRect(u(8), top, width - u(16), bar);
+      }
+      ctx.strokeStyle = present ? color : tokens.axes;
+      ctx.lineWidth = u(on(key) ? 2 : 1);
+      ctx.setLineDash(present ? [] : [u(4), u(4)]);
+      ctx.strokeRect(u(8), top, width - u(16), bar);
+      ctx.setLineDash([]);
+      drawLabel(ctx, t(present ? key : "noDeep"), u(16), top + bar / 2, {
+        ...hud,
+        color: present ? tokens.textBright : tokens.textLabel,
+        direction: "inherit",
+      });
+      if (present) {
+        drawLabel(ctx, `${celsius} °C`, width - u(16), top + bar / 2, {
+          ...hud,
+          color: tokens.textBright,
+          align: "right",
+        });
+      }
+    }
 
-  const effDeep = s.coldOn ? s.tDeep : s.tSurface;
-  const res = oceanEngine(s.tSurface, effDeep);
+    // ---- The engine ----
+    const color = ledger.runs ? tokens.textDim : tokens.red;
+    ctx.fillStyle = hexToRgba(color, 0.15);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = u(2.5);
+    ctx.beginPath();
+    ctx.arc(cx, midY, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    if (ledger.runs) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(cx, midY, u(5), 0, Math.PI * 2);
+      ctx.fill();
 
-  // heat in from surface
-  drawArrow(ctx, cx, surfY + barH, cx, engY - 28, tokens.amber, 2.6, 10);
-  ctx.fillStyle = tokens.amber;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillText("Q_in", cx + 8, (surfY + barH + engY) / 2 - 14);
+      const gap = u(5);
+      const arrow = (
+        x0: number,
+        y0: number,
+        x1: number,
+        y1: number,
+        joules: number,
+        ink: string,
+        strong: boolean,
+      ) => {
+        const w = u(1.5 + 4 * Math.sqrt(joules / HEAT)) + (strong ? u(1) : 0);
+        drawArrow(ctx, x0, y0, x1, y1, ink, w, w * 1.6 + u(6));
+      };
+      const inFrom = surfaceTop + bar + gap;
+      const inTo = midY - r - gap;
+      const outFrom = midY + r + gap;
+      const outTo = deepTop - gap;
+      arrow(cx, inFrom, cx, inTo, ledger.heat, tokens.red, on("surface"));
+      arrow(cx, outFrom, cx, outTo, ledger.rejected, tokens.blue, on("rejected"));
+      arrow(workFrom, midY, workTo, midY, ledger.work, tokens.mint, on("work"));
+      drawLabel(ctx, `${ledger.heat.toFixed(0)} J`, cx + u(16), (inFrom + inTo) / 2, {
+        ...hud,
+        color: tokens.red,
+      });
+      drawLabel(ctx, `≥ ${ledger.rejected.toFixed(0)} J`, cx + u(16), (outFrom + outTo) / 2, {
+        ...hud,
+        color: tokens.blue,
+      });
+      drawLabel(ctx, `≤ ${ledger.work.toFixed(0)} J`, (workFrom + workTo) / 2, midY - u(17), {
+        ...hud,
+        color: tokens.mint,
+        align: "center",
+      });
+      drawLabel(ctx, t("work"), (workFrom + workTo) / 2, midY + u(17), {
+        ...small,
+        align: "center",
+        direction: "inherit",
+      });
+    } else {
+      const d = r * 0.5;
+      ctx.lineWidth = u(4);
+      ctx.beginPath();
+      ctx.moveTo(cx - d, midY - d);
+      ctx.lineTo(cx + d, midY + d);
+      ctx.moveTo(cx - d, midY + d);
+      ctx.lineTo(cx + d, midY - d);
+      ctx.stroke();
+      drawLabel(ctx, t("stalled"), workFrom + u(6), midY, {
+        ...hud,
+        color: tokens.textBright,
+        direction: "inherit",
+      });
+    }
 
-  // engine box
-  const boxOk = res.works;
-  const bw = 110;
-  const bh = 54;
-  ctx.fillStyle = boxOk ? hexToRgba(tokens.cyan, 0.1) : hexToRgba(tokens.red, 0.12);
-  ctx.fillRect(cx - bw / 2, engY - bh / 2, bw, bh);
-  ctx.strokeStyle = boxOk ? tokens.cyan : tokens.red;
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(cx - bw / 2, engY - bh / 2, bw, bh);
-  ctx.fillStyle = tokens.textBright;
-  ctx.font = FONT_HUD;
-  ctx.textAlign = "center";
-  ctx.fillText("ocean engine", cx, engY - bh / 2 - 6);
+    // ---- The scale: the limit, and what real plants would reach ----
+    drawLabel(ctx, t("scaleTitle"), scaleX0, deepTop + bar + u(14), {
+      bounds,
+      color: tokens.textDim,
+      font: tokens.fontLabel,
+      direction: "inherit",
+    });
+    const thick = u(10);
+    ctx.fillStyle = hexToRgba(tokens.mint, on("limit") ? 0.5 : 0.3);
+    ctx.fillRect(scaleX0, scaleY - thick / 2, toX(ledger.limit) - scaleX0, thick);
+    ctx.strokeStyle = tokens.axes;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(scaleX0, scaleY - thick / 2, scaleX1 - scaleX0, thick);
+    for (const percent of [0, 5, 10]) {
+      const x = toX(percent / 100);
+      ctx.beginPath();
+      ctx.moveTo(x, scaleY + thick / 2);
+      ctx.lineTo(x, scaleY + thick / 2 + u(4));
+      ctx.stroke();
+      drawLabel(ctx, `${percent}%`, x, scaleY + u(18), { ...small, align: "center" });
+    }
+    if (showReal) {
+      const x0 = toX(REAL_OCEAN_PLANT.low);
+      const x1 = toX(REAL_OCEAN_PLANT.high);
+      ctx.fillStyle = hexToRgba(tokens.amber, on("real") ? 0.9 : 0.6);
+      ctx.fillRect(x0, scaleY - thick / 2, x1 - x0, thick);
+      drawLabel(ctx, t("realMark"), (x0 + x1) / 2, scaleY - u(14), {
+        ...small,
+        color: tokens.amber,
+        align: "center",
+        direction: "inherit",
+      });
+    }
+    const limitX = toX(ledger.limit);
+    ctx.strokeStyle = tokens.mint;
+    ctx.lineWidth = u(on("limit") ? 4 : 2.5);
+    ctx.beginPath();
+    ctx.moveTo(limitX, scaleY - thick / 2 - u(3));
+    ctx.lineTo(limitX, scaleY + thick / 2 + u(3));
+    ctx.stroke();
+    drawLabel(ctx, t("limitMark"), limitX, scaleY - u(14), {
+      ...small,
+      color: tokens.mint,
+      align: "center",
+      direction: "inherit",
+    });
+  });
 
-  if (boxOk) {
-    // work out
-    drawArrow(ctx, cx + bw / 2, engY, cx + bw / 2 + 80, engY, tokens.mint, 2.6, 10);
-    ctx.fillStyle = tokens.mint;
-    ctx.fillText("W", cx + bw / 2 + 92, engY + 4);
-    // waste heat to deep
-    drawArrow(ctx, cx, engY + bh / 2, cx, deepY, tokens.blue, 2.4, 9);
-    ctx.fillStyle = tokens.blue;
-    ctx.font = FONT_HUD_SMALL;
-    ctx.fillText("Q_out", cx + 8, (engY + deepY) / 2 + 4);
-    ctx.fillStyle = tokens.textMute;
-    ctx.textAlign = "center";
-    ctx.fillText(`η ≤ ${(res.efficiencyBound * 100).toFixed(1)}%`, cx, engY + 4);
-  } else {
-    ctx.fillStyle = tokens.red;
-    ctx.font = FONT_HUD;
-    ctx.fillText("✕ cannot run", cx, engY + 4);
-    ctx.fillStyle = tokens.textMute;
-    ctx.font = FONT_HUD_SMALL;
-    ctx.fillText("perpetual motion of the second kind", cx, engY + bh / 2 + 16);
-  }
-
-  ctx.textAlign = "left";
+  return (
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <p className="mt-2 px-2 text-sm text-[var(--color-fg-1)]" aria-live="polite">
+            {t(deepOn ? "runsText" : "stalledText")}
+          </p>
+          <SceneReadout
+            items={[
+              {
+                label: t("limit"),
+                value: `${(ledger.limit * 100).toFixed(1)}%`,
+                color: "var(--color-mint)",
+                guideKey: "limit",
+              },
+              {
+                label: t("work"),
+                value: ledger.runs ? `≤ ${ledger.work.toFixed(0)} J` : "0 J",
+                color: "var(--color-mint)",
+                guideKey: "work",
+              },
+              {
+                label: t("rejected"),
+                value: ledger.runs ? `≥ ${ledger.rejected.toFixed(0)} J` : "0 J",
+                color: "var(--color-blue)",
+                guideKey: "rejected",
+              },
+              {
+                label: t("real"),
+                value: showReal
+                  ? `${REAL_OCEAN_PLANT.low * 100}–${REAL_OCEAN_PLANT.high * 100}%`
+                  : "–",
+                color: "var(--color-amber)",
+                guideKey: "real",
+              },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <LinkedRow guideKey="water">
+            {(
+              [
+                ["surfaceOnly", false],
+                ["withDeep", true],
+              ] as const
+            ).map(([key, value]) => (
+              <Button
+                key={key}
+                active={deepOn === value}
+                aria-pressed={deepOn === value}
+                onClick={() => setDeepOn(value)}
+              >
+                {t(key)}
+              </Button>
+            ))}
+          </LinkedRow>
+          <SceneSlider
+            label={t("surface")}
+            guideKey="surface"
+            value={surface}
+            min={10}
+            max={30}
+            step={1}
+            onChange={(v) => setSurface(Math.max(deep + GAP, v))}
+            display={`${surface} °C`}
+          />
+          <SceneSlider
+            label={t("deep")}
+            guideKey="deep"
+            value={deep}
+            min={2}
+            max={24}
+            step={1}
+            onChange={(v) => {
+              setDeep(Math.min(surface - GAP, v));
+              setDeepOn(true);
+            }}
+            display={`${deep} °C`}
+          />
+        </SceneControlGroup>
+      </div>
+    </div>
+  );
 }

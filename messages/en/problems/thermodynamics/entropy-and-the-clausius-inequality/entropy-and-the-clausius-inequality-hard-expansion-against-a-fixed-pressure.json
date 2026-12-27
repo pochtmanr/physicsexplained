@@ -1,0 +1,55 @@
+{
+  "statement": "One mole of an ideal gas is kept in a bath at 300 K. The catch of its piston is released, and the gas expands from 10 L to 25 L against a constant outside pressure equal to its own final pressure. It ends at 300 K. Find the change of entropy of the gas and of the bath, and the work lost compared with a slow, reversible expansion. Use R = 8.314 J/(mol·K).",
+  "steps": {
+    "approach": {
+      "prompt": "How is the change of entropy of the gas found?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "From a reversible expansion at 300 K between the same two states."
+        },
+        {
+          "id": "b",
+          "text": "From the heat the gas really took in, divided by 300 K.",
+          "why": "That sum is smaller than the change of entropy whenever the process is irreversible. It gives 4.99 J/K, the entropy the bath lost."
+        },
+        {
+          "id": "c",
+          "text": "It is zero, because the temperature does not change.",
+          "why": "Entropy depends on the volume as well as on the temperature. The gas has two and a half times the room."
+        },
+        {
+          "id": "d",
+          "text": "It cannot be found, because the process is irreversible.",
+          "why": "Entropy is a property of the state. The two end states are known, so any reversible path between them will do."
+        }
+      ]
+    },
+    "DS_gas": {
+      "prompt": "Find the change of entropy of the gas, in J/K.",
+      "hint": "ΔS = nR ln(V₂/V₁) = 8.314 × ln 2.5.",
+      "commonMistakes": [
+        "used log base 10, which gives 3.31 J/K",
+        "multiplied by the temperature: that is work, 2285 J"
+      ]
+    },
+    "DS_bath": {
+      "prompt": "Find the change of entropy of the bath, in J/K.",
+      "hint": "The gas does W = P₂(V₂ − V₁) of work and takes in as much heat. P₂ = nRT/V₂.",
+      "commonMistakes": [
+        "took minus the change of the gas: true only for the reversible expansion",
+        "used the pressure at the start"
+      ]
+    },
+    "W_lost": {
+      "prompt": "Find the work lost, in joules.",
+      "hint": "Multiply the total change of entropy by the temperature of the bath, 300 K.",
+      "commonMistakes": [
+        "gave the work done, 1497 J",
+        "multiplied only the entropy of the gas by 300 K, which gives the reversible work"
+      ]
+    }
+  },
+  "finalAnswerProse": "The gas gains 7.62 J/K, the bath loses 4.99 J/K, and 789 J of work are lost.",
+  "walkthrough": "Entropy depends only on the state, so the gas gains what it would gain in a reversible expansion at 300 K: 8.314 × ln 2.5 = 7.62 J/K.\n\nFor the bath the real heat counts. The final pressure is nRT/V₂ = 2494 J/25 L = 99.8 kPa, and the work against it is 99.8 kPa × 15 L = 1497 J. The internal energy does not change, so the gas took in 1497 J. The bath lost 1497/300 = 4.99 J/K.\n\nThe total entropy grew by 7.62 − 4.99 = 2.63 J/K. At 300 K that is 300 × 2.63 = 789 J of lost work.\n\nCheck: the reversible expansion does nRT ln 2.5 = 2285 J, and 2285 − 1497 = 789 J, up to rounding."
+}

@@ -1,0 +1,55 @@
+{
+  "statement": "A hot plate kept at 500 K gives 5000 J of heat to a kitchen at 293 K. Both keep their temperatures. Find the change of entropy of the plate, of the kitchen and of the two together.",
+  "steps": {
+    "DS_h": {
+      "prompt": "Find the change of entropy of the plate, in J/K.",
+      "hint": "The plate gives off heat, so its entropy falls: −5000/500.",
+      "commonMistakes": [
+        "left out the minus sign: the plate loses heat",
+        "divided by the temperature of the kitchen"
+      ]
+    },
+    "DS_c": {
+      "prompt": "Find the change of entropy of the kitchen, in J/K.",
+      "hint": "The kitchen receives the same 5000 J at 293 K.",
+      "commonMistakes": [
+        "used 20 °C in place of 293 K, which gives 250 J/K",
+        "divided by the temperature of the plate, which makes the total zero"
+      ]
+    },
+    "approach": {
+      "prompt": "The kitchen gains more entropy than the plate loses. Where does the difference come from?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It came out of the plate together with the heat.",
+          "why": "The plate lost only 10.0 J/K, and the kitchen gained 17.1 J/K. The difference was in neither of them before."
+        },
+        {
+          "id": "b",
+          "text": "It was made while the heat crossed from 500 K to 293 K."
+        },
+        {
+          "id": "c",
+          "text": "It came from energy that was lost on the way.",
+          "why": "No energy was lost. All 5000 J that left the plate arrived in the kitchen."
+        },
+        {
+          "id": "d",
+          "text": "It was in the kitchen air already and was only set free.",
+          "why": "Entropy is a property of the state. The change of state is the heat received, and that raised it by 17.1 J/K in all."
+        }
+      ]
+    },
+    "DS": {
+      "prompt": "Find the total change of entropy, in J/K.",
+      "hint": "Add the two, with their signs.",
+      "commonMistakes": [
+        "added the two sizes and got 27.1 J/K",
+        "divided the heat by the difference of the temperatures"
+      ]
+    }
+  },
+  "finalAnswerProse": "The plate loses 10.0 J/K, the kitchen gains 17.1 J/K, and the total grows by 7.06 J/K.",
+  "walkthrough": "Both bodies keep their temperatures, so each change is heat over temperature.\n\nThe plate gives off 5000 J at 500 K: ΔS = −5000/500 = −10.0 J/K.\n\nThe kitchen receives 5000 J at 293 K: ΔS = 5000/293 = +17.1 J/K.\n\nThe total is 17.06 − 10.00 = 7.06 J/K. It is positive, as it must be for heat that runs from hot to cold.\n\nThe energy balances exactly and the entropy does not. The missing 7.06 J/K was made on the way, where the heat crossed a difference of temperature."
+}

@@ -1,0 +1,52 @@
+{
+  "statement": "Suppose an engine existed that took 500 J of heat from a reservoir at 350 K and turned all of it into work. The work drives a perfect refrigerator between a cold reservoir at 280 K and the same hot reservoir at 350 K. Find the heat the refrigerator takes from the cold side, the heat it delivers to the hot side, and the net heat the hot reservoir gains from both machines together.",
+  "steps": {
+    "approach": {
+      "prompt": "What would the two machines together do?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Turn heat from the hot reservoir into work.",
+          "why": "All the work the engine makes is used up by the refrigerator. None is left over."
+        },
+        {
+          "id": "b",
+          "text": "Nothing at all: the two machines cancel.",
+          "why": "The refrigerator delivers more heat than the engine takes, because it also brings heat up from the cold side."
+        },
+        {
+          "id": "c",
+          "text": "Create energy, since more heat arrives at the hot side than leaves it.",
+          "why": "The extra heat comes from the cold reservoir. The energy account closes."
+        },
+        {
+          "id": "d",
+          "text": "Carry heat from cold to hot with no other change, which breaks the Clausius statement."
+        }
+      ]
+    },
+    "Qc": {
+      "prompt": "Find the heat the refrigerator takes from the cold reservoir, in joules.",
+      "hint": "For a perfect refrigerator Q_c = W·T_c/(T_h − T_c), and here W = 500 J.",
+      "commonMistakes": [
+        "used T_h in the numerator, which gives the heat delivered"
+      ]
+    },
+    "Qd": {
+      "prompt": "Find the heat the refrigerator delivers to the hot reservoir, in joules.",
+      "hint": "The first law for the refrigerator: what comes out is the heat taken in plus the work.",
+      "commonMistakes": [
+        "left out the work"
+      ]
+    },
+    "net": {
+      "prompt": "Find the net heat the hot reservoir gains from both machines, in joules.",
+      "hint": "The engine took heat from the same reservoir. Subtract it.",
+      "commonMistakes": [
+        "forgot the 500 J that the engine drew from the hot side"
+      ]
+    }
+  },
+  "finalAnswerProse": "The refrigerator takes 2000 J from the cold side and delivers 2500 J. The hot reservoir gains 2000 J net, exactly what the cold one lost.",
+  "walkthrough": "A perfect refrigerator between 280 K and 350 K moves 280/70 = 4 J of heat for each joule of work. With 500 J of work it takes 2000 J from the cold side and delivers 2000 + 500 = 2500 J.\n\nThe engine had drawn 500 J from the hot reservoir, so its net gain is 2500 − 500 = 2000 J. The cold reservoir has lost 2000 J, no work has come from outside, and both machines are back where they began.\n\nHeat has passed from cold to hot and nothing else has changed. The Clausius statement forbids that, so the engine cannot exist. This is one half of the proof that the two statements are the same law."
+}

@@ -1,0 +1,74 @@
+{
+  "statement": "An ideal steam cycle works between a boiler at 10 MPa, from which the steam comes at 500 °C, and a condenser at 45 °C. Steam tables give, for 10 MPa and 500 °C, h3 = 3375.1 kJ/kg and s3 = 6.5995 kJ/(kg·K). At 45 °C they give h1 = 188.4 kJ/kg and s1 = 0.6386 kJ/(kg·K) for the liquid, and hg = 2582.4 kJ/kg and sg = 8.1633 kJ/(kg·K) for the vapour. The pump needs 10.1 kJ/kg. The turbine is ideal, so the entropy of the steam does not change in it. Find the share x of vapour after the turbine, the enthalpy there, the net work and the heat taken in per kilogram, the efficiency, and the flow of steam for a power of 500 MW.",
+  "steps": {
+    "approach": {
+      "prompt": "The steam leaves the turbine at 45 °C with entropy s3 = 6.5995 kJ/(kg·K). In what state is it?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Dry vapour, since the turbine is fed with superheated steam.",
+          "why": "Dry vapour at 45 °C would have an entropy of 8.1633 kJ/(kg·K). The steam has less, so part of it is liquid."
+        },
+        {
+          "id": "b",
+          "text": "A mixture of vapour and droplets, since s3 lies between s1 and sg."
+        },
+        {
+          "id": "c",
+          "text": "All liquid, since it has given up its energy in the turbine.",
+          "why": "Liquid at 45 °C has an entropy of only 0.6386 kJ/(kg·K). The steam turns to liquid later, in the condenser, where it gives up heat."
+        },
+        {
+          "id": "d",
+          "text": "Superheated steam, since its entropy did not change.",
+          "why": "An unchanged entropy fixes one property, not the kind of state. At 45 °C superheated steam would need more than 8.1633 kJ/(kg·K)."
+        }
+      ]
+    },
+    "x": {
+      "prompt": "Find the share of vapour, x, by mass.",
+      "hint": "The entropy of the mixture is s1 + x (sg − s1). Set it equal to s3.",
+      "commonMistakes": [
+        "divided s3 by sg, getting 0.81"
+      ]
+    },
+    "h4": {
+      "prompt": "Find the enthalpy after the turbine.",
+      "hint": "h4 = h1 + x (hg − h1).",
+      "commonMistakes": [
+        "used hg, as if the steam were dry"
+      ]
+    },
+    "w_net": {
+      "prompt": "Find the net work per kilogram of steam.",
+      "hint": "Turbine work h3 − h4 minus pump work.",
+      "commonMistakes": [
+        "added the pump work",
+        "forgot the pump"
+      ]
+    },
+    "q_in": {
+      "prompt": "Find the heat taken in per kilogram.",
+      "hint": "The water enters the boiler with h2 = h1 + w_p.",
+      "commonMistakes": [
+        "started from h1 and counted the pump's work as heat"
+      ]
+    },
+    "eta": {
+      "prompt": "Find the efficiency, in percent.",
+      "hint": "Net work over heat taken in.",
+      "commonMistakes": [
+        "divided by h3"
+      ]
+    },
+    "flow": {
+      "prompt": "Find the flow of steam for 500 MW, in kg/s.",
+      "hint": "500 MW is 500 000 kJ/s. Each kilogram gives w_net.",
+      "commonMistakes": [
+        "divided by the heat instead of the work, getting 157 kg/s"
+      ]
+    }
+  },
+  "finalAnswerProse": "After the turbine 79.2 % of the steam is vapour and h4 = 2085 kJ/kg. Each kilogram takes in 3177 kJ and gives 1280 kJ of work, so the efficiency is 40.3 %. For 500 MW the plant needs 391 kg of steam per second.",
+  "walkthrough": "The turbine keeps the entropy at 6.5995 kJ/(kg·K). At 45 °C that lies between the values for liquid and vapour, so the steam leaves as a mixture: x = (6.5995 − 0.6386)/(8.1633 − 0.6386) = 0.792.\n\nIts enthalpy is h4 = 188.4 + 0.792 × (2582.4 − 188.4) = 2085 kJ/kg.\n\nThe turbine gives 3375.1 − 2084.9 = 1290.2 kJ/kg. The pump takes back 10.1 kJ/kg, less than 1 %, because liquid water has so small a volume. Net work: 1280 kJ/kg.\n\nThe water enters the boiler with 188.4 + 10.1 = 198.5 kJ/kg, so the heat is 3375.1 − 198.5 = 3177 kJ/kg.\n\nEfficiency: 1280/3177 = 40.3 %. As a check, use the mean temperature of the heating: 3177 kJ/kg over an entropy step of 5.961 kJ/(kg·K) is 533 K, and 1 − 318/533 = 40.3 %.\n\nThe flow is 500 000/1280 = 391 kg/s. The Carnot limit between 500 °C and 45 °C is 58.9 %. The cycle stays below it because most of the heat goes in while the water is still warming or boiling, at 311 °C or less."
+}

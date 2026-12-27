@@ -1,0 +1,16 @@
+{
+  "name": "Efficiency from the Mean Temperature of Heating",
+  "whatItSolves": "Gives the efficiency of a loss-free cycle that takes in heat over a range of temperatures and gives it out at one temperature. The mean temperature is the heat taken in divided by the entropy it brings.",
+  "whenToUse": "Seeing at a glance what a change to a steam plant will gain: whatever raises the mean temperature of heating, or lowers the condenser temperature, raises the efficiency.",
+  "whenNotTo": "For a cycle with friction or other losses that make entropy. When the waste heat leaves over a range of temperatures, unless its mean is used for the cold temperature as well.",
+  "commonMistakes": "Using the highest temperature of the cycle in place of the mean. Taking the plain average of the first and last temperature. Using degrees Celsius.",
+  "validity": "Exact for a reversible cycle that gives out all its heat at one temperature. With the highest and lowest temperatures in place of the means it turns into Carnot's limit, which is never smaller.",
+  "symbols": {
+    "eta": "Efficiency: net work divided by heat taken in, as a fraction.",
+    "Tc": "Absolute temperature at which heat is given out.",
+    "Th": "Mean absolute temperature at which heat is taken in.",
+    "Qh": "Heat taken in.",
+    "S2": "Entropy at the start of the heating.",
+    "S3": "Entropy at the end of the heating."
+  }
+}

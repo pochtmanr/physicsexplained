@@ -1,0 +1,13 @@
+{
+  "name": "Carnot's Theorem",
+  "whatItSolves": "States that no engine working between two reservoirs is more efficient than a reversible one, and that all reversible engines between the same two temperatures have the same efficiency.",
+  "whenToUse": "Testing a claimed efficiency. Finding the least heat an engine must reject. Arguing about any engine without knowing how it works inside.",
+  "whenNotTo": "For devices that do not take in heat to produce work, such as fuel cells, electric motors and muscles. As an estimate of what a real engine reaches.",
+  "commonMistakes": "Using degrees Celsius. Using an average temperature of the working gas instead of the hottest and coldest at which heat is exchanged. Reading the limit as a goal: an engine that reached it would run infinitely slowly.",
+  "validity": "Holds for every engine that works in a cycle and exchanges heat only between temperatures T_h and T_c, with any working substance. Equality holds only for a reversible engine that takes in all its heat at T_h and gives it out at T_c. It follows from the second law.",
+  "symbols": {
+    "eta": "Efficiency of the engine, as a fraction.",
+    "T_c": "Lowest absolute temperature at which heat is given out.",
+    "T_h": "Highest absolute temperature at which heat is taken in."
+  }
+}

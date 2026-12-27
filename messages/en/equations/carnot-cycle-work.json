@@ -1,0 +1,17 @@
+{
+  "name": "Work of a Carnot Cycle",
+  "whatItSolves": "Gives the net work of one Carnot cycle of an ideal gas from the two temperatures and the volume ratio of the hot isotherm. It is the area enclosed by the cycle on a pressure–volume diagram.",
+  "whenToUse": "A Carnot cycle of an ideal gas when the amount of gas and the volumes on the hot isotherm are known. Showing that the work of the two adiabats cancels.",
+  "whenNotTo": "For steam or any other substance that is not an ideal gas; use the heats instead. For other cycles, such as those of petrol and diesel engines.",
+  "commonMistakes": "Using the largest and smallest volume of the whole cycle instead of the two ends of the hot isotherm. Using a logarithm to base 10. Adding the work of the adiabatic expansion without subtracting that of the compression.",
+  "validity": "Holds for a fixed amount of ideal gas taken reversibly round the cycle, whatever its adiabatic index, as long as the index is the same on both adiabats.",
+  "symbols": {
+    "W": "Net work done by the gas per cycle.",
+    "n": "Amount of gas.",
+    "R": "Molar gas constant.",
+    "T_h": "Absolute temperature of the hot reservoir.",
+    "T_c": "Absolute temperature of the cold reservoir.",
+    "V1": "Volume at the start of the hot isotherm.",
+    "V2": "Volume at the end of the hot isotherm."
+  }
+}

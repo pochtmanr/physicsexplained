@@ -4,19 +4,21 @@ import { SceneCard } from "@/components/layout/scene-card";
 import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { EntropyTwoPathsScene } from "@/components/physics/entropy-and-the-clausius-inequality/entropy-two-paths-scene";
 import { TsDiagramReduxScene } from "@/components/physics/entropy-and-the-clausius-inequality/ts-diagram-redux-scene";
 import { EntropyMixingScene } from "@/components/physics/entropy-and-the-clausius-inequality/entropy-mixing-scene";
 import { ReversibleVsIrreversibleDsScene } from "@/components/physics/entropy-and-the-clausius-inequality/reversible-vs-irreversible-ds-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Rudolf Clausius", href: "/physicists/rudolf-clausius" },
-  { type: "physicist", label: "Ludwig Boltzmann", href: "/physicists/ludwig-boltzmann" },
+  { type: "physicist", label: "Sadi Carnot", href: "/physicists/sadi-carnot" },
   { type: "physicist", label: "Lord Kelvin", href: "/physicists/lord-kelvin" },
+  { type: "physicist", label: "Ludwig Boltzmann", href: "/physicists/ludwig-boltzmann" },
   { type: "term", label: "Entropy", href: "/dictionary/entropy" },
   { type: "term", label: "Clausius inequality", href: "/dictionary/clausius-inequality" },
   { type: "term", label: "Isentropic process", href: "/dictionary/isentropic-process" },
   { type: "term", label: "Entropy of mixing", href: "/dictionary/entropy-of-mixing" },
-  { type: "term", label: "Heat death", href: "/dictionary/heat-death" },
+  { type: "term", label: "State function", href: "/dictionary/state-function" },
 ]}>
 
 <TopicHeader
@@ -25,93 +27,175 @@ import { ReversibleVsIrreversibleDsScene } from "@/components/physics/entropy-an
   subtitle="The quantity that holds steady on reversible trips and grows on every other one."
 />
 
-<Section index={1} title="The quantity that comes back">
+<Section index={1} title="A word made to resemble energy">
 
-In 1854, eleven years before he would give it a name, <PhysicistLink slug="rudolf-clausius" /> noticed something quietly decisive. Take any *reversible* cycle and add up the heat exchanged at each step, each parcel divided by the temperature at which it crossed the boundary. The total always comes out to exactly zero:
+On 24 April 1865 <PhysicistLink slug="rudolf-clausius">Rudolf Clausius</PhysicistLink> read a paper to the Philosophical Society of Zürich, and near its end he gave a name to a quantity he had been using since 1854. He took the Greek *tropē*, transformation, and wrote that he had formed the word <Term slug="entropy">entropy</Term> on purpose "to be as similar as possible to the word energy", because the two quantities were so closely related in meaning.
 
-<EquationBlock id="EQ.01">$$\oint \frac{dQ_{\text{rev}}}{T} = 0$$</EquationBlock>
+The quantity itself came out of steam engines. In the ideal engine of [Sadi Carnot](/thermodynamics/heat-engines-and-carnot), the heat $Q_h$ taken in at the hot temperature and the heat $Q_c$ given off at the cold one are in the ratio of the temperatures, $Q_c/Q_h = T_c/T_h$. Written the other way round, $Q_h/T_h = Q_c/T_c$. Of the standard engine of this branch, which works between 600 K and 300 K, one can say that 1000 J go in and 500 J come out as heat. One can also say that $1000/600 = 1.67\ \text{J/K}$ goes in and $500/300 = 1.67\ \text{J/K}$ comes out. The heat shrinks on its way through the engine. The heat divided by the temperature does not.
 
-— go all the way around a reversible loop and the heat-over-temperature ledger returns precisely to where it started. That is the signature of a *state function*. A quantity whose change around every closed path is zero cannot depend on the path; it depends only on the state. Just as a conservative force has a potential energy, this reversible heat-over-temperature has an underlying function of state. Clausius would call it <Term slug="entropy" />, $S$, and drop it into physics with the confidence of a man who knows he has found a pivot of the universe.
-
-</Section>
-
-<Section index={2} title="The definition">
-
-The differential definition follows immediately. Along any reversible path, the change in entropy is the heat added divided by the temperature at which it is added:
-
-<EquationBlock id="EQ.02">$$dS = \frac{dQ_{\text{rev}}}{T}$$</EquationBlock>
-
-— a small slug of reversible heat at temperature $T$ raises the entropy by that heat divided by $T$. Because $S$ is a state function, the entropy *difference* between two states is found by integrating $dQ_{\text{rev}}/T$ along *any* reversible path that connects them — even one the system never actually took. This is the trick that makes entropy computable: to find $\Delta S$ for a messy irreversible process, invent a tidy reversible route between the same endpoints and integrate along that instead. The answer is guaranteed to be the same, because the endpoints are the same.
-
-Entropy joins internal energy $U$ as a property an equilibrium state simply *has*, like its pressure or volume — not something that depends on its history.
+In 1854 Clausius called $Q/T$ the *equivalence value* of an amount of heat, and asked what happens to the sum of such values in any cycle at all, however complicated. The answer is an inequality, and entropy follows from it.
 
 </Section>
 
-<Section index={3} title="Entropy of an ideal gas, and isentropic adiabats">
+<Section index={2} title="A sum that cannot be positive">
 
-For an ideal gas the integrals are clean. Expand it isothermally and reversibly from $V_1$ to $V_2$ and the entropy rises by $\Delta S = nR\ln(V_2/V_1)$ — bigger volume, more entropy. Heat it at constant volume and $\Delta S = nC_v\ln(T_2/T_1)$; at constant pressure, the same with $C_p$.
+Take any device that runs in a cycle: a gas, a steam plant, a battery. At each small step it receives heat $\delta Q$ from some <Term slug="heat-reservoir">reservoir</Term> at temperature $T$. Count $\delta Q$ as negative when heat is given off. We want to know the sign of the sum of $\delta Q/T$ over the whole cycle.
 
-The most revealing case is the reversible *adiabat*. No heat crosses the boundary, so $dQ_{\text{rev}} = 0$ and therefore $dS = 0$: the entropy does not change at all. A reversible adiabatic process is an <Term slug="isentropic-process" />, and adiabats are also called isentropes. This is exactly why the Carnot cycle was a rectangle in the temperature–entropy plane — its two adiabatic legs are vertical lines of constant entropy.
+Give every reservoir a helper. The helper is a small reversible Carnot engine that works between that reservoir and one great reservoir at temperature $T_0$, the same one for all of them. Each time the device takes $\delta Q$ from its reservoir, the helper puts exactly $\delta Q$ back. By Carnot's ratio it must draw $\delta Q_0 = T_0\,\delta Q/T$ from the great reservoir to do so. When $\delta Q$ is negative the helper simply runs in reverse.
 
-<SceneCard caption="FIG.12c — cycles as shapes in the T–S plane. With entropy as an axis, every reversible cycle becomes a closed loop whose enclosed area, ∮ T dS, is the net work. Carnot is the clean rectangle (flat isotherms, vertical adiabats); the Otto cycle closes top and bottom with constant-volume curves; the Diesel cycle adds heat along a gentler constant-pressure curve. Switch between the three and read the enclosed area.">
+Now look at the whole arrangement after one cycle. The device is back where it began. So are the helpers, and so are all the reservoirs except the great one, which has given up the heat
+
+$$Q_0 = T_0 \oint \frac{\delta Q}{T}$$
+
+The energy must have gone somewhere, and the only place left is work. If $Q_0$ were positive, a machine working in a cycle would have taken heat from a single reservoir and turned all of it into work. That is exactly what the [second law](/thermodynamics/the-second-law) forbids in the <Term slug="kelvin-planck-statement">Kelvin–Planck form</Term>. So $Q_0$ cannot be positive, and since $T_0$ is, the sum cannot be either:
+
+<EquationBlock id="EQ.01">
+$$\oint \frac{\delta Q}{T} \le 0$$
+</EquationBlock>
+
+This is the <Term slug="clausius-inequality">Clausius inequality</Term>. The $T$ in it is the temperature of the reservoir that supplies or receives the heat, not that of the device, which may not even have one temperature while it runs. A real engine shows the sign. If our engine manages only 300 J of work from its 1000 J, it gives off 700 J, and the sum is $1000/600 - 700/300 = -0.67\ \text{J/K}$.
+
+If the cycle is <Term slug="reversible-process">reversible</Term>, it can be run backwards. Every $\delta Q$ then changes sign, and the inequality must hold for the reversed cycle as well. A number that is not positive, and whose opposite is not positive either, is zero:
+
+<EquationBlock id="EQ.02">
+$$\oint \frac{\delta Q_{\text{rev}}}{T} = 0$$
+</EquationBlock>
+
+In a reversible exchange no temperature difference drives the heat, so here $T$ is the temperature of the device as well.
+
+</Section>
+
+<Section index={3} title="A property of the state">
+
+Take a body from state $A$ to state $B$ along one reversible path and back along another. The two together are a reversible cycle, so the sums of $\delta Q_{\text{rev}}/T$ on them cancel. The sum from $A$ to $B$ is therefore the same on every reversible path. It depends only on the two states, and so it is the change of a <Term slug="state-function">state function</Term>. This is the entropy $S$:
+
+<EquationBlock id="EQ.03">
+$$dS = \frac{\delta Q_{\text{rev}}}{T}$$
+</EquationBlock>
+
+Its unit is the joule per kelvin. Heat itself is [not a property of a body](/thermodynamics/work-and-pv-diagrams), since it depends on the path. Dividing by the temperature turns it into something that is.
+
+The definition asks for a reversible path, but the body need not have taken one. If it went from $A$ to $B$ in some violent way, choose any gentle route between the same two states and add up along that. The gas of a <Term slug="free-expansion">free expansion</Term> shows how. One mole at 300 K bursts from 10 litres into a vacuum and fills 25. No heat enters and no work is done, and yet its entropy has changed. The [slow expansion at constant temperature](/thermodynamics/isothermal-and-adiabatic-processes) joins the same two states, and on it the gas takes in $Q = nRT\ln(V_2/V_1)$. Divided by $T$, that is
+
+<EquationBlock id="EQ.04">
+$$\Delta S = nR\ln\frac{V_2}{V_1}$$
+</EquationBlock>
+
+or $2286/300 = 7.62\ \text{J/K}$. This is the change for the free expansion too. What differs is the rest of the world.
+
+<SceneCard caption="FIG.12a — one gas, one start and one end, two ways between them. One mole at 300 K expands into a vacuum, or slowly against a piston while a bath keeps it warm. The gas gains the same entropy both times. On the slow path the bath loses just as much and the total does not change. In the free expansion nothing outside pays, and the whole gain is new. Set how far the gas expands.">
+  <EntropyTwoPathsScene />
+</SceneCard>
+
+On the slow path the bath gave up 2286 J at 300 K, so it lost 7.62 J/K, and the total stayed the same. In the free expansion the surroundings lost nothing. The 7.62 J/K did not exist before. For a doubling of the volume the figure is 5.76 J/K per mole, whatever the gas, as long as it is ideal.
+
+</Section>
+
+<Section index={4} title="Heat as an area">
+
+Other changes are added up in the same way. To warm an ideal gas at constant volume takes $\delta Q = nC_V\,dT$. Divide by $T$ and sum, and
+
+<EquationBlock id="EQ.05">
+$$\Delta S = nC_V\ln\frac{T_2}{T_1}$$
+</EquationBlock>
+
+At constant pressure the gas also does work as it warms, and needs more heat for each degree, $C_P$ in place of $C_V$:
+
+<EquationBlock id="EQ.06">
+$$\Delta S = nC_P\ln\frac{T_2}{T_1}$$
+</EquationBlock>
+
+Warm one mole of helium from 300 K to 600 K and it gains 8.64 J/K at constant volume and 14.41 J/K at constant pressure. The difference is 5.76 J/K. At constant pressure the volume has doubled as well, and this is the entropy of that doubling. The two routes end in different states, and the entropy keeps count of both the warmth and the room.
+
+A reversible change without heat has $\delta Q_{\text{rev}} = 0$ and so $dS = 0$. It is called <Term slug="isentropic-process">isentropic</Term>. Both conditions are needed: the free expansion takes in no heat either, and its entropy grows.
+
+Since $\delta Q_{\text{rev}} = T\,dS$, a diagram with $T$ upwards and $S$ across shows heat as an area, just as a pressure–volume diagram shows work. Over a full cycle the internal energy does not change, so the net heat equals the net work, and both equal the area of the loop:
+
+<EquationBlock id="EQ.07">
+$$W = \oint T\,dS$$
+</EquationBlock>
+
+<SceneCard caption="FIG.12b — three ideal engine cycles, drawn as temperature against entropy. The area under the upper edge is the heat taken in, the hatched area under the lower edge is the heat given off, and the loop between them is the work. All three cycles share one hottest temperature, one coldest temperature and one span of entropy. Only Carnot's fills the whole rectangle.">
   <TsDiagramReduxScene />
 </SceneCard>
 
+Carnot's cycle is a rectangle: two level edges at constant temperature, two upright ones at constant entropy. For the standard engine the upper edge covers $600 \times 1.67 = 1000\ \text{J}$, the lower one $300 \times 1.67 = 500\ \text{J}$, and 500 J are left as work. The picture also shows why no cycle within the same limits does better. The ideal cycles behind petrol and diesel engines take in part of their heat below the highest temperature and give part of it off above the lowest. Their loops leave the corners of the rectangle empty. With the settings of the figure Otto's cycle turns 35 % of its heat into work and Diesel's 37 %, against Carnot's 50 %. Diesel comes out ahead here because the temperatures are the same for both. At the same compression Otto's cycle would be the better one.
+
 </Section>
 
-<Section index={4} title="The entropy of mixing">
+<Section index={5} title="Two gases and a wall">
 
-Here is where entropy stops being mere heat-bookkeeping and starts to look like something deeper. Put a red gas on one side of a partition and a blue gas on the other, at the same temperature and pressure. Pull the partition out. The gases interdiffuse until each fills the whole box. No heat was added. No work was done. The temperature never changed. And yet the entropy rose.
+Fill one half of a box with a mole of nitrogen and the other half with a mole of argon, at the same temperature and pressure, and take away the wall between them. In time each gas is everywhere. The temperature has not changed, no heat has entered, and no work has been done. The entropy has grown.
 
-<SceneCard caption="FIG.12a — the entropy of mixing. Red and blue gases sit either side of a partition; remove it and they interdiffuse. The live curve tracks ΔS climbing to its saturation value (n_A + n_B)·R·ln 2 for equal amounts, then flattening — even though not one joule of heat was added. Entropy here is plainly about available configurations, not about heat at all.">
+It can be worked out without any new idea. Molecules of an ideal gas take no notice of one another, so each gas simply expands into the whole box, as if the other were not there. Its volume doubles, and it gains $nR\ln 2 = 5.76\ \text{J/K}$. The two together gain 11.5 J/K. When the amounts are $n_A$ and $n_B$, equal pressure means that gas $A$ began in the fraction $x_A = n_A/(n_A+n_B)$ of the volume and expanded by the factor $1/x_A$. Add both gases, and
+
+<EquationBlock id="EQ.08">
+$$\Delta S_{\text{mix}} = -R\,(n_A\ln x_A + n_B\ln x_B)$$
+</EquationBlock>
+
+The logarithm of a fraction is negative, so the <Term slug="entropy-of-mixing">entropy of mixing</Term> is always positive.
+
+<SceneCard caption="FIG.12c — two gases mix once the wall between them is gone. The molecules are simulated, and the curve is worked out from how much of each gas is on either side. It climbs to the value of the formula and then only trembles below it. Choose the same gas on both sides: the molecules still wander across, and the entropy does not change at all.">
   <EntropyMixingScene />
 </SceneCard>
 
-For two ideal gases the increase is
+The name is misleading, because the mixing as such adds nothing. If both halves hold the *same* gas, taking away the wall changes nothing that can be measured. Put the wall back, and the first state has returned. The entropy gained is zero, and the formula does not apply. Any difference between the gases counts in full, however small, and no difference counts for nothing. This is the Gibbs paradox. Its answer needs molecules, and is told on the page about [Boltzmann's formula](/thermodynamics/boltzmanns-entropy-formula).
 
-<EquationBlock id="EQ.03">$$\Delta S_{\text{mix}} = -R\,(n_A \ln x_A + n_B \ln x_B)$$</EquationBlock>
+</Section>
 
-— with $x_A, x_B$ the mole fractions, this is always positive, and for equal amounts it reduces to $(n_A + n_B)R\ln 2$. Notice what the formula contains: only how the molecules can be *arranged*, never any heat or temperature. The entropy of mixing is the first clear hint that entropy is really counting configurations — the number of microscopic ways a macroscopic state can be realised — a picture that <PhysicistLink slug="ludwig-boltzmann" /> will make exact in [Boltzmann's formula](/thermodynamics/boltzmanns-entropy-formula).
+<Section index={6} title="What the total cannot do">
 
-<Callout variant="intuition">
-Heat-over-temperature and counting-arrangements sound like two different quantities. They are the same quantity. The genius of the next chapter of thermodynamics is showing that $\oint dQ/T$ and "how many ways can this happen" measure one and the same thing.
+The inequality has one more thing to say. Let a body go from $A$ to $B$ in any way at all, then bring it back reversibly. The two together are a cycle. The way back contributes $S_A - S_B$, so for the way there
+
+$$S_B - S_A \ge \int_A^B \frac{\delta Q}{T}$$
+
+The reservoirs gave up the heat $\delta Q$ at their own temperatures $T$, so the integral is precisely the entropy they lost. Bring it to the other side:
+
+<EquationBlock id="EQ.09">
+$$\Delta S_{\text{system}} + \Delta S_{\text{surroundings}} \ge 0$$
+</EquationBlock>
+
+The total entropy stays the same in a reversible process and grows in every other. Energy can only be moved about. Entropy can be moved about and also made, and what has been made cannot be unmade.
+
+The simplest way to make it is to let heat run downhill. A hot reservoir that gives off $Q$ loses $Q/T_h$, and a cold one that receives it gains $Q/T_c$, which is more:
+
+<EquationBlock id="EQ.10">
+$$\Delta S_{\text{universe}} = Q\left(\frac{1}{T_c} - \frac{1}{T_h}\right) > 0$$
+</EquationBlock>
+
+For 1000 J from 600 K to 300 K this is $3.33 - 1.67 = 1.67\ \text{J/K}$. An ideal engine between the same reservoirs makes no entropy, because it passes only 500 J to the cold side. The other 500 J are work. Conduction has thrown that work away, and the entropy tells how much.
+
+Let any engine take in $Q_h$ and do the work $W$. The total entropy grows by $\Delta S = (Q_h - W)/T_c - Q_h/T_h$. Multiply by $T_c$, and the terms arrange themselves into the greatest possible work, $Q_h(1 - T_c/T_h)$, minus the work done:
+
+<EquationBlock id="EQ.11">
+$$W_{\text{lost}} = W_{\text{max}} - W = T_c\,\Delta S_{\text{total}}$$
+</EquationBlock>
+
+<SceneCard caption="FIG.12d — 1000 J go from hot to cold, straight or through an engine. Straight across, all of it arrives and new entropy appears. Through an ideal engine half of it turns into work at the first settings, and the total entropy does not change. Make the engine worse, and the work it fails to deliver always equals the new entropy times the temperature of the cold side.">
+  <ReversibleVsIrreversibleDsScene />
+</SceneCard>
+
+For plain conduction that is $300 \times 1.67 = 500\ \text{J}$, everything the ideal engine would have delivered. None of this energy is gone. It lies in the cold reservoir as heat, where no engine between these two can reach it. Engineers follow it through a power station piece by piece to find where work is being lost.
+
+<Callout variant="warning">
+Entropy and lost work are not the same thing. One is measured in joules per kelvin and the other in joules. What joins them is the temperature of the coldest place where heat can be left: the same amount of new entropy costs more work on a warm day than on a cold one.
 </Callout>
 
 </Section>
 
-<Section index={5} title="The entropy of the universe">
+<Section index={7} title="What the law does and does not say">
 
-Now the payoff. Tally the entropy change of a system *and* of its surroundings over any process at all. The Second Law, in its sharpest and most general form, says the total can never decrease:
+The entropy of one body may fall, and often does. The standard engine lowers the entropy of its hot reservoir in every cycle. A refrigerator lowers the entropy of the food in it. In a freezer at −18 °C, 30 g of water at 0 °C loses 36.8 J/K as it turns to ice, while the colder air around it gains 39.4 J/K. Only the total is bound by the law.
 
-<EquationBlock id="EQ.04">$$\Delta S_{\text{system}} + \Delta S_{\text{surroundings}} \ge 0$$</EquationBlock>
+Nor does the law say how fast anything happens. Heat flows quickly through copper and slowly through wool, and between the same two temperatures every joule makes the same entropy. And everything on this page concerned differences of entropy. Heat over temperature gives no starting value, and a zero for entropy had to wait for the third law of thermodynamics.
 
-— the entropy of the universe holds steady for a reversible process and strictly increases for every real, irreversible one. Equality is the unreachable ideal; inequality is the world we live in. This single line contains the Clausius statement, the Kelvin–Planck statement, and the impossibility of perpetual motion of the second kind, all at once.
-
-<SceneCard caption="FIG.12b — the same heat, two ways. Move heat Q from hot to cold by direct conduction and the universe's entropy jumps by Q(1/T_c − 1/T_h) > 0. Route the identical Q through a reversible Carnot engine and ΔS_universe = 0 — and the difference reappears as recoverable work. Drag the temperatures: the entropy the direct path generates is exactly the work it squanders.">
-  <ReversibleVsIrreversibleDsScene />
-</SceneCard>
+At the end of his paper Clausius put the two laws of heat into two sentences: the energy of the universe is constant, and its entropy strives towards a maximum. He gave <PhysicistLink slug="lord-kelvin">William Thomson</PhysicistLink>, the later Lord Kelvin, the credit for having first applied the second law to the universe as a whole, which would then approach a final state in which nothing more can change, later named its heat death.
 
 </Section>
 
-<Section index={6} title="Two worked examples — and a cosmic one">
+<Section index={8} title="What's next">
 
-**Heat flowing downhill.** Let heat $Q$ pass directly from a hot reservoir at $T_h$ to a cold one at $T_c$. The hot side loses $Q/T_h$ of entropy; the cold side gains $Q/T_c$. Since $T_c < T_h$, the gain beats the loss:
-
-<EquationBlock id="EQ.05">$$\Delta S_{\text{universe}} = Q\!\left(\frac{1}{T_c} - \frac{1}{T_h}\right) > 0$$</EquationBlock>
-
-— the same joule of heat buys more entropy at the colder temperature, so the universe comes out ahead. This is the arrow of time written in one inequality: heat flows hot-to-cold because that is the direction in which entropy grows.
-
-**Free expansion.** Let a gas rush into an evacuated chamber, doubling its volume with no piston to push and no heat to absorb. The first law says $\Delta U = 0$; nothing obvious happened. Yet by integrating along a reversible isothermal path between the same endpoints, $\Delta S = nR\ln(V_2/V_1) > 0$. The entropy rose even though, energetically, nothing did.
-
-**Heat death.** Clausius drew the cosmic conclusion himself, in the same 1865 lecture that named entropy. If the entropy of the universe always climbs, it must eventually reach a maximum — a final state of uniform temperature, with no gradients left to drive any engine, any current, any life. He called it the *Wärmetod*, the <Term slug="heat-death" /> of the universe. It is the Second Law extrapolated to the end of time, and it returns, with all its modern caveats, in the [arrow of time](/thermodynamics/the-arrow-of-time).
-
-</Section>
-
-<Section index={7} title="What's next">
-
-We have entropy as a state function, $dS = dQ_{\text{rev}}/T$; we can compute it for gases, mixtures, and heat flows; and we have watched $\Delta S_{\text{universe}} \ge 0$ absorb every earlier form of the Second Law. But one question hangs over all of it. The entropy of mixing depended on nothing but *arrangements* — so what *is* entropy, underneath the thermodynamics?
-
-The answer waited for <PhysicistLink slug="ludwig-boltzmann" />, who counted the microscopic states behind each macroscopic one and tied entropy to sheer probability — the content of [microstates and macrostates](/thermodynamics/microstates-and-macrostates) and the formula $S = k\log W$ carved on his tombstone. From [heat engines](/thermodynamics/heat-engines-and-carnot) to [the Second Law](/thermodynamics/the-second-law) to entropy, classical thermodynamics has brought us to the edge of the statistical world. That is where it gets explained.
+Entropy can now be measured with a heater and a thermometer, and no one has had to say what it is. The box of two gases gives a hint. Nothing entered it and nothing left, and all that changed was how many places each molecule could be in. <PhysicistLink slug="ludwig-boltzmann">Ludwig Boltzmann</PhysicistLink> made entropy a matter of counting. It starts with ten coins, in [microstates and macrostates](/thermodynamics/microstates-and-macrostates).
 
 </Section>
 

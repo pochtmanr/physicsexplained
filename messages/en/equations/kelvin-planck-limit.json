@@ -1,0 +1,13 @@
+{
+  "name": "Kelvin–Planck Limit on Work",
+  "whatItSolves": "States that an engine working in a cycle always delivers less work than the heat it takes in, because part of that heat has to go to something colder. It is the second law written for an engine.",
+  "whenToUse": "Judging a claim that an engine turns all its heat into work, or that it runs on the heat of the air or the sea alone. Showing that every engine needs a cold side as well as a hot one.",
+  "whenNotTo": "For a single expansion that is not part of a cycle: a gas kept at constant temperature can turn all the heat it receives into work once. For finding how much heat must be rejected; that takes the Carnot efficiency.",
+  "commonMistakes": "Thinking that the rejected heat is only the result of bad design and could be brought to zero. Taking the statement for a consequence of conservation of energy, which would allow W = Q_h.",
+  "validity": "Holds for every engine that works in a complete cycle and takes in heat, reversible or not. All three quantities are positive amounts per cycle.",
+  "symbols": {
+    "W": "Net work delivered per cycle.",
+    "Q_h": "Heat taken from the hot reservoir per cycle.",
+    "Q_c": "Heat given to the cold reservoir per cycle. It is never zero."
+  }
+}

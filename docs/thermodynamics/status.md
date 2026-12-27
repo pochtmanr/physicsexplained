@@ -27,29 +27,29 @@ Wave briefs and prompts: `.claude/thermo/` (local, not in git).
 
 | FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 06 | internal-energy-and-the-first-law | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | — | old version |
-| 07 | work-and-pv-diagrams | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | — | old version |
-| 08 | isothermal-and-adiabatic-processes | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | — | old version |
+| 06 | internal-energy-and-the-first-law | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | 2026-12-27 | yes, new version |
+| 07 | work-and-pv-diagrams | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | 2026-12-27 | yes, new version |
+| 08 | isothermal-and-adiabatic-processes | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | 2026-12-27 | yes, new version |
 
 | Also in the wave | State |
 |---|---|
-| Dictionary: 17 full articles, 16 new figures | ✅ English and Hebrew, read by the lead, no review agent |
-| Scientists: Helmholtz, Clapeyron | ✅ English and Hebrew, SQL not run; Clapeyron keeps his low-resolution portrait |
-| Gas Lab, `/play/gas-lab`, web and iOS | ✅ English and Hebrew; migration 0034 written, to be applied before it goes live |
+| Dictionary: 17 full articles, 16 new figures | ✅ English and Hebrew, live since 2026-12-27; read by the lead, no review agent |
+| Scientists: Helmholtz, Clapeyron | ✅ English and Hebrew, live since 2026-12-27; Clapeyron keeps his low-resolution portrait |
+| Gas Lab, `/play/gas-lab`, web and iOS | ✅ English and Hebrew, live on the web since 2026-12-27; the app needs a release |
 
 ## Wave 3 · The Second Law
 
 | FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 09 | heat-engines-and-carnot | — | — | — | — | — | — | — | — | old version |
-| 10 | engine-cycles | — | — | — | — | — | — | — | — | no, unwritten |
-| 11 | the-second-law | — | — | — | — | — | — | — | — | old version |
-| 12 | entropy-and-the-clausius-inequality | — | — | — | — | — | — | — | — | old version |
+| 09 | heat-engines-and-carnot | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | — | old version |
+| 10 | engine-cycles | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | — | no, coming soon until published |
+| 11 | the-second-law | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | — | old version |
+| 12 | entropy-and-the-clausius-inequality | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | — | old version |
 
 | Also in the wave | State |
 |---|---|
-| Dictionary: 15 full articles | — |
-| Scientists: S. Carnot, L. Carnot, Clausius, Planck, Otto, Diesel | — |
+| Dictionary: 15 full articles, 14 new figures | ✅ English and Hebrew, web and iOS; read by the lead, no review agent; not published |
+| Scientists: S. Carnot, L. Carnot, Clausius, Planck, Otto, Diesel | ✅ English and Hebrew; Otto and Diesel are new pages; not published |
 
 ## Wave 4 · Entropy and the Arrow of Time
 
@@ -90,7 +90,7 @@ Wave briefs and prompts: `.claude/thermo/` (local, not in git).
 
 | Also in the wave | State |
 |---|---|
-| Dictionary: 15 full articles | — |
+| Dictionary: 15 full articles, 14 new figures | ✅ English and Hebrew, web and iOS; read by the lead, no review agent; not published |
 | Scientists: Szilárd, Landauer, Bennett, Johnson, Nyquist, Kubo, Bose | — |
 
 ## Wave 7 · Phase Transitions

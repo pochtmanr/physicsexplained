@@ -1,0 +1,12 @@
+{
+  "name": "Clausius Equality for a Reversible Cycle",
+  "whatItSolves": "States that the heat taken in, each part divided by the absolute temperature at which it is taken in, adds up to zero over any reversible cycle. Heat given off counts as negative.",
+  "whenToUse": "Showing that entropy is a function of state. Checking the heats of an ideal cycle, such as the Carnot cycle, where it gives Q_h/T_h = Q_c/T_c.",
+  "whenNotTo": "For a real cycle with friction, or with heat crossing a temperature difference. There the sum is negative.",
+  "commonMistakes": "Counting heat given off as positive. Using temperatures in degrees Celsius. Reading the result as if the heat itself added up to zero: over a cycle the net heat equals the net work.",
+  "validity": "Holds for every reversible cycle of any system. In a reversible exchange the system and its reservoir have the same temperature, so T is the temperature of both.",
+  "symbols": {
+    "dQ_rev": "Small amount of heat taken in reversibly; negative when given off.",
+    "T": "Absolute temperature at which the heat is exchanged."
+  }
+}

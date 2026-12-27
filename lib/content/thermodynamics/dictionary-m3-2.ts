@@ -2,4 +2,111 @@
 // Equations belong in the topic files; link existing ones.
 import type { FigureGuide } from "../figure-guides";
 
-export const guides: Readonly<Record<string, FigureGuide>> = {};
+export const guides: Readonly<Record<string, FigureGuide>> = {
+  RubbingPistonScene: {
+    namespace: "rubbingPiston",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "heat" },
+      { key: "work", color: "var(--color-cyan)" },
+      { key: "temperature" },
+      { key: "entropy", color: "var(--color-amber)" },
+    ],
+    controls: [{ key: "share" }, { key: "ratio" }],
+    formulas: [
+      { key: "path", tex: "T\\,V^{\\,f(\\gamma - 1)} = \\text{const}" },
+      { key: "entropy", tex: "\\Delta S = (1 - f)\\,nR\\ln\\dfrac{V_2}{V_1}" },
+    ],
+    trySteps: 4,
+    terms: ["isentropic-process", "adiabatic-process", "entropy", "reversible-process", "free-expansion", "friction"],
+    physicists: ["rudolf-clausius", "josiah-willard-gibbs"],
+    equations: ["adiabatic-temperature-volume", "clausius-entropy-definition", "entropy-never-decreases"],
+    problems: [],
+  },
+  IsentropicEfficiencyScene: {
+    namespace: "isentropicEfficiency",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "work" },
+      { key: "ideal", color: "var(--color-cyan)" },
+      { key: "outlet" },
+      { key: "entropy", color: "var(--color-amber)" },
+    ],
+    controls: [{ key: "machine" }, { key: "efficiency" }, { key: "pressure" }],
+    formulas: [
+      { key: "ideal", tex: "T_{2s} = T_1\\left(\\dfrac{p_2}{p_1}\\right)^{(\\gamma - 1)/\\gamma}" },
+      { key: "turbine", tex: "\\eta_s = \\dfrac{T_1 - T_2}{T_1 - T_{2s}}" },
+      { key: "compressor", tex: "\\eta_s = \\dfrac{T_{2s} - T_1}{T_2 - T_1}" },
+    ],
+    trySteps: 3,
+    terms: ["isentropic-process", "entropy", "irreversible-process", "enthalpy", "efficiency"],
+    physicists: ["josiah-willard-gibbs"],
+    equations: ["entropy-change-constant-pressure-heating", "clausius-entropy-definition"],
+    problems: [],
+  },
+  DieselCycleScene: {
+    namespace: "dieselCycle",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "efficiency", color: "var(--color-magenta)" },
+      { key: "heatIn", color: "var(--color-amber)" },
+      { key: "heatOut" },
+      { key: "net" },
+      { key: "compressed" },
+      { key: "peak" },
+    ],
+    controls: [{ key: "engine" }, { key: "ratio" }, { key: "cutoff" }, { key: "heat" }, { key: "scale" }],
+    formulas: [
+      { key: "cutoff", tex: "r = \\dfrac{V_1}{V_2}, \\qquad \\rho = \\dfrac{V_3}{V_2}" },
+      { key: "diesel", tex: "\\eta_{\\text{Diesel}} = 1 - r^{\\,1-\\gamma}\\,\\dfrac{\\rho^\\gamma - 1}{\\gamma(\\rho - 1)}" },
+    ],
+    trySteps: 4,
+    terms: ["diesel-cycle", "otto-cycle", "isobaric-process", "efficiency"],
+    physicists: ["rudolf-diesel"],
+    equations: ["diesel-cycle-efficiency", "compression-ratio"],
+    problems: [],
+  },
+  CompressionIgnitionScene: {
+    namespace: "compressionIgnition",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "temperature", color: "var(--color-cyan)" },
+      { key: "quick", color: "var(--color-amber)" },
+      { key: "needed" },
+      { key: "lowest" },
+    ],
+    controls: [{ key: "ratio" }, { key: "start" }, { key: "loss" }],
+    formulas: [
+      { key: "temperature", tex: "T_2 = T_1\\,r^{\\,m-1}" },
+      { key: "needed", tex: "r = \\left(\\dfrac{T_2}{T_1}\\right)^{1/(m-1)}" },
+    ],
+    trySteps: 3,
+    terms: ["diesel-cycle", "adiabatic-process", "adiabatic-exponent", "temperature"],
+    physicists: ["rudolf-diesel"],
+    equations: ["adiabatic-temperature-volume", "compression-ratio"],
+    problems: [],
+  },
+  SteamPlantScene: {
+    namespace: "steamPlant",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "state" },
+      { key: "form" },
+      { key: "boiler", color: "var(--color-amber)" },
+      { key: "turbine", color: "var(--color-cyan)" },
+      { key: "condenser", color: "var(--color-blue)" },
+      { key: "pump" },
+      { key: "efficiency" },
+    ],
+    controls: [{ key: "plant" }, { key: "scrub" }],
+    formulas: [
+      { key: "energy", tex: "Q_h = W_{\\text{turbine}} - W_{\\text{pump}} + Q_c" },
+      { key: "efficiency", tex: "\\eta = \\dfrac{(h_3 - h_4) - (h_2 - h_1)}{h_3 - h_2}" },
+    ],
+    trySteps: 4,
+    terms: ["rankine-cycle", "working-substance", "latent-heat-of-vaporisation", "enthalpy", "heat-engine"],
+    physicists: ["james-watt"],
+    equations: ["rankine-cycle-efficiency", "thermal-efficiency"],
+    problems: [],
+  },
+};

@@ -1140,15 +1140,15 @@
     "modified": null
   },
   "rudolf-clausius": {
-    "width": 275,
-    "height": 326,
-    "focusX": 50,
-    "focusY": 40,
+    "width": 960,
+    "height": 1280,
+    "focusX": 53,
+    "focusY": 16,
     "note": null,
-    "credit": "Unknown photographer, before 1888",
+    "credit": "J. Keller, Zürich, c. 1865; ETH-Bibliothek",
     "license": "Public domain",
     "licenseUrl": null,
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clausius.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Clausius,_Rudolf_Immanuel_(1822-1888)-Portrait-Portr_08873.png",
     "modified": null
   },
   "russell-hulse": {
@@ -1161,6 +1161,18 @@
     "license": "Public domain",
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Russell_Alan_Hulse.jpg",
+    "modified": null
+  },
+  "sadi-carnot": {
+    "width": 960,
+    "height": 1295,
+    "focusX": 41,
+    "focusY": 31,
+    "note": null,
+    "credit": "Engraving of 1878 after Louis-Léopold Boilly, 1813",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sadi_Carnot_Boilly_1813.jpg",
     "modified": null
   },
   "sherwood-rowland": {
@@ -1437,6 +1449,42 @@
     "license": "Public domain",
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black_Joseph.jpg",
+    "modified": null
+  },
+  "max-planck": {
+    "width": 1139,
+    "height": 1600,
+    "focusX": 46,
+    "focusY": 36,
+    "note": null,
+    "credit": "Unknown photographer, Transocean Berlin, about 1930",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Max_Planck_(1858-1947).jpg",
+    "modified": null
+  },
+  "nikolaus-otto": {
+    "width": 1200,
+    "height": 1600,
+    "focusX": 46,
+    "focusY": 34,
+    "note": null,
+    "credit": "Unknown photographer, second half of the 19th century",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fotoportraet-des-nicolaus-august-otto-1832-1891-8489.jpg",
+    "modified": null
+  },
+  "rudolf-diesel": {
+    "width": 1194,
+    "height": 1600,
+    "focusX": 58,
+    "focusY": 38,
+    "note": null,
+    "credit": "Unknown photographer, before 1913",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rudolf_Diesel2.jpg",
     "modified": null
   }
 }

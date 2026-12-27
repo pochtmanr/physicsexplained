@@ -1,7 +1,7 @@
 /**
- * FIG.09 THE SECOND LAW — pure-TS helpers.
+ * FIG.11 THE SECOND LAW — pure-TS helpers.
  *
- * Two equivalent statements bar the door the first law leaves open:
+ * Two equivalent statements rule out what the first law allows:
  *
  * - Clausius: heat does not flow spontaneously from a colder body to a hotter
  *   one with no other effect.
@@ -10,22 +10,27 @@
  *
  * They are equivalent: a violator of one can be wired into a violator of the
  * other. The accounting for those hybrid machines lives here, alongside the
- * Clausius inequality ∮ dQ/T ≤ 0 (the seed from which entropy grows) and the
- * "ocean engine" that fails for want of a cold reservoir.
+ * Clausius inequality ∮ dQ/T ≤ 0, where T is the temperature of the reservoir
+ * that supplies or takes each dQ, and the "ocean engine" that fails for want of
+ * a cold reservoir.
  *
  * Self-contained; temperatures absolute (kelvin), heats and work in joules.
  */
 
-/** One infinitesimal heat exchange along a cycle: dQ at temperature T. */
+/** One small heat exchange along a cycle: dQ from or to a reservoir at T. */
 export interface HeatStep {
   /** Heat entering the system at this step, J (signed: + in, − out). */
   dQ: number;
-  /** Temperature at which the exchange happens, K (> 0). */
+  /**
+   * Temperature of the reservoir at the boundary, K (> 0). It equals the
+   * system's own temperature only when the exchange is reversible.
+   */
   T: number;
 }
 
 /**
- * The Clausius integral ∮ dQ/T over a cycle, approximated as Σ dQᵢ/Tᵢ.
+ * The Clausius integral ∮ dQ/T over a cycle, approximated as Σ dQᵢ/Tᵢ, with Tᵢ
+ * the temperature of the reservoir in each exchange.
  * Vanishes (to rounding) for a reversible cycle and is strictly negative for an
  * irreversible one — the Clausius inequality ∮ dQ/T ≤ 0.
  *

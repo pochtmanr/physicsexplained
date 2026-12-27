@@ -69,7 +69,22 @@ import { elasticCollision } from "./elastic-collision";
 import { ellipse } from "./ellipse";
 import { entropy } from "./entropy";
 import { equationOfState } from "./equation-of-state";
+import { heatEngine } from "./heat-engine";
+import { workingSubstance } from "./working-substance";
+import { efficiency } from "./efficiency";
+import { carnotCycle } from "./carnot-cycle";
+import { isentropicProcess } from "./isentropic-process";
+import { ottoCycle } from "./otto-cycle";
+import { dieselCycle } from "./diesel-cycle";
+import { rankineCycle } from "./rankine-cycle";
+import { carnotEfficiency } from "./carnot-efficiency";
+import { carnotsTheorem } from "./carnots-theorem";
 import { heatReservoir } from "./heat-reservoir";
+import { clausiusStatement } from "./clausius-statement";
+import { kelvinPlanckStatement } from "./kelvin-planck-statement";
+import { perpetualMotion } from "./perpetual-motion";
+import { clausiusInequality } from "./clausius-inequality";
+import { entropyOfMixing } from "./entropy-of-mixing";
 import { freeExpansion } from "./free-expansion";
 import { irreversibleProcess } from "./irreversible-process";
 import { epicycle } from "./epicycle";
@@ -322,7 +337,22 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   ellipse,
   entropy,
   "equation-of-state": equationOfState,
+  "heat-engine": heatEngine,
+  "working-substance": workingSubstance,
+  efficiency: efficiency,
+  "carnot-cycle": carnotCycle,
+  "isentropic-process": isentropicProcess,
+  "otto-cycle": ottoCycle,
+  "diesel-cycle": dieselCycle,
+  "rankine-cycle": rankineCycle,
+  "carnot-efficiency": carnotEfficiency,
+  "carnots-theorem": carnotsTheorem,
   "heat-reservoir": heatReservoir,
+  "clausius-statement": clausiusStatement,
+  "kelvin-planck-statement": kelvinPlanckStatement,
+  "perpetual-motion": perpetualMotion,
+  "clausius-inequality": clausiusInequality,
+  "entropy-of-mixing": entropyOfMixing,
   "free-expansion": freeExpansion,
   "irreversible-process": irreversibleProcess,
   epicycle,

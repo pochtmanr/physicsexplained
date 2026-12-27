@@ -6470,7 +6470,7 @@
     "both": "The two impossible machines",
     "kToC": "Wire Kelvin → Clausius",
     "cToK": "Wire Clausius → Kelvin",
-    "bothText": "The machine on the left carries heat from cold to hot without work, which Clausius rules out. The one on the right turns all its heat into work, which Kelvin and Planck rule out. The numbers add the two together.",
+    "bothText": "One machine carries heat from cold to hot without work, which Clausius rules out. The other turns all its heat into work, which Kelvin and Planck rule out. The numbers add the two together.",
     "kToCText": "An engine that turns all its heat into work drives an ordinary perfect fridge. No work comes from outside, yet heat moves from cold to hot. That breaks the Clausius statement.",
     "cToKText": "A pump that needs no work carries the waste heat of an ordinary perfect engine back to the hot side. The cold side is left as it was, and heat from the hot side alone becomes work. That breaks the Kelvin–Planck statement.",
     "guide": {
@@ -23587,6 +23587,1707 @@
         "4": "Double the carbon to 24 g. Every number doubles: enthalpy grows with the amount."
       },
       "limits": "Before and after, everything is at 25 °C and 1 bar; the high temperature of the flame in between does not matter. The zero of the scale is a convention: carbon as graphite and oxygen gas count as zero. The gases are treated as ideal."
+    }
+  },
+  "carnotCycle": {
+    "aria": "The Carnot cycle on a graph of pressure against volume: a narrow curved loop with corners 1 to 4. Two solid curves are the hot and cold isotherms, two dashed curves the adiabats. A point walks round the loop once. Arrows show heat entering on the hot isotherm and leaving on the cold one.",
+    "leg1": "1→2 hot, expands",
+    "leg2": "2→3 no heat, cools",
+    "leg3": "3→4 cold, compressed",
+    "leg4": "4→1 no heat, warms",
+    "gas": "gas now at",
+    "heatIn": "heat in",
+    "heatOut": "heat out",
+    "work": "net work",
+    "efficiency": "work / heat in",
+    "limit": "1 − cold / hot",
+    "hot": "Hot reservoir",
+    "cold": "Cold reservoir",
+    "ratio": "Volume on the hot leg",
+    "guide": {
+      "items": {
+        "legs": {
+          "label": "The four legs",
+          "text": "Heat taken in by the gas and work done by it on each leg, for the whole leg. The leg being walked is highlighted. The solid curves are at constant temperature, the dashed ones exchange no heat."
+        },
+        "gas": {
+          "label": "Temperature of the gas",
+          "text": "It stays put on the two isotherms and moves from one reservoir temperature to the other on the dashed legs. The gas never touches a reservoir hotter or colder than itself."
+        },
+        "heatIn": {
+          "label": "Heat in",
+          "text": "Heat taken from the hot reservoir on the leg from 1 to 2. All of it leaves again as work on that leg, because the internal energy of an ideal gas depends only on temperature."
+        },
+        "heatOut": {
+          "label": "Heat out",
+          "text": "Heat given to the cold reservoir on the leg from 3 to 4, as a positive amount."
+        },
+        "work": {
+          "label": "Net work",
+          "text": "Area inside the loop. The works of the two dashed legs cancel, so it equals heat in minus heat out."
+        },
+        "efficiency": {
+          "label": "Work divided by heat in",
+          "text": "The efficiency of this cycle, found from its heats."
+        },
+        "limit": {
+          "label": "One minus cold over hot",
+          "text": "The same efficiency, found from the two temperatures alone. That no other engine does better is a separate claim, which this figure does not prove."
+        },
+        "hot": {
+          "label": "Hot reservoir",
+          "text": "Temperature of the source of heat."
+        },
+        "cold": {
+          "label": "Cold reservoir",
+          "text": "Temperature of the body that takes the rest."
+        },
+        "ratio": {
+          "label": "Volume on the hot leg",
+          "text": "How many times larger the volume becomes between 1 and 2. It sets how much heat goes round, but not which share becomes work."
+        },
+        "scrub": {
+          "label": "Time slider",
+          "text": "Moves the gas along the lap, three seconds for each leg."
+        }
+      },
+      "formulas": {
+        "heats": "Heat on the two isotherms. The volume ratio is the same on both.",
+        "closing": "Each adiabat links the two temperatures, which makes the two volume ratios equal.",
+        "efficiency": "The logarithms cancel, and only the temperatures remain."
+      },
+      "try": {
+        "1": "Play one lap at 600 K and 300 K. 1000 J goes in, 500 J comes out, and the net work is 500 J: an efficiency of 50.0 %.",
+        "2": "Change the volume ratio from 2.0 to 1.2. The heat in falls to 263 J and the work to 132 J, but the efficiency stays at 50.0 %.",
+        "3": "Go back to 2.0 and bring the reservoirs together, 400 K and 380 K. The loop shrinks to a sliver: 5.0 % of 667 J, only 33 J of work."
+      },
+      "limits": "About 0.29 mol of a monatomic ideal gas, taken round so slowly that it is always in balance. A real engine with this cycle would give almost no power, because heat flows very slowly between bodies at nearly the same temperature. The speed of the lap has no physical meaning."
+    }
+  },
+  "carnotTheorem": {
+    "aria": "Two engines side by side between a hot reservoir at 600 kelvin and a cold one at 300 kelvin. A claimed engine takes in 1000 joules and drives a Carnot engine that runs backwards and returns heat to the hot side. Arrows are as thick as the heat they carry. The pair can also be drawn as one machine.",
+    "hot": "Hot reservoir, {T} K",
+    "cold": "Cold reservoir, {T} K",
+    "claimedBox": "claimed engine",
+    "carnotBox": "Carnot engine",
+    "backwards": "run backwards",
+    "pair": "the pair as one machine",
+    "forbiddenShort": "heat climbs: forbidden",
+    "allowedShort": "heat runs down: allowed",
+    "undoneShort": "nothing has changed",
+    "claimed": "claimed: heat in, work out, heat out",
+    "reversed": "Carnot: heat returned, work in, heat taken",
+    "limit": "Carnot limit",
+    "hotNet": "hot reservoir gains",
+    "coldNet": "cold reservoir gains",
+    "workNet": "work left over",
+    "net": "verdict",
+    "forbidden": "forbidden: heat climbs with no work",
+    "allowed": "allowed: heat runs from hot to cold",
+    "undone": "nothing has changed anywhere",
+    "claim": "Claimed efficiency",
+    "view": "draw the pair as",
+    "two": "two engines",
+    "one": "one machine",
+    "guide": {
+      "items": {
+        "claimed": {
+          "label": "The claimed engine",
+          "text": "It takes 1000 J from the hot reservoir and turns the claimed share into work. The rest goes to the cold reservoir. Its box is dashed because it may be impossible."
+        },
+        "reversed": {
+          "label": "The Carnot engine, run backwards",
+          "text": "It uses all the work of the first engine to take heat from the cold reservoir. It returns that heat and the work together to the hot one."
+        },
+        "limit": {
+          "label": "Carnot limit",
+          "text": "Efficiency of a reversible engine between 600 K and 300 K."
+        },
+        "hotNet": {
+          "label": "What the hot reservoir gains",
+          "text": "Heat returned by the Carnot engine minus the 1000 J drawn by the claimed one."
+        },
+        "coldNet": {
+          "label": "What the cold reservoir gains",
+          "text": "Heat dropped by the claimed engine minus the heat taken by the Carnot engine. It is always the opposite of the hot reservoir's gain."
+        },
+        "work": {
+          "label": "Work",
+          "text": "All the work passes along the shaft from one engine to the other. None is left over, and none comes from outside."
+        },
+        "net": {
+          "label": "Verdict",
+          "text": "What the pair does to the world after one cycle, when both engines are back where they started."
+        },
+        "claim": {
+          "label": "Claimed efficiency",
+          "text": "The efficiency somebody promises for an engine between these two reservoirs."
+        },
+        "view": {
+          "label": "Two engines or one machine",
+          "text": "Draws the engines separately, or puts one box round both and shows only the heat that is left when the flows are added up."
+        }
+      },
+      "formulas": {
+        "returned": "Heat the reversed Carnot engine returns to the hot reservoir.",
+        "uphill": "Net heat carried from cold to hot. It is positive as soon as the claimed efficiency is above the Carnot limit."
+      },
+      "try": {
+        "1": "Leave the claim at 60 %. The hot reservoir gives 1000 J and gets 1200 J back. Draw the pair as one machine: 200 J climbs from cold to hot, and nothing else has happened.",
+        "2": "Lower the claim to 50 %. Every flow is undone, as it must be when both engines are reversible.",
+        "3": "Go on to 40 %. Now 200 J runs from hot to cold. That is only a waste, and nothing forbids it."
+      },
+      "limits": "The Carnot engine is taken to be perfectly reversible and the reservoirs so large that their temperatures do not change. The claimed engine may be of any kind: the argument never looks inside it."
+    }
+  },
+  "engineEfficiencyBars": {
+    "aria": "Five horizontal bars on a scale from 0 to 100 per cent: an ocean plant, a petrol engine, a coal plant, a combined-cycle plant and human muscle. A dashed outline shows the Carnot limit of each. The four engines stay inside their outline; muscle reaches far beyond it.",
+    "ocean": "Ocean plant",
+    "petrol": "Petrol engine",
+    "coal": "Coal plant",
+    "combined": "Combined cycle",
+    "muscle": "Human muscle",
+    "machine": "machine",
+    "temperatures": "hottest / coldest",
+    "actual": "efficiency",
+    "limit": "Carnot limit",
+    "share": "share of the limit",
+    "noLimit": "not a heat engine",
+    "guide": {
+      "items": {
+        "machine": {
+          "label": "Machine",
+          "text": "Chooses the row whose numbers are shown. You can also press a row in the drawing."
+        },
+        "temperatures": {
+          "label": "Hottest and coldest",
+          "text": "The highest temperature the working gas or steam reaches, and the temperature of the surroundings that take the waste heat. For muscle: body and air."
+        },
+        "actual": {
+          "label": "Efficiency",
+          "text": "Share of the heat that becomes work or electricity, rounded. The solid bar."
+        },
+        "limit": {
+          "label": "Carnot limit",
+          "text": "The most that any engine between these two temperatures could reach. The dashed outline."
+        },
+        "share": {
+          "label": "Share of the limit",
+          "text": "How much of the possible work the machine really delivers. Muscle has no such limit, because it is not a heat engine."
+        }
+      },
+      "formulas": {
+        "limit": "Both temperatures in kelvin."
+      },
+      "try": {
+        "1": "Compare the petrol engine with the coal plant. The petrol flame is far hotter and its limit is 87 %, yet the engine delivers 25 % and the plant 40 %.",
+        "2": "Look at the combined cycle. It has nearly the limit of the petrol engine and reaches three quarters of it.",
+        "3": "Choose human muscle. Between 310 K and 295 K a heat engine could reach only 4.8 %; muscle manages about 25 %."
+      },
+      "limits": "Typical values, rounded. Ocean plants: 3 % is what a real plant converts before its pumps take their share; the limit is for water at 25 °C and 5 °C. Road cars reach about 20 to 40 % at their best, so 25 % is on the low side. Steam plants: 35 to 42 %. Combined cycle: 62.22 % was certified at Bouchain in France in 2016 and 64.18 % at Keadby in England in 2024, per unit of the fuel's lower heating value, which leaves out the heat of condensing the water vapour. Muscle: 18 to 26 %, measured in rowing and cycling. The gas in an engine is at its hottest only for a moment, so the outline is a generous limit."
+    }
+  },
+  "energyAllowsEntropyForbids": {
+    "aria": "Two copper blocks in contact, with bars for the energy and the entropy that each block and both together have gained since the film began",
+    "energyAccount": "Energy gained",
+    "entropyAccount": "Entropy gained",
+    "a": "Block A",
+    "b": "Block B",
+    "heat": "Heat passed",
+    "energy": "Energy, A + B",
+    "entropy": "Entropy, A + B",
+    "speed": "20× speed",
+    "forwards": "Forwards",
+    "backwards": "Backwards",
+    "startA": "Block A at contact",
+    "startB": "Block B at contact",
+    "allowed": "The energy account closes at zero and the entropy account has not fallen. Both laws allow this film.",
+    "forbidden": "The energy account closes at zero, but the entropy account has fallen. The first law allows this film and the second law forbids it.",
+    "guide": {
+      "items": {
+        "a": {
+          "label": "Block A",
+          "text": "Its temperature at this moment. In the accounts, the rows marked A show the energy and the entropy it has gained since the film began. A loss points the other way from the zero line."
+        },
+        "b": {
+          "label": "Block B",
+          "text": "The same for the other block, in the rows marked B."
+        },
+        "heat": {
+          "label": "Heat passed",
+          "text": "Heat that has crossed between the blocks since the film began, and which way it went. The arrow on the blocks grows with the flow at this moment."
+        },
+        "energy": {
+          "label": "Energy, A + B",
+          "text": "The sum of the energy account. One block loses exactly what the other gains, so it is zero in both directions of the film."
+        },
+        "entropy": {
+          "label": "Entropy, A + B",
+          "text": "The sum of the entropy account. The colder block gains more than the hotter one loses, because the same heat counts for more at a lower temperature. Backwards, the sum falls below zero."
+        },
+        "direction": {
+          "label": "Direction of the film",
+          "text": "Forwards shows what happens when the blocks touch. Backwards shows the same five minutes in reverse, with both accounts starting from zero again."
+        },
+        "startA": {
+          "label": "Block A at contact",
+          "text": "Its temperature when the two blocks touch. The forward film starts there and the backward film ends there."
+        },
+        "startB": {
+          "label": "Block B at contact",
+          "text": "The same for block B. It may also be the hotter one."
+        },
+        "scrub": {
+          "label": "Time",
+          "text": "Drag to move through the film and watch both accounts change together."
+        },
+        "speed": {
+          "label": "20× speed",
+          "text": "The film runs twenty times as fast as the real blocks."
+        }
+      },
+      "formulas": {
+        "energy": "What block A loses, block B gains.",
+        "entropy": "Entropy gained by a block that goes from temperature T₀ to T, both in kelvin. C is its heat capacity, 385 J/K for one kilogram of copper."
+      },
+      "try": {
+        "1": "Let the film run forwards. The hot block loses 11.5 kJ and the cold one gains 11.5 kJ. The entropy account does not cancel: it ends at +3.3 J/K.",
+        "2": "Run it backwards. The energy account still closes at zero, and the entropy account ends at −3.3 J/K.",
+        "3": "Drag the time to any moment of the backward film. After the start the entropy is always below zero, so no part of that film could be real by itself.",
+        "4": "Set both blocks to the same temperature. No heat flows, both accounts stay empty, and the two films are the same."
+      },
+      "limits": "Each block is one kilogram of copper with one even temperature, and the pair is sealed off from everything else. The heat flow is taken to be proportional to the difference in temperature, and the time in which that difference falls to about a third, 60 seconds, is chosen for the figure. The final values do not depend on it."
+    }
+  },
+  "perpetualMotion": {
+    "aria": "An engine between warm surface water and cold deep water, with arrows for heat and work, and a scale of the share of heat that becomes work",
+    "surface": "Warm surface water",
+    "deep": "Cold deep water",
+    "noDeep": "No colder water within reach",
+    "work": "Work",
+    "rejected": "Heat to the deep water",
+    "limit": "Limit",
+    "real": "Real plants",
+    "stalled": "Stands still",
+    "scaleTitle": "Share of heat turned into work",
+    "limitMark": "limit",
+    "realMark": "real plants",
+    "surfaceOnly": "Surface water only",
+    "withDeep": "Add deep water",
+    "stalledText": "With one source of heat and nothing colder, the engine stands still. It takes in no heat and does no work. A machine that ran like this would be perpetual motion of the second kind.",
+    "runsText": "The engine takes 1000 J from the surface water. The second law makes it give part of that to the deep water, and the two temperatures decide how much.",
+    "guide": {
+      "items": {
+        "limit": {
+          "label": "Limit",
+          "text": "The largest share of the heat that any engine could turn into work between these two temperatures. It is zero with the surface water alone."
+        },
+        "work": {
+          "label": "Work",
+          "text": "The most work that 1000 J from the surface water could give. A real engine gives less."
+        },
+        "rejected": {
+          "label": "Heat to the deep water",
+          "text": "The least heat that has to go into the deep water. A real engine sends more."
+        },
+        "real": {
+          "label": "Real plants",
+          "text": "The 3 to 4 percent that Luis Vega gives for a real plant between 26 °C and 4 °C, before its pumps take their share. It is shown only when the limit is at least 6 percent, because it was not worked out for smaller differences."
+        },
+        "water": {
+          "label": "Water within reach",
+          "text": "Give the engine the surface water alone, or a pipe to the deep water as well."
+        },
+        "surface": {
+          "label": "Warm surface water",
+          "text": "Its temperature. It is kept at least 1 °C above the deep water."
+        },
+        "deep": {
+          "label": "Cold deep water",
+          "text": "Its temperature. Moving this slider also adds the deep water."
+        }
+      },
+      "formulas": {
+        "limit": "The largest share of the heat that can become work, with both temperatures in kelvin."
+      },
+      "try": {
+        "1": "Start with the surface water only. There are no arrows: the engine takes in nothing and does nothing.",
+        "2": "Add the deep water at 5 °C. The limit is 6.7%: of 1000 J, at most 67 J becomes work.",
+        "3": "Raise the deep water to 24 °C. The limit falls to 0.3%, and it would reach zero if the temperatures were equal.",
+        "4": "Set 30 °C and 2 °C, about the best the sea can offer. The limit is still only 9.2%."
+      },
+      "limits": "The engine drawn is a perfect one, and both layers of water are taken to be so large that their temperatures stay the same. The arrows get thicker with more energy, but not in proportion, so that the work can still be seen. The range for real plants comes from L. A. Vega, Marine Technology Society Journal 36 (4), 2002."
+    }
+  },
+  "entropyTwoPaths": {
+    "aria": "Two vessels hold the same gas. In one a wall is taken away and the gas bursts into an empty space. In the other it pushes a piston slowly while a bath keeps it at 300 K. Bars below give the change of entropy of the gas, of the surroundings and of the two together",
+    "free": "free expansion",
+    "slow": "slow expansion",
+    "noHeat": "no heat, no work",
+    "bath": "bath at 300 K",
+    "title": "Change of entropy (J/K)",
+    "gas": "gas",
+    "surroundings": "surroundings",
+    "total": "total",
+    "gasEnd": "Gas, both ways",
+    "surroundingsEnd": "Bath, slow way",
+    "totalEnd": "Total, free expansion",
+    "work": "Work, slow way",
+    "ratio": "Volume at the end ÷ at the start",
+    "guide": {
+      "items": {
+        "gas": {
+          "label": "Gas, both ways",
+          "text": "Entropy the gas has gained when it is done. It depends only on the two volumes, so it is the same for both vessels. During the rush of the free expansion the gas has no single state, and the bars show dots."
+        },
+        "surroundings": {
+          "label": "Bath, slow way",
+          "text": "The bath gives the gas heat at 300 K and loses entropy. In the free expansion nothing outside changes, and the bar stays at zero."
+        },
+        "total": {
+          "label": "Total, free expansion",
+          "text": "Gas and surroundings together. For the slow expansion the total is zero all the way."
+        },
+        "work": {
+          "label": "Work, slow way",
+          "text": "Work the gas does on the piston, equal to the heat from the bath. The free expansion does none."
+        },
+        "ratio": {
+          "label": "Volume ratio",
+          "text": "How many times larger the volume becomes. The gas starts in 10 litres. Round values can be chosen directly."
+        },
+        "run": {
+          "label": "Time",
+          "text": "Moves through both expansions together."
+        }
+      },
+      "formulas": {
+        "gas": "Entropy gained by n moles of an ideal gas that ends at the temperature it started from.",
+        "bath": "The bath gives off the heat Q at its fixed temperature."
+      },
+      "try": {
+        "1": "Play the run at 2.5 times the volume. Both gases end 7.62 J/K higher. The bath has lost 7.62 J/K on the slow way, and nothing outside the free gas has changed.",
+        "2": "Double the volume instead. The gas gains 5.76 J/K, and the slow gas does 1729 J of work.",
+        "3": "Set the ratio to 4, twice a doubling. The gain is 11.53 J/K, twice as much: equal ratios add equal amounts.",
+        "4": "Divide the work by 300 K at any setting. The result is the entropy the bath has lost. The same product, 300 K times the new entropy, is the work the free expansion gave up."
+      },
+      "limits": "One mole of an ideal gas at 300 K, starting from 10 litres. The drawing is flat and the molecules are few, do not collide and move far too slowly. The slow expansion should take for ever to be exactly reversible; here it takes seconds. The instant at which the free gas counts as settled is chosen for the drawing."
+    }
+  },
+  "tsCycles": {
+    "aria": "A diagram of temperature against entropy with a closed loop. The area of the loop is the work of an ideal engine cycle, and the hatched area below it is the heat given off",
+    "work": "work",
+    "heatOut": "heat out",
+    "heatInLabel": "Heat taken in",
+    "heatOutLabel": "Heat given off",
+    "workLabel": "Work",
+    "efficiency": "Efficiency",
+    "limit": "Carnot limit",
+    "carnot": "Carnot",
+    "otto": "Otto",
+    "diesel": "Diesel",
+    "tHot": "Hottest temperature",
+    "tCold": "Coldest temperature",
+    "span": "Span of entropy",
+    "guide": {
+      "items": {
+        "heatIn": {
+          "label": "Heat taken in",
+          "text": "The whole area under the upper edge of the loop, down to 0 K."
+        },
+        "heatOut": {
+          "label": "Heat given off",
+          "text": "The hatched area under the lower edge."
+        },
+        "work": {
+          "label": "Work",
+          "text": "What is left between them: the area of the loop."
+        },
+        "efficiency": {
+          "label": "Efficiency",
+          "text": "Work divided by the heat taken in."
+        },
+        "limit": {
+          "label": "Carnot limit",
+          "text": "The best possible efficiency between the hottest and the coldest temperature. The dashed rectangle is the cycle that reaches it."
+        },
+        "cycle": {
+          "label": "Cycle",
+          "text": "Carnot exchanges heat at constant temperature. Otto takes it in and gives it off at constant volume, the ideal behind the petrol engine. Diesel takes it in at constant pressure and gives it off at constant volume."
+        },
+        "tHot": {
+          "label": "Hottest temperature",
+          "text": "The highest temperature the gas reaches."
+        },
+        "tCold": {
+          "label": "Coldest temperature",
+          "text": "The lowest temperature the gas reaches."
+        },
+        "span": {
+          "label": "Span of entropy",
+          "text": "How far the entropy of the gas goes up and down in one cycle."
+        }
+      },
+      "formulas": {
+        "area": "The net work of a reversible cycle is the area inside its loop.",
+        "capacity": "The curved edges: a gas heated with a constant heat capacity C per mole, which is C_V at constant volume and C_P at constant pressure."
+      },
+      "try": {
+        "1": "Start with Carnot at 600 K and 300 K. The gas takes in 1000 J, gives off 500 J and does 500 J of work.",
+        "2": "Switch to Otto. The corners of the rectangle stay empty, and the efficiency drops to 34.7 %. Diesel's upper edge is flatter, and it reaches 37.0 %.",
+        "3": "Stay with Otto and make the span of entropy small, 0.50 J/K. The loop fills nearly all of its rectangle, and the efficiency rises to 45.8 %.",
+        "4": "Raise the hottest temperature to 900 K for Carnot. The heat given off is still 500 J, the work has doubled to 1000 J, and the efficiency is 66.7 %."
+      },
+      "limits": "Ideal, reversible cycles of 0.3 mol of a two-atom gas such as air, with constant heat capacities. Real engines burn fuel, exchange their gas, lose heat to the walls and reach much higher temperatures. The entropy S is counted from its lowest value in the cycle, S₁, which is set to zero on the axis. Otto and Diesel are compared here at equal temperatures and equal span of entropy, not at equal compression, and that affects which of them comes out ahead."
+    }
+  },
+  "entropyMixing": {
+    "aria": "A box with a gas on either side of a wall. The wall is taken away and the molecules of each gas spread into the whole box. A graph below shows the entropy gained against time",
+    "gasA": "gas A",
+    "gasB": "gas B",
+    "axis": "Entropy gained (J/K)",
+    "aFirst": "Gas A in its first part",
+    "bFirst": "Gas B in its first part",
+    "gained": "Entropy gained so far",
+    "limit": "Value of the formula",
+    "heat": "Heat taken in",
+    "different": "Two gases",
+    "same": "The same gas twice",
+    "share": "Amounts",
+    "guide": {
+      "items": {
+        "aFirst": {
+          "label": "Gas A in its first part",
+          "text": "The share of the molecules of gas A, drawn as full discs, found in the part of the box where all of them began."
+        },
+        "bFirst": {
+          "label": "Gas B in its first part",
+          "text": "The same for gas B, drawn as open rings."
+        },
+        "gained": {
+          "label": "Entropy gained so far",
+          "text": "Worked out from the two shares, for both gases together."
+        },
+        "limit": {
+          "label": "Value of the formula",
+          "text": "The entropy of mixing, reached when each gas is spread evenly. It is the dashed line."
+        },
+        "heat": {
+          "label": "Heat taken in",
+          "text": "Always zero. The temperature does not change either."
+        },
+        "gases": {
+          "label": "Gases",
+          "text": "Two different gases, or one gas on both sides of the wall."
+        },
+        "share": {
+          "label": "Amounts",
+          "text": "Two moles in all, divided between the two sides. The wall stands so that the pressure is the same on both."
+        },
+        "run": {
+          "label": "Time",
+          "text": "Moves through the run. The wall goes at 1.5 seconds."
+        }
+      },
+      "formulas": {
+        "limit": "The entropy gained once both gases are everywhere, from their amounts and their shares x of the mixture.",
+        "fraction": "Entropy gained by one gas that began in half of the box, when a share f of it is still there. It is zero at f = 1 and largest, ln 2, at f = 1/2."
+      },
+      "try": {
+        "1": "Play the run with one mole of each. The curve climbs to 11.5 J/K within about ten seconds, and no heat has entered.",
+        "2": "Drag the time back to a moment before the wall goes. All of each gas is in its own part, and the entropy gained is zero.",
+        "3": "Choose the same gas twice. The molecules cross as before and the shares change, but no entropy is gained: nothing about the gas as a whole is different.",
+        "4": "Change the amounts to 0.2 and 1.8 mol. The formula now gives 5.4 J/K. Equal amounts gain the most."
+      },
+      "limits": "A simulation in two dimensions of 240 molecules that do not collide with each other, always from the same start. Each stands for a very large number of real ones, and the value in J/K is given for two moles. The time scale is invented; gases at normal pressure mix much more slowly unless they are stirred. With so few molecules the shares tremble; for real amounts the trembling could not be seen. The entropy is worked out from the two parts of the box only, not from finer detail."
+    }
+  },
+  "lostWork": {
+    "aria": "1000 J of heat leave a hot reservoir twice, once straight into a cold one and once through an engine that turns part of it into work. Bars below give the change of entropy of the hot side, of the cold side and of the total",
+    "direct": "straight across",
+    "engine": "through an engine",
+    "title": "Change of entropy (J/K)",
+    "hot": "hot side",
+    "cold": "cold side",
+    "total": "total",
+    "directTotal": "New entropy, straight across",
+    "directLost": "Work lost, straight across",
+    "work": "Work of the engine",
+    "rejected": "Heat to the cold side, engine",
+    "engineTotal": "New entropy, engine",
+    "engineLost": "Work lost, engine",
+    "tHot": "Hot side",
+    "tCold": "Cold side",
+    "share": "Quality of the engine",
+    "guide": {
+      "items": {
+        "total": {
+          "label": "New entropy, straight across",
+          "text": "What the cold side gains minus what the hot side loses, when all 1000 J flow straight across."
+        },
+        "lost": {
+          "label": "Work lost, straight across",
+          "text": "New entropy times the temperature of the cold side. It equals the work an ideal engine would have done."
+        },
+        "work": {
+          "label": "Work of the engine",
+          "text": "The part of the heat that leaves as work."
+        },
+        "rejected": {
+          "label": "Heat to the cold side, engine",
+          "text": "The rest of the 1000 J."
+        },
+        "engineTotal": {
+          "label": "New entropy, engine",
+          "text": "Zero for an ideal engine, positive for every other one."
+        },
+        "engineLost": {
+          "label": "Work lost, engine",
+          "text": "New entropy times the temperature of the cold side, and also the best possible work minus the work done."
+        },
+        "tHot": {
+          "label": "Hot side",
+          "text": "Temperature of the hot reservoir, 350 to 900 K."
+        },
+        "tCold": {
+          "label": "Cold side",
+          "text": "Temperature of the cold reservoir, 200 to 340 K."
+        },
+        "share": {
+          "label": "Quality of the engine",
+          "text": "How much of the greatest possible work the engine delivers. At 100 % it is reversible; at 0 % it does nothing, and the heat flows as if it were not there."
+        }
+      },
+      "formulas": {
+        "direct": "New entropy when the heat Q flows straight from the hot side to the cold side.",
+        "lost": "The work not delivered, from the new entropy and the temperature of the cold side."
+      },
+      "try": {
+        "1": "Start with 600 K, 300 K and an ideal engine. Straight across, 1.67 J/K are new and 500 J of work are lost. The engine does these 500 J and makes no entropy.",
+        "2": "Lower the quality of the engine to 60 %. It does 300 J, makes 0.67 J/K and loses 200 J. Work done and work lost still add up to 500 J.",
+        "3": "Go down to 0 %. Both sides of the figure now show the same thing.",
+        "4": "With 350 K and 340 K, heat that flows straight across makes only 0.08 J/K. Little work is lost, 29 J, because little could have been had."
+      },
+      "limits": "Two reservoirs so large that their temperatures do not change, and an engine that runs in a cycle, so its own entropy is the same at the end. The width of each stream is proportional to the energy. How long the heat takes is left out: an ideal engine would run without end to deliver its work."
+    }
+  },
+  "fourStroke": {
+    "aria": "A cylinder with a piston, two valves and a crank beside a graph of pressure against volume. The piston makes four strokes. A point on the graph moves with it: along the lowest line for intake, up the compression curve, up or across while heat is added, down the expansion curve, and back along the lowest line for exhaust.",
+    "intakePort": "intake",
+    "exhaustPort": "exhaust",
+    "stage": {
+      "intake": "1 intake",
+      "compression": "2 compression",
+      "burn": "burning",
+      "power": "3 power",
+      "release": "valve opens",
+      "exhaust": "4 exhaust"
+    },
+    "angle": "crank angle",
+    "valves": "valves",
+    "intakeOpen": "intake open",
+    "exhaustOpen": "exhaust open",
+    "closed": "both closed",
+    "volume": "gas volume",
+    "state": "gas",
+    "engine": "engine",
+    "otto": "petrol (Otto)",
+    "diesel": "diesel",
+    "guide": {
+      "items": {
+        "angle": {
+          "label": "Crank angle",
+          "text": "How far the crank has turned since the intake began. A whole cycle takes 720°, two turns."
+        },
+        "valves": {
+          "label": "Valves",
+          "text": "The intake valve is open during the first stroke, the exhaust valve during the last. In between both are shut and the gas is sealed in. The arrows show which way gas is flowing."
+        },
+        "volume": {
+          "label": "Gas volume",
+          "text": "Space above the piston. It is 1 L with the piston at its lowest and 1 L divided by the compression ratio at its highest."
+        },
+        "state": {
+          "label": "State of the gas",
+          "text": "Pressure and temperature in the cylinder, shown as a point on the graph. The temperature is left out while burnt gas streams away, since the amount in the cylinder is changing."
+        },
+        "engine": {
+          "label": "Engine",
+          "text": "The petrol engine compresses 10:1 and is lit by a spark. The diesel compresses air alone 18:1, and the oil burns as it is sprayed in."
+        },
+        "scrub": {
+          "label": "Time slider",
+          "text": "Moves the engine through its two turns, forwards or back."
+        }
+      },
+      "formulas": {
+        "compression": "Pressure during compression and expansion, taken as adiabatic.",
+        "ratio": "Largest volume over smallest. Here 10 for the petrol engine and 18 for the diesel."
+      },
+      "try": {
+        "1": "Play one cycle and count the strokes in which the gas pushes the piston and the pressure is high. There is one in four. A heavy flywheel carries the crank through the other three.",
+        "2": "Stop the petrol engine at the end of the second stroke. The gas is at 754 K and 2.51 MPa before anything burns.",
+        "3": "Change to diesel and watch the burning. The pressure stays level at 5.72 MPa while the piston already moves down, until the volume has doubled from 0.056 L to 0.111 L."
+      },
+      "limits": "This is the ideal cycle of air with γ = 1.4, not a record of a real engine. The petrol cycle burns in no time and lets go of its pressure in no time, so the figure holds the piston still for 0.8 s at those two points. A real flame takes part of a turn and the corners are rounded. Gas is let in and pushed out at 0.1 MPa, which costs no net work here. Real valves open and close a little before and after the ends of the strokes, and a real engine turns many times a second."
+    }
+  },
+  "engineCycles": {
+    "aria": "Two graphs. The first shows the loop of an Otto or a Diesel cycle on axes of pressure and volume, with corners 1 to 4. The second shows the efficiency of both cycles rising with the compression ratio, the Diesel curve below the Otto curve.",
+    "heatInMark": "heat in",
+    "heatOutMark": "heat out",
+    "ratioAxis": "compression ratio",
+    "otto": "Otto",
+    "diesel": "Diesel",
+    "efficiency": "efficiency",
+    "heatIn": "heat in",
+    "heatOut": "heat out",
+    "net": "net work",
+    "compressed": "after compression",
+    "peak": "after heating",
+    "engine": "cycle",
+    "ratio": "Compression ratio",
+    "heat": "Heat per cycle",
+    "cutoff": "Cut-off ratio",
+    "scale": "axes",
+    "linear": "linear",
+    "log": "logarithmic",
+    "guide": {
+      "items": {
+        "efficiency": {
+          "label": "Efficiency",
+          "text": "Net work divided by the heat taken in. The large dot on the second graph is the chosen cycle; the small one is the other cycle at its own ratio."
+        },
+        "heatIn": {
+          "label": "Heat in",
+          "text": "Heat taken in on the thick leg from 2 to 3: at constant volume in the Otto cycle, at constant pressure in the Diesel cycle."
+        },
+        "heatOut": {
+          "label": "Heat out",
+          "text": "Heat given up on the dashed leg from 4 to 1, at constant volume in both cycles. It stands for the hot exhaust."
+        },
+        "net": {
+          "label": "Net work",
+          "text": "The area inside the loop on linear axes. It equals heat in minus heat out."
+        },
+        "compressed": {
+          "label": "After compression",
+          "text": "Temperature and pressure at corner 2, before any heat is added. They depend on the compression ratio alone."
+        },
+        "peak": {
+          "label": "After heating",
+          "text": "Temperature and pressure at corner 3. In the Diesel cycle the pressure is the same as at corner 2."
+        },
+        "engine": {
+          "label": "Cycle",
+          "text": "Switches the loop between Otto and Diesel. Each keeps its own compression ratio."
+        },
+        "ratio": {
+          "label": "Compression ratio",
+          "text": "Volume at corner 1 over volume at corner 2. The Otto range ends at 14:1, where petrol engines meet knock; the Diesel range runs from 10:1 to 24:1."
+        },
+        "heat": {
+          "label": "Heat per cycle",
+          "text": "Heat given to the air in one round of the Otto cycle. It changes the work and the temperatures, not the efficiency."
+        },
+        "cutoff": {
+          "label": "Cut-off ratio",
+          "text": "Volume at corner 3 over volume at corner 2 in the Diesel cycle: how long the oil goes on burning. It also sets the heat per cycle."
+        },
+        "scale": {
+          "label": "Axes",
+          "text": "Linear axes show work as area. Logarithmic axes spread out the low pressures, so the cooled leg can be seen, and turn the two adiabatic legs into straight lines."
+        }
+      },
+      "formulas": {
+        "otto": "Efficiency of the Otto cycle: the compression ratio is all that counts.",
+        "diesel": "Efficiency of the Diesel cycle. The last factor is larger than 1 and grows with the cut-off ratio ρ."
+      },
+      "try": {
+        "1": "In the Otto cycle, move the heat from 400 J to 1200 J at 10:1. The net work grows from 241 J to 722 J and the efficiency stays at 60.2 %.",
+        "2": "Set both cycles to 10:1, with a cut-off ratio of 2.0. The Diesel cycle reaches 53.4 %, less than the Otto cycle. Then put it at 18:1: it reaches 63.2 %.",
+        "3": "At 18:1, raise the cut-off ratio from 1.2 to 3.0. The work per cycle grows from 150 J to 1310 J, and the efficiency falls from 67.3 % to 58.9 %.",
+        "4": "Change to logarithmic axes. The two legs without heat become parallel straight lines, and the cooled leg from 4 to 1 comes into view."
+      },
+      "limits": "One litre of air at 300 K and 0.1 MPa, an ideal gas with γ = 1.4 at every temperature, sealed in the cylinder and taken round slowly without friction. Real gas at 2000 K has a lower γ, burning takes time, and heat leaks into the walls, so real engines stay far below these efficiencies. The petrol range is not a law: it is where ordinary petrol knocks."
+    }
+  },
+  "rankineCycle": {
+    "aria": "A graph of temperature against entropy for one kilogram of water. A dome marks where liquid and vapour exist together. The steam cycle runs up its liquid side, across it at the boiling temperature, up to hot steam, straight down through the turbine and back across at the temperature of the condenser.",
+    "heatInMark": "heat in",
+    "heatOutMark": "heat out",
+    "meanMark": "mean",
+    "water": "water",
+    "both": "water + steam",
+    "steamName": "steam",
+    "efficiency": "efficiency",
+    "limit": "Carnot limit",
+    "heatIn": "heat in",
+    "heatOut": "heat out",
+    "turbine": "turbine work",
+    "pump": "pump work",
+    "mean": "mean heating temperature",
+    "dryness": "liquid after turbine",
+    "pressure": "Boiler pressure",
+    "steam": "steam",
+    "saturated": "just boiled",
+    "superheated": "superheated",
+    "steamT": "Steam temperature",
+    "condenser": "Condenser temperature",
+    "guide": {
+      "items": {
+        "efficiency": {
+          "label": "Efficiency",
+          "text": "Turbine work minus pump work, divided by the heat taken in. On the graph: the area inside the loop over the whole area under the heating line, counted down to absolute zero."
+        },
+        "limit": {
+          "label": "Carnot limit",
+          "text": "What an ideal engine would reach between the highest steam temperature and the condenser."
+        },
+        "heatIn": {
+          "label": "Heat in",
+          "text": "Heat for one kilogram in the boiler and superheater, along the solid thick line from 2 to 3. The level part is boiling."
+        },
+        "heatOut": {
+          "label": "Heat out",
+          "text": "Heat for one kilogram given to the cooling water, along the dashed line from 4 to 1, where the steam condenses."
+        },
+        "turbine": {
+          "label": "Turbine work",
+          "text": "Fall in enthalpy from 3 to 4. The line is vertical because an ideal turbine keeps the entropy as it is."
+        },
+        "pump": {
+          "label": "Pump work",
+          "text": "Work to press the water into the boiler, from 1 to 2. It warms the water by less than a degree, so both states are one point here."
+        },
+        "mean": {
+          "label": "Mean heating temperature",
+          "text": "Heat in divided by the entropy it brings, shown as the dotted line. While the exhaust is wet, the efficiency is that of a Carnot engine between this temperature and the condenser."
+        },
+        "dryness": {
+          "label": "Liquid after the turbine",
+          "text": "Share of the steam, by mass, that has turned into droplets at point 4. Droplets wear turbine blades, so builders try to keep the share small."
+        },
+        "pressure": {
+          "label": "Boiler pressure",
+          "text": "Sets the temperature at which the water boils: 180 °C at 1 MPa, 347 °C at 16 MPa."
+        },
+        "steam": {
+          "label": "Steam",
+          "text": "Just boiled: the steam goes to the turbine as it leaves the water. Superheated: it is heated further, to the temperature on the slider."
+        },
+        "condenser": {
+          "label": "Condenser temperature",
+          "text": "Temperature at which the steam turns back to water. At 100 °C the condenser is at the pressure of the open air; at 45 °C it holds about a tenth of that."
+        }
+      },
+      "formulas": {
+        "efficiency": "Net work over heat, in enthalpies per kilogram.",
+        "mean": "The same efficiency written with the mean temperature of heating, exact while the steam leaving the turbine is wet."
+      },
+      "try": {
+        "1": "Start at 10 MPa, 500 °C and 45 °C. The efficiency is 40.3 %, although Carnot's limit is 58.9 %. The dotted line is why: heat comes in at a mean of 260 °C.",
+        "2": "Choose just boiled steam. The efficiency falls to 37.3 %, and 34 % of the steam is liquid at the end of the turbine instead of 21 %.",
+        "3": "Back at 500 °C, raise the condenser to 100 °C, as in an engine that puffs its steam into the air. The efficiency drops from 40.3 % to 33.0 %.",
+        "4": "Set 16 MPa and 600 °C at 45 °C. The efficiency is 43.3 %."
+      },
+      "limits": "Properties of water and steam are the international standard equations (IAPWS). The turbine and the pump are ideal, and nothing is lost in the pipes. The compressed water is drawn along the edge of the dome, which it follows closely. Real plants also heat the feed water with steam taken from the turbine and send the steam back to the boiler halfway, and both raise the efficiency; losses in the turbine and the boiler lower it. Steam as wet as some of these settings give would soon wear out a real turbine."
+    }
+  },
+  "combinedCycle": {
+    "aria": "A band of heat enters a gas turbine. Part of the energy leaves as work, the rest passes on as heat to a steam turbine. That again delivers work, and the remaining heat goes to cooling. The widths of the bands show the amounts of energy.",
+    "first": "gas turbine",
+    "second": "steam cycle",
+    "work": "work",
+    "suppliedMark": "heat from fuel",
+    "passedMark": "exhaust heat",
+    "rejectedMark": "to cooling",
+    "total": "efficiency of the pair",
+    "work1": "work, gas turbine",
+    "work2": "work, steam",
+    "passed": "passed on",
+    "rejected": "thrown away",
+    "eta1": "Gas turbine",
+    "eta2": "Steam cycle",
+    "guide": {
+      "items": {
+        "total": {
+          "label": "Efficiency of the pair",
+          "text": "All the work divided by the heat from the fuel."
+        },
+        "work1": {
+          "label": "Work of the gas turbine",
+          "text": "The first share, taken from the full heat of the fuel."
+        },
+        "work2": {
+          "label": "Work of the steam cycle",
+          "text": "The second share, taken only from the heat the gas turbine left."
+        },
+        "passed": {
+          "label": "Passed on",
+          "text": "Heat in the exhaust of the gas turbine. Here all of it reaches the steam."
+        },
+        "rejected": {
+          "label": "Thrown away",
+          "text": "Heat given to the cooling water or the air at the end."
+        },
+        "eta1": {
+          "label": "Gas turbine",
+          "text": "Efficiency of the first engine on its own. At 0 % it is only a burner for the boiler."
+        },
+        "eta2": {
+          "label": "Steam cycle",
+          "text": "Efficiency of the second engine, counted on the heat that reaches it. At 0 % the exhaust simply goes up the chimney."
+        }
+      },
+      "formulas": {
+        "total": "Efficiency of two engines in series.",
+        "waste": "The shares of heat that are thrown away multiply."
+      },
+      "try": {
+        "1": "At 40 % and 38 % the pair reaches 62.8 %. Of 100 MJ of fuel heat, 40.0 MJ becomes work in the first engine and 22.8 MJ in the second.",
+        "2": "Set the first engine to 0 %. What is left is a plain steam plant of 38 %.",
+        "3": "Give the values to the other engines: 38 % first, then 40 %. The total is again 62.8 %. The order does not matter for the sum."
+      },
+      "limits": "All the exhaust heat is handed to the second engine, and both efficiencies are set by hand. In a real plant some heat escapes with the cooled exhaust, and a hotter exhaust, which would help the steam, usually means less work in the gas turbine. The share thrown away can never fall below the Carnot value, the lowest temperature divided by the highest."
+    }
+  },
+  "uphillHeat": {
+    "aria": "A machine between a cold and a warm body with arrows for the heat it lifts, the work put in and the heat delivered. A graph below shows the total entropy change against the work",
+    "coldName": "Cold body",
+    "hotName": "Warm body",
+    "work": "Work put in",
+    "least": "Least work",
+    "delivered": "Heat to the warm body",
+    "total": "Total entropy change",
+    "axis": "Total entropy change (J/K)",
+    "workAxis": "Work put in (J)",
+    "refusedFree": "Impossible: heat would climb from cold to warm and nothing else would change. This is the machine Clausius forbids.",
+    "refused": "Still impossible: there is some work, but too little to make up for the entropy the cold body loses.",
+    "allowed": "Possible: the work arrives in the warm body as extra heat, and the total entropy does not fall.",
+    "guide": {
+      "items": {
+        "least": {
+          "label": "Least work",
+          "text": "The smallest amount of work that lets 1000 J climb between these two temperatures. On the graph it is the dashed line, where the total entropy reaches zero."
+        },
+        "delivered": {
+          "label": "Heat to the warm body",
+          "text": "The 1000 J from the cold body plus all the work. Nothing is lost on the way."
+        },
+        "total": {
+          "label": "Total entropy change",
+          "text": "What the warm body gains minus what the cold body loses, the line on the graph. Below zero the machine cannot exist."
+        },
+        "work": {
+          "label": "Work put in",
+          "text": "Turn it up from zero and watch the machine become possible. The electricity a fridge uses is work of this kind."
+        },
+        "cold": {
+          "label": "Cold body",
+          "text": "The inside of a freezer, or the winter air a heat pump draws on."
+        },
+        "hot": {
+          "label": "Warm body",
+          "text": "The kitchen, or the water in the radiators."
+        }
+      },
+      "formulas": {
+        "total": "Total entropy change when Q leaves the cold body and Q + W arrives in the warm one. Temperatures are in kelvin.",
+        "least": "Setting the total to zero gives the least work. It is zero only when the temperatures are equal."
+      },
+      "try": {
+        "1": "Start with no work at all. The total entropy would fall by 0.57 J/K, and the machine is crossed out.",
+        "2": "Raise the work slowly. At 165 J the machine is still impossible, and at 170 J it is allowed: the limit between −18 °C and 25 °C is 169 J.",
+        "3": "Set the cold body to −40 °C and the warm one to 60 °C. The least work rises to 429 J.",
+        "4": "Set both to 20 °C. Now no work is needed, because there is no hill to climb."
+      },
+      "limits": "Both bodies are so large that their temperatures do not change, and the machine runs in a cycle, so its own entropy is the same at the end. Real freezers need several times the least work: they lose some in the compressor, and their pipes must be colder than the food and hotter than the kitchen to pass the heat on."
+    }
+  },
+  "returnStroke": {
+    "aria": "A graph of pressure against volume for a gas that expands at a high temperature and may be compressed again at a lower one, with a bar that shares out the heat between work and heat given off",
+    "pressure": "Pressure (kPa)",
+    "volume": "Volume (L)",
+    "shareTitle": "Where the heat taken in has gone",
+    "work": "Work",
+    "given": "Given off",
+    "heatIn": "Heat taken in",
+    "net": "Work left over",
+    "rejected": "Heat given off",
+    "stage": "Path",
+    "stageOut": "Out only",
+    "stageCycle": "Out and back",
+    "hot": "Temperature out",
+    "back": "Temperature back",
+    "textOut": "All the heat has become work, but only once. The gas now fills 25 litres instead of 10, so this is not a cycle.",
+    "textOne": "The gas came back at the same temperature, with one source of heat. The way home cost all the work the way out had given.",
+    "textTwo": "The gas came back cooler. Pushing it together was easier, some work is left, and the rest of the heat went to something colder.",
+    "guide": {
+      "items": {
+        "heatIn": {
+          "label": "Heat taken in",
+          "text": "Heat the gas draws from the hot source while it expands along the upper curve. On that stretch all of it becomes work."
+        },
+        "net": {
+          "label": "Work left over",
+          "text": "The shaded area: the work done on the way out, minus the work it takes to push the gas back."
+        },
+        "rejected": {
+          "label": "Heat given off",
+          "text": "Heat the gas has to give away while it is compressed along the lower curve. It equals the work of that compression."
+        },
+        "stage": {
+          "label": "Path",
+          "text": "Watch the expansion alone, or the whole round trip an engine has to make."
+        },
+        "hot": {
+          "label": "Temperature out",
+          "text": "Temperature of the source while the gas expands."
+        },
+        "back": {
+          "label": "Temperature back",
+          "text": "Temperature at which the gas is compressed. It cannot be higher than the temperature out. Moving this slider also closes the cycle."
+        }
+      },
+      "formulas": {
+        "out": "Heat taken in, and work done, by n moles of ideal gas that expand from V₁ to V₂ at the hot temperature.",
+        "share": "The share of the heat that is left as work. It reaches one only if the way back is at absolute zero."
+      },
+      "try": {
+        "1": "Start with the way out only. The gas takes in 4571 J and does 4571 J of work.",
+        "2": "Choose out and back, with 600 K both ways. The two curves lie on top of each other, and no work is left.",
+        "3": "Lower the temperature back to 300 K. Half of the heat, 2286 J, stays as work, and the other half has to be given off.",
+        "4": "Lower the temperature out to 400 K as well. Only a quarter is left."
+      },
+      "limits": "One mole of an ideal gas between 10 and 25 litres, moved so slowly that every step is reversible. The dashed steps change the temperature at constant volume. The heat the gas gives off while it cools is kept in a store and handed back when it warms, as in Robert Stirling's engine, so it does not count. A real store loses part of it, and a real engine is worse than this one."
+    }
+  },
+  "overbalancedWheel": {
+    "aria": "A turning wheel with weights on hinged arms that swing outwards on the side going down, and a graph of the turning effect of all weights through one turn, with its average below zero",
+    "rising": "going up",
+    "falling": "going down",
+    "axis": "Turning effect (N·m)",
+    "angleAxis": "Angle turned (°)",
+    "forward": "Weights that help",
+    "against": "Weights that hold back",
+    "net": "All together",
+    "mean": "Average over a turn",
+    "loss": "Energy needed per turn",
+    "count": "Weights",
+    "fold": "Arms fold back by",
+    "guide": {
+      "items": {
+        "forward": {
+          "label": "Weights that help",
+          "text": "How many weights are on the side going down, and their turning effect together. Their arms are stretched out, so each one pulls strongly."
+        },
+        "against": {
+          "label": "Weights that hold back",
+          "text": "The same for the side going up. Each pulls less, but there are more of them."
+        },
+        "net": {
+          "label": "All together",
+          "text": "Both sides added up: the solid curve. Below zero the wheel wants to turn back."
+        },
+        "mean": {
+          "label": "Average over a turn",
+          "text": "The dashed line. For a wheel that ran by itself it would have to be above zero."
+        },
+        "loss": {
+          "label": "Energy needed per turn",
+          "text": "Energy the weights lose as they flop over and hit their stops. Someone has to supply it, or the wheel stands still."
+        },
+        "count": {
+          "label": "Weights",
+          "text": "Number of arms, evenly spaced round the rim."
+        },
+        "fold": {
+          "label": "Arms fold back by",
+          "text": "How far an arm can swing back from pointing straight out. At 0° the arms are stiff."
+        },
+        "turn": {
+          "label": "Turn",
+          "text": "Moves the wheel through one full turn."
+        }
+      },
+      "formulas": {
+        "torque": "The turning effect of each weight is its weight times its distance x from the vertical line through the axle.",
+        "loss": "Energy lost in one turn by n weights of mass m on arms of length ℓ that fold back by the angle β."
+      },
+      "try": {
+        "1": "Play one turn with eight weights and arms that fold back by 90°. The curve never rises above zero, and its average is −3.1 N·m.",
+        "2": "Count the weights near the start of the turn: three help and five hold back.",
+        "3": "Set the fold to 0°. The arms are stiff, everything balances, and the average is zero.",
+        "4": "Take three weights and 90°. For short stretches the total is above zero, and there the wheel would move by itself. The average is still −1.2 N·m."
+      },
+      "limits": "The wheel is turned slowly and has no friction at all; a real one is worse. Each weight is 1 kg, the rim has a radius of 50 cm and the arms are 25 cm long. An arm stays folded until it has passed the upright, then drops against its stop, and the energy of that drop is taken to end as heat and noise. At higher speed the weights also swing and bounce, but the account over a full turn cannot come out better."
+    }
+  },
+  "clausiusSum": {
+    "aria": "Two graphs against the heat exchanged in one engine cycle: the temperatures at which the heat crosses, and the running sum of heat divided by temperature, once with the temperatures of the gas and once with those of the reservoirs",
+    "temperatureAxis": "Temperature (K)",
+    "sumAxis": "Sum of heat ÷ temperature (J/K)",
+    "heatAxis": "Heat exchanged so far (J)",
+    "sumReservoirs": "Sum, reservoirs",
+    "sumGas": "Sum, gas",
+    "made": "Entropy made",
+    "work": "Work",
+    "lost": "Work lost",
+    "gap": "Temperature gap",
+    "hot": "Hot reservoir",
+    "cold": "Cold reservoir",
+    "guide": {
+      "items": {
+        "sumReservoirs": {
+          "label": "Sum, reservoirs",
+          "text": "Heat divided by the temperature of the reservoir it comes from or goes to, added up over the cycle: the solid line. This is the sum in the Clausius inequality."
+        },
+        "sumGas": {
+          "label": "Sum, gas",
+          "text": "The same heat divided by the temperature of the gas: the dashed line. It always returns to zero, because the gas ends as it began."
+        },
+        "made": {
+          "label": "Entropy made",
+          "text": "How far the solid line ends below zero. It is the entropy one cycle leaves behind in the reservoirs."
+        },
+        "work": {
+          "label": "Work",
+          "text": "The 1000 J taken in, less the heat given off."
+        },
+        "lost": {
+          "label": "Work lost",
+          "text": "What an ideal engine between the same reservoirs would have done on top. It equals the entropy made times the temperature of the cold reservoir."
+        },
+        "gap": {
+          "label": "Temperature gap",
+          "text": "How much cooler than the hot reservoir, and how much warmer than the cold one, the gas is while heat flows. Without a gap the heat would take for ever."
+        },
+        "hot": {
+          "label": "Hot reservoir",
+          "text": "The first part of the upper graph. Here 1000 J flows into the gas."
+        },
+        "cold": {
+          "label": "Cold reservoir",
+          "text": "The second part of the upper graph. Here the gas gives off heat."
+        }
+      },
+      "formulas": {
+        "sum": "The Clausius sum for a cycle with two reservoirs. T is the temperature of the reservoir, not of the gas.",
+        "lost": "Work lost, from the entropy made."
+      },
+      "try": {
+        "1": "Start with a gap of 50 K. The gas works between 550 K and 350 K, and the solid line ends at −0.45 J/K.",
+        "2": "Close the gap. Both lines end at zero and the work rises from 364 J to 500 J. This is the reversible cycle.",
+        "3": "Open the gap to 60 K. The sum falls to −0.56 J/K, and 167 J of work are lost.",
+        "4": "Follow the dashed line for any setting. It is back at zero every time, so it says nothing about how good the engine is."
+      },
+      "limits": "The gas runs a Carnot cycle of its own between its two temperatures, and the only fault is the gap at each end; a real engine also has friction and sudden expansions, which push the sum lower still. The steps without heat add nothing and do not appear. Both gaps are kept equal."
+    }
+  },
+  "unmixingCost": {
+    "aria": "A mixture of two kinds of particles, with two graphs against its composition: the entropy gained by mixing, and the least work that wins back one mole of the first substance",
+    "a": "substance A",
+    "b": "substance B",
+    "entropyAxis": "Entropy of mixing (J/K per mole)",
+    "workAxis": "Least work per mole of A (kJ)",
+    "shareAxis": "Share of A (%)",
+    "entropy": "Entropy of mixing",
+    "work": "Least work per mole of A",
+    "share": "Share of A",
+    "temperature": "Temperature",
+    "guide": {
+      "items": {
+        "entropy": {
+          "label": "Entropy of mixing",
+          "text": "Entropy gained when one mole of the mixture was made from its pure parts, the upper curve. It is largest when the parts are equal."
+        },
+        "work": {
+          "label": "Least work per mole of A",
+          "text": "Work an ideal process would need to win back one mole of substance A by separating the mixture completely, the lower curve."
+        },
+        "share": {
+          "label": "Share of A",
+          "text": "How many of every hundred molecules are substance A, drawn as full discs."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Changes the work but not the entropy."
+        }
+      },
+      "formulas": {
+        "entropy": "Entropy gained per mole of mixture, for the shares x and 1 − x.",
+        "work": "Least work for one mole of A: temperature times entropy gained, divided by the share of A."
+      },
+      "try": {
+        "1": "Start with equal parts. One mole of the mixture has gained 5.76 J/K, and a mole of A costs at least 3.46 kJ at 300 K.",
+        "2": "Set the share to 21%, about that of oxygen in air. A mole now costs at least 6.10 kJ.",
+        "3": "Go down to 1%. The mixture has gained little entropy, but each mole of A costs at least 13.97 kJ: a rare substance is dear to collect.",
+        "4": "Set 99%. The small impurity is worth only 0.14 kJ for every mole of A."
+      },
+      "limits": "An ideal mixture: the molecules neither attract nor repel each other in a special way, so mixing gives off no heat. The least work belongs to a reversible process that separates everything at a constant temperature and pressure. Real plants use several times as much. Below 1% the lower curve keeps rising, slowly and without limit."
+    }
+  },
+  "loadLiftingEngine": {
+    "aria": "A cylinder of air with a piston and a shelf beside its top. A flame heats the air and the piston lifts a load to the shelf; cold water then cools the air and the empty piston sinks back. Beside it a graph of pressure against volume shows the lap as a rectangle whose area is the work.",
+    "flame": "flame",
+    "bath": "cold water",
+    "step": "now",
+    "step1": "1 heated, load still rests",
+    "step2": "2 heated, load rises",
+    "step3": "3 load off, cooled at the top",
+    "step4": "4 cooled, piston sinks",
+    "gas": "air now at",
+    "heatIn": "heat in",
+    "work": "net work",
+    "heatOut": "heat out",
+    "efficiency": "work / heat in",
+    "limit": "Carnot limit",
+    "mass": "Load",
+    "lift": "Lift",
+    "guide": {
+      "items": {
+        "step": {
+          "label": "The four steps",
+          "text": "The flame first raises the pressure until the air can carry the load, then the volume. At the top the load slides onto the shelf. The cold water brings the pressure down, then the volume, and the next load can be put on."
+        },
+        "gas": {
+          "label": "Temperature of the air",
+          "text": "It starts at 300 K, is hottest when the load reaches the shelf, and is back at 300 K after the lap. The air ends as it began, ready for another round."
+        },
+        "heatIn": {
+          "label": "Heat in",
+          "text": "Heat the air takes from the flame in steps 1 and 2."
+        },
+        "work": {
+          "label": "Net work",
+          "text": "The area of the rectangle. It equals the weight of the load times the lift. The work of pushing the outside air away is paid back on the way down."
+        },
+        "heatOut": {
+          "label": "Heat out",
+          "text": "Heat the air gives to the cold water in steps 3 and 4, as a positive amount. Heat in is always this and the work together."
+        },
+        "efficiency": {
+          "label": "Work divided by heat in",
+          "text": "The share of the heat that raised the load. It is small because most of the heat only warms the air, and the water takes it away again."
+        },
+        "limit": {
+          "label": "Carnot limit",
+          "text": "The most any engine could do between the hottest and the coldest temperature of this air."
+        },
+        "mass": {
+          "label": "Load",
+          "text": "Mass lifted on each lap. With no load the engine goes round and does nothing."
+        },
+        "lift": {
+          "label": "Lift",
+          "text": "Height from the resting place of the piston to the shelf."
+        },
+        "scrub": {
+          "label": "Time slider",
+          "text": "Moves the engine along its lap, three seconds for each step."
+        }
+      },
+      "formulas": {
+        "work": "The rectangle is the extra pressure of the load times the volume swept, which is the weight times the lift.",
+        "balance": "After a full lap the air holds the same energy as before, so heat in is work plus heat out."
+      },
+      "try": {
+        "1": "Play one lap with 50 kg and 10 cm. The flame gives 649 J, the water takes 600 J, and 49 J lift the load: 7.6 %.",
+        "2": "Set the load to 0. The air still takes in 355 J and gives all of it back. An engine without a task turns heat into nothing.",
+        "3": "Set the load to 100 kg. The work doubles to 98 J but the heat grows only to 943 J, so the efficiency rises to 10.4 %.",
+        "4": "Compare the last two readings. The Carnot limit of 74.6 % is far away, because this engine lets heat cross large gaps of temperature."
+      },
+      "limits": "A thought engine: 1 litre of air at the start, taken as an ideal gas, a piston of 100 cm² without weight or friction, and no heat lost to the walls. The flame would have to be hotter than the air at its hottest. The speed of the lap has no physical meaning."
+    }
+  },
+  "threeFillings": {
+    "aria": "A graph of pressure in bars against volume in litres with three closed loops that share the same largest volume of one litre. The loops of helium and air are low, narrow slivers. The loop of water rises along the pressure axis to a much higher pressure and encloses a far larger area.",
+    "helium": "Helium",
+    "air": "Air",
+    "water": "Water and steam",
+    "filling": "filling",
+    "heatIn": "heat in",
+    "work": "net work",
+    "heatOut": "heat out",
+    "top": "highest pressure",
+    "efficiency": "work / heat in",
+    "hot": "Hot reservoir",
+    "guide": {
+      "items": {
+        "heatIn": {
+          "label": "Heat in",
+          "text": "Heat taken from the hot reservoir in one lap. A gas takes in only as much as it gives out again as work on that leg. Water takes in the heat of boiling, which is far more."
+        },
+        "work": {
+          "label": "Net work",
+          "text": "The area of the loop: work the cylinder delivers in one lap."
+        },
+        "heatOut": {
+          "label": "Heat out",
+          "text": "Heat given to the cold reservoir at 373 K."
+        },
+        "top": {
+          "label": "Highest pressure",
+          "text": "The pressure the cylinder has to withstand. For boiling water it is fixed by the temperature and climbs steeply with it."
+        },
+        "efficiency": {
+          "label": "Work divided by heat in",
+          "text": "It is the same for the three fillings at every setting."
+        },
+        "filling": {
+          "label": "Filling",
+          "text": "The working substance in the cylinder. The other two loops stay on the graph as dashed lines."
+        },
+        "hot": {
+          "label": "Hot reservoir",
+          "text": "Temperature of the source of heat. The cold reservoir stays at 373 K, the boiling point of water at one atmosphere."
+        }
+      },
+      "formulas": {
+        "same": "The efficiency of the cycle. Nothing in it refers to the filling.",
+        "steam": "Heat taken in by a mass m of water while it boils completely; L is the latent heat at the hot temperature."
+      },
+      "try": {
+        "1": "At 450 K choose water. One lap takes in 1382 J and gives 236 J of work: 17.1 %.",
+        "2": "Change to air. The same cylinder now takes in 84.8 J and gives 14.5 J, sixteen times less, and the efficiency is still 17.1 %.",
+        "3": "Change to helium. The loop has another shape, but heat, work and efficiency are those of air.",
+        "4": "Go back to water and lower the hot reservoir to 400 K. The pressure falls from 9.3 to 2.5 bar, and the efficiency to 6.7 % for every filling."
+      },
+      "limits": "Carnot cycles, slow and without friction, in a cylinder that holds one litre at its largest. The gases are ideal, double their volume on the hot leg and are at one atmosphere when the cylinder is full. Water starts the hot leg as boiling liquid and ends it as dry steam; its curves come from measured properties. Real steam engines do not squeeze a mixture of water and steam as this cycle does. They condense all of it and pump the liquid."
+    }
+  },
+  "efficiencyChain": {
+    "aria": "Four horizontal bars, one below the other. The first is 1000 joules of energy put in. The others show what is left after a power station, after the grid and after a device. The hatched end of each bar is what that stage lets go.",
+    "inputFuel": "energy of the fuel",
+    "inputWater": "energy of the falling water",
+    "coalOut": "from the coal plant",
+    "combinedOut": "from the gas plant",
+    "hydroOut": "from the dam",
+    "gridOut": "after the grid",
+    "motorOut": "work of the motor",
+    "heaterOut": "heat in the room",
+    "lampOut": "visible light",
+    "coal": "Coal",
+    "combined": "Combined cycle",
+    "hydro": "Water power",
+    "motor": "Motor",
+    "heater": "Heater",
+    "lamp": "Filament lamp",
+    "station": "station",
+    "grid": "grid",
+    "device": "device",
+    "overall": "whole chain",
+    "lost": "not used",
+    "pickStation": "station",
+    "pickDevice": "device",
+    "guide": {
+      "items": {
+        "station": {
+          "label": "Efficiency of the station",
+          "text": "Share of the energy put in that leaves as electricity."
+        },
+        "grid": {
+          "label": "Efficiency of the grid",
+          "text": "Share of the electricity that reaches the customer. About one twentieth warms the lines and transformers."
+        },
+        "device": {
+          "label": "Efficiency of the device",
+          "text": "Share of the electricity that becomes what you wanted: work, heat in the room or visible light."
+        },
+        "overall": {
+          "label": "The whole chain",
+          "text": "Useful energy at the end divided by the energy put in at the start. It is the product of the three shares."
+        },
+        "lost": {
+          "label": "Not used",
+          "text": "The hatched parts together. This energy still exists, nearly all of it as heat near the temperature of the surroundings."
+        },
+        "pickStation": {
+          "label": "Choose the station",
+          "text": "A coal plant and a combined-cycle gas plant are heat engines. A water turbine is not."
+        },
+        "pickDevice": {
+          "label": "Choose the device",
+          "text": "A large electric motor, a plain electric heater or an old lamp with a glowing filament."
+        }
+      },
+      "formulas": {
+        "single": "Efficiency of one stage, in its most general form.",
+        "chain": "Stages in a row: their efficiencies multiply."
+      },
+      "try": {
+        "1": "Leave coal and the motor. The motor is 94 % efficient, but 1000 J of coal give only 357 J of work.",
+        "2": "Choose the heater. It wastes nothing, and still only 380 J of the 1000 J reach the room. Burning the fuel in a good boiler at home would deliver about 900 J.",
+        "3": "Choose the filament lamp. Of 1000 J of coal 19 J leave it as light.",
+        "4": "Change to water power with the motor. No heat engine is in the chain now, and 804 J arrive as work."
+      },
+      "limits": "Typical values, rounded: coal plant 40 %, combined cycle 62 %, water power 90 %, grid 95 % (the average for the United States), large motor 94 %, filament lamp 5 % at best. The energy for mining, transport and building the machines is left out."
+    }
+  },
+  "carnotLimitCurve": {
+    "aria": "A graph of efficiency in per cent against the temperature of the hot side from 0 to 2500 kelvin. A solid curve, the Carnot limit, starts at zero where the hot side is as cold as the cold side, climbs steeply and then flattens. A dashed curve below it is the estimate for full power. Three squares mark real engines.",
+    "coal": "coal",
+    "combined": "combined",
+    "petrol": "petrol",
+    "limit": "Carnot limit",
+    "hotter": "hot side 10 K hotter",
+    "colder": "cold side 10 K colder",
+    "power": "estimate at full power",
+    "plants": "coal · combined · petrol",
+    "hot": "Hot side",
+    "cold": "Cold side",
+    "guide": {
+      "items": {
+        "limit": {
+          "label": "Carnot limit",
+          "text": "One minus the cold temperature divided by the hot one, both in kelvin. The solid curve, and the larger ring on it."
+        },
+        "hotter": {
+          "label": "Hot side 10 K hotter",
+          "text": "How much the limit would rise if the hot side were 10 K hotter."
+        },
+        "colder": {
+          "label": "Cold side 10 K colder",
+          "text": "How much it would rise if the cold side were 10 K colder instead. This is always the larger gain."
+        },
+        "power": {
+          "label": "Estimate at full power",
+          "text": "Efficiency of a model engine that is run for the most power instead of the least waste. The dashed curve. It is an estimate for one simple model, not a law."
+        },
+        "plants": {
+          "label": "Three real engines",
+          "text": "Squares at the hottest temperature and the typical efficiency of a coal plant, a combined-cycle plant and a petrol engine. Their cold side is at 300 K whatever you set."
+        },
+        "hot": {
+          "label": "Hot side",
+          "text": "Temperature at which the engine takes in its heat."
+        },
+        "cold": {
+          "label": "Cold side",
+          "text": "Temperature at which it gives heat away. The curves start here, at zero."
+        }
+      },
+      "formulas": {
+        "limit": "The Carnot efficiency.",
+        "power": "The estimate for full power, when heat must cross a gap of temperature on its way in and out."
+      },
+      "try": {
+        "1": "Leave 600 K and 300 K: 50.0 %. A hot side 10 K hotter would add 0.8 %, a cold side 10 K colder 1.7 %.",
+        "2": "Raise the hot side to 1200 K, then to 2400 K. The limit goes to 75.0 % and 87.5 %. Each doubling halves what is missing from 100 %.",
+        "3": "Set the hot side to 810 K. The limit is 63.0 % and the estimate for full power 39.1 %, close to the 40 % of a real coal plant.",
+        "4": "Set the hot side to 410 K and the cold side to 400 K. The limit is 2.4 %. A small difference of temperature can give only little work."
+      },
+      "limits": "The limit holds for heat taken in at one hot temperature and given out at one cold temperature. Real engines take in heat over a range of temperatures, so the hottest one makes the limit look generous. The model behind the dashed curve has no friction and no leaks, and it assumes that heat flows in proportion to the difference of temperature. The combined-cycle plant lies above that curve, which shows that it is not a bound."
+    }
+  },
+  "rubbingPiston": {
+    "aria": "An insulated cylinder with a piston beside a graph of temperature against volume. The gas expands along a curve that lies between two limits: the steepest fall when the piston does not rub, and a level line when all the work is lost to rubbing. A bar below shows the entropy made.",
+    "allLost": "all lost to rubbing",
+    "noRubbing": "no rubbing: isentropic",
+    "entropyMark": "entropy made",
+    "heat": "heat through the wall",
+    "work": "work delivered",
+    "temperature": "temperature",
+    "entropy": "change of entropy",
+    "share": "Push that gets out",
+    "ratio": "Volume",
+    "guide": {
+      "items": {
+        "heat": {
+          "label": "Heat through the wall",
+          "text": "Always zero. The cylinder is insulated, so every setting of this figure is an adiabatic process."
+        },
+        "work": {
+          "label": "Work delivered",
+          "text": "Energy that reaches the outside through the piston, shown by the arrow above it. The gas pays for it out of its internal energy."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Temperature of the gas at the end. Rubbing gives part of the work back to the gas as warmth, so it cools less."
+        },
+        "entropy": {
+          "label": "Change of entropy",
+          "text": "Entropy of the gas at the end minus entropy at the start. No heat crosses the wall, so all of it was made inside. It is zero in one case only: a piston that does not rub."
+        },
+        "share": {
+          "label": "Push that gets out",
+          "text": "Share of the push of the gas that reaches the outside. The rest works against rubbing at the wall of the cylinder. At 100 % nothing rubs."
+        },
+        "ratio": {
+          "label": "Volume",
+          "text": "How many times the starting volume of 10 L the gas fills at the end."
+        }
+      },
+      "formulas": {
+        "path": "Temperature along the way, for a share f of the push delivered. With f = 1 this is the usual adiabatic law.",
+        "entropy": "Entropy made. It vanishes when f = 1."
+      },
+      "try": {
+        "1": "Set the push that gets out to 100 % and the volume to 2.0. The gas cools from 300 K to 227 K, delivers 1510 J, and its entropy does not change. This is the isentropic process.",
+        "2": "Lower the share to 50 %. No heat has crossed the wall, yet the gas ends at 261 K and its entropy has grown by 2.88 J/K.",
+        "3": "Go down to 0 %. The gas stays at 300 K and delivers nothing. The entropy grows by 5.76 J/K, exactly as when the gas bursts into an empty vessel.",
+        "4": "At 100 %, move the volume from 1.0 to 3.0. The temperature falls to 193 K and the bar stays empty all the way."
+      },
+      "limits": "One mole of air, an ideal gas with γ = 1.4, expanding so slowly that it has one pressure at every moment. All the warmth from rubbing is taken to stay in the gas; in a real cylinder part of it goes into the metal."
+    }
+  },
+  "isentropicEfficiency": {
+    "aria": "A graph of temperature against entropy with two rising curves for a low and a high pressure. A vertical line joins them for a perfect machine. A dashed line, leaning towards larger entropy, joins them for a real turbine or compressor.",
+    "idealMark": "ideal",
+    "lowPressure": "low pressure",
+    "highPressure": "high pressure",
+    "workOut": "work delivered",
+    "workIn": "work needed",
+    "ideal": "perfect machine",
+    "outlet": "air leaves at",
+    "entropy": "entropy made",
+    "machine": "machine",
+    "turbine": "turbine",
+    "compressor": "compressor",
+    "efficiency": "Isentropic efficiency",
+    "pressure": "Pressure ratio",
+    "guide": {
+      "items": {
+        "work": {
+          "label": "Work",
+          "text": "Work for one kilogram of air: delivered by the turbine, needed by the compressor. The real path is dashed because only its two ends are known."
+        },
+        "ideal": {
+          "label": "Perfect machine",
+          "text": "Work for the same kilogram if the entropy stayed the same. On the graph this is the vertical line."
+        },
+        "outlet": {
+          "label": "Temperature at the outlet",
+          "text": "Point 2. In both machines the real air leaves hotter than the ideal air, because the lost work stays in it as warmth."
+        },
+        "entropy": {
+          "label": "Entropy made",
+          "text": "Entropy of a kilogram of air going out minus going in, the thick bar at the foot of the graph. No heat is exchanged, so friction and turbulence inside made all of it."
+        },
+        "machine": {
+          "label": "Machine",
+          "text": "Air enters the turbine at 1200 K and high pressure, and the compressor at 300 K and low pressure."
+        },
+        "efficiency": {
+          "label": "Isentropic efficiency",
+          "text": "How close the machine comes to the perfect one. For a turbine it is real work over ideal work; for a compressor, ideal work over real work."
+        },
+        "pressure": {
+          "label": "Pressure ratio",
+          "text": "The higher pressure divided by the lower one. It sets the distance between the two curves."
+        }
+      },
+      "formulas": {
+        "ideal": "Temperature after a perfect machine: s stands for constant entropy.",
+        "turbine": "Isentropic efficiency of a turbine, for a gas with a constant specific heat.",
+        "compressor": "The same for a compressor, the other way up."
+      },
+      "try": {
+        "1": "Start with the turbine at 10:1 and 85 %. A perfect turbine would take 581 kJ from each kilogram. This one takes 494 kJ, and the air leaves at 708 K instead of 622 K.",
+        "2": "Raise the efficiency to 100 %. The dashed line stands up on the vertical one, and the entropy made is 0 J/K.",
+        "3": "Change to the compressor, at 10:1 and 85 %. It needs 330 kJ where a perfect one needs 281 kJ, and the air comes out at 628 K instead of 579 K."
+      },
+      "limits": "Air as an ideal gas with γ = 1.4 at every temperature; at 1200 K the real value is lower. The machines lose no heat to their surroundings, and the speed of the air going in and out is left out. The entropy is counted from air at 300 K and the low pressure."
+    }
+  },
+  "dieselCycle": {
+    "guide": {
+      "items": {
+        "efficiency": {
+          "label": "Efficiency",
+          "text": "Net work divided by the heat taken in. The large dot on the second graph is the chosen cycle; the small one is the other cycle at its own ratio."
+        },
+        "heatIn": {
+          "label": "Heat in",
+          "text": "Heat taken in on the thick leg from 2 to 3: at constant volume in the Otto cycle, at constant pressure in the Diesel cycle."
+        },
+        "heatOut": {
+          "label": "Heat out",
+          "text": "Heat given up on the dashed leg from 4 to 1, at constant volume in both cycles. It stands for the hot exhaust."
+        },
+        "net": {
+          "label": "Net work",
+          "text": "The area inside the loop on linear axes. It equals heat in minus heat out."
+        },
+        "compressed": {
+          "label": "After compression",
+          "text": "Temperature and pressure at corner 2, before any heat is added. They depend on the compression ratio alone."
+        },
+        "peak": {
+          "label": "After heating",
+          "text": "Temperature and pressure at corner 3. In the Diesel cycle the pressure is the same as at corner 2."
+        },
+        "engine": {
+          "label": "Cycle",
+          "text": "Switches the loop between Otto and Diesel. Each keeps its own compression ratio."
+        },
+        "ratio": {
+          "label": "Compression ratio",
+          "text": "Volume at corner 1 over volume at corner 2. The Otto range ends at 14:1, where petrol engines meet knock; the Diesel range runs from 10:1 to 24:1."
+        },
+        "heat": {
+          "label": "Heat per cycle",
+          "text": "Heat given to the air in one round of the Otto cycle. It changes the work and the temperatures, not the efficiency."
+        },
+        "cutoff": {
+          "label": "Cut-off ratio",
+          "text": "Volume at corner 3 over volume at corner 2 in the Diesel cycle: how long the oil goes on burning. It also sets the heat per cycle."
+        },
+        "scale": {
+          "label": "Axes",
+          "text": "Linear axes show work as area. Logarithmic axes spread out the low pressures, so the cooled leg can be seen, and turn the two adiabatic legs into straight lines."
+        }
+      },
+      "formulas": {
+        "diesel": "Efficiency of the Diesel cycle. The last factor is larger than 1 and grows with the cut-off ratio ρ.",
+        "cutoff": "The two ratios of volumes that fix the shape of the loop."
+      },
+      "try": {
+        "1": "Start at 18:1 with a cut-off ratio of 2.0. The air takes in 1112 J and turns 702 J of it into work: 63.2 %.",
+        "2": "Lower the cut-off ratio to 1.2, a small dose of fuel. The efficiency rises to 67.3 %, but the work falls to 150 J.",
+        "3": "Set the compression ratio to 10:1 with the cut-off at 2.0. The efficiency drops to 53.4 %. Then switch to Otto at 10:1: 60.2 %.",
+        "4": "Change to logarithmic axes at 18:1. The heated leg from 2 to 3 stays level: the pressure is the same at both ends."
+      },
+      "limits": "One litre of air at 300 K and 0.1 MPa, an ideal gas with γ = 1.4 at every temperature, sealed in the cylinder and taken round slowly without friction. In modern diesel engines much of the fuel burns before the pressure can settle, so the real loop lies between the Otto and the Diesel shape. Heat lost to the walls and the lower γ of hot gas keep real engines well below these efficiencies."
+    }
+  },
+  "compressionIgnition": {
+    "aria": "A cylinder with a piston beside a graph of air temperature against compression ratio. The curve rises and crosses a dashed line at 575 degrees Celsius, above which diesel oil lights within milliseconds.",
+    "ratioAxis": "compression ratio",
+    "quickMark": "lights in ms",
+    "lowestMark": "lowest: 210 °C",
+    "temperature": "air after compression",
+    "result": "lights in time",
+    "yes": "yes",
+    "no": "no",
+    "needed": "ratio needed",
+    "ratio": "Compression ratio",
+    "start": "Air at the start",
+    "loss": "heat lost to the walls",
+    "losses": {
+      "none": "none",
+      "some": "some",
+      "much": "much"
+    },
+    "guide": {
+      "items": {
+        "temperature": {
+          "label": "Air after compression",
+          "text": "Temperature of the air when the piston is at the top, before any fuel comes in."
+        },
+        "quick": {
+          "label": "Lights in time",
+          "text": "Whether the air is above 575 °C. At about this temperature laboratories test diesel oil by spraying it into hot compressed air, and the delay until it lights is measured in milliseconds. An engine has no more time than that."
+        },
+        "needed": {
+          "label": "Ratio needed",
+          "text": "Compression ratio at which the air reaches 575 °C. The thin vertical line marks it when it lies on the graph."
+        },
+        "lowest": {
+          "label": "Lowest temperature",
+          "text": "210 °C is the lowest temperature at which diesel oil lights by itself in open air. It lights far too slowly there for an engine."
+        },
+        "ratio": {
+          "label": "Compression ratio",
+          "text": "Volume of the air with the piston at its lowest, divided by the volume with the piston at the top. The cylinder is drawn to this scale."
+        },
+        "start": {
+          "label": "Air at the start",
+          "text": "Temperature of the air as the compression begins."
+        },
+        "loss": {
+          "label": "Heat lost to the walls",
+          "text": "Cold metal takes heat from the air while it is being squeezed. It is worked out by lowering the exponent γ = 1.4 to 1.35 or 1.30."
+        }
+      },
+      "formulas": {
+        "temperature": "Temperature after compression, in kelvin. Without heat loss m is γ = 1.4.",
+        "needed": "The same formula, solved for the ratio."
+      },
+      "try": {
+        "1": "Set 10:1 and 20 °C without heat loss. The air reaches 463 °C, too cool to light the oil in time. A petrol engine works near this ratio, and it needs a spark.",
+        "2": "Raise the ratio until the answer changes to yes. It happens between 14:1 and 15:1. Diesel engines work from about there upwards.",
+        "3": "Now make it a cold morning: 18:1, −20 °C, and much heat lost. The air reaches only 329 °C. This is why diesel engines have glow plugs."
+      },
+      "limits": "Air as an ideal gas. The line at 575 °C is a round figure from a fuel test, not a sharp border: the delay before the oil lights gets shorter as air gets hotter and denser, and it depends on the oil. The two settings with heat loss are examples, not measurements."
+    }
+  },
+  "steamPlant": {
+    "aria": "Four machines joined in a ring by pipes. A boiler takes in heat, a turbine delivers work, a condenser gives heat away, and a pump sends the water back to the boiler. A marker for one kilogram of water travels round the ring: a full disc as water, a ring of dots as steam.",
+    "boiler": "boiler",
+    "turbine": "turbine",
+    "condenser": "condenser",
+    "pump": "pump",
+    "heat": "heat",
+    "work": "work",
+    "state": "water now at",
+    "form": "form",
+    "forms": {
+      "water": "liquid water",
+      "mixture": "{percent} % steam",
+      "steam": "all steam"
+    },
+    "heatIn": "heat taken in",
+    "workDone": "net work so far",
+    "heatOut": "heat given up",
+    "efficiency": "ideal efficiency",
+    "plant": "plant",
+    "plants": {
+      "coal": "coal",
+      "nuclear": "nuclear",
+      "open": "open exhaust"
+    },
+    "guide": {
+      "items": {
+        "state": {
+          "label": "State of the water",
+          "text": "Temperature and pressure of the travelling kilogram."
+        },
+        "form": {
+          "label": "Form",
+          "text": "Liquid, steam, or both together, with the share of steam by mass. The marker is a full disc as water and a ring of dots as steam."
+        },
+        "boiler": {
+          "label": "Boiler",
+          "text": "Water goes in cold and comes out as steam, all at one high pressure. The number is the heat one kilogram takes in."
+        },
+        "turbine": {
+          "label": "Turbine",
+          "text": "The steam expands and pushes the blades round. Its pressure and temperature fall. The readout counts the work so far, with the work of the pump taken off."
+        },
+        "condenser": {
+          "label": "Condenser",
+          "text": "Cooling water takes heat from the spent steam until all of it is liquid again. The number is the heat one kilogram gives up."
+        },
+        "pump": {
+          "label": "Pump",
+          "text": "It pushes the water from the low pressure to the high one. Liquid water hardly shrinks, so this takes very little work."
+        },
+        "efficiency": {
+          "label": "Ideal efficiency",
+          "text": "Net work of one round divided by the heat taken in, with a perfect turbine and a perfect pump."
+        },
+        "plant": {
+          "label": "Plant",
+          "text": "Coal: 10 MPa, steam at 500 °C. Nuclear: 6.2 MPa, steam just boiled at 278 °C. Both condense at 45 °C. Open exhaust: 1.2 MPa, just boiled, and the steam leaves at the pressure of the air, 100 °C, as from an old steam engine."
+        },
+        "scrub": {
+          "label": "Time slider",
+          "text": "Moves the kilogram of water along its way."
+        }
+      },
+      "formulas": {
+        "energy": "Energy balance of one round: what goes in as heat comes out as net work and heat.",
+        "efficiency": "Efficiency from the enthalpies h of the water at the four corners."
+      },
+      "try": {
+        "1": "Play one round of the coal plant. 3177 kJ of heat goes in, the turbine delivers 1290 kJ, and 1896 kJ goes to the cooling water. The efficiency is 40.3 %.",
+        "2": "Compare the pump with the turbine: 10.1 kJ against 1290 kJ. The steam plant gives back less than one percent of its work.",
+        "3": "Stop in the middle of the boiler. The temperature stands at 311 °C while the share of steam grows: the water is boiling.",
+        "4": "Choose the open exhaust. The steam stops doing work at 100 °C, and the efficiency is only 17.7 %. A condenser that is cold and airless lets it go on expanding."
+      },
+      "limits": "An ideal cycle with the properties of real water (IAPWS). The machines are not drawn to scale, and the time spent in each has no meaning. The heat enters and leaves at a steady rate here. Real turbines and pumps lose work, and large plants also use reheating and feed-water heating. With an open exhaust the air plays the part of the condenser, and the boiler gets fresh water."
     }
   }
 }

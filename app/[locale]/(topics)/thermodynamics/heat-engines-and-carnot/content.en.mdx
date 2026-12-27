@@ -5,19 +5,21 @@ import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import { CarnotCycleScene } from "@/components/physics/heat-engines-and-carnot/carnot-cycle-scene";
-import { TsDiagramScene } from "@/components/physics/heat-engines-and-carnot/ts-diagram-scene";
+import { CarnotTheoremScene } from "@/components/physics/heat-engines-and-carnot/carnot-theorem-scene";
 import { EngineEfficiencyBarsScene } from "@/components/physics/heat-engines-and-carnot/engine-efficiency-bars-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Sadi Carnot", href: "/physicists/sadi-carnot" },
   { type: "physicist", label: "Lazare Carnot", href: "/physicists/lazare-carnot" },
+  { type: "physicist", label: "Rudolf Clausius", href: "/physicists/rudolf-clausius" },
   { type: "physicist", label: "Lord Kelvin", href: "/physicists/lord-kelvin" },
   { type: "term", label: "Heat engine", href: "/dictionary/heat-engine" },
-  { type: "term", label: "Carnot cycle", href: "/dictionary/carnot-cycle" },
-  { type: "term", label: "Carnot efficiency", href: "/dictionary/carnot-efficiency" },
   { type: "term", label: "Efficiency", href: "/dictionary/efficiency" },
   { type: "term", label: "Working substance", href: "/dictionary/working-substance" },
   { type: "term", label: "Heat reservoir", href: "/dictionary/heat-reservoir" },
+  { type: "term", label: "Carnot cycle", href: "/dictionary/carnot-cycle" },
+  { type: "term", label: "Carnot efficiency", href: "/dictionary/carnot-efficiency" },
+  { type: "term", label: "Carnot's theorem", href: "/dictionary/carnots-theorem" },
 ]}>
 
 <TopicHeader
@@ -26,93 +28,151 @@ import { EngineEfficiencyBarsScene } from "@/components/physics/heat-engines-and
   subtitle="How much work can heat do? Sadi Carnot's answer holds for every engine."
 />
 
-<Section index={1} title="A book nobody read">
+<Section index={1} title="A question from Paris, 1824">
 
-In 1824 a twenty-eight-year-old French military engineer published a slim volume titled *Réflexions sur la puissance motrice du feu* — "Reflections on the Motive Power of Fire." It sold poorly. Almost no one read it. Its author, <PhysicistLink slug="sadi-carnot" />, was the son of <PhysicistLink slug="lazare-carnot" />, the mathematician and revolutionary known as the "Organiser of Victory" for the armies of the French Republic. Eight years after the book appeared, Sadi caught cholera and died at thirty-six. His papers were burned to stop the contagion. He went to his grave believing he had failed.
+In June 1824 a bookseller in Paris put out a slim book with a long title, *Réflexions sur la puissance motrice du feu et sur les machines propres à développer cette puissance*: reflections on the motive power of fire, and on machines fitted to develop that power. The author, <PhysicistLink slug="sadi-carnot" />, was a military engineer of twenty-eight. He had paid for the 600 copies himself. His father, <PhysicistLink slug="lazare-carnot" />, had organised the armies of the French Revolution, and had also written a general theory of machines. The son noticed that machines driven by water, wind or muscle were understood in every detail, and that nobody had such a theory for machines driven by heat.
 
-He had written the most important book in the history of thermodynamics. A decade later <PhysicistLink slug="benoit-clapeyron" /> rescued its argument into the language of calculus and pressure–volume diagrams; twenty years after that, <PhysicistLink slug="rudolf-clausius" /> and <PhysicistLink slug="lord-kelvin" /> built the entire Second Law on its foundation. Carnot had asked a question no one had thought to ask — and answered it almost completely — working before the first law of thermodynamics was even known, still half-believing in the caloric fluid his result would help to kill.
+The need was plain. Take away England's steam engines, he wrote, and you ruin her; the loss of her navy would perhaps be less fatal. Yet the engines had been improved by trial and almost by chance. Carnot asked what no amount of tinkering could answer. Is the work that can be drawn from heat limited? And does the limit depend on what does the pushing: steam, air, the vapour of alcohol or of mercury?
 
-His question was practical, born of the steam age: given a fire, how much work can you possibly get out of it? Not how much does *this* engine give, but how much could the *best conceivable* engine give? Is there a ceiling, and if so, what sets it?
-
-</Section>
-
-<Section index={2} title="What a heat engine is">
-
-Strip away the boilers and pistons and a <Term slug="heat-engine" /> is a strikingly simple thing. It is any cyclic device that takes in heat $Q_h$ from a hot <Term slug="heat-reservoir" />, converts part of it into useful work $W$, and dumps the remainder $Q_c$ into a cold reservoir. The matter that actually expands and contracts to do the pushing — steam, air, a gas — is the engine's <Term slug="working-substance" />, and Carnot's deepest insight was that, at the limit, it does not matter what you choose.
-
-Because the engine returns to its starting state every cycle, its internal energy is unchanged over a full loop. The first law then reduces to a bookkeeping identity: every joule of heat that comes in must leave either as work or as rejected heat.
-
-<EquationBlock id="EQ.01">$$W = Q_h - Q_c$$</EquationBlock>
-
-In words: the work you get is the heat you paid for minus the heat you threw away. The cold reservoir is not a flaw to be engineered out — it is the price of admission. An engine with no cold side, that turned all of $Q_h$ into work, would be a different and forbidden kind of machine, and disposing of that possibility is the business of the [next topic](/thermodynamics/the-second-law).
+His answer fits in one sentence of the book: the motive power of heat is independent of the agents employed to realise it, and its quantity is fixed solely by the temperatures of the bodies between which the heat finally passes. This page builds up that sentence, proves it, and compares it with real machines. The proof will not be Carnot's own, because his rested on a wrong idea of what heat is. By the end of his life he knew it.
 
 </Section>
 
-<Section index={3} title="Efficiency, and Carnot's question">
+<Section index={2} title="What every engine has to do">
 
-The figure of merit is <Term slug="efficiency" />: the fraction of the heat you paid for that comes back as work.
+A <Term slug="heat-engine" /> is a machine that works in a cycle, takes in heat and gives out work. The body inside it that swells and shrinks, whether steam, air or burnt petrol, is its <Term slug="working-substance" />. At the end of each cycle that body is back in its first state, so its internal energy is what it was. Over one cycle, let $Q_h$ be the heat taken from the hot <Term slug="heat-reservoir" />, $Q_c$ the heat given to the cold one, and $W$ the net work, all three counted as positive amounts. [The first law](/thermodynamics/internal-energy-and-the-first-law) then leaves only this:
 
-<EquationBlock id="EQ.02">$$\eta = \frac{W}{Q_h} = 1 - \frac{Q_c}{Q_h}$$</EquationBlock>
+<EquationBlock id="EQ.01">
+$$W = Q_h - Q_c$$
+</EquationBlock>
 
-This says efficiency is one minus the fraction of heat you waste; a perfect engine ($Q_c = 0$) would have $\eta = 1$, and a useless one that turns all its heat to waste would have $\eta = 0$. Real engines sit well below the top: an early steam engine managed a few percent, a good modern one perhaps forty.
+Why have a cold side at all? Because a heated gas pushes a piston out only once. To do it again you must bring the piston back, and if the gas is still as hot as before, that costs all the work you gained. The return is cheaper only if the gas gives up heat on the way, and it can give heat only to something colder. Carnot put it as a rule: wherever there is a difference of temperature, motive power can be produced.
 
-Carnot's genius was to refuse the engineer's habit of tinkering with valves and to ask the physicist's question instead. Forget any particular machine. Is there a maximum efficiency that *no* engine, however cleverly built, can exceed — a ceiling fixed by physics alone? The answer is yes, and it depends on nothing but the two temperatures between which the engine runs.
+The heat $Q_h$ is what you pay for, in coal or petrol. What you get for it is measured by the <Term slug="efficiency" />:
+
+<EquationBlock id="EQ.02">
+$$\eta = \frac{W}{Q_h} = 1 - \frac{Q_c}{Q_h}$$
+</EquationBlock>
+
+An engine that takes in 1000 J and does 500 J of work has $\eta = 0.5$ and gives 500 J to the cold side. So the question about the largest work becomes a question about the smallest $Q_c$.
+
+Carnot also saw how work is lost. Whenever heat passes straight from a warm body to a cooler one, a difference of temperature has been used up and nothing was gained from it. In the best engine, then, heat should cross only between bodies at practically the same temperature. The working substance should get from hot to cold in another way: by expanding. An engine with no such losses, and no friction, can be run backwards through the same states. It is <Term slug="reversible-process">reversible</Term>.
 
 </Section>
 
-<Section index={4} title="The Carnot cycle">
+<Section index={3} title="Four strokes without waste">
 
-To find the ceiling, Carnot imagined the most wasteless engine possible: one in which every step is *reversible*, run so gently that it could be driven backward through the same states with no loss. His idealised cycle has four legs, two at constant temperature and two with no heat exchange at all.
+Carnot described the engine with air in a cylinder and two large bodies, $A$ hot and $B$ cold. In today's words, the <Term slug="carnot-cycle" /> has four legs. From 1 to 2 the gas touches the hot reservoir and expands slowly at $T_h$, taking in $Q_h$. From 2 to 3 it is insulated and goes on expanding, and cools to $T_c$. From 3 to 4 it touches the cold reservoir and is compressed at $T_c$, giving out $Q_c$. From 4 to 1 it is insulated again, and the compression warms it back to $T_h$. The gas never meets a reservoir at a temperature different from its own.
 
-<SceneCard caption="FIG.09a — the Carnot cycle in the pressure–volume plane. Starting at corner 1, the gas expands along the hot isotherm at T_h, drinking in Q_h; expands adiabatically until it cools to T_c; is compressed along the cold isotherm, expelling Q_c; and is compressed adiabatically back to the start. Press 'run cycle' to walk the gas around the loop, and drag the two temperatures — the measured efficiency W/Q_h tracks the bound 1 − T_c/T_h to the last digit.">
+<SceneCard caption="FIG.09a — the Carnot cycle: two isotherms, two adiabats. A fixed amount of ideal gas walks once round the loop. Heat crosses only on the two solid curves, and the area inside is the net work. Change the temperatures, then the volume ratio, and watch which of them changes the efficiency.">
   <CarnotCycleScene />
 </SceneCard>
 
-The four legs are: **isothermal expansion** at $T_h$, during which the gas absorbs $Q_h$ from the hot reservoir while pushing the piston out; **adiabatic expansion**, during which it keeps pushing but, sealed from any reservoir, cools until it reaches $T_c$; **isothermal compression** at $T_c$, during which it is squeezed back down and sheds $Q_c$ into the cold reservoir; and **adiabatic compression**, which warms it back to $T_h$ and closes the loop. Only the two isothermal legs exchange heat, and for an ideal gas the heat absorbed on the hot leg is
+For an ideal gas everything can be worked out with the formulas of the [isothermal and adiabatic page](/thermodynamics/isothermal-and-adiabatic-processes). On an isotherm the internal energy does not change, so the heat equals the work:
 
-<EquationBlock id="EQ.03">$$Q_h = n R \, T_h \ln\!\frac{V_2}{V_1}$$</EquationBlock>
+<EquationBlock id="EQ.03">
+$$Q_h = nRT_h \ln\frac{V_2}{V_1}, \qquad Q_c = nRT_c \ln\frac{V_3}{V_4}$$
+</EquationBlock>
 
-— the heat in is proportional to the temperature of the hot reservoir and to the logarithm of how far the gas expands. The rejected heat $Q_c$ has the identical form with $T_c$ in place of $T_h$, and because the two adiabatic legs force the expansion ratios to match, the two logarithms are equal and cancel cleanly when you take the ratio.
+The adiabats tie the four volumes together. Along each of them $TV^{\gamma-1}$ is constant, so $T_hV_2^{\gamma-1} = T_cV_3^{\gamma-1}$ and $T_hV_1^{\gamma-1} = T_cV_4^{\gamma-1}$. Divide the first equation by the second, and the temperatures drop out: $V_2/V_1 = V_3/V_4$. The two logarithms are equal, and the net work of the cycle is
+
+<EquationBlock id="EQ.04">
+$$W = Q_h - Q_c = nR\,(T_h - T_c)\,\ln\frac{V_2}{V_1}$$
+</EquationBlock>
+
+In the ratio of the heats the logarithms cancel as well, together with the amount of gas:
+
+<EquationBlock id="EQ.05">
+$$\frac{Q_c}{Q_h} = \frac{T_c}{T_h}$$
+</EquationBlock>
+
+With EQ.02 this gives the <Term slug="carnot-efficiency" />:
+
+<EquationBlock id="EQ.06">
+$$\eta_{\text{Carnot}} = 1 - \frac{T_c}{T_h}$$
+</EquationBlock>
+
+Between 600 K and 300 K it is one half. The figure's gas takes in 1000 J and gives out 500 J. Shorten the hot leg and less heat goes round, but the half stays a half. The temperatures must be in kelvin. In degrees Celsius the same reservoirs are at 327 and 27, and the formula would promise a false 92 %.
+
+So far this is a statement about one cycle of one kind of gas. Perhaps steam does better, or some cycle nobody has thought of.
 
 </Section>
 
-<Section index={5} title="η = 1 − T_c/T_h">
+<Section index={4} title="Nothing can do better">
 
-That cancellation is the whole result. Dividing $Q_c$ by $Q_h$, the logarithms vanish and only the temperatures survive, giving the maximum efficiency any engine running between $T_h$ and $T_c$ can have:
+Suppose somebody offers you an engine that does. Between 600 K and 300 K it turns 60 % of its heat into work. We need not look inside. We only connect its shaft to a Carnot engine that runs backwards.
 
-<EquationBlock id="EQ.04">$$\eta_{\text{Carnot}} = 1 - \frac{T_c}{T_h}$$</EquationBlock>
+Run backwards, every flow of a reversible engine keeps its size and changes its direction. The Carnot engine now takes in work, draws heat from the cold reservoir and delivers both to the hot one, as a <Term slug="refrigerator" /> does. Follow the joules. The new engine takes 1000 J from the hot side, does 600 J of work and drops 400 J on the cold side. A Carnot engine needs exactly 600 J of work to deliver 1200 J to the hot side, 600 J of which it takes from the cold side. All the work is used up. The hot reservoir has gained 200 J and the cold one has lost 200 J. Both engines are back where they started, and nothing else in the world has changed.
 
-Read it slowly: the best possible efficiency depends *only* on the two absolute temperatures — not on the gas, not on the design, not on the pressure. A <Term slug="carnot-efficiency" /> of 60% between 600 K and 240 K is the same whether your working substance is steam, helium, or air. This independence is so surprising that it is easiest to believe by drawing the cycle in a different plane.
-
-<SceneCard caption="FIG.09c — the same cycle plotted as temperature against entropy. Here it stops being a lens and becomes a clean rectangle: the isotherms are flat lines at T_h and T_c, the reversible adiabats are vertical (constant entropy), and the enclosed area ΔS·(T_h − T_c) is exactly the net work. Drag the temperatures and the entropy span; the area, the heat in T_h·ΔS, and the efficiency all move together. This is the picture that makes entropy feel like an axis.">
-  <TsDiagramScene />
+<SceneCard caption="FIG.09b — a better engine would make heat climb by itself. An engine with a claimed efficiency drives a Carnot engine backwards. Arrows are as thick as the heat they carry. Set the claim above, at and below 50 %, then draw the pair as one machine to see what is left.">
+  <CarnotTheoremScene />
 </SceneCard>
 
-<Callout variant="intuition">
-The cold reservoir is not waste you can design away — it is built into the ceiling. To reach $\eta = 1$ you would need $T_c = 0$, a cold reservoir at absolute zero. There isn't one. Every real engine pays the temperature ratio as a tax, and the only way to pay less is to run hotter or dump colder.
+In general, if the claimed efficiency is $\eta$, the pair carries the heat $Q_h\,(\eta/\eta_{\text{Carnot}} - 1)$ from cold to hot. That is positive as soon as $\eta$ is larger than $\eta_{\text{Carnot}}$. But heat does not pass from a colder body to a warmer one with no other change anywhere. No one has ever seen it happen, and we take it as a law of nature. So the claimed engine cannot exist:
+
+<EquationBlock id="EQ.07">
+$$\eta \le 1 - \frac{T_c}{T_h}$$
+</EquationBlock>
+
+This is <Term slug="carnots-theorem" />. The proof gives more than the inequality. If the first engine is reversible too, the two can change places, and neither may beat the other. All reversible engines between the same two temperatures therefore have the *same* efficiency, whatever they are filled with. We worked it out for an ideal gas because that was easy, and the result holds for steam, mercury vapour or a stretched rubber band. A real engine, with friction and heat leaking across gaps in temperature, falls below it.
+
+<Callout variant="note">
+This is not how Carnot argued. In 1824 he treated heat as caloric, a fluid that is never used up: the same amount arrives at the cold body as left the hot one, and does work by falling in temperature, as water does in a mill. With a better engine and a reversed one, all the caloric would be back in place and some work left over for nothing. That is perpetual motion, which he called inadmissible. Once heat was known to be turned into work, this proof collapsed, though its conclusion did not. Clausius rebuilt it in 1850 on the rule used above. Thomson, the later Lord Kelvin, found his own version early in 1851, from the rule that no engine can do work merely by cooling the coldest body around it. He credited Clausius with being first.
+</Callout>
+
+Which of the two rules is the deeper one, and whether they are really two, is the subject of [the second law](/thermodynamics/the-second-law).
+
+</Section>
+
+<Section index={5} title="A thermometer with nothing in it">
+
+The theorem has a use that Carnot did not foresee. Every ordinary thermometer depends on its filling: mercury and alcohol, set to agree at two points, disagree slightly in between. A reversible engine depends on nothing but temperature. Run one between two bodies, measure the two heats, and their ratio is the same whatever the engine is made of.
+
+<PhysicistLink slug="lord-kelvin">William Thomson</PhysicistLink> saw in 1848 that this could define temperature itself. After a first attempt with a different rule, he and <PhysicistLink slug="james-prescott-joule">Joule</PhysicistLink> settled in 1854 on the scale we use, in which EQ.05 is true by definition: two temperatures are in the ratio of the heats that a reversible engine exchanges at them. The derivation above shows that the ideal-gas temperature obeys the same rule, so the two scales agree. The unit received the name kelvin long after Thomson's death, by an international decision of 1967–68.
+
+It also gives a meaning to zero. An engine with its cold side at $T_c = 0$ would reject no heat at all. No such reservoir exists, so every engine in the world has to give some of its heat away.
+
+</Section>
+
+<Section index={6} title="Real engines against the limit">
+
+Carnot closed his book with a comparison of this kind. The best engines he knew, the double-cylinder pumping engines of the Cornish mines, raised 195 cubic metres of water by one metre for each kilogram of coal. He estimated the possible maximum at about twenty times as much. His estimate was far too generous, since it exceeds all the energy in the coal. By today's count those engines turned about 6.5 % of the heat into work.
+
+A modern coal station does about 40 %. Its steam enters the turbine at some 810 K and condenses near 300 K, which sets a limit of 63 %. A petrol engine burns its fuel at around 2300 K and might hope for 87 %. It delivers about 25 %, because the gas is that hot only for a moment, heat escapes into the cooling water, the exhaust leaves hot, and the parts rub.
+
+<SceneCard caption="FIG.09c — five machines and their Carnot limits. The dashed outline is the limit set by the hottest and coldest temperatures, the solid bar the efficiency reached. Four are heat engines and stay inside. Muscle is not one, and the limit does not apply to it.">
+  <EngineEfficiencyBarsScene />
+</SceneCard>
+
+The formula shows two ways up. You can lower $T_c$, but the sea, the river and the air set the floor. Or you can raise $T_h$, and that is where a century of metallurgy went. The best stations today use two engines in a row. A gas turbine takes in gas at some 1700 K, and its exhaust is still hot enough to boil water for a steam turbine. Such a combined cycle reaches about 62 %, and the record is a little over 64 %. The loops that real engines follow, named after Otto, Diesel and Rankine, are a subject of their own.
+
+At the other end is a plant that runs on the warmth of a tropical sea. With 25 °C at the surface and 5 °C in the deep, the limit is 6.7 %, and real plants convert only about 3 %, before their pumps take their share. The warm water costs nothing, but a great deal of it has to be pumped.
+
+The limit is an upper bound, not a target. A true Carnot engine would exchange heat across no difference of temperature, so the heat would take forever to cross. Its efficiency would be perfect and its power zero. Every working engine accepts some loss in order to run at a useful speed.
+
+<Callout variant="warning">
+The limit belongs to heat engines only. Your muscles turn about a quarter of the energy of food into work, while a heat engine between a body at 310 K and air at 295 K could not reach 5 %. Muscle does not first turn its fuel into heat. A fuel cell and an electric motor do not either, and Carnot's formula says nothing about them.
 </Callout>
 
 </Section>
 
-<Section index={6} title="Carnot's theorem, proven by contradiction">
+<Section index={7} title="What the notebooks said">
 
-Why can no engine beat this? Carnot's theorem says none can, and the proof is a *reductio ad absurdum* that needs only one assumption: that heat does not flow uphill on its own.
+Carnot published nothing more. In the summer of 1832 he fell ill, and on 24 August he died of cholera near Paris, at thirty-six. The book had been presented to the Academy of Sciences and kindly reviewed, and then it dropped out of sight. <PhysicistLink slug="benoit-clapeyron">Clapeyron</PhysicistLink> revived it in 1834, in a paper that drew the cycle as [a loop on a pressure–volume diagram](/thermodynamics/work-and-pv-diagrams). Through it <PhysicistLink slug="lord-kelvin">Thomson</PhysicistLink> and <PhysicistLink slug="rudolf-clausius" /> learned of the theory.
 
-Suppose someone hands you a "super-Carnot" engine, more efficient than the reversible one between the same two reservoirs. Run your reversible Carnot engine *backward* as a refrigerator, using the super-engine's work to drive it. The super-engine produces more work per unit of $Q_h$, so it needs to draw less heat from the hot reservoir than the refrigerator returns to it. Wire them together and the pair, taking in no net work, would carry heat from the cold reservoir to the hot one all by itself — a flow uphill with nothing else changing. That is impossible. The only assumption that fails is the one we made: no engine can be more efficient than the reversible Carnot engine.
+Most of Sadi's papers were destroyed, but his younger brother Hippolyte kept some notes. He had them printed only in 1878, with a new edition of the book. By then <Term slug="heat" /> had been accepted as a form of energy for a generation. The notes showed that Sadi had got there first, at least on paper. "Heat is simply motive power, or rather motion which has changed form," he had written. Wherever motive power is destroyed, heat is produced "in quantity exactly proportional". And he had a number: one unit of motive power, a cubic metre of water raised by one metre, uses up 2.70 units of heat.
 
-<SceneCard caption="FIG.09b — real engines against their Carnot ceilings. Each faint dashed bar marks the limit 1 − T_c/T_h; each solid bar is the measured efficiency. The coal plant reaches about two-thirds of its limit, the car engine far less. Muscle is the deliberate exception — it overshoots the tiny limit that body-versus-air temperatures would set, because it is not a heat engine at all but a direct chemical converter. Hover any pair for the story.">
-  <EngineEfficiencyBarsScene />
-</SceneCard>
+In modern terms, one kilocalorie is worth 370 kg lifted by one metre. The right figure is 427. He was 13 % low, and at least ten years ahead of the measurements described on the page about [heat and the caloric theory](/thermodynamics/heat-and-the-caloric-theory). He gave no reasoning for the number, and he listed experiments he still meant to do, among them Rumford's drilling of metal in water, this time measuring the work spent.
 
-The theorem has teeth. It means the efficiency of every power plant on Earth is capped not by the cleverness of its engineers but by the temperature of its flame and the temperature of its river. It also hands physics a thermometer: because $\eta_{\text{Carnot}}$ depends only on the temperatures, the ratio of rejected to absorbed heat *defines* an absolute temperature scale — the one <PhysicistLink slug="lord-kelvin" /> would name after himself, independent of any working fluid.
+One of his questions goes to the heart of this page. If heat is really used up in making work, he asked, could we use all of it, and let none reach the cold body? He did not answer.
 
 </Section>
 
-<Section index={7} title="What's next">
+<Section index={8} title="What's next">
 
-Carnot's result is prophetic, but notice what it does *not* explain. It tells us the ceiling exists and where it sits, yet the whole argument leaned on a quiet assumption — that heat will not flow from cold to hot, that the super-engine is impossible — which we simply asserted. *Why* is it impossible? Why does nature have a preferred direction at all, when the first law would happily allow a cup of coffee to reheat itself from the kitchen air?
+The answer is no, and EQ.07 says by how much. But the whole proof hangs on one rule that we took from experience: heat does not climb by itself. The first law has no objection to a cup of coffee that warms up by cooling the kitchen. Something else forbids it. Next: [the second law](/thermodynamics/the-second-law).
 
-Answering that turns Carnot's engineering insight into a law of the universe. That is [the Second Law of thermodynamics](/thermodynamics/the-second-law), stated by Clausius and Kelvin in the 1850s. And the cancellation of logarithms that gave us $\eta = 1 - T_c/T_h$ was no accident: the quantity $Q/T$ that survived is the seed of [entropy](/thermodynamics/entropy-and-the-clausius-inequality), the bookkeeping device that makes the arrow of time exact.
+There is also a clue in EQ.05. Write it as $Q_h/T_h = Q_c/T_c$, and a quantity appears that a reversible engine takes in at the top and gives out unchanged at the bottom. It is not heat, for some of the heat has become work. Clausius followed the clue for fifteen years and gave the quantity a name: [entropy](/thermodynamics/entropy-and-the-clausius-inequality). Until then, the [Gas Lab](/play/gas-lab) lets you take a gas round Carnot's loop by hand.
 
 </Section>
 

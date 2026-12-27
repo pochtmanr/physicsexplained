@@ -1,0 +1,165 @@
+import { TopicHeader } from "@/components/layout/topic-header";
+import { Section } from "@/components/layout/section";
+import { SceneCard } from "@/components/layout/scene-card";
+import { EquationBlock } from "@/components/math/equation-block";
+import { Callout } from "@/components/layout/callout";
+import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { FourStrokeScene } from "@/components/physics/engine-cycles/four-stroke-scene";
+import { EngineCyclesScene } from "@/components/physics/engine-cycles/engine-cycles-scene";
+import { RankineCycleScene } from "@/components/physics/engine-cycles/rankine-cycle-scene";
+import { CombinedCycleScene } from "@/components/physics/engine-cycles/combined-cycle-scene";
+
+<TopicPageLayout aside={[
+  { type: "physicist", label: "Nikolaus Otto", href: "/physicists/nikolaus-otto" },
+  { type: "physicist", label: "Rudolf Diesel", href: "/physicists/rudolf-diesel" },
+  { type: "physicist", label: "Sadi Carnot", href: "/physicists/sadi-carnot" },
+  { type: "term", label: "Heat engine", href: "/dictionary/heat-engine" },
+  { type: "term", label: "Otto cycle", href: "/dictionary/otto-cycle" },
+  { type: "term", label: "Diesel cycle", href: "/dictionary/diesel-cycle" },
+  { type: "term", label: "Rankine cycle", href: "/dictionary/rankine-cycle" },
+  { type: "term", label: "Efficiency", href: "/dictionary/efficiency" },
+  { type: "term", label: "Working substance", href: "/dictionary/working-substance" },
+  { type: "term", label: "PV diagram", href: "/dictionary/pv-diagram" },
+]}>
+
+<TopicHeader
+  eyebrow="FIG.10 · THE SECOND LAW"
+  title="ENGINE CYCLES: OTTO, DIESEL, RANKINE"
+  subtitle="The loops that petrol engines, diesel engines and power stations run."
+/>
+
+<Section index={1} title="Deutz, 1876">
+
+In the spring of 1876, in a factory at Deutz, across the Rhine from Cologne, <PhysicistLink slug="nikolaus-otto">Nikolaus Otto</PhysicistLink> and the designer Franz Rings got a new gas engine to run. It had one horizontal cylinder, burned town gas and gave about three horsepower at 180 turns a minute. Otto's earlier engine had won a gold medal in Paris in 1867, but it burned its gas at the pressure of the open air. The new one squeezed the mixture of gas and air into a small space first, and lit it there. That one change made it the ancestor of nearly every petrol engine since.
+
+The piston makes four strokes for each burst of flame. Going down, it draws in fresh mixture through the open intake valve. Coming up with both valves shut, it compresses the mixture. A flame, later a spark, lights it, and the hot gas drives the piston down: this is the only stroke that does work for us. Coming up again, the piston pushes the burnt gas out through the exhaust valve. The crank has then turned twice.
+
+<SceneCard caption="FIG.10a — four strokes of a piston engine and the state of its gas. The height of the piston is the volume on the graph. The point runs once round the loop while the crank turns twice, and moves along the lowest line when gas is let in and pushed out." className="w-full">
+  <FourStrokeScene />
+</SceneCard>
+
+The idea was not Otto's alone. In France Alphonse Beau de Rochas had described the same four strokes in 1862, though he built no engine. His paper came to light later, and in 1886 it cost Otto's firm its German patent. The names on the patents matter less here than the loop itself.
+
+</Section>
+
+<Section index={2} title="Air in place of fire">
+
+A real engine is a difficult object. Its gas changes chemically as it burns, loses heat to the cooling water, and is thrown away after every working stroke. To see what limits it, engineers replace it by a simpler machine, the *air-standard* cycle. Three things are changed, and it is best to say so openly.
+
+First, the cylinder holds a fixed amount of air, an ideal gas with $\gamma = 1.4$, and nothing goes in or out. Second, nothing burns. Heat $Q_h$ comes in from outside at the moment when the fuel would have burned. Third, the exchange of burnt gas for fresh is replaced by cooling: the air stays, and gives up heat $Q_c$ with the piston at rest. Compression and expansion are fast, so little heat crosses the walls. We take none, which makes them [adiabatic](/thermodynamics/isothermal-and-adiabatic-processes).
+
+What remains is a closed loop on the <Term slug="pv-diagram">pressure–volume plane</Term>. The [area inside it](/thermodynamics/work-and-pv-diagrams) is the net work of one round, and the <Term slug="efficiency" /> is that work divided by the heat taken in, $\eta = 1 - Q_c/Q_h$. The numbers will come out higher than any real engine reaches. The model shows which way things move, and why.
+
+</Section>
+
+<Section index={3} title="Otto's loop and one number">
+
+The <Term slug="otto-cycle">Otto cycle</Term> has four legs. The air is compressed from volume $V_1$ to $V_2$ without heat (1 to 2), heated at constant volume (2 to 3), expanded back to $V_1$ without heat (3 to 4) and cooled at constant volume (4 to 1). Its shape is set by the *compression ratio*,
+
+<EquationBlock id="EQ.01">
+$$r = \frac{V_1}{V_2}$$
+</EquationBlock>
+
+which compares two volumes, not two pressures: at $r = 10$ the pressure rises 25 times. On the two legs at constant volume no work is done, so the heats follow from the temperatures: $Q_h = nC_V(T_3 - T_2)$ and $Q_c = nC_V(T_4 - T_1)$. On the two adiabatic legs $TV^{\gamma-1}$ is constant. Both run between the same two volumes, so both change the temperature by the same factor:
+
+$$\frac{T_2}{T_1} = \frac{T_3}{T_4} = r^{\gamma-1}$$
+
+Hence $T_3 - T_2$ is larger than $T_4 - T_1$ by that same factor, and the ratio $Q_c/Q_h$ is $r^{1-\gamma}$. Everything else has cancelled:
+
+<EquationBlock id="EQ.02">
+$$\eta_{\text{Otto}} = 1 - r^{\,1-\gamma}$$
+</EquationBlock>
+
+The amount of heat does not appear. More fuel means more work, but not a larger share of the heat. Only the squeeze counts, because what goes out of the exhaust pipe hot is heat the expansion did not use, and a larger ratio gives the gas a longer expansion. For $\gamma = 1.4$ the formula gives 51 % at 6:1 and 60 % at 10:1. An early Otto engine, measured at Deutz in 1881, compressed its gas 2.65 times. The formula allows it 32 %; the gas in the cylinder turned about 16 % of the heat into work.
+
+<SceneCard caption="FIG.10b — the Otto and Diesel cycles, and their efficiencies. The same litre of air at 300 K and 0.1 MPa goes round either loop. The heated leg is drawn thick, the cooled one dashed. Beside it stands the efficiency of both cycles against the compression ratio." className="w-full">
+  <EngineCyclesScene />
+</SceneCard>
+
+Then why not compress a hundred times? Because the compression itself heats the gas. Air that starts at 300 K reaches 754 K at 10:1. A mixture of petrol and air made hot enough lights by itself, in front of the flame, and the pressure jumps with a hard sound called knock, which can wreck the engine. So petrol engines stay near 10:1, some reaching 13 or 14. A fuel with a higher octane number resists knock better. It does not hold more energy; it allows a higher ratio.
+
+</Section>
+
+<Section index={4} title="Augsburg, 1897: Diesel leaves out the spark">
+
+<PhysicistLink slug="rudolf-diesel">Rudolf Diesel</PhysicistLink> turned the problem into the solution. If compression can light fuel, compress air alone, far beyond the point where petrol would knock, and spray the oil in only when it is meant to burn. His first test engine at the Augsburg engine works fired in August 1893 and broke its measuring instrument. It took more than three years to get a sound machine. On 17 February 1897 Moritz Schröter, a professor from Munich, ran the official test: 17.8 metric horsepower at 154 turns a minute, with 26.2 % of the heat in the oil arriving as work at the shaft. The best large steam engines of the time reached 12 to 13 %.
+
+In the <Term slug="diesel-cycle">Diesel cycle</Term> the oil burns while the piston is already moving down, so the pressure stays nearly level. The model takes it as constant from $V_2$ to $V_3$. The ratio $\rho = V_3/V_2$ is called the *cut-off ratio*, because there the oil is cut off. The heat now enters at constant pressure, $Q_h = nC_P(T_3 - T_2)$ with $T_3 = \rho T_2$, and it leaves as before at constant volume. The two adiabatic legs no longer match, since the expansion starts from the larger volume $V_3$. It ends at $T_4 = \rho^\gamma T_1$, and so
+
+<EquationBlock id="EQ.03">
+$$\eta_{\text{Diesel}} = 1 - r^{\,1-\gamma}\;\frac{\rho^\gamma - 1}{\gamma(\rho - 1)}$$
+</EquationBlock>
+
+The last factor is always larger than 1. At an equal compression ratio, then, the Diesel loop is the *less* efficient one: at $r = 10$ and $\rho = 2$ it reaches 53 %, against 60 % for Otto. The heat added late has less of the stroke left in which to push. In practice the comparison goes the other way, because the ratios are not equal. With only air to squeeze, diesel engines work between about 14:1 and 23:1, and at 18:1 with $\rho = 2$ the model gives 63 %. Set both engines in FIG.10b to 10:1, then give the Diesel its own ratio back.
+
+<Callout variant="intuition">
+A longer expansion is what the two engines have in common. Every advance on this page takes heat in hotter, or lets it go colder, or both.
+</Callout>
+
+</Section>
+
+<Section index={5} title="Boiling water on purpose">
+
+Power stations that burn coal or split uranium use a loop of another kind. Their <Term slug="working-substance">working substance</Term> is water, and it changes from liquid to vapour and back on every round. The <Term slug="rankine-cycle">Rankine cycle</Term> is named after the Scottish engineer William Rankine, whose manual of the steam engine came out in 1859. It has four steps: a pump pushes water into the boiler (1 to 2), the boiler heats, boils and superheats it at constant pressure (2 to 3), the steam drives a turbine (3 to 4), and a condenser turns it back to water (4 to 1).
+
+Why boil at all? Because a liquid costs almost nothing to compress. Work is pressure times change of volume, and a kilogram of water fills one litre. Raising it from the condenser to 10 MPa, a hundred atmospheres, takes about 10 kJ. As steam the same kilogram gives 1290 kJ on its way back down through the turbine. The Otto loop of FIG.10b, at 10:1 and 800 J, hands back 44 % of the work of its expansion to compress the next charge; a steam plant spends less than 1 %.
+
+Each machine here has fluid flowing through it at a steady rate, so heat and work are differences of [enthalpy](/thermodynamics/internal-energy-and-the-first-law) $h$ per kilogram, which engineers read from steam tables:
+
+<EquationBlock id="EQ.04">
+$$\eta_{\text{Rankine}} = \frac{(h_3 - h_4) - (h_2 - h_1)}{h_3 - h_2}$$
+</EquationBlock>
+
+<SceneCard caption="FIG.10c — the steam cycle of one kilogram of water. Temperature against entropy, with the properties of real water. Under the dome liquid and vapour exist together. The enclosed area is the net work, and the dotted line marks the mean temperature at which heat comes in." className="w-full">
+  <RankineCycleScene />
+</SceneCard>
+
+The figure uses a different map, with temperature upwards and entropy $S$ across. [Entropy has its own page](/thermodynamics/entropy-and-the-clausius-inequality). Here you need one rule: heat added gently at temperature $T$ moves the point across by the heat divided by $T$. So the area under a line is heat, the area inside the loop is work, and a loss-free turbine is a vertical line. Dividing all the heat taken in by the total step across gives a mean temperature $\bar T_h$ of the heating. If the steam leaves the turbine wet, all the waste heat goes out at the condenser's temperature $T_c$, and
+
+<EquationBlock id="EQ.05">
+$$\eta = 1 - \frac{T_c}{\bar T_h}, \qquad \bar T_h = \frac{Q_h}{S_3 - S_2}$$
+</EquationBlock>
+
+This looks like [Carnot's limit](/thermodynamics/heat-engines-and-carnot), with the mean in place of the highest temperature. Steam at 500 °C and a condenser at 45 °C would allow 59 %. But most of the heat goes in while the water is still warming or boiling, at 311 °C or less. The mean is only 260 °C, and the ideal cycle gives 40 %. Engineers therefore raise the boiler pressure, so that the water boils hotter, and superheat the steam. Superheating also keeps the steam drier. Without it a third of the steam would have turned into droplets by the end of the turbine, and droplets wear the blades away. At the other end, a condenser at 45 °C holds a pressure of a tenth of an atmosphere, so the steam can go on expanding far below the pressure of the air outside.
+
+</Section>
+
+<Section index={6} title="Two engines on one fire">
+
+A gas turbine burns its fuel at well over 1000 °C, and its exhaust is still hot enough to make steam. A steam plant cannot use such a flame well, but it empties its heat close to the temperature of a river. A *combined-cycle* plant puts one after the other. The first engine turns a share $\eta_1$ of the heat into work and passes on the rest, $1 - \eta_1$. The second turns a share $\eta_2$ of that into work. What is finally thrown away is $(1 - \eta_1)(1 - \eta_2)$ of the heat, so
+
+<EquationBlock id="EQ.06">
+$$\eta = \eta_1 + \eta_2 - \eta_1\eta_2$$
+</EquationBlock>
+
+<SceneCard caption="FIG.10d — energy through two engines, one after the other. The width of each band is the energy it carries. The heat the gas turbine gives out is the heat supply of the steam turbine." className="w-full">
+  <CombinedCycleScene />
+</SceneCard>
+
+An engine of 40 % followed by one of 38 % makes 62.8 %, not 78 %, because the second gets only what the first leaves. The record in the Guinness list is 64.18 %, reached at Keadby in England in May 2024. A plain steam plant stays near 40 %.
+
+Do two engines beat Carnot? No. Let two ideal engines share a middle temperature $T_m$. The first wastes the fraction $T_m/T_h$, the second $T_c/T_m$. Multiply, and $T_m$ drops out: the pair wastes $T_c/T_h$, exactly like one ideal engine between the two ends. Two machines help because no single material can work well over the whole range.
+
+<Callout variant="note">
+Efficiencies of gas-fired plants are usually counted against the lower heating value of the fuel, which leaves out the heat that could be won by condensing the water vapour in the exhaust. Counted against the full heat of combustion, the same plant scores several points lower.
+</Callout>
+
+</Section>
+
+<Section index={7} title="Between the loop and the road">
+
+An engine tested by the US environmental agency, from a 2018 Toyota with a geometric ratio of 13:1, turned about 40 % of its fuel's energy into work at its best operating point. The air-standard formula says 64 %. In everyday driving, mostly far from that point, a petrol engine averages nearer 25 %. Where does the difference go?
+
+Part of it is the gas. At flame temperature molecules vibrate and break up, and the effective $\gamma$ is lower than 1.4. With 1.3 the formula gives 50 % at 10:1, not 60 %. Part is time: the flame needs a noticeable part of a turn to cross the cylinder, so the corners of the loop are rounded. Part is heat lost to the cylinder walls, which the cooling water carries off. The rest goes to friction and to the work of drawing gas in and pushing it out. The steam loop has its own losses: real turbines raise the entropy of the steam, and in the boiler heat crosses from a flame to far cooler water.
+
+Even without such losses these loops stay below Carnot's limit between their extreme temperatures. The Otto loop at 10:1 in the figure runs between 300 K and 1714 K, where Carnot would allow 82 %. It takes in most of its heat at lower temperatures than the highest and gives it out at higher ones than the lowest. A *Stirling* engine avoids that on paper. Its sealed gas is heated from outside at one constant temperature and cooled at another, and a heat store warms and cools the gas on its way between the two. With a perfect store it would reach the Carnot limit, but real ones do not. You can run it, and the Otto loop with other gases, in the [Gas Lab](/play/gas-lab).
+
+</Section>
+
+<Section index={8} title="What's next — why something must always be thrown away">
+
+Every loop on this page has a cooling leg: an exhaust, a condenser, a river. The four engines differ in almost everything else, and none turns all its heat into work. The first law would not object to one that did. Something else forbids it, and it also forbids heat to flow by itself from the river back to the furnace. Next: [the second law](/thermodynamics/the-second-law).
+
+</Section>
+
+</TopicPageLayout>

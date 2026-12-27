@@ -1,0 +1,13 @@
+{
+  "name": "Work of a Cycle from the Temperature–Entropy Diagram",
+  "whatItSolves": "Gives the net work of a reversible cycle as the area its loop encloses in a diagram of temperature against entropy.",
+  "whenToUse": "Comparing ideal engine cycles. The area under the upper part of the loop is the heat taken in, the area under the lower part the heat given off, and their difference is the work.",
+  "whenNotTo": "For a cycle with internal friction or other irreversible steps, where the area is larger than the work. For a single process that does not return to its first state.",
+  "commonMistakes": "Measuring the area from a temperature axis that does not start at zero, which gives wrong heats, though the area of the loop stays right. Taking the area under one leg as work: it is heat.",
+  "validity": "Holds for reversible cycles. The internal energy is unchanged over a full cycle, so the net work equals the net heat. The work is done by the system when the loop is run so that heat enters at the higher temperatures; run the other way, it is work done on the system.",
+  "symbols": {
+    "W": "Net work done by the system in one cycle.",
+    "T": "Absolute temperature of the system.",
+    "dS": "Small change in the entropy of the system."
+  }
+}
