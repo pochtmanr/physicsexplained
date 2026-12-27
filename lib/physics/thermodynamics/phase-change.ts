@@ -1,28 +1,18 @@
 /**
- * FIG.04 PHASE CHANGES AND LATENT HEAT — pure-TS helpers.
+ * FIG.05 PHASE CHANGES AND LATENT HEAT — the thermal constants of water and
+ * its heating curve.
  *
- * Joseph Black watched ice melt for half an hour while his thermometer held at
- * 0 °C: the heat going in was *latent*, hidden in the rearrangement of bonds
- * rather than spent on temperature. This module captures two pictures.
+ * Pour heat steadily into ice below freezing and the temperature traces five
+ * legs: ice warming, the melting plateau, water warming, the boiling plateau,
+ * steam warming. On the plateaus the temperature stands still while heat keeps
+ * arriving: 334 kJ/kg to melt, 2260 kJ/kg to boil at 1 atm.
  *
- * 1. The heating curve. Pour heat steadily into a block of H₂O starting as ice
- *    below freezing and its temperature traces five regions — ice warming,
- *    the ice→water plateau (latent heat of fusion), water warming, the
- *    water→steam plateau (latent heat of vaporisation), steam warming. The two
- *    plateaus are flat: temperature stands still while Q keeps climbing. For
- *    water the fusion plateau costs 334 kJ/kg and the vaporisation plateau a
- *    huge 2260 kJ/kg — the reason sweat cools and steam scalds.
+ * The file also holds the triple and critical points of water and CO₂ that
+ * `clausius-clapeyron.ts` reads. The coexistence lines themselves are in
+ * `phase-diagram.ts` (measured correlations); the two-point fits that used to
+ * live here put boiling at 1 atm near 107 °C and were removed.
  *
- * 2. A minimal P–T phase diagram. Solid, liquid, and vapour regions meet at
- *    the triple point; the liquid–vapour boundary ends at the critical point.
- *    The boundaries follow a Clausius–Clapeyron form ln P = a − b/T fitted to
- *    the triple and critical points. Water's solid–liquid line slopes the
- *    "wrong" way (negative dP/dT — pressure lowers the melting point, which is
- *    why ice skates); CO₂'s slopes the normal positive way.
- *
- * This is deliberately small and self-contained — session 7 (Clausius–
- * Clapeyron, FIG.24) extends the boundary model. React-free, typed. SI units:
- * J, kg, K, Pa. Temperatures in the heating curve are in °C for readability.
+ * React-free, typed. SI units: J, kg, K, Pa. Heating-curve temperatures are in °C.
  */
 
 // ── Water thermal properties (heating curve) ────────────────────────────────
@@ -154,7 +144,7 @@ export function energyToVaporise(
   return massKg * latentVaporisation;
 }
 
-// ── Minimal P–T phase diagram ───────────────────────────────────────────────
+// ── Landmarks of the P–T diagram ────────────────────────────────────────────
 
 /** A point on the P–T plane. */
 export interface PTPoint {
@@ -191,112 +181,3 @@ export const CO2: PhaseDiagramModel = {
   criticalPoint: { tempK: 304.13, pressurePa: 7.375e6 },
   fusionSlopeSign: 1,
 };
-
-/** Clausius–Clapeyron fit ln P = a − b/T through two (T, P) anchors. */
-function clausiusFit(p0: PTPoint, p1: PTPoint): { a: number; b: number } {
-  const b =
-    (Math.log(p1.pressurePa) - Math.log(p0.pressurePa)) /
-    (1 / p0.tempK - 1 / p1.tempK);
-  const a = Math.log(p0.pressurePa) + b / p0.tempK;
-  return { a, b };
-}
-
-/**
- * Liquid–vapour coexistence pressure at temperature T (triple → critical),
- * from the Clausius–Clapeyron fit through the triple and critical points.
- *
- * @param model substance
- * @param tempK temperature, K
- * @returns saturation vapour pressure, Pa
- */
-export function vaporizationPressure(
-  model: PhaseDiagramModel,
-  tempK: number,
-): number {
-  const { a, b } = clausiusFit(model.triplePoint, model.criticalPoint);
-  return Math.exp(a - b / tempK);
-}
-
-/**
- * Solid–vapour coexistence pressure below the triple point. Sublimation is
- * steeper than vaporisation (its latent heat is larger by the latent heat of
- * fusion); we approximate that with a slope scaled up from the vaporisation
- * fit, anchored to pass through the triple point.
- *
- * @param model substance
- * @param tempK temperature, K (below the triple-point temperature)
- * @returns sublimation pressure, Pa
- */
-export function sublimationPressure(
-  model: PhaseDiagramModel,
-  tempK: number,
-): number {
-  const { b } = clausiusFit(model.triplePoint, model.criticalPoint);
-  const bSub = b * 1.25; // sublimation latent ≈ 1.25 × vaporisation
-  const Tt = model.triplePoint.tempK;
-  // anchored at the triple point: ln P = ln P_t − bSub (1/T − 1/T_t)
-  const a = Math.log(model.triplePoint.pressurePa) + bSub / Tt;
-  return Math.exp(a - bSub / tempK);
-}
-
-/** Stiffness of the (near-vertical) solid–liquid line, Pa per K of shift. */
-function fusionStiffness(model: PhaseDiagramModel): number {
-  // Spread the melting line across the plotted pressure range so it stays
-  // steep but visibly tilted by the slope sign.
-  return model.criticalPoint.pressurePa / 8;
-}
-
-/**
- * Melting temperature at pressure P — the solid–liquid boundary, near-vertical
- * and tilted by {@link PhaseDiagramModel.fusionSlopeSign}. Passes through the
- * triple point.
- *
- * @param model substance
- * @param pressurePa pressure, Pa
- * @returns melting temperature, K
- */
-export function meltingTemperature(
-  model: PhaseDiagramModel,
-  pressurePa: number,
-): number {
-  const k = fusionStiffness(model);
-  const Tt = model.triplePoint.tempK;
-  const Pt = model.triplePoint.pressurePa;
-  // P = Pt + sign · k · (T − Tt)  ⟹  T = Tt + sign · (P − Pt) / k
-  return Tt + (model.fusionSlopeSign * (pressurePa - Pt)) / k;
-}
-
-/**
- * Classify a (T, P) point into solid / liquid / vapor / supercritical for a
- * substance, using the three boundary curves above.
- *
- * @param model substance
- * @param point the temperature/pressure to classify
- * @returns the phase at that point
- */
-export function classifyPhase(
-  model: PhaseDiagramModel,
-  point: PTPoint,
-): Phase {
-  const { tempK: T, pressurePa: P } = point;
-  const Tc = model.criticalPoint.tempK;
-  const Pc = model.criticalPoint.pressurePa;
-  const Tt = model.triplePoint.tempK;
-
-  if (T >= Tc && P >= Pc) return "supercritical";
-
-  if (T < Tt) {
-    // below triple temperature: solid–vapour split by the sublimation curve
-    return P >= sublimationPressure(model, T) ? "solid" : "vapor";
-  }
-
-  // at or above triple temperature
-  if (T < Tc) {
-    if (P < vaporizationPressure(model, T)) return "vapor";
-    // condensed: solid vs liquid across the melting line
-    return T < meltingTemperature(model, P) ? "solid" : "liquid";
-  }
-
-  // T ≥ Tc but P < Pc → gas-like
-  return "vapor";
-}

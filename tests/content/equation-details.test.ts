@@ -4,11 +4,12 @@ import { describe, expect, it } from "vitest";
 import * as mechanics from "@/lib/content/classical-mechanics";
 import * as electromagnetism from "@/lib/content/electromagnetism";
 import * as relativity from "@/lib/content/relativity";
+import * as thermodynamics from "@/lib/content/thermodynamics";
 import { EQUATIONS } from "@/lib/content/equations";
 import { GLOSSARY } from "@/lib/content/glossary";
 import type { Equation } from "@/lib/content/types";
 
-/** Topics whose formulas must stand on their own (charter.md §6 of docs/classical-mechanics, docs/electromagnetism and docs/relativity). */
+/** Topics whose formulas must stand on their own (charter.md §6 of docs/classical-mechanics, docs/electromagnetism and docs/relativity; §7 of docs/thermodynamics). */
 const COMPLETE: readonly Equation[] = [
   mechanics.straightLine,
   mechanics.projectiles,
@@ -28,6 +29,11 @@ const COMPLETE: readonly Equation[] = [
   relativity.michelsonMorley,
   relativity.twoPostulates,
   relativity.relativeSimultaneity,
+  thermodynamics.whatIsTemperature,
+  thermodynamics.heatAndCaloric,
+  thermodynamics.heatCapacity,
+  thermodynamics.howHeatTravels,
+  thermodynamics.phaseChanges,
 ].flatMap((topic) => topic.equations);
 
 const LOCALES = ["en", "he"] as const;

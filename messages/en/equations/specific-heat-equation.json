@@ -8,7 +8,7 @@
   "symbols": {
     "Q": "Heat taken in. Negative when heat is given out.",
     "m": "Mass of the material.",
-    "c": "Specific heat of the material. For liquid water about 4186 J/(kg·K).",
+    "c": "Specific heat capacity of the material. For liquid water 4186 J/(kg·K).",
     "DT": "Change in temperature, final minus initial. The same number in kelvin and in degrees Celsius."
   }
 }

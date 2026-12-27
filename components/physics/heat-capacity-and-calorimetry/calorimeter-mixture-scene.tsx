@@ -1,325 +1,342 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
-  FONT_HUD,
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawArrow,
+  drawFocusRing,
+  drawLabel,
   hexToRgba,
-  drawSectionTitle,
+  mixHex,
+  syncCanvas,
+  useFigureLinkTarget,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
-  useSceneTick,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
-import { methodOfMixtures } from "@/lib/physics/thermodynamics/calorimetry";
-import { newtonCooling } from "@/lib/physics/thermodynamics/thermometry";
+  type ScenePlayback,
+} from "@/components/physics/_shared";
+import {
+  BLOCK_MAX_TEMPERATURE,
+  CALORIMETER_METALS,
+  CUP_DIAMETER,
+  CUP_HEIGHT,
+  CUP_WATER_TEMPERATURE,
+  MIXTURE_CONTACT_TIME,
+  MIXTURE_DURATION,
+  cubeSide,
+  mixtureState,
+  substance,
+  waterDepth,
+  type SubstanceId,
+} from "@/lib/physics/thermodynamics/heat-capacity";
+
+/** Temperature axis, °C. */
+const T_LO = 10;
+const T_HI = 108;
+const T_TICKS = [20, 40, 60, 80, 100];
+const TIME_TICKS = [0, 5, 10];
+/** The drawing of the cup, in centimetres: wall, room above the rim for the hanging block, margins. */
+const WALL = 0.6;
+const HANG_ROOM = 5.8;
+const DRAWN_WIDTH = CUP_DIAMETER + 2 * WALL + 1.4;
+const DRAWN_HEIGHT = CUP_HEIGHT + WALL + HANG_ROOM + 0.4;
+/** How far above the cup floor the block comes to rest, cm. */
+const REST_GAP = 0.3;
+const STEPS = 100;
 
 /**
- * FIG.03b — The method of mixtures.
- *
- * Drop a hot metal block into an insulated cup of water and the two settle to a
- * single equilibrium temperature, fixed by m_s c_s ΔT_s = m_w c_w ΔT_w. Choose
- * the metal (which sets its specific heat), the block's mass and starting
- * temperature, then drop it in. Because water's specific heat is so large, even
- * a glowing block barely nudges the water — the experimental workhorse of
- * 19th-century thermometry, and the way specific heats were first measured.
+ * FIG.03b: the method of mixtures. A hot metal block goes into 200 g of water
+ * at 20 °C; both temperatures run to the value fixed by the heat balance.
+ * The cup and the block are drawn to scale.
  */
-
-const WATER_MASS_G = 200;
-const WATER_C = 4.186; // J/(g·K)
-const WATER_T0 = 20; // °C
-const COOL_RATE = 0.7; // 1/s
-const WINDOW_S = 10;
-
-const METALS = [
-  { name: "Aluminium", c: 0.897 },
-  { name: "Iron", c: 0.449 },
-  { name: "Copper", c: 0.385 },
-  { name: "Lead", c: 0.13 },
-  { name: "Mercury", c: 0.14 },
-];
-
 export function CalorimeterMixtureScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const t = useTranslations("scenes.calorimeterMixture");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const [metalIdx, setMetalIdx] = useState(2); // copper
-  const [blockMass, setBlockMass] = useState(150);
-  const [blockT, setBlockT] = useState(200);
-  const [running, setRunning] = useState(false);
-  const startRef = useRef(0);
-  const tickRef = useSceneTick(true);
-
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.5,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
+    ratio: 0.56,
+    maxHeight: 380,
     minHeight: 300,
+    fullView: "fill",
   });
+  const [metal, setMetal] = useState<SubstanceId>("copper");
+  const [mass, setMass] = useState(150);
+  const [startTemperature, setStartTemperature] = useState(BLOCK_MAX_TEMPERATURE);
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
-    if (!ctx) return;
+  const material = substance(metal);
+  const block = { mass, specificHeat: material.specificHeat, temperature: startTemperature };
+  const stateAt = (time: number) => mixtureState(block, time);
 
-    let raf = 0;
-    const loop = () => {
-      const now = tickRef.current / 1000;
-      const elapsed = running ? Math.max(0, now - startRef.current) : 0;
-      draw(
-        ctx,
-        tokens,
-        { metal: METALS[metalIdx], blockMass, blockT, elapsed, running },
-        width,
-        height,
-      );
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [metalIdx, blockMass, blockT, running, tokens, tickRef, width, height]);
-
-  const drop = () => {
-    startRef.current = tickRef.current / 1000;
-    setRunning(true);
+  // ---- Layout ----
+  const u = (n: number) => n * tokens.scale;
+  const panelWidth = Math.min(width * 0.34, u(250));
+  const cm = Math.min(panelWidth / DRAWN_WIDTH, (height - u(16)) / DRAWN_HEIGHT);
+  const cupCentre = u(8) + panelWidth / 2;
+  const floorY = height / 2 + (DRAWN_HEIGHT * cm) / 2 - (WALL + 0.2) * cm;
+  const rimY = floorY - CUP_HEIGHT * cm;
+  const cupLeft = cupCentre - (CUP_DIAMETER / 2) * cm;
+  const cupRight = cupCentre + (CUP_DIAMETER / 2) * cm;
+  const side = cubeSide(mass, material.density ?? 1);
+  /** Height of the block's underside above the cup floor, cm, and the water depth with it. */
+  const blockAt = (time: number) => {
+    const fall = Math.min(1, Math.max(0, time / MIXTURE_CONTACT_TIME));
+    const eased = fall * fall * (3 - 2 * fall);
+    const hung = CUP_HEIGHT + 0.8;
+    const under = hung + (REST_GAP - hung) * eased;
+    const wet = Math.min(side, Math.max(0, waterDepth() - under));
+    return { under, depth: waterDepth(side * side * wet) };
   };
 
+  const plot = { left: u(8) + panelWidth + u(40), right: width - u(12), top: u(24), bottom: height - u(42) };
+  const toX = (time: number) => plot.left + (time / MIXTURE_DURATION) * (plot.right - plot.left);
+  const toTime = (x: number) => ((x - plot.left) / (plot.right - plot.left)) * MIXTURE_DURATION;
+  const toY = (T: number) => plot.bottom - ((T - T_LO) / (T_HI - T_LO)) * (plot.bottom - plot.top);
+  const inPlot = (x: number, y: number) => x >= plot.left && x <= plot.right && y >= plot.top && y <= plot.bottom;
+  /** Which line of the graph lies under a point: the final level where the curves have merged. */
+  const curveAt = (x: number, y: number): "blockTemp" | "waterTemp" | "final" | null => {
+    const s = stateAt(toTime(x));
+    const reach = u(9);
+    const nearBlock = Math.abs(y - toY(s.block)) <= reach;
+    const nearWater = Math.abs(y - toY(s.water)) <= reach;
+    if (nearBlock && nearWater) return "final";
+    if (nearBlock) return "blockTemp";
+    if (nearWater) return "waterTemp";
+    return Math.abs(y - toY(s.final)) <= reach ? "final" : null;
+  };
+
+  const playbackRef = useRef<ScenePlayback | null>(null);
+  const { activeKey, pointer } = useSceneHover(canvasRef, (x, y) => {
+    if (inPlot(x, y)) return curveAt(x, y);
+    if (x < cupLeft || x > cupRight) return null;
+    const now = blockAt(playbackRef.current?.getTime() ?? 0);
+    const blockTop = floorY - (now.under + side) * cm;
+    const blockBottom = floorY - now.under * cm;
+    if (Math.abs(x - cupCentre) <= (side * cm) / 2 + u(4) && y >= blockTop - u(4) && y <= blockBottom + u(4)) {
+      return "blockTemp";
+    }
+    return y <= floorY && y >= floorY - now.depth * cm ? "waterTemp" : null;
+  });
+
+  const draw = (time: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const on = (key: string) => activeKey === key;
+    const bounds = { width, height };
+    const small = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall } as const;
+    const prose = { bounds, color: tokens.textDim, font: tokens.fontLabel, direction: "inherit" } as const;
+    const now = stateAt(time);
+    const warmth = (T: number) =>
+      Math.min(1, Math.max(0, (T - CUP_WATER_TEMPERATURE) / (BLOCK_MAX_TEMPERATURE - CUP_WATER_TEMPERATURE)));
+    const line = (ax: number, ay: number, bx: number, by: number) => {
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(bx, by);
+      ctx.stroke();
+    };
+
+    // ---- Cup, to scale ----
+    const place = blockAt(time);
+    const surfaceY = floorY - place.depth * cm;
+    const half = (side * cm) / 2;
+    const blockBottom = floorY - place.under * cm;
+    const blockTop = blockBottom - side * cm;
+    ctx.fillStyle = mixHex(tokens.blue, tokens.red, warmth(now.water) * 0.6, on("waterTemp") ? 0.5 : 0.3);
+    ctx.fillRect(cupLeft, surfaceY, cupRight - cupLeft, floorY - surfaceY);
+    ctx.strokeStyle = on("waterTemp") ? tokens.blue : hexToRgba(tokens.blue, 0.7);
+    ctx.lineWidth = u(on("waterTemp") ? 2 : 1);
+    line(cupLeft, surfaceY, cupRight, surfaceY);
+    // Double wall: the inner cup and the jacket that keeps the heat in.
+    ctx.strokeStyle = tokens.textDim;
+    ctx.lineWidth = u(1.5);
+    ctx.beginPath();
+    ctx.moveTo(cupLeft, rimY);
+    ctx.lineTo(cupLeft, floorY);
+    ctx.lineTo(cupRight, floorY);
+    ctx.lineTo(cupRight, rimY);
+    ctx.stroke();
+    ctx.strokeStyle = tokens.panelBorder;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([u(3), u(3)]);
+    ctx.beginPath();
+    ctx.moveTo(cupLeft - WALL * cm, rimY);
+    ctx.lineTo(cupLeft - WALL * cm, floorY + WALL * cm);
+    ctx.lineTo(cupRight + WALL * cm, floorY + WALL * cm);
+    ctx.lineTo(cupRight + WALL * cm, rimY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    // Thread and block.
+    ctx.strokeStyle = tokens.textLabel;
+    line(cupCentre, floorY - (DRAWN_HEIGHT - WALL - 0.4) * cm, cupCentre, blockTop);
+    ctx.fillStyle = mixHex(tokens.blue, tokens.red, warmth(now.block), 0.9);
+    ctx.fillRect(cupCentre - half, blockTop, 2 * half, 2 * half);
+    ctx.strokeStyle = tokens.textBright;
+    ctx.lineWidth = u(1);
+    ctx.strokeRect(cupCentre - half, blockTop, 2 * half, 2 * half);
+    if (on("blockTemp") || on("metal") || on("mass") || on("startTemp")) {
+      drawFocusRing(ctx, cupCentre, blockTop + half, half * 1.42 + u(4), tokens.red, tokens.scale);
+    }
+    // Heat leaves the block for the water while they differ.
+    if (time > MIXTURE_CONTACT_TIME && now.block - now.water > 0.5) {
+      const reachX = Math.min(cupRight - u(3), cupCentre + half + u(on("heat") ? 20 : 14));
+      if (reachX > cupCentre + half + u(6)) {
+        drawArrow(ctx, cupCentre + half + u(2), blockTop + half, reachX, blockTop + half, tokens.amber, u(on("heat") ? 2.5 : 1.5), u(6));
+      }
+    }
+
+    // ---- Graph ----
+    ctx.lineWidth = 1;
+    for (const T of T_TICKS) {
+      ctx.strokeStyle = tokens.grid;
+      line(plot.left, toY(T), plot.right, toY(T));
+      drawLabel(ctx, String(T), plot.left - u(6), toY(T), { ...small, align: "right" });
+    }
+    ctx.strokeStyle = tokens.axes;
+    line(plot.left, plot.top, plot.left, plot.bottom);
+    line(plot.left, plot.bottom, plot.right, plot.bottom);
+    for (const tick of TIME_TICKS) {
+      line(toX(tick), plot.bottom, toX(tick), plot.bottom + u(4));
+      drawLabel(ctx, String(tick), toX(tick), plot.bottom + u(13), { ...small, align: "center" });
+    }
+    drawLabel(ctx, t("temperatureAxis"), plot.left - u(34), u(10), prose);
+    drawLabel(ctx, t("timeAxis"), (plot.left + plot.right) / 2, plot.bottom + u(31), { ...prose, align: "center" });
+
+    const finalY = toY(now.final);
+    ctx.strokeStyle = on("final") ? tokens.mint : hexToRgba(tokens.mint, 0.85);
+    ctx.lineWidth = u(on("final") ? 2 : 1.25);
+    ctx.setLineDash([u(5), u(4)]);
+    line(plot.left, finalY, plot.right, finalY);
+    ctx.setLineDash([]);
+
+    const focused = on("blockTemp") || on("waterTemp");
+    const curve = (key: "blockTemp" | "waterTemp", color: string, pick: (time: number) => number) => {
+      ctx.strokeStyle = focused && !on(key) ? hexToRgba(color, 0.35) : color;
+      ctx.lineWidth = u(on(key) ? 3 : 2);
+      ctx.beginPath();
+      for (let i = 0; i <= STEPS; i++) {
+        const at = (i / STEPS) * MIXTURE_DURATION;
+        if (i === 0) ctx.moveTo(toX(at), toY(pick(at)));
+        else ctx.lineTo(toX(at), toY(pick(at)));
+      }
+      ctx.stroke();
+    };
+    curve("waterTemp", tokens.blue, (at) => stateAt(at).water);
+    curve("blockTemp", tokens.red, (at) => stateAt(at).block);
+
+    // The moment shown in the cup.
+    const nowX = toX(Math.min(time, MIXTURE_DURATION));
+    ctx.strokeStyle = on("scrub") ? tokens.textBright : tokens.textLabel;
+    ctx.lineWidth = u(on("scrub") ? 1.75 : 1);
+    line(nowX, plot.top, nowX, plot.bottom);
+    for (const [T, color] of [
+      [now.water, tokens.blue],
+      [now.block, tokens.red],
+    ] as const) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(nowX, toY(T), u(4), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Names, after the curves so that nothing runs over them.
+    const plate = { plate: tokens.bg, scale: tokens.scale } as const;
+    drawLabel(ctx, t("block"), plot.left + u(6), toY(startTemperature) - u(11), { ...prose, ...plate, color: tokens.red });
+    drawLabel(ctx, t("water"), plot.left + u(6), toY(CUP_WATER_TEMPERATURE) + u(12), { ...prose, ...plate, color: tokens.blue });
+    drawLabel(ctx, t("final"), plot.right - u(4), finalY - u(11), { ...prose, ...plate, color: tokens.mint, align: "right" });
+
+    // ---- Measurement at the pointer ----
+    if (pointer && inPlot(pointer.x, pointer.y)) {
+      const at = toTime(pointer.x);
+      const s = stateAt(at);
+      const nearBlock = Math.abs(pointer.y - toY(s.block)) <= Math.abs(pointer.y - toY(s.water));
+      const value = nearBlock ? s.block : s.water;
+      const color = nearBlock ? tokens.red : tokens.blue;
+      const y = toY(value);
+      ctx.strokeStyle = tokens.textBright;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([u(4), u(3)]);
+      line(plot.left, y, pointer.x, y);
+      line(pointer.x, y, pointer.x, plot.bottom);
+      ctx.setLineDash([]);
+      ctx.fillStyle = tokens.bg1;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = u(2);
+      ctx.beginPath();
+      ctx.arc(pointer.x, y, u(4), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      const box = { ...small, plate: tokens.bg1, scale: tokens.scale } as const;
+      drawLabel(ctx, value.toFixed(1), plot.left - u(2), y, { ...box, color, align: "right" });
+      drawLabel(ctx, at.toFixed(1), pointer.x, plot.bottom + u(13), { ...box, color: tokens.textBright, align: "center" });
+    }
+  };
+
+  const playback = useScenePlayback({ elementRef: containerRef, duration: MIXTURE_DURATION, draw });
+  playbackRef.current = playback;
+  const shown = stateAt(playback.time);
+  const { props: metalLink } = useFigureLinkTarget("metal", "scene");
+
   return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="A hot metal block dropped into an insulated cup of water. Choose the metal, its mass, and starting temperature; the block cools and the water warms until they meet at the equilibrium temperature set by conservation of energy."
-      />
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="flex items-center gap-2">
-          <span className="w-28 shrink-0">mass: {blockMass} g</span>
-          <input
-            type="range"
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas ref={canvasRef} role="img" aria-label={t("aria")} className={SCENE_CANVAS_CLASS} style={{ width, height }} />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} scrub scrubKey="scrub" />
+          <SceneReadout
+            items={[
+              { label: t("block"), value: `${shown.block.toFixed(1)} °C`, color: "var(--color-red)", guideKey: "blockTemp" },
+              { label: t("water"), value: `${shown.water.toFixed(1)} °C`, color: "var(--color-blue)", guideKey: "waterTemp" },
+              { label: t("final"), value: `${shown.final.toFixed(1)} °C`, color: "var(--color-mint)", guideKey: "final" },
+              { label: t("heat"), value: `${shown.heat.toFixed(0)} J`, color: "var(--color-amber)", guideKey: "heat" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <div className="figure-link flex flex-wrap items-center gap-2" {...metalLink}>
+            {CALORIMETER_METALS.map((id) => (
+              <Button key={id} active={metal === id} aria-pressed={metal === id} onClick={() => setMetal(id)}>
+                {t(`metals.${id}`)}
+              </Button>
+            ))}
+            <span dir="ltr" className="font-mono text-xs tabular-nums text-[var(--color-fg-2)]">
+              c = {material.specificHeat.toFixed(3)} J/(g·K)
+            </span>
+          </div>
+          <SceneSlider
+            label={t("mass")}
+            guideKey="mass"
+            value={mass}
             min={20}
             max={300}
             step={10}
-            value={blockMass}
-            onChange={(e) => setBlockMass(parseFloat(e.target.value))}
-            style={{ accentColor: "var(--color-red)" }}
+            onChange={setMass}
+            display={`${mass} g`}
           />
-        </span>
-        <span className="flex items-center gap-2">
-          <span className="w-28 shrink-0">block T: {blockT} °C</span>
-          <input
-            type="range"
-            min={40}
-            max={400}
-            step={10}
-            value={blockT}
-            onChange={(e) => setBlockT(parseFloat(e.target.value))}
-            style={{ accentColor: "var(--color-red)" }}
+          <SceneSlider
+            label={t("startTemp")}
+            guideKey="startTemp"
+            value={startTemperature}
+            min={30}
+            max={BLOCK_MAX_TEMPERATURE}
+            step={5}
+            onChange={setStartTemperature}
+            display={`${startTemperature} °C`}
           />
-        </span>
-      </div>
-      <div className="mt-2 flex flex-wrap gap-2 font-mono text-xs">
-        {METALS.map((m, i) => (
-          <button
-            key={m.name}
-            type="button"
-            onClick={() => setMetalIdx(i)}
-            className="cursor-pointer rounded-sm border px-2 py-0.5"
-            style={
-              metalIdx === i
-                ? { borderColor: "var(--color-cyan)", color: "var(--color-cyan)" }
-                : { borderColor: "var(--color-fg-4)", color: "var(--color-fg-3)" }
-            }
-          >
-            {m.name}
-          </button>
-        ))}
-        <button
-          type="button"
-          onClick={running ? () => setRunning(false) : drop}
-          className="cursor-pointer rounded-sm border px-2 py-0.5"
-          style={{ borderColor: "var(--color-amber)", color: "var(--color-amber)" }}
-        >
-          {running ? "reset" : "drop block"}
-        </button>
+        </SceneControlGroup>
       </div>
     </div>
   );
-}
-
-interface DrawState {
-  metal: { name: string; c: number };
-  blockMass: number;
-  blockT: number;
-  elapsed: number;
-  running: boolean;
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  s: DrawState,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-
-  const PAD = 16;
-  const leftW = Math.min(W * 0.42, 280);
-
-  const tEq = methodOfMixtures([
-    { mass: s.blockMass, specificHeat: s.metal.c, temperature: s.blockT },
-    { mass: WATER_MASS_G, specificHeat: WATER_C, temperature: WATER_T0 },
-  ]);
-  const tBlock = s.running
-    ? newtonCooling(s.blockT, tEq, COOL_RATE, s.elapsed)
-    : s.blockT;
-  const tWater = s.running
-    ? newtonCooling(WATER_T0, tEq, COOL_RATE, s.elapsed)
-    : WATER_T0;
-
-  // ── LEFT: insulated cup ─────────────────────────────────────────────────
-  drawSectionTitle(ctx, PAD, 14, "INSULATED CALORIMETER", tokens.textMute);
-  const cupW = leftW * 0.6;
-  const cupH = H * 0.5;
-  const cupX = PAD + leftW * 0.5 - cupW / 2;
-  const cupY = H * 0.34;
-
-  // double wall (insulation)
-  ctx.strokeStyle = hexToRgba(tokens.cyan, 0.5);
-  ctx.lineWidth = 1;
-  ctx.strokeRect(cupX - 5, cupY - 5, cupW + 10, cupH + 10);
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(cupX, cupY, cupW, cupH);
-
-  // water fill — hue from temperature
-  ctx.fillStyle = hexToRgba(tempColor(tWater), 0.34);
-  ctx.fillRect(cupX + 1, cupY + cupH * 0.25, cupW - 2, cupH * 0.75 - 1);
-  ctx.fillStyle = tokens.textMute;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "center";
-  ctx.fillText(`water ${WATER_MASS_G} g`, cupX + cupW / 2, cupY + cupH - 6);
-
-  // block: above the cup before drop, submerged after
-  const blkSize = 22 + (s.blockMass / 300) * 26;
-  const blkX = cupX + cupW / 2 - blkSize / 2;
-  const restY = cupY + cupH * 0.5 - blkSize / 2;
-  const aboveY = cupY - blkSize - 8;
-  const blkY = s.running
-    ? restY
-    : aboveY;
-  ctx.fillStyle = hexToRgba(tempColor(tBlock), 0.9);
-  ctx.fillRect(blkX, blkY, blkSize, blkSize);
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.lineWidth = 1;
-  ctx.strokeRect(blkX, blkY, blkSize, blkSize);
-  ctx.fillStyle = tokens.bg;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(s.metal.name.slice(0, 2), blkX + blkSize / 2, blkY + blkSize / 2);
-  ctx.textBaseline = "alphabetic";
-
-  // ── RIGHT: T vs time ─────────────────────────────────────────────────────
-  const gx0 = PAD + leftW + 24;
-  const gy0 = 34;
-  const gx1 = W - PAD;
-  const gy1 = H - PAD - 8;
-  drawSectionTitle(ctx, gx0, 14, "TEMPERATURE  vs  TIME", tokens.textMute);
-
-  const tHi = Math.max(s.blockT, WATER_T0) + 15;
-  const tLo = Math.min(WATER_T0, tEq) - 10;
-  const xOf = (t: number) => gx0 + (t / WINDOW_S) * (gx1 - gx0);
-  const yOf = (T: number) => gy1 - ((T - tLo) / (tHi - tLo)) * (gy1 - gy0);
-
-  ctx.strokeStyle = tokens.axes;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(gx0, gy0);
-  ctx.lineTo(gx0, gy1);
-  ctx.lineTo(gx1, gy1);
-  ctx.stroke();
-
-  // eq line
-  ctx.strokeStyle = hexToRgba(tokens.mint, 0.85);
-  ctx.setLineDash([5, 4]);
-  ctx.beginPath();
-  ctx.moveTo(gx0, yOf(tEq));
-  ctx.lineTo(gx1, yOf(tEq));
-  ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle = tokens.mint;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "right";
-  ctx.fillText(`T_eq ${tEq.toFixed(1)}°C`, gx1 - 2, yOf(tEq) - 4);
-
-  curve(ctx, xOf, yOf, s.blockT, tEq, tokens.red);
-  curve(ctx, xOf, yOf, WATER_T0, tEq, tokens.blue);
-
-  if (s.running) {
-    const cx = xOf(Math.min(s.elapsed, WINDOW_S));
-    ctx.strokeStyle = hexToRgba(tokens.textFaint, 0.6);
-    ctx.beginPath();
-    ctx.moveTo(cx, gy0);
-    ctx.lineTo(cx, gy1);
-    ctx.stroke();
-    dot(ctx, cx, yOf(tBlock), tokens.red);
-    dot(ctx, cx, yOf(tWater), tokens.blue);
-  }
-
-  // readouts
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "left";
-  ctx.fillStyle = tokens.red;
-  ctx.fillText(`block ${tBlock.toFixed(1)}°C  (c=${s.metal.c})`, gx0 + 4, gy0 + 10);
-  ctx.fillStyle = tokens.blue;
-  ctx.fillText(`water ${tWater.toFixed(1)}°C`, gx0 + 4, gy0 + 26);
-
-  ctx.textAlign = "left";
-  ctx.textBaseline = "alphabetic";
-}
-
-function curve(
-  ctx: CanvasRenderingContext2D,
-  xOf: (t: number) => number,
-  yOf: (T: number) => number,
-  t0: number,
-  target: number,
-  color: string,
-) {
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  for (let i = 0; i <= 120; i++) {
-    const tt = (i / 120) * WINDOW_S;
-    const T = newtonCooling(t0, target, COOL_RATE, tt);
-    const x = xOf(tt);
-    const y = yOf(T);
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.stroke();
-}
-
-function dot(ctx: CanvasRenderingContext2D, x: number, y: number, color: string) {
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.arc(x, y, 3.5, 0, Math.PI * 2);
-  ctx.fill();
-}
-
-/** Temperature → color, blue (cold) to red (hot), clamped 0..300 °C. */
-function tempColor(t: number): string {
-  const frac = Math.max(0, Math.min(1, t / 300));
-  const cold: [number, number, number] = [125, 211, 252];
-  const hot: [number, number, number] = [248, 113, 113];
-  const r = Math.round(cold[0] + (hot[0] - cold[0]) * frac);
-  const g = Math.round(cold[1] + (hot[1] - cold[1]) * frac);
-  const b = Math.round(cold[2] + (hot[2] - cold[2]) * frac);
-  return `#${[r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
 }

@@ -1,0 +1,17 @@
+{
+  "name": "Contact Temperature of Two Bodies",
+  "whatItSolves": "Gives the temperature of the surface where two thick bodies at different temperatures touch. It is an average of the two starting temperatures weighted by the thermal effusivities, e = √(kρc), and it is reached at once and then stays.",
+  "whenToUse": "Why metal feels colder than wood at the same temperature, whether a hot or frozen surface will injure skin, the surface temperature of a casting poured into a mould, the first moments after any two solids are pressed together.",
+  "whenNotTo": "Thin objects, such as foil or a coin, which soon change temperature all through. Long contact times, when the change has reached the far side of either body. Rough or dirty contact with trapped air. Living skin after the first seconds, when blood flow starts to matter.",
+  "commonMistakes": "Taking the plain average of the two temperatures. Weighting by conductivity alone, without density and specific heat capacity. Confusing effusivity √(kρc) with diffusivity k/(ρc). Concluding that the object that feels colder is at a lower temperature.",
+  "validity": "The exact solution of the heat equation for two half-infinite bodies in perfect contact, with constant properties. For real bodies it holds while the heated or cooled depth, about √(αt), is small compared with their thickness.",
+  "symbols": {
+    "T_c": "Temperature of the contact surface. Any one temperature scale may be used for all three temperatures.",
+    "T1": "Temperature of the first body before contact.",
+    "T2": "Temperature of the second body before contact.",
+    "e": "Thermal effusivity of a material: about 1000 for skin, 13 000 for steel, 390 for pine.",
+    "k": "Thermal conductivity.",
+    "rho": "Density.",
+    "c": "Specific heat capacity."
+  }
+}

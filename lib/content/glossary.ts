@@ -5185,7 +5185,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "phase-diagram",
     category: "concept",
-    visualization: "ClausiusClapeyronScene",
+    visualization: "PhaseDiagramScene",
     relatedPhysicists: ["thomas-andrews", "benoit-clapeyron"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-clausius-clapeyron-relation" },

@@ -1,0 +1,116 @@
+{
+ "glossary": [
+  {
+   "slug": "specific-heat-capacity",
+   "title": "Specific heat capacity",
+   "subtitle": "The heat that warms one kilogram of a substance by one kelvin: 4186 J/(kg·K) for water, 449 for iron, 130 for lead.",
+   "definition": [
+    "Specific heat capacity, c, is the heat needed to warm one kilogram of a substance by one kelvin, in J/(kg·K). The heat that warms a mass m by ΔT is Q = mcΔT. A large value means the substance warms and cools slowly: water has 4186 J/(kg·K), iron 449 and lead 130, so one joule warms a gram of water by 0.24 K and a gram of lead by 7.7 K.",
+    "Substances differ mainly because their atoms differ in mass. Near room temperature each atom of a solid takes about the same share of heat, so a gram of a light element, with more atoms, holds more. Counted per mole, as the molar heat capacity, metals come out alike near 24.9 J/(mol·K). Water is high because its atoms are light and because warming the liquid also bends and breaks hydrogen bonds; ice has half the value of liquid water.",
+    "Specific heat is measured by calorimetry, classically by dropping a hot sample into cool water and reading the final temperature. It is not exactly constant: it changes with temperature and with the state of the substance, and a gas has a larger value at constant pressure than at constant volume. The formula does not apply while a substance melts or boils, when heat enters without a change of temperature."
+   ],
+   "history": "Joseph Black, professor at Glasgow, came to the idea in 1760 from an experiment Daniel Fahrenheit had made for Herman Boerhaave: equal volumes of water at 100 degrees and mercury at 150 settle at 120, not 125. Black concluded that mercury has less capacity for heat than water and that each substance has its own. His lectures were printed in 1803. In 1819 Alexis Petit and Pierre Louis Dulong found that specific heat times atomic weight is nearly the same for solid elements, and in 1907 Albert Einstein explained why specific heats fall at low temperature.",
+   "category": "concept",
+   "relatedPhysicists": [
+    "joseph-black"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "heat-capacity-and-calorimetry"
+    }
+   ]
+  },
+  {
+   "slug": "dulong-petit-law",
+   "title": "Dulong–Petit law",
+   "subtitle": "A mole of atoms of a solid element takes about 3R = 24.9 J/(mol·K) to warm by one kelvin, whatever the element.",
+   "definition": [
+    "The Dulong–Petit law says that the molar heat capacity of a solid element is about 3R = 24.9 J/(mol·K), three times the gas constant, whatever the element. Per gram the elements differ widely: aluminium takes 0.897 J/(g·K) and lead 0.130. Per mole of atoms they take 24.2 and 26.9 J/(mol·K). In a warm solid every atom takes about the same heat per kelvin.",
+    "The classical explanation is equipartition. Each atom vibrates in three directions, each vibration has energy of motion and energy of position, and each of these six shares holds ½k_BT on average. That is 3k_BT per atom, 3RT per mole, and 3R for each kelvin. The law also predicts a specific heat from the molar mass, c ≈ 3R/M, and in the nineteenth century it was used the other way round, to choose between candidate atomic weights.",
+    "The law is not exact, and it fails in two places. Light atoms on stiff bonds fall short at room temperature: diamond has 6.1 J/(mol·K), a quarter of 3R, and beryllium two thirds. And every solid falls below 3R when it is cold enough, heading for zero at absolute zero. Einstein explained both in 1907 by treating the vibrations as quantised, and Debye's model of 1912 gave the T³ law found at low temperatures."
+   ],
+   "history": "Alexis Petit and Pierre Louis Dulong published the specific heats of thirteen solid elements in Paris in 1819, measured by timing how fast small samples cooled. Multiplied by the atomic weights of the day, the values agreed within about two percent, and they concluded that the atoms of all simple bodies have exactly the same capacity for heat. Avogadro noted in 1833 that carbon did not fit. Hermann Kopp extended the rule to solid compounds in 1865. Heinrich Weber showed in 1872 and 1875 that the specific heats of carbon, boron and silicon rise steeply with temperature, which Albert Einstein explained in 1907.",
+   "category": "concept",
+   "relatedPhysicists": [
+    "pierre-louis-dulong",
+    "alexis-petit"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "heat-capacity-and-calorimetry"
+    },
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "equipartition-and-degrees-of-freedom"
+    }
+   ]
+  },
+  {
+   "slug": "molar-heat-capacity",
+   "title": "Molar heat capacity",
+   "subtitle": "The heat that warms one mole of a substance by one kelvin, in J/(mol·K): the specific heat times the molar mass.",
+   "definition": [
+    "Molar heat capacity is the heat needed to warm one mole of a substance by one kelvin, in J/(mol·K). It equals the specific heat capacity times the molar mass, C = Mc. A mole is a fixed number of particles, so the molar value compares substances particle for particle: per gram helium takes ten times the heat of argon, per mole both take 12.5 J/(mol·K) at constant volume.",
+    "A gas has two molar heat capacities. At constant volume, C_V, all the heat raises the internal energy. At constant pressure, C_P, the gas also does work as it expands, and for an ideal gas C_P − C_V = R = 8.314 J/(mol·K). Single atoms have C_V = 3R/2; molecules of two atoms have 5R/2 near room temperature, because they also rotate. The ratio C_P/C_V is the adiabatic exponent.",
+    "Solid elements near room temperature have about 3R = 24.9 J/(mol·K) per mole of atoms, the Dulong–Petit law. Liquid water has 75.4 J/(mol·K), which is 25.1 per mole of atoms. A molar heat capacity is not a constant: for solids it falls to zero towards absolute zero, and for gases of molecules it rises as rotation and vibration become active."
+   ],
+   "history": "Joseph Black recognised in 1760 that each substance has its own capacity for heat. In 1819 Alexis Petit and Pierre Louis Dulong multiplied the specific heats of thirteen solid elements by their atomic weights and found the same product for all, which is the molar heat capacity in modern terms. Julius von Mayer explained the difference between the two heat capacities of a gas as work in 1842. Albert Einstein in 1907 and Peter Debye in 1912 explained with quantum theory why the values of solids fall at low temperature.",
+   "category": "concept",
+   "relatedPhysicists": [
+    "pierre-louis-dulong",
+    "alexis-petit"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "heat-capacity-and-calorimetry"
+    },
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "equipartition-and-degrees-of-freedom"
+    }
+   ]
+  },
+  {
+   "slug": "calorimetry",
+   "title": "Calorimetry",
+   "subtitle": "The measurement of heat: let it warm a known mass of water in an insulated vessel and read the rise in temperature.",
+   "definition": [
+    "Calorimetry is the measurement of heat. Heat cannot be read off an instrument directly, so a calorimeter lets it flow into something whose response is known, most often a weighed amount of water, and measures the change in temperature. Since energy is not lost, the heat the water gains is the heat the process gave off.",
+    "The oldest technique is the method of mixtures. A hot sample of known mass and temperature is dropped into cool water in an insulated vessel, and both settle at one temperature. The balance m_s c_s (T_s − T_eq) = m_w c_w (T_eq − T_w) then gives the specific heat of the sample. For 150 g of copper at 100 °C in 200 g of water at 20 °C the final temperature is 25.2 °C.",
+    "A real calorimeter needs two corrections. The vessel warms along with the water, so its heat capacity, the calorimeter constant, is added to the water's side. And heat leaks to the room, so the temperature is followed for some minutes after the peak and the slow cooling is traced back to the moment of mixing. Ice calorimeters, bomb calorimeters and differential scanning calorimeters apply the same idea to melting, combustion and phase transitions."
+   ],
+   "history": "Joseph Black used the principle of heat lost and heat gained in Glasgow around 1760 to show that substances differ in their capacity for heat. Antoine Lavoisier and Pierre-Simon Laplace measured heat by the mass of ice it melted in the winter of 1782–83, and Lavoisier gave the calorimeter its name in 1789. James Joule's paddle-wheel experiment, printed in 1850, was calorimetry that tied heat to mechanical work. Marcellin Berthelot developed the bomb calorimeter in the 1870s, and E. S. Watson and M. J. O'Neill the differential scanning calorimeter in 1962.",
+   "category": "concept",
+   "relatedPhysicists": [
+    "joseph-black"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "heat-capacity-and-calorimetry"
+    }
+   ]
+  },
+  {
+   "slug": "thermal-expansion",
+   "title": "Thermal expansion",
+   "subtitle": "The growth of a body when its temperature rises: ΔL = αLΔT for a length, ΔV = βVΔT for a volume.",
+   "definition": [
+    "Thermal expansion is the growth of a body when its temperature rises. Almost every solid, liquid and gas takes up more room when warmed. For a rod the change of length is ΔL = αLΔT, where α is the coefficient of linear expansion: about 12 × 10⁻⁶ per kelvin for steel, so a 25 m rail grows by 15 mm between −10 °C and 40 °C. For a volume, ΔV = βVΔT, and for a solid β = 3α.",
+    "It happens because the forces between atoms resist squeezing more strongly than stretching. Atoms that vibrate more widely swing further apart than together, and their average distance grows. Liquids expand more than solids: mercury has β = 181 × 10⁻⁶ per kelvin and ethanol 1090 × 10⁻⁶. A liquid thermometer shows the difference between the expansion of its liquid and of its glass. An ideal gas at constant pressure expands by 1/T of its volume per kelvin.",
+    "Water is the best-known exception. Between 0 °C and 3.98 °C it shrinks when warmed and is densest at 3.98 °C, which is why lakes freeze from the top. Engineers leave room for expansion with joints in bridges and loops in pipes, use it in bimetallic strips, and avoid it with alloys such as Invar, whose coefficient is a tenth of that of steel."
+   ],
+   "history": "The clockmaker John Harrison cancelled the expansion of a pendulum with rods of brass and steel around 1726, and made a bimetallic strip for his third sea clock, finished in 1759. In 1802 Joseph Louis Gay-Lussac showed that all gases expand by the same fraction, as John Dalton had found shortly before and Jacques Charles earlier without publishing. Charles Édouard Guillaume discovered the alloy Invar in 1895 and received the Nobel Prize in Physics for it in 1920.",
+   "category": "phenomenon",
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "what-is-temperature"
+    }
+   ]
+  }
+ ]
+}

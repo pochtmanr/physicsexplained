@@ -1,394 +1,393 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
-  FONT_HUD,
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawFocusRing,
+  drawLabel,
   hexToRgba,
-  drawSectionTitle,
+  syncCanvas,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
-  useSceneTick,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
+} from "@/components/physics/_shared";
+import { useFigureLinkTarget } from "@/components/physics/_shared/figure-link";
 import {
-  workFromFallingWeight,
-  temperatureRise,
-  joulesToCalories,
-  JOULES_PER_CALORIE,
-} from "@/lib/physics/thermodynamics/mechanical-equivalent";
+  JOULE_1850,
+  JOULE_FALL_M,
+  JOULE_THERMOMETER_STEP_K,
+  JOULE_WATER_KG,
+  JOULE_WEIGHTS_KG,
+  heatInCalories,
+  joulesPerCalorieFromReading,
+  paddleRise,
+  paddleWaterEquivalent,
+  paddleWork,
+  thermometerReading,
+  type PaddleRun,
+} from "@/lib/physics/thermodynamics/heat-from-work";
 
-/**
- * FIG.02b — Joule's paddle-wheel apparatus (1843–45).
- *
- * A falling weight, hung over a pulley, turns a paddle wheel in an insulated
- * barrel of water. The work the weight does, W = m g h, reappears exactly as
- * heat: the water warms by ΔT = m g h / (m_w c). Drop the weight and the two
- * tallies — work in (joules) and heat out (m_w c ΔT) — rise together and
- * stay equal. Their ratio fixes the mechanical equivalent of heat, 4.186 J
- * per calorie. Joule measured it, by candlelight, in the family brewery.
- */
+/** Inline height cap; the apparatus grows past it in full view. */
+const MAX_HEIGHT = 380;
+/** Scene seconds for one descent and for winding the weights back up. */
+const FALL_SECONDS = 0.6;
+const WIND_SECONDS = 0.2;
+const CYCLE_SECONDS = FALL_SECONDS + WIND_SECONDS;
+/** Tallest fall the slider allows, m: the height of the drawn track. */
+const MAX_FALL_M = 2;
+/** Full-scale values for the drawn thermometer, K. */
+const THERMOMETER_SCALES = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2];
 
-const WATER_MASS = 1.0; // kg
-const C_WATER = 4186; // J/(kg·K)
-const G = 9.80665;
-const DROP_MS = 1600;
+/** Descents finished at scene time `time`, and where the weights are in the current one (0 top, 1 floor). */
+function runAt(time: number, drops: number): { done: number; position: number } {
+  const cycle = Math.min(drops - 1, Math.floor(time / CYCLE_SECONDS));
+  const phase = time - cycle * CYCLE_SECONDS;
+  if (phase <= FALL_SECONDS) {
+    const fraction = Math.max(0, phase / FALL_SECONDS);
+    return { done: cycle + fraction, position: fraction };
+  }
+  // After the last descent the weights stay on the floor.
+  if (cycle === drops - 1) return { done: drops, position: 1 };
+  return { done: cycle + 1, position: Math.max(0, 1 - (phase - FALL_SECONDS) / WIND_SECONDS) };
+}
 
-export function JoulePaddleScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const tokens = useSceneTokens();
-  const [weightMass, setWeightMass] = useState(5);
-  const [dropHeight, setDropHeight] = useState(2);
-
-  const tickRef = useSceneTick(true);
-  const totalWorkRef = useRef(0);
-  const totalDtRef = useRef(0);
-  const dropRef = useRef<{ active: boolean; start: number; work: number; dt: number }>(
-    { active: false, start: 0, work: 0, dt: 0 },
-  );
-  const spinRef = useRef(0);
-
-  const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.52,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 300,
-  });
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
-    if (!ctx) return;
-
-    let raf = 0;
-    const loop = () => {
-      const nowMs = tickRef.current;
-      const d = dropRef.current;
-      let progress = 0;
-      if (d.active) {
-        progress = Math.min(1, (nowMs - d.start) / DROP_MS);
-        spinRef.current += 0.35; // paddle whirls during the fall
-        if (progress >= 1) {
-          totalWorkRef.current += d.work;
-          totalDtRef.current += d.dt;
-          d.active = false;
-        }
-      }
-      const liveWork = totalWorkRef.current + (d.active ? d.work * progress : 0);
-      const liveDt = totalDtRef.current + (d.active ? d.dt * progress : 0);
-      draw(ctx, tokens, {
-        weightMass,
-        dropHeight,
-        dropProgress: d.active ? progress : 1,
-        dropping: d.active,
-        spin: spinRef.current,
-        work: liveWork,
-        deltaT: liveDt,
-      }, width, height);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [weightMass, dropHeight, tokens, tickRef, width, height]);
-
-  const drop = () => {
-    if (dropRef.current.active) return;
-    const work = workFromFallingWeight(weightMass, dropHeight, G);
-    const dt = temperatureRise(work, WATER_MASS, C_WATER);
-    dropRef.current = { active: true, start: tickRef.current, work, dt };
-  };
-  const reset = () => {
-    totalWorkRef.current = 0;
-    totalDtRef.current = 0;
-    dropRef.current = { active: false, start: 0, work: 0, dt: 0 };
-  };
-
+function ResetRow({ children }: { children: ReactNode }) {
+  const { props } = useFigureLinkTarget("reset", "scene");
   return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="Joule's paddle-wheel apparatus: a falling weight turns a paddle in insulated water. Dropping the weight raises the water temperature by mgh over m_w c. The work in and heat out tallies rise together and stay equal, fixing the mechanical equivalent of heat at 4.186 joules per calorie."
-      />
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="flex items-center gap-2">
-          <span className="w-32 shrink-0">weight: {weightMass.toFixed(1)} kg</span>
-          <input
-            type="range"
-            min={1}
-            max={10}
-            step={0.5}
-            value={weightMass}
-            onChange={(e) => setWeightMass(parseFloat(e.target.value))}
-            style={{ accentColor: "var(--color-cyan)" }}
-          />
-        </span>
-        <span className="flex items-center gap-2">
-          <span className="w-32 shrink-0">drop: {dropHeight.toFixed(1)} m</span>
-          <input
-            type="range"
-            min={0.5}
-            max={3}
-            step={0.1}
-            value={dropHeight}
-            onChange={(e) => setDropHeight(parseFloat(e.target.value))}
-            style={{ accentColor: "var(--color-cyan)" }}
-          />
-        </span>
-      </div>
-      <div className="mt-2 flex flex-wrap gap-2 font-mono text-xs">
-        <button
-          type="button"
-          onClick={drop}
-          className="cursor-pointer rounded-sm border px-2 py-0.5"
-          style={{ borderColor: "var(--color-amber)", color: "var(--color-amber)" }}
-        >
-          drop weight
-        </button>
-        <button
-          type="button"
-          onClick={reset}
-          className="cursor-pointer rounded-sm border px-2 py-0.5"
-          style={{ borderColor: "var(--color-fg-4)", color: "var(--color-fg-3)" }}
-        >
-          reset
-        </button>
-      </div>
+    <div className="figure-link flex flex-wrap items-center gap-2" {...props}>
+      {children}
     </div>
   );
 }
 
-interface DrawState {
-  weightMass: number;
-  dropHeight: number;
-  dropProgress: number;
-  dropping: boolean;
-  spin: number;
-  work: number;
-  deltaT: number;
-}
+/**
+ * FIG.02b — Joule's paddle wheel (Phil. Trans. 140, 1850). Two weights fall
+ * and turn a paddle in a vessel of water; they are wound up and let fall
+ * again, up to twenty times. The work is counted from the weights, the heat
+ * from the thermometer, which shows nothing finer than 1/200 °F, and their
+ * ratio is the mechanical equivalent of heat as the experiment gives it.
+ */
+export function JoulePaddleScene() {
+  const t = useTranslations("scenes.joulePaddle");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.6,
+    maxHeight: MAX_HEIGHT,
+    minHeight: 280,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const [weightsKg, setWeightsKg] = useState(JOULE_WEIGHTS_KG);
+  const [fallM, setFallM] = useState(JOULE_FALL_M);
+  const [drops, setDrops] = useState<number>(JOULE_1850.drops);
+  const [waterKg, setWaterKg] = useState(JOULE_WATER_KG);
 
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  s: DrawState,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
+  const duration = (drops - 1) * CYCLE_SECONDS + FALL_SECONDS;
+  const runFor = (done: number): PaddleRun => ({ weightsKg, fallM, drops: done, waterKg });
+  const finalRise = paddleRise(runFor(drops));
+  const fullScale = THERMOMETER_SCALES.find((s) => s >= finalRise * 1.05) ?? 2;
 
-  const PAD = 16;
-  const leftW = Math.min(W * 0.5, 340);
+  const scale = tokens.scale;
+  const u = (n: number) => n * scale;
+  const objectScale = Math.min(2.6, Math.max(scale, height / MAX_HEIGHT));
+  const o = (n: number) => n * objectScale;
 
-  drawSectionTitle(ctx, PAD, 14, "JOULE'S PADDLE WHEEL", tokens.textMute);
+  // Layout: the vessel in the middle, a pulley and a weight on each side.
+  const cx = width / 2;
+  const span = Math.min(width * 0.33, o(200));
+  const pulleyY = u(14) + o(10);
+  const pulleyR = o(7);
+  const floorY = height - u(16);
+  const weightW = o(14 + weightsKg * 0.5);
+  const weightH = weightW * 0.8;
+  const trackTop = pulleyY + o(26);
+  const trackLen = floorY - weightH - trackTop;
+  /** Top edge of a weight when it is `position` of the way down (0 top, 1 floor). */
+  const weightYAt = (position: number) => floorY - weightH - (1 - position) * (fallM / MAX_FALL_M) * trackLen;
+  const vesselW = Math.min(width * 0.3, o(120));
+  const vesselH = Math.min((floorY - pulleyY) * 0.5, o(110));
+  const vesselX = cx - vesselW / 2;
+  const vesselY = floorY - vesselH - o(8);
+  const thermoX = cx + vesselW / 2 + o(14);
+  const thermoTop = vesselY - o(24);
+  const thermoBot = vesselY + vesselH - o(10);
+  const markX = cx - span - pulleyR - weightW / 2 - u(8);
 
-  // ── Apparatus geometry ──────────────────────────────────────────────────
-  const barrelW = leftW * 0.42;
-  const barrelH = H * 0.5;
-  const barrelX = PAD + leftW * 0.52;
-  const barrelY = H * 0.32;
+  const timeRef = useRef(0);
+  const hover = useSceneHover(canvasRef, (px, py) => {
+    if (Math.abs(px - thermoX) <= u(9) && py >= thermoTop - u(16) && py <= thermoBot + o(8)) return "reading";
+    if (px >= vesselX && px <= vesselX + vesselW && py >= vesselY && py <= vesselY + vesselH) return "heat";
+    const wy = weightYAt(runAt(timeRef.current, drops).position);
+    for (const side of [-1, 1]) {
+      const wx = cx + side * (span + pulleyR);
+      if (Math.abs(px - wx) <= weightW / 2 + u(6) && py >= wy - u(6) && py <= wy + weightH + u(6)) return "work";
+    }
+    if (Math.abs(px - markX) <= u(10) && py >= weightYAt(0) && py <= floorY) return "fall";
+    return null;
+  });
+  const { activeKey } = hover;
 
-  // Pulley + falling weight to the left of the barrel.
-  const pulleyX = PAD + leftW * 0.16;
-  const pulleyY = barrelY - 6;
-  const fallTop = pulleyY + 14;
-  const fallBottom = barrelY + barrelH * 0.9;
-  const weightY = fallTop + s.dropProgress * (fallBottom - fallTop);
+  const playback = useScenePlayback({
+    elementRef: containerRef,
+    duration,
+    draw: (time) => {
+      timeRef.current = time;
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const ctx = syncCanvas(canvas, width, height);
+      if (!ctx) return;
+      const bounds = { width, height };
+      const { done, position } = runAt(time, drops);
+      const reading = thermometerReading(paddleRise(runFor(done)));
+      const weightY = weightYAt(position);
 
-  // cord from pulley to weight
-  ctx.strokeStyle = tokens.textFaint;
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(pulleyX, pulleyY);
-  ctx.lineTo(pulleyX, weightY);
-  ctx.stroke();
-  // cord from pulley over to barrel axle
-  ctx.beginPath();
-  ctx.moveTo(pulleyX, pulleyY);
-  ctx.lineTo(barrelX + barrelW / 2, barrelY - 8);
-  ctx.stroke();
+      // Floor.
+      ctx.strokeStyle = tokens.axes;
+      ctx.lineWidth = u(1.5);
+      ctx.beginPath();
+      ctx.moveTo(u(6), floorY);
+      ctx.lineTo(width - u(6), floorY);
+      ctx.stroke();
 
-  // pulley
-  ctx.strokeStyle = tokens.textDim;
-  ctx.beginPath();
-  ctx.arc(pulleyX, pulleyY, 6, 0, Math.PI * 2);
-  ctx.stroke();
+      // Strings: pulley to roller, pulley to weight.
+      const rollerY = pulleyY;
+      ctx.strokeStyle = tokens.textLabel;
+      ctx.lineWidth = u(1);
+      for (const side of [-1, 1]) {
+        const px = cx + side * span;
+        ctx.beginPath();
+        ctx.moveTo(cx + side * o(7), rollerY);
+        ctx.lineTo(px, pulleyY - pulleyR);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(px + side * pulleyR, pulleyY);
+        ctx.lineTo(px + side * pulleyR, weightY);
+        ctx.stroke();
+      }
 
-  // weight block
-  const wSize = 16 + s.weightMass * 2.2;
-  ctx.fillStyle = hexToRgba(tokens.cyan, 0.8);
-  ctx.fillRect(pulleyX - wSize / 2, weightY, wSize, wSize * 0.7);
-  ctx.strokeStyle = tokens.cyan;
-  ctx.lineWidth = 1;
-  ctx.strokeRect(pulleyX - wSize / 2, weightY, wSize, wSize * 0.7);
-  ctx.fillStyle = tokens.bg;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(`${s.weightMass.toFixed(0)}kg`, pulleyX, weightY + wSize * 0.35);
-  ctx.textBaseline = "alphabetic";
+      // Pulleys.
+      ctx.strokeStyle = tokens.textDim;
+      ctx.lineWidth = u(1.5);
+      for (const side of [-1, 1]) {
+        ctx.beginPath();
+        ctx.arc(cx + side * span, pulleyY, pulleyR, 0, Math.PI * 2);
+        ctx.stroke();
+      }
 
-  // drop-height marker
-  ctx.strokeStyle = hexToRgba(tokens.textFaint, 0.6);
-  ctx.setLineDash([3, 3]);
-  ctx.beginPath();
-  ctx.moveTo(pulleyX + wSize, fallTop);
-  ctx.lineTo(pulleyX + wSize, fallBottom);
-  ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle = tokens.textMute;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "left";
-  ctx.fillText(`h = ${s.dropHeight.toFixed(1)} m`, pulleyX + wSize + 4, (fallTop + fallBottom) / 2);
+      // Weights.
+      const workFocused = activeKey === "work" || activeKey === "weights";
+      for (const side of [-1, 1]) {
+        const wx = cx + side * (span + pulleyR);
+        ctx.fillStyle = hexToRgba(tokens.cyan, 0.75);
+        ctx.fillRect(wx - weightW / 2, weightY, weightW, weightH);
+        ctx.strokeStyle = tokens.cyan;
+        ctx.lineWidth = u(1);
+        ctx.strokeRect(wx - weightW / 2, weightY, weightW, weightH);
+        if (workFocused) {
+          drawFocusRing(ctx, wx, weightY + weightH / 2, weightW * 0.75 + u(4), tokens.cyan, scale);
+        }
+      }
 
-  // ── Barrel of water with paddle wheel ───────────────────────────────────
-  const warmFrac = Math.max(0, Math.min(1, s.deltaT / 0.02));
-  const waterCol = warmFrac < 0.5
-    ? mix(tokens.blue, tokens.amber, warmFrac / 0.5)
-    : mix(tokens.amber, tokens.red, (warmFrac - 0.5) / 0.5);
-  ctx.fillStyle = hexToRgba(waterCol, 0.34);
-  ctx.fillRect(barrelX, barrelY, barrelW, barrelH);
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(barrelX, barrelY, barrelW, barrelH);
-  ctx.fillStyle = tokens.textMute;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "center";
-  ctx.fillText("insulated water", barrelX + barrelW / 2, barrelY + barrelH - 6);
+      // The height of one descent, beside the weight.
+      const fallFocused = activeKey === "fall";
+      const startBottom = weightYAt(0) + weightH;
+      ctx.strokeStyle = fallFocused ? tokens.cyan : tokens.textLabel;
+      ctx.lineWidth = fallFocused ? u(2) : u(1);
+      ctx.beginPath();
+      ctx.moveTo(markX, startBottom);
+      ctx.lineTo(markX, floorY);
+      ctx.moveTo(markX - u(3), startBottom);
+      ctx.lineTo(markX + u(3), startBottom);
+      ctx.stroke();
 
-  // paddle wheel
-  const padCx = barrelX + barrelW / 2;
-  const padCy = barrelY + barrelH * 0.42;
-  const padR = Math.min(barrelW, barrelH) * 0.28;
-  ctx.save();
-  ctx.translate(padCx, padCy);
-  ctx.rotate(s.spin);
-  ctx.strokeStyle = tokens.textBright;
-  ctx.lineWidth = 2;
-  for (let i = 0; i < 6; i++) {
-    ctx.rotate(Math.PI / 3);
-    ctx.strokeRect(padR * 0.5, -3, padR * 0.5, 6);
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(padR, 0);
-    ctx.stroke();
-  }
-  ctx.restore();
+      // Axis from the roller down into the vessel.
+      const paddleTop = vesselY + vesselH * 0.22;
+      const paddleBot = vesselY + vesselH * 0.86;
+      ctx.strokeStyle = tokens.textDim;
+      ctx.lineWidth = u(2);
+      ctx.beginPath();
+      ctx.moveTo(cx, rollerY);
+      ctx.lineTo(cx, paddleBot);
+      ctx.stroke();
+      ctx.fillStyle = tokens.textDim;
+      ctx.fillRect(cx - o(7), rollerY - o(6), o(14), o(12));
 
-  // thermometer on the right edge of the barrel
-  const thX = barrelX + barrelW + 12;
-  const thTop = barrelY + 6;
-  const thBot = barrelY + barrelH - 6;
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(thX, thTop);
-  ctx.lineTo(thX, thBot);
-  ctx.stroke();
-  // mercury level scaled to ΔT (cap display at ~0.02 K range)
-  const lvl = Math.min(1, s.deltaT / 0.02);
-  ctx.strokeStyle = tokens.red;
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(thX, thBot);
-  ctx.lineTo(thX, thBot - lvl * (thBot - thTop));
-  ctx.stroke();
-  ctx.fillStyle = tokens.red;
-  ctx.beginPath();
-  ctx.arc(thX, thBot + 3, 4, 0, Math.PI * 2);
-  ctx.fill();
+      // Vessel on its stool, water inside.
+      const heatFocused = activeKey === "heat" || activeKey === "water";
+      ctx.fillStyle = tokens.gridHeavy;
+      ctx.fillRect(vesselX + vesselW * 0.1, vesselY + vesselH, vesselW * 0.8, o(8));
+      ctx.fillStyle = hexToRgba(tokens.blue, 0.25);
+      ctx.fillRect(vesselX, vesselY + vesselH * 0.08, vesselW, vesselH * 0.92);
+      ctx.strokeStyle = heatFocused ? tokens.amber : tokens.axes;
+      ctx.lineWidth = heatFocused ? u(2) : u(1.5);
+      ctx.strokeRect(vesselX, vesselY, vesselW, vesselH);
 
-  // ── RIGHT: work-in vs heat-out tallies ──────────────────────────────────
-  const gx0 = PAD + leftW + 16;
-  drawSectionTitle(ctx, gx0, 14, "ENERGY AUDIT", tokens.textMute);
+      // Paddle: four arms seen from the side, turning about the vertical axis.
+      const paddleR = vesselW * 0.4;
+      const angle = done * fallM * 5;
+      ctx.strokeStyle = tokens.textBright;
+      ctx.lineWidth = u(1.25);
+      for (let k = 0; k < 4; k++) {
+        const a = angle + (k * Math.PI) / 2;
+        const reach = paddleR * Math.cos(a);
+        ctx.globalAlpha = 0.45 + 0.45 * Math.max(0, Math.sin(a));
+        ctx.strokeRect(Math.min(cx, cx + reach), paddleTop, Math.abs(reach), paddleBot - paddleTop);
+      }
+      ctx.globalAlpha = 1;
 
-  const heatOut = WATER_MASS * C_WATER * s.deltaT; // = work, by construction
-  ctx.font = FONT_HUD;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "top";
-  let y = 36;
+      // Thermometer: the column rises in steps of 1/200 °F.
+      const readingFocused = activeKey === "reading";
+      const column = Math.min(1, reading / fullScale);
+      ctx.strokeStyle = readingFocused ? tokens.textBright : tokens.textLabel;
+      ctx.lineWidth = u(1);
+      ctx.strokeRect(thermoX - o(2.5), thermoTop, o(5), thermoBot - thermoTop);
+      for (let i = 0; i <= 5; i++) {
+        const y = thermoBot - (i / 5) * (thermoBot - thermoTop);
+        ctx.beginPath();
+        ctx.moveTo(thermoX + o(2.5), y);
+        ctx.lineTo(thermoX + o(6), y);
+        ctx.stroke();
+      }
+      ctx.fillStyle = tokens.red;
+      ctx.fillRect(thermoX - o(1.5), thermoBot - column * (thermoBot - thermoTop), o(3), column * (thermoBot - thermoTop));
+      ctx.beginPath();
+      ctx.arc(thermoX, thermoBot + o(4), o(5), 0, Math.PI * 2);
+      ctx.fill();
+      if (readingFocused) drawFocusRing(ctx, thermoX, thermoBot + o(4), o(5) + u(5), tokens.red, scale);
 
-  const rows: [string, string, string][] = [
-    ["work in  (m g h)", `${s.work.toFixed(1)} J`, tokens.amber],
-    ["heat out (m_w c ΔT)", `${heatOut.toFixed(1)} J`, tokens.red],
-    ["ΔT water", `+${(s.deltaT * 1000).toFixed(2)} mK`, tokens.red],
-    ["= in calories", `${joulesToCalories(s.work).toFixed(2)} cal`, tokens.cyan],
-  ];
-  for (const [label, value, color] of rows) {
-    ctx.fillStyle = tokens.textMute;
-    ctx.fillText(label, gx0, y);
-    ctx.fillStyle = color;
-    ctx.fillText(value, gx0 + 150, y);
-    y += 22;
-  }
+      // Labels after the drawing.
+      drawLabel(ctx, `${Math.round(fullScale * 1000)} mK`, thermoX, thermoTop - u(9), {
+        bounds,
+        color: readingFocused ? tokens.textBright : tokens.textLabel,
+        align: "center",
+        font: tokens.fontHudSmall,
+      });
+      drawLabel(ctx, "h", markX, (startBottom + floorY) / 2, {
+        bounds,
+        color: fallFocused ? tokens.cyan : tokens.textLabel,
+        align: "center",
+        font: tokens.fontHudSmall,
+        plate: tokens.bg,
+        scale,
+      });
+    },
+  });
 
-  // equality bars
-  const barX = gx0;
-  const barW = W - PAD - barX;
-  const wmax = Math.max(1, s.work);
-  y += 8;
-  bar(ctx, barX, y, barW, hexToRgba(tokens.amber, 0.85), 1, "in");
-  bar(ctx, barX, y + 16, barW, hexToRgba(tokens.red, 0.85), heatOut / wmax, "out");
+  const now = runAt(playback.time, drops);
+  const run = runFor(now.done);
+  const work = paddleWork(run);
+  const reading = thermometerReading(paddleRise(run));
+  const calories = heatInCalories(paddleWaterEquivalent(run), reading);
+  const ratio = joulesPerCalorieFromReading(run);
+  const isJouleRun =
+    weightsKg === JOULE_WEIGHTS_KG && fallM === JOULE_FALL_M && drops === JOULE_1850.drops && waterKg === JOULE_WATER_KG;
 
-  y += 44;
-  ctx.fillStyle = tokens.textMute;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillText(
-    `mechanical equivalent: 1 cal = ${JOULES_PER_CALORIE} J`,
-    gx0,
-    y,
+  return (
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} scrub scrubKey="scrub" note={t("speed")} noteKey="speed" />
+          <SceneReadout
+            items={[
+              {
+                label: t("descents"),
+                value: t("count", { done: Math.floor(now.done + 1e-9), total: drops }),
+                guideKey: "descents",
+              },
+              { label: "W", value: `${work.toFixed(0)} J`, color: "var(--color-cyan)", guideKey: "work" },
+              {
+                label: "ΔT",
+                value: `${(reading * 1000).toFixed(1)} mK`,
+                color: "var(--color-red)",
+                guideKey: "reading",
+              },
+              { label: "Q", value: `${calories.toFixed(0)} cal`, guideKey: "heat" },
+              {
+                label: "W/Q",
+                value: ratio === null ? "—" : `${ratio.toFixed(2)} J/cal`,
+                color: "var(--color-mint)",
+                guideKey: "ratio",
+              },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("weights")}
+            guideKey="weights"
+            value={weightsKg}
+            min={5}
+            max={40}
+            step={0.5}
+            onChange={setWeightsKg}
+            display={`${weightsKg.toFixed(1)} kg`}
+          />
+          <SceneSlider
+            label={t("fall")}
+            guideKey="fall"
+            value={fallM}
+            min={0.5}
+            max={MAX_FALL_M}
+            step={0.05}
+            onChange={setFallM}
+            display={`${fallM.toFixed(2)} m`}
+          />
+          <SceneSlider
+            label={t("drops")}
+            guideKey="drops"
+            value={drops}
+            min={1}
+            max={20}
+            step={1}
+            onChange={setDrops}
+            display={String(drops)}
+          />
+          <SceneSlider
+            label={t("water")}
+            guideKey="water"
+            value={waterKg}
+            min={3}
+            max={9}
+            step={0.5}
+            onChange={setWaterKg}
+            display={`${waterKg.toFixed(2)} kg`}
+          />
+          <ResetRow>
+            <Button
+              active={isJouleRun}
+              aria-pressed={isJouleRun}
+              onClick={() => {
+                setWeightsKg(JOULE_WEIGHTS_KG);
+                setFallM(JOULE_FALL_M);
+                setDrops(JOULE_1850.drops);
+                setWaterKg(JOULE_WATER_KG);
+              }}
+            >
+              {t("reset")}
+            </Button>
+          </ResetRow>
+        </SceneControlGroup>
+      </div>
+    </div>
   );
-  ctx.fillStyle = tokens.mint;
-  ctx.fillText("work in = heat out — heat is energy", gx0, y + 16);
-
-  ctx.textBaseline = "alphabetic";
-}
-
-function bar(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  color: string,
-  frac: number,
-  label: string,
-) {
-  ctx.fillStyle = hexToRgba(color, 0.25);
-  ctx.fillRect(x, y, w, 10);
-  ctx.fillStyle = color;
-  ctx.fillRect(x, y, w * Math.max(0, Math.min(1, frac)), 10);
-  ctx.fillStyle = color;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "middle";
-  ctx.fillText(label, x + w + 4, y + 5);
-  ctx.textBaseline = "alphabetic";
-}
-
-function mix(a: string, b: string, t: number): string {
-  const pa = hex(a);
-  const pb = hex(b);
-  if (!pa || !pb) return a;
-  const r = Math.round(pa[0] + (pb[0] - pa[0]) * t);
-  const g = Math.round(pa[1] + (pb[1] - pa[1]) * t);
-  const bl = Math.round(pa[2] + (pb[2] - pa[2]) * t);
-  return `rgb(${r},${g},${bl})`;
-}
-
-function hex(h: string): [number, number, number] | null {
-  if (!h.startsWith("#")) return null;
-  const s = h.replace("#", "");
-  const e = s.length === 3 ? s.split("").map((c) => c + c).join("") : s;
-  if (e.length !== 6) return null;
-  return [
-    parseInt(e.slice(0, 2), 16),
-    parseInt(e.slice(2, 4), 16),
-    parseInt(e.slice(4, 6), 16),
-  ];
 }

@@ -1,0 +1,53 @@
+{
+  "statement": "Joule's 1850 paper gives these means for his experiments on the friction of water: corrected work of the falling weights, 6067.114 foot-pounds; rise in temperature, 0.563209 °F; and apparatus (water, copper vessel and brass paddle) that warmed like 6316 g of water. One foot-pound is 1.35582 J, and a Fahrenheit degree is 5/9 of a kelvin. Find the work in joules, the heat in calories, and the mechanical equivalent of heat that these figures give, in joules per calorie.",
+  "steps": {
+    "approach": {
+      "prompt": "How is the heat in calories found from Joule's figures?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Divide the work in joules by 4.186.",
+          "why": "That assumes the answer. The point of the experiment is to find the number of joules in a calorie from two independent measurements."
+        },
+        {
+          "id": "b",
+          "text": "Multiply the grams of water the apparatus is worth by the rise in kelvin: one calorie warms one gram by one degree."
+        },
+        {
+          "id": "c",
+          "text": "Multiply the mass of the weights by the rise in temperature.",
+          "why": "The weights do the work but do not warm. The heat is counted in the water and the vessel."
+        },
+        {
+          "id": "d",
+          "text": "Multiply the grams of water by the rise in Fahrenheit degrees.",
+          "why": "The calorie is defined with the Celsius degree, which is the same size as the kelvin. A Fahrenheit degree is only 5/9 of that."
+        }
+      ]
+    },
+    "W": {
+      "prompt": "Find the work in joules.",
+      "hint": "Multiply the foot-pounds by 1.35582 J.",
+      "commonMistakes": [
+        "divided by 1.35582 instead of multiplying"
+      ]
+    },
+    "Q": {
+      "prompt": "Find the heat in calories.",
+      "hint": "Q = 6316 g × ΔT in kelvin, and ΔT in kelvin is 5/9 of 0.563209.",
+      "commonMistakes": [
+        "used the rise in Fahrenheit degrees and got 3557 cal",
+        "multiplied by 9/5 instead of 5/9"
+      ]
+    },
+    "J": {
+      "prompt": "Find the mechanical equivalent of heat, in J/cal.",
+      "hint": "J = W / Q.",
+      "commonMistakes": [
+        "inverted the ratio and got 0.24 cal/J"
+      ]
+    }
+  },
+  "finalAnswerProse": "Joule's figures give 8226 J of work for 1976 cal of heat: 4.16 J per calorie, 0.6 % below the modern 4.186.",
+  "walkthrough": "The work is W = 6067.114 × 1.35582 J = 8226 J.\n\nThe rise is 0.563209 °F × 5/9 = 0.31289 K. The apparatus warms like 6316 g of water, and one calorie warms one gram by one kelvin, so Q = 6316 × 0.31289 = 1976 cal.\n\nThe mechanical equivalent is J = W / Q = 8226 / 1976 = 4.162 J/cal.\n\nThe modern value for the 15 °C calorie is 4.186 J, so Joule was 0.6 % low, with a thermometer read by eye in a cellar. In his own units the same figures give 773.64 foot-pounds for a pound of water and 1 °F, which he reduced to 772.692 after correcting the weighings to vacuum."
+}

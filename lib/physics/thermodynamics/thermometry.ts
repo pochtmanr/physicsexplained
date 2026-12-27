@@ -5,15 +5,15 @@
  *
  * 1. Scale conversions. Three thermometric scales coexist: Celsius (1742,
  *    centigrade between the freezing and boiling points of water), Fahrenheit
- *    (1714, 32 °F freezing / 212 °F boiling), and the Kelvin absolute scale
- *    (1848), whose zero is the unattainable floor of thermal motion. The
- *    affine relations are
+ *    (published 1724; 32 °F freezing, 212 °F boiling fixed in 1777), and the
+ *    kelvin absolute scale (Thomson and Joule, 1854; Thomson's 1848 scale was
+ *    a different one). The affine relations are
  *
  *      °F = (9/5) °C + 32          K = °C + 273.15
  *
- *    Kelvin is the only scale a physicist writes without apology because it
- *    is a true ratio scale: 200 K really is twice as hot — twice the mean
- *    thermal energy — as 100 K, a statement that is meaningless in °C or °F.
+ *    Kelvin is the only one of the three that is a true ratio scale: an ideal
+ *    gas at 200 K has twice the pressure, at fixed volume, that it has at
+ *    100 K, a statement that is meaningless in °C or °F.
  *
  * 2. Thermal equilibrium. The operational *definition* of temperature is the
  *    quantity that equalises when two bodies touch. Two blocks brought into

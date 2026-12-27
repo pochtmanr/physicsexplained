@@ -1,0 +1,47 @@
+{
+  "statement": "An electric kettle holds 1.5 kg of water at 20 °C. Its element supplies 2000 W, and all of that goes into the water. Take c = 4186 J/(kg·K). Find the heat needed to bring the water to 100 °C, then the time it takes.",
+  "steps": {
+    "approach": {
+      "prompt": "Which temperature belongs in Q = mcΔT?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The final temperature, 100 °C.",
+          "why": "That would give the heat for warming the water from 0 °C. The water starts at 20 °C, and the heat depends only on how far the temperature moves."
+        },
+        {
+          "id": "b",
+          "text": "The change in temperature, 100 − 20 = 80 K."
+        },
+        {
+          "id": "c",
+          "text": "The change in kelvin, 80 + 273 = 353 K.",
+          "why": "A temperature needs 273.15 added to become kelvin; a temperature difference does not. A change of 80 °C is a change of 80 K."
+        },
+        {
+          "id": "d",
+          "text": "The average temperature, 60 °C.",
+          "why": "The average says where the water is on the way, not how far it has to go. Heat is proportional to the rise, 80 K."
+        }
+      ]
+    },
+    "Q": {
+      "prompt": "Find the heat the water must take in, in kilojoules.",
+      "hint": "Q = m c ΔT = 1.5 kg × 4186 J/(kg·K) × 80 K. Divide by 1000 for kilojoules.",
+      "commonMistakes": [
+        "used 100 instead of the 80 K rise",
+        "left the answer in joules"
+      ]
+    },
+    "t": {
+      "prompt": "Find the time the 2000 W element needs, in seconds.",
+      "hint": "Power is energy per second, so t = Q / P, with Q in joules.",
+      "commonMistakes": [
+        "divided kilojoules by watts without converting",
+        "multiplied by the power instead of dividing"
+      ]
+    }
+  },
+  "finalAnswerProse": "Q ≈ 502 kJ, and the kettle needs about 251 s, a little over four minutes.",
+  "walkthrough": "The heat that warms a mass m by ΔT is Q = mcΔT. Only the rise counts: ΔT = 100 − 20 = 80 K, the same number in kelvin and in degrees Celsius.\n\nQ = 1.5 × 4186 × 80 = 502 320 J ≈ 502 kJ.\n\nThe element delivers 2000 J each second, so t = 502 320 / 2000 ≈ 251 s.\n\nA real kettle takes a little longer, because the kettle itself warms up and some heat escapes. Note what happens next: once the water is at 100 °C the element keeps supplying heat and the temperature stops rising. That heat goes into boiling, which Q = mcΔT does not describe."
+}

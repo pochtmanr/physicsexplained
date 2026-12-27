@@ -9,12 +9,6 @@ import {
   temperatureAtHeat,
   energyToMelt,
   energyToVaporise,
-  vaporizationPressure,
-  sublimationPressure,
-  meltingTemperature,
-  classifyPhase,
-  WATER,
-  CO2,
 } from "@/lib/physics/thermodynamics/phase-change";
 
 describe("heating curve", () => {
@@ -82,58 +76,5 @@ describe("latent bookkeeping", () => {
   });
   it("vaporisation costs far more than fusion", () => {
     expect(energyToVaporise(1)).toBeGreaterThan(6 * energyToMelt(1));
-  });
-});
-
-describe("P–T phase diagram", () => {
-  it("vaporisation curve passes through triple and critical points", () => {
-    expect(vaporizationPressure(WATER, WATER.triplePoint.tempK)).toBeCloseTo(
-      WATER.triplePoint.pressurePa,
-      0,
-    );
-    expect(vaporizationPressure(WATER, WATER.criticalPoint.tempK)).toBeCloseTo(
-      WATER.criticalPoint.pressurePa,
-      -3, // within ~1 kPa of 22 MPa
-    );
-  });
-
-  it("vapour pressure rises with temperature", () => {
-    const lo = vaporizationPressure(WATER, 300);
-    const hi = vaporizationPressure(WATER, 400);
-    expect(hi).toBeGreaterThan(lo);
-  });
-
-  it("sublimation curve meets the vaporisation curve at the triple point", () => {
-    expect(sublimationPressure(WATER, WATER.triplePoint.tempK)).toBeCloseTo(
-      WATER.triplePoint.pressurePa,
-      0,
-    );
-  });
-
-  it("water's melting line slopes negative; CO₂'s positive", () => {
-    // higher pressure ⟹ lower melting T for water, higher for CO₂
-    const Pt = WATER.triplePoint.pressurePa;
-    expect(meltingTemperature(WATER, Pt * 1000)).toBeLessThan(
-      WATER.triplePoint.tempK,
-    );
-    const PtC = CO2.triplePoint.pressurePa;
-    expect(meltingTemperature(CO2, PtC * 5)).toBeGreaterThan(
-      CO2.triplePoint.tempK,
-    );
-  });
-
-  it("classifies the obvious regions", () => {
-    // very low T, modest P → solid
-    expect(classifyPhase(WATER, { tempK: 200, pressurePa: 1e5 })).toBe("solid");
-    // room T, vacuum → vapor
-    expect(classifyPhase(WATER, { tempK: 300, pressurePa: 100 })).toBe("vapor");
-    // room T, 1 atm → liquid
-    expect(classifyPhase(WATER, { tempK: 298, pressurePa: 101_325 })).toBe(
-      "liquid",
-    );
-    // above critical in both T and P → supercritical
-    expect(
-      classifyPhase(WATER, { tempK: 700, pressurePa: 25e6 }),
-    ).toBe("supercritical");
   });
 });

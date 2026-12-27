@@ -1,0 +1,17 @@
+{
+  "name": "Thermal Resistance in Series",
+  "whatItSolves": "Treats each layer that heat must cross as a resistance, R = d/(kA), and adds the resistances of layers crossed one after another. The power is the overall temperature difference divided by the total, and each layer's temperature drop is the power times its own resistance.",
+  "whenToUse": "A wall of several materials, a window with the still air on its two faces, double glazing, a pipe with lagging, clothing in layers. It finds the heat loss, the temperature at every interface, and which layer is doing the insulating.",
+  "whenNotTo": "Layers side by side, such as a window set in a wall: those are in parallel and their conductances 1/R add instead. Before a steady state is reached. When radiation or moving air crosses a gap, unless that transfer is itself written as a resistance.",
+  "commonMistakes": "Adding conductivities or thicknesses instead of resistances. Forgetting the surface air layers, which for a single pane are over 97 % of the total. Mixing a resistance for one square metre (m²·K/W) with one for the whole area (K/W). Treating the thickest layer as the most resistant: 4 mm of glass resists less than a millimetre of still air.",
+  "validity": "Exact for steady one-dimensional conduction, because the same power crosses every layer. Surface air layers are described by standard resistances, about 0.13 m²·K/W inside and 0.04 m²·K/W outside for a building wall; these lump together convection and radiation and vary with wind.",
+  "symbols": {
+    "R": "Thermal resistance of one layer: the temperature difference across it per watt flowing through.",
+    "d": "Thickness of the layer.",
+    "k": "Thermal conductivity of the layer's material.",
+    "A": "Area the heat crosses.",
+    "R_total": "Sum of the resistances of all the layers in series.",
+    "P": "Power flowing through the layers; the same through each one.",
+    "dT": "Temperature difference across the whole stack, hot side minus cold side."
+  }
+}

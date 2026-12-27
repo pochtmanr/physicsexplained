@@ -1,9 +1,10 @@
 /**
  * FIG.03 HEAT CAPACITY AND CALORIMETRY — pure-TS helpers.
  *
- * Joseph Black, Glasgow, 1760s: a pound of water and a pound of mercury given
- * equal heat end up at very different temperatures — the mercury some thirty
- * times hotter. Different substances have different *capacities* for heat.
+ * Joseph Black, Glasgow, 1760: arguing from Fahrenheit's mixing experiment in
+ * Boerhaave's textbook (equal volumes, water at 100 and mercury at 150 settle
+ * at 120, not 125), he concluded that different substances have different
+ * *capacities* for heat. Per gram, mercury's is one thirtieth of water's.
  *
  * - Specific heat capacity c [J/(g·K)] — the heat to raise one gram by one
  *   kelvin. Water's 4.186 is anomalously large (hydrogen bonding); lead's is

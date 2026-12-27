@@ -1,9 +1,102 @@
-// Thermodynamics § 04 · phase-changes-and-latent-heat — structure only: equations.
-// Wording lives in messages/<locale>/equations/<slug>.json.
+// Thermodynamics · phase-changes-and-latent-heat (FIG.05) — structure only: figure guides, equations, problems.
+// Wording lives in messages/<locale>/scenes.json, messages/<locale>/equations/<slug>.json
+// and messages/<locale>/problems/thermodynamics/phase-changes-and-latent-heat/<id>.json. Standards: docs/thermodynamics/charter.md.
 import type { Equation, Problem } from "../types";
 import type { FigureGuide } from "../figure-guides";
 
 const TOPIC = "phase-changes-and-latent-heat";
+const SOLVERS = `lib/problems/thermodynamics/${TOPIC}`;
+
+const P_EASY = "phase-changes-and-latent-heat-easy-ice-in-a-glass";
+const P_MEDIUM = "phase-changes-and-latent-heat-medium-ice-to-steam";
+const P_HARD = "phase-changes-and-latent-heat-hard-blacks-two-glasses";
+const P_CHALLENGE = "phase-changes-and-latent-heat-challenge-seeding-supercooled-water";
+const P_EXAM = "phase-changes-and-latent-heat-exam-steam-into-cold-water";
+
+export const guides: Readonly<Record<string, FigureGuide>> = {
+  BlackTwoGlobesScene: {
+    namespace: "blackTwoGlobes",
+    prose: { before: 2, after: 1 },
+    readouts: [
+      { key: "time" },
+      { key: "water", color: "var(--color-amber)" },
+      { key: "ice", color: "var(--color-cyan)" },
+      { key: "iceLeft" },
+      { key: "heat" },
+      { key: "record" },
+    ],
+    controls: [{ key: "room" }, { key: "scrub" }],
+    formulas: [
+      { key: "newton", tex: "T(t) = T_{\\text{room}} + (T_0 - T_{\\text{room}})\\,e^{-kt}" },
+      { key: "black", tex: "21 \\times 7 - 8 = 139\\ ^\\circ\\text{F}" },
+      { key: "latent", tex: "Q = m\\,L_f" },
+    ],
+    trySteps: 3,
+    terms: ["latent-heat", "latent-heat-of-fusion", "temperature", "heat"],
+    physicists: ["joseph-black"],
+    equations: ["latent-heat-fusion", "newtons-law-of-cooling"],
+    problems: [P_HARD],
+  },
+  HeatingCurveScene: {
+    namespace: "heatingCurve",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "heat" },
+      { key: "temperature", color: "var(--color-amber)" },
+      { key: "state" },
+      { key: "time" },
+      { key: "fusion", color: "var(--color-cyan)" },
+      { key: "vaporisation", color: "var(--color-cyan)" },
+    ],
+    controls: [{ key: "mass" }, { key: "power" }, { key: "scrub" }],
+    formulas: [
+      { key: "sensible", tex: "Q = m\\,c\\,\\Delta T" },
+      { key: "latent", tex: "Q = m\\,L" },
+      { key: "clock", tex: "t = \\dfrac{Q}{P}" },
+    ],
+    trySteps: 3,
+    terms: ["latent-heat", "latent-heat-of-fusion", "latent-heat-of-vaporisation", "specific-heat-capacity", "phase"],
+    physicists: ["joseph-black"],
+    equations: ["heating-curve-total-heat", "latent-heat-fusion", "latent-heat-vaporisation", "specific-heat-equation"],
+    problems: [P_EASY, P_MEDIUM, P_EXAM],
+  },
+  PhaseDiagramScene: {
+    namespace: "phaseDiagram",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "phase" },
+      { key: "melts", color: "var(--color-cyan)" },
+      { key: "boils", color: "var(--color-amber)" },
+      { key: "slope" },
+      { key: "triple" },
+      { key: "critical" },
+    ],
+    controls: [{ key: "temperature" }, { key: "pressure" }, { key: "substance" }, { key: "view" }],
+    formulas: [{ key: "slope", tex: "\\dfrac{dP}{dT} = \\dfrac{L}{T\\,\\Delta V}" }],
+    trySteps: 3,
+    terms: ["phase-diagram", "phase", "phase-transition", "triple-point", "critical-point", "vapour-pressure"],
+    physicists: ["benoit-clapeyron"],
+    equations: ["clausius-clapeyron-relation"],
+    problems: [],
+  },
+  SupercoolingScene: {
+    namespace: "supercooling",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "temperature", color: "var(--color-amber)" },
+      { key: "frozen", color: "var(--color-cyan)" },
+      { key: "released" },
+      { key: "remaining" },
+    ],
+    controls: [{ key: "start" }, { key: "scrub" }],
+    formulas: [{ key: "fraction", tex: "f\\,m\\,L_f = m\\,c\\,\\Delta T \\;\\Longrightarrow\\; f = \\dfrac{c\\,\\Delta T}{L_f}" }],
+    trySteps: 3,
+    terms: ["supercooling", "latent-heat-of-fusion", "phase-transition"],
+    physicists: ["daniel-fahrenheit", "joseph-black"],
+    equations: ["frozen-fraction-of-supercooled-water", "latent-heat-fusion"],
+    problems: [P_CHALLENGE],
+  },
+};
 
 export const equations: readonly Equation[] = [
   {
@@ -55,8 +148,178 @@ export const equations: readonly Equation[] = [
     relatedEquations: ["latent-heat-fusion", "latent-heat-vaporisation", "latent-heat-from-entropy-change", "boiling-point-at-pressure"],
     terms: ["phase-transition", "latent-heat"],
   },
+  {
+    slug: "heating-curve-total-heat",
+    latex: "Q = m\\left[c_{\\text{ice}}\\,\\Delta T_{\\text{ice}} + L_f + c_{\\text{water}}\\,\\Delta T_{\\text{water}} + L_v + c_{\\text{steam}}\\,\\Delta T_{\\text{steam}}\\right]",
+    relatedTopicSlugs: [TOPIC],
+    kind: "derived",
+    symbols: [
+      { key: "Q", tex: "Q", unit: "J" },
+      { key: "m", tex: "m", unit: "kg" },
+      { key: "c_ice", tex: "c_{\\text{ice}}", unit: "J/(kg·K)", value: "2090" },
+      { key: "c_water", tex: "c_{\\text{water}}", unit: "J/(kg·K)", value: "4186" },
+      { key: "c_steam", tex: "c_{\\text{steam}}", unit: "J/(kg·K)", value: "2010" },
+      { key: "L_f", tex: "L_f", unit: "J/kg", value: "3.34 \\times 10^{5}" },
+      { key: "L_v", tex: "L_v", unit: "J/kg", value: "2.26 \\times 10^{6}" },
+      { key: "DT", tex: "\\Delta T", unit: "K" },
+    ],
+    forms: [{ solvesFor: "m", tex: "m = \\frac{Q}{c_{\\text{ice}}\\,\\Delta T_{\\text{ice}} + L_f + c_{\\text{water}}\\,\\Delta T_{\\text{water}} + L_v + c_{\\text{steam}}\\,\\Delta T_{\\text{steam}}}" }],
+    relatedEquations: ["latent-heat-fusion", "latent-heat-vaporisation", "specific-heat-equation", "calorimetry-heat-balance"],
+    terms: ["latent-heat", "specific-heat-capacity", "phase-transition"],
+  },
+  {
+    slug: "frozen-fraction-of-supercooled-water",
+    latex: "f = \\frac{c\\,\\Delta T}{L_f}",
+    relatedTopicSlugs: [TOPIC],
+    kind: "derived",
+    symbols: [
+      { key: "f", tex: "f", unit: "1" },
+      { key: "c", tex: "c", unit: "J/(kg·K)", value: "4186" },
+      { key: "DT", tex: "\\Delta T", unit: "K" },
+      { key: "L_f", tex: "L_f", unit: "J/kg", value: "3.34 \\times 10^{5}" },
+    ],
+    forms: [{ solvesFor: "DT", tex: "\\Delta T = \\frac{f\\,L_f}{c}" }],
+    relatedEquations: ["latent-heat-fusion", "specific-heat-equation"],
+    terms: ["supercooling", "latent-heat-of-fusion", "specific-heat-capacity"],
+  },
 ];
 
-export const problems: readonly Problem[] = [];
-
-export const guides: Readonly<Record<string, FigureGuide>> = {};
+export const problems: readonly Problem[] = [
+  {
+    id: P_EASY,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["heat-capacity-and-calorimetry"],
+    difficulty: "easy",
+    equationSlugs: ["latent-heat-fusion", "specific-heat-equation"],
+    inputs: {
+      m_ice: { value: 0.02, units: "kg" },
+      L_f: { value: 334, units: "kJ/kg" },
+      m_w: { value: 0.25, units: "kg" },
+      c: { value: 4.186, units: "kJ/(kg·K)" },
+    },
+    steps: [
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "b" } },
+      { id: "Q", varName: "Q", canonicalExpr: "m_ice * L_f", units: "kJ",
+        inputDomain: { m_ice: [0.005, 0.1], L_f: [300, 350] }, toleranceRel: 1e-6 },
+      { id: "dT", varName: "ΔT", canonicalExpr: "m_ice * L_f / (m_w * c)", units: "K",
+        inputDomain: { m_ice: [0.005, 0.1], L_f: [300, 350], m_w: [0.1, 1], c: [4, 4.3] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "dT",
+    solverPath: `${SOLVERS}/${P_EASY}.ts`,
+  },
+  {
+    id: P_MEDIUM,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["heat-capacity-and-calorimetry"],
+    difficulty: "medium",
+    equationSlugs: ["heating-curve-total-heat", "latent-heat-fusion", "latent-heat-vaporisation"],
+    inputs: {
+      m: { value: 0.5, units: "kg" },
+      c_ice: { value: 2.09, units: "kJ/(kg·K)" },
+      c_w: { value: 4.186, units: "kJ/(kg·K)" },
+      L_f: { value: 334, units: "kJ/kg" },
+      L_v: { value: 2260, units: "kJ/kg" },
+      dT_ice: { value: 20, units: "K" },
+      dT_w: { value: 100, units: "K" },
+      P: { value: 2, units: "kW" },
+    },
+    steps: [
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "d" } },
+      { id: "Q_warm", varName: "Q_warm", canonicalExpr: "m * (c_ice * dT_ice + c_w * dT_w)", units: "kJ",
+        inputDomain: { m: [0.1, 2], c_ice: [2, 2.2], dT_ice: [5, 40], c_w: [4, 4.3], dT_w: [90, 100] }, toleranceRel: 1e-6 },
+      { id: "Q_latent", varName: "Q_latent", canonicalExpr: "m * (L_f + L_v)", units: "kJ",
+        inputDomain: { m: [0.1, 2], L_f: [300, 350], L_v: [2200, 2300] }, toleranceRel: 1e-6 },
+      { id: "Q_total", varName: "Q", canonicalExpr: "m * (c_ice * dT_ice + L_f + c_w * dT_w + L_v)", units: "kJ",
+        inputDomain: { m: [0.1, 2], c_ice: [2, 2.2], dT_ice: [5, 40], c_w: [4, 4.3], dT_w: [90, 100], L_f: [300, 350], L_v: [2200, 2300] },
+        toleranceRel: 1e-6, answer: { kind: "numeric", sigFigs: 4 } },
+      { id: "t", varName: "t", canonicalExpr: "m * (c_ice * dT_ice + L_f + c_w * dT_w + L_v) / P / 60", units: "min",
+        inputDomain: { m: [0.1, 2], c_ice: [2, 2.2], dT_ice: [5, 40], c_w: [4, 4.3], dT_w: [90, 100], L_f: [300, 350], L_v: [2200, 2300], P: [0.5, 3] },
+        toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "t",
+    solverPath: `${SOLVERS}/${P_MEDIUM}.ts`,
+  },
+  {
+    id: P_HARD,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: [],
+    difficulty: "hard",
+    equationSlugs: ["latent-heat-fusion", "specific-heat-equation"],
+    inputs: {
+      n: { value: 21, units: "" },
+      rise: { value: 7, units: "°F" },
+      shown: { value: 8, units: "°F" },
+      c: { value: 4.186, units: "kJ/(kg·K)" },
+      L_true: { value: 334, units: "kJ/kg" },
+    },
+    steps: [
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "a" } },
+      { id: "degrees", varName: "N", canonicalExpr: "n * rise - shown", units: "°F",
+        inputDomain: { n: [10, 30], rise: [4, 10], shown: [4, 10] }, toleranceRel: 1e-6 },
+      { id: "L", varName: "L_f", canonicalExpr: "(n * rise - shown) * 5 / 9 * c", units: "kJ/kg",
+        inputDomain: { n: [10, 30], rise: [4, 10], shown: [4, 10], c: [4, 4.3] }, toleranceRel: 1e-6 },
+      { id: "error", varName: "shortfall", canonicalExpr: "(1 - (n * rise - shown) * 5 / 9 * c / L_true) * 100", units: "%",
+        inputDomain: { n: [20, 22], rise: [6.5, 7.5], shown: [7, 9], c: [4.1, 4.2], L_true: [330, 340] },
+        toleranceRel: 1e-6, answer: { kind: "numeric", sigFigs: 2 } },
+    ],
+    finalAnswerStepId: "L",
+    solverPath: `${SOLVERS}/${P_HARD}.ts`,
+  },
+  {
+    id: P_CHALLENGE,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: [],
+    difficulty: "challenge",
+    equationSlugs: ["frozen-fraction-of-supercooled-water", "latent-heat-fusion"],
+    inputs: {
+      m: { value: 0.3, units: "kg" },
+      dT: { value: 12, units: "K" },
+      c: { value: 4.186, units: "kJ/(kg·K)" },
+      L_f: { value: 334, units: "kJ/kg" },
+    },
+    steps: [
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "c" } },
+      { id: "f_formula", varName: "f", canonicalExpr: "c * dT / L_f", units: "",
+        inputDomain: { c: [4, 4.3], dT: [1, 30], L_f: [300, 350] }, toleranceRel: 1e-6, answer: { kind: "formula" } },
+      { id: "f", varName: "f", canonicalExpr: "c * dT / L_f", units: "",
+        inputDomain: { c: [4, 4.3], dT: [1, 30], L_f: [300, 350] }, toleranceRel: 1e-6 },
+      { id: "m_ice", varName: "m_ice", canonicalExpr: "m * c * dT / L_f * 1000", units: "g",
+        inputDomain: { m: [0.05, 2], c: [4, 4.3], dT: [1, 30], L_f: [300, 350] }, toleranceRel: 1e-6 },
+      { id: "Q_rest", varName: "Q_rest", canonicalExpr: "m * (L_f - c * dT)", units: "kJ",
+        inputDomain: { m: [0.05, 2], c: [4, 4.3], dT: [1, 30], L_f: [300, 350] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "Q_rest",
+    solverPath: `${SOLVERS}/${P_CHALLENGE}.ts`,
+  },
+  {
+    id: P_EXAM,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["heat-capacity-and-calorimetry"],
+    difficulty: "exam",
+    equationSlugs: ["latent-heat-vaporisation", "calorimetry-heat-balance"],
+    inputs: {
+      m_s: { value: 0.01, units: "kg" },
+      m_w: { value: 0.2, units: "kg" },
+      T_w: { value: 20, units: "°C" },
+      T_s: { value: 100, units: "°C" },
+      c: { value: 4.186, units: "kJ/(kg·K)" },
+      L_v: { value: 2260, units: "kJ/kg" },
+    },
+    steps: [
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "d" } },
+      { id: "Q_cond", varName: "Q_cond", canonicalExpr: "m_s * L_v", units: "kJ",
+        inputDomain: { m_s: [0.002, 0.03], L_v: [2200, 2300] }, toleranceRel: 1e-6 },
+      { id: "T", varName: "T", canonicalExpr: "(m_s * L_v + m_s * c * T_s + m_w * c * T_w) / ((m_s + m_w) * c)", units: "°C",
+        inputDomain: { m_s: [0.002, 0.02], L_v: [2200, 2300], c: [4, 4.3], T_s: [99, 101], m_w: [0.15, 0.5], T_w: [5, 30] }, toleranceRel: 1e-6 },
+      { id: "T_water_only", varName: "T′", canonicalExpr: "(m_s * T_s + m_w * T_w) / (m_s + m_w)", units: "°C",
+        inputDomain: { m_s: [0.002, 0.02], T_s: [99, 101], m_w: [0.15, 0.5], T_w: [5, 30] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "T",
+    solverPath: `${SOLVERS}/${P_EXAM}.ts`,
+  },
+];

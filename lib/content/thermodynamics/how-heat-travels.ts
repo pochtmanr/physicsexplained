@@ -1,10 +1,379 @@
-// Thermodynamics · how-heat-travels — structure only: equations, problems, figure guides.
-// Wording lives in messages/<locale>/equations/<slug>.json.
+// Thermodynamics · how-heat-travels (FIG.04) — structure only: figure guides, equations, problems.
+// Wording lives in messages/<locale>/scenes.json, messages/<locale>/equations/<slug>.json
+// and messages/<locale>/problems/thermodynamics/how-heat-travels/<id>.json. Standards: docs/thermodynamics/charter.md.
 import type { Equation, Problem } from "../types";
 import type { FigureGuide } from "../figure-guides";
 
-export const equations: readonly Equation[] = [];
+const TOPIC = "how-heat-travels";
+const SOLVERS = `lib/problems/thermodynamics/${TOPIC}`;
 
-export const problems: readonly Problem[] = [];
+const P_EASY = "how-heat-travels-easy-brick-wall-heat-loss";
+const P_MEDIUM = "how-heat-travels-medium-single-pane-and-its-air-layers";
+const P_HARD = "how-heat-travels-hard-hand-on-steel-and-on-wood";
+const P_CHALLENGE = "how-heat-travels-challenge-radiation-from-a-hot-cup";
+const P_EXAM = "how-heat-travels-exam-cooling-tea-by-newtons-law";
 
-export const guides: Readonly<Record<string, FigureGuide>> = {};
+const SIGMA = "5.670374419 \\times 10^{-8}";
+
+export const guides: Readonly<Record<string, FigureGuide>> = {
+  HeatConductionBarScene: {
+    namespace: "heatConductionBar",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "flux", color: "var(--color-amber)" },
+      { key: "resistance" },
+      { key: "innerSurface", color: "var(--color-magenta)" },
+      { key: "slabShare" },
+    ],
+    controls: [{ key: "material" }, { key: "thickness" }, { key: "outside" }, { key: "airLayers" }],
+    formulas: [
+      { key: "fourier", tex: "q = -k\\,\\dfrac{dT}{dx}" },
+      { key: "series", tex: "q = \\dfrac{T_{\\text{in}} - T_{\\text{out}}}{R_{\\text{in}} + \\dfrac{d}{k} + R_{\\text{out}}}" },
+      { key: "drop", tex: "\\Delta T_i = q\\,R_i" },
+    ],
+    trySteps: 3,
+    terms: ["thermal-conduction", "heat", "gradient", "temperature"],
+    physicists: ["joseph-fourier"],
+    equations: ["fouriers-law", "heat-conduction-slab", "thermal-resistance-series"],
+    problems: [P_EASY, P_MEDIUM],
+  },
+  HeatTransferRateScene: {
+    namespace: "heatTransferRate",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "contact", color: "var(--color-magenta)" },
+      { key: "flux", color: "var(--color-amber)" },
+      { key: "energy" },
+      { key: "effusivity", color: "var(--color-cyan)" },
+    ],
+    controls: [{ key: "material" }, { key: "objectTemp" }, { key: "scrub" }],
+    formulas: [
+      { key: "contact", tex: "T_c = \\dfrac{e_1 T_1 + e_2 T_2}{e_1 + e_2}" },
+      { key: "effusivity", tex: "e = \\sqrt{k\\rho c}" },
+      { key: "flux", tex: "q = \\dfrac{e_1 e_2}{e_1 + e_2}\\,\\dfrac{T_1 - T_2}{\\sqrt{\\pi t}}" },
+    ],
+    trySteps: 3,
+    terms: ["thermal-conduction", "temperature", "specific-heat-capacity", "thermal-equilibrium"],
+    physicists: ["joseph-fourier"],
+    equations: ["contact-temperature", "fouriers-law"],
+    problems: [P_HARD],
+  },
+  ConvectionCellScene: {
+    namespace: "convectionCell",
+    prose: { before: 1, after: 1 },
+    readouts: [{ key: "rayleigh" }, { key: "ratio" }, { key: "onset" }, { key: "state", color: "var(--color-cyan)" }],
+    controls: [{ key: "deltaT" }, { key: "depth" }, { key: "gravity" }, { key: "schematic" }],
+    formulas: [
+      { key: "rayleigh", tex: "\\mathrm{Ra} = \\dfrac{g\\,\\beta\\,\\Delta T\\,d^{3}}{\\nu\\,\\alpha}" },
+      { key: "threshold", tex: "\\mathrm{Ra} > \\mathrm{Ra}_c \\approx 1708" },
+    ],
+    trySteps: 3,
+    terms: ["convection", "buoyancy", "viscosity", "thermal-conduction", "thermal-expansion"],
+    physicists: ["john-william-strutt-rayleigh", "count-rumford"],
+    equations: [],
+    problems: [],
+  },
+  CoolingCupScene: {
+    namespace: "coolingCup",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "tea", color: "var(--color-amber)" },
+      { key: "newton", color: "var(--color-cyan)" },
+      { key: "conduction", color: "var(--color-mint)" },
+      { key: "convection", color: "var(--color-blue)" },
+      { key: "radiation", color: "var(--color-magenta)" },
+    ],
+    controls: [
+      { key: "start" },
+      { key: "room" },
+      { key: "emissivity" },
+      { key: "airSpeed" },
+      { key: "scrub" },
+      { key: "speed" },
+    ],
+    formulas: [
+      { key: "balance", tex: "mc\\,\\dfrac{dT}{dt} = -\\left(P_{\\text{cond}} + P_{\\text{conv}} + P_{\\text{rad}}\\right)" },
+      { key: "radiation", tex: "P_{\\text{rad}} = \\varepsilon\\sigma A\\left(T^4 - T_0^4\\right)" },
+      { key: "newton", tex: "T(t) = T_0 + (T_i - T_0)\\,e^{-t/\\tau}" },
+    ],
+    trySteps: 3,
+    terms: ["thermal-radiation", "convection", "thermal-conduction", "thermal-equilibrium", "black-body"],
+    physicists: ["isaac-newton", "ludwig-boltzmann", "pierre-louis-dulong", "alexis-petit"],
+    equations: ["net-radiative-power", "newtons-law-of-cooling", "cooling-time-constant", "heat-conduction-slab"],
+    problems: [P_CHALLENGE, P_EXAM],
+  },
+};
+
+export const equations: readonly Equation[] = [
+  {
+    slug: "fouriers-law",
+    latex: "q = -k\\,\\frac{dT}{dx}",
+    relatedTopicSlugs: [TOPIC],
+    kind: "law",
+    symbols: [
+      { key: "q", tex: "q", unit: "W/m²" },
+      { key: "k", tex: "k", unit: "W/(m·K)" },
+      { key: "dTdx", tex: "\\dfrac{dT}{dx}", unit: "K/m" },
+    ],
+    forms: [
+      { solvesFor: "k", tex: "k = -\\frac{q}{dT/dx}" },
+      { solvesFor: "dTdx", tex: "\\frac{dT}{dx} = -\\frac{q}{k}" },
+    ],
+    relatedEquations: ["heat-conduction-slab", "thermal-resistance-series", "contact-temperature"],
+    terms: ["thermal-conduction", "gradient", "heat"],
+  },
+  {
+    slug: "heat-conduction-slab",
+    latex: "P = \\frac{kA\\,\\Delta T}{d}",
+    relatedTopicSlugs: [TOPIC],
+    kind: "derived",
+    symbols: [
+      { key: "P", tex: "P", unit: "W" },
+      { key: "k", tex: "k", unit: "W/(m·K)" },
+      { key: "A", tex: "A", unit: "m²" },
+      { key: "dT", tex: "\\Delta T", unit: "K" },
+      { key: "d", tex: "d", unit: "m" },
+    ],
+    forms: [
+      { solvesFor: "dT", tex: "\\Delta T = \\frac{P\\,d}{kA}" },
+      { solvesFor: "d", tex: "d = \\frac{kA\\,\\Delta T}{P}" },
+      { solvesFor: "k", tex: "k = \\frac{P\\,d}{A\\,\\Delta T}" },
+    ],
+    relatedEquations: ["fouriers-law", "thermal-resistance-series"],
+    terms: ["thermal-conduction", "power", "heat"],
+  },
+  {
+    slug: "thermal-resistance-series",
+    latex: "R = \\frac{d}{kA},\\qquad R_{\\text{total}} = R_1 + R_2 + \\dots,\\qquad P = \\frac{\\Delta T}{R_{\\text{total}}}",
+    relatedTopicSlugs: [TOPIC],
+    kind: "derived",
+    symbols: [
+      { key: "R", tex: "R", unit: "K/W" },
+      { key: "d", tex: "d", unit: "m" },
+      { key: "k", tex: "k", unit: "W/(m·K)" },
+      { key: "A", tex: "A", unit: "m²" },
+      { key: "R_total", tex: "R_{\\text{total}}", unit: "K/W" },
+      { key: "P", tex: "P", unit: "W" },
+      { key: "dT", tex: "\\Delta T", unit: "K" },
+    ],
+    forms: [
+      { solvesFor: "dT", tex: "\\Delta T = P\\,R_{\\text{total}}" },
+      { solvesFor: "R_total", tex: "R_{\\text{total}} = \\frac{\\Delta T}{P}" },
+    ],
+    relatedEquations: ["heat-conduction-slab", "fouriers-law"],
+    terms: ["thermal-conduction", "heat", "temperature"],
+  },
+  {
+    slug: "contact-temperature",
+    latex: "T_c = \\frac{e_1 T_1 + e_2 T_2}{e_1 + e_2},\\qquad e = \\sqrt{k\\rho c}",
+    relatedTopicSlugs: [TOPIC, "what-is-temperature"],
+    kind: "derived",
+    symbols: [
+      { key: "T_c", tex: "T_c", unit: "K" },
+      { key: "T1", tex: "T_1", unit: "K" },
+      { key: "T2", tex: "T_2", unit: "K" },
+      { key: "e", tex: "e", unit: "W·s^½/(m²·K)" },
+      { key: "k", tex: "k", unit: "W/(m·K)" },
+      { key: "rho", tex: "\\rho", unit: "kg/m³" },
+      { key: "c", tex: "c", unit: "J/(kg·K)" },
+    ],
+    forms: [{ solvesFor: "T2", tex: "T_2 = T_c + \\frac{e_1}{e_2}\\left(T_c - T_1\\right)" }],
+    relatedEquations: ["fouriers-law"],
+    terms: ["thermal-conduction", "temperature", "specific-heat-capacity"],
+  },
+  {
+    slug: "net-radiative-power",
+    latex: "P = \\varepsilon\\sigma A\\left(T^4 - T_0^4\\right)",
+    relatedTopicSlugs: [TOPIC, "black-body-radiation"],
+    kind: "law",
+    symbols: [
+      { key: "P", tex: "P", unit: "W" },
+      { key: "epsilon", tex: "\\varepsilon", unit: "1" },
+      { key: "sigma", tex: "\\sigma", unit: "W/(m²·K⁴)", value: SIGMA },
+      { key: "A", tex: "A", unit: "m²" },
+      { key: "T", tex: "T", unit: "K" },
+      { key: "T0", tex: "T_0", unit: "K" },
+    ],
+    forms: [
+      { solvesFor: "T", tex: "T = \\left(T_0^4 + \\frac{P}{\\varepsilon\\sigma A}\\right)^{1/4}" },
+      { solvesFor: "epsilon", tex: "\\varepsilon = \\frac{P}{\\sigma A\\left(T^4 - T_0^4\\right)}" },
+    ],
+    relatedEquations: ["stefan-boltzmann-law", "newtons-law-of-cooling"],
+    terms: ["thermal-radiation", "black-body", "power"],
+  },
+  {
+    slug: "cooling-time-constant",
+    latex: "\\frac{dT}{dt} = -\\frac{T - T_0}{\\tau},\\qquad \\tau = \\frac{mc}{hA}",
+    relatedTopicSlugs: [TOPIC],
+    kind: "approximation",
+    symbols: [
+      { key: "T", tex: "T", unit: "K" },
+      { key: "T0", tex: "T_0", unit: "K" },
+      { key: "t", tex: "t", unit: "s" },
+      { key: "tau", tex: "\\tau", unit: "s" },
+      { key: "m", tex: "m", unit: "kg" },
+      { key: "c", tex: "c", unit: "J/(kg·K)" },
+      { key: "h", tex: "h", unit: "W/(m²·K)" },
+      { key: "A", tex: "A", unit: "m²" },
+    ],
+    forms: [
+      { solvesFor: "h", tex: "h = \\frac{mc}{\\tau A}" },
+      { solvesFor: "m", tex: "m = \\frac{\\tau hA}{c}" },
+    ],
+    relatedEquations: ["newtons-law-of-cooling", "net-radiative-power"],
+    terms: ["convection", "specific-heat-capacity", "thermal-equilibrium"],
+  },
+];
+
+const R_TOTAL = "(R_in + d / 1000 / k + R_out)";
+const E_STEEL = "sqrt(k_s * rho_s * c_s)";
+const E_WOOD = "sqrt(k_w * rho_w * c_w)";
+const LOG_1 = "log((T_i - T_0) / (T_1 - T_0))";
+
+export const problems: readonly Problem[] = [
+  {
+    id: P_EASY,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: [],
+    difficulty: "easy",
+    equationSlugs: ["heat-conduction-slab"],
+    inputs: {
+      k: { value: 0.8, units: "W/(m·K)" },
+      A: { value: 12, units: "m²" },
+      d: { value: 0.2, units: "m" },
+      T_in: { value: 18, units: "°C" },
+      T_out: { value: 2, units: "°C" },
+    },
+    steps: [
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "b" } },
+      { id: "dT", varName: "ΔT", canonicalExpr: "T_in - T_out", units: "K",
+        inputDomain: { T_in: [10, 25], T_out: [-10, 5] }, toleranceRel: 1e-6 },
+      { id: "P", varName: "P", canonicalExpr: "k * A * (T_in - T_out) / d", units: "W",
+        inputDomain: { k: [0.3, 1.5], A: [5, 30], d: [0.1, 0.5], T_in: [10, 25], T_out: [-10, 5] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "P",
+    solverPath: `${SOLVERS}/${P_EASY}.ts`,
+  },
+  {
+    id: P_MEDIUM,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: [],
+    difficulty: "medium",
+    equationSlugs: ["thermal-resistance-series", "heat-conduction-slab"],
+    inputs: {
+      A: { value: 1.5, units: "m²" },
+      d: { value: 4, units: "mm" },
+      k: { value: 0.96, units: "W/(m·K)" },
+      R_in: { value: 0.13, units: "m²·K/W" },
+      R_out: { value: 0.04, units: "m²·K/W" },
+      T_in: { value: 20, units: "°C" },
+      T_out: { value: -5, units: "°C" },
+    },
+    steps: [
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "d" } },
+      { id: "R_glass", varName: "R_glass", canonicalExpr: "d / 1000 / k", units: "m²·K/W",
+        inputDomain: { d: [2, 10], k: [0.7, 1.2] }, toleranceRel: 1e-6 },
+      { id: "R_total", varName: "R_total", canonicalExpr: R_TOTAL, units: "m²·K/W",
+        inputDomain: { R_in: [0.1, 0.2], R_out: [0.02, 0.08], d: [2, 10], k: [0.7, 1.2] }, toleranceRel: 1e-6 },
+      { id: "P", varName: "P", canonicalExpr: `A * (T_in - T_out) / ${R_TOTAL}`, units: "W",
+        inputDomain: { A: [0.5, 3], T_in: [15, 25], T_out: [-15, 5], R_in: [0.1, 0.2], R_out: [0.02, 0.08], d: [2, 10], k: [0.7, 1.2] },
+        toleranceRel: 1e-6 },
+      { id: "T_surface", varName: "T_s", canonicalExpr: `T_in - R_in * (T_in - T_out) / ${R_TOTAL}`, units: "°C",
+        inputDomain: { T_in: [15, 25], T_out: [-15, 5], R_in: [0.1, 0.2], R_out: [0.02, 0.08], d: [2, 10], k: [0.7, 1.2] },
+        toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "T_surface",
+    solverPath: `${SOLVERS}/${P_MEDIUM}.ts`,
+  },
+  {
+    id: P_HARD,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["what-is-temperature"],
+    difficulty: "hard",
+    equationSlugs: ["contact-temperature"],
+    inputs: {
+      T_skin: { value: 33, units: "°C" },
+      T_obj: { value: 20, units: "°C" },
+      e_skin: { value: 1000, units: "W·s^½/(m²·K)" },
+      k_s: { value: 45, units: "W/(m·K)" },
+      rho_s: { value: 7820, units: "kg/m³" },
+      c_s: { value: 490, units: "J/(kg·K)" },
+      k_w: { value: 0.12, units: "W/(m·K)" },
+      rho_w: { value: 510, units: "kg/m³" },
+      c_w: { value: 2500, units: "J/(kg·K)" },
+    },
+    steps: [
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "a" } },
+      { id: "e_steel", varName: "e_steel", canonicalExpr: E_STEEL, units: "W·s^½/(m²·K)",
+        inputDomain: { k_s: [15, 60], rho_s: [7500, 8100], c_s: [440, 520] }, toleranceRel: 1e-6 },
+      { id: "Tc_steel", varName: "T_c (steel)", canonicalExpr: `(e_skin * T_skin + ${E_STEEL} * T_obj) / (e_skin + ${E_STEEL})`, units: "°C",
+        inputDomain: { e_skin: [800, 1400], T_skin: [30, 35], T_obj: [0, 25], k_s: [15, 60], rho_s: [7500, 8100], c_s: [440, 520] },
+        toleranceRel: 1e-6 },
+      { id: "e_wood", varName: "e_wood", canonicalExpr: E_WOOD, units: "W·s^½/(m²·K)",
+        inputDomain: { k_w: [0.08, 0.2], rho_w: [350, 800], c_w: [1500, 2800] }, toleranceRel: 1e-6 },
+      { id: "Tc_wood", varName: "T_c (wood)", canonicalExpr: `(e_skin * T_skin + ${E_WOOD} * T_obj) / (e_skin + ${E_WOOD})`, units: "°C",
+        inputDomain: { e_skin: [800, 1400], T_skin: [30, 35], T_obj: [0, 25], k_w: [0.08, 0.2], rho_w: [350, 800], c_w: [1500, 2800] },
+        toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "Tc_wood",
+    solverPath: `${SOLVERS}/${P_HARD}.ts`,
+  },
+  {
+    id: P_CHALLENGE,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["black-body-radiation"],
+    difficulty: "challenge",
+    equationSlugs: ["net-radiative-power", "stefan-boltzmann-law"],
+    inputs: {
+      epsilon: { value: 0.92, units: "" },
+      A: { value: 0.0256, units: "m²" },
+      T: { value: 353.15, units: "K" },
+      T_0: { value: 293.15, units: "K" },
+      sigma: { value: 5.67e-8, units: "W/(m²·K⁴)" },
+    },
+    steps: [
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "c" } },
+      { id: "P", varName: "P", canonicalExpr: "epsilon * sigma * A * (T^4 - T_0^4)", units: "W",
+        inputDomain: { epsilon: [0.05, 1], sigma: [5.6e-8, 5.7e-8], A: [0.01, 0.1], T: [320, 400], T_0: [270, 300] }, toleranceRel: 1e-6 },
+      { id: "h_exact", varName: "h_r", canonicalExpr: "epsilon * sigma * (T^4 - T_0^4) / (T - T_0)", units: "W/(m²·K)",
+        inputDomain: { epsilon: [0.05, 1], sigma: [5.6e-8, 5.7e-8], T: [320, 400], T_0: [270, 300] }, toleranceRel: 1e-6 },
+      { id: "h_small", varName: "h_small", canonicalExpr: "4 * epsilon * sigma * T_0^3", units: "W/(m²·K)",
+        inputDomain: { epsilon: [0.05, 1], sigma: [5.6e-8, 5.7e-8], T_0: [270, 300] }, toleranceRel: 1e-6 },
+      { id: "ratio", varName: "h_r / h_small", canonicalExpr: "(T^4 - T_0^4) / (T - T_0) / (4 * T_0^3)", units: "",
+        inputDomain: { T: [320, 400], T_0: [270, 300] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "ratio",
+    solverPath: `${SOLVERS}/${P_CHALLENGE}.ts`,
+  },
+  {
+    id: P_EXAM,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["what-is-temperature"],
+    difficulty: "exam",
+    equationSlugs: ["newtons-law-of-cooling", "cooling-time-constant"],
+    inputs: {
+      T_i: { value: 80, units: "°C" },
+      T_0: { value: 20, units: "°C" },
+      T_1: { value: 60, units: "°C" },
+      t_1: { value: 12, units: "min" },
+      t_2: { value: 30, units: "min" },
+      T_3: { value: 40, units: "°C" },
+    },
+    steps: [
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "b" } },
+      { id: "tau", varName: "τ", canonicalExpr: `t_1 / ${LOG_1}`, units: "min",
+        inputDomain: { t_1: [5, 30], T_i: [70, 95], T_0: [10, 25], T_1: [45, 65] }, toleranceRel: 1e-6 },
+      { id: "T_2", varName: "T(t₂)", canonicalExpr: `T_0 + (T_i - T_0) * exp(-t_2 * ${LOG_1} / t_1)`, units: "°C",
+        inputDomain: { t_1: [5, 30], t_2: [20, 60], T_i: [70, 95], T_0: [10, 25], T_1: [45, 65] }, toleranceRel: 1e-6 },
+      { id: "t_3", varName: "t₃", canonicalExpr: `t_1 * log((T_i - T_0) / (T_3 - T_0)) / ${LOG_1}`, units: "min",
+        inputDomain: { t_1: [5, 30], T_i: [70, 95], T_0: [10, 25], T_1: [45, 65], T_3: [30, 42] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "t_3",
+    solverPath: `${SOLVERS}/${P_EXAM}.ts`,
+  },
+];

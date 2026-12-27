@@ -12,16 +12,16 @@ Wave briefs and prompts: `.claude/thermo/` (local, not in git).
 
 | FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 01 | what-is-temperature | — | — | — | — | — | — | — | — | old version |
-| 02 | heat-and-the-caloric-theory | — | — | — | — | — | — | — | — | old version |
-| 03 | heat-capacity-and-calorimetry | — | — | — | — | — | — | — | — | old version |
-| 04 | how-heat-travels | — | — | — | — | — | — | — | — | no, unwritten |
-| 05 | phase-changes-and-latent-heat | — | — | — | — | — | — | — | — | old version |
+| 01 | what-is-temperature | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | — | old version |
+| 02 | heat-and-the-caloric-theory | ✅ | ✅ 2 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 2 | — | old version |
+| 03 | heat-capacity-and-calorimetry | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | — | old version |
+| 04 | how-heat-travels | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | — | no, page ready |
+| 05 | phase-changes-and-latent-heat | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | — | old version |
 
 | Also in the wave | State |
 |---|---|
-| Dictionary: 26 full articles | — |
-| Scientists: Fahrenheit, Celsius, Rumford, Davy, Mayer, Black, Dulong, Petit | — |
+| Dictionary: 26 full articles, 18 new figures | ✅ English and Hebrew; sets 1 and 4 reviewed, sets 2, 3 and 5 reviewed only in part |
+| Scientists: Fahrenheit, Celsius, Rumford, Davy, Mayer, Black, Dulong, Petit | ✅ English and Hebrew; Petit has no free portrait |
 
 ## Wave 2 · The First Law
 

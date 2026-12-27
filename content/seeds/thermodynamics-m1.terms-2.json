@@ -1,0 +1,123 @@
+{
+ "glossary": [
+  {
+   "slug": "heat",
+   "title": "Heat",
+   "subtitle": "Energy that passes from a hotter body to a colder one. It is measured in joules, and no body contains it.",
+   "definition": [
+    "Heat is energy that passes from one body to another because their temperatures differ. It always goes from the hotter body to the colder one, and it is measured in joules. Heat is not stored in a body: a body holds internal energy, and heat is the name for the energy while it crosses over.",
+    "Heat is not temperature. Temperature says how hot a body is and decides which way the energy flows; heat is the amount that has moved. To warm a mass m with specific heat c by ΔT takes Q = mcΔT, which is 4186 J for a kilogram of water and one kelvin. Heat can also melt or boil a substance without changing its temperature: 334 kJ for a kilogram of ice, 2260 kJ for a kilogram of boiling water.",
+    "Work is the other way to change the internal energy of a body, and the first law of thermodynamics adds the two: ΔU = Q − W, with Q the heat received and W the work done by the body. Water warmed by a flame and water warmed by stirring end in the same state, and nothing in the water records which way the energy came in. Heat crosses by conduction, by convection and by radiation."
+   ],
+   "history": "Francis Bacon wrote in 1620 that heat is motion of the small parts of bodies. Joseph Black separated the quantity of heat from temperature around 1760. From the 1780s heat was taken to be a conserved fluid, caloric, until Count Rumford's friction experiments of 1798 and the measurements of Julius von Mayer and James Joule in the 1840s showed that work can be turned into heat at a fixed rate. Rudolf Clausius replaced the conservation of heat by the conservation of energy in 1850. The joule became the unit of heat in 1948.",
+   "category": "concept",
+   "relatedPhysicists": [
+    "james-prescott-joule",
+    "count-rumford"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "heat-and-the-caloric-theory"
+    },
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "internal-energy-and-the-first-law"
+    }
+   ]
+  },
+  {
+   "slug": "caloric-theory",
+   "title": "Caloric theory",
+   "subtitle": "The old idea that heat is a weightless fluid, caloric, that is never made or destroyed. Friction showed it to be wrong.",
+   "definition": [
+    "The caloric theory is the old idea that heat is a substance: an invisible, weightless fluid called caloric that makes bodies hot. It flows from hot bodies to cold ones, its particles repel one another, and it is conserved, so that none is ever made or lost. It was the accepted science of heat from the 1780s to about 1850.",
+    "The theory gave correct numbers wherever no work is done. In a mixture the heat lost by the hot body equals the heat gained by the cold one, as if a fluid were poured across. Specific heat, latent heat and thermal expansion all had a place in it, Laplace used it to correct Newton's speed of sound, and Sadi Carnot reasoned with it in 1824 to the limit of every heat engine.",
+    "It failed at friction, which makes heat without any hot body to supply it. In 1798 Count Rumford boiled 18.77 pounds of water with a blunt borer and found no end to the supply, and he showed that the metal chips had kept their full capacity for heat. The theory was given up after James Joule had found that a fixed amount of work always makes the same amount of heat. Its language survives: heat flows, bodies have a heat capacity, and the calorie is named after it."
+   ],
+   "history": "Antoine Lavoisier proposed an igneous fluid as the cause of heat in papers read in Paris on 28 June and 13 July 1783. The word calorique was introduced in 1787 by Louis-Bernard Guyton de Morveau in a work edited with Lavoisier. Count Rumford's paper against the theory was read to the Royal Society on 25 January 1798, and Humphry Davy's weaker experiment with rubbed ice followed in 1799. Julius von Mayer in 1842 and James Joule from 1843 to 1850 measured the mechanical equivalent of heat, and in 1850 Rudolf Clausius rebuilt the theory of heat on the conservation of energy.",
+   "category": "concept",
+   "relatedPhysicists": [
+    "count-rumford",
+    "humphry-davy"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "heat-and-the-caloric-theory"
+    }
+   ]
+  },
+  {
+   "slug": "mechanical-equivalent-of-heat",
+   "title": "Mechanical equivalent of heat",
+   "subtitle": "The work that makes one unit of heat: 4.186 joules for each calorie, whatever kind of work it is.",
+   "definition": [
+    "The mechanical equivalent of heat is the amount of work that produces one unit of heat: J = W/Q = 4.186 joules for each calorie. Do 4.186 J of work on a gram of water by stirring or rubbing and it warms by one degree Celsius, as if it had been given one calorie of heat.",
+    "James Joule measured it with falling weights that turned a paddle wheel in water. In his experiments of 1850 two weights of 26.3 kg together sank about 1.6 m twenty times and warmed 6.04 kg of water by 0.563 °F. His result was 772 foot-pounds for the heat that warms a pound of water by 1 °F, which is 4.157 J per calorie, 0.7% below today's value. Mercury and cast iron gave 774 and 775: the ratio does not depend on what is stirred or rubbed.",
+    "That constancy showed that heat is not a conserved fluid but a way of transferring energy, and it made the first law of thermodynamics possible. Today heat and work are both measured in joules, so the equivalent is no longer a constant of nature. The same fact is stated as the specific heat of water, about 4186 J/(kg·K), or as the size of the 15 °C calorie in joules. The thermochemical calorie is 4.184 J by definition."
+   ],
+   "history": "Julius von Mayer published the first value, 365 kilogram-metres for a kilocalorie (3.58 J per calorie), in May 1842. James Joule gave 838 foot-pounds from an electromagnetic engine in 1843, about 782 from paddle wheels in 1845 and 1847, and 772 in his final paper, read to the Royal Society on 21 June 1849 and printed in 1850. From Count Rumford's cannon-boring run of 1798 Joule worked out 1034, too high because heat had escaped. Henry Rowland published a more exact determination in 1880 and showed that the specific heat of water varies with temperature. In 1948 the joule became the unit of heat.",
+   "category": "concept",
+   "relatedPhysicists": [
+    "james-prescott-joule"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "heat-and-the-caloric-theory"
+    },
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "internal-energy-and-the-first-law"
+    }
+   ]
+  },
+  {
+   "slug": "joule",
+   "title": "Joule",
+   "subtitle": "The SI unit of energy: the work of one newton through one metre, about what it takes to lift an apple by a metre.",
+   "definition": [
+    "The joule (symbol J) is the unit of energy, work and heat in the International System of Units. One joule is the work done when a force of one newton moves something one metre in the direction of the force: 1 J = 1 N·m = 1 kg·m²/s². It is also one watt for one second, and the energy one coulomb gains in passing through one volt.",
+    "A joule is small. It lifts an apple of 102 g by one metre, and it is the energy of motion of a tennis ball tossed at 6 m/s. To warm a gram of water by one degree takes 4.186 J, a food Calorie (kilocalorie) is 4184 J, a kilowatt-hour is 3.6 million J, and an electronvolt is 1.602 × 10⁻¹⁹ J.",
+    "The joule measures an amount of energy; the watt measures a rate, one joule each second. Torque has the same dimensions but is given in newton-metres, never in joules. The unit is written with a small letter and its symbol with a capital."
+   ],
+   "history": "The unit is named after James Prescott Joule (1818–1889), who measured how much work makes a given amount of heat. William Siemens proposed the name on 23 August 1882, in his address as president of the British Association for the Advancement of Science, for a unit of heat based on the ampere and the ohm. The second International Electrical Congress adopted it on 31 August 1889, six weeks before Joule died. It was defined mechanically in 1946, made the unit of heat by the General Conference on Weights and Measures in 1948, and has belonged to the International System since 1960.",
+   "category": "unit",
+   "relatedPhysicists": [
+    "james-prescott-joule"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "heat-and-the-caloric-theory"
+    }
+   ]
+  },
+  {
+   "slug": "calorie",
+   "title": "Calorie",
+   "subtitle": "The heat that warms one gram of water by one degree Celsius, about 4.19 joules. The Calorie of food labels is 1000 of them.",
+   "definition": [
+    "A calorie is a unit of energy: the heat that warms one gram of water by one degree Celsius, about 4.19 joules. The Calorie of food labels is the kilocalorie, 1000 times larger, the heat that warms a kilogram of water by one degree.",
+    "The heat needed for one degree depends slightly on the temperature of the water, from 4.22 J near freezing to 4.18 J near 35 °C, so several calories exist. The 15 °C calorie, for the step from 14.5 to 15.5 °C, is 4.186 J. The thermochemical calorie is exactly 4.184 J and the International Table calorie exactly 4.1868 J; neither refers to water any longer. Exact work must say which is meant.",
+    "In nutrition a gram of carbohydrate or protein supplies about 4 kcal, a gram of fat 9 kcal and a gram of alcohol 7 kcal. To change kilocalories into kilojoules multiply by 4.184. The calorie is not part of the International System of Units: since work and heat are the same kind of quantity, both are measured in joules, and the number of joules in a calorie is the mechanical equivalent of heat."
+   ],
+   "history": "Nicolas Clément introduced the calorie in his Paris lectures between 1819 and 1824, as the heat for a kilogram of water. Pierre Favre and Jean Silbermann used the name for the gram unit in 1852, and Marcellin Berthelot distinguished the two in 1879, writing the larger with a capital C. Wilbur Atwater brought the Calorie into American nutrition in 1887, and Joseph Raymond proposed the word kilocalorie in 1894. In 1948 the General Conference on Weights and Measures made the joule the unit of heat.",
+   "category": "unit",
+   "relatedPhysicists": [
+    "james-prescott-joule"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "heat-and-the-caloric-theory"
+    },
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "heat-capacity-and-calorimetry"
+    }
+   ]
+  }
+ ]
+}

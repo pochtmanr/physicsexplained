@@ -1,323 +1,252 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
-  FONT_HUD,
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawArrow,
+  drawLabel,
   hexToRgba,
-  drawSectionTitle,
+  mixHex,
+  syncCanvas,
+  useFigureLinkTarget,
+  useSceneHover,
   useSceneSize,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
+} from "@/components/physics/_shared";
 import {
-  MONATOMIC,
-  DIATOMIC,
-  R_GAS,
-} from "@/lib/physics/thermodynamics/calorimetry";
+  GAS_START_TEMPERATURE,
+  heatAtConstantPressure,
+  heatAtConstantVolume,
+  type GasKind,
+  type HeatedGas,
+} from "@/lib/physics/thermodynamics/heat-capacity";
+import { createRng } from "@/lib/physics/thermodynamics/random";
+
+const HEAT_MAX = 3000;
+/** Share of the cylinder's height that the gas fills before any heat goes in. */
+const START_FILL = 0.6;
+/** Temperature rise at which the gas is drawn at its warmest tint, K. */
+const WARMEST = 250;
+const KINDS: readonly GasKind[] = ["monatomic", "diatomic"];
+/** Fixed places for the dots that stand for molecules, as fractions of the gas column. */
+const DOTS = (() => {
+  const rng = createRng(7);
+  return Array.from({ length: 30 }, () => ({ x: rng(), y: rng() }));
+})();
+
+type Column = "sealed" | "free";
 
 /**
- * FIG.03c — Why C_p exceeds C_v.
- *
- * Two cylinders hold the same gas. The left one is sealed at fixed volume; the
- * right has a free, weightless piston holding pressure constant. Pour the same
- * heat Q into both. The sealed gas turns all of Q into temperature, so it warms
- * more: ΔT = Q / (n C_v). The open gas spends part of Q doing expansion work as
- * its piston rises, so it warms less: ΔT = Q / (n C_p), with C_p = C_v + R. The
- * missing warmth is the lifted piston — the physical meaning of the gas
- * constant R.
+ * FIG.03c: one mole of ideal gas in each of two cylinders, the same heat into
+ * both. With the piston pinned all the heat raises the temperature; under a
+ * free piston part of it leaves as work, so the gas warms less. The piston's
+ * rise is to scale.
  */
-
-const N_MOLES = 1;
-const T0 = 300; // K
-const P0 = 101_325; // Pa
-const V0 = (N_MOLES * R_GAS * T0) / P0; // m³
-
 export function CvCpPistonScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const t = useTranslations("scenes.cvCpPiston");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const [heatQ, setHeatQ] = useState(1500); // J
-  const [diatomic, setDiatomic] = useState(false);
-
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.52,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 300,
+    ratio: 0.6,
+    maxHeight: 380,
+    minHeight: 320,
+    fullView: "fill",
+  });
+  const [heat, setHeat] = useState(1000);
+  const [kind, setKind] = useState<GasKind>("monatomic");
+
+  const gas: Record<Column, HeatedGas> = {
+    sealed: heatAtConstantVolume(heat, kind),
+    free: heatAtConstantPressure(heat, kind),
+  };
+
+  // ---- Layout ----
+  const u = (n: number) => n * tokens.scale;
+  const gap = u(12);
+  const columnWidth = (width - 3 * gap) / 2;
+  const cylinderTop = u(28);
+  const cylinderBase = height - u(74);
+  const cylinderHeight = cylinderBase - cylinderTop;
+  const cylinderWidth = Math.min(columnWidth * 0.7, cylinderHeight * 0.8);
+  const piston = Math.max(u(8), cylinderHeight * 0.04);
+  const startHeight = START_FILL * (cylinderHeight - piston);
+  const barTop = height - u(50);
+  const barHeight = u(15);
+  const barMax = columnWidth - u(8);
+  const layout = (column: Column) => {
+    const centre = gap + columnWidth / 2 + (column === "free" ? columnWidth + gap : 0);
+    const left = centre - cylinderWidth / 2;
+    const gasTop = cylinderBase - startHeight * gas[column].volumeRatio;
+    const barLeft = centre - barMax / 2;
+    const internalEnd = barLeft + (gas[column].internal / HEAT_MAX) * barMax;
+    const workEnd = internalEnd + (gas[column].work / HEAT_MAX) * barMax;
+    return { centre, left, right: left + cylinderWidth, gasTop, barLeft, internalEnd, workEnd };
+  };
+  const columns: Record<Column, ReturnType<typeof layout>> = { sealed: layout("sealed"), free: layout("free") };
+
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    for (const column of ["sealed", "free"] as const) {
+      const c = columns[column];
+      if (y >= barTop - u(4) && y <= barTop + barHeight + u(4)) {
+        if (x >= c.barLeft && x <= c.internalEnd) return "internal";
+        if (x > c.internalEnd && x <= c.workEnd) return "work";
+        continue;
+      }
+      if (x < c.left || x > c.right) continue;
+      if (y >= c.gasTop && y <= cylinderBase) return column === "sealed" ? "sealedRise" : "freeRise";
+      if (y >= c.gasTop - piston - u(6) && y < c.gasTop) return column === "sealed" ? "pressure" : "work";
+    }
+    return null;
   });
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
+    const ctx = syncCanvas(canvas, width, height);
     if (!ctx) return;
-    draw(ctx, tokens, { heatQ, diatomic }, width, height);
-  }, [heatQ, diatomic, tokens, width, height]);
+    const on = (key: string) => activeKey === key;
+    const bounds = { width, height };
+    const small = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall } as const;
+    const prose = { bounds, color: tokens.textDim, font: tokens.fontLabel, direction: "inherit" } as const;
+    const line = (ax: number, ay: number, bx: number, by: number) => {
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(bx, by);
+      ctx.stroke();
+    };
 
-  const gas = diatomic ? DIATOMIC : MONATOMIC;
-  const dtV = heatQ / (N_MOLES * gas.cv);
-  const dtP = heatQ / (N_MOLES * gas.cp);
+    for (const column of ["sealed", "free"] as const) {
+      const c = columns[column];
+      const state = gas[column];
+      const sealed = column === "sealed";
+      const riseKey = sealed ? "sealedRise" : "freeRise";
+      drawLabel(ctx, t(sealed ? "sealedTitle" : "freeTitle"), c.centre, u(13), { ...prose, align: "center" });
+
+      // ---- Gas ----
+      const warmth = Math.min(1, state.rise / WARMEST);
+      ctx.fillStyle = mixHex(tokens.blue, tokens.red, warmth, 0.22 + 0.3 * warmth);
+      ctx.fillRect(c.left, c.gasTop, cylinderWidth, cylinderBase - c.gasTop);
+      ctx.fillStyle = hexToRgba(tokens.textBright, 0.55);
+      const dot = u(1.6);
+      for (const d of DOTS) {
+        ctx.beginPath();
+        ctx.arc(
+          c.left + dot + d.x * (cylinderWidth - 2 * dot),
+          c.gasTop + dot + d.y * (cylinderBase - c.gasTop - 2 * dot),
+          dot,
+          0,
+          Math.PI * 2,
+        );
+        ctx.fill();
+      }
+      if (on(riseKey)) {
+        ctx.strokeStyle = tokens.red;
+        ctx.lineWidth = u(2);
+        ctx.strokeRect(c.left + u(1), c.gasTop + u(1), cylinderWidth - u(2), cylinderBase - c.gasTop - u(2));
+      }
+
+      // ---- Cylinder and piston ----
+      ctx.strokeStyle = tokens.textDim;
+      ctx.lineWidth = u(1.5);
+      ctx.beginPath();
+      ctx.moveTo(c.left, cylinderTop);
+      ctx.lineTo(c.left, cylinderBase);
+      ctx.lineTo(c.right, cylinderBase);
+      ctx.lineTo(c.right, cylinderTop);
+      ctx.stroke();
+      const startY = cylinderBase - startHeight;
+      const pistonLit = on(sealed ? "pressure" : "work");
+      ctx.fillStyle = pistonLit ? tokens.cyan : tokens.textLabel;
+      ctx.fillRect(c.left + u(1), c.gasTop - piston, cylinderWidth - u(2), piston);
+      if (sealed) {
+        // Pins through the wall hold this piston where it is.
+        ctx.fillStyle = on("pressure") ? tokens.cyan : tokens.textBright;
+        for (const x of [c.left - u(5), c.right - u(3)]) ctx.fillRect(x, c.gasTop - piston - u(4), u(8), u(4));
+      } else {
+        // Where the piston started, and how far it has risen.
+        ctx.strokeStyle = tokens.textLabel;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([u(3), u(3)]);
+        line(c.left - u(8), startY, c.right + u(8), startY);
+        ctx.setLineDash([]);
+        if (startY - c.gasTop > u(9)) {
+          drawArrow(ctx, c.right + u(8), startY, c.right + u(8), c.gasTop, tokens.cyan, u(on("work") ? 2.5 : 1.5), u(6));
+        }
+      }
+      drawLabel(ctx, `${(GAS_START_TEMPERATURE + state.rise).toFixed(0)} K`, c.centre, (c.gasTop + cylinderBase) / 2, {
+        bounds,
+        color: tokens.textBright,
+        font: tokens.fontHudLarge,
+        align: "center",
+        plate: tokens.bg,
+        scale: tokens.scale,
+      });
+
+      // ---- Where the heat went ----
+      if (heat > 0) {
+        drawArrow(ctx, c.centre, barTop - u(3), c.centre, cylinderBase + u(4), tokens.amber, u(on("heat") ? 2.5 : 1.5), u(6));
+        ctx.fillStyle = on("internal") ? tokens.amber : hexToRgba(tokens.amber, 0.8);
+        ctx.fillRect(c.barLeft, barTop, c.internalEnd - c.barLeft, barHeight);
+        ctx.fillStyle = on("work") ? tokens.cyan : hexToRgba(tokens.cyan, 0.8);
+        ctx.fillRect(c.internalEnd, barTop, c.workEnd - c.internalEnd, barHeight);
+        const inside = { bounds, color: tokens.bg, font: tokens.fontHudSmall, align: "center" } as const;
+        if (c.internalEnd - c.barLeft >= u(24)) drawLabel(ctx, "ΔU", (c.barLeft + c.internalEnd) / 2, barTop + barHeight / 2, inside);
+        if (c.workEnd - c.internalEnd >= u(18)) drawLabel(ctx, "W", (c.internalEnd + c.workEnd) / 2, barTop + barHeight / 2, inside);
+      }
+      ctx.strokeStyle = tokens.panelBorder;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(c.barLeft, barTop, barMax, barHeight);
+      drawLabel(ctx, sealed ? "Q = ΔU" : "Q = ΔU + W", c.centre, barTop + barHeight + u(13), { ...small, align: "center" });
+    }
+  });
+
+  const { props: gasLink } = useFigureLinkTarget("gas", "scene");
 
   return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="Two cylinders of the same gas receive equal heat. The sealed, fixed-volume one warms more; the constant-pressure one with a free piston warms less but its piston rises, doing expansion work. This is why the constant-pressure heat capacity exceeds the constant-volume one by R."
-      />
-      <div className="mt-3 flex items-center gap-3 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="w-40 shrink-0">heat Q: {heatQ} J</span>
-        <input
-          type="range"
-          min={0}
-          max={3000}
-          step={50}
-          value={heatQ}
-          onChange={(e) => setHeatQ(parseFloat(e.target.value))}
-          className="flex-1"
-          style={{ accentColor: "var(--color-amber)" }}
-        />
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas ref={canvasRef} role="img" aria-label={t("aria")} className={SCENE_CANVAS_CLASS} style={{ width, height }} />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: t("sealedRise"), value: `+${gas.sealed.rise.toFixed(1)} K`, color: "var(--color-red)", guideKey: "sealedRise" },
+              { label: t("freeRise"), value: `+${gas.free.rise.toFixed(1)} K`, color: "var(--color-red)", guideKey: "freeRise" },
+              { label: t("internal"), value: `${gas.free.internal.toFixed(0)} J`, color: "var(--color-amber)", guideKey: "internal" },
+              { label: t("work"), value: `${gas.free.work.toFixed(0)} J`, color: "var(--color-cyan)", guideKey: "work" },
+              { label: t("pressure"), value: `× ${gas.sealed.pressureRatio.toFixed(2)}`, guideKey: "pressure" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("heat")}
+            guideKey="heat"
+            value={heat}
+            min={0}
+            max={HEAT_MAX}
+            step={50}
+            onChange={setHeat}
+            display={`${heat} J`}
+          />
+          <div className="figure-link flex flex-wrap items-center gap-2" {...gasLink}>
+            {KINDS.map((option) => (
+              <Button key={option} active={kind === option} aria-pressed={kind === option} onClick={() => setKind(option)}>
+                {t(`gases.${option}`)}
+              </Button>
+            ))}
+          </div>
+        </SceneControlGroup>
       </div>
-      <div className="mt-2 flex flex-wrap gap-2 font-mono text-xs">
-        <button
-          type="button"
-          onClick={() => setDiatomic(false)}
-          className="cursor-pointer rounded-sm border px-2 py-0.5"
-          style={
-            !diatomic
-              ? { borderColor: "var(--color-cyan)", color: "var(--color-cyan)" }
-              : { borderColor: "var(--color-fg-4)", color: "var(--color-fg-3)" }
-          }
-        >
-          monatomic (C_v = 3/2 R)
-        </button>
-        <button
-          type="button"
-          onClick={() => setDiatomic(true)}
-          className="cursor-pointer rounded-sm border px-2 py-0.5"
-          style={
-            diatomic
-              ? { borderColor: "var(--color-cyan)", color: "var(--color-cyan)" }
-              : { borderColor: "var(--color-fg-4)", color: "var(--color-fg-3)" }
-          }
-        >
-          diatomic (C_v = 5/2 R)
-        </button>
-      </div>
-      <p className="mt-2 font-mono text-xs text-[var(--color-fg-3)]">
-        sealed ΔT = +{dtV.toFixed(1)} K · open ΔT = +{dtP.toFixed(1)} K · gap =
-        +{(dtV - dtP).toFixed(1)} K (the work the piston does)
-      </p>
     </div>
   );
-}
-
-interface DrawState {
-  heatQ: number;
-  diatomic: boolean;
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  s: DrawState,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-
-  const gas = s.diatomic ? DIATOMIC : MONATOMIC;
-  const dtV = s.heatQ / (N_MOLES * gas.cv);
-  const dtP = s.heatQ / (N_MOLES * gas.cp);
-  const dV = (N_MOLES * R_GAS * dtP) / P0; // expansion of the open cylinder
-  const workP = P0 * dV; // = n R ΔT_p
-
-  const PAD = 16;
-  const colW = (W - PAD * 3) / 2;
-  const baseY = H - PAD - 30;
-  const cylH = H * 0.52;
-  const cylTop = baseY - cylH;
-
-  drawCylinder(ctx, tokens, {
-    x: PAD,
-    w: colW,
-    top: cylTop,
-    base: baseY,
-    title: "SEALED — fixed V",
-    fillFrac: 0.62, // gas fills the cylinder, piston locked
-    pistonLocked: true,
-    deltaT: dtV,
-    temp: T0 + dtV,
-    extraLabel: "all Q → temperature",
-    riseFrac: 0,
-  });
-
-  // open cylinder: gas column rises by dV/V0, capped for display
-  const riseFrac = Math.min(0.32, (dV / V0) * 0.62);
-  drawCylinder(ctx, tokens, {
-    x: PAD * 2 + colW,
-    w: colW,
-    top: cylTop,
-    base: baseY,
-    title: "OPEN — constant P",
-    fillFrac: 0.62,
-    pistonLocked: false,
-    deltaT: dtP,
-    temp: T0 + dtP,
-    extraLabel: `Q → heat + work (${workP.toFixed(0)} J)`,
-    riseFrac,
-  });
-
-  // shared heat label
-  ctx.fillStyle = tokens.amber;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "center";
-  ctx.fillText(`equal heat in: Q = ${s.heatQ} J each`, W / 2, H - PAD - 4);
-  ctx.textAlign = "left";
-}
-
-interface CylSpec {
-  x: number;
-  w: number;
-  top: number;
-  base: number;
-  title: string;
-  fillFrac: number;
-  pistonLocked: boolean;
-  deltaT: number;
-  temp: number;
-  extraLabel: string;
-  riseFrac: number;
-}
-
-function drawCylinder(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  c: CylSpec,
-) {
-  const innerX = c.x + 8;
-  const innerW = c.w - 16;
-  const fullH = c.base - c.top;
-
-  drawSectionTitle(ctx, c.x, c.top - 18, c.title, tokens.textMute);
-
-  // cylinder walls
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(c.x, c.top);
-  ctx.lineTo(c.x, c.base);
-  ctx.lineTo(c.x + c.w, c.base);
-  ctx.lineTo(c.x + c.w, c.top);
-  ctx.stroke();
-
-  // gas column
-  const gasH = fullH * (c.fillFrac + c.riseFrac);
-  const gasTop = c.base - gasH;
-  const warm = Math.max(0, Math.min(1, c.deltaT / 250));
-  const gasColor = warm < 0.5
-    ? mix(tokens.cyan, tokens.amber, warm / 0.5)
-    : mix(tokens.amber, tokens.red, (warm - 0.5) / 0.5);
-  ctx.fillStyle = hexToRgba(gasColor, 0.3 + warm * 0.4);
-  ctx.fillRect(innerX, gasTop, innerW, gasH);
-
-  // gas particles (a few dots) to suggest motion/density
-  ctx.fillStyle = hexToRgba(tokens.textBright, 0.5);
-  for (let i = 0; i < 14; i++) {
-    const px = innerX + ((i * 53) % innerW);
-    const py = gasTop + ((i * 71) % (gasH - 6)) + 3;
-    ctx.beginPath();
-    ctx.arc(px, py, 1.6, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // piston
-  ctx.fillStyle = c.pistonLocked
-    ? hexToRgba(tokens.textFaint, 0.9)
-    : hexToRgba(tokens.cyan, 0.9);
-  ctx.fillRect(innerX, gasTop - 8, innerW, 8);
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.lineWidth = 1;
-  ctx.strokeRect(innerX, gasTop - 8, innerW, 8);
-
-  if (c.pistonLocked) {
-    // lock hatches
-    ctx.strokeStyle = hexToRgba(tokens.textFaint, 0.9);
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(innerX - 4, gasTop - 4);
-    ctx.lineTo(innerX, gasTop - 4);
-    ctx.moveTo(innerX + innerW, gasTop - 4);
-    ctx.lineTo(innerX + innerW + 4, gasTop - 4);
-    ctx.stroke();
-  } else if (c.riseFrac > 0.001) {
-    // rise arrow
-    ctx.strokeStyle = tokens.cyan;
-    ctx.fillStyle = tokens.cyan;
-    ctx.lineWidth = 1.5;
-    const ax = innerX + innerW / 2;
-    ctx.beginPath();
-    ctx.moveTo(ax, gasTop - 12);
-    ctx.lineTo(ax, gasTop - 26);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(ax, gasTop - 26);
-    ctx.lineTo(ax - 4, gasTop - 20);
-    ctx.lineTo(ax + 4, gasTop - 20);
-    ctx.closePath();
-    ctx.fill();
-  }
-
-  // heat arrow at base
-  ctx.strokeStyle = tokens.amber;
-  ctx.fillStyle = tokens.amber;
-  ctx.lineWidth = 2;
-  const hx = c.x + c.w / 2;
-  ctx.beginPath();
-  ctx.moveTo(hx, c.base + 16);
-  ctx.lineTo(hx, c.base + 2);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(hx, c.base + 2);
-  ctx.lineTo(hx - 4, c.base + 8);
-  ctx.lineTo(hx + 4, c.base + 8);
-  ctx.closePath();
-  ctx.fill();
-
-  // readouts
-  ctx.fillStyle = tokens.textBright;
-  ctx.font = FONT_HUD;
-  ctx.textAlign = "center";
-  ctx.fillText(`ΔT = +${c.deltaT.toFixed(0)} K`, c.x + c.w / 2, c.top + 14);
-  ctx.fillStyle = tokens.textMute;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillText(c.extraLabel, c.x + c.w / 2, c.top + 30);
-  ctx.textAlign = "left";
-}
-
-function mix(a: string, b: string, t: number): string {
-  const pa = hex(a);
-  const pb = hex(b);
-  if (!pa || !pb) return a;
-  const r = Math.round(pa[0] + (pb[0] - pa[0]) * t);
-  const g = Math.round(pa[1] + (pb[1] - pa[1]) * t);
-  const bl = Math.round(pa[2] + (pb[2] - pa[2]) * t);
-  return `rgb(${r},${g},${bl})`;
-}
-
-function hex(h: string): [number, number, number] | null {
-  if (!h.startsWith("#")) return null;
-  const s = h.replace("#", "");
-  const e = s.length === 3 ? s.split("").map((c) => c + c).join("") : s;
-  if (e.length !== 6) return null;
-  return [
-    parseInt(e.slice(0, 2), 16),
-    parseInt(e.slice(2, 4), 16),
-    parseInt(e.slice(4, 6), 16),
-  ];
 }

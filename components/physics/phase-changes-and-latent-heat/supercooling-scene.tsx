@@ -1,251 +1,306 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
-  FONT_HUD,
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawLabel,
   hexToRgba,
-  drawSectionTitle,
+  syncCanvas,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
-  useSceneTick,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
+} from "@/components/physics/_shared";
+import { L_FUSION } from "@/lib/physics/thermodynamics/phase-change";
+import { frozenFraction, heatLeftToFreeze } from "@/lib/physics/thermodynamics/latent-heat";
+import { createRng } from "@/lib/physics/thermodynamics/random";
+
+const DURATION = 6;
+/** The seed crystal touches the water at this time, s. */
+const SEED_AT = 1;
+/** The ice needles have crossed the vessel this long after the seed, s. */
+const SPREAD = 3;
+const T_LO = -22;
+const T_HI = 3;
+const MAX_SUPERCOOLING = 20;
+const NEEDLES = 170;
+
+/** How far the freezing has gone at scene time `time`, 0 to 1. */
+function progress(time: number): number {
+  return Math.min(1, Math.max(0, (time - SEED_AT) / SPREAD));
+}
 
 /**
- * FIG.04c — Supercooling and nucleation.
- *
- * Pure water, cooled gently below 0 °C with no nucleation sites, can stay
- * liquid — supercooled. It is metastable: drop in a single seed crystal and the
- * whole vessel flash-freezes in a moment, and the temperature jumps straight
- * back up to 0 °C as the latent heat of fusion, released by the freezing, warms
- * the slush to its melting point. Set how far below zero the water is held, then
- * drop the seed and watch the freeze sweep across.
+ * FIG.05d — supercooled water, seeded. Water held below 0 °C is touched by an
+ * ice crystal. Needles of ice shoot through it and the temperature climbs to
+ * 0 °C, where the freezing stops: only the fraction c·ΔT/L_f has frozen. The
+ * timing and the needle pattern are schematic; the fraction and the heat are
+ * computed.
  */
-
-const FREEZE_MS = 1500;
-const WARM_MS = 600;
-
 export function SupercoolingScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const t = useTranslations("scenes.supercooling");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const [supercoolT, setSupercoolT] = useState(-8);
-  const [seeded, setSeeded] = useState(false);
-  const seedStartRef = useRef(0);
-  const tickRef = useSceneTick(true);
-
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.55,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 300,
+    ratio: 0.6,
+    maxHeight: 400,
+    minHeight: 280,
+    initialWidth: 600,
+    fullView: "fill",
   });
+  const [supercooling, setSupercooling] = useState(8);
+  const fraction = frozenFraction(supercooling);
 
-  useEffect(() => {
+  // Needles at fixed, seeded places, as fractions of the water's box.
+  const needles = useMemo(() => {
+    const rng = createRng(5051);
+    return Array.from({ length: NEEDLES }, () => ({
+      x: rng(),
+      y: rng(),
+      angle: rng() * Math.PI,
+      length: 0.06 + rng() * 0.1,
+    }));
+  }, []);
+
+  const u = (n: number) => n * tokens.scale;
+  // Beaker.
+  const bx = u(16);
+  const bw = Math.min(width * 0.32, u(240));
+  const by = u(26);
+  const bh = height - by - u(16);
+  const waterTop = by + bh * 0.16;
+  const waterH = by + bh - waterTop;
+  // Temperature graph and the bar under it.
+  const gx = bx + bw + u(50);
+  const gy = u(22);
+  const gw = width - gx - u(14);
+  const gh = height - u(90) - gy;
+  const barY = height - u(26);
+  const barH = u(14);
+  const xOf = (time: number) => gx + (time / DURATION) * gw;
+  const yOf = (T: number) => gy + gh - ((T - T_LO) / (T_HI - T_LO)) * gh;
+  const tempAt = (time: number) => -supercooling * (1 - progress(time));
+
+  const hover = useSceneHover(canvasRef, (px, py) => {
+    if (px >= bx && px <= bx + bw && py >= by && py <= by + bh) return "frozen";
+    if (px >= gx && px <= gx + gw && py >= barY - u(6) && py <= barY + barH + u(6)) return "frozen";
+    if (px >= gx && px <= gx + gw && py >= gy && py <= gy + gh) return "temperature";
+    return null;
+  });
+  const key = hover.activeKey;
+  const pointer = hover.pointer;
+
+  const draw = (time: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
+    const ctx = syncCanvas(canvas, width, height);
     if (!ctx) return;
+    const bounds = { width, height };
+    const g = progress(time);
 
-    let raf = 0;
-    const loop = () => {
-      const nowMs = tickRef.current;
-      const elapsed = seeded ? nowMs - seedStartRef.current : 0;
-      const crystalFrac = seeded ? Math.min(1, elapsed / FREEZE_MS) : 0;
-      const temp = seeded
-        ? supercoolT + (0 - supercoolT) * Math.min(1, elapsed / WARM_MS)
-        : supercoolT;
-      draw(
-        ctx,
-        tokens,
-        { supercoolT, seeded, crystalFrac, temp },
-        width,
-        height,
-      );
-      raf = requestAnimationFrame(loop);
+    // Water, then the needles that the freezing front has reached.
+    ctx.fillStyle = hexToRgba(tokens.blue, 0.22);
+    ctx.fillRect(bx, waterTop, bw, waterH);
+    const seedX = bx + bw / 2;
+    const reach = g * Math.hypot(bw / 2, waterH) * 1.02;
+    const shown = Math.round((fraction / frozenFraction(MAX_SUPERCOOLING)) * NEEDLES);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(bx, waterTop, bw, waterH);
+    ctx.clip();
+    ctx.strokeStyle = key === "frozen" ? tokens.textBright : tokens.cyan;
+    ctx.lineWidth = u(key === "frozen" ? 2 : 1.5);
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    for (let i = 0; i < shown; i++) {
+      const n = needles[i];
+      const nx = bx + n.x * bw;
+      const ny = waterTop + n.y * waterH;
+      if (Math.hypot(nx - seedX, ny - waterTop) > reach) continue;
+      const half = (n.length * Math.min(bw, waterH)) / 2;
+      ctx.moveTo(nx - Math.cos(n.angle) * half, ny - Math.sin(n.angle) * half);
+      ctx.lineTo(nx + Math.cos(n.angle) * half, ny + Math.sin(n.angle) * half);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // Beaker walls.
+    ctx.strokeStyle = tokens.textDim;
+    ctx.lineWidth = u(2);
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(bx, by);
+    ctx.lineTo(bx, by + bh);
+    ctx.lineTo(bx + bw, by + bh);
+    ctx.lineTo(bx + bw, by);
+    ctx.stroke();
+
+    // The seed crystal, falling to the surface.
+    if (time < SEED_AT + 0.4) {
+      const fall = Math.min(1, time / SEED_AT);
+      const sy = u(8) + fall * (waterTop - u(8));
+      const r = u(5);
+      ctx.fillStyle = tokens.cyan;
+      ctx.beginPath();
+      ctx.moveTo(seedX, sy - r);
+      ctx.lineTo(seedX + r, sy);
+      ctx.lineTo(seedX, sy + r);
+      ctx.lineTo(seedX - r, sy);
+      ctx.closePath();
+      ctx.fill();
+      drawLabel(ctx, t("seed"), seedX + u(10), sy, { bounds, color: tokens.textLabel, font: tokens.fontHudSmall, direction: "inherit" });
+    }
+
+    // Temperature graph.
+    ctx.strokeStyle = tokens.grid;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (const T of [-20, -10]) {
+      ctx.moveTo(gx, yOf(T));
+      ctx.lineTo(gx + gw, yOf(T));
+    }
+    for (const s of [2, 4, 6]) {
+      ctx.moveTo(xOf(s), gy);
+      ctx.lineTo(xOf(s), gy + gh);
+    }
+    ctx.stroke();
+    ctx.setLineDash([u(4), u(4)]);
+    ctx.strokeStyle = hexToRgba(tokens.axes, 0.7);
+    ctx.beginPath();
+    ctx.moveTo(gx, yOf(0));
+    ctx.lineTo(gx + gw, yOf(0));
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = tokens.gridHeavy;
+    ctx.beginPath();
+    ctx.moveTo(gx, gy);
+    ctx.lineTo(gx, gy + gh);
+    ctx.lineTo(gx + gw, gy + gh);
+    ctx.stroke();
+
+    const curve = (upTo: number) => {
+      ctx.beginPath();
+      ctx.moveTo(xOf(0), yOf(tempAt(0)));
+      for (const s of [SEED_AT, SEED_AT + SPREAD, DURATION]) {
+        const e = Math.min(s, upTo);
+        ctx.lineTo(xOf(e), yOf(tempAt(e)));
+        if (upTo <= s) break;
+      }
     };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [supercoolT, seeded, tokens, tickRef, width, height]);
+    const focusT = key === "temperature" || key === "start";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = hexToRgba(tokens.amber, 0.35);
+    ctx.lineWidth = u(2);
+    curve(DURATION);
+    ctx.stroke();
+    ctx.strokeStyle = tokens.amber;
+    ctx.lineWidth = u(focusT ? 3.5 : 2.5);
+    curve(time);
+    ctx.stroke();
+    ctx.fillStyle = tokens.amber;
+    ctx.beginPath();
+    ctx.arc(xOf(time), yOf(tempAt(time)), u(5), 0, Math.PI * 2);
+    ctx.fill();
+
+    for (const T of [0, -10, -20]) {
+      drawLabel(ctx, String(T), gx - u(6), yOf(T), { bounds, color: tokens.textLabel, align: "right", font: tokens.fontHudSmall });
+    }
+    // On a 280 px phone the graph is too narrow for the "4" beside the axis name.
+    for (const s of gw < u(100) ? [0, 2] : [0, 2, 4]) {
+      drawLabel(ctx, String(s), xOf(s), gy + gh + u(12), { bounds, color: tokens.textLabel, align: "center", font: tokens.fontHudSmall });
+    }
+    drawLabel(ctx, "T (°C)", gx, gy - u(11), { bounds, color: tokens.textLabel, font: tokens.fontHudSmall });
+    drawLabel(ctx, "t (s)", gx + gw, gy + gh + u(12), { bounds, color: tokens.textLabel, align: "right", font: tokens.fontHudSmall });
+
+    // The bar: how much of the water is ice.
+    const frozenNow = fraction * g;
+    drawLabel(ctx, t("iceBar"), gx, barY - u(11), { bounds, color: tokens.textLabel, font: tokens.fontHudSmall, direction: "inherit" });
+    ctx.fillStyle = hexToRgba(tokens.blue, 0.22);
+    ctx.fillRect(gx, barY, gw, barH);
+    ctx.fillStyle = key === "frozen" ? tokens.textBright : tokens.cyan;
+    ctx.fillRect(gx, barY, gw * frozenNow, barH);
+    ctx.strokeStyle = tokens.textDim;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(gx, barY, gw, barH);
+    drawLabel(ctx, `${(frozenNow * 100).toFixed(1)} %`, gx + gw * frozenNow + u(6), barY + barH / 2, {
+      bounds,
+      color: tokens.textBright,
+      font: tokens.fontHudSmall,
+    });
+
+    // Measurement guidelines on the graph.
+    if (pointer && pointer.x >= gx && pointer.x <= gx + gw && pointer.y >= gy && pointer.y <= gy + gh) {
+      const tp = ((pointer.x - gx) / gw) * DURATION;
+      const Tp = tempAt(tp);
+      const at = { x: xOf(tp), y: yOf(Tp) };
+      ctx.strokeStyle = tokens.amber;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([u(4), u(3)]);
+      ctx.beginPath();
+      ctx.moveTo(gx, at.y);
+      ctx.lineTo(at.x, at.y);
+      ctx.lineTo(at.x, gy + gh);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = tokens.bg1;
+      ctx.beginPath();
+      ctx.arc(at.x, at.y, u(5), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = u(2);
+      ctx.stroke();
+      drawLabel(ctx, `${Tp.toFixed(1)} °C`, gx + u(4), at.y - u(10), { bounds, color: tokens.amber, font: tokens.fontHudSmall, plate: tokens.bg1, scale: tokens.scale });
+      drawLabel(ctx, `${tp.toFixed(1)} s`, at.x, gy + gh - u(10), {
+        bounds,
+        color: tokens.textBright,
+        align: "center",
+        font: tokens.fontHudSmall,
+        plate: tokens.bg1,
+        scale: tokens.scale,
+      });
+    }
+  };
+
+  const playback = useScenePlayback({ elementRef: containerRef, draw, duration: DURATION });
+  const g = progress(playback.time);
 
   return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="A beaker of supercooled liquid water held below zero Celsius. Dropping a nucleation seed flash-freezes the whole volume while the temperature jumps back up to zero Celsius as latent heat of fusion is released."
-      />
-      <div className="mt-3 flex items-center gap-3 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="w-44 shrink-0">held at: {supercoolT.toFixed(0)} °C</span>
-        <input
-          type="range"
-          min={-15}
-          max={-1}
-          step={1}
-          value={supercoolT}
-          disabled={seeded}
-          onChange={(e) => setSupercoolT(parseFloat(e.target.value))}
-          className="flex-1"
-          style={{ accentColor: "var(--color-blue)" }}
-        />
-      </div>
-      <div className="mt-2 flex flex-wrap gap-2 font-mono text-xs">
-        <button
-          type="button"
-          onClick={() => {
-            seedStartRef.current = tickRef.current;
-            setSeeded(true);
-          }}
-          disabled={seeded}
-          className="cursor-pointer rounded-sm border px-2 py-0.5 disabled:opacity-40"
-          style={{ borderColor: "var(--color-cyan)", color: "var(--color-cyan)" }}
-        >
-          drop nucleation seed
-        </button>
-        <button
-          type="button"
-          onClick={() => setSeeded(false)}
-          className="cursor-pointer rounded-sm border px-2 py-0.5"
-          style={{ borderColor: "var(--color-fg-4)", color: "var(--color-fg-3)" }}
-        >
-          reset
-        </button>
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas ref={canvasRef} role="img" aria-label={t("aria")} className={SCENE_CANVAS_CLASS} style={{ width, height }} />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} scrub scrubKey="scrub" />
+          <SceneReadout
+            items={[
+              { label: "T", value: `${tempAt(playback.time).toFixed(1)} °C`, color: "var(--color-amber)", guideKey: "temperature" },
+              { label: t("frozen"), value: `${(fraction * g * 100).toFixed(1)} %`, color: "var(--color-cyan)", guideKey: "frozen" },
+              { label: t("released"), value: `${((fraction * g * L_FUSION) / 1000).toFixed(1)} kJ/kg`, guideKey: "released" },
+              { label: t("remaining"), value: `${(heatLeftToFreeze(supercooling) / 1000).toFixed(0)} kJ/kg`, guideKey: "remaining" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("start")}
+            guideKey="start"
+            value={-supercooling}
+            min={-MAX_SUPERCOOLING}
+            max={-1}
+            step={1}
+            onChange={(v) => setSupercooling(-v)}
+            display={`−${supercooling} °C`}
+          />
+        </SceneControlGroup>
       </div>
     </div>
   );
-}
-
-interface DrawState {
-  supercoolT: number;
-  seeded: boolean;
-  crystalFrac: number;
-  temp: number;
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  s: DrawState,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-  drawSectionTitle(ctx, 16, 12, "SUPERCOOLING & NUCLEATION", tokens.textMute);
-
-  const PAD = 16;
-  // beaker geometry (left half)
-  const bw = Math.min(W * 0.32, 200);
-  const bh = H * 0.6;
-  const bx = PAD + 20;
-  const by = H * 0.28;
-
-  // beaker walls
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(bx, by);
-  ctx.lineTo(bx, by + bh);
-  ctx.lineTo(bx + bw, by + bh);
-  ctx.lineTo(bx + bw, by);
-  ctx.stroke();
-
-  const waterTop = by + bh * 0.2;
-  const waterH = by + bh - waterTop;
-
-  // liquid water (blue, slightly deeper blue when colder)
-  ctx.fillStyle = hexToRgba(tokens.blue, 0.32);
-  ctx.fillRect(bx + 1, waterTop, bw - 2, waterH - 1);
-
-  // crystals — radial flash-freeze from a seed near the surface
-  if (s.seeded && s.crystalFrac > 0) {
-    const seedX = bx + bw * 0.5;
-    const seedY = waterTop + 6;
-    const maxR = Math.hypot(bw, waterH);
-    const r = s.crystalFrac * maxR;
-    // ice fill: clip to beaker water box, radial gradient
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(bx + 1, waterTop, bw - 2, waterH - 1);
-    ctx.clip();
-    const g = ctx.createRadialGradient(seedX, seedY, 0, seedX, seedY, r);
-    g.addColorStop(0, hexToRgba(tokens.cyan, 0.7));
-    g.addColorStop(0.85, hexToRgba(tokens.cyan, 0.5));
-    g.addColorStop(1, hexToRgba(tokens.cyan, 0));
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(seedX, seedY, r, 0, Math.PI * 2);
-    ctx.fill();
-
-    // dendrite spikes
-    ctx.strokeStyle = hexToRgba(tokens.textBright, 0.5);
-    ctx.lineWidth = 1;
-    for (let i = 0; i < 14; i++) {
-      const ang = (i / 14) * Math.PI * 2;
-      ctx.beginPath();
-      ctx.moveTo(seedX, seedY);
-      ctx.lineTo(seedX + Math.cos(ang) * r * 0.95, seedY + Math.sin(ang) * r * 0.95);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  // water surface line
-  ctx.strokeStyle = hexToRgba(tokens.blue, 0.8);
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(bx + 1, waterTop);
-  ctx.lineTo(bx + bw - 1, waterTop);
-  ctx.stroke();
-
-  // state label under beaker
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "center";
-  ctx.fillStyle = tokens.textMute;
-  const stateLabel = !s.seeded
-    ? "supercooled liquid"
-    : s.crystalFrac >= 1
-      ? "ice + water slush"
-      : "freezing…";
-  ctx.fillText(stateLabel, bx + bw / 2, by + bh + 16);
-
-  // ── right: big temperature readout + explanation ────────────────────────
-  const rx = bx + bw + 48;
-  ctx.textAlign = "left";
-
-  // thermometer dial-ish readout
-  ctx.font = FONT_HUD;
-  ctx.fillStyle = tokens.textMute;
-  ctx.fillText("temperature", rx, by + 6);
-
-  ctx.font = "bold 30px ui-monospace, monospace";
-  const tempColor = s.temp < -0.2 ? tokens.blue : tokens.cyan;
-  ctx.fillStyle = tempColor;
-  ctx.fillText(`${s.temp.toFixed(1)} °C`, rx, by + 40);
-
-  // freezing-point reference
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillStyle = tokens.textFaint;
-  ctx.fillText("freezing point: 0 °C", rx, by + 62);
-
-  // jump arrow annotation once seeded
-  if (s.seeded) {
-    ctx.fillStyle = tokens.amber;
-    ctx.font = FONT_HUD;
-    ctx.fillText("latent heat released →", rx, by + 92);
-    ctx.fillStyle = tokens.textMute;
-    ctx.font = FONT_HUD_SMALL;
-    ctx.fillText("freezing warms the slush back to 0 °C", rx, by + 110);
-  } else {
-    ctx.fillStyle = tokens.textMute;
-    ctx.font = FONT_HUD_SMALL;
-    ctx.fillText("metastable: no crystal to grow on,", rx, by + 92);
-    ctx.fillText("so it stays liquid below 0 °C", rx, by + 108);
-  }
-
-  ctx.textBaseline = "alphabetic";
 }

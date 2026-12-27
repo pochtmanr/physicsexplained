@@ -1,0 +1,55 @@
+{
+  "statement": "A 200 g sample of an unknown metal is heated to 100 °C in boiling water and dropped into a calorimeter: 150 g of water in a 50 g aluminium cup, both at 22.0 °C. The contents settle at 31.2 °C, and no heat escapes. Take c = 4.186 J/(g·K) for water and 0.897 J/(g·K) for aluminium. Find the heat capacity of the cold side, the specific heat of the metal, and the percentage by which the result would be too low if the cup were forgotten.",
+  "steps": {
+    "approach": {
+      "prompt": "What takes up the heat that the sample gives out?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The water and the cup, which both warm from 22.0 °C to 31.2 °C."
+        },
+        {
+          "id": "b",
+          "text": "The water only: the cup is a container, not part of the experiment.",
+          "why": "The cup touches the water and ends at the same temperature, so it has taken in heat too. Its 45 J/K is nearly 7% of the cold side."
+        },
+        {
+          "id": "c",
+          "text": "The water, the cup and the sample itself.",
+          "why": "The sample is the body that loses heat. Counting it among the bodies that gain heat puts it on both sides of the balance."
+        },
+        {
+          "id": "d",
+          "text": "The cup only, because metal takes up heat faster than water.",
+          "why": "How fast a body warms does not matter once everything has settled. What counts is each body's heat capacity, and the water's is fourteen times the cup's."
+        }
+      ]
+    },
+    "C_cold": {
+      "prompt": "Find the heat capacity of the cold side, water plus cup, in J/K.",
+      "hint": "Add the two: m_w c_w + m_c c_c = 150 × 4.186 + 50 × 0.897.",
+      "commonMistakes": [
+        "added the masses and used one specific heat for both",
+        "left out the cup"
+      ]
+    },
+    "c_s": {
+      "prompt": "Find the specific heat of the metal, in J/(g·K).",
+      "hint": "Heat gained: C × (31.2 − 22.0). Heat lost: m_s c_s × (100 − 31.2). Set them equal and solve for c_s.",
+      "commonMistakes": [
+        "used 100 − 22.0 for the sample's fall instead of 100 − 31.2",
+        "used the final temperature in place of a temperature change"
+      ]
+    },
+    "error": {
+      "prompt": "By what percentage would c_s come out too low if the cup were left out?",
+      "hint": "Without the cup the heat gained is smaller by the cup's share of the cold side: m_c c_c / (m_w c_w + m_c c_c), as a percentage.",
+      "commonMistakes": [
+        "compared the masses, 50 g to 150 g, instead of the heat capacities",
+        "divided the cup's heat capacity by the water's alone"
+      ]
+    }
+  },
+  "finalAnswerProse": "The cold side has 672.75 J/K, and c_s ≈ 0.450 J/(g·K), the value for iron. Forgetting the cup would make it 6.7% too low.",
+  "walkthrough": "Everything that ends warmer than it started has gained heat: the water and the cup. Their combined heat capacity is 150 × 4.186 + 50 × 0.897 = 627.9 + 44.85 = 672.75 J/K, and both rise by 31.2 − 22.0 = 9.2 K, so the heat gained is 672.75 × 9.2 ≈ 6189 J.\n\nThe sample falls by 100 − 31.2 = 68.8 K and gives out 200 × c_s × 68.8 J. Setting the two equal, c_s = 6189 / 13 760 ≈ 0.450 J/(g·K). That is the specific heat of iron, 0.449.\n\nWithout the cup the heat gained would be taken as 627.9 × 9.2 J, smaller by the fraction 44.85 / 672.75 = 6.7%, and c_s would come out as 0.420 J/(g·K): no longer clearly iron. This is why a calorimeter's own heat capacity is measured once and added to the water's in every experiment, often as the mass of water that would take up the same heat."
+}

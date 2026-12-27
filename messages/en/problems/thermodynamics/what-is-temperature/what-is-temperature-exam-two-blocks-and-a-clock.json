@@ -1,0 +1,64 @@
+{
+  "statement": "Block A has a heat capacity of 190 J/K and is at 90 °C. Block B has a heat capacity of 180 J/K and is at 15 °C. They are pressed together inside good insulation. The contact between them passes 5 W for every kelvin of temperature difference. Find (a) the temperature at which they settle, (b) the heat that passes from A to B, (c) the rate constant with which the difference between them decays, and (d) the time until the difference has fallen to 1 K.",
+  "steps": {
+    "approach": {
+      "prompt": "What fixes the temperature at which the two blocks settle?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It is the average of the two starting temperatures, 52.5 °C.",
+          "why": "The plain average is right only for equal heat capacities. Block A takes more energy per kelvin than B, so it changes temperature less and the meeting point lies nearer to A's start."
+        },
+        {
+          "id": "b",
+          "text": "Energy conservation: the heat A loses equals the heat B gains, so the heat capacities weight the average."
+        },
+        {
+          "id": "c",
+          "text": "The contact: a better contact gives a final temperature nearer to that of the hotter block.",
+          "why": "The contact decides how fast the blocks reach equilibrium, not where it is. With any contact at all the insulated pair ends at the same temperature; a poor one only takes longer."
+        },
+        {
+          "id": "d",
+          "text": "Each block keeps its own heat, so they settle when their heat contents are equal.",
+          "why": "Bodies in equilibrium have equal temperatures, not equal energies. A large block and a small one at the same temperature hold very different amounts of internal energy and still exchange no heat."
+        }
+      ]
+    },
+    "T_f": {
+      "prompt": "Find the final temperature, in °C.",
+      "hint": "T_f = (C_A T_A + C_B T_B) / (C_A + C_B) = (190 × 90 + 180 × 15) / 370.",
+      "commonMistakes": [
+        "took the plain average, 52.5 °C",
+        "weighted each temperature by the other block's heat capacity"
+      ]
+    },
+    "Q": {
+      "prompt": "Find the heat that passes from A to B, in joules.",
+      "hint": "Q = C_A (T_A − T_f). Check it against C_B (T_f − T_B).",
+      "commonMistakes": [
+        "multiplied by the full 75 K instead of A's own fall of temperature",
+        "added the two blocks' heat capacities"
+      ]
+    },
+    "k": {
+      "prompt": "Find the rate constant k with which the temperature difference decays, in 1/s.",
+      "hint": "Each second A falls by G ΔT / C_A and B rises by G ΔT / C_B, so the difference shrinks at the rate G (1/C_A + 1/C_B) times itself.",
+      "commonMistakes": [
+        "used G / (C_A + C_B), which treats the pair as one body cooling to a fixed bath",
+        "used only one block's heat capacity"
+      ]
+    },
+    "t": {
+      "prompt": "Find the time until the difference has fallen from 75 K to 1 K, in seconds.",
+      "hint": "ΔT = ΔT₀ e^(−kt), so t = ln(ΔT₀ / ΔT) / k = ln 75 / k.",
+      "commonMistakes": [
+        "used log to base 10 instead of the natural logarithm",
+        "divided 74 K by an initial rate, as if the difference fell in a straight line",
+        "waited for the difference to reach exactly zero, which the exponential never does"
+      ]
+    }
+  },
+  "finalAnswerProse": "The blocks settle at 53.5 °C after 6.93 kJ has passed from A to B. The difference decays with k = 0.0541 per second and is down to 1 K after 79.8 s.",
+  "walkthrough": "(a) Inside insulation the energy A loses is the energy B gains: C_A (T_A − T_f) = C_B (T_f − T_B). Solving, T_f = (190 × 90 + 180 × 15) / (190 + 180) = 19 800 / 370 = 53.5 °C. It lies a little above the plain average of 52.5 °C, because A has the larger heat capacity.\n\n(b) A cools by 90 − 53.51 = 36.49 K, so Q = 190 J/K × 36.49 K = 6930 J. As a check, B warms by 38.51 K and gains 180 × 38.51 = 6930 J.\n\n(c) With a temperature difference ΔT the contact carries G ΔT joules per second. That lowers A's temperature at the rate G ΔT / C_A and raises B's at G ΔT / C_B, so the difference closes at the rate k ΔT with k = G (1/C_A + 1/C_B) = 5 × (1/190 + 1/180) = 0.0541 per second. The difference falls by a factor e every 1/k = 18.5 s.\n\n(d) ΔT = 75 K × e^(−kt) = 1 K gives t = ln 75 / k = 4.317 / 0.0541 = 79.8 s. Strictly the blocks never reach the same temperature, but after a few times 1/k no thermometer could tell them apart."
+}

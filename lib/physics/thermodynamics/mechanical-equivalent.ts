@@ -1,31 +1,24 @@
 /**
- * FIG.02 HEAT, CALORIC, AND COUNT RUMFORD'S CANNONS — pure-TS helpers.
+ * FIG.02 Heat and the caloric theory: the elementary relations.
  *
- * The conceptual pivot of the whole branch: heat is not a conserved fluid
- * ("caloric") but a form of energy. Two nineteenth-century experiments fixed
- * the idea quantitatively.
+ * Work turned entirely into heat warms a mass m of specific heat c by
  *
- * Rumford (1798) bored cannon in Munich and found that friction produces heat
- * without limit — the more work the crank does, the more the water warms, with
- * no asymptote. A finite store of fluid could never do that. Heat tracks
- * *work input*, linearly:
+ *   ΔT = W / (m c),
  *
- *   ΔT = W / (m c).
+ * and a weight m falling a height h does the work W = m g h. The conversion
+ * between the calorie (defined by warming water) and the joule (defined
+ * mechanically) is the mechanical equivalent of heat, 1 cal = 4.186 J for the
+ * 15 °C calorie.
  *
- * Joule (1843–45), in his family's Manchester brewery, let a falling weight
- * turn a paddle wheel in insulated water and measured the temperature rise.
- * The work done by gravity, W = m_w g h, reappeared exactly as heat. The
- * conversion factor between the calorie (defined thermally) and the joule
- * (defined mechanically) is the mechanical equivalent of heat,
- *
- *   1 cal = 4.186 J.
+ * The published numbers of Rumford's 1798 and Joule's 1850 experiments, and
+ * the model the two figures run on, are in `heat-from-work.ts`.
  *
  * React-free, typed. SI throughout: J, kg, m, K. Specific heats in J/(kg·K).
  */
 
 import { g_SI } from "@/lib/physics/constants";
 
-/** Mechanical equivalent of heat: joules per thermochemical calorie. */
+/** Mechanical equivalent of heat: joules per 15 °C calorie (the thermochemical calorie is 4.184 J). */
 export const JOULES_PER_CALORIE = 4.186;
 
 /** Calories → joules. */
@@ -60,7 +53,7 @@ export function workFromFallingWeight(
 
 /**
  * Temperature rise when work W is dissipated as heat in a thermal mass:
- * ΔT = W / (m c). This is the linear, no-asymptote relation Rumford found.
+ * ΔT = W / (m c). It holds until something melts or boils.
  *
  * @param work energy delivered, J
  * @param mass mass being heated, kg
@@ -104,8 +97,8 @@ export function paddleWheelDeltaT(
 
 /**
  * Work delivered by N turns of a crank against a constant friction torque:
- * W = τ · θ = τ · 2π N. Rumford's boring tool, idealised — heat accumulates
- * with every turn and never saturates.
+ * W = τ · θ = τ · 2π N. Rumford's boring tool, idealised: every turn adds
+ * the same heat.
  *
  * @param torque resisting torque, N·m
  * @param turns number of full rotations, ≥ 0
@@ -119,8 +112,7 @@ export function workFromCranking(torque: number, turns: number): number {
   return torque * 2 * Math.PI * turns;
 }
 
-/** Convenience: the linear water temperature vs work curve for the Rumford
- *  scene — ΔT per joule for a given water mass, a constant slope. */
+/** ΔT per joule of work for a given mass of water: the slope of temperature against work. */
 export function rumfordSlope(
   waterMass: number,
   waterSpecificHeat = 4186,

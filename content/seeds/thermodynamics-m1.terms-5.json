@@ -1,0 +1,103 @@
+{
+  "glossary": [
+    {
+      "slug": "latent-heat",
+      "title": "Latent heat",
+      "subtitle": "The heat a substance takes in or gives out while it changes phase, with no change of temperature: 334 kJ/kg to melt ice, 2260 kJ/kg to boil water.",
+      "definition": [
+        "Latent heat is the heat a substance takes in or gives out while it changes from one phase to another, with no change of temperature. Melting a kilogram of ice at 0 °C takes 334 kJ, and boiling a kilogram of water at 100 °C takes 2260 kJ. The word is Latin for hidden: a thermometer does not show this heat.",
+        "The heat needed is Q = mL, where L is the specific latent heat of the change in joules per kilogram. Melting and freezing have the latent heat of fusion, boiling and condensing the latent heat of vaporisation, and a solid that turns straight into vapour the latent heat of sublimation. The energy goes into pulling the molecules out of their arrangement, not into their motion, and comes out again in full when the change is reversed.",
+        "Latent heat is why ice cools a drink mainly by melting, why sweat cools the skin, why a burn from steam is worse than one from boiling water, and why the temperature on a heating curve stands still at 0 °C and at 100 °C. Its value depends on temperature, and the latent heat of vaporisation falls to zero at the critical point. A continuous phase transition has no latent heat."
+      ],
+      "history": "Joseph Black found it in Glasgow about 1761, by comparing a glass of ice and a glass of water warming in the same hall: the ice took in heat for ten and a half hours without rising above 32 °F. He counted 139 Fahrenheit degrees of hidden heat, about 3 % below the modern value, and described the work to colleagues in 1762. It was printed only in his lectures of 1803, four years after his death.",
+      "category": "concept",
+      "relatedPhysicists": ["joseph-black"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "phase-changes-and-latent-heat" }
+      ]
+    },
+    {
+      "slug": "latent-heat-of-fusion",
+      "title": "Latent heat of fusion",
+      "subtitle": "The heat that melts one kilogram of a solid at its melting point without warming it: 334 kJ/kg for ice. Freezing gives the same heat back.",
+      "definition": [
+        "The latent heat of fusion, L_f, is the heat needed to melt one kilogram of a solid at its melting point, without making it any warmer: Q = m·L_f. For ice it is 334 kJ/kg, which is about 80 calories per gram or 6.01 kJ per mole. The same heat comes out when the liquid freezes.",
+        "For water this is a large amount: the heat that melts a kilogram of ice would warm the meltwater from 0 °C to 80 °C. It is why ice cools a drink mainly by melting. A 20 g cube in a 250 g drink at 20 °C brings it to 12.6 °C, while 20 g of water at 0 °C would bring it only to 18.5 °C.",
+        "The energy loosens the crystal lattice so that the molecules can slide past each other; it does not separate them, which is why it is only about a seventh of water's latent heat of vaporisation. When supercooled water is seeded, the latent heat released by the first ice warms the rest to 0 °C, so only the fraction c·ΔT/L_f freezes at once, about 10 % at −8 °C."
+      ],
+      "history": "Joseph Black measured it twice about 1761, counting in Fahrenheit degrees of an equal mass of water. Two glasses warming in a hall gave him 139 degrees, and a lump of ice melted in an equal mass of water at 176 °F gave 144. The modern value is 143.6, or 334 kJ/kg. His lectures containing the work were published in 1803.",
+      "category": "concept",
+      "relatedPhysicists": ["joseph-black"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "phase-changes-and-latent-heat" }
+      ]
+    },
+    {
+      "slug": "latent-heat-of-vaporisation",
+      "title": "Latent heat of vaporisation",
+      "subtitle": "The heat that turns one kilogram of a liquid into vapour without warming it: 2260 kJ/kg for water at 100 °C. Condensing gives the same heat back.",
+      "definition": [
+        "The latent heat of vaporisation, L_v, is the heat needed to turn one kilogram of a liquid into vapour without changing its temperature: Q = m·L_v. For water boiling at 100 °C it is 2260 kJ/kg, or 40.65 kJ per mole, nearly seven times its latent heat of fusion. The vapour gives the same heat back when it condenses.",
+        "Most of the heat pulls the molecules of the liquid apart. The rest is work: a kilogram of water becomes 1.67 m³ of steam at atmospheric pressure and has to push the air back, which takes about 170 kJ, 7.5 % of the total. The value depends on temperature. For water it is about 2500 kJ/kg at 0 °C and 2420 kJ/kg at the temperature of skin, and it falls to zero at the critical point, 374 °C.",
+        "It explains why sweat cools: each gram that evaporates takes about 2.4 kJ from the skin. It explains why steam burns badly, since a gram that condenses gives up 2260 J before it even begins to cool, and why a pan takes far longer to boil dry than to come to the boil. On a heating curve it is the long flat stretch at 100 °C."
+      ],
+      "history": "Joseph Black measured the heat hidden in steam in Glasgow in the early 1760s and found about 810 Fahrenheit degrees of an equal mass of water; the modern figure is about 970. James Watt, in the same town, found in 1763 how much of an engine's steam was wasted in heating its cylinder, and in 1765 thought of the separate condenser. In 1884 Frederick Trouton noticed that the molar latent heat of many liquids is nearly proportional to their boiling temperature.",
+      "category": "concept",
+      "relatedPhysicists": ["joseph-black"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "phase-changes-and-latent-heat" }
+      ]
+    },
+    {
+      "slug": "phase-transition",
+      "title": "Phase transition",
+      "subtitle": "The change of a substance from one phase to another, such as melting or boiling, at a definite temperature for a given pressure.",
+      "definition": [
+        "A phase transition is the change of a substance from one phase to another: melting and freezing between solid and liquid, vaporisation and condensation between liquid and gas, sublimation and deposition between solid and gas. At a given pressure it happens at one definite temperature. On a phase diagram it is the crossing of a line.",
+        "Melting, boiling and sublimation are first-order transitions. The density jumps, the two phases can exist side by side, and heat is taken in or given out with no change of temperature: the latent heat. In a continuous transition nothing jumps and there is no latent heat. Liquid and vapour become one in this way at the critical point, and iron loses its magnetism in this way at its Curie temperature.",
+        "A first-order transition needs somewhere to start, such as a speck of dust on which the first crystal can form. Without one, a liquid can be cooled below its freezing point and stay liquid: it is supercooled, and freezes suddenly when it is disturbed."
+      ],
+      "history": "Joseph Black showed in 1761 and 1762 that melting and boiling take in heat at a fixed temperature. Charles Cagniard de la Tour found in 1822 that a liquid and its vapour cease to differ above a certain temperature, and Thomas Andrews named that critical point in 1869. Gibbs's phase rule of 1875 to 1878 says how many phases can exist together. In 1944 Lars Onsager solved a model of a continuous transition exactly.",
+      "category": "phenomenon",
+      "relatedPhysicists": ["joseph-black"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "phase-changes-and-latent-heat" },
+        { "branchSlug": "thermodynamics", "topicSlug": "the-clausius-clapeyron-relation" },
+        { "branchSlug": "thermodynamics", "topicSlug": "critical-phenomena-and-universality" }
+      ]
+    },
+    {
+      "slug": "phase-diagram",
+      "title": "Phase diagram",
+      "subtitle": "A map of pressure against temperature that shows where a substance is solid, liquid or gas, and the lines on which two phases exist together.",
+      "definition": [
+        "A phase diagram is a map that shows which phase of a substance is stable at each temperature and pressure. Three lines divide it into solid, liquid and vapour. On a line the two phases on either side exist together, and crossing a line is a phase transition.",
+        "The three lines meet at the triple point, where all three phases exist together: 273.16 K and 611.657 Pa for water. The line between liquid and vapour ends at the critical point, 647.1 K and 22.06 MPa for water, beyond which there is one supercritical fluid. Following one atmosphere across the map of water meets the melting line at 0 °C and the boiling line at 100 °C. Carbon dioxide has its triple point at 5.185 bar, so at one atmosphere dry ice passes straight to gas at −78.5 °C.",
+        "The slope of each line follows from the latent heat and the change of volume, by the Clausius–Clapeyron relation. The melting line leans towards higher temperature for almost every substance and the other way for water, because ice is less dense than water: under 200 MPa ice melts at −21 °C. Gibbs's phase rule explains the shape: one phase fills a region, two share a line, three meet at a point."
+      ],
+      "history": "Thomas Andrews named the critical point in 1869, James Thomson named the triple point in 1871, and Josiah Willard Gibbs gave the phase rule in a paper published from 1875 to 1878. From 1900 Gustav Tammann and others found kinds of ice that exist only under high pressure, and more than twenty are now known.",
+      "category": "concept",
+      "relatedPhysicists": ["thomas-andrews", "benoit-clapeyron"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-clausius-clapeyron-relation" },
+        { "branchSlug": "thermodynamics", "topicSlug": "phase-changes-and-latent-heat" }
+      ]
+    },
+    {
+      "slug": "triple-point",
+      "title": "Triple point",
+      "subtitle": "The one temperature and pressure at which the solid, liquid and vapour of a substance exist together: 273.16 K and 611.657 Pa for water.",
+      "definition": [
+        "The triple point of a substance is the one temperature and pressure at which its solid, liquid and vapour exist together in balance. On a phase diagram it is where the three lines meet. For water it is 273.16 K (0.01 °C) and 611.657 Pa, about six thousandths of an atmosphere.",
+        "Unlike a melting or boiling point it cannot shift, because with three phases present neither temperature nor pressure is free to change. Heat added to a sealed cell of ice, water and vapour only melts some ice. It is also the lowest pressure at which the liquid can exist. Carbon dioxide has its triple point at 5.185 bar, which is why dry ice in a room sublimes and never melts.",
+        "Because any laboratory can reproduce it with pure water in a sealed glass cell, the triple point of water defined the kelvin from 1954 to 2019 as exactly 273.16 K. Since 20 May 2019 the kelvin is fixed by the Boltzmann constant, and the triple point is a measured quantity, 273.1600 K to within about 0.0001 K. It lies 0.01 K above the ordinary freezing point because of its low pressure and because the cell holds no air."
+      ],
+      "history": "James Thomson, brother of Lord Kelvin, named it in 1871, and Gibbs's phase rule of 1875 to 1878 explained why it is a single point. In 1948 the General Conference on Weights and Measures set the triple point of water at exactly 0.01 °C, and in 1954 it defined the thermodynamic temperature scale by assigning it 273.16 degrees exactly. The definition held until 2019.",
+      "category": "concept",
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "phase-changes-and-latent-heat" },
+        { "branchSlug": "thermodynamics", "topicSlug": "the-clausius-clapeyron-relation" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Linear Thermal Expansion",
+  "whatItSolves": "Gives the change in length of a solid when its temperature changes. The change is in proportion to the original length and to the change of temperature; the constant of proportion, the coefficient of linear expansion, belongs to the material.",
+  "whenToUse": "Rails, bridges, pipes, wires and rods that warm or cool by tens of kelvin: how much they grow, what gap to leave, how far a pendulum's length drifts. With the measured change it gives the coefficient of a material.",
+  "whenNotTo": "For liquids and gases, which have no fixed shape: use volume expansion. Across a melting point or another change of structure. For a body held so that it cannot expand, which builds up stress instead. Over hundreds of kelvin, where the coefficient itself changes.",
+  "commonMistakes": "Converting the temperature change to kelvin by adding 273.15: a difference is the same number in kelvin and in degrees Celsius. Using the volume coefficient, three times too large. Forgetting that a hole in a plate grows as if it were filled with the plate's material.",
+  "validity": "A first-order law: good while the fractional change in length is small and the coefficient can be taken as constant, which holds for most solids over tens of kelvin near room temperature.",
+  "symbols": {
+    "dL": "Change in length. Positive when the body is warmed, for almost all materials.",
+    "alpha": "Coefficient of linear expansion of the material: about 12 × 10⁻⁶ per kelvin for steel, 23 × 10⁻⁶ for aluminium, 8.5 × 10⁻⁶ for ordinary glass.",
+    "L": "Length before the change.",
+    "dT": "Change of temperature. The same number in kelvin and in degrees Celsius."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "statement": "A brick wall is 0.20 m thick and has an area of 12 m². Its inner face is at 18 °C and its outer face at 2 °C. The thermal conductivity of the brick is 0.80 W/(m·K). Find the temperature difference across the wall and the heat that crosses it each second, in a steady state.",
+  "steps": {
+    "approach": {
+      "prompt": "Which relation gives the steady heat flow through a flat slab?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "P = kAd/ΔT: a thicker wall and a smaller difference pass more heat.",
+          "why": "This has the thickness and the difference the wrong way up. A thicker wall has a gentler temperature slope, so it passes less heat, and a larger difference drives more."
+        },
+        {
+          "id": "b",
+          "text": "P = kAΔT/d: the flux is k times the temperature slope ΔT/d, times the area."
+        },
+        {
+          "id": "c",
+          "text": "Q = mcΔT: the heat needed to warm the bricks by the temperature difference.",
+          "why": "That is the energy stored when the wall's own temperature changes. In a steady state nothing in the wall is warming up; heat only passes through it."
+        },
+        {
+          "id": "d",
+          "text": "P = σA(T⁴ − T₀⁴): the Stefan–Boltzmann law for the two faces.",
+          "why": "That describes radiation between surfaces across a gap. Inside the solid brick, heat travels by conduction."
+        }
+      ]
+    },
+    "dT": {
+      "prompt": "Find the temperature difference ΔT between the two faces, in kelvin.",
+      "hint": "A difference of 1 °C is a difference of 1 K, so no conversion is needed.",
+      "commonMistakes": [
+        "added 273 to the difference",
+        "added the two temperatures instead of subtracting"
+      ]
+    },
+    "P": {
+      "prompt": "Find the power P that crosses the wall, in watts.",
+      "hint": "P = kAΔT/d, with d in metres.",
+      "commonMistakes": [
+        "multiplied by the thickness instead of dividing by it",
+        "left out the area and gave the flux, 64 W/m²"
+      ]
+    }
+  },
+  "finalAnswerProse": "The faces differ by 16 K and the wall passes 768 W.",
+  "walkthrough": "In a steady state the temperature falls in a straight line through the wall, so its slope is ΔT/d = 16 K / 0.20 m = 80 K/m.\n\nFourier's law gives the flux, q = k ΔT/d = 0.80 × 80 = 64 W per square metre, and over 12 m² the power is P = 64 × 12 = 768 W.\n\nThat is the power of a small electric heater, running for as long as the faces stay at those temperatures. Note that the temperatures given are those of the faces. If only the air temperatures were known, the resistance of the air layers on each side would have to be added, and the flow would be smaller."
+}

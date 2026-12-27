@@ -1,0 +1,15 @@
+{
+  "name": "Volume Thermal Expansion",
+  "whatItSolves": "Gives the change in volume of a solid or liquid when its temperature changes. For a solid that expands alike in every direction the volume coefficient is three times the linear one, because all three dimensions stretch at once.",
+  "whenToUse": "How much a liquid overflows a full vessel on warming, how the density of a liquid changes with temperature, how far the liquid moves in a thermometer. For a hollow vessel: its capacity grows as if it were solid.",
+  "whenNotTo": "For gases, whose volume follows the gas law and depends on pressure as well. For water between 0 °C and 4 °C, where the coefficient is negative, and near it, where it changes fast. Over a range so wide that the coefficient cannot be taken as constant.",
+  "commonMistakes": "Using the linear coefficient for a volume. Forgetting that the container expands too, so that the liquid's apparent expansion is smaller than its real one. Applying β = 3α to a liquid, which has no linear coefficient, or to a crystal that expands differently along different axes.",
+  "validity": "A first-order law for small fractional changes of volume with a constant coefficient. The relation β = 3α neglects terms of order (α ΔT)² and holds for isotropic solids.",
+  "symbols": {
+    "dV": "Change in volume.",
+    "beta": "Coefficient of volume expansion: 1.81 × 10⁻⁴ per kelvin for mercury, about 1.09 × 10⁻³ for ethanol, about 2.6 × 10⁻⁵ for ordinary glass.",
+    "V": "Volume before the change.",
+    "dT": "Change of temperature, the same number in kelvin and in degrees Celsius.",
+    "alpha": "Coefficient of linear expansion of the same solid."
+  }
+}

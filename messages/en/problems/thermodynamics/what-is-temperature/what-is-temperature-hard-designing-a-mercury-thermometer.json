@@ -1,0 +1,64 @@
+{
+  "statement": "A thermometer maker has a glass bulb that holds 250 mm³ of mercury and wants the thread to move 1.5 mm along the stem for every kelvin. The volume expansion coefficient of mercury is 1.81 × 10⁻⁴ per kelvin and that of the glass is 2.55 × 10⁻⁵ per kelvin. Find the cross-section of the bore that is needed, and its diameter.",
+  "steps": {
+    "approach": {
+      "prompt": "What volume of mercury enters the bore when the thermometer warms by one kelvin?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The expansion of the mercury less the expansion of the bulb that holds it: V(β_mercury − β_glass) per kelvin."
+        },
+        {
+          "id": "b",
+          "text": "The whole expansion of the mercury, V β_mercury per kelvin.",
+          "why": "The glass bulb is warmed too, and its capacity grows as if it were solid glass. Part of the mercury's extra volume is taken up by the larger bulb, and only the rest is pushed into the bore."
+        },
+        {
+          "id": "c",
+          "text": "The sum of both expansions, V(β_mercury + β_glass) per kelvin.",
+          "why": "The two expansions work against each other in the bore. A bulb that grows makes more room for the mercury and lowers the thread; it does not push more mercury out."
+        },
+        {
+          "id": "d",
+          "text": "None: mercury and glass are warmed together, so the level cannot change.",
+          "why": "That would be true only if both had the same expansion coefficient. Mercury's is about seven times that of glass, which is the reason a thermometer works at all."
+        }
+      ]
+    },
+    "beta_app": {
+      "prompt": "Find the apparent expansion coefficient of mercury in this glass, per kelvin.",
+      "hint": "β_app = β_mercury − β_glass = 1.81 × 10⁻⁴ − 0.255 × 10⁻⁴.",
+      "commonMistakes": [
+        "added the two coefficients",
+        "subtracted the linear coefficient of glass, one third of the value given"
+      ]
+    },
+    "A_formula": {
+      "prompt": "Write the cross-section A of the bore as a formula in V, beta_l, beta_g and s, where s is the movement of the thread per kelvin.",
+      "hint": "In one kelvin a volume V(β_l − β_g) enters the bore and fills a length s of it: A × s = V(β_l − β_g).",
+      "commonMistakes": [
+        "left out the expansion of the glass",
+        "multiplied by s instead of dividing by it"
+      ]
+    },
+    "A": {
+      "prompt": "Find the cross-section of the bore, in mm².",
+      "hint": "A = 250 mm³ × 1.555 × 10⁻⁴ K⁻¹ / (1.5 mm/K).",
+      "commonMistakes": [
+        "used 1.81 × 10⁻⁴ and got 0.030 mm²",
+        "converted the volume to m³ but kept s in mm"
+      ]
+    },
+    "d": {
+      "prompt": "Find the diameter of the bore, in mm.",
+      "hint": "A = π d²/4, so d = √(4A/π).",
+      "commonMistakes": [
+        "used A = π d² and got the radius",
+        "forgot the square root",
+        "gave the radius instead of the diameter"
+      ]
+    }
+  },
+  "finalAnswerProse": "The bore must have a cross-section of 0.0259 mm², which is a diameter of 0.182 mm.",
+  "walkthrough": "Warm the thermometer by one kelvin. The mercury in the bulb grows by V β_mercury and the bulb's capacity grows by V β_glass, so the volume that no longer fits is V(β_mercury − β_glass). The difference of the coefficients is the apparent expansion coefficient: 1.81 × 10⁻⁴ − 0.255 × 10⁻⁴ = 1.555 × 10⁻⁴ per kelvin. For 250 mm³ that is 0.0389 mm³ per kelvin.\n\nThis surplus goes up the bore and must fill 1.5 mm of it, so the bore's cross-section is A = 0.0389 mm³ / 1.5 mm = 0.0259 mm².\n\nA circular bore has A = π d²/4, so d = √(4 × 0.0259 / π) = 0.182 mm. Ignoring the expansion of the glass would have given a bore of 0.196 mm, and in that bore the thread moves only 1.29 mm per kelvin instead of the 1.5 mm that was wanted."
+}

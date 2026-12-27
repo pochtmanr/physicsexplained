@@ -1,0 +1,13 @@
+{
+  "name": "Molar Heat Capacity from Specific Heat",
+  "whatItSolves": "Turns a specific heat, counted per kilogram, into a molar heat capacity, counted per mole: multiply by the molar mass. It compares substances atom for atom, or molecule for molecule, where the specific heat compares them weight for weight.",
+  "whenToUse": "Comparing the heat capacities of different elements, checking a solid against the Dulong–Petit value of about 25 J/(mol·K), or finding a molar mass from a measured specific heat.",
+  "whenNotTo": "When the amount of substance is not known, as for a mixture or an alloy of unknown make-up. For a compound, the result is per mole of molecules; divide by the number of atoms in the molecule before comparing it with the Dulong–Petit value.",
+  "commonMistakes": "Using the molar mass in grams per mole with a specific heat per kilogram, which gives a result a thousand times too large. Comparing a compound per mole of molecules with an element per mole of atoms. Dividing by the molar mass where it should multiply.",
+  "validity": "A definition, so it always holds. Both heat capacities must be for the same conditions: the same temperature, and for a gas the same choice of fixed volume or fixed pressure.",
+  "symbols": {
+    "C_molar": "Molar heat capacity: the heat that warms one mole by one kelvin.",
+    "M": "Molar mass, the mass of one mole. For copper 0.0635 kg/mol.",
+    "c": "Specific heat capacity, per kilogram."
+  }
+}

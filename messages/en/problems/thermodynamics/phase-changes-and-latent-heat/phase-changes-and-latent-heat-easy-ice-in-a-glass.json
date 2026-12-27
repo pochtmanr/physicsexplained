@@ -1,0 +1,47 @@
+{
+  "statement": "An ice cube of mass 20 g, already at 0 °C, is dropped into a glass holding 250 g of water. Find the heat the cube takes in to melt, and by how much that heat alone lowers the temperature of the water. Use L_f = 334 kJ/kg and c = 4.186 kJ/(kg·K) for water, and ignore heat from the room.",
+  "steps": {
+    "approach": {
+      "prompt": "The cube is at 0 °C and so is the water it turns into. Which expression gives the heat it takes in while melting?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Q = m·c·ΔT with ΔT = 0, so no heat at all.",
+          "why": "During melting the temperature does not change, but heat still goes in. The formula m·c·ΔT covers only heat that changes a temperature; melting has its own term."
+        },
+        {
+          "id": "b",
+          "text": "Q = m·L_f: the mass times the latent heat of fusion."
+        },
+        {
+          "id": "c",
+          "text": "Q = m·L_v, the latent heat of vaporisation.",
+          "why": "That is the heat to turn liquid into vapour at the boiling point. Melting uses the latent heat of fusion, which for water is nearly seven times smaller."
+        },
+        {
+          "id": "d",
+          "text": "Q = m·c·ΔT with the specific heat of ice.",
+          "why": "The specific heat of ice gives the heat to warm ice that is below 0 °C. This cube is already at its melting point, so all the heat goes into the change of phase."
+        }
+      ]
+    },
+    "Q": {
+      "prompt": "Find the heat the ice cube takes in to melt, in kJ.",
+      "hint": "Q = m·L_f, with the mass in kilograms: 20 g = 0.020 kg.",
+      "commonMistakes": [
+        "left the mass in grams, getting 6680",
+        "used 2260 kJ/kg, the latent heat of vaporisation"
+      ]
+    },
+    "dT": {
+      "prompt": "That heat comes out of the 250 g of water. Find the fall in the water's temperature, in K.",
+      "hint": "The water gives up Q = m_w·c·ΔT, so ΔT = Q / (m_w·c).",
+      "commonMistakes": [
+        "divided by the mass of the ice instead of the mass of the water",
+        "used c in J/(kg·K) with Q in kJ"
+      ]
+    }
+  },
+  "finalAnswerProse": "Melting the cube takes 6.68 kJ, which cools the 250 g of water by about 6.4 K.",
+  "walkthrough": "The cube is at its melting point, so every joule it takes in goes into melting: Q = m·L_f = 0.020 kg × 334 kJ/kg = 6.68 kJ.\n\nThat heat is supplied by the water in the glass. Water that gives up 6.68 kJ cools by ΔT = Q / (m_w·c) = 6.68 / (0.250 × 4.186) ≈ 6.4 K.\n\nThe melted ice is then 20 g of water at 0 °C, which mixes in and lowers the temperature a little more. If the drink started at 20 °C, mixing takes it from 13.6 °C to about 12.6 °C: one more kelvin. Most of the cooling came from the melting, not from the ice being cold."
+}

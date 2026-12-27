@@ -19,6 +19,12 @@ export const thermodynamicsSeo: BranchTopicSeo = {
       en: "Specific heat is the energy needed to warm one kilogram by one degree: Q = mcΔT. Why water warms so slowly, and how a calorimeter measures heat.",
     },
   },
+  "how-heat-travels": {
+    title: { en: "Heat Transfer: Conduction, Convection and Radiation" },
+    description: {
+      en: "Heat travels by conduction, convection and radiation. Fourier's law, the T⁴ law, Newton's law of cooling, and why steel feels colder than wood in one room.",
+    },
+  },
   "phase-changes-and-latent-heat": {
     title: { en: "Phase Changes and Latent Heat: Melting and Boiling" },
     description: {

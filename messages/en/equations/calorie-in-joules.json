@@ -1,0 +1,11 @@
+{
+  "name": "The Calorie in Joules",
+  "whatItSolves": "Converts heat given in calories into joules. The 15 °C calorie, the heat that warms one gram of water from 14.5 °C to 15.5 °C, is 4.186 J (4.1855 J to five figures).",
+  "whenToUse": "Reading older tables and papers, where heat is in calories. Food energy, where the Calorie of a label is a kilocalorie, about 4.2 kJ. Problems that give the specific heat of water as 1 cal/(g·°C).",
+  "whenNotTo": "In chemistry tables that use the thermochemical calorie, which is exactly 4.184 J by definition. In steam tables that use the international table calorie, 4.1868 J. Check which calorie a source means when the fourth figure matters.",
+  "commonMistakes": "Treating the food Calorie as a calorie: it is a thousand times larger. Calling 4.186 J the thermochemical calorie. Dividing by 4.186 when going from calories to joules instead of multiplying.",
+  "validity": "A definition, so exact for the calorie named. The different calories differ from one another by less than 0.6 %.",
+  "symbols": {
+    "cal": "The 15 °C calorie, the heat that warms 1 g of water by 1 °C near 15 °C."
+  }
+}

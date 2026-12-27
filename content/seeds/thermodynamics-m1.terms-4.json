@@ -1,0 +1,106 @@
+{
+  "glossary": [
+    {
+      "slug": "thermal-conduction",
+      "title": "Thermal conduction",
+      "subtitle": "Heat passing through a material that stays in place, from the hotter part to the colder, handed on from atom to atom.",
+      "definition": [
+        "Thermal conduction is the passage of heat through a material, or between bodies that touch, while the material itself does not move. In a solid the energy spreads as vibrations of the atoms; in a metal the free electrons carry most of it, which is why good conductors of electricity also conduct heat well. It is one of three ways heat travels, beside convection and thermal radiation.",
+        "Fourier's law says how much flows: the heat crossing each square metre per second is q = −k dT/dx, the thermal conductivity k times the slope of the temperature, directed from hot to cold. A flat slab of area A and thickness d passes P = kAΔT/d. Conductivities span more than four powers of ten, from about 400 W/(m·K) for copper and 1 for glass to 0.026 for still air. Layers crossed in turn add their thermal resistances d/(kA), so a single window pane passes about 115 W per square metre at 20 degrees of difference, not the 4800 W its glass alone would allow: the films of air on its faces do most of the insulating.",
+        "Two other properties are built from k, the density ρ and the specific heat capacity c. The diffusivity k/(ρc) sets how fast a change of temperature spreads: the time to cross a thickness L is about L² divided by it. The effusivity √(kρc) sets the temperature at which two bodies meet when they touch, and so explains why steel at 20 °C feels colder than wood at 20 °C: skin at 33 °C drops to about 21 °C on steel and only to 29 °C on pine."
+      ],
+      "history": "Joseph Fourier presented the law of conduction and the heat equation to the Paris Institute on 21 December 1807, and solved the equation with the sums of sines and cosines now named after him. Lagrange and Laplace objected to the mathematics and Biot to the derivation; the work won the Institute's prize for 1811 and was printed in 1822 as Théorie analytique de la chaleur. Gustav Wiedemann and Rudolph Franz found in 1853 that metals conduct heat and electricity in nearly the same ratio. James Dewar's vacuum flask of 1892 removed the conducting air from between two walls.",
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "joseph-fourier"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "how-heat-travels"
+        }
+      ]
+    },
+    {
+      "slug": "convection",
+      "title": "Convection",
+      "subtitle": "Heat carried by a liquid or gas that moves: warm fluid flows to a colder place and cooler fluid returns to be warmed.",
+      "definition": [
+        "Convection is the transfer of heat by a fluid that moves and takes its energy along. It is one of three ways heat travels, beside conduction and thermal radiation, and it needs a liquid or a gas that is free to flow. Because fluids conduct poorly, convection usually carries far more heat than conduction through the same fluid would.",
+        "In natural convection the flow is driven by buoyancy. Warmed fluid expands and becomes less dense, gravity pulls harder on the cooler fluid beside it, and the warm fluid is pushed up. So it is warm fluid that rises, not heat, and in free fall there is no natural convection. The motion starts only when buoyancy overcomes viscosity and conduction: a layer heated from below between rigid plates turns over when its Rayleigh number, Ra = gβΔT d³/(να), passes about 1708. For 5 mm of water that is a difference of about 1 K. In forced convection a fan, a pump or the wind drives the flow and removes heat faster.",
+        "The power leaving a surface is written P = hA(T_s − T_f), with a heat-transfer coefficient h that depends on the flow: about 7 W/(m²·K) for a cup in still air, about 23 in a draught of 3 m/s. Insulation such as fur, wool, foam and double glazing works mainly by holding air still, so that convection stops and only the weak conduction of air remains. Convection also moves the atmosphere, the oceans, the Earth's mantle and the outer layers of the Sun."
+      ],
+      "history": "George Hadley explained the trade winds in 1735 by a loop of air rising near the equator. Count Rumford showed in the 1780s and 1790s that fur, wool and feathers insulate by keeping air still, and in 1797 argued, wrongly, that fluids carry heat only by moving. William Prout proposed the word convection in 1834. Henri Bénard observed regular convection cells in a thin heated layer in 1900, and Lord Rayleigh calculated in 1916 when a layer heated from below begins to move.",
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "count-rumford"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "how-heat-travels"
+        }
+      ]
+    },
+    {
+      "slug": "thermal-radiation",
+      "title": "Thermal radiation",
+      "subtitle": "The electromagnetic radiation, mostly infrared, that every body emits because of its temperature; it carries heat across empty space.",
+      "definition": [
+        "Thermal radiation is the electromagnetic radiation that every body emits because of its temperature. It needs no material to travel through, so it is the one way heat crosses a vacuum, as from the Sun to the Earth. Bodies near room temperature emit it in the infrared; from about 525 °C a solid glows visibly red, and hotter bodies emit at shorter wavelengths still. It is one of three ways heat travels, beside conduction and convection.",
+        "A surface of area A at absolute temperature T emits the power P = εσAT⁴, the Stefan–Boltzmann law, with σ = 5.670374419 × 10⁻⁸ W/(m²·K⁴). It also absorbs radiation from its surroundings at T₀, so its net loss is εσA(T⁴ − T₀⁴): zero in thermal equilibrium, although the emission never stops. A square metre of painted surface at 80 °C in a room at 20 °C emits 794 W, absorbs 377 W and loses 417 W. The wavelength of strongest emission is b/T with b = 2.898 mm·K: about 10 µm at room temperature and about 500 nm for the Sun.",
+        "The emissivity ε, between 0 and 1, says how well a surface emits, and by Kirchhoff's law it equals how well the surface absorbs at the same wavelength. A black body has ε = 1. Black and white describe visible light only: white paint, skin, water and brick all have emissivities of 0.9 or more in the infrared, while bare polished metal has a few hundredths, which is why vacuum flasks are silvered. The full spectrum is given by Planck's law, the subject of black-body radiation."
+      ],
+      "history": "Marc-Auguste Pictet found in 1790 that a cold object in front of a mirror cools a distant thermometer, and Pierre Prévost explained in 1791 that all bodies radiate and absorb at all times. William Herschel discovered infrared radiation in 1800, and John Leslie showed in 1804 that a blackened surface radiates more than a polished one at the same temperature. Gustav Kirchhoff stated in 1859 that a body emits as well as it absorbs. Josef Stefan found the fourth-power law in 1879 and Ludwig Boltzmann derived it in 1884; Wilhelm Wien found how the peak moves in 1893, and Max Planck gave the whole spectrum in 1900.",
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "gustav-kirchhoff"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "how-heat-travels"
+        }
+      ]
+    },
+    {
+      "slug": "supercooling",
+      "title": "Supercooling",
+      "subtitle": "Cooling a liquid below its freezing point without it turning solid; clean water can stay liquid many degrees below 0 °C until something starts the ice.",
+      "definition": [
+        "Supercooling is the cooling of a liquid below its freezing point without it becoming solid. Below that point the solid is the stable phase, but a crystal must start somewhere, usually on a speck of dust or a scratch in the vessel. Clean water in a smooth container, cooled gently, finds no start and stays liquid. The state is metastable: a knock or a crystal of ice ends it.",
+        "When the ice starts it spreads through the water in a second or two, and the temperature jumps to 0 °C. Only part of the water freezes. Each gram of ice gives out its latent heat of fusion, which warms the rest, and at 0 °C ice and water are in balance and the freezing stops. The fraction that freezes is f = cΔT/L_f, about 1.25 % for each degree of supercooling: one tenth from −8 °C. The remaining heat must leave through the walls, so the water is not frozen any sooner.",
+        "Pure water at ordinary pressure can be supercooled to about −48 °C; pure droplets in clouds stay liquid to about −37 °C. Supercooled drops cause freezing rain and the icing of aircraft, and reusable hand warmers work by the same delay in a salt solution. Supercooling is not the lowering of the freezing point by dissolved salt, which is a stable state. The matching delay at the boiling point is called superheating."
+      ],
+      "history": "Daniel Fahrenheit described supercooled water in 1724: on 2 March 1721 he had left a sealed glass ball of rain water in the frost at about −9 °C, and it stayed liquid until he broke the seal. Joseph Black described the effect in his lectures, printed in 1803, and his latent heat explains why the water warms to the freezing point when ice forms. In 2011 Emily Moore and Valeria Molinero placed the limit for pure water at about −48 °C by computer simulation.",
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "daniel-fahrenheit"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "phase-changes-and-latent-heat"
+        }
+      ]
+    },
+    {
+      "slug": "phase",
+      "title": "Phase",
+      "subtitle": "A form of matter that is the same throughout in composition, structure and properties, such as ice, liquid water or steam.",
+      "definition": [
+        "A phase is a form of matter that is uniform all the way through: one composition, one structure and the same physical properties at every point. Ice, liquid water and water vapour are three phases of one substance. Where two phases meet there is a sharp boundary, and across it properties such as density change abruptly: water at one atmosphere goes from 917 to 1000 kg/m³ on melting and falls by a factor of 1600 on boiling. Inside a phase they change smoothly.",
+        "Phase is a finer word than state of matter. Solid, liquid, gas and plasma are states; one state can hold several phases. Oil and water are two liquid phases, diamond and graphite two solid phases of carbon, and more than twenty crystalline phases of ice are known. Phases can also differ only in their kind of order, as a magnet differs from the same iron above its magnetic transition, or a superfluid from an ordinary liquid.",
+        "Which phase is stable depends on temperature and pressure and is shown on a phase diagram. On a line of the diagram two phases exist together; crossing it is a phase transition, which for melting, boiling and sublimation takes or gives a latent heat. The Gibbs phase rule, F = C − P + 2, limits how many phases can coexist: three for a pure substance, and only at its triple point. This sense of the word is unrelated to the phase of a wave."
+      ],
+      "history": "Around 1761 Joseph Black showed that ice takes in a large amount of heat while it melts without getting warmer, so two phases at one temperature differ in energy. Josiah Willard Gibbs gave the theory of phases in balance, with the phase rule, in a paper printed between 1875 and 1878. Gustav Tammann described the first high-pressure forms of ice in 1900, and Percy Bridgman continued the work from 1912.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "phase-changes-and-latent-heat"
+        }
+      ]
+    }
+  ]
+}

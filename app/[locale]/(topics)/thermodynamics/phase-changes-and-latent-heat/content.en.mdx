@@ -4,19 +4,24 @@ import { SceneCard } from "@/components/layout/scene-card";
 import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { BlackTwoGlobesScene } from "@/components/physics/phase-changes-and-latent-heat/black-two-globes-scene";
 import { HeatingCurveScene } from "@/components/physics/phase-changes-and-latent-heat/heating-curve-scene";
 import { PhaseDiagramScene } from "@/components/physics/phase-changes-and-latent-heat/phase-diagram-scene";
 import { SupercoolingScene } from "@/components/physics/phase-changes-and-latent-heat/supercooling-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Joseph Black", href: "/physicists/joseph-black" },
+  { type: "physicist", label: "Daniel Fahrenheit", href: "/physicists/daniel-fahrenheit" },
   { type: "physicist", label: "Benoît Clapeyron", href: "/physicists/benoit-clapeyron" },
-  { type: "term", label: "Phase", href: "/dictionary/phase" },
-  { type: "term", label: "Phase transition", href: "/dictionary/phase-transition" },
   { type: "term", label: "Latent heat", href: "/dictionary/latent-heat" },
   { type: "term", label: "Latent heat of fusion", href: "/dictionary/latent-heat-of-fusion" },
+  { type: "term", label: "Latent heat of vaporisation", href: "/dictionary/latent-heat-of-vaporisation" },
+  { type: "term", label: "Phase", href: "/dictionary/phase" },
+  { type: "term", label: "Phase transition", href: "/dictionary/phase-transition" },
+  { type: "term", label: "Phase diagram", href: "/dictionary/phase-diagram" },
   { type: "term", label: "Triple point", href: "/dictionary/triple-point" },
   { type: "term", label: "Critical point", href: "/dictionary/critical-point" },
+  { type: "term", label: "Supercooling", href: "/dictionary/supercooling" },
 ]}>
 
 <TopicHeader
@@ -25,85 +30,129 @@ import { SupercoolingScene } from "@/components/physics/phase-changes-and-latent
   subtitle="Where the energy hides while the thermometer stands still."
 />
 
-<Section index={1} title="The half-hour the thermometer stood still">
+<Section index={1} title="Two glasses in a cold hall">
 
-In the same Glasgow laboratory where he measured specific heats, <PhysicistLink slug="joseph-black" /> set a beaker of ice-water on a warm hearth and watched. The ice melted slowly — for half an hour — while his thermometer refused to budge from 0 °C. Heat was pouring in from the fire the whole time, yet the temperature did not rise until the last sliver of ice was gone. The energy was going *somewhere*, but not into warmth.
+Around 1761 <PhysicistLink slug="joseph-black" />, professor at the University of Glasgow, hung two thin glass globes in a large empty hall. Each was 4 inches across, and they hung 18 inches apart. One held 5 ounces of water (about 140 g) cooled to 33 °F, a degree above freezing. The other held the same amount of water frozen into a lump of ice. The air in the hall was still, and at 47 °F (8 °C).
 
-Black named it <Term slug="latent-heat" /> — *latent*, from the Latin for "hidden." It is heat absorbed or released during a change of <Term slug="phase" /> that does no work on the thermometer at all. To understand it you have to think about what a phase *is*: a distinct arrangement of matter — solid, liquid, or gas (we set aside plasma, which belongs to the astrophysics module). In a solid the molecules are locked in a lattice; in a liquid they slide past one another while still touching; in a gas they fly apart and ignore each other almost entirely. Changing from one to the next means rearranging or breaking the bonds that hold the molecules together, and that costs energy — energy that goes into the bonds, not into motion, so the temperature holds steady through the whole transition.
+He was testing something everybody believed. Ice at its melting point, the chemists of his day said, needs only a small addition of heat to become water; in his own words, fluidity was "universally considered as produced by a small addition to the quantity of heat". If so, the two glasses should behave almost alike. Both start within a degree of freezing, both hang in the same air, and both take in heat at the same rate.
 
-<SceneCard caption="FIG.05a — the heating curve of 1 kg of water. Scrub the heat (or press play) and the temperature climbs in five legs: ice warming, the melting plateau (flat at 0 °C), water warming, the boiling plateau (flat at 100 °C), and steam warming. On the two plateaus the heat is latent — pouring in with no rise in temperature. Notice how the boiling plateau dwarfs the melting one.">
+<SceneCard caption="FIG.05a — Black's two glasses in a hall at 47 °F. Play the twelve hours. The water glass warms at once; the ice glass stays at 32 °F for ten hours while its ice melts. Squares mark the readings Black recorded. The curves are a model, with one rate fitted to his result.">
+  <BlackTwoGlobesScene />
+</SceneCard>
+
+They did not behave alike. In half an hour the water had warmed by 7 degrees, to 40 °F. The ice glass took ten and a half hours to reach the same 40 °F, and for nearly all of that time it held ice and water at 32 °F. Heat had been entering it all day, as fast as it entered the water, and the <Term slug="temperature" /> had not moved.
+
+</Section>
+
+<Section index={2} title="Counting the hidden heat">
+
+Black turned the two times into a measurement. The ice glass had received heat for 21 half-hours. In each half-hour the water glass had gained enough heat to warm its water by 7 degrees. So the ice glass had received enough to warm the same mass of water by $21 \times 7 = 147$ degrees. Only 8 of those degrees showed, as the rise from 32 °F to 40 °F after the ice was gone. The other 139 had gone into melting, and the thermometer gave no sign of them. The heat, he wrote, was "absorbed and concealed within the water, so as not to be discoverable by the application of a thermometer". He called it <Term slug="latent-heat" />, from the Latin for hidden.
+
+His unit translates directly. Heat that would warm a mass of water by 139 Fahrenheit degrees warms it by 77 kelvin, so melting one gram of ice took what we would call 77 calories, or 323 kJ for each kilogram. A second experiment agreed: a lump of ice dropped into an equal mass of water at 176 °F melted and left the whole at the freezing point, so the melting had used up $176 - 32 = 144$ degrees. The modern value sits between his two.
+
+<EquationBlock id="EQ.01">
+$$Q = m\,L_f, \qquad L_f = 334\ \text{kJ/kg for water}$$
+</EquationBlock>
+
+This is the <Term slug="latent-heat-of-fusion" />: the heat $Q$ that a mass $m$ of solid takes in to melt at its melting point, with no change of temperature. The same heat comes out again when the liquid freezes. For water it is large. The 334 kJ that melt a kilogram of ice would warm that kilogram, once melted, from 0 °C to 80 °C, as the <Term slug="specific-heat-capacity" /> from the [previous topic](/thermodynamics/heat-capacity-and-calorimetry) shows: $334\,000 / 4186 = 80$ K.
+
+Black's method has a weak point, and the figure shows it. He assumed that both glasses took in heat at the same rate. A body warms faster the colder it is compared with the room, so the ice glass, held at 32 °F, should have gained heat faster than the warming water. A lump of ice also touches less of the glass than stirred water does, which slows it. In his hall the two effects must have nearly cancelled, and his 139 degrees is within 3 % of today's value. Black never printed the result. It reached the world through his lectures, published in 1803, four years after his death.
+
+</Section>
+
+<Section index={3} title="Boiling hides far more">
+
+Black saw that boiling repeats the story. A pan of water on a steady fire climbs to 100 °C and stays there until the last of it is gone, and the vapour coming off is no hotter than the water. The heat that keeps arriving is taken up by the change from liquid to vapour.
+
+<EquationBlock id="EQ.02">
+$$Q = m\,L_v, \qquad L_v = 2260\ \text{kJ/kg for water at } 100\ ^\circ\text{C}$$
+</EquationBlock>
+
+This <Term slug="latent-heat-of-vaporisation" /> is nearly seven times the latent heat of fusion. The reason is in what each change does to the molecules. In ice they sit in a fixed lattice; in water they still touch but slide past one another, so melting loosens the bonds without breaking most of them. Boiling pulls the molecules apart altogether. In both cases the energy goes into the potential energy of the molecules' attraction for one another, not into their motion, which is why the temperature holds still.
+
+Not quite all of it goes there. A kilogram of water becomes about 1.7 m³ of steam at atmospheric pressure, and to make that room the steam must push the air back. The work is $P\,\Delta V \approx 101\,325\ \text{Pa} \times 1.7\ \text{m}^3 \approx 170$ kJ, about 7.5 % of the 2260 kJ. The rest separates the molecules.
+
+The value 2260 kJ/kg belongs to 100 °C. Water evaporates at any temperature, and the cooler it is, the more each kilogram costs: about 2400 kJ at the temperature of skin, and about 2500 kJ at 0 °C. In the other direction $L_v$ falls, and it reaches zero at the critical point described below, where liquid and vapour stop being different things.
+
+</Section>
+
+<Section index={4} title="The heating curve">
+
+Put the two latent heats together with the specific heats and the whole journey from ice to steam can be drawn as one line. A heater of constant power delivers heat at a steady rate, and the temperature is plotted against the heat delivered.
+
+<SceneCard caption="FIG.05b — the heating curve of water at one atmosphere. A heater warms ice from −20 °C to steam at 130 °C. The temperature climbs on three sloping legs and stands still on two flat ones, at 0 °C and at 100 °C. Set the mass and the heater's power.">
   <HeatingCurveScene />
 </SceneCard>
 
-</Section>
+The curve has five legs. On the three sloping ones a single <Term slug="phase" /> warms, and the slope is set by its specific heat: steep for ice and for steam, which need about 2 kJ per kilogram per kelvin, and half as steep for liquid water, which needs 4.186. On the two flat ones two phases are present together and the heat changes one into the other. The total is the sum of the five pieces:
 
-<Section index={2} title="Latent heat of fusion">
+<EquationBlock id="EQ.03">
+$$Q = m\left[c_{\text{ice}}\,\Delta T_{\text{ice}} + L_f + c_{\text{water}}\,\Delta T_{\text{water}} + L_v + c_{\text{steam}}\,\Delta T_{\text{steam}}\right]$$
+</EquationBlock>
 
-Melting a solid at its melting point — without raising its temperature — takes a fixed amount of energy per kilogram, the <Term slug="latent-heat-of-fusion" />. For water it is large:
-
-<EquationBlock id="EQ.01">$$Q = m\,L_f, \qquad L_f^{\text{water}} = 334\ \text{kJ/kg}$$</EquationBlock>
-
-In words: to melt a mass $m$ of ice already at 0 °C you must supply $334$ kilojoules for every kilogram, and the temperature does not move until it is all melted. To feel how large that is, compare it with the specific heat from the [previous topic](/thermodynamics/heat-capacity-and-calorimetry): the same 334 kJ would heat that same kilogram of *liquid* water from 0 °C almost to 80 °C. Melting the ice costs as much energy as warming the meltwater four-fifths of the way to boiling.
-
-This is why ice is such an effective thermal buffer. A drink stays cold not because the ice is cold but because melting it quietly absorbs enormous quantities of heat at a fixed 0 °C. It is also why a late frost can be fought by *spraying crops with water*: as the water freezes it releases its latent heat, holding the buds at 0 °C rather than letting them plunge below.
-
-</Section>
-
-<Section index={3} title="Latent heat of vaporisation">
-
-Boiling is far more expensive than melting, because turning a liquid into a gas means pulling the molecules entirely apart, not merely loosening them. The <Term slug="latent-heat-of-vaporisation" /> of water is nearly seven times its latent heat of fusion:
-
-<EquationBlock id="EQ.02">$$Q = m\,L_v, \qquad L_v^{\text{water}} = 2260\ \text{kJ/kg}$$</EquationBlock>
-
-In words: vaporising a kilogram of water already at 100 °C demands $2260$ kilojoules — the tall plateau in the heating-curve scene above. That single number explains two everyday extremes. It is why sweat cools you so effectively: each gram that evaporates from your skin carries off about 2.4 kJ, stolen directly from your body. And it is why a steam burn is so vicious — when 100 °C steam condenses on your skin it dumps that entire latent heat back, far more damage than 100 °C water alone.
+For one kilogram taken from −20 °C to 130 °C the pieces are 42, 334, 419, 2260 and 60 kJ, or 3115 kJ in all. Nearly three quarters of it is the boiling plateau. A 2 kW kettle element would bring a kilogram of water from 0 °C to the boil in three and a half minutes and then need another nineteen to boil it away.
 
 <Callout variant="intuition">
-Evaporation is refrigeration you already own. A clay pot kept damp, a wet cloth on the brow, a dog's panting tongue — all run on $L_v$. The water leaving as vapour takes its 2260 kJ/kg with it, and what stays behind is left cooler.
+A flat leg does not mean nothing is happening. It is the place where the most heat goes in. The thermometer is the wrong instrument there: what changes is how much of the material is in each phase.
 </Callout>
 
 </Section>
 
-<Section index={4} title="Phase diagrams — the map of states">
+<Section index={5} title="The map of phases">
 
-Whether a substance is solid, liquid, or gas depends on *both* temperature and pressure. The map of which phase wins where is the **phase diagram**, plotted on pressure–temperature axes. Its regions are separated by coexistence curves — lines along which two phases live in balance — and those lines meet at two special places.
+Zero and one hundred degrees are not fixed properties of water. They are where melting and boiling happen at one atmosphere. Change the pressure and both move, and the full picture is a map with temperature along one axis and pressure along the other: the <Term slug="phase-diagram" />. Three lines divide it into solid, liquid and vapour. On a line two phases can exist together; crossing a line is a <Term slug="phase-transition" />, and it costs or releases a latent heat.
 
-<SceneCard caption="FIG.05b — the P–T phase diagram. Drag the marker through the solid, liquid, and vapour regions to read its phase. Toggle water vs CO₂: water's solid–liquid line leans left (negative slope), CO₂'s leans right. Note the triple point where all three curves meet, and the critical point where the liquid–vapour line simply stops.">
+<SceneCard caption="FIG.05c — the phase diagram of water and of carbon dioxide. Move the point with the two sliders and read which phase is stable there, and where melting and boiling happen at that pressure. The second view enlarges the melting line. The lines are published fits to measurements.">
   <PhaseDiagramScene />
 </SceneCard>
 
-The <Term slug="triple-point" /> is the single pressure and temperature at which solid, liquid, and gas coexist — for water, a precise 0.01 °C and 611 Pa, so exact and reproducible that it served to *define* the kelvin until 2019. The <Term slug="critical-point" /> is where the liquid–vapour boundary ends: above it (for water, 374 °C and 22 MPa) liquid and gas become indistinguishable, merging into a single supercritical fluid. These two landmarks get full treatments later in the branch; here they are the corners of the map. (A <Term slug="phase-transition" /> is simply the act of crossing one of these lines.)
+The three lines meet at the <Term slug="triple-point" />, the one temperature and pressure at which ice, water and vapour exist together: for water 273.16 K (0.01 °C) and 611.657 Pa, less than a hundredth of an atmosphere. It is so reproducible that until 2019 it defined the kelvin. Below that pressure liquid water does not exist at any temperature, and ice turns straight into vapour. Carbon dioxide has its triple point at 5.185 bar, above atmospheric pressure, which is why a block of dry ice in a room never melts: at one atmosphere it passes directly to gas at −78.5 °C.
+
+The line between liquid and vapour says how the boiling point depends on pressure. Follow it down to a third of an atmosphere, roughly the pressure on the summit of Everest, and water boils near 70 °C; follow it up to two atmospheres, inside a pressure cooker, and it boils at 120 °C. The line does not go on for ever. It ends at the <Term slug="critical-point" />, 647.1 K (374 °C) and 22.06 MPa for water. Beyond it there is one fluid and no boiling.
+
+The line between solid and liquid is nearly vertical: pressure changes a melting point very little. For carbon dioxide, as for almost every substance, it leans towards higher temperature. For water it leans the other way, by 13.5 MPa for each kelvin near 0 °C, so that under 200 MPa ice melts at −21 °C. The slope of every line follows from the latent heat and the change of volume, $dP/dT = L/(T\,\Delta V)$, a result of <PhysicistLink slug="benoit-clapeyron" /> that is derived later in this branch, on the page about the Clausius–Clapeyron relation. Ice is less dense than water, so $\Delta V$ is negative on melting and so is the slope. This is not why skates glide: ice is slippery because its surface carries a thin liquid-like layer even well below 0 °C and because friction warms it, and how much each contributes is still being studied.
 
 </Section>
 
-<Section index={5} title="Why ice skates — Clausius–Clapeyron, first look">
+<Section index={6} title="Water that forgets to freeze">
 
-Look closely at the solid–liquid line for water in the scene: it slopes *backward*. For almost every substance, raising the pressure raises the melting point — squeeze it and it prefers the denser solid. Water is the famous exception, because ice is *less* dense than liquid water (which is why ice floats). Squeeze ice and you push it toward the denser liquid: pressure *lowers* its melting point.
+The map says which phase is stable. It does not say that the change will happen on time. Ice has to start growing somewhere, usually on a speck of dust or a scratch in the vessel. Clean water in a smooth container, cooled gently, can pass 0 °C and stay liquid. <PhysicistLink slug="daniel-fahrenheit" /> described this in 1724, and Black described it in his lectures, with water several degrees below freezing. This is <Term slug="supercooling" />, and very pure water can be taken to about −48 °C before it must freeze. The liquid is waiting for a start. A tap on the glass or a single crystal of ice dropped in is enough.
 
-The slope of any coexistence curve is fixed by the Clausius–Clapeyron relation, which the French engineer <PhysicistLink slug="benoit-clapeyron" /> first cast in graphical form:
-
-<EquationBlock id="EQ.03">$$\frac{dP}{dT} = \frac{L}{T\,\Delta V}$$</EquationBlock>
-
-In words: the steepness of a phase boundary equals the latent heat of the transition divided by the temperature times the *volume change* across it. The sign of $\Delta V$ sets the direction of the slope — and because water *shrinks* when it melts ($\Delta V < 0$ going solid→liquid), its melting line tilts the unusual way. The popular story that this is "why you can skate" is only partly right: the pressure of a blade lowers the melting point by a fraction of a degree, helped along by frictional heating, and the two together leave a thin film of water the skate glides on. The [full derivation](/thermodynamics/the-clausius-clapeyron-relation) comes later in the branch; here it is enough that one equation ties the slope of the boundary to the latent heat we just met.
-
-</Section>
-
-<Section index={6} title="Supercooling and superheating">
-
-A phase transition needs somewhere to *start*. Freezing usually begins on an impurity, a scratch, a speck of dust — a nucleation site. Take those away and pure water can be cooled well below 0 °C and *stay liquid*, a metastable state called supercooling. It is poised, not stable: the slightest disturbance triggers the change it has been holding off.
-
-<SceneCard caption="FIG.05c — supercooling. Hold pure water below 0 °C with no crystal to grow on and it stays liquid. Drop in a nucleation seed and the whole vessel flash-freezes in a moment — and the temperature jumps back up to 0 °C, because the latent heat released by the freezing warms the slush to its own melting point.">
+<SceneCard caption="FIG.05d — supercooled water, seeded with a crystal of ice. Needles of ice shoot through the water and the temperature jumps to 0 °C. There the freezing stops, with only part of the water frozen. Set how cold the water starts.">
   <SupercoolingScene />
 </SceneCard>
 
-The temperature jump is the surprise, and it is pure latent heat. As the supercooled water freezes, each gram releases its 334 kJ/kg of fusion heat — and with nowhere else to go, that heat warms the half-frozen mixture straight back up to 0 °C, where it sits as an ice-and-water slush. The same trick runs in reverse: clean water in a smooth cup can be *superheated* in a microwave past 100 °C without boiling, then erupt violently when finally disturbed. Both are reminders that a phase transition is an event that has to be *nucleated*, not merely a temperature that has to be reached.
+What happens next is fast, and it is often described wrongly: the water does not all turn to ice. Every gram that freezes gives out its latent heat, and in the second or two that the freezing takes, that heat has nowhere to go but into the water. The mixture warms, and at 0 °C ice and water are in balance and the freezing stops. If a fraction $f$ of the mass $m$ has frozen, the heat released, $f\,m\,L_f$, has warmed the whole mass by the amount $\Delta T$ it was below zero:
+
+<EquationBlock id="EQ.04">
+$$f\,m\,L_f = m\,c\,\Delta T \quad\Longrightarrow\quad f = \frac{c\,\Delta T}{L_f}$$
+</EquationBlock>
+
+Here $c$ is the specific heat of liquid water. For water at −8 °C this gives $4186 \times 8 / 334\,000 = 0.10$: one tenth freezes, as a slush of fine needles all through the liquid, and nine tenths is still water, now at 0 °C. To freeze the rest, the remaining 300 kJ or so per kilogram must leave through the walls, which takes as long as freezing ever does. The same delay exists at the boiling point. Clean water heated in a smooth cup in a microwave oven can pass 100 °C without a bubble and then boil violently when it is disturbed.
 
 </Section>
 
-<Section index={7} title="What's next">
+<Section index={7} title="What the two numbers explain">
 
-We have followed energy through every form it takes in this branch's first module: into temperature, into the bonds of melting and boiling, across the map of phases. In every case the bookkeeping balanced — the heat that went in was accounted for, whether it raised a temperature or hid as latent heat.
+**Ice in a drink.** Ice cools a drink mainly by melting, not by being cold. A 20 g cube at 0 °C takes $0.020 \times 334 = 6.7$ kJ to melt, enough to cool a 250 g glass of water by 6.4 K. The same 20 g of water at 0 °C, mixing in afterwards, cools it by less than 2 K more.
 
-That balancing is not a coincidence; it is a law. The recognition that energy is *conserved* as it shuttles between heat and work — that you can track every joule into and out of a system — is the [first law of thermodynamics](/thermodynamics/internal-energy-and-the-first-law), the subject of the next module. It builds directly on Joule's discovery that [heat is energy](/thermodynamics/heat-and-the-caloric-theory) and on the [heat capacities](/thermodynamics/heat-capacity-and-calorimetry) that tell us how much energy each change of state requires.
+**Sweat.** Each gram of sweat that evaporates from the skin carries away about 2.4 kJ. A litre an hour, which hard exercise in heat can produce, removes 2400 kJ an hour, nearly 700 W. Sweat that drips off unevaporated removes almost nothing.
+
+**Steam burns.** A gram of steam at 100 °C that condenses on skin at 35 °C gives up 2260 J as it turns to water, and then another 270 J as that water cools. A gram of boiling water gives up only the 270 J.
+
+**Slow thaws.** Black noticed that a snowdrift needs weeks of warm weather to melt. If a small addition of heat were enough, he pointed out, every spring thaw would be a sudden flood. An ice house works for the same reason: keep the heat coming in slowly and the 334 kJ in every kilogram does the rest.
+
+<Callout variant="warning">
+Latent heat is not heat stored in the water as heat. It is energy the water took in, held as the potential energy of molecules that are farther apart or free to move. It comes out as heat again only when the change is reversed.
+</Callout>
+
+</Section>
+
+<Section index={8} title="What's next">
+
+Black thought of heat as a substance, and of latent heat as that substance combined with matter and hidden. The measurements outlived the idea. That heat is a transfer of energy, and can be made from work without limit, was shown later by the experiments in [heat and the caloric theory](/thermodynamics/heat-and-the-caloric-theory).
+
+Every sum on this page was a balance: heat in equals heat taken up, whether as a rise of temperature or as a change of phase. The next module turns that habit into a law. [Internal energy and the first law](/thermodynamics/internal-energy-and-the-first-law) says what the energy of a body is, and counts work as well as heat.
 
 </Section>
 

@@ -1,0 +1,13 @@
+{
+  "name": "Fourier's Law of Heat Conduction",
+  "whatItSolves": "Gives the heat flux, the energy crossing each square metre per second, at a point inside a material from the temperature gradient there. Heat flows from hot to cold, which is the minus sign, at a rate set by the material's thermal conductivity.",
+  "whenToUse": "Any conduction problem: heat through a wall, along a rod, into the ground, out of a pipe. In a steady state through a flat slab the gradient is constant and the law reduces to P = kAΔT/d. It is also the starting point for the heat equation, which describes how temperatures change in time.",
+  "whenNotTo": "Heat carried by a moving fluid (convection) or crossing a gap as radiation. Layers thinner than the distance the heat carriers travel between collisions, and changes faster than those collisions, where heat no longer follows the local gradient.",
+  "commonMistakes": "Dropping the minus sign and sending heat up the gradient. Using a temperature difference where the gradient, a difference divided by a distance, is needed. Taking the temperatures of the air on each side as the temperatures of the wall's faces. Confusing the flux q, per square metre, with the total power.",
+  "validity": "An empirical law that holds very well for solids, and for liquids and gases at rest. The conductivity k depends on the material and somewhat on temperature; treating it as constant is good over a few tens of kelvin. In a material with a grain, such as wood, k depends on direction.",
+  "symbols": {
+    "q": "Heat flux: power crossing a unit area, counted positive in the direction of increasing x.",
+    "k": "Thermal conductivity of the material: about 400 for copper, 1 for glass, 0.03 for foam insulation.",
+    "dTdx": "Temperature gradient: how fast the temperature changes with position along x."
+  }
+}

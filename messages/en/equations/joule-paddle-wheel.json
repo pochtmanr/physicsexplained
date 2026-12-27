@@ -1,16 +1,16 @@
 {
   "name": "Joule's Paddle-Wheel Temperature Rise",
-  "whatItSolves": "Gives the rise in temperature of the water in Joule's experiment: a weight of mass m falls a height h and turns a paddle wheel in an insulated barrel holding a mass m_w of water. The work m·g·h of the falling weight ends up as heat in the water.",
+  "whatItSolves": "Gives the rise in temperature of the water in Joule's experiment: weights of mass m sink a total height h and turn a paddle wheel in an insulated vessel that warms like a mass m_w of water. The work m·g·h of the sinking weights ends up as heat in the water.",
   "whenToUse": "Joule's apparatus and anything like it: a falling or sliding mass whose lost potential energy warms a known mass. Turned round, a measured rise gives the specific heat of water in mechanical units, the mechanical equivalent of heat.",
-  "whenNotTo": "When the weight still has noticeable speed at the bottom, since that kinetic energy has not gone into the water. When the barrel leaks heat or its own heat capacity matters. Joule allowed for both.",
-  "commonMistakes": "Using the same mass for the weight and the water. Forgetting to multiply by the number of drops when the weight is wound up and released many times. Expecting a large effect: one kilogram falling one metre warms one kilogram of water by about 0.002 K.",
-  "validity": "Holds when all the potential energy lost by the weight becomes heat in the water, the barrel is perfectly insulated and c is constant.",
+  "whenNotTo": "When the weights still have noticeable speed at the bottom, since that kinetic energy has not gone into the water. When the vessel exchanges heat with the room or its own heat capacity is left out. Joule allowed for all three.",
+  "commonMistakes": "Using the same mass for the weights and the water. Forgetting to multiply by the number of descents when the weights are wound up and released many times. Expecting a large effect: one kilogram falling one metre warms one kilogram of water by about 0.002 K.",
+  "validity": "Holds when all the potential energy lost by the weights becomes heat in the vessel, no heat is exchanged with the surroundings and c is constant.",
   "symbols": {
     "DT": "Rise in temperature of the water.",
-    "m": "Mass of the falling weight.",
+    "m": "Mass of the falling weights together.",
     "g": "Acceleration of free fall, as a positive number.",
-    "h": "Total height the weight falls.",
-    "m_w": "Mass of the water.",
+    "h": "Total height the weights fall: the height of one descent times the number of descents.",
+    "m_w": "Mass of the water, plus the mass of water that has the same heat capacity as the vessel and paddle.",
     "c": "Specific heat of water, about 4186 J/(kg·K)."
   }
 }

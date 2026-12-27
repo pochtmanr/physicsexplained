@@ -1,0 +1,54 @@
+{
+  "statement": "Joseph Black hung two equal glass globes in a hall at 47 °F. One held water at 33 °F, which warmed to 40 °F in half an hour. The other held an equal mass of ice at 32 °F; it took 21 half-hours for the ice to melt and the water from it to reach 40 °F. Black assumed that both glasses took in heat at the same rate throughout. Find the latent heat of fusion of ice that his reasoning gives, first in his unit (the number of Fahrenheit degrees by which the same heat would warm an equal mass of water) and then in kJ/kg, and compare it with 334 kJ/kg. Use c = 4.186 kJ/(kg·K) for water.",
+  "steps": {
+    "approach": {
+      "prompt": "What does the half-hour of the water glass tell Black?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "How much heat a glass takes in per half-hour: enough to warm its water by 7 °F."
+        },
+        {
+          "id": "b",
+          "text": "The specific heat of water.",
+          "why": "Black needs no value for the specific heat. He measures heat in units of 'degrees of this mass of water', and the water glass tells him how many such units arrive in each half-hour."
+        },
+        {
+          "id": "c",
+          "text": "The temperature of the hall.",
+          "why": "He read that separately, as 47 °F. The water glass is his heat meter: it shows how fast heat enters a glass of this size in this air."
+        },
+        {
+          "id": "d",
+          "text": "The time ice needs to melt.",
+          "why": "That comes from the other glass. The water glass calibrates the rate at which heat arrives; the ice glass shows for how long it had to arrive."
+        }
+      ]
+    },
+    "degrees": {
+      "prompt": "Find the heat that went into melting alone, in Black's unit: degrees Fahrenheit of an equal mass of water.",
+      "hint": "In 21 half-hours the ice glass received 21 × 7 degrees. Of these, 8 show as the rise from 32 °F to 40 °F. The rest melted the ice.",
+      "commonMistakes": [
+        "did not subtract the 8 degrees that warmed the melted water, getting 147",
+        "subtracted 7 instead of 8: the melted water rose from 32 °F, not from 33 °F"
+      ]
+    },
+    "L": {
+      "prompt": "Convert this to a latent heat in kJ/kg.",
+      "hint": "A Fahrenheit degree is 5/9 of a kelvin, and warming 1 kg of water by 1 K takes 4.186 kJ: L_f = N × (5/9) × c.",
+      "commonMistakes": [
+        "multiplied by 9/5 instead of 5/9",
+        "subtracted 32, which converts a temperature, not a temperature difference"
+      ]
+    },
+    "error": {
+      "prompt": "By what percentage does Black's value fall short of 334 kJ/kg?",
+      "hint": "(1 − L_Black / 334) × 100.",
+      "commonMistakes": [
+        "divided by Black's value instead of the modern one"
+      ]
+    }
+  },
+  "finalAnswerProse": "Black's count gives 139 °F of water, which is 323 kJ/kg: about 3 % below the modern 334 kJ/kg.",
+  "walkthrough": "The water glass is the meter. In one half-hour it gains enough heat to warm its water by 40 − 33 = 7 °F. Black assumes the ice glass, the same size and in the same air, gains heat at the same rate.\n\nOver 21 half-hours the ice glass therefore receives 21 × 7 = 147 degrees' worth of heat. At the end its contents are water at 40 °F, 8 °F above the melting point. Those 8 degrees are the only heat that shows. The other 147 − 8 = 139 degrees melted the ice.\n\nTo convert: 139 °F is 139 × 5/9 = 77.2 K, so each kilogram of ice took 77.2 × 4.186 = 323 kJ. In calories that is 77 cal per gram.\n\nThe modern value is 334 kJ/kg, so Black was about 3 % low. His assumption of equal rates is not exact: the ice glass, being colder, faces a larger temperature difference and should gain heat faster, while a lump of ice makes poorer contact with the glass than stirred water does. The two errors pull in opposite directions."
+}

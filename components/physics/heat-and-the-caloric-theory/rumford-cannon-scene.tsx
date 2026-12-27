@@ -1,339 +1,455 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
-  FONT_HUD,
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawLabel,
   hexToRgba,
-  drawSectionTitle,
+  syncCanvas,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
-  useSceneTick,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
+} from "@/components/physics/_shared";
+import { useFigureLinkTarget } from "@/components/physics/_shared/figure-link";
 import {
-  workFromCranking,
-  temperatureRise,
-  rumfordSlope,
-} from "@/lib/physics/thermodynamics/mechanical-equivalent";
+  RUMFORD_RUN,
+  RUMFORD_WATER_KG,
+  celsiusToFahrenheit,
+  fahrenheitToCelsius,
+  frictionHeating,
+  rumfordHeatCapacity,
+  rumfordMeanPower,
+} from "@/lib/physics/thermodynamics/heat-from-work";
 
-/**
- * FIG.02a — Rumford's cannon-boring experiment (1798).
- *
- * A blunt drill turns inside a brass cylinder immersed in water. The crank does
- * work against friction; that work appears as heat in the water. Crucially the
- * water temperature climbs *linearly with the total work done* and never levels
- * off — there is no asymptote. A finite store of "caloric" fluid would have run
- * dry; an inexhaustible supply of heat from mechanical work cannot. Set the
- * crank speed, start cranking, and watch ΔT track work with no ceiling.
- */
+/** Inline height cap; the apparatus grows past it in full view. */
+const MAX_HEIGHT = 400;
+/** The run shown: four hours of the experiment in 24 s. */
+const RUN_SECONDS = 24;
+const RUN_MINUTES = 240;
+const MINUTES_PER_SECOND = RUN_MINUTES / RUN_SECONDS;
+/** Top of the temperature axis, °C. */
+const AXIS_TOP_C = 110;
+const START_C = fahrenheitToCelsius(RUMFORD_RUN.startF);
+const BOIL_C = fahrenheitToCelsius(RUMFORD_RUN.boilF);
+/** Rumford's mean power, rounded to the slider's step. */
+const DEFAULT_POWER = Math.round(rumfordMeanPower() / 10) * 10;
 
-const FRICTION_TORQUE = 1.2; // N·m, the blunt tool's drag
-const WATER_MASS = 0.4; // kg in the brass jacket
-const C_WATER = 4186; // J/(kg·K)
-
-export function RumfordCannonScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const tokens = useSceneTokens();
-  const [speed, setSpeed] = useState(2); // rev/s
-  const [running, setRunning] = useState(false);
-
-  const tickRef = useSceneTick(true);
-  const turnsRef = useRef(0); // accumulated revolutions
-  const angleRef = useRef(0); // current drill angle
-  const lastRef = useRef(0); // last frame time (s)
-
-  const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.5,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 300,
-  });
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
-    if (!ctx) return;
-
-    let raf = 0;
-    const loop = () => {
-      const now = tickRef.current / 1000;
-      const dt = lastRef.current === 0 ? 0 : Math.min(0.05, now - lastRef.current);
-      lastRef.current = now;
-      if (running) {
-        turnsRef.current += speed * dt;
-        angleRef.current += speed * dt * Math.PI * 2;
-      }
-      const work = workFromCranking(FRICTION_TORQUE, turnsRef.current);
-      const deltaT = temperatureRise(work, WATER_MASS, C_WATER);
-      draw(ctx, tokens, {
-        angle: angleRef.current,
-        work,
-        deltaT,
-        running,
-      }, width, height);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [speed, running, tokens, tickRef, width, height]);
-
-  const reset = () => {
-    turnsRef.current = 0;
-    angleRef.current = 0;
-    setRunning(false);
-  };
-
+function ResetRow({ children }: { children: ReactNode }) {
+  const { props } = useFigureLinkTarget("reset", "scene");
   return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="A blunt drill turning inside a water-jacketed brass cylinder. Cranking does work against friction; the water temperature rises linearly with total work done and never reaches an asymptote, refuting the caloric theory."
-      />
-      <div className="mt-3 flex items-center gap-3 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="w-40 shrink-0">crank: {speed.toFixed(1)} rev/s</span>
-        <input
-          type="range"
-          min={0}
-          max={5}
-          step={0.1}
-          value={speed}
-          onChange={(e) => setSpeed(parseFloat(e.target.value))}
-          className="flex-1"
-          style={{ accentColor: "var(--color-amber)" }}
-        />
-      </div>
-      <div className="mt-2 flex flex-wrap gap-2 font-mono text-xs">
-        <button
-          type="button"
-          onClick={() => setRunning((v) => !v)}
-          className="cursor-pointer rounded-sm border px-2 py-0.5"
-          style={{ borderColor: "var(--color-amber)", color: "var(--color-amber)" }}
-        >
-          {running ? "stop cranking" : "crank"}
-        </button>
-        <button
-          type="button"
-          onClick={reset}
-          className="cursor-pointer rounded-sm border px-2 py-0.5"
-          style={{ borderColor: "var(--color-fg-4)", color: "var(--color-fg-3)" }}
-        >
-          reset
-        </button>
-      </div>
+    <div className="figure-link flex flex-wrap items-center gap-2" {...props}>
+      {children}
     </div>
   );
 }
 
-interface DrawState {
-  angle: number;
-  work: number;
-  deltaT: number;
-  running: boolean;
-}
+/**
+ * FIG.02a — Rumford's Experiment No. 3 (Phil. Trans. 88, 1798): a blunt borer
+ * pressed against a brass cylinder that horses turn in a box of water. The
+ * graph shows his six printed thermometer readings and the straight line of
+ * steady frictional power, which stops at the boiling point. Four hours run
+ * in 24 seconds. The run is a function of time, so it can be scrubbed.
+ */
+export function RumfordCannonScene() {
+  const t = useTranslations("scenes.rumfordCannon");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.62,
+    maxHeight: MAX_HEIGHT,
+    minHeight: 300,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const [power, setPower] = useState(DEFAULT_POWER);
+  const [waterKg, setWaterKg] = useState(RUMFORD_WATER_KG);
 
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  s: DrawState,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
+  const capacity = rumfordHeatCapacity(waterKg);
+  const stateAt = (minutes: number) => frictionHeating(minutes * 60, power, capacity, START_C, BOIL_C, waterKg);
 
-  const PAD = 16;
-  const leftW = Math.min(W * 0.46, 320);
+  const scale = tokens.scale;
+  const u = (n: number) => n * scale;
+  const objectScale = Math.min(2.6, Math.max(scale, height / MAX_HEIGHT));
+  const o = (n: number) => n * objectScale;
 
-  // ── LEFT: water-jacketed brass cylinder + rotating drill ────────────────
-  drawSectionTitle(ctx, PAD, 14, "BORING THE CANNON", tokens.textMute);
+  // Top strip: the apparatus.
+  const stripH = Math.max(o(70), height * 0.26);
+  const boxW = Math.min(width * 0.5, o(220));
+  const boxX = (width - boxW) / 2;
+  const boxY = u(6) + o(14);
+  const boxH = stripH - boxY - u(4);
+  const cylW = boxW * 0.5;
+  const cylH = boxH * 0.52;
+  const cylX = boxX + (boxW - cylW) / 2;
+  const cylY = boxY + (boxH - cylH) / 2 + o(2);
+  const axisY = cylY + cylH / 2;
 
-  const cx = PAD + leftW * 0.5;
-  const cy = H * 0.5;
-  const tankW = leftW * 0.74;
-  const tankH = H * 0.46;
-  const tankX = cx - tankW / 2;
-  const tankY = cy - tankH / 2;
+  // Below: temperature against time.
+  const plotL = u(40);
+  const plotR = width - u(14);
+  const plotT = stripH + u(26);
+  const plotB = height - u(26);
+  const plotW = plotR - plotL;
+  const plotH = plotB - plotT;
+  const xOf = (minutes: number) => plotL + (minutes / RUN_MINUTES) * plotW;
+  const yOf = (celsius: number) => plotB - (celsius / AXIS_TOP_C) * plotH;
+  const boilY = yOf(BOIL_C);
 
-  // Water bath — warms in hue with ΔT.
-  const warmFrac = Math.max(0, Math.min(1, s.deltaT / 12));
-  const waterCol = warmFrac < 0.5
-    ? mix(tokens.blue, tokens.amber, warmFrac / 0.5)
-    : mix(tokens.amber, tokens.red, (warmFrac - 0.5) / 0.5);
-  ctx.fillStyle = hexToRgba(waterCol, 0.32);
-  ctx.fillRect(tankX, tankY, tankW, tankH);
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(tankX, tankY, tankW, tankH);
-  ctx.fillStyle = tokens.textMute;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "left";
-  ctx.fillText("water bath", tankX + 4, tankY + tankH - 6);
+  const hover = useSceneHover(canvasRef, (px, py) => {
+    if (px >= cylX && px <= cylX + cylW && py >= cylY && py <= cylY + cylH) return "turns";
+    if (px >= boxX && px <= boxX + boxW && py >= boxY - o(14) && py < boxY) return "steam";
+    if (px >= boxX && px <= boxX + boxW && py >= boxY && py <= boxY + boxH) return "temperature";
+    if (px < plotL - u(4) || px > plotR + u(4) || py < plotT - u(9) || py > plotB + u(4)) return null;
+    for (const r of RUMFORD_RUN.readings) {
+      if (Math.hypot(px - xOf(r.minutes), py - yOf(fahrenheitToCelsius(r.fahrenheit))) <= u(9)) return "readings";
+    }
+    if (Math.abs(py - boilY) <= u(6)) return "boil";
+    return "temperature";
+  });
+  const { activeKey, pointer } = hover;
 
-  // Brass cylinder (the cannon bore) — horizontal capsule in the bath.
-  const boreW = tankW * 0.66;
-  const boreH = tankH * 0.34;
-  const boreX = cx - boreW / 2;
-  const boreY = cy - boreH / 2;
-  ctx.fillStyle = hexToRgba(tokens.amber, 0.5);
-  roundRect(ctx, boreX, boreY, boreW, boreH, boreH / 2);
-  ctx.fill();
-  ctx.strokeStyle = hexToRgba(tokens.amber, 0.9);
-  ctx.lineWidth = 1.5;
-  roundRect(ctx, boreX, boreY, boreW, boreH, boreH / 2);
-  ctx.stroke();
+  const playback = useScenePlayback({
+    elementRef: containerRef,
+    duration: RUN_SECONDS,
+    draw: (time) => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const ctx = syncCanvas(canvas, width, height);
+      if (!ctx) return;
+      const bounds = { width, height };
+      const minutes = time * MINUTES_PER_SECOND;
+      const now = stateAt(minutes);
+      const warm = (now.temperatureC - START_C) / (BOIL_C - START_C);
+      const dim = (key: string) => (activeKey !== null && activeKey !== key ? 0.35 : 1);
 
-  // Rotating drill bit inside the bore (cross of blades).
-  const drillCx = cx;
-  const drillR = boreH * 0.36;
-  ctx.save();
-  ctx.translate(drillCx, cy);
-  ctx.rotate(s.angle);
-  ctx.strokeStyle = tokens.textBright;
-  ctx.lineWidth = 2.5;
-  for (let i = 0; i < 4; i++) {
-    ctx.rotate(Math.PI / 2);
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(drillR, 0);
-    ctx.stroke();
-  }
-  ctx.restore();
-  // hub
-  ctx.fillStyle = tokens.textBright;
-  ctx.beginPath();
-  ctx.arc(drillCx, cy, 3, 0, Math.PI * 2);
-  ctx.fill();
+      // ---- Apparatus ----
+      // The iron bar with the borer, pressed in from one side, and the neck
+      // that joins the cylinder to the cannon on the other.
+      ctx.fillStyle = tokens.gridHeavy;
+      ctx.fillRect(boxX - o(34), axisY - o(3), cylX + cylW * 0.72 - (boxX - o(34)), o(6));
+      ctx.fillRect(cylX + cylW, axisY - o(5), boxX + boxW + o(34) - (cylX + cylW), o(10));
 
-  // Crank handle to the left of the bore.
-  const crankR = boreH * 0.5;
-  const crankCx = boreX - 14;
-  ctx.save();
-  ctx.translate(crankCx, cy);
-  ctx.rotate(s.angle);
-  ctx.strokeStyle = tokens.textDim;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(0, 0);
-  ctx.lineTo(0, -crankR);
-  ctx.stroke();
-  ctx.fillStyle = tokens.amber;
-  ctx.beginPath();
-  ctx.arc(0, -crankR, 3, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
+      // Water: cool tint at the start, warm tint at the boil.
+      ctx.fillStyle = hexToRgba(tokens.blue, 0.3 * (1 - warm));
+      ctx.fillRect(boxX, boxY, boxW, boxH);
+      ctx.fillStyle = hexToRgba(tokens.amber, 0.3 * warm);
+      ctx.fillRect(boxX, boxY, boxW, boxH);
+      const boxFocused = activeKey === "temperature";
+      ctx.strokeStyle = boxFocused ? tokens.cyan : tokens.axes;
+      ctx.lineWidth = boxFocused ? u(2) : u(1.5);
+      ctx.beginPath();
+      ctx.moveTo(boxX, boxY);
+      ctx.lineTo(boxX, boxY + boxH);
+      ctx.lineTo(boxX + boxW, boxY + boxH);
+      ctx.lineTo(boxX + boxW, boxY);
+      ctx.stroke();
 
-  // friction sparks hint when running fast
-  if (s.running) {
-    ctx.fillStyle = hexToRgba(tokens.red, 0.8);
-    ctx.font = FONT_HUD_SMALL;
-    ctx.textAlign = "center";
-    ctx.fillText("friction → heat", cx, tankY - 6);
-  }
+      // The cylinder. Marks on its surface cross the face as it turns; the
+      // drawn turning is slowed so that it can be seen.
+      const turnsFocused = activeKey === "turns";
+      ctx.fillStyle = tokens.bg1;
+      ctx.fillRect(cylX, cylY, cylW, cylH);
+      ctx.strokeStyle = turnsFocused ? tokens.amber : tokens.textDim;
+      ctx.lineWidth = turnsFocused ? u(2) : u(1.5);
+      ctx.strokeRect(cylX, cylY, cylW, cylH);
+      const angle = time * 2.2;
+      ctx.lineWidth = u(1);
+      for (let k = 0; k < 4; k++) {
+        const a = angle + (k * Math.PI) / 2;
+        if (Math.cos(a) <= 0) continue;
+        const y = axisY + (cylH / 2) * Math.sin(a);
+        ctx.globalAlpha = 0.25 + 0.6 * Math.cos(a);
+        ctx.beginPath();
+        ctx.moveTo(cylX + u(2), y);
+        ctx.lineTo(cylX + cylW - u(2), y);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      // The borer's blunt end inside the cylinder.
+      ctx.fillStyle = tokens.textDim;
+      ctx.fillRect(cylX + cylW * 0.72 - o(4), axisY - o(6), o(4), o(12));
 
-  // ── RIGHT: ΔT vs work (a straight line, no asymptote) ───────────────────
-  const gx0 = PAD + leftW + 24;
-  const gy0 = 34;
-  const gx1 = W - PAD;
-  const gy1 = H - PAD - 8;
-  drawSectionTitle(ctx, gx0, 14, "ΔT  vs  WORK IN", tokens.textMute);
+      // Steam, once the water boils.
+      if (now.boiling) {
+        const steamFocused = activeKey === "steam";
+        ctx.strokeStyle = steamFocused ? tokens.textBright : tokens.textLabel;
+        ctx.lineWidth = u(steamFocused ? 2 : 1.25);
+        for (let k = 0; k < 4; k++) {
+          const x0 = boxX + boxW * (0.2 + 0.2 * k);
+          ctx.beginPath();
+          for (let i = 0; i <= 8; i++) {
+            const y = boxY - o(2) - (i / 8) * o(11);
+            const x = x0 + o(2.5) * Math.sin(i * 0.9 + time * 5 + k);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+      }
 
-  const slope = rumfordSlope(WATER_MASS, C_WATER); // K per J
-  // pick a work scale that always shows the current point with headroom
-  const workMax = Math.max(4000, s.work * 1.25);
-  const tMax = workMax * slope;
+      const side = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall, direction: "inherit" } as const;
+      drawLabel(ctx, t("borer"), (u(4) + boxX) / 2, axisY - o(12), { ...side, align: "center" });
+      drawLabel(ctx, t("horses"), (boxX + boxW + width - u(4)) / 2, axisY - o(14), { ...side, align: "center" });
 
-  const xOf = (work: number) => gx0 + (work / workMax) * (gx1 - gx0);
-  const yOf = (t: number) => gy1 - (t / tMax) * (gy1 - gy0);
+      // ---- Graph ----
+      ctx.strokeStyle = tokens.gridHeavy;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(plotL, plotT);
+      ctx.lineTo(plotL, plotB);
+      ctx.lineTo(plotR, plotB);
+      ctx.stroke();
 
-  ctx.strokeStyle = tokens.axes;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(gx0, gy0);
-  ctx.lineTo(gx0, gy1);
-  ctx.lineTo(gx1, gy1);
-  ctx.stroke();
+      const tick = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall } as const;
+      for (let c = 0; c <= 100; c += 20) {
+        const y = yOf(c);
+        ctx.strokeStyle = tokens.gridHeavy;
+        ctx.beginPath();
+        ctx.moveTo(plotL - u(4), y);
+        ctx.lineTo(plotL, y);
+        ctx.stroke();
+        // No gridline at 100: it would double the boiling line just below it.
+        if (c > 0 && c < 100) {
+          ctx.strokeStyle = tokens.grid;
+          ctx.beginPath();
+          ctx.moveTo(plotL, y);
+          ctx.lineTo(plotR, y);
+          ctx.stroke();
+        }
+        drawLabel(ctx, String(c), plotL - u(7), y, { ...tick, align: "right" });
+      }
+      for (let h = 0; h <= RUN_MINUTES / 60; h++) {
+        const x = xOf(h * 60);
+        ctx.strokeStyle = tokens.gridHeavy;
+        ctx.beginPath();
+        ctx.moveTo(x, plotB);
+        ctx.lineTo(x, plotB + u(4));
+        ctx.stroke();
+        drawLabel(ctx, h === RUN_MINUTES / 60 ? `${h} h` : String(h), x, plotB + u(14), { ...tick, align: "center" });
+      }
 
-  // the straight line ΔT = slope · W
-  ctx.strokeStyle = tokens.red;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(xOf(0), yOf(0));
-  ctx.lineTo(xOf(workMax), yOf(tMax));
-  ctx.stroke();
+      // Boiling point.
+      const boilFocused = activeKey === "boil";
+      ctx.globalAlpha = dim("boil");
+      ctx.strokeStyle = boilFocused ? tokens.amber : tokens.axes;
+      ctx.lineWidth = boilFocused ? u(1.5) : 1;
+      ctx.setLineDash([u(4), u(3)]);
+      ctx.beginPath();
+      ctx.moveTo(plotL, boilY);
+      ctx.lineTo(plotR, boilY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
 
-  // current point
-  ctx.fillStyle = tokens.red;
-  ctx.beginPath();
-  ctx.arc(xOf(s.work), yOf(s.deltaT), 4, 0, Math.PI * 2);
-  ctx.fill();
+      // The line of steady power, as far as the run has got.
+      const lineFocused = activeKey === "temperature";
+      ctx.globalAlpha = dim("temperature");
+      ctx.strokeStyle = tokens.cyan;
+      ctx.lineWidth = u(lineFocused ? 3 : 2);
+      ctx.beginPath();
+      const samples = 120;
+      for (let i = 0; i <= samples; i++) {
+        const m = (i / samples) * RUN_MINUTES;
+        if (m > minutes) break;
+        const x = xOf(m);
+        const y = yOf(stateAt(m).temperatureC);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      const headX = xOf(minutes);
+      const headY = yOf(now.temperatureC);
+      ctx.lineTo(headX, headY);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
 
-  // "no asymptote" annotation near the top of the line
-  ctx.fillStyle = tokens.textMute;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "right";
-  ctx.fillText("no ceiling — heat is not a fluid", gx1 - 2, gy0 + 10);
+      // Rumford's printed readings.
+      const readingsFocused = activeKey === "readings";
+      ctx.globalAlpha = dim("readings");
+      ctx.lineWidth = u(readingsFocused ? 2.25 : 1.5);
+      const dotR = u(readingsFocused ? 4.5 : 3.5);
+      for (const r of RUMFORD_RUN.readings) {
+        const x = xOf(r.minutes);
+        const y = yOf(fahrenheitToCelsius(r.fahrenheit));
+        ctx.fillStyle = tokens.bg;
+        ctx.strokeStyle = tokens.amber;
+        ctx.beginPath();
+        ctx.arc(x, y, dotR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
 
-  // readouts
-  ctx.font = FONT_HUD;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "top";
-  let ry = gy0 + 22;
-  ctx.fillStyle = tokens.textMute;
-  ctx.fillText("work in", gx0 + 4, ry);
-  ctx.fillStyle = tokens.amber;
-  ctx.fillText(`${s.work.toFixed(0)} J`, gx0 + 78, ry);
-  ry += 20;
-  ctx.fillStyle = tokens.textMute;
-  ctx.fillText("ΔT water", gx0 + 4, ry);
-  ctx.fillStyle = tokens.red;
-  ctx.fillText(`+${s.deltaT.toFixed(2)} K`, gx0 + 78, ry);
+      // Scrubber cursor.
+      if (activeKey === "scrub" || activeKey === "time") {
+        ctx.strokeStyle = tokens.cyan;
+        ctx.lineWidth = u(1.5);
+        ctx.setLineDash([u(2), u(3)]);
+        ctx.beginPath();
+        ctx.moveTo(headX, plotT);
+        ctx.lineTo(headX, plotB);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      if (time > 0) {
+        ctx.fillStyle = tokens.cyan;
+        ctx.beginPath();
+        ctx.arc(headX, headY, u(4), 0, Math.PI * 2);
+        ctx.fill();
+      }
 
-  ctx.textBaseline = "alphabetic";
-}
+      // Labels after the curves.
+      drawLabel(ctx, t("boils"), plotL + u(6), boilY - u(9), {
+        bounds,
+        color: boilFocused ? tokens.amber : tokens.textLabel,
+        font: tokens.fontHudSmall,
+        direction: "inherit",
+      });
+      drawLabel(ctx, "T (°C)", u(6), plotT - u(13), { bounds, color: tokens.textLabel, font: tokens.fontHudSmall });
+      const legend = drawLabel(ctx, t("readings"), plotR - u(6), plotB - u(12), {
+        bounds,
+        color: readingsFocused ? tokens.amber : tokens.textLabel,
+        font: tokens.fontHudSmall,
+        align: "right",
+        direction: "inherit",
+        plate: tokens.bg,
+        scale,
+      });
+      ctx.strokeStyle = tokens.amber;
+      ctx.lineWidth = u(1.5);
+      ctx.beginPath();
+      ctx.arc(legend.x - u(7), legend.y + legend.height / 2, u(3.5), 0, Math.PI * 2);
+      ctx.stroke();
 
-function roundRect(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number,
-) {
-  const rr = Math.min(r, h / 2, w / 2);
-  ctx.beginPath();
-  ctx.moveTo(x + rr, y);
-  ctx.arcTo(x + w, y, x + w, y + h, rr);
-  ctx.arcTo(x + w, y + h, x, y + h, rr);
-  ctx.arcTo(x, y + h, x, y, rr);
-  ctx.arcTo(x, y, x + w, y, rr);
-  ctx.closePath();
-}
+      // Measurement guidelines: read the line at the pointer's time.
+      const p = pointer;
+      if (p && p.x >= plotL && p.x <= plotR && p.y >= plotT - u(9) && p.y <= plotB) {
+        const m = Math.min(((p.x - plotL) / plotW) * RUN_MINUTES, minutes);
+        if (m > 0) {
+          const value = stateAt(m).temperatureC;
+          const x = xOf(m);
+          const y = yOf(value);
+          ctx.strokeStyle = tokens.cyan;
+          ctx.lineWidth = 1;
+          ctx.setLineDash([u(4), u(3)]);
+          ctx.beginPath();
+          ctx.moveTo(plotL, y);
+          ctx.lineTo(x, y);
+          ctx.lineTo(x, plotB);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = tokens.bg1;
+          ctx.beginPath();
+          ctx.arc(x, y, u(5), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.lineWidth = u(2);
+          ctx.stroke();
+          drawLabel(ctx, `${value.toFixed(1)} °C`, plotL + u(4), y - u(10), {
+            bounds,
+            color: tokens.cyan,
+            font: tokens.fontHudSmall,
+            plate: tokens.bg1,
+            scale,
+          });
+          drawLabel(ctx, `${Math.round(m)} min`, x, plotB - u(3), {
+            bounds,
+            color: tokens.textBright,
+            align: "center",
+            baseline: "bottom",
+            font: tokens.fontHudSmall,
+            plate: tokens.bg1,
+            scale,
+          });
+        }
+      }
+    },
+  });
 
-function mix(a: string, b: string, t: number): string {
-  const pa = hex(a);
-  const pb = hex(b);
-  if (!pa || !pb) return a;
-  const r = Math.round(pa[0] + (pb[0] - pa[0]) * t);
-  const g = Math.round(pa[1] + (pb[1] - pa[1]) * t);
-  const bl = Math.round(pa[2] + (pb[2] - pa[2]) * t);
-  return `rgb(${r},${g},${bl})`;
-}
+  const minutesNow = playback.time * MINUTES_PER_SECOND;
+  const shown = stateAt(minutesNow);
+  const isRumfordRun = power === DEFAULT_POWER && waterKg === RUMFORD_WATER_KG;
 
-function hex(h: string): [number, number, number] | null {
-  if (!h.startsWith("#")) return null;
-  const s = h.replace("#", "");
-  const e = s.length === 3 ? s.split("").map((c) => c + c).join("") : s;
-  if (e.length !== 6) return null;
-  return [
-    parseInt(e.slice(0, 2), 16),
-    parseInt(e.slice(2, 4), 16),
-    parseInt(e.slice(4, 6), 16),
-  ];
+  return (
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} scrub scrubKey="scrub" note={t("speed")} noteKey="speed" />
+          <SceneReadout
+            items={[
+              {
+                label: t("time"),
+                value: t("clock", { h: Math.floor(minutesNow / 60), m: Math.floor(minutesNow % 60) }),
+                guideKey: "time",
+              },
+              {
+                label: t("turns"),
+                value: String(Math.round(minutesNow * RUMFORD_RUN.turnsPerMinute)),
+                guideKey: "turns",
+              },
+              { label: t("work"), value: `${(shown.heatJ / 1e6).toFixed(2)} MJ`, guideKey: "work" },
+              {
+                label: "T",
+                value: `${shown.temperatureC.toFixed(1)} °C (${celsiusToFahrenheit(shown.temperatureC).toFixed(0)} °F)`,
+                color: "var(--color-cyan)",
+                guideKey: "temperature",
+              },
+              { label: t("steam"), value: `${shown.steamKg.toFixed(2)} kg`, guideKey: "steam" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("power")}
+            guideKey="power"
+            value={power}
+            min={200}
+            max={1100}
+            step={10}
+            onChange={setPower}
+            display={`${power.toFixed(0)} W`}
+          />
+          <SceneSlider
+            label={t("water")}
+            guideKey="water"
+            value={waterKg}
+            min={4}
+            max={16}
+            step={0.5}
+            onChange={setWaterKg}
+            display={`${waterKg.toFixed(2)} kg`}
+          />
+          <ResetRow>
+            <Button
+              active={isRumfordRun}
+              aria-pressed={isRumfordRun}
+              onClick={() => {
+                setPower(DEFAULT_POWER);
+                setWaterKg(RUMFORD_WATER_KG);
+              }}
+            >
+              {t("reset")}
+            </Button>
+          </ResetRow>
+        </SceneControlGroup>
+      </div>
+    </div>
+  );
 }

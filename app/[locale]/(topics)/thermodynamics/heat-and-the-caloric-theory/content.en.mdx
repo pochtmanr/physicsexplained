@@ -9,98 +9,137 @@ import { JoulePaddleScene } from "@/components/physics/heat-and-the-caloric-theo
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Count Rumford", href: "/physicists/count-rumford" },
-  { type: "physicist", label: "James Prescott Joule", href: "/physicists/james-prescott-joule" },
   { type: "physicist", label: "Humphry Davy", href: "/physicists/humphry-davy" },
+  { type: "physicist", label: "James Prescott Joule", href: "/physicists/james-prescott-joule" },
+  { type: "physicist", label: "Julius von Mayer", href: "/physicists/julius-von-mayer" },
+  { type: "physicist", label: "Joseph Black", href: "/physicists/joseph-black" },
   { type: "term", label: "Heat", href: "/dictionary/heat" },
   { type: "term", label: "Caloric theory", href: "/dictionary/caloric-theory" },
   { type: "term", label: "Mechanical equivalent of heat", href: "/dictionary/mechanical-equivalent-of-heat" },
-  { type: "term", label: "Joule", href: "/dictionary/joule" },
   { type: "term", label: "Calorie", href: "/dictionary/calorie" },
+  { type: "term", label: "Joule", href: "/dictionary/joule" },
+  { type: "term", label: "Specific heat capacity", href: "/dictionary/specific-heat-capacity" },
 ]}>
 
 <TopicHeader
   eyebrow="FIG.02 · TEMPERATURE AND HEAT"
   title="HEAT AND THE CALORIC THEORY"
-  subtitle="How a cannon-boring contract proved heat is motion, not fluid."
+  subtitle="How boring a cannon and stirring water showed that heat is motion, not a fluid."
 />
 
-<Section index={1} title="A weightless fluid called caloric">
+<Section index={1} title="A box of water in the Munich arsenal">
 
-For most of the eighteenth century, heat was a *substance*. The reigning <Term slug="caloric-theory" /> held that warmth was a weightless, invisible, indestructible fluid — *caloric* — that flowed from hot bodies into cold ones until they balanced. It was a good theory, in the sense that good theories are ones that explain things: caloric flowing out of a fire warmed the room; caloric squeezed out of compressed air made a fire piston glow; caloric crowding into a solid pushed its particles apart and made it expand. Even thermal equilibrium fell out naturally — two bodies in contact shared their caloric until the pressure of the fluid equalised.
+On 25 January 1798 the Royal Society in London heard a paper from Munich with an odd centrepiece: a wooden box holding 18.77 pounds of cold water, which had been brought to the boil in two and a half hours with no fire anywhere near it. The author was Benjamin Thompson, born in Woburn, Massachusetts, in 1753, who had left America on the losing side of the Revolution, reorganised the Bavarian army, and been made a count of the Holy Roman Empire. He took his title from Rumford, the old name of the New Hampshire town where he had married, and it is as <PhysicistLink slug="count-rumford">Count Rumford</PhysicistLink> that physics remembers him.
 
-The theory had one quiet, fatal commitment: caloric was *conserved*. You could move it from place to place, but you could not make it or destroy it. The total amount in the universe was fixed. That is the assumption a soldier-adventurer would shatter, almost by accident, on a military contract.
+Rumford had been supervising the boring of brass cannon in the arsenal workshops, and had been struck by how hot a gun became while it was bored. So he turned the machine into an experiment. A short brass cylinder, still joined to its cannon, turned 32 times a minute, driven by two horses. A blunt steel borer was forced against its end with a load of about 10,000 pounds. Cylinder and borer sat in the box of water, which began at 60 °F.
 
-Benjamin Thompson — born in Massachusetts, a Loyalist who fled the American Revolution, later knighted in England and made <PhysicistLink slug="count-rumford" /> of the Holy Roman Empire — was supervising the boring of brass cannon for the Bavarian army in Munich in 1798. The work fascinated him for the wrong reason: the barrels got *astonishingly* hot, and they kept getting hotter the longer the boring went on.
+After an hour the water was at 107 °F. At two hours it was at 178 °F, and at two hours and thirty minutes it boiled. "It would be difficult to describe the surprise and astonishment expressed in the countenances of the by-standers," Rumford wrote, "on seeing so large a quantity of cold water heated, and actually made to boil, without any fire." Where had the heat come from? The accepted theory of the day had an answer, and Rumford had designed the experiment to break it.
 
 </Section>
 
-<Section index={2} title="Rumford's cannon and the heat with no end">
+<Section index={2} title="Caloric: heat as a fluid">
 
-<SceneCard caption="FIG.02a — Rumford's boring experiment. A blunt drill turns inside a water-jacketed brass cylinder. Set the crank speed and start cranking: the water temperature climbs in proportion to the total work done and never flattens out. A finite reservoir of caloric fluid would have to run dry — this does not. The line on the right has no ceiling.">
+In 1798 most chemists and physicists held that heat was a substance. Antoine Lavoisier had described it in 1783 as an "igneous fluid", and from 1787 it had a name, *caloric*. The <Term slug="caloric-theory">caloric theory</Term> said that this fluid was weightless, that its particles repelled one another, and above all that it was conserved: caloric could move from body to body, but none was ever made or destroyed.
+
+It was a good theory, and it is worth seeing why. A hot body placed against a cold one loses exactly the heat the cold one gains, as if something were poured from one to the other. <PhysicistLink slug="joseph-black">Joseph Black</PhysicistLink>'s measurements of <Term slug="specific-heat-capacity">heat capacity</Term> and <Term slug="latent-heat">latent heat</Term> fitted it well: different substances simply held different amounts of the fluid, and melting ice soaked up caloric without growing warmer. Bodies expand when heated because the self-repelling fluid pushes their particles apart. All of calorimetry rests on the conservation of heat, and in a calorimeter, where nothing does any work, heat really is conserved.
+
+Friction was the awkward case. Rub two bodies and both grow warm, with no hot body nearby to supply the fluid. The calorists had an answer: rubbing or cutting a body must lower its capacity for heat, so that caloric it already held is squeezed out, like water from a sponge. That answer can be tested. Rumford took the chips his borer cut from a gun and equal weights of thin slips sawn from the same metal, heated both in boiling water, and dropped them into cold water. Both warmed the water equally. The chips had the same specific heat as the solid metal, 0.11 of that of water. Nothing had been squeezed out of them.
+
+</Section>
+
+<Section index={3} title="What Rumford measured">
+
+The box of water was the decisive version of the experiment, because water makes the heat countable. Every pound of water warmed by one degree is a fixed amount of heat, so a thermometer in the box turns the experiment into bookkeeping.
+
+<SceneCard caption="FIG.02a — Rumford's water, brought to the boil by friction. The open circles are the thermometer readings he printed in 1798. The line is steady frictional power heating the water and the metal, with no heat lost; it stops rising at the boiling point. Four hours pass in 24 seconds." className="w-full">
   <RumfordCannonScene />
 </SceneCard>
 
-Rumford turned the boring into an experiment. He used a deliberately *blunt* tool, which cut almost nothing but rubbed enormously, and he immersed the whole cannon in water so he could measure the heat. The water warmed, then simmered, then — after about two and a half hours of horse-driven cranking — boiled, "to the great astonishment of all the bystanders," without any fire.
-
-The point was not that friction makes heat; everyone knew that. The point was the *bookkeeping*. If heat were caloric squeezed out of the metal, then a given lump of brass held a fixed supply, and once squeezed dry it should yield no more. But Rumford's tool produced heat for as long as the horses turned the crank — apparently without limit. As he put it, anything that an isolated body can furnish *without limitation* cannot possibly be a material substance. Heat tracked the *work done*, not any store of fluid:
+Suppose the friction turns work into heat at a steady rate. Work $W$ delivered to a mass $m$ of <Term slug="specific-heat-capacity">specific heat</Term> $c$ raises its temperature by
 
 <EquationBlock id="EQ.01">$$\Delta T = \frac{W}{m\,c}$$</EquationBlock>
 
-In words: the temperature rise of the water is simply the work delivered divided by the water's heat capacity — a straight line through the origin, with no asymptote and no ceiling. Double the cranking, double the warming; crank forever, warm forever.
+and if the work arrives at a constant power $P$, then $W = P\,t$ and the temperature climbs in a straight line:
 
-</Section>
+<EquationBlock id="EQ.02">$$T(t) = T_0 + \frac{P\,t}{C}$$</EquationBlock>
 
-<Section index={3} title="Davy melts ice in the cold">
+Here $C$ is the heat capacity of everything that warms. Rumford added it up himself. Besides the 8.51 kg of water there was the cylinder, 113 pounds of gun-metal, which with his specific heat of 0.11 counts as 5.6 kg of water, and the iron bar, worth another 0.55 kg. Together they warmed like 14.7 kg of water, so $C = 14.7\ \text{kg} \times 4186\ \text{J/(kg·K)} = 61.6\ \text{kJ/K}$. The rise from 60 °F to 210 °F, the boiling point he measured in Munich, is 83.3 K. The heat collected was therefore $61.6\ \text{kJ/K} \times 83.3\ \text{K} = 5.1\ \text{MJ}$, in 9000 seconds: a steady 570 W, three quarters of a horsepower. (Rumford's printed total, 26.58 pounds of ice-cold water brought to the boil, comes to 5.0 MJ and 560 W, a little less than the sum of his own three items.) Rumford's own comparison was that the borer gave more heat than nine large wax candles burning together.
 
-Rumford's argument was powerful but not airtight: a determined caloric theorist could mutter that the rubbing somehow drew fluid in from the surroundings. The Cornish chemist <PhysicistLink slug="humphry-davy" /> aimed at exactly that loophole. In an experiment reported in 1799, he arranged for two pieces of ice to be rubbed together by clockwork — and did it, by his account, in a vacuum, in a room held *below the freezing point*.
+The line has one limit, and it is not the one the caloric theory needs. At the boiling point the water stops warming, because the work now goes into turning water to steam, about 2260 kJ for every kilogram. The friction does not stop. Rumford repeated his experiments several times and "did not discover the smallest sign of exhaustion in the metal". In the whole two and a half hours the borer scraped off 4145 grains of metal dust, about 270 g, from which the caloric theory required all 5 MJ to have come. His conclusion is the most quoted sentence in the history of heat:
 
-The ice melted. There was no fire, no warm body in contact, no air to carry caloric, and the surroundings were colder than the ice itself, so no fluid could have flowed *in*. The only thing supplied was mechanical motion. If friction can melt ice in a freezer, the heat must have been *made* by the motion, not delivered from a reservoir. Between Rumford's cannon and Davy's ice, the conservation of caloric was finished — though, as with most paradigm shifts, the old guard took decades to concede.
+"It is hardly necessary to add, that any thing which any insulated body, or system of bodies, can continue to furnish without limitation, cannot possibly be a material substance: and it appears to me to be extremely difficult, if not quite impossible, to form any distinct idea of any thing, capable of being excited, and communicated, in the manner the heat was excited and communicated in these experiments, except it be motion."
 
-</Section>
-
-<Section index={4} title="Joule weighs heat in a brewery">
-
-What Rumford and Davy demolished, <PhysicistLink slug="james-prescott-joule" /> rebuilt as a number. The son of a Salford brewer, Joule never held an academic post; he ran experiments in the family brewery and at home, with thermometers he had calibrated himself to read a few thousandths of a degree. Between 1843 and 1845 he built the apparatus that made his name.
-
-<SceneCard caption="FIG.02b — Joule's paddle wheel. A falling weight turns a paddle in an insulated barrel of water. Drop the weight (try different masses and heights): the work it does, m g h, reappears as heat, raising the water temperature by m g h ⁄ (m_w c). The 'work in' and 'heat out' tallies climb together and stay equal — their ratio is the mechanical equivalent of heat.">
-  <JoulePaddleScene />
-</SceneCard>
-
-A weight on a cord, hung over a pulley, fell a measured distance and turned a paddle wheel sealed in an insulated barrel of water. The falling weight did a known amount of work, $W = m g h$; the churning paddle warmed the water by a tiny, carefully measured amount:
-
-<EquationBlock id="EQ.02">$$\Delta T = \frac{m g h}{m_w\, c}$$</EquationBlock>
-
-In words: the temperature rise of the water equals the gravitational work of the falling weight divided by the water's heat capacity — purely mechanical energy in, thermal energy out, with nothing burned and nothing added. Because the barrel was insulated, every joule the weight surrendered had nowhere to go but into the water, and Joule could compare the two ledgers directly.
-
-</Section>
-
-<Section index={5} title="The mechanical equivalent of heat">
-
-Joule's measurement gave the conversion factor between the two ways people had been measuring heat. The <Term slug="calorie" /> had been defined thermally — the heat to raise one gram of water by one degree Celsius. The <Term slug="joule" /> (named for him) is a purely mechanical unit, one newton acting through one metre. Joule's paddle wheel pinned the bridge between them, the <Term slug="mechanical-equivalent-of-heat" />:
-
-<EquationBlock id="EQ.03">$$1\ \text{cal} = 4.186\ \text{J}$$</EquationBlock>
-
-In words: it takes 4.186 joules of mechanical work to deliver one calorie of heat — and the same 4.186 turns up no matter how the energy is delivered, by paddle, by friction, or by an electric current. That universality is the whole point. Heat was not a separate substance after all; it was one more form of the single conserved quantity we now call energy, interconvertible with motion at a fixed exchange rate. Joule's number is the seed of the [first law of thermodynamics](/thermodynamics/internal-energy-and-the-first-law).
-
-<Callout variant="intuition">
-A modern echo: a 70 kg climber who ascends 100 m does about 69,000 J of work — roughly 16 food calories (the "Calorie" on labels is a kilocalorie). The arithmetic that says exercise is a poor way to lose weight is Joule's exchange rate, applied to dinner.
+<Callout variant="warning">
+Rumford did not finish the caloric theory. He had no number connecting work to heat, and he noted himself that he had ignored the heat lost to the room and to the wooden box. Calorists replied that two and a half hours is not "without limitation", and the theory stayed in the textbooks for another fifty years.
 </Callout>
 
 </Section>
 
-<Section index={6} title="Heat and temperature, kept apart">
+<Section index={4} title="Davy's ice: a famous experiment that proves little">
 
-With heat unmasked as energy, the distinction from the previous topic sharpens into the single most useful idea in this branch. <Term slug="heat" /> is an *amount* of energy in transit, measured in joules. Temperature is an *intensity*, measured in kelvin. They are not the same quantity, not even the same kind of quantity, and confusing them is the most common error in the subject.
+The second experiment in every textbook account belongs to <PhysicistLink slug="humphry-davy">Humphry Davy</PhysicistLink>, who published it in 1799, at the age of twenty, in a collection edited by the physician Thomas Beddoes. The usual story is that Davy rubbed two pieces of ice together in a vacuum, in surroundings below freezing, and melted them. No caloric could have flowed in, so the motion must have made the heat.
 
-A lit match and a bathtub of warm water make the point. The match flame is far hotter — higher temperature — yet it carries so little energy that it cannot warm the bath measurably; the bath, cooler but vastly more massive, holds enough heat to cook you. Temperature decides the *direction* heat flows on contact (always hot to cold); the amount of heat decides *how much* flows before equilibrium stops it. Joule measured the second; the thermometer reads the first.
+Davy's essay describes two different experiments. In one, two slabs of ice at 29 °F, each six inches by two by two thirds of an inch, were fastened to iron bars and rubbed together "for some minutes", until they were "almost entirely converted into water". That was done in air. In the other, a clockwork mechanism rubbed a wheel against a metal plate inside an evacuated receiver; the clockwork stood on a block of ice, and a piece of wax on the mechanism melted. The ice was there only to show that no heat came up through the base. The two were merged in later retellings, and by 1850 even Joule described ice rubbed "in the vacuum of an air-pump".
+
+The ice experiment cannot be what it seems. The two slabs held about 240 g of ice, and melting that much takes about 80 kJ. Supplied in five minutes, that is some 270 W of friction between two wet pieces of ice, the most slippery surfaces Davy could have chosen. The water he collected was at 35 °F, warmer than the freezing point. Most of the heat must have come in from the iron bars and the air. Davy's conclusion was right, but his experiment measured nothing. What the argument about heat needed was a number.
 
 </Section>
 
-<Section index={7} title="What's next">
+<Section index={5} title="Joule lets a weight fall">
 
-Heat is energy, and Joule fixed its exchange rate with work. But his own apparatus hides the next question in plain sight: he had to *know the heat capacity of water* — the $m_w\,c$ in his formula — to turn a temperature rise into joules. Why does one gram of water need 4.186 J per degree while a gram of lead needs only about 0.13? Why do different substances bank heat so differently?
+The number came from <PhysicistLink slug="james-prescott-joule">James Prescott Joule</PhysicistLink>, born in Salford in 1818 into a family of brewers, who worked as a private individual and did his most careful experiments in the cellar of his own house. He began in 1840 with the heat produced by electric currents, and through the 1840s he measured, by one method after another, how much work it takes to make a given amount of heat. His final paper on the subject, "On the Mechanical Equivalent of Heat", was read to the Royal Society on 21 June 1849 and printed in 1850.
 
-That is the science of [heat capacity and calorimetry](/thermodynamics/heat-capacity-and-calorimetry), opened by Joseph Black a generation before Joule — and it leads directly to the strange business of [where energy goes when matter melts and boils](/thermodynamics/phase-changes-and-latent-heat). For the deeper definition of temperature this all rests on, see [what temperature actually is](/thermodynamics/what-is-temperature).
+The apparatus was a copper vessel holding 6.04 kg of water, with a brass paddle wheel inside turning between fixed vanes so that the water could not simply swirl round with it. Two lead weights of about 29 pounds each, 26.3 kg together, hung from pulleys and drove the paddle through strings as they sank about 63 inches to the cellar floor, at a mere 2.4 inches a second. The effect of one descent was far too small to measure, so Joule wound the weights up and let them fall again, twenty times in each experiment, and read the temperature before and after.
+
+<SceneCard caption="FIG.02b — Joule's paddle wheel, with the numbers of his 1850 paper. Two weights sink and stir the water; they are wound up and dropped again, up to twenty times. The thermometer shows nothing finer than 1/200 of a Fahrenheit degree, as Joule's did. Not in real time, and the drawing is schematic." className="w-full">
+  <JoulePaddleScene />
+</SceneCard>
+
+The work is counted from the weights. A mass $m$ sinking a height $h$ at a steady crawl gives up the <Term slug="potential-energy">potential energy</Term> $mgh$, and after $N$ descents all of it has gone into stirring the water. If that work has become heat, the water, of mass $m_w$, must warm by
+
+<EquationBlock id="EQ.03">$$\Delta T = \frac{N\,m\,g\,h}{m_w\,c}$$</EquationBlock>
+
+With Joule's numbers the work is $20 \times 26.3\ \text{kg} \times 9.81\ \text{m/s}^2 \times 1.60\ \text{m} = 8.26\ \text{kJ}$. The vessel and paddle warm too, and count as another 0.27 kg of water, so the rise should be $8260\ \text{J} / (6.32\ \text{kg} \times 4186\ \text{J/(kg·K)}) = 0.312\ \text{K}$. Joule measured 0.563 °F, which is 0.313 K. He could do it because his thermometers, read by eye, resolved 1/200 of a Fahrenheit degree, about 3 mK, and because he measured separately how fast the vessel exchanged heat with the cellar air and corrected for it.
+
+</Section>
+
+<Section index={6} title="The mechanical equivalent of heat">
+
+Joule did not know the right-hand side of that formula in advance. What he had was two separate measurements in two separate units. Work was weight times height, in foot-pounds. Heat was counted the way Black had counted it, by what it does to water: the heat that warms one pound of water by one Fahrenheit degree, or in metric units the <Term slug="calorie">calorie</Term>, the heat that warms one gram of water by one degree Celsius. The experiment gives the ratio of the two, the <Term slug="mechanical-equivalent-of-heat">mechanical equivalent of heat</Term>:
+
+<EquationBlock id="EQ.04">$$J = \frac{W}{Q}$$</EquationBlock>
+
+Joule's result was that 772.692 foot-pounds of work make the heat that warms a pound of water by 1 °F. In modern units that is 4.16 J for each calorie, within one percent of today's value.
+
+A ratio by itself proves nothing; any two measurements have one. The evidence is that the ratio is always the same. Stirring mercury in an iron vessel gave Joule 774 foot-pounds, and rubbing two cast-iron discs together gave 775. His earlier methods, less precise, had given 838 from an electromagnetic engine in 1843, 770 from forcing water through narrow tubes, and about 782 from his first paddle wheels in 1845 and 1847. He even went back to Rumford's paper: one horse working for two and a half hours, set against Rumford's total of heat, gives 1034, too high because Rumford had let heat escape, as Joule pointed out. A fluid squeezed out of matter has no reason to appear in the same proportion to the work whatever is rubbed, stirred or driven. A conversion does.
+
+Once heat and work are known to be the same kind of quantity, one unit is enough, and the unit of both is now the <Term slug="joule">joule</Term>. The calorie survives as a fixed number of joules:
+
+<EquationBlock id="EQ.05">$$1\ \text{cal} = 4.186\ \text{J}$$</EquationBlock>
+
+This is the 15 °C calorie, defined by warming water from 14.5 °C to 15.5 °C. Chemists use a thermochemical calorie of exactly 4.184 J, and the "Calorie" on a food label is a kilocalorie.
+
+<Callout variant="intuition">
+A 70 kg climber who gains 100 m does 69 kJ of work against gravity, which is 16 kcal, the energy in a few grams of sugar. The body spends about four times that, because muscle turns only about a quarter of the food energy it uses into work. The rest leaves as heat, which is why climbing is warm work.
+</Callout>
+
+</Section>
+
+<Section index={7} title="What heat means now">
+
+The fluid is gone, but one habit of the caloric theory survives in everyday speech: the idea that a body *contains* heat. It does not. A body has internal energy, the energy of the motion and arrangement of its molecules. <Term slug="heat">Heat</Term> is the name for energy on its way from one body to another because their temperatures differ, and work is energy handed over by a force. Rumford's water gained internal energy through work. Left to cool, it lost the same energy as heat. Nothing in the water afterwards records which way the energy came in. Heat is also not temperature: one is an amount of energy, the other decides which way it flows, and [what temperature is](/thermodynamics/what-is-temperature) takes that distinction apart.
+
+This also explains why the caloric theory worked so well for so long. Whenever no work is done, the energy that leaves one body as heat arrives in another, and heat alone is conserved. Calorimetry never needed more. The theory failed only where work comes in, at a borer or in a steam engine.
+
+Joule was not alone. The physician <PhysicistLink slug="julius-von-mayer">Julius von Mayer</PhysicistLink> had published a value for the same equivalent in May 1842, a year before Joule's first, and the question of who first saw that energy is conserved is told with [the first law of thermodynamics](/thermodynamics/internal-energy-and-the-first-law).
+
+</Section>
+
+<Section index={8} title="What's next">
+
+Rumford and Joule both leaned on a number they took for granted: how much heat it takes to warm a pound, or a gram, of water by one degree. Rumford needed a second one for gun-metal, 0.11 on the scale where water is 1. Why should brass need a ninth of the heat that water does, and what decides the figure for any substance? That is the subject of [heat capacity and calorimetry](/thermodynamics/heat-capacity-and-calorimetry).
+
+Rumford's graph also holds a second question. When his water reached the boiling point it stopped warming, though the horses kept walking. Where the energy goes while the thermometer stands still is the story of [phase changes and latent heat](/thermodynamics/phase-changes-and-latent-heat).
 
 </Section>
 

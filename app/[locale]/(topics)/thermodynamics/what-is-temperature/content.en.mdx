@@ -5,18 +5,23 @@ import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import { ThermoscopeScene } from "@/components/physics/what-is-temperature/thermoscope-scene";
+import { LiquidThermometerScene } from "@/components/physics/what-is-temperature/liquid-thermometer-scene";
+import { TemperatureScalesScene } from "@/components/physics/what-is-temperature/temperature-scales-scene";
 import { ThermalEquilibriumScene } from "@/components/physics/what-is-temperature/thermal-equilibrium-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Galileo Galilei", href: "/physicists/galileo-galilei" },
   { type: "physicist", label: "Daniel Fahrenheit", href: "/physicists/daniel-fahrenheit" },
+  { type: "physicist", label: "Anders Celsius", href: "/physicists/anders-celsius" },
+  { type: "physicist", label: "Guillaume Amontons", href: "/physicists/guillaume-amontons" },
   { type: "physicist", label: "Lord Kelvin", href: "/physicists/lord-kelvin" },
   { type: "term", label: "Temperature", href: "/dictionary/temperature" },
   { type: "term", label: "Thermometer", href: "/dictionary/thermometer" },
-  { type: "term", label: "Thermal equilibrium", href: "/dictionary/thermal-equilibrium" },
-  { type: "term", label: "Zeroth law", href: "/dictionary/zeroth-law-of-thermodynamics" },
+  { type: "term", label: "Thermal expansion", href: "/dictionary/thermal-expansion" },
   { type: "term", label: "Kelvin scale", href: "/dictionary/kelvin-scale" },
   { type: "term", label: "Absolute zero", href: "/dictionary/absolute-zero" },
+  { type: "term", label: "Thermal equilibrium", href: "/dictionary/thermal-equilibrium" },
+  { type: "term", label: "Zeroth law of thermodynamics", href: "/dictionary/zeroth-law-of-thermodynamics" },
 ]}>
 
 <TopicHeader
@@ -25,91 +30,141 @@ import { ThermalEquilibriumScene } from "@/components/physics/what-is-temperatur
   subtitle="Before thermometers, science couldn't even state the question."
 />
 
-<Section index={1} title="The sensation problem">
+<Section index={1} title="A length instead of a feeling">
 
-Touch the steel railing on a winter morning and then the wooden bench beside it. The steel feels colder. Yet they have stood in the same air all night; they are at the same temperature. What your hand reports is not temperature but the *rate* at which heat leaves your skin — and steel, a far better conductor than wood, drains it faster. Sensation lies.
+In 1612 Santorio Santorio, professor of theoretical medicine at Padua, described in print an instrument meant for the sickroom: a glass bulb on a long, thin neck, with the open end of the neck standing in water. Warm the bulb and the water in the neck goes down. Cool it and the water climbs. His friend <PhysicistLink slug="galileo-galilei">Galileo</PhysicistLink> said he had made such a device some years earlier, and others in their Venetian circle built them too. Who was first is not known.
 
-This is the obstacle that stalled the science of heat for two thousand years. You cannot build a theory on a thermometer made of nerves. "Hot" and "cold" are real, ordered, and physical, but the senses cannot rank two warm things reliably, cannot say *how much* warmer, and disagree with each other depending on what the hand touched a moment before. Before there was an instrument, there was not even a well-posed question.
+The instrument answered a real difficulty: the hand is a poor judge of hot and cold. On a winter morning a steel railing feels far colder than the wooden bench beside it, although both have stood in the same air all night and are equally cold. Skin reports how fast it is losing heat, and steel carries heat away from it faster than wood does ([how heat travels](/thermodynamics/how-heat-travels) is a subject of its own). Lukewarm water feels warm to a hand that has just held ice and cool to a hand that has held a hot cup. No science of heat could be built on evidence like that.
 
-The first instrument came from <PhysicistLink slug="galileo-galilei" />. Around 1592 he sealed a glass bulb with a long open neck and stood the neck in a dish of water. The air trapped in the bulb expanded when warmed and contracted when cooled, driving the water column down or up. For the first time a physical change — a moving water level — stood in for a sensation. It was a *thermoscope*: it showed change, but it had no scale, no numbers, and it responded to air pressure as much as to heat.
+The bulb replaced the feeling with a length that anyone could read. An instrument of this kind is called a thermoscope: it shows that something has become warmer or colder, but it carries no agreed numbers. Turning it into a <Term slug="thermometer">thermometer</Term> took more than a century, and the work shows what <Term slug="temperature">temperature</Term> is.
 
 </Section>
 
-<Section index={2} title="From thermoscope to thermometer">
+<Section index={2} title="The thermoscope also reads the weather">
 
-<SceneCard caption="FIG.01a — Galileo's thermoscope. Drag the ambient-temperature slider: warmer air in the sealed bulb expands and pushes the water column down the neck; cooler air lets it climb. The tri-scale readout shows what a later, calibrated instrument would report (°C / °F / K) for the same air. Galileo had the motion but none of the numbers.">
+Why does the water stand in the neck at all? The air trapped in the bulb presses down on the top of the column with a pressure $P_{\text{gas}}$. The atmosphere presses on the open dish with $P_{\text{atm}}$ and holds the column up. A column of height $h$ hangs from the difference, $P_{\text{atm}} - P_{\text{gas}} = \rho g h$, where $\rho$ is the density of water. The trapped air obeys the [gas law](/thermodynamics/the-ideal-gas-law), $P_{\text{gas}} V = nRT$. Warm it and it must press harder or take more room, and it does both by pushing the column down.
+
+<SceneCard caption="FIG.01a — an air thermoscope. Trapped air in the bulb holds a water column in the neck. The height is computed from the gas law and the weight of the column, for dry air." className="w-full">
   <ThermoscopeScene />
 </SceneCard>
 
-Turning Galileo's qualitative toy into a quantitative <Term slug="thermometer" /> took another century and two fixed points. The trick is to seal the liquid in (so air pressure no longer matters) and to anchor the scale to reproducible temperatures.
+In the figure the bulb is 4 cm across and the neck 6 mm wide, and the column falls about 4 mm for each degree of warming. But the pressure of the atmosphere is in the balance too, and it changes with the weather. Raise it by 10 hPa and the column climbs 12 mm, as much as if the air had cooled by 3 degrees. A storm that lowers the barometer by 30 hPa makes this instrument read 9 degrees too warm. A thermoscope is a thermometer and a barometer in one, and it cannot say which of the two has moved.
 
-<PhysicistLink slug="daniel-fahrenheit" />, a Dutch-German instrument maker, did it first in 1714. He sealed mercury — which expands smoothly and stays liquid over a wide range — into a fine glass tube and pinned his scale to a brine freezing mixture at 0 °F and (roughly) body temperature at 96 °F, which set water's freezing point at 32 °F and its boiling point at 212 °F. In 1742 the Swedish astronomer <PhysicistLink slug="anders-celsius" /> proposed a cleaner, decimal scale with 100 degrees between the freezing and boiling of water — though he set it *upside down*, with 0 for boiling and 100 for freezing; Linnaeus and others flipped it within a few years to the form we use.
-
-The two scales are related by a simple affine rule:
-
-<EquationBlock id="EQ.01">$$T_{\mathrm{F}} = \tfrac{9}{5}\, T_{\mathrm{C}} + 32$$</EquationBlock>
-
-In words: a Fahrenheit degree is five-ninths the size of a Celsius degree, and the two scales cross at −40, the one temperature that reads the same on both.
+The cure was to close the tube. A liquid sealed in glass, with nothing above it that the atmosphere can push on, answers to temperature alone. Joseph Solomon Delmedigo, who had studied under Galileo and Santorio at Padua, described such an instrument in 1629, filled with brandy. Around 1654 Ferdinando II de' Medici, Grand Duke of Tuscany, produced sealed thermometers filled with coloured alcohol. From then on the thing to understand was no longer a gas held up by the air but a liquid growing inside a glass.
 
 </Section>
 
-<Section index={3} title="Three scales, one quantity — and a true zero">
+<Section index={3} title="Why the liquid climbs: thermal expansion">
 
-Celsius and Fahrenheit are conventions: their zeros sit at arbitrary places (a brine bath, the freezing of water). They are perfectly good for weather and cooking, but they hide the physics, because a doubling of degrees Celsius does not mean a doubling of anything real. The scale a physicist reaches for is the one <PhysicistLink slug="lord-kelvin" /> — William Thomson — introduced in 1848: an *absolute* scale whose zero is the genuine floor of thermal motion.
+Almost everything grows when it is warmed. This is <Term slug="thermal-expansion">thermal expansion</Term>. For a solid rod of length $L$, warmed by $\Delta T$, the growth is in proportion to both:
 
-<EquationBlock id="EQ.02">$$T_{\mathrm{K}} = T_{\mathrm{C}} + 273.15$$</EquationBlock>
+<EquationBlock id="EQ.01">
+$$\Delta L = \alpha\, L\, \Delta T$$
+</EquationBlock>
 
-In words: the Kelvin scale uses the same degree size as Celsius but slides the zero down to <Term slug="absolute-zero" /> — the point, at −273.15 °C, where thermal motion is as small as quantum mechanics allows. Because its zero is physical, the <Term slug="kelvin-scale" /> is a true ratio scale: 600 K really is twice as hot as 300 K, carrying twice the mean thermal energy per particle. That statement is meaningless in °C or °F, which is why every equation in this branch — the ideal gas law, the entropy, the Boltzmann factor — is written in kelvin.
+The number $\alpha$ is the coefficient of linear expansion of the material. For steel it is about $12 \times 10^{-6}$ per kelvin. A 25 m rail that goes from $-10$ °C on a winter night to 40 °C on a summer afternoon grows by $12 \times 10^{-6} \times 25\ \text{m} \times 50\ \text{K} = 15\ \text{mm}$, which is why long rails and bridges are laid with joints that can take up the difference.
+
+A volume grows in all three directions at once. Each edge of a block stretches by the factor $1 + \alpha\,\Delta T$, so the volume grows by $(1 + \alpha\,\Delta T)^3 \approx 1 + 3\alpha\,\Delta T$, because $\alpha\,\Delta T$ is tiny:
+
+<EquationBlock id="EQ.02">
+$$\Delta V = \beta\, V\, \Delta T, \qquad \beta = 3\alpha$$
+</EquationBlock>
+
+Liquids have no fixed shape, so only $\beta$ has a meaning for them, and it is much larger than for solids: $1.81 \times 10^{-4}$ per kelvin for mercury against $2.6 \times 10^{-5}$ for ordinary glass. That difference is the whole thermometer. A bulb of volume $V$ opens into a bore of cross-section $A$. Warmed by $\Delta T$, the liquid outgrows its bulb by $V(\beta_{\text{liquid}} - \beta_{\text{glass}})\,\Delta T$, and the surplus has nowhere to go but up the bore:
+
+<EquationBlock id="EQ.03">
+$$\Delta h = \frac{V\,(\beta_{\text{liquid}} - \beta_{\text{glass}})}{A}\,\Delta T$$
+</EquationBlock>
+
+<SceneCard caption="FIG.01b — a liquid-in-glass thermometer. A large bulb feeds a fine bore, so a small swelling of the liquid becomes a long movement of the thread. Lengths along the stem are to scale; the bulb and the bore's width are not." className="w-full">
+  <LiquidThermometerScene />
+</SceneCard>
+
+A bulb of 200 mm³ on a bore 0.2 mm wide moves a mercury thread 0.99 mm for each kelvin. Ethanol, with $\beta = 1.09 \times 10^{-3}$ per kelvin, moves about seven times as far. The figure shows the price of sensitivity: a finer bore spreads the degrees apart, and the same stem then holds fewer of them. Water is the well-known exception to the rule of expansion. Between 0 °C and 4 °C it shrinks as it warms, one reason why nobody fills a thermometer with it.
 
 </Section>
 
-<Section index={4} title="Thermal equilibrium — the real definition">
+<Section index={4} title="Fixed points and the first scales">
 
-If sensation cannot define temperature, what does? The answer is operational: temperature is *the quantity that equalises when two bodies touch*. Put a hot block against a cold one, wait, and they arrive at a single shared value — neither the average of sensations nor anything you can feel, but a number both bodies come to agree on.
+A length on a stem is still not a number that two laboratories can share. For that the stem needs marks made at temperatures anyone can reproduce: fixed points. <PhysicistLink slug="daniel-fahrenheit">Daniel Gabriel Fahrenheit</PhysicistLink>, born in Danzig and at work as an instrument maker in Amsterdam, described his in the *Philosophical Transactions* of the Royal Society in 1724, the year the Society elected him a fellow. He used three: a mixture of ice, water and sal ammoniac, which he called 0; ice and water alone, 32; and the human body, 96. His mercury thermometers were consistent enough for observers in different places to compare their readings, and on them water boiled near 212. In 1777 a committee of the Royal Society made the two water points exact, 32 and 212, with 180 degrees between them. That adjustment is why a healthy body now reads 98.6 °F and not 96.
 
-<SceneCard caption="FIG.01b — Thermal equilibrium. Set each block's starting temperature, then bring them into contact. Heat flows from hot to cold and both temperatures relax exponentially toward one shared value. Toggle insulation: ON, the shared value is the average of the two (energy is conserved between them); OFF, both instead drift to room temperature — equilibrium with the surroundings.">
+In 1742 <PhysicistLink slug="anders-celsius">Anders Celsius</PhysicistLink>, astronomer at Uppsala, proposed 100 degrees between the same two water points, but numbered them the other way round: 0 for boiling and 100 for freezing. The scale was turned over within a few years. Jean-Pierre Christin in Lyon used the modern direction in 1743, and Carl Linnaeus was recording temperatures that way in Uppsala by 1745. Between two scales that are both marked on water, converting is a matter of a stretch and a shift:
+
+<EquationBlock id="EQ.04">
+$$T_{\mathrm{F}} = \tfrac{9}{5}\, T_{\mathrm{C}} + 32$$
+</EquationBlock>
+
+One Celsius degree is $\tfrac{9}{5}$ of a Fahrenheit degree, and the 32 moves the zero. Set $T_{\mathrm{F}} = T_{\mathrm{C}}$ and the equation gives $-40$: the one temperature at which both thermometers show the same number.
+
+</Section>
+
+<Section index={5} title="A zero that means something">
+
+Both zeros are conventions. A gas hints that nature has a zero of its own. In 1703 <PhysicistLink slug="guillaume-amontons">Guillaume Amontons</PhysicistLink> in Paris, working with an air thermometer that showed temperature by the pressure of a fixed amount of air, argued that the greatest possible cold would be the one at which the air's spring was reduced to nothing. Measurements made between 1787 and 1802 by <PhysicistLink slug="jacques-charles">Jacques Charles</PhysicistLink>, John Dalton and <PhysicistLink slug="joseph-louis-gay-lussac">Joseph Louis Gay-Lussac</PhysicistLink> showed that a gas at constant pressure changes its volume by the same fraction of its volume at 0 °C for every degree, whatever the gas. Later measurements put the fraction at $1/273$. Follow that straight line down and the volume reaches zero near $-273$ °C.
+
+In 1848 William Thomson, later <PhysicistLink slug="lord-kelvin">Lord Kelvin</PhysicistLink>, published "On an Absolute Thermometric Scale", defining temperature through the work a heat engine can deliver and not through the behaviour of any one substance. That first scale was not the one in use today: on it the zero of the gas thermometer lay infinitely far down. In 1854 Thomson and James Joule gave a second definition that agrees with the gas thermometer, and this is the <Term slug="kelvin-scale">kelvin scale</Term>. Its degree is the Celsius degree and its zero is <Term slug="absolute-zero">absolute zero</Term>:
+
+<EquationBlock id="EQ.05">
+$$T_{\mathrm{K}} = T_{\mathrm{C}} + 273.15$$
+</EquationBlock>
+
+<SceneCard caption="FIG.01c — one temperature on three scales. The kelvin, Celsius and Fahrenheit axes are lined up so that the same temperature lies on one vertical line. All three end at absolute zero." className="w-full">
+  <TemperatureScalesScene />
+</SceneCard>
+
+The 273.15 is exact, a matter of definition. From 1954 the kelvin was fixed by giving the triple point of water the value 273.16 K. Since 2019 it has been fixed by giving the <Term slug="boltzmann-constant">Boltzmann constant</Term> the exact value $k_B = 1.380649 \times 10^{-23}$ J/K, so that a temperature is tied directly to an energy, $k_B T$, and to no particular substance.
+
+A scale with a true zero allows ratios. 300 K is twice 150 K, and a dilute gas at 300 K exerts twice the pressure it does at 150 K in the same container. Nothing of the kind is true of 20 °C and 10 °C. This is why every formula in this branch takes $T$ in kelvin.
+
+</Section>
+
+<Section index={6} title="Thermal equilibrium and the zeroth law">
+
+All of this takes for granted that a thermometer shows the temperature of the thing it touches. What it shows is its own. Put two bodies at different temperatures in contact and heat flows from the hotter to the colder until nothing changes any more. That final state is <Term slug="thermal-equilibrium">thermal equilibrium</Term>, and temperature is the quantity that has become equal in it.
+
+Where the two settle follows from the conservation of energy. A body's heat capacity $C$ is the energy it takes to warm it by one kelvin. If no heat escapes, what body A loses body B gains, $C_A (T_A - T_f) = C_B (T_f - T_B)$, and so
+
+<EquationBlock id="EQ.06">
+$$T_f = \frac{C_A T_A + C_B T_B}{C_A + C_B}$$
+</EquationBlock>
+
+The final temperature is the plain average only when the two heat capacities are equal. A small thermometer dipped in a large bath ends very close to the bath's temperature and hardly changes it, and that is what makes it a good thermometer.
+
+How fast they get there depends on the contact. If the heat flowing each second is a conductance $G$ times the temperature difference, then $C_A\,dT_A/dt = -G\,(T_A - T_B)$ and $C_B\,dT_B/dt = +G\,(T_A - T_B)$. Divide each by its own heat capacity, subtract the second from the first, and the difference obeys $d(T_A - T_B)/dt = -k\,(T_A - T_B)$ with $k = G\,(1/C_A + 1/C_B)$. The gap shrinks by the same fraction in every second, so each temperature approaches the final one exponentially:
+
+<EquationBlock id="EQ.07">
+$$T(t) = T_{\mathrm{eq}} + \left(T_0 - T_{\mathrm{eq}}\right) e^{-k t}$$
+</EquationBlock>
+
+<SceneCard caption="FIG.01d — two blocks reach thermal equilibrium. Heat flows from the hotter block to the colder until their temperatures agree. Without insulation both then drift to the temperature of the room. Time runs twenty times faster than real." className="w-full">
   <ThermalEquilibriumScene />
 </SceneCard>
 
-The approach to that shared value follows an exponential, the same curve a cup of coffee traces as it cools:
+In the figure two equal blocks at 80 °C and 20 °C meet at 50 °C, and the gap between them falls by a factor $e$ every 25 seconds. Give block B four times the heat capacity and they meet at 32 °C. Take the insulation away and the blocks first agree with each other, then drift together to the temperature of the room: equilibrium with the surroundings as well.
 
-<EquationBlock id="EQ.03">$$T(t) = T_{\mathrm{eq}} + \left(T_0 - T_{\mathrm{eq}}\right) e^{-k t}$$</EquationBlock>
-
-In words: the gap between a body's temperature and the equilibrium value shrinks by a fixed fraction in each interval of time, so the temperature glides smoothly onto $T_{\mathrm{eq}}$ and never overshoots. The rate $k$ depends on how well the two bodies are coupled — thick copper closes the gap in seconds, a vacuum flask over hours. <Term slug="thermal-equilibrium" /> is the state in which the flow has stopped because the temperatures already match.
+One more fact is needed before a thermometer can be trusted. If A is in thermal equilibrium with C, and B is in thermal equilibrium with C, then A and B are in equilibrium with each other. It sounds too obvious to state, yet it is what allows a thermometer, C, to compare two bodies that never touch, and what makes temperature a property a body has. This is the <Term slug="zeroth-law-of-thermodynamics">zeroth law of thermodynamics</Term>. The name is late: Ralph Fowler and Edward Guggenheim wrote in *Statistical Thermodynamics* (1939) that the postulate "could with advantage be known as the zeroth law of thermodynamics". The first and second laws had long had their numbers, and this one comes before them in logic.
 
 <Callout variant="intuition">
-A thermometer works *because* of equilibrium: it is a small body you let come to the same temperature as the thing you want to measure, then read its expansion. You are never measuring the object directly — only a proxy that has agreed to agree with it.
+A thermometer never measures anything but itself. We trust it because it is small enough not to disturb what it touches, and because the zeroth law guarantees that two things which agree with the thermometer agree with each other.
 </Callout>
 
 </Section>
 
-<Section index={5} title="The zeroth law">
+<Section index={7} title="Temperature is not heat">
 
-Hidden inside "the quantity that equalises on contact" is an assumption so obvious it was almost never stated: equilibrium is *transitive*. If body A is in equilibrium with body B, and B with C, then A is in equilibrium with C.
+Temperature says which way heat will flow between two bodies. It does not say how much energy either of them has to give. Take a steel spark of one milligram, glowing at, say, 1200 °C, and a bath of 150 kg of water at 40 °C. Cooling to the 35 °C of skin, the spark gives up about half a joule (its mass times the 449 J/(kg·K) of iron times 1165 K). The bath gives up about three million joules. The spark is far hotter and the bath has far more to give. Neither does harm: the spark holds too little energy, and the bath is only five degrees warmer than the skin.
 
-This is the **zeroth law of thermodynamics**, and without it the whole idea of temperature collapses. It is what lets a single thermometer (B) be used to compare two objects (A and C) that never touch each other: if the mercury reads the same against both, they are at the same temperature, guaranteed. A consistent numerical temperature *exists* only because the <Term slug="zeroth-law-of-thermodynamics" /> holds.
+So there are two quantities, and they behave differently. Temperature does not add up: pour two cups of water at 40 °C together and the result is at 40 °C. Energy does add up: the two cups together hold twice as much. <Term slug="heat">Heat</Term> is the name for energy on its way from one body to another because their temperatures differ. A body does not contain heat. What it holds is <Term slug="internal-energy">internal energy</Term>, and heat is one way that energy comes and goes.
 
-The peculiar name is an accident of history. The first, second, and third laws had already been numbered and were household names among physicists when, in the 1930s, Ralph Fowler pointed out that this prior, more fundamental fact had been taken for granted and never given a number of its own. Calling it the *fourth* law would have buried its logical priority, so it was slotted in ahead of the others as the zeroth — numbered last, but standing first.
-
-</Section>
-
-<Section index={6} title="What a thermometer actually measures">
-
-Here is the distinction that the rest of this branch turns on: temperature is an *intensity*, not an *amount*. It measures how vigorously the particles of a body jiggle — the mean energy per degree of freedom — not how much thermal energy the body contains in total.
-
-The two come apart dramatically. A spark struck from a grinding wheel can be at 1500 °C, far hotter than a bathtub at 40 °C, yet it carries so little energy that it dies the instant it lands on your skin; the bathtub, cooler but vastly more massive, holds enough energy to scald. A single particle in interstellar gas can sit at thousands of kelvin while the gas as a whole is so thin it would freeze you solid. Intensity tells you which way heat will flow on contact — always from high temperature to low. Amount tells you how much will flow before the flow stops. <Term slug="temperature" /> is the first; heat is the second.
-
-<Callout variant="intuition">
-Temperature is like the *height* of water, not the *volume*: it decides which way water runs when you connect two tanks, but says nothing on its own about how much will move. A thimble on a high shelf is "higher" than a reservoir in a valley, and still holds almost nothing.
-</Callout>
+What is it, inside a body, that the thermometer reports? For a gas dilute enough to be ideal the answer is simple: the kelvin temperature is proportional to the average kinetic energy with which a molecule flies about, $\tfrac{3}{2} k_B T$, which is $6.21 \times 10^{-21}$ J at 300 K (the page on [pressure from molecular collisions](/thermodynamics/pressure-from-molecular-collisions) derives it). That is a result about ideal gases and not the definition of temperature. The definition that holds for every system counts the ways its energy can be arranged, and belongs to [microstates and macrostates](/thermodynamics/microstates-and-macrostates). Everything on this page stands without it: equilibrium and the zeroth law define temperature with no picture of molecules at all.
 
 </Section>
 
-<Section index={7} title="What's next">
+<Section index={8} title="What's next">
 
-We now have a well-posed quantity. Temperature is defined by equilibrium, made transitive by the zeroth law, given a true zero by Kelvin, and carefully distinguished from the *amount* of thermal energy a body holds. But that distinction immediately raises the question that occupied the eighteenth and nineteenth centuries: if temperature is not heat, then what *is* heat?
+Temperature is now a defined quantity: equal for bodies in equilibrium, read from the expansion of a liquid, counted from a zero that is not a convention. And it is not heat. That leaves the question the eighteenth century argued over: what is heat? For a hundred years the favoured answer was a weightless fluid called caloric. [Heat and the caloric theory](/thermodynamics/heat-and-the-caloric-theory) tells how boring cannon and stirring water showed that heat is energy in transit.
 
-For a hundred years the answer was a weightless fluid called caloric. It took a cannon-boring contract and a brewer's paddle wheel to prove that heat is nothing of the sort — that it is simply energy in transit. That is the story of [heat and the caloric theory](/thermodynamics/heat-and-the-caloric-theory), and from there to [how much energy it takes to warm a thing](/thermodynamics/heat-capacity-and-calorimetry) and [where that energy hides during melting and boiling](/thermodynamics/phase-changes-and-latent-heat).
+After that come the two things a body can do with the energy it receives. It can warm up, by an amount that depends on what it is made of: [heat capacity and calorimetry](/thermodynamics/heat-capacity-and-calorimetry). Or it can melt or boil with no change of temperature at all: [phase changes and latent heat](/thermodynamics/phase-changes-and-latent-heat).
 
 </Section>
 

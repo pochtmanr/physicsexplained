@@ -1,0 +1,54 @@
+{
+  "statement": "Steam at 100 °C is bubbled into an insulated cup holding 200 g of water at 20 °C until 10 g of steam has condensed. Find the heat the steam gives out in condensing, and the final temperature of the water. Then find the final temperature if 10 g of liquid water at 100 °C had been added instead. Use c = 4.186 kJ/(kg·K) and L_v = 2260 kJ/kg, and ignore the cup.",
+  "steps": {
+    "approach": {
+      "prompt": "Which heat balance describes the steam and the cold water?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "m_s·c·(100 − T) = m_w·c·(T − 20): hot water mixing with cold water.",
+          "why": "This treats the steam as if it were already liquid at 100 °C. It leaves out the heat given out as the steam condenses, which is the largest term."
+        },
+        {
+          "id": "b",
+          "text": "m_s·L_v = m_w·c·(T − 20): the latent heat warms the cold water.",
+          "why": "Nearly, but the condensed steam is then water at 100 °C and must itself cool to the final temperature, giving out a little more heat."
+        },
+        {
+          "id": "c",
+          "text": "m_s·L_v + m_s·c·(100 − 20) = m_w·c·(T − 20).",
+          "why": "The condensed steam cools to the final temperature T, not to the starting temperature of the cold water."
+        },
+        {
+          "id": "d",
+          "text": "m_s·L_v + m_s·c·(100 − T) = m_w·c·(T − 20): condense, then cool to T."
+        }
+      ]
+    },
+    "Q_cond": {
+      "prompt": "Find the heat given out by 10 g of steam in condensing at 100 °C, in kJ.",
+      "hint": "Q = m_s·L_v with m_s = 0.010 kg.",
+      "commonMistakes": [
+        "used the latent heat of fusion, 334 kJ/kg",
+        "left the mass in grams"
+      ]
+    },
+    "T": {
+      "prompt": "Find the final temperature, in °C.",
+      "hint": "Solve m_s·L_v + m_s·c·(100 − T) = m_w·c·(T − 20) for T: T = (m_s·L_v + m_s·c·100 + m_w·c·20) / ((m_s + m_w)·c).",
+      "commonMistakes": [
+        "left out the latent heat, getting 23.8 °C",
+        "divided by m_w·c only, forgetting that the condensed steam is part of the final water"
+      ]
+    },
+    "T_water_only": {
+      "prompt": "Find the final temperature if 10 g of liquid water at 100 °C is added instead, in °C.",
+      "hint": "Same specific heat on both sides, so it cancels: T′ = (m_s·100 + m_w·20) / (m_s + m_w).",
+      "commonMistakes": [
+        "averaged 100 and 20 without weighting by mass"
+      ]
+    }
+  },
+  "finalAnswerProse": "The condensing steam gives out 22.6 kJ and the water ends at about 49.5 °C. The same mass of boiling water would bring it only to 23.8 °C.",
+  "walkthrough": "The steam does two things. It condenses at 100 °C, giving out m_s·L_v = 0.010 × 2260 = 22.6 kJ. Then the 10 g of water it has become cools from 100 °C to the final temperature T.\n\nHeat given out equals heat taken in by the cold water:\n\nm_s·L_v + m_s·c·(100 − T) = m_w·c·(T − 20).\n\nCollecting T: T = (22.6 + 0.010 × 4.186 × 100 + 0.200 × 4.186 × 20) / (0.210 × 4.186) = (22.6 + 4.19 + 16.74) / 0.879 = 49.5 °C.\n\nWith 10 g of boiling water instead of steam there is no latent heat: T′ = (0.010 × 100 + 0.200 × 20) / 0.210 = 23.8 °C.\n\nTen grams of steam warms the cup by 29.5 K; ten grams of water at the same temperature warms it by 3.8 K. This is why steam at 100 °C burns far worse than water at 100 °C."
+}

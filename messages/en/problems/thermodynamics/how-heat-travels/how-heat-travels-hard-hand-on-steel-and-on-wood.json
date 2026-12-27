@@ -1,0 +1,61 @@
+{
+  "statement": "A hand whose skin is at 33 °C touches a thick steel block and then a thick pine block, both at 20 °C. Take the effusivity of skin as 1000 W·s^½/(m²·K). Steel: k = 45 W/(m·K), ρ = 7820 kg/m³, c = 490 J/(kg·K). Pine: k = 0.12 W/(m·K), ρ = 510 kg/m³, c = 2500 J/(kg·K). Find the effusivity of each block and the temperature of the skin's surface on each.",
+  "steps": {
+    "approach": {
+      "prompt": "What sets the temperature of the surface where skin and block meet?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The average of the two starting temperatures, weighted by the effusivities √(kρc)."
+        },
+        {
+          "id": "b",
+          "text": "The plain average of 33 °C and 20 °C, whatever the block is made of.",
+          "why": "That holds only when both bodies have the same effusivity. It would make steel and wood feel the same, which they do not."
+        },
+        {
+          "id": "c",
+          "text": "The block's temperature, 20 °C: the skin takes the temperature of what it touches.",
+          "why": "That is the limit of a block with enormous effusivity. Steel comes close, but wood leaves the skin within 4 K of where it started."
+        },
+        {
+          "id": "d",
+          "text": "The average weighted by the conductivities k alone.",
+          "why": "Conductivity is only part of it. The material must also soak up the heat it receives, which brings in density and specific heat capacity: the weight is √(kρc)."
+        }
+      ]
+    },
+    "e_steel": {
+      "prompt": "Find the effusivity of the steel, in W·s^½/(m²·K).",
+      "hint": "e = √(kρc). Multiply the three numbers, then take the square root.",
+      "commonMistakes": [
+        "forgot the square root",
+        "divided k by ρc, which gives the diffusivity"
+      ]
+    },
+    "Tc_steel": {
+      "prompt": "Find the contact temperature on steel, in °C.",
+      "hint": "T_c = (e_skin T_skin + e_steel T_obj)/(e_skin + e_steel). Celsius can be used directly, because the formula is a weighted average.",
+      "commonMistakes": [
+        "swapped the weights, giving a result near 32 °C",
+        "took the unweighted mean, 26.5 °C"
+      ]
+    },
+    "e_wood": {
+      "prompt": "Find the effusivity of the pine, in W·s^½/(m²·K).",
+      "hint": "The same formula with the pine's k, ρ and c.",
+      "commonMistakes": [
+        "forgot the square root"
+      ]
+    },
+    "Tc_wood": {
+      "prompt": "Find the contact temperature on pine, in °C.",
+      "hint": "The same weighted average with e_wood in place of e_steel.",
+      "commonMistakes": [
+        "reused the steel's effusivity"
+      ]
+    }
+  },
+  "finalAnswerProse": "Steel has e ≈ 13 100 and brings the skin to 20.9 °C; pine has e ≈ 391 and leaves it at 29.3 °C.",
+  "walkthrough": "For steel, kρc = 45 × 7820 × 490 = 1.724 × 10⁸, and its square root is e = 13 131 W·s^½/(m²·K), thirteen times that of skin. For pine, kρc = 0.12 × 510 × 2500 = 1.53 × 10⁵ and e = 391, less than half that of skin.\n\nOn steel the contact temperature is (1000 × 33 + 13 131 × 20)/(1000 + 13 131) = 295 620/14 131 = 20.9 °C. The steel wins almost completely: the skin's surface drops 12 K in an instant.\n\nOn pine it is (1000 × 33 + 391 × 20)/(1000 + 391) = 40 823/1391 = 29.3 °C. Here the skin wins, and its surface cools by less than 4 K.\n\nBoth blocks are at 20 °C. The hand reports 21 °C and 29 °C because nerve endings in the skin sense the skin's own temperature. The formula assumes thick bodies in perfect contact; real skin is warmed from behind by blood, so after the first seconds the readings drift, but the ranking stays."
+}

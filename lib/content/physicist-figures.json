@@ -1402,5 +1402,176 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Picture_of_the_first_%27wall_formula%27_in_the_city_of_Utrecht_01.jpg",
     "modified": "Cropped"
+  },
+  "daniel-fahrenheit/thermometer-1718.avif": {
+    "width": 516,
+    "height": 1600,
+    "credit": "Photograph by tacowitte, 2010; instrument in the Rijksmuseum Boerhaave, Leiden; Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thermometer_by_D.G._Fahrenheit_(5192214397).jpg",
+    "modified": "Cropped"
+  },
+  "daniel-fahrenheit/boiling-table-1724.avif": {
+    "width": 941,
+    "height": 1600,
+    "credit": "D. G. Fahrenheit, Philosophical Transactions 33 (1724), p. 2; Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/jstor-103730",
+    "modified": "Cropped"
+  },
+  "daniel-fahrenheit/freezing-globe-1724.avif": {
+    "width": 1490,
+    "height": 716,
+    "credit": "D. G. Fahrenheit, Philosophical Transactions 33, no. 382 (1724), Fig. 6; Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/jstor-103744",
+    "modified": "Cropped"
+  },
+  "anders-celsius/thermometer-replica.avif": {
+    "width": 427,
+    "height": 1600,
+    "credit": "Tekniska museet, Stockholm; Wikimedia Commons",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Celsius_Thermometer_-_Replica.jpg",
+    "modified": "Cropped"
+  },
+  "anders-celsius/observatory-busser.avif": {
+    "width": 581,
+    "height": 691,
+    "credit": "From J. B. Busser, Utkast till beskrifning om Upsala, 1769–1773; Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:UppsalaCelsiusObservatory_Busser.jpg",
+    "modified": null
+  },
+  "count-rumford/cannon-plate-1798.avif": {
+    "width": 1240,
+    "height": 1600,
+    "credit": "Count Rumford, Philosophical Transactions 88 (1798), Tab. IV, engraved by Basire; Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/jstor-106970",
+    "modified": "Cropped"
+  },
+  "count-rumford/borer-and-box-1798.avif": {
+    "width": 1052,
+    "height": 1600,
+    "credit": "Count Rumford, Philosophical Transactions 88 (1798), Tab. IV, engraved by Basire; Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/jstor-106970",
+    "modified": "Cropped"
+  },
+  "humphry-davy/gillray-1802.avif": {
+    "width": 1600,
+    "height": 1183,
+    "credit": "C. Starcke after James Gillray, 1802; Bibliothèque nationale de France",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Object_-_Scientific_researches_!_New_discoveries_in_pneumaticks_!_-_or_an_Experimental_lecture_on_the_powers_of_air_-_estampe_-_J.s_Gillray_del._;_C._Starcke_scp._-_btv1b108440656.jpg",
+    "modified": "Cropped"
+  },
+  "humphry-davy/air-holder-1800.avif": {
+    "width": 1600,
+    "height": 1138,
+    "credit": "Humphry Davy, Researches, Chemical and Philosophical, 1800, frontispiece; Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Humphrey_Davy,_Researches,...frontispiece._Wellcome_L0023122.jpg",
+    "modified": null
+  },
+  "humphry-davy/safety-lamps-1858.avif": {
+    "width": 1600,
+    "height": 1339,
+    "credit": "Nicholas Wood, On the Improvements and Progress in the Working and Ventilation of Coal Mines, 1858, plate 54; Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miners%27_safety_lamps.jpg",
+    "modified": null
+  },
+  "joseph-black/alembics.avif": {
+    "width": 1600,
+    "height": 1065,
+    "credit": "Stephen C. Dickson, 2022; National Museum of Scotland, Edinburgh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alembics_owned_by_Joseph_Black,_National_Museum_of_Scotland.jpg",
+    "modified": null
+  },
+  "joseph-black/lectures-1803-page-122.avif": {
+    "width": 1104,
+    "height": 1600,
+    "credit": "Joseph Black, Lectures on the Elements of Chemistry, ed. John Robison, Edinburgh, 1803, vol. 1, p. 122; Internet Archive, from the Wellcome Library",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/b22014366_0003/page/122/mode/1up",
+    "modified": "Cropped"
+  },
+  "joseph-black/lecture-figuier.avif": {
+    "width": 1600,
+    "height": 1198,
+    "credit": "Louis Figuier, Les Merveilles de la science, vol. 1, Paris, 1867; Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:T1-_d083_-_Joseph_Black_fait_l%27exp%C3%A9rience_du_calorique_latent.png",
+    "modified": null
+  },
+  "pierre-louis-dulong/specific-heats-table-1819.avif": {
+    "width": 837,
+    "height": 1600,
+    "credit": "A. T. Petit and P. L. Dulong, Annales de chimie et de physique, vol. 10, Paris, 1819, p. 403; Internet Archive, from the Wellcome Library",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/s3id13207780/page/n406/mode/1up",
+    "modified": "Cropped"
+  },
+  "pierre-louis-dulong/cooling-memoir-1818.avif": {
+    "width": 992,
+    "height": 1600,
+    "credit": "P. L. Dulong and A. T. Petit, Annales de chimie et de physique, vol. 7, Paris, 1818, p. 113; Internet Archive, from the Wellcome Library",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/s3id13207740/page/n116/mode/1up",
+    "modified": "Cropped"
+  },
+  "alexis-petit/heat-paper-1819.avif": {
+    "width": 1600,
+    "height": 1063,
+    "credit": "A. T. Petit and P. L. Dulong, Annales de chimie et de physique, vol. 10, Paris, 1819, p. 395; Internet Archive, from the Wellcome Library",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/s3id13207780/page/n398/mode/1up",
+    "modified": "Cropped"
+  },
+  "alexis-petit/machines-1818.avif": {
+    "width": 971,
+    "height": 1600,
+    "credit": "A. T. Petit, Annales de chimie et de physique, vol. 8, Paris, 1818, p. 287; Internet Archive, from the Wellcome Library",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/s3id13207760/page/n290/mode/1up",
+    "modified": "Cropped"
+  },
+  "julius-von-mayer/mechanical-equivalent-page.avif": {
+    "width": 989,
+    "height": 1600,
+    "credit": "J. R. Mayer, Die Mechanik der Wärme in gesammelten Schriften, Stuttgart, 1867, p. 11; Internet Archive, from the Royal College of Surgeons of England",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/b22354797/page/n18/mode/1up",
+    "modified": "Cropped"
+  },
+  "julius-von-mayer/heilbronn-monument.avif": {
+    "width": 1220,
+    "height": 1600,
+    "credit": "Heinrich Schuler, between 1892 and 1898; Stadtarchiv Heilbronn",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robert-Mayer-Denkmal_Heilbronn_by_Heinrich_Schuler_StadtA-HN-F001F-19915131_(cropped).jpg",
+    "modified": null
   }
 }

@@ -1,0 +1,55 @@
+{
+  "statement": "A constant-volume gas thermometer is a bulb of gas joined to a pressure gauge. In melting ice (0 °C) the gauge reads 91.0 kPa, and in steam over boiling water (100 °C) it reads 124.3 kPa. Assume the pressure changes in a straight line with temperature. Find the slope of the line, the temperature at which the pressure would reach zero, and the temperature of a cold bath in which the gauge reads 70.0 kPa.",
+  "steps": {
+    "approach": {
+      "prompt": "What does the temperature of zero pressure on this line stand for?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The temperature at which this gas turns liquid.",
+          "why": "A real gas does liquefy well before the line reaches zero, but the line is drawn through two points where it is a gas and simply continued. Its zero does not depend on which gas is used, while boiling points differ from gas to gas."
+        },
+        {
+          "id": "b",
+          "text": "The temperature at which the gauge stops working.",
+          "why": "The zero is a property of the straight line, found by calculation. No gauge reading is taken there."
+        },
+        {
+          "id": "c",
+          "text": "Absolute zero, as this thermometer estimates it: the natural zero of the gas scale."
+        },
+        {
+          "id": "d",
+          "text": "Nothing: it only reflects the choice of 0 °C for melting ice.",
+          "why": "Moving the zero of the Celsius scale would change the number but not the place. Every dilute gas gives a line that reaches zero pressure at the same temperature, about 273 Celsius degrees below melting ice."
+        }
+      ]
+    },
+    "slope": {
+      "prompt": "Find the slope of the line, in kPa per kelvin.",
+      "hint": "The pressure rises by 124.3 − 91.0 kPa over 100 kelvin.",
+      "commonMistakes": [
+        "divided by 373 instead of by the 100 K between the two fixed points",
+        "divided one pressure by the other"
+      ]
+    },
+    "T_zero": {
+      "prompt": "Find the temperature at which the line reaches zero pressure, in °C, to four significant figures.",
+      "hint": "Start at 91.0 kPa at 0 °C and go down the slope until nothing is left: T = −91.0 kPa / (0.333 kPa/K).",
+      "commonMistakes": [
+        "lost the minus sign",
+        "used the steam-point pressure, which gives the distance from 100 °C, not from 0 °C"
+      ]
+    },
+    "T_x": {
+      "prompt": "Find the temperature of the cold bath, in °C.",
+      "hint": "The reading is 91.0 − 70.0 = 21.0 kPa below the ice point. Divide by the slope.",
+      "commonMistakes": [
+        "reported a positive temperature although the pressure is below the ice-point value",
+        "took the ratio 70.0/91.0 of the Celsius temperatures instead of working from the line"
+      ]
+    }
+  },
+  "finalAnswerProse": "The slope is 0.333 kPa/K, the line reaches zero at −273.3 °C, and the bath is at −63.1 °C.",
+  "walkthrough": "Between the two fixed points the pressure rises by 124.3 − 91.0 = 33.3 kPa for 100 kelvin: a slope of 0.333 kPa per kelvin.\n\nGoing down from the ice point, the 91.0 kPa are used up after 91.0 / 0.333 = 273.3 kelvin. The line reaches zero pressure at −273.3 °C. This is the argument Amontons made in 1703 and that later gas measurements sharpened: the gas scale has a zero of its own, and this thermometer places it within 0.2 of the accepted −273.15 °C.\n\nFor the bath, 70.0 kPa is 21.0 kPa below the ice-point reading, so the bath is 21.0 / 0.333 = 63.1 kelvin below 0 °C: −63.1 °C.\n\nThe same answer comes from ratios once temperatures are counted from the zero: 70.0/91.0 × 273.3 K = 210.2 K, and 210.2 − 273.3 = −63.1 °C. Pressure is in proportion to absolute temperature, which is why the kelvin scale is the natural one for gases."
+}

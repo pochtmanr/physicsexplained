@@ -11,7 +11,7 @@ import {
 } from "@/lib/physics/thermodynamics/mechanical-equivalent";
 
 describe("mechanical equivalent of heat", () => {
-  it("uses Joule's 4.186 J/cal", () => {
+  it("uses the 15 °C calorie, 4.186 J", () => {
     expect(JOULES_PER_CALORIE).toBeCloseTo(4.186, 6);
     expect(caloriesToJoules(1)).toBeCloseTo(4.186, 6);
     expect(joulesToCalories(4.186)).toBeCloseTo(1, 6);

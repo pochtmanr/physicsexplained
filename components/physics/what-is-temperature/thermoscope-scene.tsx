@@ -1,299 +1,259 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
-  FONT_HUD,
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawArrow,
+  drawFocusRing,
+  drawLabel,
   hexToRgba,
-  drawSectionTitle,
+  mixHex,
+  syncCanvas,
+  useSceneHover,
   useSceneSize,
-  useSceneTick,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
-import { readoutFromCelsius } from "@/lib/physics/thermodynamics/thermometry";
+} from "@/components/physics/_shared";
+import {
+  THERMOSCOPE,
+  thermoscopeApparentTemperature,
+  thermoscopeColumn,
+} from "@/lib/physics/thermodynamics/temperature";
+import { celsiusToKelvin, kelvinToCelsius } from "@/lib/physics/thermodynamics/thermometry";
+
+const T_MIN_C = 0;
+const T_MAX_C = 40;
+const P_MIN_HPA = 970;
+const P_MAX_HPA = 1040;
+const INLINE_MAX_HEIGHT = 400;
 
 /**
- * FIG.01a — Galileo's thermoscope (1592).
- *
- * An inverted glass bulb on a long neck stands in a dish of water. The bulb
- * traps a pocket of air; warming the air expands it and drives the water column
- * in the neck *down*, cooling lets the column rise. It is a thermometer with no
- * numbers — it shows change, not value. The slider sets the ambient
- * temperature; a tri-scale readout (°C / °F / K) shows what a later, calibrated
- * instrument would report for the same air.
+ * FIG.01a — an air thermoscope. An inverted bulb on an open neck stands in a
+ * dish of water. The column height follows from the gas law for the trapped
+ * air and the weight of the column (`thermoscopeColumn`), so it answers to
+ * the temperature and to the pressure of the atmosphere alike. The "reads as"
+ * number is what a scale marked at standard pressure would say.
  */
-
-const T_MIN = -10;
-const T_MAX = 50;
-
 export function ThermoscopeScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const t = useTranslations("scenes.thermoscope");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const [ambientC, setAmbientC] = useState(20);
-  const tickRef = useSceneTick(true);
   const { width, height } = useSceneSize(containerRef, {
     ratio: 0.62,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 300,
+    maxHeight: INLINE_MAX_HEIGHT,
+    minHeight: 320,
+    initialWidth: 600,
+    fullView: "fill",
   });
+  const [tempC, setTempC] = useState(20);
+  const [pressureHpa, setPressureHpa] = useState(THERMOSCOPE.refPressure / 100);
+
+  const state = thermoscopeColumn(THERMOSCOPE, celsiusToKelvin(tempC), pressureHpa * 100);
+  const apparentC = kelvinToCelsius(thermoscopeApparentTemperature(THERMOSCOPE, state.height));
+
+  // Layout. `u` scales text-class sizes, `o` scales the drawn instrument.
+  const u = (n: number) => n * tokens.scale;
+  const objectScale = Math.min(2.6, width / 260, Math.max(tokens.scale, height / INLINE_MAX_HEIGHT));
+  const o = (n: number) => n * objectScale;
+  const cx = width < 480 ? width * 0.42 : width * 0.5;
+  const bulbR = o(26);
+  const bulbCY = u(12) + bulbR;
+  const neckW = o(10);
+  const neckTop = bulbCY + Math.sqrt(bulbR * bulbR - (neckW * neckW) / 4); // where the neck meets the bulb
+  const dishDepth = o(30);
+  const dishW = o(120);
+  const dishY = height - u(16) - dishDepth; // water surface in the dish
+  const pxPerM = (dishY - neckTop) / THERMOSCOPE.neckLength;
+  const yOf = (h: number) => dishY - h * pxPerM;
+  const meniscusY = yOf(state.height);
+  const refY = yOf(THERMOSCOPE.refHeight);
+  const rulerX = cx - neckW / 2 - u(10);
+  const sideX = cx + neckW / 2 + u(10);
+
+  const hover = useSceneHover(canvasRef, (x, y) => {
+    if (Math.hypot(x - cx, y - bulbCY) < bulbR + u(6)) return "gasPressure";
+    if (Math.abs(x - cx) < neckW / 2 + u(9) && Math.abs(y - meniscusY) < u(10)) return "height";
+    if (x > cx && x < sideX + u(70) && Math.abs(y - refY) < u(9)) return "apparent";
+    if (Math.abs(x - cx) < neckW / 2 + u(9) && y > neckTop && y < dishY) return "height";
+    if (Math.abs(x - cx) < dishW / 2 + u(8) && y > dishY - u(26)) return "pressure";
+    return null;
+  });
+  const key = hover.activeKey;
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
+    const ctx = syncCanvas(canvas, width, height);
     if (!ctx) return;
+    const bounds = { width, height };
+    const warm = (tempC - T_MIN_C) / (T_MAX_C - T_MIN_C);
+    const glass = tokens.axes;
+    const water = tokens.blue;
 
-    let raf = 0;
-    const loop = () => {
-      const t = tickRef.current / 1000;
-      draw(ctx, tokens, ambientC, t, width, height);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [ambientC, tokens, tickRef, width, height]);
+    // Trapped air: bulb and the dry part of the neck, tinted by temperature.
+    const airFill = mixHex(tokens.blue, tokens.red, warm, 0.22);
+    ctx.fillStyle = airFill;
+    ctx.beginPath();
+    ctx.arc(cx, bulbCY, bulbR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(cx - neckW / 2, neckTop, neckW, Math.max(0, meniscusY - neckTop));
 
-  const r = readoutFromCelsius(ambientC);
+    // Water in the neck and in the dish.
+    ctx.fillStyle = hexToRgba(water, 0.75);
+    ctx.fillRect(cx - neckW / 2, meniscusY, neckW, dishY + dishDepth * 0.55 - meniscusY);
+    ctx.fillStyle = hexToRgba(water, 0.45);
+    ctx.fillRect(cx - dishW / 2, dishY, dishW, dishDepth);
 
-  return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="Galileo's thermoscope: an inverted glass bulb over a dish of water. A slider sets the ambient temperature; warmer air expands and pushes the water column down the neck, cooler air lets it rise. A readout shows the temperature in Celsius, Fahrenheit, and Kelvin."
-      />
-      <div className="mt-3 flex items-center gap-3 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="w-44 shrink-0">
-          ambient: {ambientC.toFixed(0)} °C
-        </span>
-        <input
-          type="range"
-          min={T_MIN}
-          max={T_MAX}
-          step={1}
-          value={ambientC}
-          onChange={(e) => setAmbientC(parseFloat(e.target.value))}
-          className="flex-1"
-          style={{ accentColor: "var(--color-red)" }}
-        />
-      </div>
-      <div className="mt-1 flex flex-wrap gap-x-6 gap-y-1 font-mono text-xs text-[var(--color-fg-3)]">
-        {[
-          { label: "winter (−5 °C)", v: -5 },
-          { label: "room (20 °C)", v: 20 },
-          { label: "warm hand (35 °C)", v: 35 },
-          { label: "hot day (45 °C)", v: 45 },
-        ].map((p) => (
-          <button
-            key={p.label}
-            type="button"
-            className="cursor-pointer hover:text-[var(--color-fg-1)]"
-            onClick={() => setAmbientC(p.v)}
-          >
-            {p.label}
-          </button>
-        ))}
-      </div>
-      <p className="mt-2 font-mono text-xs text-[var(--color-fg-3)]">
-        readout — {r.celsius.toFixed(1)} °C · {r.fahrenheit.toFixed(1)} °F ·{" "}
-        {r.kelvin.toFixed(2)} K
-      </p>
-    </div>
-  );
-}
+    // Glass: bulb, neck walls (ending below the dish surface), dish.
+    const gasFocus = key === "gasPressure" || key === "temperature";
+    ctx.strokeStyle = gasFocus ? tokens.textBright : glass;
+    ctx.lineWidth = u(gasFocus ? 2 : 1.5);
+    const gap = Math.asin(Math.min(1, neckW / 2 / bulbR));
+    ctx.beginPath();
+    ctx.arc(cx, bulbCY, bulbR, Math.PI / 2 + gap, Math.PI / 2 - gap + Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = glass;
+    ctx.lineWidth = u(1.5);
+    ctx.beginPath();
+    const neckEnd = dishY + dishDepth * 0.55;
+    ctx.moveTo(cx - neckW / 2, neckTop);
+    ctx.lineTo(cx - neckW / 2, neckEnd);
+    ctx.moveTo(cx + neckW / 2, neckTop);
+    ctx.lineTo(cx + neckW / 2, neckEnd);
+    ctx.moveTo(cx - dishW / 2, dishY - o(8));
+    ctx.lineTo(cx - dishW / 2, dishY + dishDepth);
+    ctx.lineTo(cx + dishW / 2, dishY + dishDepth);
+    ctx.lineTo(cx + dishW / 2, dishY - o(8));
+    ctx.stroke();
 
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  ambientC: number,
-  t: number,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
+    // Meniscus.
+    const heightFocus = key === "height";
+    ctx.strokeStyle = heightFocus ? tokens.textBright : water;
+    ctx.lineWidth = u(heightFocus ? 3 : 2);
+    ctx.beginPath();
+    ctx.moveTo(cx - neckW / 2, meniscusY);
+    ctx.lineTo(cx + neckW / 2, meniscusY);
+    ctx.stroke();
+    if (heightFocus) drawFocusRing(ctx, cx, meniscusY, neckW / 2 + u(7), tokens.cyan, tokens.scale);
 
-  drawSectionTitle(ctx, 16, 14, "GALILEO'S THERMOSCOPE", tokens.textMute);
+    // Ruler: height above the dish, in centimetres.
+    ctx.strokeStyle = tokens.axes;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let cm = 0; cm <= 40; cm += 5) {
+      const y = yOf(cm / 100);
+      ctx.moveTo(rulerX, y);
+      ctx.lineTo(rulerX - u(cm % 10 === 0 ? 7 : 4), y);
+    }
+    ctx.stroke();
+    for (let cm = 0; cm <= 40; cm += 10) {
+      drawLabel(ctx, cm === 40 ? "40 cm" : String(cm), rulerX - u(10), yOf(cm / 100), {
+        bounds,
+        color: tokens.textLabel,
+        align: "right",
+        font: tokens.fontHudSmall,
+      });
+    }
+    // Dashed guide from the meniscus to the ruler.
+    ctx.strokeStyle = heightFocus ? tokens.cyan : tokens.axes;
+    ctx.setLineDash([u(2), u(3)]);
+    ctx.beginPath();
+    ctx.moveTo(cx - neckW / 2, meniscusY);
+    ctx.lineTo(rulerX, meniscusY);
+    ctx.stroke();
+    ctx.setLineDash([]);
 
-  // Warmth fraction 0..1 — drives both the air-gap glow and the column drop.
-  const frac = (ambientC - T_MIN) / (T_MAX - T_MIN);
+    // The mark made at 20 °C and standard pressure.
+    const markFocus = key === "apparent";
+    ctx.strokeStyle = markFocus ? tokens.amber : tokens.textDim;
+    ctx.lineWidth = u(markFocus ? 2 : 1.5);
+    ctx.beginPath();
+    ctx.moveTo(cx + neckW / 2, refY);
+    ctx.lineTo(sideX, refY);
+    ctx.stroke();
+    drawLabel(ctx, t("mark"), sideX + u(4), refY, {
+      bounds,
+      color: markFocus ? tokens.amber : tokens.textDim,
+      font: tokens.fontHudSmall,
+      direction: "inherit",
+    });
 
-  // ── Geometry ───────────────────────────────────────────────────────────
-  const cx = W * 0.5;
-  const bulbR = Math.min(46, W * 0.075);
-  const bulbCY = H * 0.26;
-  const neckTop = bulbCY + bulbR * 0.7;
-  const neckBottom = H * 0.78;
-  const neckH = neckBottom - neckTop;
-  const neckW = Math.max(12, bulbR * 0.42);
+    // The atmosphere presses on the open dish.
+    const pressFocus = key === "pressure";
+    const arrowColor = pressFocus ? tokens.cyan : tokens.textDim;
+    const arrowLen = o(14) + o(10) * ((pressureHpa - P_MIN_HPA) / (P_MAX_HPA - P_MIN_HPA));
+    for (const side of [-1, 1]) {
+      for (const f of [0.45, 0.8]) {
+        const ax = cx + side * (dishW / 2) * f;
+        drawArrow(ctx, ax, dishY - u(4) - arrowLen, ax, dishY - u(3), arrowColor, u(pressFocus ? 2 : 1.5), u(6));
+      }
+    }
 
-  // Dish of water at the base.
-  const dishY = H * 0.78;
-  const dishW = Math.min(W * 0.5, 260);
-  const dishH = 46;
-  const dishX = cx - dishW / 2;
-
-  // Water surface in the dish (subtle ripple).
-  const ripple = Math.sin(t * 1.6) * 1.2;
-  const dishWaterY = dishY + 12 + ripple;
-
-  // Column height inside the neck: hot → low column, cold → high column.
-  // At T_MIN the column nearly fills the neck; at T_MAX it sinks toward the dish.
-  const colTopMin = neckTop + neckH * 0.06; // coldest: high
-  const colTopMax = neckTop + neckH * 0.82; // hottest: low
-  const colTopY = colTopMin + frac * (colTopMax - colTopMin);
-
-  const waterColor = tokens.blue;
-  const glassColor = hexToRgba(tokens.textFaint, 0.55);
-
-  // ── Trapped air pocket glow (bulb), warms toward red as T rises ─────────
-  const airColor = frac < 0.5
-    ? blend(tokens.cyan, tokens.amber, frac / 0.5)
-    : blend(tokens.amber, tokens.red, (frac - 0.5) / 0.5);
-
-  // Bulb glow.
-  const glow = ctx.createRadialGradient(cx, bulbCY, bulbR * 0.2, cx, bulbCY, bulbR * 1.8);
-  glow.addColorStop(0, hexToRgba(airColor, 0.35 + frac * 0.4));
-  glow.addColorStop(1, hexToRgba(airColor, 0));
-  ctx.fillStyle = glow;
-  ctx.beginPath();
-  ctx.arc(cx, bulbCY, bulbR * 1.8, 0, Math.PI * 2);
-  ctx.fill();
-
-  // ── Glass: bulb + neck outline ──────────────────────────────────────────
-  ctx.strokeStyle = glassColor;
-  ctx.lineWidth = 2;
-
-  // Bulb
-  ctx.beginPath();
-  ctx.arc(cx, bulbCY, bulbR, 0, Math.PI * 2);
-  ctx.stroke();
-  // Air fill inside bulb
-  ctx.fillStyle = hexToRgba(airColor, 0.18 + frac * 0.22);
-  ctx.beginPath();
-  ctx.arc(cx, bulbCY, bulbR - 2, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Neck (two vertical walls)
-  ctx.strokeStyle = glassColor;
-  ctx.beginPath();
-  ctx.moveTo(cx - neckW / 2, neckTop);
-  ctx.lineTo(cx - neckW / 2, neckBottom);
-  ctx.moveTo(cx + neckW / 2, neckTop);
-  ctx.lineTo(cx + neckW / 2, neckBottom);
-  ctx.stroke();
-
-  // ── Water column inside the neck (from colTopY down into the dish) ───────
-  ctx.fillStyle = hexToRgba(waterColor, 0.85);
-  ctx.fillRect(cx - neckW / 2 + 1, colTopY, neckW - 2, neckBottom - colTopY + 6);
-
-  // Meniscus line
-  ctx.strokeStyle = hexToRgba(waterColor, 1);
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(cx - neckW / 2 + 1, colTopY);
-  ctx.lineTo(cx + neckW / 2 - 1, colTopY);
-  ctx.stroke();
-
-  // Trapped-air label arrow inside bulb.
-  ctx.fillStyle = tokens.textMute;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText("trapped air", cx, bulbCY);
-
-  // ── Dish ────────────────────────────────────────────────────────────────
-  ctx.strokeStyle = glassColor;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(dishX, dishY);
-  ctx.lineTo(dishX, dishY + dishH);
-  ctx.lineTo(dishX + dishW, dishY + dishH);
-  ctx.lineTo(dishX + dishW, dishY);
-  ctx.stroke();
-  // dish water
-  ctx.fillStyle = hexToRgba(waterColor, 0.7);
-  ctx.fillRect(dishX + 1, dishWaterY, dishW - 2, dishY + dishH - dishWaterY - 1);
-  ctx.strokeStyle = hexToRgba(waterColor, 1);
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(dishX + 1, dishWaterY);
-  ctx.lineTo(dishX + dishW - 1, dishWaterY);
-  ctx.stroke();
-
-  // ── Direction hint: arrow on the column ─────────────────────────────────
-  const arrowX = cx + neckW / 2 + 22;
-  ctx.strokeStyle = hexToRgba(tokens.textFaint, 0.8);
-  ctx.fillStyle = hexToRgba(tokens.textFaint, 0.8);
-  ctx.lineWidth = 1.5;
-  const dir = frac > 0.5 ? 1 : -1; // warmer than mid → pushing down
-  const ay0 = colTopY;
-  const ay1 = colTopY + dir * 26;
-  ctx.beginPath();
-  ctx.moveTo(arrowX, ay0);
-  ctx.lineTo(arrowX, ay1);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(arrowX, ay1);
-  ctx.lineTo(arrowX - 4, ay1 - dir * 6);
-  ctx.lineTo(arrowX + 4, ay1 - dir * 6);
-  ctx.closePath();
-  ctx.fill();
-  ctx.textAlign = "left";
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillStyle = tokens.textMute;
-  ctx.fillText(frac > 0.5 ? "air expands" : "air contracts", arrowX + 8, (ay0 + ay1) / 2);
-
-  // ── Tri-scale readout panel (top-right) ─────────────────────────────────
-  const r = readoutFromCelsius(ambientC);
-  const panelX = W - 168;
-  const panelY = 34;
-  ctx.font = FONT_HUD;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "top";
-  const rows: [string, string, string][] = [
-    ["°C", r.celsius.toFixed(1), tokens.red],
-    ["°F", r.fahrenheit.toFixed(1), tokens.amber],
-    ["K", r.kelvin.toFixed(2), tokens.cyan],
-  ];
-  rows.forEach(([label, value, color], i) => {
-    const y = panelY + i * 22;
-    ctx.fillStyle = tokens.textMute;
-    ctx.fillText(label, panelX, y);
-    ctx.fillStyle = color;
-    ctx.fillText(value, panelX + 34, y);
+    // Names.
+    drawLabel(ctx, t("air"), cx + bulbR + u(8), bulbCY, {
+      bounds,
+      color: gasFocus ? tokens.textBright : tokens.textDim,
+      font: tokens.fontHudSmall,
+      direction: "inherit",
+    });
+    drawLabel(ctx, t("atmosphere"), cx + dishW / 2 + u(8), dishY - u(4) - arrowLen / 2, {
+      bounds,
+      color: pressFocus ? tokens.cyan : tokens.textDim,
+      font: tokens.fontHudSmall,
+      direction: "inherit",
+    });
   });
 
-  ctx.textAlign = "left";
-  ctx.textBaseline = "alphabetic";
-}
-
-/** Linear blend of two CSS color strings via the canvas — approximated by
- *  parsing only #rrggbb; falls back to `a`. */
-function blend(a: string, b: string, t: number): string {
-  const pa = parseHex(a);
-  const pb = parseHex(b);
-  if (!pa || !pb) return a;
-  const r = Math.round(pa[0] + (pb[0] - pa[0]) * t);
-  const g = Math.round(pa[1] + (pb[1] - pa[1]) * t);
-  const bl = Math.round(pa[2] + (pb[2] - pa[2]) * t);
-  return `rgb(${r},${g},${bl})`;
-}
-
-function parseHex(hex: string): [number, number, number] | null {
-  if (!hex.startsWith("#")) return null;
-  const h = hex.replace("#", "");
-  const e = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
-  if (e.length !== 6) return null;
-  return [
-    parseInt(e.slice(0, 2), 16),
-    parseInt(e.slice(2, 4), 16),
-    parseInt(e.slice(4, 6), 16),
-  ];
+  return (
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: t("height"), value: `${(state.height * 100).toFixed(1)} cm`, color: "var(--color-blue)", guideKey: "height" },
+              { label: t("gasPressure"), value: `${(state.gasPressure / 100).toFixed(1)} hPa`, guideKey: "gasPressure" },
+              { label: t("apparent"), value: `${apparentC.toFixed(1)} °C`, color: "var(--color-amber)", guideKey: "apparent" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("temperature")}
+            guideKey="temperature"
+            value={tempC}
+            min={T_MIN_C}
+            max={T_MAX_C}
+            step={0.5}
+            onChange={setTempC}
+            display={`${tempC.toFixed(1)} °C`}
+          />
+          <SceneSlider
+            label={t("pressure")}
+            guideKey="pressure"
+            value={pressureHpa}
+            min={P_MIN_HPA}
+            max={P_MAX_HPA}
+            step={1}
+            onChange={setPressureHpa}
+            display={`${pressureHpa} hPa`}
+          />
+        </SceneControlGroup>
+      </div>
+    </div>
+  );
 }

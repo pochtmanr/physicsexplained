@@ -1875,6 +1875,12 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ThermalEquilibriumScene: lazyScene(() =>
     import("@/components/physics/what-is-temperature/thermal-equilibrium-scene").then((m) => ({ default: m.ThermalEquilibriumScene })),
   ),
+  LiquidThermometerScene: lazyScene(() =>
+    import("@/components/physics/what-is-temperature/liquid-thermometer-scene").then((m) => ({ default: m.LiquidThermometerScene })),
+  ),
+  TemperatureScalesScene: lazyScene(() =>
+    import("@/components/physics/what-is-temperature/temperature-scales-scene").then((m) => ({ default: m.TemperatureScalesScene })),
+  ),
   RumfordCannonScene: lazyScene(() =>
     import("@/components/physics/heat-and-the-caloric-theory/rumford-cannon-scene").then((m) => ({ default: m.RumfordCannonScene })),
   ),
@@ -1890,6 +1896,21 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   CvCpPistonScene: lazyScene(() =>
     import("@/components/physics/heat-capacity-and-calorimetry/cv-cp-piston-scene").then((m) => ({ default: m.CvCpPistonScene })),
   ),
+  BlackTwoGlobesScene: lazyScene(() =>
+    import("@/components/physics/phase-changes-and-latent-heat/black-two-globes-scene").then((m) => ({ default: m.BlackTwoGlobesScene })),
+  ),
+  HeatConductionBarScene: lazyScene(() =>
+    import("@/components/physics/how-heat-travels/heat-conduction-bar-scene").then((m) => ({ default: m.HeatConductionBarScene })),
+  ),
+  HeatTransferRateScene: lazyScene(() =>
+    import("@/components/physics/how-heat-travels/heat-transfer-rate-scene").then((m) => ({ default: m.HeatTransferRateScene })),
+  ),
+  ConvectionCellScene: lazyScene(() =>
+    import("@/components/physics/how-heat-travels/convection-cell-scene").then((m) => ({ default: m.ConvectionCellScene })),
+  ),
+  CoolingCupScene: lazyScene(() =>
+    import("@/components/physics/how-heat-travels/cooling-cup-scene").then((m) => ({ default: m.CoolingCupScene })),
+  ),
   HeatingCurveScene: lazyScene(() =>
     import("@/components/physics/phase-changes-and-latent-heat/heating-curve-scene").then((m) => ({ default: m.HeatingCurveScene })),
   ),
@@ -1898,6 +1919,27 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   SupercoolingScene: lazyScene(() =>
     import("@/components/physics/phase-changes-and-latent-heat/supercooling-scene").then((m) => ({ default: m.SupercoolingScene })),
+  ),
+  PhaseDensityScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/phase-density-scene").then((m) => ({ default: m.PhaseDensityScene })),
+  ),
+  SupercoolingCurveScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/supercooling-curve-scene").then((m) => ({ default: m.SupercoolingCurveScene })),
+  ),
+  RadiantExchangeScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/radiant-exchange-scene").then((m) => ({ default: m.RadiantExchangeScene })),
+  ),
+  MeltingIceDrinkScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/melting-ice-drink-scene").then((m) => ({ default: m.MeltingIceDrinkScene })),
+  ),
+  VaporisationHeatScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/vaporisation-heat-scene").then((m) => ({ default: m.VaporisationHeatScene })),
+  ),
+  CoexistenceDomeScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/coexistence-dome-scene").then((m) => ({ default: m.CoexistenceDomeScene })),
+  ),
+  TriplePointCellScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/triple-point-cell-scene").then((m) => ({ default: m.TriplePointCellScene })),
   ),
 
   // ─── Module 5 kinetic-theory (thermo sprint 2026-06-20) ───
@@ -2211,6 +2253,21 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   TemperatureLadderScene: lazyScene(() =>
     import("@/components/physics/temperature-ladder-scene").then((m) => ({ default: m.TemperatureLadderScene })),
+  ),
+  HeatOrWorkScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/heat-or-work-scene").then((m) => ({ default: m.HeatOrWorkScene })),
+  ),
+  WaterCalorieCurveScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/water-calorie-curve-scene").then((m) => ({ default: m.WaterCalorieCurveScene })),
+  ),
+  EnergyLadderScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/energy-ladder-scene").then((m) => ({ default: m.EnergyLadderScene })),
+  ),
+  OneJouleLiftScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/one-joule-lift-scene").then((m) => ({ default: m.OneJouleLiftScene })),
+  ),
+  EquivalentMeasurementsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/equivalent-measurements-scene").then((m) => ({ default: m.EquivalentMeasurementsScene })),
   ),
   BarometerScene: lazyScene(() =>
     import("@/components/physics/barometer-scene").then((m) => ({ default: m.BarometerScene })),
@@ -2679,6 +2736,26 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   UnattainabilityScene: lazyScene(() =>
     import("@/components/physics/the-third-law/unattainability-scene").then((m) => ({ default: m.UnattainabilityScene })),
+  ),
+  // Thermodynamics dictionary, wave 1 set 3
+  EinsteinSolidScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/einstein-solid-scene").then((m) => ({ default: m.EinsteinSolidScene })),
+  ),
+  CoolingCorrectionScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/cooling-correction-scene").then((m) => ({ default: m.CoolingCorrectionScene })),
+  ),
+  WaterDensityScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/water-density-scene").then((m) => ({ default: m.WaterDensityScene })),
+  ),
+  // Thermodynamics dictionary, wave 1 set 1
+  GasThermometerLimitScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/gas-thermometer-limit-scene").then((m) => ({ default: m.GasThermometerLimitScene })),
+  ),
+  SensorScalesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/sensor-scales-scene").then((m) => ({ default: m.SensorScalesScene })),
+  ),
+  ZerothLawScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/zeroth-law-scene").then((m) => ({ default: m.ZerothLawScene })),
   ),
 };
 

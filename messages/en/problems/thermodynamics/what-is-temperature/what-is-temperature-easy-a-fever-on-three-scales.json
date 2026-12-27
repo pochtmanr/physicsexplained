@@ -1,0 +1,49 @@
+{
+  "statement": "A clinical thermometer marked in degrees Fahrenheit reads 104 °F for a child with a high fever. Find the same temperature in degrees Celsius and in kelvin.",
+  "steps": {
+    "approach": {
+      "prompt": "How do you go from a Fahrenheit reading to a Celsius reading?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Multiply by 5/9, then subtract 32.",
+          "why": "The order matters. The 32 is the Fahrenheit reading of the Celsius zero, so it has to be removed first, while the number is still in Fahrenheit degrees. Only then is the size of the degree changed."
+        },
+        {
+          "id": "b",
+          "text": "Subtract 32, then multiply by 5/9."
+        },
+        {
+          "id": "c",
+          "text": "Subtract 32, then multiply by 9/5.",
+          "why": "A Fahrenheit degree is the smaller one: 180 of them span what 100 Celsius degrees span. Going to Celsius the number of degrees must shrink, so the factor is 5/9, not 9/5."
+        },
+        {
+          "id": "d",
+          "text": "Subtract 273.15.",
+          "why": "That turns kelvin into degrees Celsius. The Fahrenheit scale has a different zero and a different size of degree, so one subtraction cannot do it."
+        }
+      ]
+    },
+    "T_C": {
+      "prompt": "Find the temperature in degrees Celsius.",
+      "hint": "T_C = (104 − 32) × 5/9 = 72 × 5/9.",
+      "commonMistakes": [
+        "multiplied by 5/9 before subtracting 32",
+        "used 9/5 in place of 5/9",
+        "added 32 instead of subtracting it"
+      ]
+    },
+    "T_K": {
+      "prompt": "Find the temperature in kelvin, to four significant figures.",
+      "hint": "The kelvin and the Celsius degree are the same size. Only the zero differs: add 273.15 to the Celsius value.",
+      "commonMistakes": [
+        "subtracted 273.15 instead of adding it",
+        "added 273.15 to the Fahrenheit reading",
+        "converted the degree size again, although a kelvin equals a Celsius degree"
+      ]
+    }
+  },
+  "finalAnswerProse": "104 °F is 40.0 °C, which is 313.2 K.",
+  "walkthrough": "The Fahrenheit and Celsius scales differ in two ways: where the zero is and how big a degree is. Water freezes at 32 °F and 0 °C, so first take away 32: 104 − 32 = 72 Fahrenheit degrees above freezing.\n\nBetween freezing and boiling there are 180 Fahrenheit degrees and 100 Celsius degrees, so each Fahrenheit degree is 5/9 of a Celsius degree: 72 × 5/9 = 40.0 °C. That is a high fever; normal body temperature is about 37 °C.\n\nThe kelvin scale uses the Celsius degree and starts at absolute zero, −273.15 °C. So T = 40.0 + 273.15 = 313.15 K, or 313.2 K to four figures."
+}

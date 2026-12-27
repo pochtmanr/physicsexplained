@@ -296,41 +296,55 @@ FIG.35 in `branches.ts`, module `curvature-and-efe`. Hebrew article: no. iOS has
 
 ### thermodynamics/what-is-temperature
 
-FIG.01 in `branches.ts`, module `temperature-and-heat`. Hebrew article: no.
+FIG.01 in `branches.ts`, module `temperature-and-heat`. Hebrew article: yes (2026-12-27).
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 01a | `ThermoscopeScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+E; `SceneTicker`; raw `Slider`; 6 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 01b | `ThermalEquilibriumScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+E; `SceneTicker`; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 01a | `ThermoscopeScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartAGoldenTests` (golden) | no | rewritten 2026-12-27; also in `thermometer` |
+| 01b | `LiquidThermometerScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartAGoldenTests` (golden) | no | new port 2026-12-27; menu instead of buttons; also in `thermometer`, `thermal-expansion` |
+| 01c | `TemperatureScalesScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartAGoldenTests` (golden), `ThermometryTests` | no | new port 2026-12-27; menu instead of buttons; probe left out; also in `temperature`, `kelvin-scale` |
+| 01d | `ThermalEquilibriumScene` | current | done | yes | 300 s at 20× | yes | web | `ThermodynamicsM1PartAGoldenTests` (golden) | no | rewritten 2026-12-27; menu instead of buttons; probe left out; also in `thermal-equilibrium`, `heat` |
 
 ### thermodynamics/heat-and-the-caloric-theory
 
-FIG.02 in `branches.ts`, module `temperature-and-heat`. Hebrew article: no.
+FIG.02 in `branches.ts`, module `temperature-and-heat`. Hebrew article: yes (2026-12-27).
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 02a | `RumfordCannonScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 3 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 02b | `JoulePaddleScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 8 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 02a | `RumfordCannonScene` | current | done | yes | 24 s | yes | web | `ThermodynamicsM1PartAGoldenTests` (golden) | no | rewritten 2026-12-27; pace is a line under the bar; probe left out; also in `caloric-theory` |
+| 02b | `JoulePaddleScene` | current | done | yes | 0.8 s × descents − 0.2 s (15.8 s) | yes | web | `ThermodynamicsM1PartAGoldenTests` (golden), `ThermodynamicsM1PartACoverageTests` (timing) | no | rewritten 2026-12-27; pace is a line under the bar; also in `mechanical-equivalent-of-heat` |
 
 ### thermodynamics/heat-capacity-and-calorimetry
 
-FIG.03 in `branches.ts`, module `temperature-and-heat`. Hebrew article: no.
+FIG.03 in `branches.ts`, module `temperature-and-heat`. Hebrew article: yes (2026-12-27).
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 03a | `SpecificHeatBarScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 3 formatted numbers; web lacks: cards, hover link, strings, guide |
-| 03b | `CalorimeterMixtureScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+E; `SceneTicker`; raw `Slider`; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 03c | `CvCpPistonScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 5 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 03a | `SpecificHeatBarScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartAGoldenTests` (golden) | no | rewritten 2026-12-27; tap picks a row; menu instead of buttons; probe left out; also in `specific-heat-capacity`, `dulong-petit-law` |
+| 03b | `CalorimeterMixtureScene` | current | done | yes | 10 s | yes | web | `ThermodynamicsM1PartAGoldenTests` (golden) | no | rewritten 2026-12-27; menu instead of buttons; probe left out; also in `calorimetry`, `specific-heat-capacity`, `caloric-theory` |
+| 03c | `CvCpPistonScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartAGoldenTests` (golden) | no | rewritten 2026-12-27; menu instead of buttons; also in `molar-heat-capacity` |
+
+### thermodynamics/how-heat-travels
+
+FIG.04 in `branches.ts`, module `temperature-and-heat`. Hebrew article: written in this wave.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 04a | `HeatConductionBarScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartBGoldenTests`, `ThermodynamicsM1PartBCoverageTests` | no | new; material and air layers are menus |
+| 04b | `HeatTransferRateScene` | current | done | yes | duration 10 s | yes | web | same | no | new; the block is a menu |
+| 04c | `ConvectionCellScene` | current | done | yes | simulation (cycle 10 s in a preview) | yes | web | same | no | new; schematic; 110 seeded specks as on the web; gravity is a menu |
+| 04d | `CoolingCupScene` | current | done | yes | duration 12 s | yes | web | same | no | new |
 
 ### thermodynamics/phase-changes-and-latent-heat
 
-FIG.05 in `branches.ts`, module `temperature-and-heat`. Hebrew article: no.
+FIG.05 in `branches.ts`, module `temperature-and-heat`. Hebrew article: written in this wave.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 05a | `HeatingCurveScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 05b | `PhaseDiagramScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 4 formatted numbers; web lacks: cards, hover link, strings, guide |
-| 05c | `SupercoolingScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 05a | `BlackTwoGlobesScene` | current | done | yes | duration 12 h in 20 s | yes | web | same | no | new |
+| 05b | `HeatingCurveScene` | current | done | yes | duration (follows mass and power) in 18 s | yes | web | same, `PhaseChangeTests` | no | old port replaced |
+| 05c | `PhaseDiagramScene` | current | done | yes | static | yes | web | same | no | old port replaced; substance and view are menus |
+| 05d | `SupercoolingScene` | current | done | yes | duration 6 s | yes | web | same | no | old port replaced |
 
 ### thermodynamics/internal-energy-and-the-first-law
 
@@ -1085,3 +1099,28 @@ Ported 2026-12-24. Page figures are in `PXScenes/Scenes/relativity/`, dictionary
 | `length-contraction` | `PassingCubePhotoScene` | current | done | yes | static | yes | web | `RelativityModule1TermsGoldenTests` (golden) | no | new port 2026-12-24; menus instead of rows of buttons |
 | `galilean-invariance` | `FreeBallFramesScene` | current | done | yes | see its Mechanics row | yes | web | see its Mechanics row | no | already ported with Mechanics Module 1; web file and strings unchanged, nothing edited 2026-12-24 |
 | `galilean-transformation` | `RelativeVelocityScene` | current | done | yes | see its Mechanics row | yes | web | see its Mechanics row | no | already ported with Mechanics Module 1; web file and strings unchanged, nothing edited 2026-12-24 |
+
+### dictionary, Thermodynamics module 1
+
+Registered in `SceneRegistry+ThermodynamicsM1.swift`; Swift files in `Scenes/thermodynamics/`, maths in `PXMath/Thermodynamics/`.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| term | `SensorScalesScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartCGoldenTests` (golden) | no | new port 2026-12-27; in `thermometer`, `zeroth-law-of-thermodynamics`; probe left out |
+| term | `GasThermometerLimitScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartCGoldenTests` (golden) | no | new port 2026-12-27; in `kelvin-scale`; menu instead of buttons; probe left out |
+| term | `ZerothLawScene` | current | done | yes | 400 s at 20× | yes | web | `ThermodynamicsM1PartCGoldenTests` (golden) | no | new port 2026-12-27; in `thermal-equilibrium`, `zeroth-law-of-thermodynamics`; no sign on a flow that rounds to zero; probe left out |
+| term | `RadiantExchangeScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartCGoldenTests` (golden) | no | new port 2026-12-27; in `thermal-radiation`; menu instead of buttons; probe left out |
+| term | `SupercoolingCurveScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartCGoldenTests` (golden) | no | new port 2026-12-27; in `supercooling`; probe left out |
+| term | `EinsteinSolidScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartCGoldenTests` (golden) | no | new port 2026-12-27; in `dulong-petit-law`, `molar-heat-capacity`; menus instead of buttons; probe left out |
+| term | `CoolingCorrectionScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartCGoldenTests` (golden) | no | new port 2026-12-27; in `calorimetry`; probe left out |
+| term | `WaterDensityScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartCGoldenTests` (golden) | no | new port 2026-12-27; in `thermal-expansion`; menu instead of buttons; probe left out |
+| heat | `HeatOrWorkScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartDGoldenTests` (golden) | no | new port 2026-12-27; buttons kept: presets that set two sliders |
+| calorie | `WaterCalorieCurveScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartDGoldenTests` (golden) | no | new port 2026-12-27; calorie is a menu |
+| calorie, joule | `EnergyLadderScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartDGoldenTests` (golden) | no | new port 2026-12-27 |
+| joule | `OneJouleLiftScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartDGoldenTests` (golden) | no | new port 2026-12-27 |
+| mechanical-equivalent-of-heat | `EquivalentMeasurementsScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartDGoldenTests` (golden) | no | new port 2026-12-27; range is a menu |
+| latent-heat-of-fusion | `MeltingIceDrinkScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartDGoldenTests` (golden) | no | new port 2026-12-27 |
+| latent-heat-of-vaporisation | `VaporisationHeatScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartDGoldenTests` (golden) | no | new port 2026-12-27 |
+| phase-transition | `CoexistenceDomeScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartDGoldenTests` (golden) | no | new port 2026-12-27 |
+| triple-point | `TriplePointCellScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartDGoldenTests` (golden) | no | new port 2026-12-27 |
+| phase | `PhaseDensityScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartDGoldenTests` (golden) | no | new port 2026-12-27 |

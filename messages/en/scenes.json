@@ -19983,5 +19983,2225 @@
       },
       "limits": "The wall is a perfect mirror and the arriving wave is flat and steady, so the nodes are completely dark. In the laboratory the waves spread out and each spark's oscillation died away quickly, and Hertz's nodes were weak places, not empty ones. The oscillator and its hollow mirror are only sketched and are not on the distance scale."
     }
+  },
+  "rumfordCannon": {
+    "aria": "A brass cylinder turning in a box of water with a borer pressed against it, above a graph of the water's temperature against time: a straight line that rises to the boiling point and stays there, with Rumford's six printed readings as open circles",
+    "borer": "borer",
+    "horses": "horses",
+    "boils": "boils, 98.9 °C",
+    "readings": "Rumford's readings",
+    "speed": "1 s = 10 min",
+    "time": "Time",
+    "clock": "{h} h {m} min",
+    "turns": "Turns",
+    "work": "Work",
+    "steam": "Steam",
+    "power": "Friction power",
+    "water": "Water",
+    "reset": "Rumford's run",
+    "guide": {
+      "items": {
+        "time": {
+          "label": "Time",
+          "text": "Time since the horses started. Rumford read his thermometer at 1 h, 1 h 30, 2 h, 2 h 20 and 2 h 30 min."
+        },
+        "turns": {
+          "label": "Turns",
+          "text": "How many times the cylinder has turned against the borer, at Rumford's 32 turns a minute. The drawn cylinder turns far more slowly."
+        },
+        "work": {
+          "label": "Work",
+          "text": "The work the friction has turned into heat so far: the power times the time. In the model all of it stays in the water and the metal."
+        },
+        "temperature": {
+          "label": "Water temperature T",
+          "text": "The temperature of the water in the box, starting at 60 °F (15.6 °C). It rises in a straight line while the power is steady, and stops at the boiling point."
+        },
+        "steam": {
+          "label": "Steam",
+          "text": "The mass of water boiled away since the boiling point was reached. Each kilogram takes 2260 kJ, so it grows slowly."
+        },
+        "readings": {
+          "label": "Rumford's readings",
+          "text": "The six temperatures printed in the 1798 paper: 60, 107, 142, 178, 200 and 210 °F. They are measurements and do not move with the sliders."
+        },
+        "boil": {
+          "label": "Boiling point",
+          "text": "210 °F (98.9 °C), which Rumford gives as the heat of boiling water at Munich. The line cannot pass it while water is left."
+        },
+        "power": {
+          "label": "Friction power",
+          "text": "The rate at which the borer turns the horses' work into heat. Rumford's run needs about 570 W, three quarters of a horsepower."
+        },
+        "water": {
+          "label": "Water in the box",
+          "text": "The mass of water around the cylinder. Rumford used 18.77 pounds, 8.51 kg. The cylinder and the iron bar warm too, and count as another 6.19 kg of water."
+        },
+        "reset": {
+          "label": "Rumford's run",
+          "text": "Puts the power and the water back to the values of the 1798 experiment."
+        },
+        "scrub": {
+          "label": "Time slider",
+          "text": "Drag it to any moment of the four hours and read the temperature there."
+        },
+        "speed": {
+          "label": "Speed",
+          "text": "The run is shown 600 times faster than it happened: one second on screen is ten minutes in the arsenal."
+        }
+      },
+      "formulas": {
+        "rise": "Work turned into heat warms a heat capacity C = mc in proportion.",
+        "line": "At steady power the temperature rises in a straight line.",
+        "steam": "After the boiling point the same power turns water to steam."
+      },
+      "try": {
+        "1": "Press Rumford's run and play. The line meets his last reading, the boil at 2 h 30 min. His reading at 1 h, 107 °F, lies about 7 °C below the line.",
+        "2": "Set the power to 1100 W. The water boils after about 1 h 18 min. At 280 W it reaches only 81 °C in four hours.",
+        "3": "With Rumford's values, let the run go on to four hours. The temperature stays at 98.9 °C and 1.36 kg of the 8.51 kg of water turns to steam."
+      },
+      "limits": "The line is a model: steady power, no heat lost to the room, water and metal at one temperature. Rumford's first readings lie below it, and his paper says he made no estimate of the heat that escaped. The apparatus is a sketch, not to scale, and time is sped up 600 times."
+    }
+  },
+  "joulePaddle": {
+    "aria": "Two weights hang from pulleys on either side of a vessel of water and turn a paddle inside it as they sink to the floor; a thermometer beside the vessel rises in small steps as the weights are wound up and dropped again",
+    "speed": "not in real time",
+    "descents": "Descents",
+    "count": "{done} of {total}",
+    "weights": "Weights",
+    "fall": "Fall h",
+    "drops": "Descents",
+    "water": "Water",
+    "reset": "Joule's 1850 run",
+    "guide": {
+      "items": {
+        "descents": {
+          "label": "Descents",
+          "text": "How many times the weights have reached the floor. After each descent they are wound up again with the paddle uncoupled, so winding does no stirring."
+        },
+        "work": {
+          "label": "Work W",
+          "text": "The work the weights have done on the water so far: the number of descents times their weight times the fall. It is counted from the weights alone."
+        },
+        "reading": {
+          "label": "Thermometer reading ΔT",
+          "text": "The rise the thermometer shows. It moves in steps of 1/200 of a Fahrenheit degree, 2.8 mK, the smallest difference Joule could read. The number at the top of the scale is its full range."
+        },
+        "heat": {
+          "label": "Heat Q",
+          "text": "The heat the reading stands for, in calories: one for each gram of water and each kelvin. The copper vessel and brass paddle are counted as 275 g of water, as Joule counted them."
+        },
+        "ratio": {
+          "label": "Ratio W/Q",
+          "text": "Work in joules divided by heat in calories: the mechanical equivalent of heat as this run gives it. It is blank until the thermometer has moved."
+        },
+        "weights": {
+          "label": "Weights",
+          "text": "The mass of the two weights together. Joule's were about 29 pounds each, 26.3 kg in all."
+        },
+        "fall": {
+          "label": "Fall h",
+          "text": "The height of one descent, marked beside the weight. Joule's cellar allowed about 63 inches, 1.60 m."
+        },
+        "drops": {
+          "label": "Number of descents",
+          "text": "How many times the weights fall in one experiment. Joule used twenty."
+        },
+        "water": {
+          "label": "Water",
+          "text": "The mass of water in the vessel. Joule's held 6.04 kg. More water means a smaller rise for the same work."
+        },
+        "reset": {
+          "label": "Joule's 1850 run",
+          "text": "Puts all four sliders back to the values of the first series in Joule's 1850 paper."
+        },
+        "scrub": {
+          "label": "Time slider",
+          "text": "Drag it to any moment of the run and read the work and the thermometer there."
+        },
+        "speed": {
+          "label": "Speed",
+          "text": "Joule's weights sank at 2.4 inches a second, so one descent took 26 seconds, and a whole experiment 35 minutes. Here a descent takes less than a second."
+        }
+      },
+      "formulas": {
+        "work": "Work of N descents of a mass m through a height h.",
+        "heat": "Heat in calories, from the mass of water in grams and the rise.",
+        "ratio": "The mechanical equivalent is their ratio."
+      },
+      "try": {
+        "1": "Press Joule's 1850 run and play to the end. Twenty descents do 8260 J of work, the thermometer reads 311.1 mK, and the ratio is 4.20 J/cal.",
+        "2": "Set the number of descents to 1. The true rise is 15.6 mK but the thermometer can only show 16.7 mK, and the ratio comes out as 3.92 J/cal. This is why Joule repeated the fall twenty times.",
+        "3": "Set the weights to 5 kg, the fall to 0.5 m and the water to 9 kg, with one descent. The thermometer does not move and there is no ratio at all."
+      },
+      "limits": "The thermometer reading is computed from the work with the modern specific heat of water, 4186 J/(kg·K), so the figure shows how the measurement is done and cannot be a test of the law. Joule also corrected for the speed the weights still had at the floor, for friction in the pulleys and for heat exchanged with the air; none of that is modelled. The drawing is schematic."
+    }
+  },
+  "specificHeatBar": {
+    "aria": "Bar chart of the specific heat of nine substances: water, ethanol, ice, aluminium, diamond, iron, copper, mercury and lead. Per gram water is far ahead of the metals. Per mole of atoms the metals stand together near three times the gas constant, and diamond is far below.",
+    "axis": {
+      "gram": "Specific heat, J/(g·K)",
+      "mole": "Per mole of atoms, J/(mol·K)"
+    },
+    "units": {
+      "gram": "Per gram",
+      "mole": "Per mole of atoms"
+    },
+    "substances": {
+      "water": "water",
+      "ethanol": "ethanol",
+      "ice": "ice",
+      "aluminium": "aluminium",
+      "diamond": "diamond",
+      "iron": "iron",
+      "copper": "copper",
+      "mercury": "mercury",
+      "lead": "lead"
+    },
+    "substance": "chosen",
+    "perMole": "per mole of atoms",
+    "ratio": "against Dulong–Petit",
+    "rise": "1 J warms 1 g by",
+    "guide": {
+      "items": {
+        "substance": {
+          "label": "Chosen substance",
+          "text": "The bar that the numbers below the chart describe."
+        },
+        "perGram": {
+          "label": "c, per gram",
+          "text": "Specific heat capacity: the heat in joules that warms one gram by one kelvin. Multiply by 1000 for J/(kg·K)."
+        },
+        "perMole": {
+          "label": "Per mole of atoms",
+          "text": "The same heat capacity counted for a fixed number of atoms, 6.022 × 10²³. For an element it is the molar heat capacity. For water, ice and ethanol the molar value is divided by the number of atoms in the molecule."
+        },
+        "ratio": {
+          "label": "Against Dulong–Petit",
+          "text": "The value per mole of atoms as a multiple of 3R = 24.9 J/(mol·K), which the dashed line marks. A solid that obeys the law shows 1.00."
+        },
+        "rise": {
+          "label": "1 J warms 1 g by",
+          "text": "How far one joule raises the temperature of one gram. It is 1/c: a small specific heat means a large rise."
+        },
+        "unit": {
+          "label": "Per gram or per mole of atoms",
+          "text": "Changes what the bars are counted for: a fixed mass, or a fixed number of atoms."
+        },
+        "pick": {
+          "label": "Pick a bar",
+          "text": "Tap or click a row to choose its substance. With the keyboard, the up and down arrows move the choice."
+        }
+      },
+      "formulas": {
+        "heat": "Heat that warms a mass m by ΔT. The bar per gram is c.",
+        "molar": "Heat capacity of one mole: molar mass times specific heat.",
+        "law": "Dulong and Petit's law for a solid element. R is the gas constant."
+      },
+      "try": {
+        "1": "Choose lead, then water. One joule warms a gram of lead by 7.69 K and a gram of water by 0.24 K, thirty-two times less.",
+        "2": "Switch to per mole of atoms. Aluminium, iron, copper and lead stand within 8% of the dashed line, although per gram aluminium takes seven times as much as lead.",
+        "3": "Choose diamond. It reaches a quarter of 3R: its atoms are light and its bonds stiff, so at room temperature most of its vibrations hold almost no heat.",
+        "4": "Compare water and ice per mole of atoms. Water has 25.1 J/(mol·K), like a metal, and ice has half of that. Per gram water leads the chart because its atoms are light."
+      },
+      "limits": "Values near room temperature at atmospheric pressure, ice just below 0 °C. Specific heat changes with temperature, so tables differ in the last digit. Mercury is a liquid and the law of Dulong and Petit is about solids; it is shown because the article's story is about it. Water, ethanol and ice are compounds, so the law does not apply to them either: their bars per mole of atoms are for comparison."
+    }
+  },
+  "calorimeterMixture": {
+    "aria": "A hot metal block on a thread is lowered into an insulated cup of water. Beside it, a graph of temperature against time: the block's temperature falls and the water's rises until both reach the same final value.",
+    "temperatureAxis": "Temperature (°C)",
+    "timeAxis": "Time (s)",
+    "block": "block",
+    "water": "water",
+    "final": "final",
+    "heat": "heat passed",
+    "metals": {
+      "aluminium": "Aluminium",
+      "iron": "Iron",
+      "copper": "Copper",
+      "lead": "Lead"
+    },
+    "mass": "Block mass",
+    "startTemp": "Block starts at",
+    "guide": {
+      "items": {
+        "blockTemp": {
+          "label": "Block",
+          "text": "Temperature of the metal block at the moment shown. It keeps its starting value until it reaches the water, then falls."
+        },
+        "waterTemp": {
+          "label": "Water",
+          "text": "Temperature of the 200 g of water, which starts at 20 °C. It rises far less than the block falls, because the water's heat capacity is much larger."
+        },
+        "final": {
+          "label": "Final temperature",
+          "text": "The temperature both end at, from the heat balance. The dashed line marks it."
+        },
+        "heat": {
+          "label": "Heat passed",
+          "text": "Heat that has gone from the block to the water so far: the water's mass times 4.186 J/(g·K) times its rise. The arrow in the cup shows its direction."
+        },
+        "metal": {
+          "label": "Metal",
+          "text": "Sets the block's specific heat c, shown beside the buttons, and its density, which sets the size of the block."
+        },
+        "mass": {
+          "label": "Block mass",
+          "text": "From 20 g to 300 g. The block's heat capacity is its mass times c."
+        },
+        "startTemp": {
+          "label": "Block starts at",
+          "text": "From 30 °C to 100 °C. A sample is usually heated in boiling water, so 100 °C is the top."
+        },
+        "scrub": {
+          "label": "Time",
+          "text": "Moves through the run. The vertical line on the graph is the moment shown in the cup."
+        }
+      },
+      "formulas": {
+        "balance": "Heat given up by the solid equals heat taken by the water, when nothing escapes.",
+        "final": "The balance solved for the final temperature: an average weighted by the heat capacities mc."
+      },
+      "try": {
+        "1": "Start with 150 g of copper at 100 °C. Both end at 25.2 °C: the copper has fallen by 74.8 K, the water has risen by 5.2 K, and about 4320 J have passed.",
+        "2": "Change the metal to lead. The final temperature drops to 21.8 °C, because lead's specific heat is a third of copper's.",
+        "3": "Choose aluminium and 300 g. This is the largest heat capacity the figure offers, 269 J/K, still a third of the water's 837 J/K. The water ends at 39.5 °C.",
+        "4": "Lower the starting temperature to 30 °C. The final temperature hardly leaves 20 °C: a calorimeter needs a large difference to give a rise that can be read."
+      },
+      "limits": "The cup is ideal: it takes up no heat and lets none out. The final temperature is exact. The speed of the approach is not: both temperatures close their gap at one fixed rate chosen for the figure, where a real block's rate depends on its size and on stirring. During the first second the block is being lowered. The cup, 7 cm across and 9 cm tall, the water level and the block, drawn as a cube, are to scale."
+    }
+  },
+  "cvCpPiston": {
+    "aria": "Two cylinders, each holding one mole of gas, receive the same heat. In the first the piston is pinned and the gas only warms. In the second the piston is free: it rises, and the gas warms less. A bar under each cylinder shows how the heat is divided between internal energy and work.",
+    "sealedTitle": "piston pinned",
+    "freeTitle": "piston free",
+    "sealedRise": "ΔT, pinned",
+    "freeRise": "ΔT, free",
+    "internal": "ΔU, free",
+    "work": "work W",
+    "pressure": "pressure, pinned",
+    "heat": "Heat Q",
+    "gases": {
+      "monatomic": "Single atoms, such as helium",
+      "diatomic": "Pairs of atoms, such as nitrogen"
+    },
+    "guide": {
+      "items": {
+        "sealedRise": {
+          "label": "ΔT, pinned",
+          "text": "Rise in temperature of the gas whose volume is fixed: Q divided by its heat capacity at fixed volume. The number inside the cylinder is its temperature."
+        },
+        "freeRise": {
+          "label": "ΔT, free",
+          "text": "Rise in temperature of the gas under the free piston: Q divided by its heat capacity at fixed pressure. It is always the smaller of the two."
+        },
+        "internal": {
+          "label": "ΔU, free",
+          "text": "The part of the heat that stays in the gas under the free piston as internal energy. In the pinned cylinder all of Q does."
+        },
+        "work": {
+          "label": "Work W",
+          "text": "Work the gas does in lifting the free piston: pressure times the change of volume, which equals R times the rise in temperature for one mole. The arrow beside the cylinder shows the lift."
+        },
+        "pressure": {
+          "label": "Pressure, pinned",
+          "text": "How many times the pressure of the pinned gas has grown. It pushes harder on its piston, but the piston does not move, so no work is done."
+        },
+        "heat": {
+          "label": "Heat Q",
+          "text": "The heat given to each cylinder, from 0 to 3000 J. Both always get the same."
+        },
+        "gas": {
+          "label": "Kind of gas",
+          "text": "For single atoms the heat capacity at fixed volume is 3R/2. Molecules of two atoms also turn, which makes it 5R/2 near room temperature."
+        }
+      },
+      "formulas": {
+        "volume": "At fixed volume no work is done, and all the heat raises the internal energy.",
+        "pressure": "At fixed pressure the heat pays for the same rise of internal energy and for the work on the piston.",
+        "mayer": "Mayer's relation for an ideal gas, per mole."
+      },
+      "try": {
+        "1": "Start with 1000 J and single atoms. The pinned gas warms by 80.2 K and the free one by 48.1 K. Under the free piston 600 J stayed in the gas and 400 J left as work.",
+        "2": "Move the heat slider. The bar under the free piston always divides three to two: the share that leaves as work is R divided by the heat capacity at fixed pressure, whatever the heat.",
+        "3": "Switch to pairs of atoms. For 1000 J the rises are now 48.1 K and 34.4 K, and the work is 286 J, two sevenths of the heat.",
+        "4": "Set 3000 J for single atoms. The free piston stands 48% above its starting height, the dashed line. The pinned gas is at 541 K and presses 1.80 times as hard on a piston that cannot move."
+      },
+      "limits": "One mole of ideal gas in each cylinder, at 300 K before heating. The heat capacity at fixed volume is constant: 3R/2 for single atoms and 5R/2 for pairs, whose vibration is left out. The free piston moves without friction against a constant pressure from outside. The figure shows the state after the heat has gone in and the gas has settled. The piston's rise is to scale. The dots stand for molecules and are far too few and too large."
+    }
+  },
+  "blackTwoGlobes": {
+    "aria": "Two glass globes hanging in a hall, one with water and one with ice, above a graph of their temperatures over twelve hours. The water warms towards room temperature within a few hours. The ice glass stays at 32 degrees Fahrenheit for about ten hours and only then begins to warm.",
+    "waterGlass": "water glass",
+    "iceGlass": "ice glass",
+    "room": "room",
+    "time": "time",
+    "iceLeft": "ice left",
+    "heat": "heat into ice glass",
+    "speedNote": "12 hours in 20 s",
+    "guide": {
+      "items": {
+        "time": {
+          "label": "Time",
+          "text": "Time since both glasses were hung up. The run covers twelve hours; the clock under the figure counts real seconds."
+        },
+        "water": {
+          "label": "Water glass",
+          "text": "Temperature of the 5 ounces of water. It starts at 33 °F and closes half of its remaining gap to the room every half-hour, the rate Black's two readings give."
+        },
+        "ice": {
+          "label": "Ice glass",
+          "text": "Temperature in the glass that started as ice: 32 °F for as long as any ice is left, then rising like the water glass. Its curve is dashed."
+        },
+        "iceLeft": {
+          "label": "Ice left",
+          "text": "Share of the ice not yet melted. It falls steadily, because the glass stays at 32 °F and so takes in heat at a steady rate."
+        },
+        "heat": {
+          "label": "Heat into the ice glass",
+          "text": "Heat received so far, counted as Black counted it: the number of Fahrenheit degrees it would warm the same mass of water. The value in kJ/kg is the same heat for each kilogram."
+        },
+        "record": {
+          "label": "Black's readings",
+          "text": "The squares are what Black recorded: water at 33 °F at the start and 40 °F after half an hour, and the ice glass at 40 °F after ten and a half hours. They are shown only when the room is at his 47 °F."
+        },
+        "room": {
+          "label": "Room temperature",
+          "text": "Temperature of the air in the hall. Black's was 47 °F. A warmer room melts the ice sooner, in proportion to how far it is above 32 °F."
+        },
+        "scrub": {
+          "label": "Time slider",
+          "text": "Moves to any moment of the twelve hours."
+        }
+      },
+      "formulas": {
+        "newton": "Newton's law of cooling for the water glass. With Black's readings the gap to the room halves every 30 minutes.",
+        "black": "Black's count: 21 half-hours at 7 degrees each, less the 8 degrees that show on the thermometer.",
+        "latent": "The heat that melts a mass m of ice. Black's 139 °F of water is 323 kJ/kg; the modern value is 334 kJ/kg."
+      },
+      "try": {
+        "1": "Stop at 0 h 30 min. The water glass reads 40.0 °F, 7 degrees up. The ice glass has taken in about 7 degrees' worth too, yet reads 32.0 °F with 95 % of its ice left.",
+        "2": "Go to 10 h 30 min. The ice glass reaches 40.0 °F, on Black's last square. The heat it has received reads 152 °F; his count gave 147.",
+        "3": "Set the room to 62 °F, twice as far above freezing as 47 °F. The ice is gone just before the 5-hour mark, in half the time it took in Black's hall."
+      },
+      "limits": "A model, not a record of the experiment. Only the three squares are Black's data. The water glass follows Newton's law of cooling. The ice glass takes in heat at 0.69 of that rate for each degree, a value fitted so that the run ends on his ten and a half hours with the modern latent heat. The glass itself is given no heat capacity, and the drawings are not to scale."
+    }
+  },
+  "heatingCurve": {
+    "aria": "Graph of temperature against heat added for water, from ice at minus 20 degrees Celsius to steam at 130. The line rises, runs flat at 0 degrees while the ice melts, rises to 100, runs flat for a long stretch while the water boils, then rises again.",
+    "melting": "melting",
+    "boiling": "boiling",
+    "state": "state",
+    "time": "heating time",
+    "mass": "mass of water",
+    "power": "heater power",
+    "speedNote": "sped up",
+    "stateIce": "ice warming",
+    "stateMelting": "melting, {percent} % melted",
+    "stateWater": "water warming",
+    "stateBoiling": "boiling, {percent} % boiled away",
+    "stateSteam": "steam warming",
+    "guide": {
+      "items": {
+        "heat": {
+          "label": "Heat added Q",
+          "text": "Heat the heater has delivered so far: its power times the time."
+        },
+        "temperature": {
+          "label": "Temperature T",
+          "text": "Temperature of the water at this moment. It does not change on the two flat legs."
+        },
+        "state": {
+          "label": "State",
+          "text": "Which of the five legs the water is on. On a flat leg it also gives how much has melted or boiled away."
+        },
+        "time": {
+          "label": "Heating time",
+          "text": "Real time the heater has been on. The run is played faster than life, in 18 seconds whatever the mass and power."
+        },
+        "fusion": {
+          "label": "Heat to melt, m·L_f",
+          "text": "Length of the flat leg at 0 °C: the mass times 334 kJ/kg."
+        },
+        "vaporisation": {
+          "label": "Heat to boil away, m·L_v",
+          "text": "Length of the flat leg at 100 °C: the mass times 2260 kJ/kg, nearly seven times the melting leg."
+        },
+        "mass": {
+          "label": "Mass m",
+          "text": "Mass of water. Every leg grows in proportion to it, so the curve stretches along the heat axis. The temperatures of the flat legs do not move."
+        },
+        "power": {
+          "label": "Heater power P",
+          "text": "Rate at which heat is delivered. It changes how long each leg takes and nothing about the curve. The heat already delivered is recounted as power times the time on the clock."
+        },
+        "scrub": {
+          "label": "Time slider",
+          "text": "Moves along the curve by hand."
+        }
+      },
+      "formulas": {
+        "sensible": "One phase warming: the temperature rises in proportion to the heat.",
+        "latent": "A change of phase at constant temperature: all of the heat goes into the change.",
+        "clock": "Time a heater of power P needs to deliver the heat Q, with no losses."
+      },
+      "try": {
+        "1": "With 0.50 kg and 2000 W, read the two flat legs: 167 kJ to melt and 1130 kJ to boil away. At this power the melting takes 84 s and the boiling 9 min 25 s.",
+        "2": "Raise the mass to 1.00 kg. Every leg doubles in length and the whole curve now takes 3115 kJ; the flat legs are still at 0 °C and 100 °C.",
+        "3": "Halve the power to 1000 W. The curve does not change, and the heating time for the whole run doubles."
+      },
+      "limits": "Computed with constant specific heats (2090, 4186 and 2010 J/(kg·K) for ice, water and steam) and the latent heats 334 and 2260 kJ/kg, at one atmosphere. No heat is lost to the surroundings, and the water is taken to be at one temperature throughout."
+    }
+  },
+  "phaseDiagram": {
+    "aria": "Pressure against temperature for water or carbon dioxide. Three lines separate solid, liquid and vapour. They meet at the triple point, and the line between liquid and vapour ends at the critical point. A movable point shows the state chosen with the sliders.",
+    "water": "water",
+    "co2": "carbon dioxide",
+    "viewWhole": "whole map",
+    "viewMelting": "melting line",
+    "state": "phase",
+    "melts": "melts at",
+    "boils": "boils at",
+    "sublimes": "sublimes at",
+    "triple": "triple point",
+    "critical": "critical point",
+    "tripleTag": "triple",
+    "criticalTag": "critical",
+    "temperature": "temperature",
+    "pressure": "pressure",
+    "phase": {
+      "solid": "solid",
+      "liquid": "liquid",
+      "vapor": "vapour",
+      "supercritical": "supercritical"
+    },
+    "guide": {
+      "items": {
+        "phase": {
+          "label": "Phase",
+          "text": "The phase that is stable at the chosen temperature and pressure. Beyond the critical point, at higher temperature and higher pressure, liquid and vapour are one supercritical fluid."
+        },
+        "melts": {
+          "label": "Melts at",
+          "text": "Melting temperature at the chosen pressure: where the dashed pressure line meets the line between solid and liquid. A dash means there is no such line at this pressure."
+        },
+        "boils": {
+          "label": "Boils at, sublimes at",
+          "text": "Boiling temperature at the chosen pressure. Below the triple-point pressure there is no liquid, and the readout gives the temperature at which the solid turns straight into vapour."
+        },
+        "slope": {
+          "label": "Slope dP/dT",
+          "text": "Slope of the melting line at the chosen pressure: how many megapascals move the melting point by one kelvin. Negative for water, positive for carbon dioxide."
+        },
+        "triple": {
+          "label": "Triple point",
+          "text": "The one temperature and pressure at which solid, liquid and vapour exist together. The three lines meet there."
+        },
+        "critical": {
+          "label": "Critical point",
+          "text": "Where the line between liquid and vapour ends. Above this temperature no pressure can make a liquid with a surface."
+        },
+        "temperature": {
+          "label": "Temperature T",
+          "text": "Moves the point across the map."
+        },
+        "pressure": {
+          "label": "Pressure P",
+          "text": "Moves the point up and down. On the whole map the pressure axis is logarithmic: each gridline is ten times the one below."
+        },
+        "substance": {
+          "label": "Substance",
+          "text": "Water, whose melting line leans towards lower temperature, or carbon dioxide, whose melting line leans the usual way and whose triple point is above atmospheric pressure."
+        },
+        "view": {
+          "label": "View",
+          "text": "The whole map, or the melting line alone on a linear pressure axis from 0 to 200 MPa, where its lean can be seen."
+        }
+      },
+      "formulas": {
+        "slope": "The slope of any line on the map, from the latent heat L and the change of volume ΔV across it."
+      },
+      "try": {
+        "1": "Water, whole map: lower the pressure to about 30 kPa. The boiling point falls to 69 °C. Raise it to 200 kPa and it is 120 °C.",
+        "2": "Water, melting line: the point starts as solid at −5 °C. Raise the pressure. At 60 MPa the ice melts, and the slope reads −10.8 MPa/K.",
+        "3": "Carbon dioxide, whole map: set the pressure to about 101 kPa and sweep the temperature. The phase goes from solid to vapour at 194.7 K (−78.5 °C) with no liquid between."
+      },
+      "limits": "The lines are published fits to measurements: Wagner and Pruss (1993) for the vapour pressure of water, the IAPWS release of 2011 for its melting and sublimation lines, and Span and Wagner (1996) for carbon dioxide. Only ordinary ice (ice Ih) is shown, so the map stops at 200 MPa; above that water has other kinds of ice. The dotted edges of the supercritical corner are a convention, not a transition."
+    }
+  },
+  "supercooling": {
+    "aria": "A beaker of liquid water below zero Celsius beside a graph of its temperature. A crystal of ice falls in, needles of ice spread through the water, and the temperature rises to zero and stays there. A bar shows that only a small part of the water has frozen.",
+    "seed": "seed",
+    "iceBar": "frozen part",
+    "start": "start",
+    "frozen": "frozen",
+    "released": "heat released",
+    "remaining": "still to remove",
+    "guide": {
+      "items": {
+        "temperature": {
+          "label": "Temperature T",
+          "text": "Temperature of the water. It rises to 0 °C while the ice spreads and stops there, because at 0 °C ice and water are in balance."
+        },
+        "frozen": {
+          "label": "Frozen part",
+          "text": "Share of the water that has turned to ice so far. It ends at c·ΔT/L_f, about 1.25 % for each degree of supercooling."
+        },
+        "released": {
+          "label": "Heat released",
+          "text": "Latent heat given out so far by the ice that has formed, for each kilogram of water. All of it goes into warming the mixture."
+        },
+        "remaining": {
+          "label": "Still to remove",
+          "text": "Heat that must still leave each kilogram, through the walls, before all of it is ice."
+        },
+        "start": {
+          "label": "Starting temperature",
+          "text": "How far below 0 °C the water is when the crystal goes in."
+        },
+        "scrub": {
+          "label": "Time slider",
+          "text": "Moves through the six seconds of the run. The crystal touches the water at 1 s."
+        }
+      },
+      "formulas": {
+        "fraction": "The heat released by the part that freezes equals the heat that warms all of the water to 0 °C."
+      },
+      "try": {
+        "1": "Start at −8 °C and play. The temperature ends at 0.0 °C with 10.0 % frozen; 33.5 kJ/kg was released and 301 kJ/kg is still to remove.",
+        "2": "Start at −20 °C. A quarter of the water freezes, 25.1 %.",
+        "3": "Start at −1 °C. Only 1.3 % freezes: a few needles, and the water is at 0 °C."
+      },
+      "limits": "The final fraction and the heats are computed, with the specific heat of water taken as 4186 J/(kg·K) at all temperatures and no heat leaving during the freezing. The three seconds the ice takes to spread and the pattern of needles are schematic."
+    }
+  },
+  "thermoscope": {
+    "aria": "An air thermoscope: a glass bulb on a long neck stands upside down in a dish of water, and a column of water stands in the neck. Warming the air in the bulb lowers the column, and so does a fall in the pressure of the atmosphere.",
+    "air": "trapped air",
+    "atmosphere": "air pressure",
+    "mark": "mark",
+    "height": "column",
+    "gasPressure": "air in the bulb",
+    "apparent": "reads as",
+    "temperature": "Air temperature",
+    "pressure": "Barometer",
+    "guide": {
+      "items": {
+        "height": {
+          "label": "Column",
+          "text": "Height of the water in the neck above the water in the dish, in centimetres. It is the only thing an observer of a thermoscope can see."
+        },
+        "gasPressure": {
+          "label": "Air in the bulb",
+          "text": "Pressure of the trapped air. It is lower than the pressure outside by the weight of the water column: about 1 hPa for every centimetre of water."
+        },
+        "apparent": {
+          "label": "Reads as",
+          "text": "The temperature an observer would read from the column, on a scale marked when the barometer stood at 1013 hPa. The mark on the neck is where the column stood at 20 °C on that day. It equals the true temperature only while the barometer has not moved."
+        },
+        "temperature": {
+          "label": "Air temperature",
+          "text": "The true temperature of the air in the bulb, from 0 °C to 40 °C. Warmer air pushes the column down."
+        },
+        "pressure": {
+          "label": "Barometer",
+          "text": "Pressure of the atmosphere on the open dish, from 970 hPa (a deep storm) to 1040 hPa (settled fine weather). Higher pressure pushes the column up."
+        }
+      },
+      "formulas": {
+        "balance": "The column hangs from the difference between the pressure outside and the pressure of the trapped air.",
+        "gas": "The trapped air obeys the gas law; its amount never changes.",
+        "volume": "The air fills the bulb and the dry part of the neck, so its volume grows as the column falls."
+      },
+      "try": {
+        "1": "Leave the barometer at 1013 hPa and warm the air from 20 °C to 30 °C. The column falls from 20.0 cm to 15.9 cm, about 4 mm for each degree.",
+        "2": "Set the air back to 20 °C and lower the barometer to 983 hPa. The column falls to 16.2 cm, and the instrument reads 29.1 °C although nothing has warmed.",
+        "3": "Set 23 °C and 1023 hPa. The column is back at the mark, 20.0 cm, and the instrument reads 20.1 °C: three degrees of warming are hidden by a rise of 10 hPa. A thermoscope cannot tell this day from the first."
+      },
+      "limits": "The air is treated as dry and ideal, and the water's density as constant. In a real instrument water vapour adds to the pressure in the bulb and makes the column fall further on warming. The sizes (a 4 cm bulb, a neck 40 cm long and 6 mm wide) are chosen for the figure and copy no historical instrument. The arrows on the dish are not to scale."
+    }
+  },
+  "liquidThermometer": {
+    "aria": "A liquid-in-glass thermometer lying on its side: a bulb full of liquid, a fine bore with a thread of liquid in it, and degree marks along the stem. A larger bulb or a finer bore spreads the marks apart.",
+    "mercury": "Mercury",
+    "ethanol": "Ethanol",
+    "mercuryLabel": "mercury",
+    "ethanolLabel": "ethanol, dyed",
+    "spacing": "one kelvin is",
+    "range": "stem covers",
+    "position": "thread from 0 °C mark",
+    "offAbove": "past the end of the stem",
+    "offBelow": "back in the bulb",
+    "bulb": "Bulb volume",
+    "bore": "Bore width",
+    "temperature": "Temperature",
+    "guide": {
+      "items": {
+        "spacing": {
+          "label": "One kelvin is",
+          "text": "How far the end of the thread moves along the stem for one kelvin: the distance between neighbouring degree marks."
+        },
+        "range": {
+          "label": "Stem covers",
+          "text": "The span of temperature that fits on the 200 mm stem. It is the stem length divided by the spacing, so a sensitive thermometer covers a small span."
+        },
+        "position": {
+          "label": "Thread",
+          "text": "Where the end of the thread is, measured from the 0 °C mark, which the maker put 40 mm along the stem. If the thread would pass the end of the stem or fall back into the bulb, the readout says so."
+        },
+        "liquid": {
+          "label": "Liquid",
+          "text": "Mercury expands by 1.81 × 10⁻⁴ of its volume per kelvin, ethanol by 1.09 × 10⁻³. The glass expands too, by 2.6 × 10⁻⁵, and only the difference moves the thread."
+        },
+        "bulb": {
+          "label": "Bulb volume",
+          "text": "Volume of liquid in the bulb, from 50 to 500 mm³. The surplus that enters the bore is in proportion to it."
+        },
+        "bore": {
+          "label": "Bore width",
+          "text": "Inner diameter of the bore, from 0.10 to 0.50 mm. Halving it makes the cross-section four times smaller and the thread move four times as far."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Temperature of the whole thermometer, from −30 °C to 70 °C. Both liquids stay liquid over this range."
+        }
+      },
+      "formulas": {
+        "rise": "Movement of the thread per kelvin: the liquid's expansion beyond that of the glass, divided by the cross-section of the bore.",
+        "volume": "Volume expansion. For a solid the coefficient is three times the linear one.",
+        "range": "The span a stem of length ℓ can show."
+      },
+      "try": {
+        "1": "With mercury, a 200 mm³ bulb and a 0.20 mm bore, one kelvin is 0.99 mm and the stem covers about 200 K. Narrow the bore to 0.10 mm: one kelvin becomes 4.0 mm and the stem covers only about 50 K.",
+        "2": "Go back to 0.20 mm and switch to ethanol. One kelvin is now 6.8 mm, about seven times as much, and at 20 °C the thread is 135.5 mm from the 0 °C mark.",
+        "3": "With ethanol, raise the temperature until the thread runs past the end of the stem, at about 23.6 °C. To use this thermometer in a hot room it needs a wider bore or a smaller bulb."
+      },
+      "limits": "The expansion coefficients are taken as constant; in fact they change a little with temperature, which is why real thermometers are checked against fixed points. The liquid already in the stem and the widening of the bore are neglected. Distances along the stem are to scale. The bulb and the width of the bore are drawn much too large."
+    }
+  },
+  "temperatureScales": {
+    "aria": "Three parallel temperature axes, in kelvin, degrees Celsius and degrees Fahrenheit, lined up so that one vertical line marks the same temperature on all three. Dots mark absolute zero, the boiling of nitrogen, dry ice, minus forty, melting ice, the human body and boiling water.",
+    "temperature": "Temperature",
+    "landmarks": {
+      "absoluteZero": "absolute zero",
+      "nitrogenBoils": "nitrogen boils",
+      "dryIce": "dry ice",
+      "scalesMeet": "−40",
+      "iceMelts": "ice melts",
+      "body": "human body",
+      "waterBoils": "water boils"
+    },
+    "guide": {
+      "items": {
+        "kelvin": {
+          "label": "T, in kelvin",
+          "text": "The absolute temperature. Its zero is absolute zero and its unit, the kelvin, is the same size as a Celsius degree."
+        },
+        "celsius": {
+          "label": "Celsius",
+          "text": "The kelvin value less 273.15. Zero is close to the melting point of ice, 100 close to the boiling point of water at standard pressure."
+        },
+        "fahrenheit": {
+          "label": "Fahrenheit",
+          "text": "Nine fifths of the Celsius value, plus 32. A Fahrenheit degree is five ninths of a kelvin, so the marks on this axis are closer together."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Moves the line across all three axes, from 0 K to 400 K."
+        },
+        "landmark": {
+          "label": "Landmarks",
+          "text": "Jump to a temperature worth knowing: absolute zero, nitrogen boiling at 77.36 K, dry ice turning to gas at 194.7 K, the point where Celsius and Fahrenheit agree, melting ice, the human body at 37 °C, and water boiling at one atmosphere."
+        }
+      },
+      "formulas": {
+        "kelvin": "Celsius to kelvin: the same degree, a different zero.",
+        "fahrenheit": "Celsius to Fahrenheit: a different degree and a different zero.",
+        "meet": "The one temperature with the same number on both scales."
+      },
+      "try": {
+        "1": "Press the −40 landmark. The Celsius and Fahrenheit axes both read −40.0, and the kelvin axis reads 233.15.",
+        "2": "Press absolute zero: 0 K is −273.15 °C and −459.67 °F. No axis continues past this line.",
+        "3": "Go from melting ice to boiling water. The kelvin and Celsius values both rise by about 100, the Fahrenheit value by about 180. The kelvin value grows by a factor of 1.37, and that ratio means something only on the kelvin axis."
+      },
+      "limits": "Landmark temperatures are rounded to the digits shown, and the pressure-dependent ones are for one standard atmosphere. On today's definitions water boils at 99.98 °C, not exactly 100. The axes stop at 400 K; the scales themselves have no upper end."
+    }
+  },
+  "thermalEquilibrium": {
+    "aria": "Two blocks, A and B, touch. A graph below shows the temperature of each against time: the two curves approach each other and meet at a common temperature. Without insulation both then fall towards the temperature of the room.",
+    "insulatedLabel": "insulated",
+    "roomLabel": "room {temp} °C",
+    "room": "room",
+    "flow": "heat flow A→B",
+    "speed": "{rate}× speed",
+    "startA": "A starts at",
+    "startB": "B starts at",
+    "capacityB": "Heat capacity of B",
+    "insulationOn": "Insulated",
+    "insulationOff": "Open to the room",
+    "guide": {
+      "items": {
+        "tempA": {
+          "label": "T_A",
+          "text": "Temperature of block A now. Its curve is the solid one. A has a heat capacity of 400 J/K, about that of a kilogram of copper."
+        },
+        "tempB": {
+          "label": "T_B",
+          "text": "Temperature of block B now. Its curve is the dashed one."
+        },
+        "flow": {
+          "label": "Heat flow A→B",
+          "text": "Energy crossing the contact each second, 8 W for every kelvin of difference. Positive when A is the hotter block, negative when B is. The arrow between the blocks shows its direction and fades out as the temperatures meet."
+        },
+        "final": {
+          "label": "T_f, or the room",
+          "text": "Where the temperatures are heading. Insulated, it is the common temperature fixed by the conservation of energy. Open to the room, it is the room's 20 °C; the faint line still shows where the insulated pair would have met."
+        },
+        "energyA": {
+          "label": "ΔU_A",
+          "text": "Change of block A's internal energy since the start: its heat capacity times its change of temperature. Negative when A has cooled."
+        },
+        "energyB": {
+          "label": "ΔU_B",
+          "text": "Change of block B's internal energy since the start. With insulation it is exactly the opposite of A's: what one block loses the other gains."
+        },
+        "startA": {
+          "label": "A starts at",
+          "text": "Temperature of block A at the moment of contact, from 0 °C to 100 °C."
+        },
+        "startB": {
+          "label": "B starts at",
+          "text": "Temperature of block B at the moment of contact."
+        },
+        "capacityB": {
+          "label": "Heat capacity of B",
+          "text": "From 100 J/K to 1600 J/K, a quarter of A's to four times A's. Block B is drawn wider when its heat capacity is larger."
+        },
+        "insulation": {
+          "label": "Insulation",
+          "text": "Insulated, the blocks exchange heat only with each other. Open to the room, each also loses or gains 1 W for every kelvin between it and the 20 °C room."
+        },
+        "scrub": {
+          "label": "Time",
+          "text": "Drag to any moment of the 300 seconds."
+        },
+        "speed": {
+          "label": "Speed",
+          "text": "The run shows 300 seconds in 15: twenty times faster than real."
+        }
+      },
+      "formulas": {
+        "final": "Energy conservation for an insulated pair gives the common final temperature.",
+        "flow": "The heat current through the contact is in proportion to the temperature difference.",
+        "decay": "So the difference dies away exponentially, at a rate set by the contact and both heat capacities."
+      },
+      "try": {
+        "1": "Play the default run: equal blocks at 80 °C and 20 °C. They meet at 50 °C, and after 25 s the gap of 60 K has fallen to 22 K, a factor e.",
+        "2": "Set the heat capacity of B to 1600 J/K. The meeting point drops to 32 °C: B hardly warms, as a large bath hardly notices a thermometer. ΔU_A and ΔU_B stay equal and opposite.",
+        "3": "Set both starting temperatures to 50 °C. No arrow appears and nothing changes: equal temperatures mean no heat flow, whatever the heat capacities.",
+        "4": "Open the pair to the room with the starting values 80 °C and 20 °C. The blocks agree within about two minutes, near 42 °C, and then fall together; ΔU_A and ΔU_B no longer cancel, because the room has taken the difference."
+      },
+      "limits": "Each block is taken to be at one temperature throughout, and the heat flows are taken as proportional to temperature differences, which holds for modest differences. The conductances are chosen so that the run is easy to watch; they are not measured values. The widths of the blocks are not to scale."
+    }
+  },
+  "heatConductionBar": {
+    "aria": "Graph of temperature across a wall: level in the room air, falling through a layer of still air, through the slab and through a second layer of air to the outside temperature",
+    "inside": "inside",
+    "outside": "outside",
+    "airLayer": "air layer",
+    "materials": {
+      "glass": "glass",
+      "brick": "brick",
+      "wood": "pine",
+      "polystyrene": "polystyrene",
+      "copper": "copper"
+    },
+    "innerSurface": "inner face",
+    "slabShare": "slab's share of R",
+    "material": "material",
+    "thickness": "thickness d",
+    "outsideShort": "outside",
+    "outsideTemperature": "outside air temperature",
+    "airLayers": "air layers",
+    "on": "on",
+    "off": "off",
+    "guide": {
+      "items": {
+        "flux": {
+          "label": "Heat flux q",
+          "text": "Power crossing each square metre of the wall, the same in every layer. It is positive when heat flows outwards, from the room, and negative when the outside is warmer. The arrow at the foot of the slab shows the direction."
+        },
+        "resistance": {
+          "label": "Total resistance R",
+          "text": "Resistance of one square metre: the slab's d/k plus, when they are on, 0.13 m²·K/W for the inner air layer and 0.04 m²·K/W for the outer one. The flux is the temperature difference divided by R."
+        },
+        "innerSurface": {
+          "label": "Inner face",
+          "text": "Temperature of the slab's face on the room side, marked by the dot. When it is far below room temperature the surface feels cold and water condenses on it."
+        },
+        "slabShare": {
+          "label": "Slab's share of R",
+          "text": "The part of the total resistance that is in the slab itself. The slab's share of the temperature drop is the same fraction."
+        },
+        "material": {
+          "label": "Material",
+          "text": "Sets the conductivity k, in W/(m·K): copper 401, glass 0.96, brick 0.8, pine 0.12, expanded polystyrene 0.033."
+        },
+        "thickness": {
+          "label": "Thickness d",
+          "text": "Thickness of the slab, 2 to 300 mm. The slab is drawn at one width whatever its thickness."
+        },
+        "outside": {
+          "label": "Outside temperature",
+          "text": "Temperature of the outside air. The room air stays at 20 °C. Above 20 °C the heat flows inwards."
+        },
+        "airLayers": {
+          "label": "Air layers",
+          "text": "Switches the still air on the two faces on or off. Off, the faces take the temperatures of the air on each side, and the flux is exactly kΔT/d."
+        }
+      },
+      "formulas": {
+        "fourier": "Fourier's law. In the slab the gradient is the drop across it divided by d.",
+        "series": "The flux through layers in series: the difference over the sum of the resistances for one square metre.",
+        "drop": "Each layer's temperature drop is the flux times its own resistance."
+      },
+      "try": {
+        "1": "Start with 4 mm of glass and 0 °C outside: 115 W/m², with the inner face at 5.1 °C and only 2.4 % of the resistance in the glass. Switch the air layers off: 4800 W/m², the result of the bare slab formula.",
+        "2": "Air layers on. Choose brick and set d to 200 mm: 48 W/m², inner face at 13.8 °C. Choose polystyrene at 100 mm: 6 W/m², inner face at 19.2 °C.",
+        "3": "Choose copper and set d to 300 mm: 117 W/m², almost the same as 4 mm of glass. Nearly all the resistance is in the air, so the copper's face is close to the temperature the glass had."
+      },
+      "limits": "A steady state in one dimension, for one square metre far from edges. The air layers are standard building values that lump convection and radiation together; they change with wind, and the straight line drawn through them is schematic. Layer widths are not to scale. Conductivities are room-temperature values from the Engineering ToolBox tables and Wikipedia's list of thermal conductivities; real samples differ by tens of percent."
+    }
+  },
+  "heatTransferRate": {
+    "aria": "Graph of temperature against depth on both sides of the surface where skin touches a block: the two starting temperatures far from the surface and one contact temperature where they meet",
+    "depthAxis": "depth from the contact (mm)",
+    "skin": "skin",
+    "materials": {
+      "copper": "copper",
+      "steel": "steel",
+      "glass": "glass",
+      "wood": "pine",
+      "cork": "cork",
+      "polystyrene": "polystyrene"
+    },
+    "flux": "q out of skin",
+    "energy": "heat lost",
+    "material": "block",
+    "objectShort": "block",
+    "objectTemp": "temperature of the block",
+    "guide": {
+      "items": {
+        "contact": {
+          "label": "Contact temperature T_c",
+          "text": "Temperature of the surface where skin and block meet, marked by the dot. It is the average of 33 °C and the block's temperature, weighted by the two effusivities, and it does not change with time."
+        },
+        "flux": {
+          "label": "Heat flux out of the skin",
+          "text": "Power leaving each square metre of skin at this moment. It falls as one over the square root of the time since the touch. Negative when the block is warmer than the skin. No value is shown for the first tenth of a second, where the formula grows without limit."
+        },
+        "energy": {
+          "label": "Heat lost",
+          "text": "Energy that has left each square centimetre of skin since the touch. It grows as the square root of time."
+        },
+        "effusivity": {
+          "label": "Effusivity e of the block",
+          "text": "The square root of kρc for the block's material. Skin is taken as 1.0 in the same units. The larger the block's e compared with the skin's, the closer the contact temperature is to the block's own."
+        },
+        "material": {
+          "label": "Block",
+          "text": "The material touched: copper, steel, glass, pine, cork or expanded polystyrene, in order of falling effusivity."
+        },
+        "objectTemp": {
+          "label": "Temperature of the block",
+          "text": "The block's temperature before the touch, the dashed line on its side. The skin starts at 33 °C."
+        },
+        "scrub": {
+          "label": "Time",
+          "text": "Time since the touch, up to 10 s. The curve spreads into both bodies, to a depth of about the square root of αt; its meeting point stays put."
+        }
+      },
+      "formulas": {
+        "contact": "The contact temperature of two thick bodies. Body 1 is the skin, body 2 the block.",
+        "effusivity": "Thermal effusivity: conductivity, density and specific heat capacity under one square root.",
+        "flux": "Heat flux across the contact, from body 1 to body 2, a time t after the touch."
+      },
+      "try": {
+        "1": "With the block at 20 °C, go through the materials. T_c is 20.9 °C on steel, 25.4 °C on glass, 29.3 °C on pine and 32.6 °C on polystyrene, though every block is at 20 °C.",
+        "2": "Choose steel at 20 °C and move the time to 1 s, then to 4 s. The flux halves, from 6.8 to 3.4 kW/m², while T_c does not move.",
+        "3": "Raise the block to 60 °C. Steel brings the skin's surface to 58.1 °C; cork, to 36.2 °C. Set the block to 33 °C: the curve is flat and nothing flows."
+      },
+      "limits": "The exact solution for two thick bodies in perfect contact, each with constant properties. Skin is not like that: it is thin, layered and warmed by blood, and real contact traps some air, so after the first seconds real skin temperatures drift from these. The skin's effusivity (1000 W·s^½/(m²·K)) and the contact formula are from Wikipedia's article on thermal effusivity; the skin's surface temperature of 33 °C, and a diffusivity equal to water's for the curve inside the skin, are assumptions. The block's k, ρ and c are from the Engineering ToolBox tables."
+    }
+  },
+  "convectionCell": {
+    "aria": "A layer of water between a cooler plate above and a warmer plate below, with specks that stand still or circulate in rolls, rising where the water is warm and sinking where it is cool",
+    "rising": "warm, rising",
+    "sinking": "cool, sinking",
+    "atRest": "at rest: conduction only",
+    "topPlate": "top plate",
+    "bottomPlate": "bottom plate",
+    "schematic": "Pattern and speed are schematic.",
+    "onset": "starts at ΔT",
+    "state": "heat crosses by",
+    "convecting": "convection",
+    "conducting": "conduction",
+    "deltaT": "temperature difference between the plates",
+    "depth": "depth of the layer",
+    "gravity": "gravity",
+    "earth": "on Earth",
+    "freeFall": "free fall",
+    "guide": {
+      "items": {
+        "rayleigh": {
+          "label": "Rayleigh number Ra",
+          "text": "Compares the buoyancy that drives the water with the viscosity and heat conduction that hold it back. Computed for water at 20 °C."
+        },
+        "ratio": {
+          "label": "Ra/Ra_c",
+          "text": "The Rayleigh number divided by its critical value, 1708 for a layer between two rigid plates. Above 1 the still layer is unstable and rolls form."
+        },
+        "onset": {
+          "label": "Starting difference",
+          "text": "The temperature difference at which a layer of this depth begins to convect. It falls as one over the cube of the depth, and is infinite without gravity."
+        },
+        "state": {
+          "label": "How the heat crosses",
+          "text": "Conduction while the water is at rest; convection once it circulates. In the rolls, warm water rises between one pair and cool water sinks between the next."
+        },
+        "deltaT": {
+          "label": "Temperature difference ΔT",
+          "text": "How much warmer the bottom plate is than the top plate, which stays at 20 °C."
+        },
+        "depth": {
+          "label": "Depth d",
+          "text": "Depth of the water, 2 to 10 mm, shown beside the layer. The drawing keeps one size whatever the depth."
+        },
+        "gravity": {
+          "label": "Gravity",
+          "text": "On Earth, or in free fall as in an orbiting spacecraft. Without weight, warm water is not pushed upwards and the Rayleigh number is zero."
+        },
+        "schematic": {
+          "label": "Schematic",
+          "text": "The threshold is computed. The shape of the rolls and the speed of the specks are drawn to show the idea: the speed is zero at the threshold and grows above it, but it is not a calculated velocity."
+        }
+      },
+      "formulas": {
+        "rayleigh": "The Rayleigh number: g is gravity, β the expansion coefficient, ΔT the difference, d the depth, ν the kinematic viscosity and α the thermal diffusivity.",
+        "threshold": "The condition for convection between two rigid plates."
+      },
+      "try": {
+        "1": "With d = 5.0 mm, lower ΔT slowly from 3 K. Below 0.97 K the specks stop: Ra has fallen under 1708 and heat crosses by conduction alone.",
+        "2": "Set ΔT to 3 K and d to 2.0 mm. Nothing moves; this layer needs 15.1 K. Now set d to 10 mm: it would start at 0.12 K.",
+        "3": "With the water circulating, switch gravity to free fall. Ra drops to zero and the flow stops, however large ΔT is."
+      },
+      "limits": "A schematic figure. The Rayleigh number uses water at 20 °C (β = 2.07 × 10⁻⁴ /K, ν = 1.00 × 10⁻⁶ m²/s, α = 1.43 × 10⁻⁷ m²/s; Engineering ToolBox) and the critical value 1708 for rigid plates above and below (Wikipedia, Rayleigh–Bénard convection). The rolls are drawn as wide as the layer is deep, in two dimensions; real layers also form hexagons, and far above the threshold the flow becomes irregular. The stopping of the flow is shown at once; a real layer takes time to settle."
+    }
+  },
+  "coolingCup": {
+    "aria": "Graph of the temperature of a cup of tea falling towards room temperature over 90 minutes, with Newton's exponential law dashed beside it, above three bars for the energy lost by conduction, convection and radiation",
+    "room": "room",
+    "legendCup": "this cup",
+    "legendNewton": "Newton's law",
+    "conduction": "conduction",
+    "convection": "convection",
+    "radiation": "radiation",
+    "speed": "90 min shown in 12 s",
+    "time": "time",
+    "tea": "tea",
+    "newton": "Newton",
+    "startShort": "start",
+    "start": "starting temperature of the tea",
+    "roomShort": "room",
+    "roomTemp": "room temperature",
+    "emissivity": "emissivity of the cup's surface",
+    "airShort": "air",
+    "airSpeed": "speed of the air past the cup",
+    "guide": {
+      "items": {
+        "tea": {
+          "label": "Tea",
+          "text": "Temperature of the tea at the time shown: the solid curve. It comes from adding the three losses at every moment."
+        },
+        "newton": {
+          "label": "Newton's law",
+          "text": "The dashed curve: an exponential that starts with the same rate of cooling as the cup. It assumes the loss stays proportional to the difference."
+        },
+        "conduction": {
+          "label": "Conduction",
+          "text": "Power passing through the base and a 5 mm cork mat into the table, at this moment. Its bar is the energy lost this way so far."
+        },
+        "convection": {
+          "label": "Convection",
+          "text": "Power carried off by air moving over the wall and lid: natural convection in still air, forced when the air speed is above zero."
+        },
+        "radiation": {
+          "label": "Radiation",
+          "text": "Net power radiated by the wall and lid to the room, from the Stefan–Boltzmann law."
+        },
+        "start": {
+          "label": "Starting temperature",
+          "text": "Temperature of the tea at time zero, 50 to 95 °C."
+        },
+        "room": {
+          "label": "Room temperature",
+          "text": "Temperature of the air, the walls and the table, the dotted line. All three losses stop there."
+        },
+        "emissivity": {
+          "label": "Emissivity ε",
+          "text": "Of the cup's outer surface: about 0.92 for glazed porcelain, 0.07 for polished steel."
+        },
+        "airSpeed": {
+          "label": "Air speed",
+          "text": "Zero is still air. Above zero the air is blown past the cup, as by a fan, at up to 3 m/s."
+        },
+        "scrub": {
+          "label": "Time",
+          "text": "Moves along the 90 minutes. The readouts and the bars follow."
+        },
+        "speed": {
+          "label": "Speed",
+          "text": "The run is shown 450 times faster than it happens."
+        }
+      },
+      "formulas": {
+        "balance": "The tea's temperature falls at the rate at which the three losses remove energy; mc is the heat capacity of 250 g of water.",
+        "radiation": "The radiation term. Convection is hA(T − T₀) with an h that depends on the difference and the air speed; conduction is kAΔT/d through the mat.",
+        "newton": "Newton's law of cooling, with the time constant τ that matches the cup's first slope. T₀ is the room, T_i the starting temperature, and τ = 1/k."
+      },
+      "try": {
+        "1": "Play the run as it stands. At the start the cup loses 10.5 W by convection, 10.9 W by radiation and 2.3 W by conduction. After 60 minutes the tea is at 38.0 °C; Newton's law says 35.4 °C.",
+        "2": "Set the air speed to 3 m/s. Convection jumps to 35 W, and at 60 minutes the two curves differ by less than half a degree: a fan fixes the coefficient, so Newton's law fits.",
+        "3": "Still air again, and ε down to 0.07. Radiation falls to 0.8 W, and after 60 minutes the tea is at 49 °C instead of 38 °C."
+      },
+      "limits": "A model, not a measurement. The tea is at one temperature throughout, the wall is at the tea's temperature, the cup itself stores no heat, the lid stops evaporation and the table stays at room temperature. Convection uses the Churchill–Chu formula for a vertical wall and the laminar flat-plate formula for a draught, combined with exponent 3.2 (Wikipedia: Nusselt number; Combined forced and natural convection), with air properties at 300 K. Without the lid, evaporation would be the largest loss. Emissivities are from the Engineering ToolBox table."
+    }
+  },
+  "einsteinSolid": {
+    "aria": "Graph of the molar heat capacity of lead, copper, aluminium and diamond against temperature, from Einstein's model. Each curve starts at zero and rises towards the dashed line at three times the gas constant. Lead is there below 200 kelvin; diamond is still rising at 1000 kelvin. Rings mark the measured values at 25 degrees Celsius.",
+    "heatAxis": "C, J/(mol·K)",
+    "axis": {
+      "kelvin": "Temperature T (K)",
+      "reduced": "T/θ"
+    },
+    "modes": {
+      "kelvin": "Against T",
+      "reduced": "Against T/θ"
+    },
+    "solids": {
+      "lead": "lead",
+      "copper": "copper",
+      "aluminium": "aluminium",
+      "diamond": "diamond"
+    },
+    "solidButtons": {
+      "lead": "Lead",
+      "copper": "Copper",
+      "aluminium": "Aluminium",
+      "diamond": "Diamond"
+    },
+    "temperature": "Temperature",
+    "model": "C, model",
+    "share": "share of 3R",
+    "measured": "measured, 25 °C",
+    "guide": {
+      "items": {
+        "model": {
+          "label": "C, model",
+          "text": "Molar heat capacity of the chosen solid at the chosen temperature, from Einstein's formula. The filled dot on the bright curve marks it."
+        },
+        "share": {
+          "label": "Share of 3R",
+          "text": "The same value as a multiple of 3R = 24.9 J/(mol·K), the value of Dulong and Petit, which the dashed line marks. The law holds where this is close to 1."
+        },
+        "reduced": {
+          "label": "T/θ",
+          "text": "The temperature divided by the solid's Einstein temperature θ. The share of 3R depends on this ratio alone: 0.5 at T/θ = 0.34 and 0.9 at T/θ = 0.89."
+        },
+        "measured": {
+          "label": "Measured, 25 °C",
+          "text": "The measured molar heat capacity at 25 °C and atmospheric pressure, drawn as a ring. It is the specific heat from the site's table times the molar mass."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "From 5 K to 1000 K. The dashed vertical line marks it on the graph."
+        },
+        "solid": {
+          "label": "Solid",
+          "text": "Chooses the bright curve. The four differ in one number, θ: 85 K for lead, 276 K for copper, 345 K for aluminium and 1320 K for diamond, the last fitted to its measured heat capacity. Light atoms on stiff bonds vibrate fast and have a high θ."
+        },
+        "axis": {
+          "label": "Against T or against T/θ",
+          "text": "Against T each solid has its own curve. Against T/θ all four fall on one curve, and the rings show where each solid stands on it at 25 °C."
+        }
+      },
+      "formulas": {
+        "einstein": "Einstein's formula for the heat capacity of one mole of atoms that all vibrate at one frequency.",
+        "theta": "The Einstein temperature: the energy of one quantum of vibration, hf, divided by the Boltzmann constant. Here h is the Planck constant and f the frequency.",
+        "limit": "Far above θ the formula gives the value of Dulong and Petit."
+      },
+      "try": {
+        "1": "Start with diamond at 300 K. The model gives 6.1 J/(mol·K), 0.24 of 3R, and the ring beside the dot is the measured value, also 6.1.",
+        "2": "Choose lead. At 300 K it stands at 0.99 of 3R. Move the temperature down: lead still has 0.94 of 3R at 100 K, where diamond has nothing to show.",
+        "3": "Choose copper and set 100 K. The heat capacity has dropped to 13.7 J/(mol·K), about half of 3R. Every solid fails the law if it is cold enough.",
+        "4": "Switch to T/θ. One curve is left. At 25 °C lead stands at 3.5 on it, copper at 1.1, aluminium at 0.86 and diamond at 0.23: room temperature is hot for lead and cold for diamond."
+      },
+      "limits": "The curves are a model, not data. Einstein's model gives every atom the same frequency, which real solids do not have, so it falls too fast at low temperature: measured heat capacities go down as the cube of the temperature, as Debye's model of 1912 gives. The values of θ for the metals are converted from Debye temperatures (105 K, 343 K, 428 K) and are rough. Diamond's 1320 K is a fit, chosen so that the curve meets the measured values near room temperature. The rings are measured at constant pressure and the model is for constant volume, which is why the rings of the metals lie a little above their curves, and lead's above 3R. Against T/θ the marker of lead leaves the plot above 340 K."
+    }
+  },
+  "heatOrWork": {
+    "aria": "A cup of water with a heater under it and a stirrer in it, beside a graph of the energy the water has taken in against time, with the part that came as heat and the part that came as work stacked on each other and a second scale in degrees Celsius",
+    "workLabel": "work W",
+    "heatLabel": "heat Q",
+    "energyAxis": "Energy taken in (kJ)",
+    "timeAxis": "time (min)",
+    "boils": "boils",
+    "heat": "Heat Q",
+    "work": "Work on the water",
+    "internal": "Internal energy rise ΔU",
+    "temperature": "Temperature",
+    "boiling": "{value} °C, boiling",
+    "heatPower": "Heater",
+    "workPower": "Stirrer",
+    "time": "Time",
+    "onlyHeat": "Only heat",
+    "onlyWork": "Only work",
+    "half": "Half and half",
+    "guide": {
+      "items": {
+        "heat": {
+          "label": "Heat Q",
+          "text": "Energy that has crossed into the water from the heater because the heater is hotter. On the graph it is the lower band, and the arrows under the cup grow with the heater's power."
+        },
+        "work": {
+          "label": "Work on the water",
+          "text": "Energy the stirrer has handed over by pushing the water about, which friction inside the water turns into random motion of its molecules. On the graph it is the upper band, stacked on the heat."
+        },
+        "internal": {
+          "label": "Internal energy rise ΔU",
+          "text": "The sum of the two, the solid line. It is the only one of the three that belongs to the water itself: the water has this much more energy than at the start."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "What a thermometer in the cup shows, also read on the scale in °C beside the graph. It follows the sum, 1 K for every 1047 J, and stops at 100 °C."
+        },
+        "heatPower": {
+          "label": "Heater",
+          "text": "How fast the heater passes heat to the water, in watts. One watt is one joule a second."
+        },
+        "workPower": {
+          "label": "Stirrer",
+          "text": "How fast the stirrer does work on the water. A hand whisk manages a few watts; 100 W takes a motor."
+        },
+        "time": {
+          "label": "Time",
+          "text": "How long both have been running. The dashed upright line marks this moment on the graph."
+        },
+        "preset": {
+          "label": "Only heat, only work, half and half",
+          "text": "Three ways to deliver the same 100 W. Switch between them and watch which numbers change and which do not."
+        }
+      },
+      "formulas": {
+        "firstLaw": "The first law. Q is heat into the water and W is work done by the water, so stirring, which is work done on it, counts as negative W and raises U.",
+        "rise": "The rise in temperature of a mass m with specific heat c. For 250 g of water, m·c is 1047 J/K."
+      },
+      "try": {
+        "1": "Press “Only heat” and set the time to 5:00. The water has taken in 30.0 kJ as heat and stands at 48.7 °C.",
+        "2": "Press “Only work”. Now the 30.0 kJ came in as work and none as heat, and the water is again at 48.7 °C. No measurement on the water can tell the two cups apart.",
+        "3": "Press “Half and half”. 15.0 kJ of each, the same line and the same temperature.",
+        "4": "Set heater and stirrer both to 100 W and the time to 10:00. The line reaches the boiling mark at 6:59 and the temperature stays at 100 °C; the rest of the 120 kJ turns 16 g of water into steam."
+      },
+      "limits": "The cup is taken to be perfectly insulated and to warm evenly, and the specific heat of water is the constant 4186 J/(kg·K). A real cup loses heat to the room, and a 100 W stirrer in a cup is far stronger than anything in a kitchen. Above the boiling mark the energy goes into steam that leaves the cup, so the line no longer shows the energy of the water that is left."
+    }
+  },
+  "waterCalorieCurve": {
+    "aria": "A graph of the heat needed to warm one gram of water by one degree, from 0 to 100 °C: a shallow curve that falls from 4.219 J at 0 °C to a minimum of 4.179 J near 35 °C and rises to 4.216 J at 100 °C, crossed by level lines for five named calories between 4.182 and 4.190 J",
+    "yAxis": "Heat to warm 1 g by 1 °C (J)",
+    "xAxis": "temperature of the water (°C)",
+    "short": {
+      "thermochemical": "thermochemical",
+      "internationalTable": "Int. Table",
+      "fifteen": "15 °C",
+      "twenty": "20 °C",
+      "mean": "mean"
+    },
+    "names": {
+      "thermochemical": "Thermochemical calorie",
+      "internationalTable": "International Table calorie",
+      "fifteen": "15 °C calorie",
+      "twenty": "20 °C calorie",
+      "mean": "Mean calorie"
+    },
+    "here": "1 g by 1 °C at {celsius} °C",
+    "difference": "Curve against that calorie",
+    "mean": "Mean of the curve, 0 to 100 °C",
+    "temperature": "Water temperature",
+    "guide": {
+      "items": {
+        "here": {
+          "label": "1 g by 1 °C here",
+          "text": "The heat that warms one gram of water through the degree centred on the chosen temperature, from half a degree below to half a degree above. It is the area of the narrow band under the curve."
+        },
+        "named": {
+          "label": "The chosen calorie",
+          "text": "One of the five units that have been called a calorie, in joules. Solid lines are exact by definition; dashed lines were measured. A small ring marks the temperature a calorie is named after."
+        },
+        "difference": {
+          "label": "Curve against that calorie",
+          "text": "How much more or less heat the water takes here than the chosen calorie says. It never reaches 1 %."
+        },
+        "mean": {
+          "label": "Mean of the curve",
+          "text": "A hundredth of the heat that takes a gram of water from 0 to 100 °C, worked out from the curve: the dotted level line. The historical mean calorie is 4.1900 J."
+        },
+        "curve": {
+          "label": "The curve",
+          "text": "The specific heat of liquid water at one atmosphere, from the NIST Chemistry WebBook. It is least near 35 °C and highest at the two ends."
+        },
+        "temperature": {
+          "label": "Water temperature",
+          "text": "Where on the curve the one-degree step is taken."
+        },
+        "kind": {
+          "label": "Which calorie",
+          "text": "Chooses the calorie that is drawn strongly and compared with the curve. The values of all five in joules stand beside their lines, with the names where there is room."
+        }
+      },
+      "formulas": {
+        "degree": "Heat that warms a mass m of water through the degree around T, when the specific heat c itself changes with temperature.",
+        "thermochemical": "The thermochemical calorie is a fixed number of joules and no longer refers to water at all."
+      },
+      "try": {
+        "1": "Leave the water at 15 °C and choose the 15 °C calorie. The curve gives 4.1885 J and the calorie is 4.1858 J: the modern curve lies 0.06 % above the older measurement the unit was fixed from.",
+        "2": "Choose the thermochemical calorie and move the water to 20 °C. The curve gives 4.1840 J, the same as the calorie to four decimals.",
+        "3": "Drag the temperature from 1 °C to 99 °C. The heat for one degree falls from 4.2165 J to 4.1793 J near 35 °C and climbs back to 4.2145 J. From highest to lowest is 0.9 %.",
+        "4": "Choose the International Table calorie, 4.1868 J. The curve passes through it twice, near 17 °C and near 64 °C: this unit was never tied to a temperature."
+      },
+      "limits": "The curve joins values taken every 5 °C from the NIST Chemistry WebBook, which uses the IAPWS-95 description of water and is good to about 0.1 % here. The 15 °C, 20 °C and mean calories were fixed from measurements made before 1950, so their lines need not sit exactly on today's curve. The vertical scale starts at 4.172 J, not at zero: the whole picture is a change of under 1 %."
+    }
+  },
+  "energyLadder": {
+    "aria": "A vertical scale of energies in powers of ten, from the thermal energy of one molecule at 4 zeptojoules up to the 383 yottajoules the Sun gives off in a second, with one joule near the middle and a movable pointer",
+    "joules": "Energy",
+    "kcal": "In kilocalories",
+    "kwh": "In kilowatt-hours",
+    "lift": "Lifts 1 kg by",
+    "pointer": "Energy",
+    "smaller": "1000 times less",
+    "one": "One joule",
+    "larger": "1000 times more",
+    "marks": {
+      "sunSecond": "The Sun, in one second",
+      "worldYear": "World energy use, a year",
+      "sunlightEarth": "Sunlight on Earth, one second",
+      "hiroshima": "Hiroshima bomb",
+      "lightning": "Lightning bolt",
+      "dayOfFood": "Food for a day",
+      "kilowattHour": "1 kilowatt-hour",
+      "battery": "AA battery",
+      "foodCalorie": "1 food Calorie (kcal)",
+      "pitch": "Fast baseball pitch",
+      "calorie": "1 calorie",
+      "joule": "1 joule",
+      "mosquito": "Flying mosquito",
+      "photon": "Photon of green light",
+      "electronvolt": "1 electronvolt",
+      "thermal": "Molecule at room temperature"
+    },
+    "marksShort": {
+      "sunSecond": "Sun, 1 second",
+      "worldYear": "World, 1 year",
+      "sunlightEarth": "Sunlight, 1 s",
+      "hiroshima": "Hiroshima bomb",
+      "lightning": "Lightning bolt",
+      "dayOfFood": "Food for a day",
+      "kilowattHour": "1 kWh",
+      "battery": "AA battery",
+      "foodCalorie": "1 food Calorie",
+      "pitch": "Baseball pitch",
+      "calorie": "1 calorie",
+      "joule": "1 joule",
+      "mosquito": "Flying mosquito",
+      "photon": "Green photon",
+      "electronvolt": "1 electronvolt",
+      "thermal": "One molecule"
+    },
+    "guide": {
+      "items": {
+        "joules": {
+          "label": "Energy",
+          "text": "The chosen energy in joules, the top of the filled column. The letters before J are the SI prefixes: k, M, G, T, P, E, Z, Y for thousand up to 10²⁴, and m, µ, n, p, f, a, z for thousandth down to 10⁻²¹."
+        },
+        "kcal": {
+          "label": "In kilocalories",
+          "text": "The same energy in kilocalories, the Calories of a food label. One kilocalorie is 4184 J."
+        },
+        "kwh": {
+          "label": "In kilowatt-hours",
+          "text": "The same energy in the unit of an electricity bill. One kilowatt-hour is 3.6 million joules."
+        },
+        "lift": {
+          "label": "Lifts 1 kg by",
+          "text": "How high this energy would raise a one-kilogram mass against gravity at the Earth's surface."
+        },
+        "nature": {
+          "label": "In nature",
+          "text": "Marks with a solid leader and a coloured value: energies found in nature, from one molecule to the Sun."
+        },
+        "everyday": {
+          "label": "Made or used by people",
+          "text": "Marks with a solid leader in the second colour: food, batteries, a thrown ball, a bomb, the world's energy use."
+        },
+        "unit": {
+          "label": "Units",
+          "text": "Marks with a dashed leader: the joule and the other units of energy still in use, each at its size in joules."
+        },
+        "pointer": {
+          "label": "Energy",
+          "text": "Moves the top of the filled column. One small tick on the scale is a factor of ten."
+        },
+        "step": {
+          "label": "1000 times less, one joule, 1000 times more",
+          "text": "Jumps three ticks down or up, which changes the SI prefix by one step, or returns to one joule."
+        }
+      },
+      "formulas": {
+        "kcal": "The kilocalorie of nutrition, taken as 1000 thermochemical calories.",
+        "kwh": "A kilowatt for an hour: 1000 joules a second for 3600 seconds.",
+        "lift": "Height h to which an energy E raises a mass m where gravity is g = 9.81 m/s²."
+      },
+      "try": {
+        "1": "Start at one joule. It is 2.39 × 10⁻⁴ kcal and would lift a kilogram by 0.102 m, about the width of a hand.",
+        "2": "Press “1000 times more” twice. One megajoule is 239 kcal, about a chocolate bar, and 0.278 kWh.",
+        "3": "Drag the pointer up to the mark for a day's food, 8.4 MJ. That is about 2000 kcal and 2.3 kWh, and it would lift a kilogram 860 km if gravity stayed the same all the way.",
+        "4": "From one joule press “1000 times less” seven times. You arrive at 1 zJ, just under the 4.14 zJ of thermal energy that a molecule has at room temperature."
+      },
+      "limits": "Most everyday marks are round figures: a lightning bolt, a battery or a day's food vary by a factor of two or more. The values come from the list of orders of magnitude of energy on Wikipedia, except the units and the two marks that follow from constants, the photon and the molecule. The lifting height assumes the same gravity at every height, which fails long before the top of the scale."
+    }
+  },
+  "oneJouleLift": {
+    "aria": "A small weight held up by a force F at a chosen height beside a ruler two metres tall, and a graph of the work done in lifting it against the height: a straight line through the origin, crossed by a level line at one joule",
+    "workAxis": "Work (J)",
+    "heightAxis": "height (m)",
+    "weight": "Weight",
+    "work": "Work done",
+    "oneJoule": "1 J reached at",
+    "water": "Would warm 1 g of water by",
+    "speed": "Speed if dropped",
+    "mass": "Mass",
+    "height": "Height lifted",
+    "preset": "One joule",
+    "guide": {
+      "items": {
+        "weight": {
+          "label": "Weight",
+          "text": "The pull of gravity on the mass, in newtons, and so the force F needed to hold it or lift it slowly. A mass of 102 g weighs one newton."
+        },
+        "work": {
+          "label": "Work done",
+          "text": "Force times height: the energy handed to the weight in lifting it this far. On the graph it is the point at the end of the thick line."
+        },
+        "oneJoule": {
+          "label": "1 J reached at",
+          "text": "The height at which the work on this mass comes to exactly one joule, where the sloping line meets the level one. For a light mass it can lie above the ruler."
+        },
+        "water": {
+          "label": "Would warm 1 g of water by",
+          "text": "The rise in temperature if the same energy went into one gram of water instead. One joule gives 0.24 K."
+        },
+        "speed": {
+          "label": "Speed if dropped",
+          "text": "How fast the weight would be moving when it got back to the floor, with no air in the way. It depends on the height only."
+        },
+        "mass": {
+          "label": "Mass",
+          "text": "The mass of the weight. It sets the slope of the line: the work for each metre is the weight in newtons."
+        },
+        "height": {
+          "label": "Height lifted",
+          "text": "How far the weight has been raised above the floor, read on the ruler."
+        },
+        "preset": {
+          "label": "One joule",
+          "text": "Sets 102 g and one metre: a force of one newton moved through one metre."
+        }
+      },
+      "formulas": {
+        "work": "Work is force times the distance moved along it. For a slow lift the force equals the weight m·g.",
+        "unit": "The joule in terms of the newton and the metre, and in the base units of the SI.",
+        "speed": "The speed after a fall through h, when all the work has become energy of motion."
+      },
+      "try": {
+        "1": "Press “One joule”. The 102 g weigh 1.00 N, and lifted 1.00 m they have had 1.00 J of work done on them.",
+        "2": "Raise the height to 2.00 m. The work is 2.00 J: twice the distance, twice the energy.",
+        "3": "Set the mass to 1000 g and the height to 0.10 m. A force of 9.81 N through a tenth of a metre is 0.98 J, and one joule is reached at 0.10 m.",
+        "4": "Go back to “One joule” and read the last two numbers. The same joule would warm a gram of water by only 0.24 K, yet it lets the weight hit the floor at 4.43 m/s."
+      },
+      "limits": "The lift is slow and steady, so the force equals the weight and no energy goes into speed on the way up. Gravity is taken as 9.80665 m/s², the standard value. The drop ignores air resistance. The weight is drawn larger for a larger mass but not to scale."
+    }
+  },
+  "equivalentMeasurements": {
+    "aria": "Ten published values of the mechanical equivalent of heat from 1798 to 1850 in order of publication, as points against a level line at today's 4.186 joules per calorie: Rumford's run far above at 5.56, Mayer's first value below at 3.58, and Joule's values closing in from 4.51 in 1843 to 4.16 in 1850",
+    "yAxis": "Joules per calorie",
+    "xAxis": "year of publication",
+    "who": {
+      "joule": "Joule",
+      "mayer": "Mayer",
+      "rumford": "Rumford's run"
+    },
+    "names": {
+      "rumford": "Rumford's boring run, as Joule worked it out",
+      "mayer1842": "Mayer, paper of May 1842",
+      "magneto": "Joule, electromagnetic engine",
+      "tubes": "Joule, water through narrow tubes",
+      "paddleWater": "Joule, paddle wheel in water",
+      "paddleOil": "Joule, paddle wheel in sperm oil",
+      "paddleMercury": "Joule, paddle wheel in mercury",
+      "water1850": "Joule, friction of water",
+      "mercury1850": "Joule, friction of mercury",
+      "iron1850": "Joule, friction of cast iron"
+    },
+    "selected": "Measurement",
+    "published": "As published",
+    "footPounds": "{value} ft·lb",
+    "kilogramMetres": "{value} kgf·m/kcal",
+    "modern": "In modern units",
+    "error": "From today's value",
+    "today": "Today",
+    "pick": "Measurement",
+    "zoomAll": "All values",
+    "zoomClose": "Close-up",
+    "guide": {
+      "items": {
+        "selected": {
+          "label": "Measurement",
+          "text": "Who measured and how. Round points are Joule's, the square one is Mayer's, and the diamond is Rumford's cannon-boring run of 1798 as Joule worked it out in 1850."
+        },
+        "published": {
+          "label": "As published",
+          "text": "The figure in its author's own unit. Joule's are foot-pounds of work for the heat that warms a pound of water by 1 °F. Mayer's is kilogram-metres for the heat that warms a kilogram of water by 1 °C."
+        },
+        "modern": {
+          "label": "In modern units",
+          "text": "The same figure as joules of work for each calorie of heat. This is the height of the point."
+        },
+        "error": {
+          "label": "From today's value",
+          "text": "How far the figure lies above or below 4.186 J/cal, in percent. The thin upright line from the point to the level line shows it."
+        },
+        "today": {
+          "label": "Today",
+          "text": "The dashed level line: one 15 °C calorie is 4.186 J, which in Joule's unit is 778 foot-pounds. It is now a conversion between two units and is no longer measured."
+        },
+        "pick": {
+          "label": "Measurement",
+          "text": "Steps through the ten values in order of publication. The year of the chosen one is shown beside the slider."
+        },
+        "zoom": {
+          "label": "All values or close-up",
+          "text": "The close-up spreads out the range from 4.10 to 4.26 J/cal. Values outside it are drawn as wedges on the frame, pointing the way they lie."
+        }
+      },
+      "formulas": {
+        "ratio": "The mechanical equivalent: work spent, divided by the heat that appears.",
+        "footPounds": "Joule's unit in joules per calorie. A foot-pound is 1.3558 J, and a pound of water warmed by 1 °F takes 252.0 calories.",
+        "kilogramMetres": "Mayer's unit in joules per calorie. A kilogram lifted one metre is 9.807 J, and a kilocalorie is 1000 calories."
+      },
+      "try": {
+        "1": "The figure opens on Joule's result of 1850 from the friction of water: 772.692 foot-pounds, which is 4.157 J/cal, 0.7 % below today's value.",
+        "2": "Move the slider to the first point. Rumford's run gives 1034 foot-pounds, 5.563 J/cal, a third too high: he had let heat escape and had not measured the work.",
+        "3": "Move to the second point. Mayer's 365 kilogram-metres are 3.579 J/cal, 14.5 % low. He had published a year before Joule's first value.",
+        "4": "Press “Close-up”. Joule's three results of 1850, from water, mercury and cast iron, are 4.157, 4.165 and 4.170 J/cal: three different substances within 0.3 % of one another."
+      },
+      "limits": "The points are evenly spaced in order of publication, so the horizontal distance is not time. Joule gives his paddle-wheel values of 1845 and 1847 together; they are placed at 1847. All figures are compared with the 15 °C calorie, which suits Joule's water at 55 to 60 °F; none carries an error bar, because their authors gave none. Mayer later raised his figure to 425, which is left out because the year could not be confirmed."
+    }
+  },
+  "meltingIceDrink": {
+    "aria": "Graph of temperature against heat exchanged for a 250 gram drink and the ice dropped into it. The drink's line falls as it gives up heat. The ice's line stays at zero degrees Celsius while the ice melts and then rises as meltwater. The point where the two lines cross is the final temperature. A dashed line shows cold water used in place of ice.",
+    "drinkLine": "drink",
+    "iceLine": "ice melting",
+    "coldLine": "water at 0 °C instead",
+    "final": "final",
+    "melted": "ice melted",
+    "byMelting": "cooling by melting",
+    "byMeltwater": "by meltwater",
+    "coldWater": "with 0 °C water instead",
+    "ice": "ice",
+    "start": "drink starts at",
+    "guide": {
+      "items": {
+        "final": {
+          "label": "Final temperature",
+          "text": "Temperature of the drink once the exchange is over: where the drink's falling line meets the line of the ice side. With too much ice it is 0 °C and some ice is left."
+        },
+        "melted": {
+          "label": "Ice melted",
+          "text": "How much of the ice has melted at the end, out of what was put in. The shaded band is the heat this takes, 334 J for each gram."
+        },
+        "byMelting": {
+          "label": "Cooling by melting",
+          "text": "How far the drink is cooled by the melting alone: the flat part of the ice line. The ice stays at 0 °C all the while."
+        },
+        "byMeltwater": {
+          "label": "Cooling by meltwater",
+          "text": "The further cooling after the ice is gone, as its meltwater warms from 0 °C to the final temperature: the rising part of the ice line."
+        },
+        "heat": {
+          "label": "Heat Q",
+          "text": "Heat that has left the drink by the end. The same heat has entered the ice side, because the glass is taken to be insulated."
+        },
+        "coldWater": {
+          "label": "With water at 0 °C instead",
+          "text": "The final temperature if the same mass of water at 0 °C were poured in, with no ice. The dashed line shows it, and the ring marks where it meets the drink's line."
+        },
+        "ice": {
+          "label": "Mass of ice",
+          "text": "Ice at 0 °C dropped into the drink, from none to 100 g."
+        },
+        "start": {
+          "label": "Starting temperature",
+          "text": "Temperature of the 250 g drink before the ice goes in."
+        }
+      },
+      "formulas": {
+        "balance": "Heat lost by the drink equals the heat that melts the ice plus the heat that warms the meltwater to the final temperature T.",
+        "melting": "The fall in temperature that melting alone causes: the latent heat of the ice divided by the heat capacity of the drink."
+      },
+      "try": {
+        "1": "Leave 20 g of ice in a drink at 20 °C. It ends at 12.6 °C: 6.4 K of the cooling came from melting and 1.0 K from the meltwater. Water at 0 °C in place of the ice would give 18.5 °C.",
+        "2": "Raise the ice to 60 g. The drink ends at 0.7 °C with all the ice melted. At 65 g it ends at 0.0 °C and only 63 g have melted.",
+        "3": "Set the ice to 0 g. The lines of the ice side vanish and the drink stays where it started."
+      },
+      "limits": "The drink is treated as 250 g of water in a glass that neither holds nor passes heat, and the ice goes in at 0 °C. Ice from a freezer at −18 °C would first take about 38 J per gram to warm to 0 °C, a tenth of what the melting takes. The figure shows the end of the exchange, not how long it takes."
+    }
+  },
+  "vaporisationHeat": {
+    "aria": "Graph of the latent heat of vaporisation of water against temperature from 0 to 374 degrees Celsius. The curve falls from about 2500 kilojoules per kilogram at 0 degrees to zero at the critical point. A second curve below it leaves a band between them, the part of the heat that is work done in pushing the surroundings back.",
+    "skinTag": "skin",
+    "boilTag": "100 °C",
+    "criticalTag": "critical",
+    "workBand": "work P·Δv",
+    "internalBand": "separating the molecules",
+    "work": "work P·Δv",
+    "internal": "to separate molecules",
+    "pressure": "boiling pressure",
+    "critical": "critical point",
+    "temperature": "temperature",
+    "guide": {
+      "items": {
+        "latent": {
+          "label": "Latent heat L_v",
+          "text": "Heat that turns one kilogram of liquid water into vapour at the chosen temperature, with the pressure held at the value where water boils at that temperature. The upper curve."
+        },
+        "work": {
+          "label": "Work P·Δv",
+          "text": "The part of the latent heat that the vapour spends on pushing its surroundings back to make room for itself: the band between the two curves. The percentage is its share of the whole."
+        },
+        "internal": {
+          "label": "Energy to separate the molecules",
+          "text": "The rest of the latent heat, which stays in the vapour as the energy of molecules pulled away from each other. The lower curve and the area under it."
+        },
+        "volume": {
+          "label": "Change of volume Δv",
+          "text": "How many cubic metres a kilogram gains in turning from liquid to vapour. At 100 °C it is 1.67 m³; near the critical point it shrinks to nothing."
+        },
+        "pressure": {
+          "label": "Boiling pressure",
+          "text": "The pressure under which water boils at the chosen temperature: one atmosphere at 100 °C, far less at skin temperature, 22.06 MPa at the critical point."
+        },
+        "critical": {
+          "label": "Critical point",
+          "text": "At 373.9 °C liquid water and its vapour have the same density and stop being different things. The latent heat is zero there, and above it there is nothing to boil."
+        },
+        "temperature": {
+          "label": "Temperature T",
+          "text": "Moves along the line where liquid water and vapour exist together, from 0 °C past the critical point."
+        }
+      },
+      "formulas": {
+        "clapeyron": "How the curve is computed: the temperature, times the change of volume, times the slope of the vapour-pressure line. This is exact for a liquid in balance with its vapour.",
+        "split": "The latent heat is the rise in internal energy plus the work done at constant pressure."
+      },
+      "try": {
+        "1": "At 100 °C the latent heat reads 2260 kJ/kg. Of it 170 kJ/kg, 7.5 %, is work, and 1.67 m³ of steam comes from each kilogram.",
+        "2": "Go to 35 °C, the temperature of skin. The latent heat is 2420 kJ/kg: a gram of sweat costs more than a gram of boiling water.",
+        "3": "Go to 370 °C. The latent heat is down to 443 kJ/kg, and at 374 °C it reads 0."
+      },
+      "limits": "Computed for pure water from published fits to measurements: the vapour pressure and the densities of the saturated liquid and vapour of Wagner and Pruss (1993). Values are shown to three figures and agree with steam tables to 0.1 %. Below 0 °C liquid water is supercooled and is not shown."
+    }
+  },
+  "coexistenceDome": {
+    "aria": "Graph with density along the horizontal axis and temperature up the vertical axis. Two curves, the density of liquid water and the density of its vapour, start far apart at 0 degrees Celsius and bend towards each other, meeting at the critical point at 374 degrees and 322 kilograms per cubic metre. A horizontal line at the chosen temperature joins the two densities.",
+    "both": "liquid + vapour",
+    "oneFluid": "one fluid",
+    "vapourBranch": "vapour",
+    "liquidBranch": "liquid",
+    "criticalTag": "critical",
+    "state": "at this T",
+    "stateTwo": "two phases can exist together",
+    "stateOne": "one fluid only",
+    "liquid": "liquid",
+    "vapour": "vapour",
+    "gap": "jump",
+    "critical": "critical point",
+    "temperature": "temperature",
+    "guide": {
+      "items": {
+        "state": {
+          "label": "At this temperature",
+          "text": "Below the critical temperature water can exist as a liquid and a vapour side by side, with a surface between them. Above it there is one fluid at every pressure."
+        },
+        "liquid": {
+          "label": "Density of the liquid",
+          "text": "Density of liquid water that is in balance with its vapour at the chosen temperature: the solid branch. It falls as the water is heated."
+        },
+        "vapour": {
+          "label": "Density of the vapour",
+          "text": "Density of the vapour in balance with the liquid: the dashed branch. It rises steeply, because the pressure needed to keep the two together rises."
+        },
+        "gap": {
+          "label": "Jump in density",
+          "text": "Difference between the two densities, shown by the horizontal bar. Crossing the transition at this temperature changes the density by this much at once. It is the mark of a first-order transition."
+        },
+        "latent": {
+          "label": "Latent heat L_v",
+          "text": "Heat that the jump costs for each kilogram. It shrinks together with the jump and both reach zero at the critical point."
+        },
+        "critical": {
+          "label": "Critical point",
+          "text": "Where the two branches meet: 373.9 °C and 322 kg/m³, at a pressure of 22.06 MPa. The transition there is continuous: no jump and no latent heat."
+        },
+        "temperature": {
+          "label": "Temperature T",
+          "text": "Moves the horizontal line. The pressure is not free: at each temperature it is the one at which liquid and vapour are in balance."
+        }
+      },
+      "formulas": {
+        "jump": "The jump in density across the transition. It is zero at and above the critical temperature T_c.",
+        "latent": "The latent heat is tied to the jump: it is proportional to the change of volume between the two phases, so it vanishes with it."
+      },
+      "try": {
+        "1": "At 100 °C the liquid has 958 kg/m³ and the vapour 0.60 kg/m³: the liquid is 1600 times as dense. The latent heat is 2260 kJ/kg.",
+        "2": "Go to 300 °C. The densities are 712 and 46.2 kg/m³, and the latent heat has fallen to 1400 kJ/kg.",
+        "3": "Go to 370 °C: 451 against 202 kg/m³. Four degrees higher the two meet, and from 374 °C up the readout says one fluid only."
+      },
+      "limits": "The two branches are the published fits of Wagner and Pruss (1993) to measured densities of water. The region inside the curve is not a state of uniform water: a sample with such an average density is part liquid and part vapour. Ice and the triple point lie at the bottom edge and are not drawn."
+    }
+  },
+  "triplePointCell": {
+    "aria": "A sealed glass cell with a thermometer well down its middle, holding ice around the well, liquid water and water vapour above. Beside it a graph of pressure against temperature near the triple point of water, with the lines between ice, water and vapour meeting at 273.16 kelvin and 612 pascals. A ring shows the state of the cell.",
+    "vapourName": "vapour",
+    "waterName": "water",
+    "iceName": "ice",
+    "tripleTag": "triple point",
+    "ice": "ice : water",
+    "phases": "in the cell",
+    "phasesNow": {
+      "three": "ice, water and vapour",
+      "waterVapour": "water and vapour",
+      "iceVapour": "ice and vapour"
+    },
+    "triple": "triple point",
+    "heat": "heat added or removed",
+    "guide": {
+      "items": {
+        "temperature": {
+          "label": "Temperature T",
+          "text": "Temperature inside the cell. While ice, water and vapour are all present it is 273.16 K, whatever the amounts."
+        },
+        "pressure": {
+          "label": "Pressure P",
+          "text": "Pressure of the vapour in the cell, the only gas in it. It is 611.657 Pa at the triple point and follows one of the two lower lines of the map once a phase is used up."
+        },
+        "ice": {
+          "label": "Ice and water",
+          "text": "Shares of the half kilogram that are ice and liquid. Heat changes these shares, at 334 kJ for each kilogram melted or frozen. In the drawing the ice is hatched and grows outwards from the well."
+        },
+        "phases": {
+          "label": "Phases in the cell",
+          "text": "Which phases are present. With all three, the state is the ring on the triple point. With two, it is a dot on the line between them."
+        },
+        "triple": {
+          "label": "Triple point",
+          "text": "Where the three lines of the map meet: 273.16 K (0.01 °C) and 611.657 Pa. Until 2019 the first number was exact by definition."
+        },
+        "heat": {
+          "label": "Heat Q",
+          "text": "Heat added to the cell (positive) or taken out of it (negative), counted from a cell that is half ice and half water."
+        }
+      },
+      "formulas": {
+        "rule": "Gibbs's phase rule for a pure substance: with P phases present, F quantities are still free to choose. Three phases leave none.",
+        "melt": "Heat that changes the mass of ice by Δm at the triple point, with no change of temperature."
+      },
+      "try": {
+        "1": "Add 20 kJ. The ice falls from 50 % to 38 % and the temperature still reads 273.16 K, the pressure 612 Pa.",
+        "2": "Add 90 kJ. The ice went at 83.5 kJ; the rest has warmed the water to 276.27 K, and the dot has moved up the line between water and vapour to 764 Pa.",
+        "3": "Remove 90 kJ instead. All the water has frozen, the ice has cooled to 266.94 K and the pressure has fallen along the ice line to 362 Pa."
+      },
+      "limits": "The three lines are published fits to measurements (Wagner and Pruss 1993; IAPWS 2011), on linear axes. The cell holds 0.5 kg; the few milligrams of vapour and the glass are given no heat capacity, and the temperature is taken to be the same throughout. The drawing is schematic: a real cell is a tall glass cylinder, and its ice is frozen as a mantle round the well."
+    }
+  },
+  "gasThermometerLimit": {
+    "aria": "A graph of what a constant-volume gas thermometer reads in boiling water against the pressure its bulb was filled to at the triple point of water. Four straight lines, for oxygen, nitrogen, hydrogen and helium, start from one point at zero pressure, 373.134 kelvin, and fan out as the filling pressure rises.",
+    "axisFill": "fill pressure at 273.16 K (kPa)",
+    "oxygen": "Oxygen",
+    "nitrogen": "Nitrogen",
+    "hydrogen": "Hydrogen",
+    "helium": "Helium",
+    "fill": "Fill pressure",
+    "steamPressure": "P in boiling water",
+    "ratio": "P / P_fill",
+    "reading": "Reading",
+    "error": "Error",
+    "limit": "All gases, no pressure",
+    "guide": {
+      "items": {
+        "steamPressure": {
+          "label": "P in boiling water",
+          "text": "Pressure of the gas in the bulb when the bulb sits in water boiling at one standard atmosphere. The bulb is rigid and closed, so the same gas fills the same volume as before."
+        },
+        "ratio": {
+          "label": "P / P_fill",
+          "text": "The pressure in boiling water divided by the pressure at the triple point. This ratio is all the instrument measures."
+        },
+        "reading": {
+          "label": "Reading",
+          "text": "The temperature the instrument assigns to boiling water: 273.16 K times the ratio. It is the dot on the line of the chosen gas."
+        },
+        "error": {
+          "label": "Error",
+          "text": "The reading minus 373.134 K, in thousandths of a kelvin. It is in proportion to the fill pressure, and its sign and size depend on the gas."
+        },
+        "limit": {
+          "label": "All gases, no pressure",
+          "text": "The point where the four lines meet, at zero fill pressure: 373.134 K. No measurement is made there. It is found by filling the bulb less and less and carrying the line on."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "The gas in the bulb. Each has its own line; the chosen one is drawn brighter and carries the dot."
+        },
+        "fill": {
+          "label": "Fill pressure",
+          "text": "The pressure of the gas while the bulb sits at the triple point of water, 273.16 K, from 5 kPa to 120 kPa. A lower value means less gas in the bulb."
+        }
+      },
+      "formulas": {
+        "rule": "The rule of the gas thermometer. The limit of an ever thinner filling removes the gas's own character from the result.",
+        "virial": "A real gas at low density. B is its second virial coefficient: negative where the attraction between molecules wins, positive where their size wins, and different at each temperature.",
+        "reading": "What the instrument reads before the limit is taken. Here ρ is the amount of gas per volume of the bulb."
+      },
+      "try": {
+        "1": "Leave nitrogen at 100 kPa. The reading is 373.407 K, which is 273 mK too high. Halve the fill pressure to 50 kPa and the error halves, to 136 mK.",
+        "2": "Switch to helium at 100 kPa. The error is −7 mK: helium's second virial coefficient hardly changes between the two temperatures, which is why standards laboratories prefer it.",
+        "3": "Take any gas down to 5 kPa. The readings lie between 373.134 K and 373.149 K. Follow each line to the axis and they meet in one point."
+      },
+      "limits": "The second virial coefficients come from densities in the NIST Chemistry WebBook at the two temperatures; terms beyond the second are left out, which is safe below 120 kPa. A real instrument must also correct for the swelling of the bulb, for gas in the tube that is not at the bath temperature and for gas clinging to the walls. None of that is shown."
+    }
+  },
+  "sensorScales": {
+    "aria": "Two graphs against the true temperature from 0 to 100 degrees Celsius. The upper one shows the reading of three thermometers that were each marked at 0 and 100 and divided into equal steps of their own property: the thermistor bows far above the diagonal, the platinum wire and the thermocouple lie on it. The lower one magnifies the difference from the true temperature for platinum, up to 0.4 of a degree high, and the thermocouple, up to 0.7 of a degree low.",
+    "platinum": "platinum",
+    "thermocouple": "thermocouple",
+    "thermistor": "thermistor",
+    "trueLine": "true temperature",
+    "axisReading": "reading on its own scale",
+    "axisDifference": "reading − true (degrees)",
+    "axisTrue": "true temperature (°C)",
+    "temperature": "True temperature",
+    "guide": {
+      "items": {
+        "platinum": {
+          "label": "Platinum",
+          "text": "A platinum wire of 100 Ω at 0 °C. The first number is what its own equal-step scale reads, the second its resistance. Its curve in the lower graph is the solid one, always above zero between the marks."
+        },
+        "thermocouple": {
+          "label": "Thermocouple",
+          "text": "A type K thermocouple, chromel against alumel, with its other junction in melting ice. The first number is its own scale's reading, the second its voltage. Its curve in the lower graph is the dashed one, below zero."
+        },
+        "thermistor": {
+          "label": "Thermistor",
+          "text": "A bead of semiconductor, 10 kΩ at 25 °C. Its resistance falls steeply at first and slowly later, so equal steps of resistance are very unequal steps of temperature. Its curve is the dotted one in the upper graph; it would leave the lower graph at once."
+        },
+        "temperature": {
+          "label": "True temperature",
+          "text": "The temperature all three sensors are at, on the Celsius scale as defined from the kelvin. It is the diagonal of the upper graph and the zero line of the lower one."
+        }
+      },
+      "formulas": {
+        "twoPoint": "A scale made from two marks. X is whatever the thermometer shows: a resistance, a voltage, a length.",
+        "platinum": "Resistance of standard platinum from 0 °C to 850 °C, with A = 3.9083 × 10⁻³ per degree and B = −5.775 × 10⁻⁷ per degree squared.",
+        "thermistor": "Resistance of the thermistor, with T in kelvin and β = 3950 K."
+      },
+      "try": {
+        "1": "Set 0 °C, then 100 °C. All three read exactly 0 and 100: that is how the scales were made, so it proves nothing.",
+        "2": "Set 50 °C. Platinum reads 50.37, the thermocouple 49.39 and the thermistor 91.22. Three thermometers in one bath, three numbers.",
+        "3": "Move to 39 °C, where the thermocouple is furthest out: 0.65 of a degree low. Platinum is furthest out at 50 °C. The errors do not even peak at the same place."
+      },
+      "limits": "The platinum and thermocouple curves are the standard reference functions (IEC 60751 and NIST ITS-90). The thermistor follows the simple B-parameter equation with typical values, not a particular product. Real instruments do not use equal steps: they store the curve and convert. The figure shows what happens if they do not."
+    }
+  },
+  "zerothLaw": {
+    "aria": "Two blocks, A and B, kept apart by an insulating wall, and a small thermometer C. C rests on A, then on B; then the wall is removed. A graph below shows the three temperatures against time: C jumps to the temperature of the body it touches, and after the wall is out A and B approach each other.",
+    "stageA": "C on A",
+    "stageB": "C on B",
+    "stageOpen": "wall out",
+    "readingA": "Reading on A",
+    "readingB": "Reading on B",
+    "flow": "heat flow A→B",
+    "wallIn": "wall in",
+    "speed": "{rate}× speed",
+    "startA": "A starts at",
+    "startB": "B starts at",
+    "capacityC": "Heat capacity of C",
+    "guide": {
+      "items": {
+        "tempA": {
+          "label": "T_A",
+          "text": "Temperature of body A now. Its curve is the solid one. A and B each have a heat capacity of 400 J/K, about that of a kilogram of copper."
+        },
+        "tempB": {
+          "label": "T_B",
+          "text": "Temperature of body B now. Its curve is the dashed one."
+        },
+        "tempC": {
+          "label": "T_C",
+          "text": "Temperature of the thermometer itself, which is the only thing it can show. Its curve is the dotted one. It starts at 20 °C."
+        },
+        "readingA": {
+          "label": "Reading on A",
+          "text": "What the thermometer shows after 100 seconds on A, when the two have come to equilibrium. The ring on the graph at 100 s marks it."
+        },
+        "readingB": {
+          "label": "Reading on B",
+          "text": "What it shows after a further 100 seconds on B. The ring at 200 s marks it."
+        },
+        "flow": {
+          "label": "Heat flow A→B",
+          "text": "Energy crossing from A to B each second once the wall is out, 8 W for every kelvin of difference. Positive when A is hotter, negative when B is. While the wall is in, nothing crosses."
+        },
+        "startA": {
+          "label": "A starts at",
+          "text": "Temperature of body A before anything touches it, from 0 °C to 100 °C."
+        },
+        "startB": {
+          "label": "B starts at",
+          "text": "Temperature of body B before anything touches it."
+        },
+        "capacityC": {
+          "label": "Heat capacity of C",
+          "text": "From 1 J/K, a small glass thermometer, to 100 J/K, a quarter of a body's. The thermometer is drawn larger when its heat capacity is larger."
+        },
+        "scrub": {
+          "label": "Time",
+          "text": "Drag to any moment of the 400 seconds."
+        },
+        "speed": {
+          "label": "Speed",
+          "text": "The run shows 400 seconds in 20: twenty times faster than real."
+        }
+      },
+      "formulas": {
+        "law": "The zeroth law: two bodies that are each in thermal equilibrium with a third are in equilibrium with each other.",
+        "flow": "After the wall is out, heat flows in proportion to the difference, so equal temperatures mean none.",
+        "load": "What a thermometer of heat capacity C_C, starting at T_C, reads on a body of heat capacity C_A: a little of the body's energy goes into the thermometer."
+      },
+      "try": {
+        "1": "Play the default run: both bodies at 60 °C and a thermometer of 1 J/K. The readings are 59.9 °C and 60.0 °C, and when the wall comes out the heat flow is under 1 W. Equal readings, no flow.",
+        "2": "Set A to 70 °C and B to 30 °C. The readings are 69.9 °C and 30.1 °C, and at 200 s heat starts to flow from A to B at 318 W. The thermometer foretold the direction without A and B ever touching.",
+        "3": "Put both back at 60 °C and raise the heat capacity of C to 100 J/K. It reads 51.8 °C on A and 58.3 °C on B, because it cooled A by 8 K and B by under 2 K. The bodies are no longer at one temperature, and 51 W flows from B to A.",
+        "4": "With C at 100 J/K, look at its curve: it has not quite levelled when it leaves A. A heavy thermometer is slow as well as intrusive."
+      },
+      "limits": "Each body is taken to be at one temperature throughout, and nothing leaks to the surroundings. The conductances, 4 W/K to the thermometer and 8 W/K between the bodies, are chosen so that the run is easy to watch. Sizes are not to scale."
+    }
+  },
+  "radiantExchange": {
+    "aria": "Graph of the power radiated by one square metre of a surface against its temperature, rising as the fourth power. One point marks the surface, another the surroundings, and a bar between their two heights shows the net loss.",
+    "blackBodyCurve": "black body, ε = 1",
+    "surfaceTag": "surface",
+    "surroundingsTag": "surroundings",
+    "emitted": "emits",
+    "absorbed": "absorbs",
+    "net": "net loss",
+    "surface": "surface",
+    "surfaces": {
+      "blackBody": "black body",
+      "skin": "skin",
+      "whitePaint": "white paint",
+      "oxidizedCopper": "oxidised copper",
+      "aluminiumFoil": "aluminium foil",
+      "polishedSilver": "polished silver"
+    },
+    "bodyShort": "surface",
+    "body": "temperature of the surface",
+    "surroundingsShort": "surroundings",
+    "surroundings": "temperature of the surroundings",
+    "guide": {
+      "items": {
+        "emitted": {
+          "label": "Emits",
+          "text": "Power that each square metre of the surface sends out because of its own temperature, εσT⁴ with T in kelvin. It is the height of the round point on the curve, and it does not depend on the surroundings."
+        },
+        "absorbed": {
+          "label": "Absorbs",
+          "text": "Power that each square metre takes in from the walls around it. It is read on the same curve at the temperature of the surroundings, at the square point, because a surface absorbs exactly as well as it emits."
+        },
+        "net": {
+          "label": "Net loss",
+          "text": "Emitted minus absorbed: the heat the surface actually loses by radiation. It is the thick bar between the two heights. A negative value means the surface gains heat."
+        },
+        "peak": {
+          "label": "λ_max",
+          "text": "Wavelength at which a black body at the surface's temperature emits most strongly, b/T with b = 2.898 × 10⁻³ m·K. Visible light ends near 0.75 µm, so everything on this graph glows in the infrared only."
+        },
+        "surface": {
+          "label": "Surface and its emissivity ε",
+          "text": "The emissivity says what fraction of a black body's radiation the surface gives out. Painted, oxidised and living surfaces are close to 1 whatever colour they show to the eye; bare polished metals are close to 0. The solid curve is the chosen surface, the dashed one a black body."
+        },
+        "body": {
+          "label": "Temperature of the surface",
+          "text": "From −50 °C to 200 °C. Moves the round point along the curve."
+        },
+        "surroundings": {
+          "label": "Temperature of the surroundings",
+          "text": "Temperature of the walls that the surface faces, from −50 °C to 200 °C. Moves the square point and the dashed level of the absorbed power."
+        }
+      },
+      "formulas": {
+        "emitted": "The Stefan–Boltzmann law for a surface of emissivity ε: power emitted by each square metre, with σ = 5.670374419 × 10⁻⁸ W/(m²·K⁴) and T in kelvin.",
+        "net": "Net loss of each square metre in surroundings at T₀. Both temperatures must be in kelvin.",
+        "peak": "Wien's displacement law, b = 2.898 × 10⁻³ m·K."
+      },
+      "try": {
+        "1": "Start with white paint at 80 °C in surroundings at 20 °C. The surface emits 794 W/m², absorbs 377 W/m² and loses 417 W/m².",
+        "2": "Choose aluminium foil. The net loss falls to 13.9 W/m², a thirtieth, with the same two temperatures. Polished silver gives 9.3 W/m².",
+        "3": "White paint again, and set the surface to 20 °C, the same as the surroundings. It still emits 377 W/m², but it absorbs as much and the net loss is 0.0.",
+        "4": "Choose skin, 33 °C, and surroundings at 20 °C: 77.8 W/m² lost. Lower the surroundings to 5 °C and the loss doubles to 155 W/m², though the skin emits the same 488 W/m² as before."
+      },
+      "limits": "A grey surface, with one emissivity at all wavelengths, facing a large enclosure whose walls are all at one temperature; the air between plays no part. Real emissivities change with wavelength and temperature. The values are from the table in Wikipedia's article on emissivity: skin is listed as 0.97 to 0.999 and 0.98 is used here; paint, including white, 0.9; oxidised copper 0.87; aluminium foil 0.03; polished silver 0.02."
+    }
+  },
+  "coolingCorrection": {
+    "aria": "Graph of the water temperature in a calorimeter against time over ten minutes. The water stays at 20 degrees Celsius for a minute, rises quickly when the hot sample goes in, reaches a peak a little below the dashed line of a perfect cup, and then drifts down. A second dashed curve follows the late readings back to the moment the sample went in.",
+    "temperatureAxis": "Water temperature (°C)",
+    "timeAxis": "Time (s)",
+    "drop": "sample in",
+    "idealLine": "perfect cup",
+    "peakPoint": "peak",
+    "correctedPoint": "corrected",
+    "peak": "peak reading",
+    "corrected": "corrected",
+    "ideal": "perfect cup",
+    "cPeak": "c from the peak",
+    "cCorrected": "c, corrected",
+    "leak": "Heat leak",
+    "leakValue": "{percent} %/min",
+    "mixing": "Mixing time",
+    "guide": {
+      "items": {
+        "peak": {
+          "label": "Peak reading",
+          "text": "The highest temperature the thermometer in the water shows, marked by a ring on the curve. In a leaking cup it is below the value of the heat balance, because heat was escaping while the sample was still giving its heat to the water."
+        },
+        "corrected": {
+          "label": "Corrected",
+          "text": "The temperature the water would have had at the moment the sample went in, if the heat had passed at once. It is found by following the cooling of the two late readings, the large dots at 360 s and 600 s, back along the dashed curve."
+        },
+        "ideal": {
+          "label": "Perfect cup",
+          "text": "The final temperature that the heat balance gives when nothing leaks: 25.16 °C for 150 g of copper at 100 °C in 200 g of water at 20 °C. The dashed horizontal line marks it. In a real run it is unknown."
+        },
+        "cPeak": {
+          "label": "c from the peak",
+          "text": "The specific heat of the sample worked out from the peak reading with no correction. The true value is 0.385 J/(g·K)."
+        },
+        "cCorrected": {
+          "label": "c, corrected",
+          "text": "The specific heat worked out from the corrected temperature."
+        },
+        "leak": {
+          "label": "Heat leak",
+          "text": "The share of the water's excess over room temperature that escapes each minute, from 0 for a perfect cup to 5%. A foam cup with a lid is near the low end, an open metal can near the high end."
+        },
+        "mixing": {
+          "label": "Mixing time",
+          "text": "How quickly the sample and the water come to one temperature: the time in which their difference falls to about a third. Stirring shortens it; a thick sample lengthens it."
+        }
+      },
+      "formulas": {
+        "balance": "The heat balance of a perfect cup: what the sample s loses, the water w gains.",
+        "solved": "The balance solved for the specific heat of the sample. The corrected temperature takes the place of the final temperature.",
+        "cooling": "Newton's law of cooling for the water after mixing: it loses its excess over the room at a rate proportional to that excess. τ is the time constant of the cup."
+      },
+      "try": {
+        "1": "Start with a leak of 3% per minute and a mixing time of 25 s. The peak is 24.89 °C and gives 0.364 J/(g·K), 5% too low. The corrected value, 25.22 °C, gives 0.390, 1% too high.",
+        "2": "Set the leak to 0. The curve rises to the line of the perfect cup and stays there, and both results are 0.385 J/(g·K).",
+        "3": "Set the leak to 5% and the mixing time to 40 s. The peak falls to 24.61 °C and the uncorrected result to 0.341 J/(g·K), 11% too low.",
+        "4": "Keep the leak at 5% and shorten the mixing time to 5 s. The peak rises to 25.05 °C: stirring well does much of what the correction does."
+      },
+      "limits": "The readings are simulated, not measured. The sample is 150 g of copper from boiling water, the water 200 g at 20 °C, and the room is at 20 °C too. The cup itself takes up no heat. The leak follows Newton's law of cooling with one fixed rate, and the sample passes heat to the water at a rate proportional to their difference. The correction is taken back to the moment of the drop, which is slightly too far, since the water was not yet warm then; that is why the corrected value lies a little above the perfect cup. Careful work takes it back to a moment partway up the rise."
+    }
+  },
+  "supercoolingCurve": {
+    "aria": "Graph of the temperature of a glass of water in a freezer against time. The water cools below zero Celsius while still liquid, jumps back to zero when ice starts to form, stays there until it is all frozen and then cools as ice. A dashed curve shows the same water freezing on time, and a strip below shows how much of it is ice.",
+    "timeAxis": "time in the freezer (min)",
+    "iceStrip": "part that is ice",
+    "freezerTag": "freezer",
+    "legendThis": "this water",
+    "legendOnTime": "freezing on time",
+    "lowest": "lowest T",
+    "jump": "freezes at once",
+    "staysLiquid": "stays liquid",
+    "allIce": "all ice after",
+    "onTime": "on time",
+    "nucleationShort": "ice starts at",
+    "nucleation": "temperature at which the first ice forms",
+    "freezerShort": "freezer",
+    "freezer": "temperature inside the freezer",
+    "guide": {
+      "items": {
+        "lowest": {
+          "label": "Lowest temperature",
+          "text": "The coldest the water gets while it is still liquid, marked by the dot at the bottom of the dip. If the freezer is not cold enough to start the ice, it is the freezer's own temperature."
+        },
+        "jump": {
+          "label": "Freezes at once",
+          "text": "Share of the water that turns to ice in the moment the temperature jumps back to 0 °C: c·ΔT/L_f, about 1.25 % for each degree of supercooling. It is the step at the start of the strip under the graph."
+        },
+        "allIce": {
+          "label": "All ice after",
+          "text": "Time until the last of the water has frozen, where the solid curve leaves 0 °C. It is marked by a tick on the 0 °C line."
+        },
+        "onTime": {
+          "label": "On time",
+          "text": "The same for water that starts to freeze at 0 °C exactly, the dashed curve. It is a little earlier, because water waiting at 0 °C is warmer than supercooled water and so loses heat to the freezer faster."
+        },
+        "nucleation": {
+          "label": "Ice starts at",
+          "text": "The temperature at which the first crystal forms, from 0 °C (no supercooling) to −25 °C. In a real glass this is a matter of chance and of how clean the water and the glass are; here you choose it."
+        },
+        "freezer": {
+          "label": "Freezer",
+          "text": "Temperature of the air in the freezer, from −30 °C to −12 °C. The water cools towards it, faster the larger the difference."
+        }
+      },
+      "formulas": {
+        "cooling": "Newton's law of cooling for the liquid: the gap to the freezer's temperature T_f shrinks exponentially with the time constant τ, taken as 40 minutes.",
+        "fraction": "Fraction that freezes in the jump: its latent heat warms all of the water by the ΔT it was below 0 °C.",
+        "plateau": "Time the rest needs to freeze at 0 °C, where heat leaves at a rate set by the gap to the freezer."
+      },
+      "try": {
+        "1": "Start as it stands: ice starts at −8 °C in a freezer at −18 °C. The water dips to −8 °C after 53 minutes, 10.0 % freezes at once, and all of it is ice after 213 minutes, against 207 minutes on time.",
+        "2": "Set the start of the ice to 0 °C. The two curves fall on each other.",
+        "3": "Set it to −17 °C. The dip lasts until minute 146, then 21.3 % freezes at once, and the last water freezes after 285 minutes.",
+        "4": "Set it to −20 °C, below the freezer's −18 °C. The water never gets cold enough: it settles at −18 °C and stays liquid until something disturbs it.",
+        "5": "Ice at −8 °C again, and the freezer down to −30 °C: all ice after 129 minutes, against 127 on time."
+      },
+      "limits": "A model, not a measurement. The water is treated as being at one temperature throughout and as losing heat in proportion to its difference from the freezer, with a time constant of 40 minutes chosen for a glass of water; a real glass freezes from the walls inwards. The jump is drawn as instant, where real ice takes seconds to spread. Specific heats and the latent heat are the constant values 4186 and 2090 J/(kg·K) and 334 kJ/kg."
+    }
+  },
+  "waterDensity": {
+    "aria": "Graph of the density of water against temperature. From 0 degrees Celsius the density rises to a maximum of 999.97 kilograms per cubic metre at 3.98 degrees, marked by a dashed line, and falls from there on. The band below 3.98 degrees, where water shrinks as it warms, is tinted.",
+    "densityAxis": "Density (kg/m³)",
+    "temperatureAxis": "Temperature (°C)",
+    "shrinks": "shrinks",
+    "expands": "expands",
+    "density": "density",
+    "volume": "1 kg fills",
+    "maximum": "densest at",
+    "temperature": "Temperature",
+    "views": {
+      "near": "0 to 10 °C",
+      "wide": "0 to 40 °C"
+    },
+    "guide": {
+      "items": {
+        "density": {
+          "label": "Density",
+          "text": "Mass of one cubic metre of water at the chosen temperature, at atmospheric pressure. The filled dot on the curve marks it."
+        },
+        "volume": {
+          "label": "1 kg fills",
+          "text": "The volume of one kilogram of water, in cubic centimetres. It is smallest, 1000.03 cm³, at 3.98 °C."
+        },
+        "beta": {
+          "label": "β",
+          "text": "The coefficient of volume expansion of water at this temperature: the fractional change of volume per kelvin, in millionths. It is negative in the tinted band, where warming makes water shrink, zero at 3.98 °C and positive above."
+        },
+        "maximum": {
+          "label": "Densest at",
+          "text": "The temperature at which water is densest, 3.98 °C, where the density is 999.97 kg/m³. The dashed line marks it."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "From 0 °C to 40 °C. The words on the graph say what the water does when it is warmed on each side of the dashed line."
+        },
+        "range": {
+          "label": "Range of the graph",
+          "text": "The first ten degrees, stretched so that the maximum shows, or the whole range to 40 °C, where the maximum is too flat to see."
+        }
+      },
+      "formulas": {
+        "coefficient": "The coefficient of volume expansion: the fractional change of volume per kelvin. Because mass does not change, it is also minus the fractional change of density.",
+        "volume": "Change of volume for a small change of temperature. For water β itself changes quickly with temperature, so the formula holds only over a degree or two."
+      },
+      "try": {
+        "1": "Start at 1 °C. β is −50 millionths per kelvin: warming this water makes it shrink. Move to 4 °C and β is 0.",
+        "2": "Compare 0 °C and 8 °C. The density is nearly the same, 999.84 and 999.85 kg/m³: the curve is almost symmetrical about its top.",
+        "3": "Switch to 0 to 40 °C and set 20 °C. β is 207 millionths per kelvin, and a kilogram fills 1001.80 cm³. At 40 °C β has grown to 386.",
+        "4": "Stay on the wide range and look for the maximum. All the change below 10 °C is 0.3 kg/m³ out of 1000, three parts in ten thousand, yet it decides how a lake freezes."
+      },
+      "limits": "Pure, air-free water at atmospheric pressure, from the formula of Tanaka and others (2001), which is fitted to measurements between 0 °C and 40 °C. Sea water behaves differently: salt moves the density maximum to a lower temperature. Ice and supercooled water are not shown; ice at 0 °C has a density of about 917 kg/m³."
+    }
+  },
+  "phaseDensity": {
+    "aria": "A box showing how far apart the molecules of H2O are at the chosen temperature, beside a graph of density against temperature at one atmosphere. The graph has three branches, for ice, water and steam, with a small jump at zero Celsius and a jump of a factor of 1600 at one hundred.",
+    "phases": {
+      "ice": "ice",
+      "water": "water",
+      "steam": "steam"
+    },
+    "boxWidth": "box {nm} nm wide",
+    "densityAxis": "density (kg/m³, log scale)",
+    "phase": "phase",
+    "spacing": "between molecules",
+    "volume": "1 kg fills",
+    "temperature": "temperature",
+    "guide": {
+      "items": {
+        "phase": {
+          "label": "Phase",
+          "text": "The phase of H₂O that is stable at one atmosphere and the chosen temperature: ice below 0 °C, water up to 100 °C, steam above. Each has its own branch of the graph, marked by its name."
+        },
+        "density": {
+          "label": "Density ρ",
+          "text": "Mass of one cubic metre. Along a branch it changes smoothly and only a little; from one branch to the next it jumps. The vertical axis is logarithmic, so each gridline is ten times the one below."
+        },
+        "spacing": {
+          "label": "Distance between molecules",
+          "text": "The mean distance from a molecule to its neighbours, the cube root of the volume each one has to itself. The box shows a flat slice with this distance to scale: a regular pattern for ice, the same closeness without the pattern for water, and for steam about one molecule in the whole box."
+        },
+        "volume": {
+          "label": "Volume of one kilogram",
+          "text": "1000 divided by the density, in litres. A kilogram of ice fills 1.09 L, of water 1.00 L, of steam at 100 °C about 1670 L."
+        },
+        "temperature": {
+          "label": "Temperature T",
+          "text": "From −40 °C to 140 °C, at a pressure of one atmosphere throughout. Moves the dot along the graph."
+        }
+      },
+      "formulas": {
+        "spacing": "Mean distance between molecules of mass m in a material of density ρ. For H₂O, m = 2.99 × 10⁻²⁶ kg.",
+        "volume": "Volume of a mass m."
+      },
+      "try": {
+        "1": "Start at 20 °C: water, 998 kg/m³, molecules 0.31 nm apart. Slide down to 0 °C. The density hardly moves, to 1000 kg/m³.",
+        "2": "Go one step further, to −1 °C. The phase changes to ice and the density drops at once to 917 kg/m³: a kilogram now fills 1.091 L. The molecules are 0.32 nm apart and in a regular pattern.",
+        "3": "Slide up to 99 °C: still water, 959 kg/m³. One step more, to 100 °C, and it is steam at 0.598 kg/m³. The molecules are 3.69 nm apart, and the box that held more than a hundred of them holds about one.",
+        "4": "Between the jumps, slide slowly and watch the readouts. Nothing happens suddenly inside a phase. That is what makes it one phase."
+      },
+      "limits": "The molecules are drawn as dots, at rest, in a flat slice; real ones move all the time, and the true lattice of ice is an open three-dimensional one, not this flat pattern. Distances are to scale. Liquid densities are from the Wagner and Pruss equation for water in balance with its vapour, which differs from water at one atmosphere by less than 0.01 % here and reads 999.92 at 4 °C where the accepted value is 999.97. Ice is a straight line through 916.7 kg/m³ at 0 °C fitted to the Engineering ToolBox table. Steam is the measured density at the boiling point scaled as an ideal gas. On this model the boiling point is 99.97 °C, so the slider's 100 °C is already steam."
+    }
   }
 }

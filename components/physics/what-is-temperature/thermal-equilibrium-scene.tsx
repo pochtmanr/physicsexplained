@@ -1,342 +1,450 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
-  FONT_HUD,
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawArrow,
+  drawFocusRing,
+  drawLabel,
   hexToRgba,
-  drawSectionTitle,
+  mixHex,
+  syncCanvas,
+  useFigureLinkTarget,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
-  useSceneTick,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
+} from "@/components/physics/_shared";
 import {
-  equilibriumTemperature,
-  newtonCooling,
-} from "@/lib/physics/thermodynamics/thermometry";
+  contactFinalTemperature,
+  contactPairAt,
+  type ContactPair,
+} from "@/lib/physics/thermodynamics/temperature";
 
-/**
- * FIG.01b — Thermal equilibrium.
- *
- * Two equal blocks at temperatures you set are brought into contact. Heat flows
- * from hot to cold and both temperatures relax exponentially toward a single
- * shared value — the operational *definition* of temperature: the quantity that
- * equalises on contact. With insulation ON, the shared value is the average of
- * the two starting temperatures (energy is conserved between the blocks). With
- * insulation OFF, both blocks instead drift to room temperature — equilibrium
- * with the surroundings, not just with each other.
- */
+/** Scene seconds shown, and how many of them pass per real second. */
+const DURATION = 300;
+const RATE = 20;
+/** Block A: about a kilogram of copper. */
+const CAPACITY_A = 400;
+/** Contact between the blocks and, when not insulated, each block's leak to the room, W/K. */
+const CONTACT = 8;
+const LEAK = 1;
+const ROOM_C = 20;
+const T_AXIS_MAX = 100;
+const INLINE_MAX_HEIGHT = 420;
 
-const AMBIENT_C = 22;
-const COOL_RATE = 0.45; // 1/s
-const WINDOW_S = 14; // plotted time window
+const minus = (s: string) => s.replace("-", "−");
+const signed = (v: number, digits: number) => (v > 0 ? "+" : "") + minus(v.toFixed(digits));
 
-export function ThermalEquilibriumScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const tokens = useSceneTokens();
-  const [tA0, setTA0] = useState(85);
-  const [tB0, setTB0] = useState(10);
-  const [insulated, setInsulated] = useState(true);
-  const [running, setRunning] = useState(false);
-  const startRef = useRef(0);
-  const tickRef = useSceneTick(true);
-
-  const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.5,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 300,
-  });
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
-    if (!ctx) return;
-
-    let raf = 0;
-    const loop = () => {
-      const now = tickRef.current / 1000;
-      const elapsed = running ? Math.max(0, now - startRef.current) : 0;
-      draw(ctx, tokens, { tA0, tB0, insulated, elapsed, running }, width, height);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [tA0, tB0, insulated, running, tokens, tickRef, width, height]);
-
-  const startContact = () => {
-    startRef.current = tickRef.current / 1000;
-    setRunning(true);
-  };
-
+/** The insulation switch, wired to its guide entry like a slider. */
+function InsulationToggle({
+  insulated,
+  onChange,
+  labels,
+}: {
+  insulated: boolean;
+  onChange: (v: boolean) => void;
+  labels: { on: string; off: string };
+}) {
+  const { props } = useFigureLinkTarget("insulation", "scene");
   return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="Two blocks at temperatures you choose are brought into contact and relax exponentially toward a shared equilibrium temperature. An insulation toggle switches between equilibrium with each other (the average) and equilibrium with the room."
-      />
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="flex items-center gap-2">
-          <span className="w-28 shrink-0" style={{ color: "var(--color-red)" }}>
-            block A: {tA0.toFixed(0)} °C
-          </span>
-          <input
-            type="range"
-            min={-10}
-            max={100}
-            step={1}
-            value={tA0}
-            onChange={(e) => setTA0(parseFloat(e.target.value))}
-            style={{ accentColor: "var(--color-red)" }}
-          />
-        </span>
-        <span className="flex items-center gap-2">
-          <span className="w-28 shrink-0" style={{ color: "var(--color-blue)" }}>
-            block B: {tB0.toFixed(0)} °C
-          </span>
-          <input
-            type="range"
-            min={-10}
-            max={100}
-            step={1}
-            value={tB0}
-            onChange={(e) => setTB0(parseFloat(e.target.value))}
-            style={{ accentColor: "var(--color-blue)" }}
-          />
-        </span>
-      </div>
-      <div className="mt-2 flex flex-wrap gap-2 font-mono text-xs">
-        <button
-          type="button"
-          onClick={() => setInsulated((v) => !v)}
-          className="cursor-pointer rounded-sm border px-2 py-0.5"
-          style={
-            insulated
-              ? { borderColor: "var(--color-cyan)", color: "var(--color-cyan)" }
-              : { borderColor: "var(--color-fg-4)", color: "var(--color-fg-3)" }
-          }
-        >
-          insulation: {insulated ? "ON" : "OFF"}
-        </button>
-        <button
-          type="button"
-          onClick={running ? () => setRunning(false) : startContact}
-          className="cursor-pointer rounded-sm border px-2 py-0.5"
-          style={{ borderColor: "var(--color-amber)", color: "var(--color-amber)" }}
-        >
-          {running ? "reset" : "bring into contact"}
-        </button>
-      </div>
+    <div className="figure-link flex flex-wrap items-center gap-2" {...props}>
+      <Button active={insulated} onClick={() => onChange(true)}>
+        {labels.on}
+      </Button>
+      <Button active={!insulated} onClick={() => onChange(false)}>
+        {labels.off}
+      </Button>
     </div>
   );
 }
 
-interface DrawState {
-  tA0: number;
-  tB0: number;
-  insulated: boolean;
-  elapsed: number;
-  running: boolean;
-}
+/**
+ * FIG.01d — two blocks in contact. The same heat current G (T_A − T_B) leaves
+ * one block and enters the other; without insulation each block also leaks to
+ * the room. Both cases are the exact solution of the coupled equations
+ * (`contactPairAt`), so the curves do not depend on the frame rate. Time runs
+ * twenty times faster than real.
+ */
+export function ThermalEquilibriumScene() {
+  const t = useTranslations("scenes.thermalEquilibrium");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.7,
+    maxHeight: INLINE_MAX_HEIGHT,
+    minHeight: 340,
+    initialWidth: 600,
+    fullView: "fill",
+  });
+  const [startA, setStartA] = useState(80);
+  const [startB, setStartB] = useState(20);
+  const [capacityB, setCapacityB] = useState(400);
+  const [insulated, setInsulated] = useState(true);
 
-function temps(s: DrawState): { tA: number; tB: number; tEq: number } {
-  const tEqMutual = equilibriumTemperature([
-    { heatCapacity: 1, temperature: s.tA0 },
-    { heatCapacity: 1, temperature: s.tB0 },
-  ]);
-  if (!s.running) return { tA: s.tA0, tB: s.tB0, tEq: tEqMutual };
-  if (s.insulated) {
-    return {
-      tA: newtonCooling(s.tA0, tEqMutual, COOL_RATE, s.elapsed),
-      tB: newtonCooling(s.tB0, tEqMutual, COOL_RATE, s.elapsed),
-      tEq: tEqMutual,
-    };
-  }
-  return {
-    tA: newtonCooling(s.tA0, AMBIENT_C, COOL_RATE, s.elapsed),
-    tB: newtonCooling(s.tB0, AMBIENT_C, COOL_RATE, s.elapsed),
-    tEq: AMBIENT_C,
+  const pair: ContactPair = {
+    capacityA: CAPACITY_A,
+    capacityB,
+    startA,
+    startB,
+    contact: CONTACT,
+    leak: insulated ? 0 : LEAK,
+    room: ROOM_C,
   };
-}
+  const finalC = contactFinalTemperature(pair);
 
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  s: DrawState,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
+  // Layout: the blocks in a band on top, the graph below.
+  const u = (n: number) => n * tokens.scale;
+  // The widest pair of blocks (A, and B at four times A's capacity) must fit the width.
+  const objectScale = Math.min(2.6, width / 290, Math.max(tokens.scale, height / INLINE_MAX_HEIGHT));
+  const o = (n: number) => n * objectScale;
+  const mid = width / 2;
+  const blockTop = u(30);
+  const blockH = o(46);
+  const blockWA = o(64);
+  const blockWB = o(64) * Math.sqrt(capacityB / CAPACITY_A);
+  const blockMidY = blockTop + blockH / 2;
+  const bandBottom = blockTop + blockH + o(5) + u(24);
+  const gx = u(44);
+  const gy = bandBottom + u(16);
+  const gw = width - gx - u(18);
+  const gh = height - gy - u(34);
+  const xOfT = (s: number) => gx + (s / DURATION) * gw;
+  const yOfC = (c: number) => gy + gh - (c / T_AXIS_MAX) * gh;
 
-  const PAD = 16;
-  const leftW = Math.min(W * 0.4, 280);
-  const { tA, tB, tEq } = temps(s);
+  const hover = useSceneHover(canvasRef, (x, y) => {
+    if (y >= blockTop - u(4) && y <= blockTop + blockH + u(4)) {
+      if (Math.abs(x - mid) < u(12)) return "flow";
+      if (x >= mid - blockWA && x < mid) return "tempA";
+      if (x > mid && x <= mid + blockWB) return "tempB";
+      return null;
+    }
+    if (x < gx || x > gx + gw || y < gy - u(6) || y > gy + gh + u(6)) return null;
+    const s = contactPairAt(pair, ((x - gx) / gw) * DURATION);
+    const dA = Math.abs(y - yOfC(s.tA));
+    const dB = Math.abs(y - yOfC(s.tB));
+    if (Math.min(dA, dB) < u(10)) return dA <= dB ? "tempA" : "tempB";
+    if (Math.abs(y - yOfC(insulated ? finalC : ROOM_C)) < u(8)) return "final";
+    return null;
+  });
+  const key = hover.activeKey;
 
-  // ── LEFT: the two blocks ─────────────────────────────────────────────────
-  drawSectionTitle(ctx, PAD, 14, "BLOCKS", tokens.textMute);
-  const blockSize = Math.min(78, leftW * 0.32);
-  const midY = H * 0.5;
-  const gap = s.running ? 2 : 40;
-  const ax = PAD + leftW * 0.5 - blockSize - gap / 2;
-  const bx = PAD + leftW * 0.5 + gap / 2;
-  const by = midY - blockSize / 2;
+  const playback = useScenePlayback({
+    elementRef: containerRef,
+    duration: DURATION,
+    rate: RATE,
+    draw: (time) => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const ctx = syncCanvas(canvas, width, height);
+      if (!ctx) return;
+      const bounds = { width, height };
+      const now = contactPairAt(pair, time);
+      const colorA = tokens.red;
+      const colorB = tokens.blue;
+      const fill = (c: number) => mixHex(tokens.blue, tokens.red, Math.min(1, Math.max(0, c / T_AXIS_MAX)), 0.5);
 
-  drawBlock(ctx, tokens, ax, by, blockSize, tA, "A");
-  drawBlock(ctx, tokens, bx, by, blockSize, tB, "B");
+      // ── Blocks ──
+      ctx.fillStyle = fill(now.tA);
+      ctx.fillRect(mid - blockWA, blockTop, blockWA, blockH);
+      ctx.fillStyle = fill(now.tB);
+      ctx.fillRect(mid, blockTop, blockWB, blockH);
+      // A block is marked for its temperature and for anything else that is its own.
+      const focusA = key === "tempA" || key === "startA" || key === "energyA";
+      const focusB = key === "tempB" || key === "startB" || key === "energyB" || key === "capacityB";
+      ctx.lineWidth = u(focusA ? 2.5 : 1.5);
+      ctx.strokeStyle = focusA ? tokens.textBright : colorA;
+      ctx.strokeRect(mid - blockWA, blockTop, blockWA, blockH);
+      ctx.lineWidth = u(focusB ? 2.5 : 1.5);
+      ctx.strokeStyle = focusB ? tokens.textBright : colorB;
+      ctx.strokeRect(mid, blockTop, blockWB, blockH);
 
-  // heat-flow arrow when in contact and a gap in temperature remains
-  if (s.running && Math.abs(tA - tB) > 0.5) {
-    const fromHot = tA > tB;
-    const y = midY - blockSize / 2 - 14;
-    const x0 = fromHot ? ax + blockSize * 0.5 : bx + blockSize * 0.5;
-    const x1 = fromHot ? bx + blockSize * 0.5 : ax + blockSize * 0.5;
-    ctx.strokeStyle = hexToRgba(tokens.amber, 0.9);
-    ctx.fillStyle = hexToRgba(tokens.amber, 0.9);
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(x0, y);
-    ctx.lineTo(x1, y);
-    ctx.stroke();
-    const dir = Math.sign(x1 - x0);
-    ctx.beginPath();
-    ctx.moveTo(x1, y);
-    ctx.lineTo(x1 - dir * 7, y - 4);
-    ctx.lineTo(x1 - dir * 7, y + 4);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle = tokens.textMute;
-    ctx.font = FONT_HUD_SMALL;
-    ctx.textAlign = "center";
-    ctx.fillText("heat", (x0 + x1) / 2, y - 10);
-  }
+      // Insulation: a jacket round the pair. Without it, heat leaks to the room.
+      const insFocus = key === "insulation";
+      if (insulated) {
+        ctx.strokeStyle = insFocus ? tokens.cyan : tokens.textDim;
+        ctx.lineWidth = u(3);
+        ctx.strokeRect(mid - blockWA - o(5), blockTop - o(5), blockWA + blockWB + o(10), blockH + o(10));
+      } else {
+        const leakArrow = (x: number, c: number) => {
+          const len = Math.min(u(16), (u(16) * Math.abs(c - ROOM_C)) / 40);
+          if (len < u(4)) return;
+          const y0 = blockTop - u(3);
+          const out = c > ROOM_C;
+          drawArrow(ctx, x, out ? y0 : y0 - len - u(4), x, out ? y0 - len - u(4) : y0, insFocus ? tokens.cyan : tokens.textDim, u(1.5), u(6));
+        };
+        leakArrow(mid - blockWA * 0.75, now.tA);
+        leakArrow(mid + blockWB * 0.75, now.tB);
+      }
+      drawLabel(ctx, insulated ? t("insulatedLabel") : t("roomLabel", { temp: ROOM_C }), u(10), blockMidY, {
+        bounds,
+        color: insFocus ? tokens.cyan : tokens.textDim,
+        font: tokens.fontHudSmall,
+        direction: "inherit",
+      });
 
-  // ── RIGHT: temperature vs time plot ──────────────────────────────────────
-  const gx0 = PAD + leftW + 20;
-  const gy0 = 32;
-  const gx1 = W - PAD;
-  const gy1 = H - PAD - 8;
-  drawSectionTitle(ctx, gx0, 14, "TEMPERATURE  vs  TIME", tokens.textMute);
+      // Heat current across the contact, from the hotter block to the colder.
+      const flowFocus = key === "flow";
+      if (Math.abs(now.flowAB) > 0.5) {
+        const dir = now.flowAB > 0 ? 1 : -1;
+        const half = o(14);
+        const thick = u(1.5) + u(3.5) * Math.min(1, Math.abs(now.flowAB) / 400);
+        drawArrow(ctx, mid - dir * half, blockMidY, mid + dir * half, blockMidY, flowFocus ? tokens.cyan : tokens.textBright, thick, u(7) + thick);
+      }
+      if (flowFocus) drawFocusRing(ctx, mid, blockMidY, o(20), tokens.cyan, tokens.scale);
 
-  const allT = [s.tA0, s.tB0, tEq, AMBIENT_C];
-  const tHi = Math.max(...allT) + 8;
-  const tLo = Math.min(...allT) - 8;
-  const xOf = (t: number) => gx0 + (t / WINDOW_S) * (gx1 - gx0);
-  const yOf = (temp: number) =>
-    gy1 - ((temp - tLo) / (tHi - tLo)) * (gy1 - gy0);
+      // Names and temperatures under the blocks, on either side of the contact.
+      const labelY = blockTop + blockH + o(5) + u(12);
+      drawLabel(ctx, `A  ${minus(now.tA.toFixed(1))} °C`, mid - u(8), labelY, {
+        bounds,
+        color: colorA,
+        align: "right",
+        font: tokens.fontHudLarge,
+      });
+      drawLabel(ctx, `B  ${minus(now.tB.toFixed(1))} °C`, mid + u(8), labelY, {
+        bounds,
+        color: colorB,
+        font: tokens.fontHudLarge,
+      });
 
-  // axes
-  ctx.strokeStyle = tokens.axes;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(gx0, gy0);
-  ctx.lineTo(gx0, gy1);
-  ctx.lineTo(gx1, gy1);
-  ctx.stroke();
+      // ── Graph ──
+      ctx.strokeStyle = tokens.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (const c of [25, 50, 75, 100]) {
+        ctx.moveTo(gx, yOfC(c));
+        ctx.lineTo(gx + gw, yOfC(c));
+      }
+      for (let s = 60; s <= DURATION; s += 60) {
+        ctx.moveTo(xOfT(s), gy);
+        ctx.lineTo(xOfT(s), gy + gh);
+      }
+      ctx.stroke();
+      ctx.strokeStyle = tokens.gridHeavy;
+      ctx.beginPath();
+      ctx.moveTo(gx, gy);
+      ctx.lineTo(gx, gy + gh);
+      ctx.lineTo(gx + gw, gy + gh);
+      ctx.stroke();
 
-  // equilibrium / target line
-  ctx.strokeStyle = hexToRgba(tokens.mint, 0.8);
-  ctx.setLineDash([5, 4]);
-  ctx.beginPath();
-  ctx.moveTo(gx0, yOf(tEq));
-  ctx.lineTo(gx1, yOf(tEq));
-  ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle = tokens.mint;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "right";
-  ctx.fillText(
-    `${s.insulated ? "T_eq" : "room"} ${tEq.toFixed(1)}°C`,
-    gx1 - 2,
-    yOf(tEq) - 4,
+      // Where it ends: the common temperature, and the room when heat leaks.
+      const finalFocus = key === "final";
+      const level = (c: number, color: string, strong: boolean) => {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = strong ? u(1.5) : 1;
+        ctx.setLineDash([u(3), u(4)]);
+        ctx.beginPath();
+        ctx.moveTo(gx, yOfC(c));
+        ctx.lineTo(gx + gw, yOfC(c));
+        ctx.stroke();
+        ctx.setLineDash([]);
+      };
+      level(finalC, insulated ? (finalFocus ? tokens.cyan : tokens.mint) : tokens.axes, insulated && finalFocus);
+      if (!insulated) level(ROOM_C, finalFocus ? tokens.cyan : tokens.mint, finalFocus);
+
+      // The two curves: faint for the whole run, bright up to now.
+      const curve = (pick: (s: { tA: number; tB: number }) => number, color: string, dash: number[], upTo: number, alpha: number, lw: number) => {
+        ctx.strokeStyle = hexToRgba(color, alpha);
+        ctx.lineWidth = lw;
+        ctx.setLineDash(dash);
+        ctx.beginPath();
+        const steps = Math.max(2, Math.ceil((upTo / DURATION) * 150));
+        for (let i = 0; i <= steps; i++) {
+          const s = (upTo * i) / steps;
+          const y = yOfC(pick(contactPairAt(pair, s)));
+          if (i === 0) ctx.moveTo(xOfT(s), y);
+          else ctx.lineTo(xOfT(s), y);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      };
+      const dashB = [u(7), u(4)];
+      const dimA = key === "tempB" ? 0.35 : 1;
+      const dimB = key === "tempA" ? 0.35 : 1;
+      curve((s) => s.tA, colorA, [], DURATION, 0.3 * dimA, u(1.5));
+      curve((s) => s.tB, colorB, dashB, DURATION, 0.3 * dimB, u(1.5));
+      if (time > 0) {
+        curve((s) => s.tA, colorA, [], time, dimA, u(key === "tempA" ? 3 : 2));
+        curve((s) => s.tB, colorB, dashB, time, dimB, u(key === "tempB" ? 3 : 2));
+      }
+      for (const [c, color] of [
+        [now.tA, colorA],
+        [now.tB, colorB],
+      ] as const) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(xOfT(time), yOfC(c), u(4), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Labels after the curves.
+      for (const c of [0, 25, 50, 75, 100]) {
+        drawLabel(ctx, String(c), gx - u(6), yOfC(c), { bounds, color: tokens.textLabel, align: "right", font: tokens.fontHudSmall });
+      }
+      for (let s = 0; s <= DURATION; s += 60) {
+        drawLabel(ctx, String(s), xOfT(s), gy + gh + u(12), { bounds, color: tokens.textLabel, align: "center", font: tokens.fontHudSmall });
+      }
+      drawLabel(ctx, "°C", gx - u(6), gy - u(15), { bounds, color: tokens.textLabel, align: "right", font: tokens.fontHudSmall });
+      drawLabel(ctx, "t (s)", gx + gw, gy + gh + u(27), { bounds, color: tokens.textLabel, align: "right", font: tokens.fontHudSmall });
+
+      // Curve names at the start: the hotter one above its curve, the colder below.
+      const aAbove = startA >= startB;
+      drawLabel(ctx, "A", gx + u(8), yOfC(startA) + (aAbove ? -u(11) : u(11)), {
+        bounds,
+        color: colorA,
+        font: tokens.fontLabel,
+        plate: tokens.bg,
+        scale: tokens.scale,
+      });
+      drawLabel(ctx, "B", gx + u(8), yOfC(startB) + (aAbove ? u(11) : -u(11)), {
+        bounds,
+        color: colorB,
+        font: tokens.fontLabel,
+        plate: tokens.bg,
+        scale: tokens.scale,
+      });
+      // Level names at the far end. The upper level's name goes above its line and the
+      // lower one's below, unless that would put it on the time axis.
+      const finalAbove = insulated || finalC >= ROOM_C;
+      const finalLabelAbove = finalAbove || finalC < 10;
+      drawLabel(ctx, "T_f", gx + gw - u(4), yOfC(finalC) + (finalLabelAbove ? -u(10) : u(10)), {
+        bounds,
+        color: insulated ? tokens.mint : tokens.textLabel,
+        align: "right",
+        font: tokens.fontHudSmall,
+        plate: tokens.bg,
+        scale: tokens.scale,
+      });
+      if (!insulated) {
+        drawLabel(ctx, t("room"), gx + gw - u(4), yOfC(ROOM_C) + (finalAbove ? u(10) : -u(10)), {
+          bounds,
+          color: tokens.mint,
+          align: "right",
+          font: tokens.fontHudSmall,
+          plate: tokens.bg,
+          scale: tokens.scale,
+          direction: "inherit",
+        });
+      }
+
+      // Measurement guidelines while the pointer is on the plot.
+      const p = hover.pointer;
+      if (p && p.x >= gx && p.x <= gx + gw && p.y >= gy && p.y <= gy + gh) {
+        const sec = ((p.x - gx) / gw) * DURATION;
+        const at = contactPairAt(pair, sec);
+        const useA = Math.abs(p.y - yOfC(at.tA)) <= Math.abs(p.y - yOfC(at.tB));
+        const val = useA ? at.tA : at.tB;
+        const color = useA ? colorA : colorB;
+        const px = xOfT(sec);
+        const py = yOfC(val);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([u(4), u(3)]);
+        ctx.beginPath();
+        ctx.moveTo(gx, py);
+        ctx.lineTo(px, py);
+        ctx.lineTo(px, gy + gh);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = tokens.bg1;
+        ctx.beginPath();
+        ctx.arc(px, py, u(5), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = u(2);
+        ctx.stroke();
+        drawLabel(ctx, `${minus(val.toFixed(1))} °C`, gx + u(4), py - u(10), {
+          bounds,
+          color,
+          font: tokens.fontHudSmall,
+          plate: tokens.bg1,
+          scale: tokens.scale,
+        });
+        drawLabel(ctx, `${sec.toFixed(0)} s`, px, gy + gh - u(10), {
+          bounds,
+          color: tokens.textBright,
+          align: "center",
+          font: tokens.fontHudSmall,
+          plate: tokens.bg1,
+          scale: tokens.scale,
+        });
+      }
+    },
+  });
+
+  const shown = contactPairAt(pair, Math.min(playback.time, DURATION));
+  return (
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} scrub scrubKey="scrub" note={t("speed", { rate: RATE })} noteKey="speed" />
+          <SceneReadout
+            items={[
+              { label: <>T<sub>A</sub></>, value: `${minus(shown.tA.toFixed(1))} °C`, color: "var(--color-red)", guideKey: "tempA" },
+              { label: <>T<sub>B</sub></>, value: `${minus(shown.tB.toFixed(1))} °C`, color: "var(--color-blue)", guideKey: "tempB" },
+              { label: t("flow"), value: `${signed(shown.flowAB, 0)} W`, guideKey: "flow" },
+              {
+                label: insulated ? <>T<sub>f</sub></> : t("room"),
+                value: `${minus((insulated ? finalC : ROOM_C).toFixed(1))} °C`,
+                color: "var(--color-mint)",
+                guideKey: "final",
+              },
+              { label: <>ΔU<sub>A</sub></>, value: `${signed(shown.energyA / 1000, 2)} kJ`, guideKey: "energyA" },
+              { label: <>ΔU<sub>B</sub></>, value: `${signed(shown.energyB / 1000, 2)} kJ`, guideKey: "energyB" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("startA")}
+            guideKey="startA"
+            value={startA}
+            min={0}
+            max={100}
+            step={1}
+            onChange={setStartA}
+            display={`${startA} °C`}
+          />
+          <SceneSlider
+            label={t("startB")}
+            guideKey="startB"
+            value={startB}
+            min={0}
+            max={100}
+            step={1}
+            onChange={setStartB}
+            display={`${startB} °C`}
+          />
+          <SceneSlider
+            label={t("capacityB")}
+            guideKey="capacityB"
+            value={capacityB}
+            min={100}
+            max={1600}
+            step={50}
+            onChange={setCapacityB}
+            display={`${capacityB} J/K`}
+          />
+          <InsulationToggle insulated={insulated} onChange={setInsulated} labels={{ on: t("insulationOn"), off: t("insulationOff") }} />
+        </SceneControlGroup>
+      </div>
+    </div>
   );
-
-  // curves over the whole window
-  const targetA = s.insulated ? tEq : AMBIENT_C;
-  const targetB = s.insulated ? tEq : AMBIENT_C;
-  plotCurve(ctx, xOf, yOf, s.tA0, targetA, tokens.red);
-  plotCurve(ctx, xOf, yOf, s.tB0, targetB, tokens.blue);
-
-  // moving cursor
-  if (s.running) {
-    const cx = xOf(Math.min(s.elapsed, WINDOW_S));
-    ctx.strokeStyle = hexToRgba(tokens.textFaint, 0.6);
-    ctx.beginPath();
-    ctx.moveTo(cx, gy0);
-    ctx.lineTo(cx, gy1);
-    ctx.stroke();
-    dot(ctx, cx, yOf(tA), tokens.red);
-    dot(ctx, cx, yOf(tB), tokens.blue);
-  }
-
-  ctx.textAlign = "left";
-  ctx.textBaseline = "alphabetic";
-}
-
-function plotCurve(
-  ctx: CanvasRenderingContext2D,
-  xOf: (t: number) => number,
-  yOf: (T: number) => number,
-  t0: number,
-  target: number,
-  color: string,
-) {
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  for (let i = 0; i <= 120; i++) {
-    const tt = (i / 120) * WINDOW_S;
-    const temp = newtonCooling(t0, target, COOL_RATE, tt);
-    const x = xOf(tt);
-    const y = yOf(temp);
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.stroke();
-}
-
-function dot(ctx: CanvasRenderingContext2D, x: number, y: number, color: string) {
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.arc(x, y, 3.5, 0, Math.PI * 2);
-  ctx.fill();
-}
-
-function drawBlock(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  x: number,
-  y: number,
-  size: number,
-  temp: number,
-  label: string,
-) {
-  // color from temperature: blue (cold) → grey → red (hot), clamped −10..100
-  const frac = Math.max(0, Math.min(1, (temp + 10) / 110));
-  const cold: [number, number, number] = [125, 211, 252]; // blue
-  const hot: [number, number, number] = [248, 113, 113]; // red
-  const r = Math.round(cold[0] + (hot[0] - cold[0]) * frac);
-  const g = Math.round(cold[1] + (hot[1] - cold[1]) * frac);
-  const b = Math.round(cold[2] + (hot[2] - cold[2]) * frac);
-  ctx.fillStyle = `rgba(${r},${g},${b},0.85)`;
-  ctx.fillRect(x, y, size, size);
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.lineWidth = 1;
-  ctx.strokeRect(x, y, size, size);
-
-  ctx.fillStyle = tokens.bg;
-  ctx.font = "bold 13px ui-monospace, monospace";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(label, x + size / 2, y + size / 2 - 8);
-  ctx.font = FONT_HUD;
-  ctx.fillText(`${temp.toFixed(1)}°C`, x + size / 2, y + size / 2 + 12);
-  ctx.textBaseline = "alphabetic";
 }

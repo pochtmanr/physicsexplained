@@ -1,0 +1,14 @@
+{
+  "name": "Heat and Temperature Change, per Mole",
+  "whatItSolves": "Gives the heat that changes the temperature of n moles by ΔT, from the molar heat capacity C. For a gas, C is the value at constant volume when the gas is held in a fixed volume, and the larger value at constant pressure when it is free to expand.",
+  "whenToUse": "Heating or cooling a gas whose amount is known in moles, at fixed volume or at fixed pressure. Heating a solid whose molar heat capacity is known, for example from the Dulong–Petit law.",
+  "whenNotTo": "When the gas is heated along a path that keeps neither its volume nor its pressure fixed: then find the change of internal energy and the work separately. During a change of state, where ΔT is zero. Over a range in which C changes much.",
+  "commonMistakes": "Using the constant-volume value for a gas that expands at constant pressure, or the other way round. Using a specific heat per kilogram with an amount in moles. Taking the heat at constant pressure for the change of internal energy: part of it is work.",
+  "validity": "Holds while C is constant over the temperature range and the substance does not change state. For a gas it must be stated whether the volume or the pressure is fixed.",
+  "symbols": {
+    "Q": "Heat taken in. Negative when heat is given out.",
+    "n": "Amount of substance, in moles.",
+    "C": "Molar heat capacity for the way the heating is done: at constant volume or at constant pressure.",
+    "DT": "Change in temperature, final minus initial. The same number in kelvin and in degrees Celsius."
+  }
+}

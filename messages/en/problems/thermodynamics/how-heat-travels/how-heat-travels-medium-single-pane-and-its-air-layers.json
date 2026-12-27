@@ -1,0 +1,62 @@
+{
+  "statement": "A window of area 1.5 m² is a single pane of glass 4 mm thick, with k = 0.96 W/(m·K). The room air is at 20 °C and the outside air at −5 °C. The still air on the inner face has a resistance of 0.13 m²·K/W and that on the outer face 0.04 m²·K/W (both for one square metre). Find the resistance of the glass for one square metre, the total resistance, the power lost through the window, and the temperature of the inner face of the glass.",
+  "steps": {
+    "approach": {
+      "prompt": "How do the glass and the two air layers combine?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Only the glass counts: P = kAΔT/d with ΔT = 25 K.",
+          "why": "That puts the whole 25 K across the glass and gives 9000 W. The faces of the glass are not at the air temperatures; most of the drop is in the air layers."
+        },
+        {
+          "id": "b",
+          "text": "In parallel, like three separate paths: add the reciprocals of the resistances.",
+          "why": "The same heat must cross all three layers one after another. That is a series arrangement; parallel would mean three side-by-side routes."
+        },
+        {
+          "id": "c",
+          "text": "The largest resistance sets the flow and the others can be dropped.",
+          "why": "The inner air layer does dominate, but the outer layer is nearly a quarter of the total. Dropping it overestimates the loss by about 30 %."
+        },
+        {
+          "id": "d",
+          "text": "In series: the same flux crosses each layer, so the resistances add."
+        }
+      ]
+    },
+    "R_glass": {
+      "prompt": "Find the resistance of the glass for one square metre, d/k, in m²·K/W.",
+      "hint": "Convert 4 mm to metres first.",
+      "commonMistakes": [
+        "left the thickness in millimetres",
+        "computed k/d, which is the conductance"
+      ]
+    },
+    "R_total": {
+      "prompt": "Find the total resistance for one square metre, in m²·K/W.",
+      "hint": "Add the inner air layer, the glass and the outer air layer.",
+      "commonMistakes": [
+        "left out one of the two air layers"
+      ]
+    },
+    "P": {
+      "prompt": "Find the power lost through the whole window, in watts.",
+      "hint": "The flux is ΔT/R_total, with ΔT = 20 − (−5) = 25 K. Multiply by the area.",
+      "commonMistakes": [
+        "took ΔT as 15 K by subtracting 5 instead of −5",
+        "forgot to multiply the flux by 1.5 m²"
+      ]
+    },
+    "T_surface": {
+      "prompt": "Find the temperature of the inner face of the glass, in °C.",
+      "hint": "The drop across the inner air layer is the flux times 0.13 m²·K/W. Subtract it from the room temperature.",
+      "commonMistakes": [
+        "used the power for 1.5 m² with a resistance given for 1 m²",
+        "subtracted the drop from the outside temperature"
+      ]
+    }
+  },
+  "finalAnswerProse": "The glass contributes 0.0042 of a total 0.174 m²·K/W; the window loses about 215 W and its inner face is at about 1.3 °C.",
+  "walkthrough": "For one square metre the glass has R = d/k = 0.004 m / 0.96 W/(m·K) = 0.00417 m²·K/W. The total is 0.13 + 0.00417 + 0.04 = 0.1742 m²·K/W. The glass is 2.4 % of it.\n\nThe same flux crosses every layer: q = ΔT/R_total = 25 K / 0.1742 = 143.5 W/m². Over 1.5 m² that is P = 215 W.\n\nEach layer's temperature drop is q times its own resistance. Across the inner air layer it is 143.5 × 0.13 = 18.7 K, so the inner face of the glass is at 20 − 18.7 = 1.3 °C. The glass itself drops only 0.6 K, and the outer air layer the remaining 5.7 K.\n\nAn inner face at 1.3 °C is far below the dew point of ordinary room air, which is why single panes run with water in winter. Double glazing works by adding a layer of trapped gas, not by adding glass."
+}

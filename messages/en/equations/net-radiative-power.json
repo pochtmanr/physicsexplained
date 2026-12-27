@@ -1,0 +1,16 @@
+{
+  "name": "Net Radiated Power",
+  "whatItSolves": "Gives the net power a surface at temperature T loses by thermal radiation to surroundings at temperature T₀: what it emits, εσAT⁴, less what it absorbs from them, εσAT₀⁴. It needs no material between the surface and its surroundings.",
+  "whenToUse": "Heat lost by a cup, a radiator, a person or a spacecraft to its surroundings; the equilibrium temperature of a planet or a satellite; the effect of a polished or a painted surface. If T is below T₀ the result is negative: the surface gains heat.",
+  "whenNotTo": "With temperatures in degrees Celsius. Between two surfaces that only partly face each other, or that are both poor emitters, where geometry and both emissivities enter. When the surroundings are not at one temperature, such as a clear night sky above warm ground.",
+  "commonMistakes": "Subtracting the temperatures before taking the fourth power. Using Celsius. Forgetting the absorbed part and using εσAT⁴ alone. Judging emissivity by visible colour: white paint and snow are nearly black in the infrared, while polished metal emits only a few percent.",
+  "validity": "Holds for a small grey surface, one whose emissivity is the same at all wavelengths, inside large surroundings at a uniform temperature. The T⁴ law itself follows from Planck's radiation law.",
+  "symbols": {
+    "P": "Net power leaving the surface as radiation.",
+    "epsilon": "Emissivity of the surface, from 0 to 1; 1 for a black body.",
+    "sigma": "Stefan–Boltzmann constant.",
+    "A": "Area of the radiating surface.",
+    "T": "Absolute temperature of the surface.",
+    "T0": "Absolute temperature of the surroundings."
+  }
+}

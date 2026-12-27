@@ -11,7 +11,7 @@
     "T_s": "Temperature of the solid before it goes in. Kelvin or degrees Celsius, the same scale for all three temperatures.",
     "T_eq": "Final temperature that the solid and the water share.",
     "m_w": "Mass of the water.",
-    "c_w": "Specific heat of water, about 4186 J/(kg·K).",
+    "c_w": "Specific heat of water, 4186 J/(kg·K).",
     "T_w": "Temperature of the water before the solid goes in."
   }
 }

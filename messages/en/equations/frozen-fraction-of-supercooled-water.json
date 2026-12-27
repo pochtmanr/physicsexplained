@@ -1,0 +1,14 @@
+{
+  "name": "Fraction of Supercooled Water That Freezes",
+  "whatItSolves": "Gives the fraction of a supercooled liquid that turns solid when freezing is started and no heat can leave. The latent heat released by the part that freezes warms the whole mass up to the melting point, where freezing stops. For water about 1.25 % freezes for each kelvin of supercooling.",
+  "whenToUse": "Supercooled water that is seeded, knocked or shaken: a bottle from the freezer that turns to slush, freezing rain striking a surface, a supercooled droplet in a cloud. It also gives the temperature rise to expect: always back to the melting point.",
+  "whenNotTo": "When the freezing is slow enough for heat to leave during it. When the liquid is not below its melting point. For the time the freezing takes, which the formula does not give.",
+  "commonMistakes": "Assuming all the liquid freezes. Using the specific heat of ice in place of that of the liquid. Keeping the mass in the answer: it cancels. Giving the final temperature as the starting one instead of 0 °C.",
+  "validity": "Assumes no heat leaves during the freezing, and a constant specific heat of the liquid used for the whole mass. Good to a few percent for water down to about −20 °C. The result cannot exceed 1.",
+  "symbols": {
+    "f": "Fraction of the mass that freezes.",
+    "c": "Specific heat of the liquid. For water 4186 J/(kg·K).",
+    "DT": "Supercooling: how far the liquid is below its melting point.",
+    "L_f": "Latent heat of fusion. For water 3.34 × 10⁵ J/kg."
+  }
+}

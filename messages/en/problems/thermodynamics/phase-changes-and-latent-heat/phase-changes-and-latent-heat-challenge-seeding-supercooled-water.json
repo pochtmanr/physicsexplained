@@ -1,0 +1,61 @@
+{
+  "statement": "A sealed, well-insulated bottle holds 0.30 kg of pure water that has been cooled to −12 °C without freezing. A sharp knock starts the freezing, which is over in a second or two, too fast for heat to leave the bottle. Find the fraction of the water that freezes, the mass of ice, and the heat that must still be taken out of the bottle before all the water is ice. Use c = 4.186 kJ/(kg·K) for the water at all temperatures and L_f = 334 kJ/kg.",
+  "steps": {
+    "approach": {
+      "prompt": "What state is the bottle in just after the freezing stops?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "All ice, at −12 °C.",
+          "why": "Freezing releases 334 kJ for every kilogram, and none of it can leave. That heat warms the contents, so they cannot stay at −12 °C, and there is not enough 'cold' in the water to freeze all of it."
+        },
+        {
+          "id": "b",
+          "text": "All ice, at 0 °C.",
+          "why": "To freeze everything the water would have to get rid of 334 kJ/kg. Warming from −12 °C to 0 °C absorbs only about 50 kJ/kg, so most of the water cannot freeze yet."
+        },
+        {
+          "id": "c",
+          "text": "A mixture of ice and water at 0 °C."
+        },
+        {
+          "id": "d",
+          "text": "All liquid, warmed to 0 °C.",
+          "why": "Warming needs heat, and the only source is water turning to ice. Some ice must have formed to supply it."
+        }
+      ]
+    },
+    "f_formula": {
+      "prompt": "Write the fraction f that freezes as a formula in c, dT and L_f, where dT is the number of kelvin below 0 °C.",
+      "hint": "Heat released by freezing a fraction f of the mass, f·m·L_f, equals heat taken up in warming all of it by dT, m·c·dT. The mass cancels.",
+      "commonMistakes": [
+        "kept the mass m in the answer",
+        "inverted the ratio, giving L_f / (c·dT)"
+      ]
+    },
+    "f": {
+      "prompt": "Find the value of f.",
+      "hint": "f = 4.186 × 12 / 334.",
+      "commonMistakes": [
+        "used the specific heat of ice, 2.09 kJ/(kg·K): it is liquid water that warms"
+      ]
+    },
+    "m_ice": {
+      "prompt": "Find the mass of ice in the bottle, in grams.",
+      "hint": "m_ice = f × m, and 0.30 kg is 300 g.",
+      "commonMistakes": [
+        "gave the mass of water left, 255 g"
+      ]
+    },
+    "Q_rest": {
+      "prompt": "Find the heat that must still leave the bottle to freeze the remaining water, in kJ.",
+      "hint": "The water still liquid is (1 − f)·m, at 0 °C: Q = (1 − f)·m·L_f = m·(L_f − c·dT).",
+      "commonMistakes": [
+        "used the whole mass, getting 100 kJ",
+        "subtracted f from L_f instead of multiplying by (1 − f)"
+      ]
+    }
+  },
+  "finalAnswerProse": "About 15 % of the water freezes, 45 g of ice, leaving a slush at 0 °C. Another 85 kJ must be removed to freeze the rest.",
+  "walkthrough": "No heat leaves during the freezing, so the latent heat given out by the ice that forms must be taken up by the contents themselves. It warms them, and the warming stops at 0 °C, where ice and water are in balance and no more ice forms.\n\nEnergy balance, with f the fraction frozen: f·m·L_f = m·c·ΔT, so f = c·ΔT / L_f. The mass cancels: the fraction depends only on how far the water was supercooled.\n\nNumbers: f = 4.186 × 12 / 334 = 0.150. The ice is 0.150 × 300 g = 45 g, spread through the liquid as fine needles.\n\nThe other 255 g is water at 0 °C. Freezing it takes 0.255 × 334 = 85 kJ, and that heat has to leave through the walls of the bottle, slowly. A supercooled bottle that 'freezes instantly' is in fact mostly liquid when the show is over.\n\nThe model takes the specific heat of the water as constant and uses it for the whole mass; a careful calculation, which lets the ice already formed warm with its own smaller specific heat, changes the answer by a few percent of itself."
+}

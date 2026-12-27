@@ -1,0 +1,55 @@
+{
+  "statement": "In 1842 Julius von Mayer found how much work a unit of heat is worth without doing a new experiment, from the two specific heats of air. Repeat his argument with modern values. Air has c_P = 0.240 cal/(g·K) at constant pressure, and the ratio of its specific heats is c_P/c_V = 1.40. Treat air as an ideal gas of molar mass 28.96 g/mol, with R = 8.314 J/(mol·K). Find c_P − c_V in calories, the work one gram of air does when it is warmed by one kelvin at constant pressure in joules, and from them the number of joules in one calorie.",
+  "steps": {
+    "approach": {
+      "prompt": "Why does a gram of air need more heat for one kelvin at constant pressure than at constant volume?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "At constant pressure the molecules end up moving faster for the same temperature.",
+          "why": "The same temperature means the same average energy of motion, however the gas was heated. The internal energy of an ideal gas rises by the same amount in both cases."
+        },
+        {
+          "id": "b",
+          "text": "At constant pressure the gas expands, and pulling the molecules apart against their attraction takes energy.",
+          "why": "In an ideal gas the molecules do not attract each other, and air at ordinary pressure is very nearly ideal. The energy goes to the surroundings, not into separating molecules."
+        },
+        {
+          "id": "c",
+          "text": "At constant pressure the gas expands and does work on its surroundings, and the extra heat pays for that work."
+        },
+        {
+          "id": "d",
+          "text": "At constant volume some heat is lost to the rigid walls, so less is needed.",
+          "why": "Heat lost to the walls would mean more heat is needed, not less, and it is not part of the comparison: both heat capacities count only the heat that enters the gas."
+        }
+      ]
+    },
+    "dc": {
+      "prompt": "Find c_P − c_V for air, in cal/(g·K).",
+      "hint": "c_V = c_P / 1.40, so c_P − c_V = c_P (1 − 1/1.40).",
+      "commonMistakes": [
+        "subtracted 1.40 from c_P as if the ratio were a difference",
+        "computed c_V and stopped there"
+      ]
+    },
+    "w": {
+      "prompt": "Find the work one gram of air does when it is warmed by one kelvin at constant pressure, in joules.",
+      "hint": "For n moles W = P ΔV = nR ΔT. One gram is 1/M moles, so the work per gram and kelvin is R / M.",
+      "commonMistakes": [
+        "used R itself, which is the work for one mole",
+        "multiplied R by the molar mass instead of dividing"
+      ]
+    },
+    "J": {
+      "prompt": "The extra heat and the work are the same energy. How many joules is one calorie?",
+      "hint": "c_P − c_V calories equal R/M joules, so one calorie is (R/M) / (c_P − c_V) joules.",
+      "commonMistakes": [
+        "divided the calories by the joules, which gives calories per joule",
+        "used c_P instead of the difference c_P − c_V"
+      ]
+    }
+  },
+  "finalAnswerProse": "c_P − c_V ≈ 0.0686 cal/(g·K), the work is 0.287 J per gram and kelvin, and one calorie comes out as about 4.19 J.",
+  "walkthrough": "Warm a gram of air by one kelvin in a closed box and it takes c_V. Warm it under a free piston and it takes c_P, which is more. The internal energy of an ideal gas rises by the same amount both times, so the difference is exactly the work done in pushing the piston out.\n\nIn calories, as heat was measured: c_P − c_V = 0.240 × (1 − 1/1.40) = 0.0686 cal/(g·K).\n\nIn joules, as work is measured: at constant pressure W = P ΔV = nR ΔT, and one gram of air is 1/28.96 mol, so the work is 8.314 / 28.96 = 0.287 J for each gram and kelvin.\n\nThe two are the same energy: 0.0686 cal = 0.287 J, so 1 cal ≈ 4.19 J. Per mole the same statement reads C_P − C_V = R, which is why the relation carries Mayer's name.\n\nWith the measurements available to him (a ratio of 1.421), Mayer got a figure equivalent to about 3.6 J per calorie: warming water by 1 °C matched a fall of 365 m. The argument was right and the data were poor. Joule's direct measurements a few years later gave close to the modern value."
+}

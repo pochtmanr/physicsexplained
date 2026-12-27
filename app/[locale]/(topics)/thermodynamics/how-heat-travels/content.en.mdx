@@ -1,0 +1,166 @@
+import { TopicHeader } from "@/components/layout/topic-header";
+import { Section } from "@/components/layout/section";
+import { SceneCard } from "@/components/layout/scene-card";
+import { EquationBlock } from "@/components/math/equation-block";
+import { Callout } from "@/components/layout/callout";
+import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { HeatConductionBarScene } from "@/components/physics/how-heat-travels/heat-conduction-bar-scene";
+import { HeatTransferRateScene } from "@/components/physics/how-heat-travels/heat-transfer-rate-scene";
+import { ConvectionCellScene } from "@/components/physics/how-heat-travels/convection-cell-scene";
+import { CoolingCupScene } from "@/components/physics/how-heat-travels/cooling-cup-scene";
+
+<TopicPageLayout aside={[
+  { type: "physicist", label: "Joseph Fourier", href: "/physicists/joseph-fourier" },
+  { type: "physicist", label: "Isaac Newton", href: "/physicists/isaac-newton" },
+  { type: "physicist", label: "Count Rumford", href: "/physicists/count-rumford" },
+  { type: "physicist", label: "Ludwig Boltzmann", href: "/physicists/ludwig-boltzmann" },
+  { type: "physicist", label: "James Dewar", href: "/physicists/james-dewar" },
+  { type: "term", label: "Heat", href: "/dictionary/heat" },
+  { type: "term", label: "Thermal conduction", href: "/dictionary/thermal-conduction" },
+  { type: "term", label: "Convection", href: "/dictionary/convection" },
+  { type: "term", label: "Thermal radiation", href: "/dictionary/thermal-radiation" },
+  { type: "term", label: "Black body", href: "/dictionary/black-body" },
+  { type: "term", label: "Thermal equilibrium", href: "/dictionary/thermal-equilibrium" },
+]}>
+
+<TopicHeader
+  eyebrow="FIG.04 · TEMPERATURE AND HEAT"
+  title="HOW HEAT TRAVELS"
+  subtitle="Conduction, convection and radiation: the three ways a hot thing cools."
+/>
+
+<Section index={1} title="Grenoble, 1807: heat gets an equation">
+
+On 21 December 1807 <PhysicistLink slug="joseph-fourier">Joseph Fourier</PhysicistLink> presented a memoir to the Paris Institute, *On the Propagation of Heat in Solid Bodies*. He was not a professor at the time. Since 1801 he had been Napoleon's prefect of the department of Isère, in Grenoble, draining marshes and building a road to Turin, and he had been working on heat in his spare hours since about 1804.
+
+The memoir claimed that the flow of heat through a solid follows one simple rule, and that the rule is enough to calculate the temperature of every point of a heated bar, ring or sphere at every later time. The committee, Lagrange, Laplace, Monge and Lacroix, did not like it. Lagrange and Laplace objected to the sums of sines and cosines that Fourier used to solve his equation; <PhysicistLink slug="jean-baptiste-biot">Biot</PhysicistLink> objected to the derivation. When the Institute made the propagation of heat its prize subject for 1811, Fourier won, with a report that still said his route to the equations was "not exempt of difficulties". The work was printed only in 1822, as *Théorie analytique de la chaleur*.
+
+Fourier's rule describes <Term slug="thermal-conduction">conduction</Term>, the first of three ways in which <Term slug="heat">heat</Term> gets from a hotter place to a colder one. The second, <Term slug="convection">convection</Term>, needs a fluid that moves. The third, <Term slug="thermal-radiation">radiation</Term>, needs nothing at all. A cooling cup of tea uses all three at once, and this page takes them in turn.
+
+</Section>
+
+<Section index={2} title="Conduction: heat flows down the temperature slope">
+
+Hold one end of a metal spoon in hot soup and the other end warms, although no metal has moved. The atoms at the hot end vibrate harder and jostle their neighbours, and in a metal the free electrons carry energy along as well. Energy passes from layer to layer while the material stays where it is.
+
+Fourier's rule says how fast. Take a thin layer of thickness $dx$ across which the temperature changes by $dT$. The heat crossing each square metre per second, the heat flux $q$, is proportional to the <Term slug="gradient">gradient</Term> $dT/dx$ and runs from hot to cold:
+
+<EquationBlock id="EQ.01">
+$$q = -k\,\frac{dT}{dx}$$
+</EquationBlock>
+
+The minus sign is the direction: heat goes down the slope. The constant $k$ is the thermal conductivity of the material, in W/(m·K). It ranges over four powers of ten: about 400 for copper, 45 for steel, 1 for glass, 0.12 for pine and 0.03 for expanded polystyrene, which is mostly trapped air.
+
+In a steady state no layer of a flat slab gains or loses energy, so the same flux crosses every layer and the temperature falls in a straight line from the hot face to the cold one. For a slab of area $A$ and thickness $d$ with a difference $\Delta T$ between its faces, the power is
+
+<EquationBlock id="EQ.02">
+$$P = \frac{kA\,\Delta T}{d}$$
+</EquationBlock>
+
+Try it on a window: one square metre of glass 4 mm thick, 20 °C inside and 0 °C outside. The formula gives $P = 0.96 \times 1 \times 20 / 0.004 = 4800$ W, the output of two or three electric heaters through a single pane. Real single glazing loses about 115 W. The formula is right; the assumption is wrong. The faces of the glass are not at 20 °C and 0 °C.
+
+<SceneCard caption="FIG.04a — the temperature across a wall. One slab between room air at 20 °C and the air outside, in a steady state. With the air layers on, most of the drop happens in the air beside the faces. Layer widths are not to scale." className="w-full">
+  <HeatConductionBarScene />
+</SceneCard>
+
+A thin layer of nearly still air clings to each face, and the heat must cross it too. Layers crossed one after another behave like electrical resistors in series. Write the slab formula as $\Delta T = P R$ with a thermal resistance $R$; the same $P$ crosses each layer, the temperature drops add, and so the resistances add:
+
+<EquationBlock id="EQ.03">
+$$R = \frac{d}{kA}, \qquad R_{\text{total}} = R_1 + R_2 + \dots, \qquad P = \frac{\Delta T}{R_{\text{total}}}$$
+</EquationBlock>
+
+For one square metre the standard values for the two air layers of a building wall are 0.13 K/W inside and 0.04 K/W outside. The glass adds $0.004/0.96 = 0.004$ K/W, a fortieth of the total. So $P = 20/0.174 = 115$ W, and the inner face of the pane sits near 5 °C, which is why it fogs. Switch the air layers off in the figure to see the 4800 W of the bare formula. Then choose brick, 200 mm thick: it passes 48 W. Cover that brick with 100 mm of polystyrene (the figure shows one slab at a time, so add the two resistances by hand) and the flow falls to about 6 W.
+
+</Section>
+
+<Section index={3} title="Why steel feels colder than wood">
+
+A steel railing and a wooden bench that have stood in the same room all night are at the same <Term slug="temperature">temperature</Term>; the page on [what temperature is](/thermodynamics/what-is-temperature) explains why they must be. The steel still feels much colder. The hand is not reading the object's temperature. It reads the temperature of its own skin, and that depends on how fast heat is leaving it.
+
+When two thick bodies at temperatures $T_1$ and $T_2$ touch, the surface where they meet jumps at once to one temperature and stays there, while the change spreads slowly into both bodies. Solving Fourier's equation for this case gives
+
+<EquationBlock id="EQ.04">
+$$T_c = \frac{e_1 T_1 + e_2 T_2}{e_1 + e_2}, \qquad e = \sqrt{k\rho c}$$
+</EquationBlock>
+
+The quantity $e$ is the thermal effusivity: conductivity times density $\rho$ times <Term slug="specific-heat-capacity">specific heat capacity</Term> $c$, under a square root. It measures how well a material can go on supplying or absorbing heat at its surface. The contact temperature is an average of the two starting temperatures, weighted by effusivity, so the body with the larger $e$ wins.
+
+<SceneCard caption="FIG.04b — a hand on a material. Skin at 33 °C touches a thick block. The curve shows temperature against depth on both sides, t seconds after the touch. The contact temperature is set at once and holds." className="w-full">
+  <HeatTransferRateScene />
+</SceneCard>
+
+Skin has an effusivity of about 1000 in SI units, steel about 13 000, pine about 390. With skin at 33 °C and the object at 20 °C the formula gives a contact temperature of 21 °C on steel and 29 °C on wood. The skin on the steel is cooled by 12 degrees within an instant; on the wood, by 4. Change the material in the figure and watch the meeting point move. Then raise the block above 33 °C: steel at 60 °C brings the skin to 58 °C and burns, while cork at 60 °C leaves it at 36 °C.
+
+</Section>
+
+<Section index={4} title="Convection: the fluid carries the heat">
+
+Air conducts heat poorly: about 0.026 W/(m·K), no better than polystyrene foam. Yet a hot radiator warms a whole room. It does so because air can move. Air warmed at the radiator expands, becomes less dense than the air around it, and is pushed upwards by <Term slug="buoyancy">buoyancy</Term>; cooler air flows in below to take its place. The energy travels inside the moving fluid. William Prout proposed the name convection for this in 1834.
+
+<Callout variant="warning">
+"Heat rises" is loose talk. Warm fluid rises, because gravity pulls harder on the denser, cooler fluid beside it. Heat itself goes from hot to cold in any direction: the underside of a frying pan heats your hand perfectly well by radiation and conduction.
+</Callout>
+
+Natural convection needs two things: a fluid, and gravity to sort it by density. In an orbiting spacecraft, which is in free fall, warm air does not rise. On the ground the motion does not start with the smallest temperature difference either. Viscosity and conduction work against it, and a layer of fluid heated from below between two rigid plates stays still until a number that compares buoyancy with those two, the Rayleigh number $\mathrm{Ra} = g\beta\,\Delta T\,d^3/(\nu\alpha)$, passes about 1708. Here $\beta$ is the fluid's expansion coefficient, $d$ the depth, $\nu$ its kinematic viscosity and $\alpha$ its thermal diffusivity. Henri Bénard observed regular convection cells in a thin heated layer in 1900 (in his open dish, surface tension helped to drive them), and <PhysicistLink slug="john-william-strutt-rayleigh">Lord Rayleigh</PhysicistLink> analysed the buoyancy instability in 1916.
+
+<SceneCard caption="FIG.04c — a layer of water heated from below. Below the threshold the water is still and heat crosses by conduction. Above it, warm water rises and cool water sinks in rolls. Schematic: the threshold is computed, the flow pattern is drawn." className="w-full">
+  <ConvectionCellScene />
+</SceneCard>
+
+For 5 mm of water the threshold is a difference of about 1 K between the plates. Because depth enters as $d^3$, a layer 2 mm deep needs 15 K. Set gravity to free fall and no difference is enough. When a fan or the wind drives the flow, the convection is called forced, and it removes heat much faster. That is all wind chill is: moving air strips heat from warm skin faster, but it cannot cool a dry object below the temperature of the air. And a blanket does not warm anything. As <PhysicistLink slug="count-rumford">Rumford</PhysicistLink> worked out for fur and feathers, it holds the air still, so convection stops and only the poor conduction of air is left.
+
+</Section>
+
+<Section index={5} title="Radiation: heat across empty space">
+
+Sunlight reaches the Earth through 150 million kilometres of near vacuum, so neither conduction nor convection brings it. Every body emits electromagnetic radiation because of its temperature, in the infrared for things near room temperature. In 1879 Josef Stefan found, from measurements by John Tyndall, that the power emitted grows as the fourth power of the absolute temperature, and in 1884 <PhysicistLink slug="ludwig-boltzmann">Ludwig Boltzmann</PhysicistLink> derived the same law from thermodynamics. A surface of area $A$ at temperature $T$ also absorbs radiation from surroundings at $T_0$, so its net loss is
+
+<EquationBlock id="EQ.05">
+$$P = \varepsilon\sigma A\left(T^4 - T_0^4\right), \qquad \sigma = 5.670374419 \times 10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}$$
+</EquationBlock>
+
+The temperatures must be in kelvin. The emissivity $\varepsilon$ lies between 0 and 1; a surface with $\varepsilon = 1$ is a <Term slug="black-body">black body</Term>, the best possible emitter and absorber. Where the fourth power comes from, and the spectrum behind it, is the subject of [black-body radiation](/quantum/black-body-radiation) in the quantum branch.
+
+<Callout variant="intuition">
+Black and white describe what a surface does to visible light. They say little about the infrared. White paint, paper and snow all have emissivities above 0.9: at room temperature they are nearly black. Polished metal is the real exception, at 0.02 to 0.07.
+</Callout>
+
+Radiation is not a small effect. For a body a few tens of degrees warmer than a room it carries about as much as natural convection in air does, as the cup below will show.
+
+</Section>
+
+<Section index={6} title="Newton's law of cooling">
+
+In 1701 <PhysicistLink slug="isaac-newton">Isaac Newton</PhysicistLink> published, anonymously, a short paper on a scale of temperatures. It rested on measurements he had made in 1692 and 1693, and on a rule: a hot body loses heat at a rate proportional to how much hotter it is than its surroundings. In modern terms the power lost through a surface of area $A$ is $P = hA(T - T_0)$, with a heat-transfer coefficient $h$. If the body has mass $m$ and specific heat capacity $c$, and stays at one temperature throughout, then $mc\,dT/dt = -hA(T - T_0)$. The rate of fall is proportional to the excess, and the solution is an exponential:
+
+<EquationBlock id="EQ.06">
+$$T(t) = T_0 + \left(T_i - T_0\right)e^{-t/\tau}, \qquad \tau = \frac{mc}{hA}$$
+</EquationBlock>
+
+Here $T_i$ is the temperature at the start, $T_0$ that of the surroundings, and $\tau$ the time constant: the time in which the excess falls to $1/e$, about 37 %, of its value. The page on temperature writes the same curve with a rate constant $k = 1/\tau$, and with $T_{\mathrm{eq}}$ for the surroundings and $T_0$ for the start. The excess temperature falls by the same factor in every equal interval of time. But why should the loss be proportional to the difference at all? Conduction through a fixed layer is, by Fourier's law. Forced convection is, because the fan sets the flow. Radiation is not, yet for a small difference $T^4 - T_0^4 \approx 4T_0^3\,(T - T_0)$, so it looks like a coefficient $h = 4\varepsilon\sigma T_0^3$, about 6 W/(m²·K) at room temperature. Natural convection is not either: a larger difference drives a faster flow, so its $h$ grows roughly as the fourth root of the difference. Newton's law is therefore the small-difference limit of the real thing. <PhysicistLink slug="pierre-louis-dulong">Dulong</PhysicistLink> and <PhysicistLink slug="alexis-petit">Petit</PhysicistLink> showed in 1817 that it fails for large differences.
+
+<SceneCard caption="FIG.04d — a cup of tea cooling, with its three heat losses. A lidded cup on a cork mat. The solid curve adds conduction, convection and radiation; the dashed curve is Newton's law with the same first slope. A model, not a measurement." className="w-full">
+  <CoolingCupScene />
+</SceneCard>
+
+The cup in the figure holds 250 g of tea at 80 °C in a 20 °C room. At the start it loses about 10 W by convection, 11 W by radiation and 2 W by conduction into its mat. Newton's exponential with that starting rate has $\tau = 44$ minutes and predicts 35 °C after an hour. The full calculation gives 38 °C, because both convection and radiation weaken faster than the difference does. Turn the air speed up and the two curves close in on each other; lower the emissivity to that of polished steel and the radiation bar almost vanishes.
+
+</Section>
+
+<Section index={7} title="All three at once">
+
+A vacuum flask is the three mechanisms defeated one by one. <PhysicistLink slug="james-dewar">James Dewar</PhysicistLink> built the first in 1892: two walls with the air pumped out of the gap between them. With no gas there is nothing to conduct or convect across the gap. The facing surfaces are silvered, so their emissivity is a few hundredths, and radiation is cut to a small fraction. What heat still leaks goes mostly through the neck and the stopper, where there is no vacuum.
+
+The cup of tea shows the opposite: all three open. Take the lid off and a fourth appears, usually the largest. Evaporation carries away the <Term slug="latent-heat">latent heat</Term> of every gram of water that leaves, which is the subject of the next page.
+
+The largest example is the planet. Sunlight delivers 1361 W to each square metre facing the Sun; averaged over the whole turning sphere that is 340 W/m², of which about 30 % is reflected. The Earth can get rid of the rest only by radiating, so it settles at the temperature where emission balances absorption. Putting 238 W/m² into $\sigma T^4$ gives 255 K, which is −18 °C. The surface is in fact near 288 K. The difference is the greenhouse effect: the atmosphere absorbs part of the infrared on its way out. Fourier, who had started with heated bars in Grenoble, is generally credited with the idea, in the 1820s, that the atmosphere keeps the planet warmer than it would otherwise be.
+
+</Section>
+
+<Section index={8} title="What's next: where the heat hides">
+
+Every formula on this page assumed that heat flowing into a body raises its temperature. Sometimes it does not. A pan of boiling water takes in heat for many minutes and stays at 100 °C; melting ice stays at 0 °C until the last crystal is gone. Next: [phase changes and latent heat](/thermodynamics/phase-changes-and-latent-heat).
+
+</Section>
+
+</TopicPageLayout>

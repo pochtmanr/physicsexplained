@@ -1,0 +1,18 @@
+{
+  "name": "Heat Along a Heating Curve",
+  "whatItSolves": "Gives the total heat needed to take a mass m of ice below 0 °C all the way to steam above 100 °C at atmospheric pressure. It adds five pieces: warming the ice, melting it, warming the water, boiling it away and warming the steam.",
+  "whenToUse": "Any heating or cooling that crosses a melting or boiling point. Use only the pieces the process passes through: ice at −10 °C turned into water at 30 °C needs the first three, with the water warmed by 30 K.",
+  "whenNotTo": "For a change within one state, where m·c·ΔT alone is enough. At pressures far from one atmosphere, where the boiling point and the latent heat of vaporisation are different. For a mixture that ends partly melted: then find how much melts from the heat available.",
+  "commonMistakes": "Using one specific heat for ice, water and steam. Leaving out a flat leg because the temperature does not change there. Taking a temperature change across a phase change in one step, such as 120 K from −20 °C to 100 °C with the specific heat of water. Forgetting that each ΔT belongs to one state only.",
+  "validity": "Holds at a fixed pressure with no heat lost, taking each specific heat as constant over its leg. The values given are for water at one atmosphere.",
+  "symbols": {
+    "Q": "Total heat supplied.",
+    "m": "Mass of the water substance.",
+    "c_ice": "Specific heat of ice.",
+    "c_water": "Specific heat of liquid water.",
+    "c_steam": "Specific heat of steam at constant pressure.",
+    "L_f": "Latent heat of fusion of water, 334 kJ/kg.",
+    "L_v": "Latent heat of vaporisation of water at 100 °C, 2260 kJ/kg.",
+    "DT": "Temperature rise within one state: of the ice up to 0 °C, of the water from 0 °C to 100 °C, of the steam above 100 °C."
+  }
+}

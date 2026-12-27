@@ -1,0 +1,47 @@
+{
+  "statement": "A 70 kg climber gains 100 m of height. Find the work done against gravity in kilojoules, then in kilocalories (the Calories of a food label). Use g = 9.81 m/s² and 1 kcal = 4.186 kJ.",
+  "steps": {
+    "approach": {
+      "prompt": "What does the answer in kilocalories tell you?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The food energy the climber must eat to make the climb.",
+          "why": "Muscle turns only about a quarter of the food energy it uses into work. The climb costs the body roughly four times the work done."
+        },
+        {
+          "id": "b",
+          "text": "The heat the climber's body contains at the top.",
+          "why": "A body does not contain heat. The work done has become gravitational potential energy of the climber, not heat."
+        },
+        {
+          "id": "c",
+          "text": "The mechanical work m·g·h, written in the unit once kept for heat."
+        },
+        {
+          "id": "d",
+          "text": "Nothing: work cannot be given in calories, only heat can.",
+          "why": "Joule showed that work and heat are the same kind of quantity, with a fixed conversion. Any energy can be given in either unit."
+        }
+      ]
+    },
+    "W": {
+      "prompt": "Find the work done against gravity, in kJ.",
+      "hint": "W = m·g·h gives joules. Divide by 1000 for kilojoules.",
+      "commonMistakes": [
+        "left out g, giving 7 kJ",
+        "gave the answer in joules"
+      ]
+    },
+    "kcal": {
+      "prompt": "Express that work in kilocalories.",
+      "hint": "One kilocalorie is 4.186 kJ, so divide the kilojoules by 4.186.",
+      "commonMistakes": [
+        "multiplied by 4.186 instead of dividing",
+        "used 4.186 J per kilocalorie and got an answer a thousand times too large"
+      ]
+    }
+  },
+  "finalAnswerProse": "The climb takes 68.7 kJ of work, which is 16.4 kcal.",
+  "walkthrough": "The work against gravity is W = m·g·h = 70 kg × 9.81 m/s² × 100 m = 68 670 J = 68.7 kJ.\n\nOne kilocalorie is 4.186 kJ, so W = 68.67 / 4.186 = 16.4 kcal.\n\nThat is the energy in about four grams of sugar. The climber's body spends roughly four times as much, about 65 kcal, because muscle is only about 25 % efficient; the rest leaves as heat."
+}

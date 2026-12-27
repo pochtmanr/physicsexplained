@@ -1,0 +1,47 @@
+{
+  "statement": "In Rumford's 1798 experiment a blunt borer rubbed against a brass cylinder in a box of water. The water, the cylinder and the iron bar together warmed like 14.7 kg of water, from 60 °F to 210 °F, a rise of 83.3 K, in 150 minutes. Take c = 4186 J/(kg·K) and suppose no heat escaped. Find the heat collected and the steady power of the friction.",
+  "steps": {
+    "approach": {
+      "prompt": "Why did this experiment count against the caloric theory?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The heat kept coming for as long as the work went on, with no sign of a store running down."
+        },
+        {
+          "id": "b",
+          "text": "It showed that friction produces heat, which nobody had known.",
+          "why": "Everybody knew that rubbing makes things warm. The caloric theory explained it as fluid squeezed out of the rubbed body."
+        },
+        {
+          "id": "c",
+          "text": "It measured how many joules of work make one calorie of heat.",
+          "why": "Rumford measured the heat but not the work of the horses. That number came from Joule, fifty years later."
+        },
+        {
+          "id": "d",
+          "text": "The water reached a higher temperature than any fire could give it.",
+          "why": "The water only boiled, at 210 °F. What mattered was the amount of heat and where it came from, not the temperature."
+        }
+      ]
+    },
+    "Q": {
+      "prompt": "Find the heat collected, in MJ.",
+      "hint": "Q = m·c·ΔT with the mass of water that has the same heat capacity as everything that warmed.",
+      "commonMistakes": [
+        "used the rise in Fahrenheit degrees, 150, instead of 83.3 K",
+        "forgot that the metal warms too and used only the 8.51 kg of water"
+      ]
+    },
+    "P": {
+      "prompt": "Find the steady power of the friction, in W.",
+      "hint": "Power is heat divided by time. Put the time in seconds: 150 min = 9000 s.",
+      "commonMistakes": [
+        "divided by 150 and got joules per minute",
+        "divided megajoules by seconds without converting back to joules"
+      ]
+    }
+  },
+  "finalAnswerProse": "About 5.13 MJ of heat was collected, at a steady 570 W.",
+  "walkthrough": "The heat is Q = m·c·ΔT = 14.7 kg × 4186 J/(kg·K) × 83.3 K = 5.13 × 10⁶ J = 5.13 MJ.\n\nIt was collected in 150 min = 9000 s, so P = 5.13 × 10⁶ J / 9000 s = 570 W.\n\nA horsepower is 746 W, so this is about three quarters of one. Rumford wrote that one horse could easily have turned the machine, which fits. Some heat did escape to the room, so the true power of the friction was somewhat higher."
+}

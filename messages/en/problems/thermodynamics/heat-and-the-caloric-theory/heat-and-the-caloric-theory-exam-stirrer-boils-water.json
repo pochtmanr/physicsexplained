@@ -1,0 +1,55 @@
+{
+  "statement": "A stirrer driven by a 600 W motor churns 2.0 kg of water in a well-insulated vessel. The water starts at 20 °C and boils at 100 °C. Take c = 4186 J/(kg·K) and a latent heat of vaporisation of 2260 kJ/kg, and suppose all the motor's work becomes heat in the water. Find the heat needed to reach the boiling point, the time that takes, and the mass of water that boils away if the stirrer runs for 5 more minutes.",
+  "steps": {
+    "approach": {
+      "prompt": "What happens to the temperature once the water has reached 100 °C and the stirrer keeps running?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It keeps rising at the same rate, because the work keeps coming.",
+          "why": "At the boiling point the energy goes into turning water to steam. The temperature of the water does not rise while any is left to boil."
+        },
+        {
+          "id": "b",
+          "text": "It stays at 100 °C, and the work now turns water into steam."
+        },
+        {
+          "id": "c",
+          "text": "It stays at 100 °C because friction stops making heat in boiling water.",
+          "why": "The stirrer still does 600 J of work on the water every second. The energy has not stopped arriving; it is used differently."
+        },
+        {
+          "id": "d",
+          "text": "It falls, because steam carries heat away.",
+          "why": "The steam carries away exactly the energy the stirrer supplies. The water that remains stays at the boiling point."
+        }
+      ]
+    },
+    "Q": {
+      "prompt": "Find the heat needed to bring the water to the boiling point, in kJ.",
+      "hint": "Q = m·c·(T_b − T_0), with a rise of 80 K.",
+      "commonMistakes": [
+        "used 100 K instead of the rise of 80 K",
+        "left the answer in joules"
+      ]
+    },
+    "t": {
+      "prompt": "Find the time to reach the boiling point, in minutes.",
+      "hint": "t = Q / P gives seconds when Q is in joules. Divide by 60.",
+      "commonMistakes": [
+        "divided kilojoules by watts and got a time a thousand times too short",
+        "gave the time in seconds"
+      ]
+    },
+    "steam": {
+      "prompt": "Find the mass of water that boils away in the next 5 minutes, in grams.",
+      "hint": "The work in 5 minutes is P·t. Each kilogram of steam takes 2260 kJ.",
+      "commonMistakes": [
+        "used the specific heat instead of the latent heat",
+        "forgot to convert minutes to seconds"
+      ]
+    }
+  },
+  "finalAnswerProse": "Reaching the boil takes 670 kJ and 18.6 minutes; five more minutes of stirring boil away about 80 g of water.",
+  "walkthrough": "To reach the boiling point the water needs Q = m·c·ΔT = 2.0 kg × 4186 J/(kg·K) × 80 K = 669 760 J = 670 kJ.\n\nAt 600 W that takes t = 669 760 / 600 = 1116 s = 18.6 min.\n\nFrom then on the temperature stays at 100 °C. In 5 min = 300 s the stirrer does 600 × 300 = 180 000 J = 180 kJ of work, which turns 180 / 2260 = 0.0796 kg, about 80 g, of water into steam.\n\nThis is Rumford's experiment in small: a straight rise, then a flat line at the boiling point while the work goes on."
+}

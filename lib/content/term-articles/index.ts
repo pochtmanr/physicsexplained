@@ -10,6 +10,11 @@ import { abrahamLorentzEquation } from "./abraham-lorentz-equation";
 import { acFrequency } from "./ac-frequency";
 import { antennaGain } from "./antenna-gain";
 import { absoluteZero } from "./absolute-zero";
+import { mechanicalEquivalentOfHeat } from "./mechanical-equivalent-of-heat";
+import { joule } from "./joule";
+import { calorie } from "./calorie";
+import { caloricTheory } from "./caloric-theory";
+import { heat } from "./heat";
 import { acceleration } from "./acceleration";
 import { velocity } from "./velocity";
 import { derivative } from "./derivative";
@@ -178,6 +183,27 @@ import { fieldLine } from "./field-line";
 import { electricDipole } from "./electric-dipole";
 import { chargeDensity } from "./charge-density";
 import { flux } from "./flux";
+import { thermalConduction } from "./thermal-conduction";
+import { dulongPetitLaw } from "./dulong-petit-law";
+import { convection } from "./convection";
+import { molarHeatCapacity } from "./molar-heat-capacity";
+import { specificHeatCapacity } from "./specific-heat-capacity";
+import { thermalRadiation } from "./thermal-radiation";
+import { thermometer } from "./thermometer";
+import { latentHeat } from "./latent-heat";
+import { latentHeatOfFusion } from "./latent-heat-of-fusion";
+import { latentHeatOfVaporisation } from "./latent-heat-of-vaporisation";
+import { phaseTransition } from "./phase-transition";
+import { phaseDiagram } from "./phase-diagram";
+import { triplePoint } from "./triple-point";
+import { calorimetry } from "./calorimetry";
+import { temperature } from "./temperature";
+import { kelvinScale } from "./kelvin-scale";
+import { supercooling } from "./supercooling";
+import { thermalEquilibrium } from "./thermal-equilibrium";
+import { thermalExpansion } from "./thermal-expansion";
+import { zerothLawOfThermodynamics } from "./zeroth-law-of-thermodynamics";
+import { phase } from "./phase";
 
 const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "aether-luminiferous": luminiferousAether,
@@ -232,6 +258,11 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "ac-frequency": acFrequency,
   "antenna-gain": antennaGain,
   "absolute-zero": absoluteZero,
+  "mechanical-equivalent-of-heat": mechanicalEquivalentOfHeat,
+  joule: joule,
+  calorie: calorie,
+  "caloric-theory": caloricTheory,
+  heat: heat,
   acceleration,
   action,
   "adiabatic-demagnetisation": adiabaticDemagnetisation,
@@ -359,6 +390,27 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "electric-dipole": electricDipole,
   "charge-density": chargeDensity,
   flux,
+  "thermal-conduction": thermalConduction,
+  "dulong-petit-law": dulongPetitLaw,
+  convection,
+  "molar-heat-capacity": molarHeatCapacity,
+  "specific-heat-capacity": specificHeatCapacity,
+  "thermal-radiation": thermalRadiation,
+  thermometer: thermometer,
+  "latent-heat": latentHeat,
+  "latent-heat-of-fusion": latentHeatOfFusion,
+  "latent-heat-of-vaporisation": latentHeatOfVaporisation,
+  "phase-transition": phaseTransition,
+  "phase-diagram": phaseDiagram,
+  "triple-point": triplePoint,
+  "calorimetry": calorimetry,
+  temperature: temperature,
+  "kelvin-scale": kelvinScale,
+  supercooling,
+  "thermal-equilibrium": thermalEquilibrium,
+  "thermal-expansion": thermalExpansion,
+  "zeroth-law-of-thermodynamics": zerothLawOfThermodynamics,
+  phase,
 };
 
 /** The full article about a term; undefined if it has only its stored text. */

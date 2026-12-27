@@ -1,0 +1,55 @@
+{
+  "statement": "Tea at 80 °C is left in a room at 20 °C. After 12 minutes it is at 60 °C. Assume Newton's law of cooling holds. Find the time constant τ, the temperature after 30 minutes, and the time at which the tea reaches 40 °C.",
+  "steps": {
+    "approach": {
+      "prompt": "What quantity decays exponentially?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The temperature itself: T = 80 e^(−t/τ), heading for 0 °C.",
+          "why": "The tea stops cooling at room temperature, not at zero. An exponential in T itself would carry it below 20 °C."
+        },
+        {
+          "id": "b",
+          "text": "The excess over room temperature: T − 20 °C falls by the same factor in every equal time."
+        },
+        {
+          "id": "c",
+          "text": "Nothing: the tea loses 20 °C every 12 minutes, so the fall is a straight line.",
+          "why": "A constant rate ignores that the loss shrinks as the tea approaches room temperature. It would have the tea at 20 °C after 36 minutes and still falling."
+        },
+        {
+          "id": "d",
+          "text": "The absolute temperature in kelvin: T = 353 e^(−t/τ).",
+          "why": "Kelvin or Celsius makes no difference to a temperature excess. What matters is that the decaying quantity is the gap to the room, not the temperature on any scale."
+        }
+      ]
+    },
+    "tau": {
+      "prompt": "Find the time constant τ, in minutes.",
+      "hint": "The excess falls from 60 K to 40 K in 12 min: 40 = 60 e^(−12/τ), so τ = 12 / ln(60/40).",
+      "commonMistakes": [
+        "used the temperatures 80 and 60 in the logarithm instead of the excesses 60 and 40",
+        "used log base 10"
+      ]
+    },
+    "T_2": {
+      "prompt": "Find the temperature after 30 minutes, in °C.",
+      "hint": "T = 20 + 60 e^(−30/τ).",
+      "commonMistakes": [
+        "forgot to add the room temperature back",
+        "extended the first 12 minutes' fall in a straight line, giving 30 °C"
+      ]
+    },
+    "t_3": {
+      "prompt": "Find the time at which the tea reaches 40 °C, in minutes.",
+      "hint": "The excess must fall from 60 K to 20 K, a factor of 3: t = τ ln 3.",
+      "commonMistakes": [
+        "took ln 2 because 40 is half of 80",
+        "used ln(80/40) with the temperatures instead of the excesses"
+      ]
+    }
+  },
+  "finalAnswerProse": "τ ≈ 29.6 min; the tea is at about 41.8 °C after 30 minutes and reaches 40 °C after about 32.5 minutes.",
+  "walkthrough": "Newton's law says the excess over room temperature, θ = T − 20 °C, obeys θ(t) = θ₀ e^(−t/τ) with θ₀ = 60 K.\n\nAt 12 min the excess is 40 K, so e^(−12/τ) = 40/60 and τ = 12/ln(1.5) = 12/0.4055 = 29.6 min.\n\nAfter 30 min, θ = 60 e^(−30/29.6) = 60 × 0.363 = 21.8 K, so T = 41.8 °C. A quick check: every 12 minutes the excess is multiplied by 2/3, so 60 → 40 → 26.7 → 17.8 K at 12, 24 and 36 min; 21.8 K at 30 min sits between the last two.\n\nThe tea reaches 40 °C when θ = 20 K, a third of the start: t = τ ln 3 = 29.6 × 1.0986 = 32.5 min.\n\nA real cup cooling by natural convection and radiation falls a little more slowly late on than this, because both of those weaken faster than the temperature difference; Newton's law is the small-difference limit."
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Steady Heat Flow Through a Slab",
+  "whatItSolves": "Gives the power conducted through a flat layer of material when its two faces are held at different temperatures. The power grows with the area and the temperature difference and falls with the thickness.",
+  "whenToUse": "A wall, a window pane, the base of a saucepan, a layer of insulation, a rod with insulated sides, once the temperatures have stopped changing. With the face temperatures known it gives the power; with the power known it gives the temperature drop across the layer.",
+  "whenNotTo": "While the layer is still warming up or cooling down. When only the air temperatures on the two sides are known: then the air layers on the faces must be added as resistances in series. For a thick-walled pipe or a sphere, where the area changes along the path.",
+  "commonMistakes": "Using the air temperatures on each side as the face temperatures, which overestimates the loss through a window about fortyfold. Leaving the thickness in millimetres. Multiplying by the thickness. Adding 273 to a temperature difference.",
+  "validity": "Follows from Fourier's law for one-dimensional steady flow with a constant conductivity. The temperature then falls in a straight line across the slab. Edges and corners, where the flow is not one-dimensional, are neglected.",
+  "symbols": {
+    "P": "Power conducted through the slab: energy per second, from the hot face to the cold face.",
+    "k": "Thermal conductivity of the material.",
+    "A": "Area of the slab, measured across the direction of flow.",
+    "dT": "Temperature difference between the two faces, hot minus cold. The same number in kelvin or degrees Celsius.",
+    "d": "Thickness of the slab, along the direction of flow."
+  }
+}

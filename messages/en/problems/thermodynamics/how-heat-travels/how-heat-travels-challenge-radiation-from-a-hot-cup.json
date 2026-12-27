@@ -1,0 +1,61 @@
+{
+  "statement": "A cup has 0.0256 m² of outer surface with emissivity 0.92. Its surface is at 353.15 K (80 °C) and the room around it at 293.15 K (20 °C). Take σ = 5.67 × 10⁻⁸ W/(m²·K⁴). Find the net power it radiates; the coefficient h_r that writes this power as h_r A (T − T₀); the small-difference value 4εσT₀³; and the ratio of the two coefficients.",
+  "steps": {
+    "approach": {
+      "prompt": "How is the net radiated power found?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "P = εσAT⁴ with T = 353.15 K: what the surface emits.",
+          "why": "That is the emission alone, about 21 W. The cup also absorbs radiation from the room; the net loss is the difference."
+        },
+        {
+          "id": "b",
+          "text": "P = εσA(T − T₀)⁴: the fourth power of the 60 K difference.",
+          "why": "The fourth powers are taken first and then subtracted. (T − T₀)⁴ with 60 K gives a power hundreds of times too small."
+        },
+        {
+          "id": "c",
+          "text": "P = εσA(T⁴ − T₀⁴), with both temperatures in kelvin."
+        },
+        {
+          "id": "d",
+          "text": "P = εσA(T⁴ − T₀⁴), with the temperatures in degrees Celsius, 80 and 20.",
+          "why": "The law holds for absolute temperature. With 80 and 20 the result is hundreds of times too small."
+        }
+      ]
+    },
+    "P": {
+      "prompt": "Find the net radiated power P, in watts.",
+      "hint": "353.15⁴ = 1.5554 × 10¹⁰ and 293.15⁴ = 7.385 × 10⁹, in K⁴.",
+      "commonMistakes": [
+        "left out the emissivity or the area",
+        "subtracted the temperatures before raising to the fourth power"
+      ]
+    },
+    "h_exact": {
+      "prompt": "Find h_r = P / (A (T − T₀)), in W/(m²·K).",
+      "hint": "Divide the power by the area and by the 60 K difference.",
+      "commonMistakes": [
+        "divided by the absolute temperature instead of the difference"
+      ]
+    },
+    "h_small": {
+      "prompt": "Find the small-difference coefficient 4εσT₀³, in W/(m²·K).",
+      "hint": "T₀ is the room's temperature, 293.15 K.",
+      "commonMistakes": [
+        "used the temperature in Celsius",
+        "forgot the factor 4, which comes from differentiating T⁴"
+      ]
+    },
+    "ratio": {
+      "prompt": "Find the ratio h_r / (4εσT₀³).",
+      "hint": "The emissivity and σ cancel. The ratio shows how far a 60 K difference is from 'small'.",
+      "commonMistakes": [
+        "inverted the ratio"
+      ]
+    }
+  },
+  "finalAnswerProse": "The cup radiates a net 10.9 W. That corresponds to h_r = 7.10 W/(m²·K), against 5.26 from the small-difference formula: a ratio of 1.35.",
+  "walkthrough": "T⁴ − T₀⁴ = 1.5554 × 10¹⁰ − 7.385 × 10⁹ = 8.169 × 10⁹ K⁴. So P = 0.92 × 5.67 × 10⁻⁸ × 0.0256 × 8.169 × 10⁹ = 10.9 W.\n\nWritten as a coefficient, h_r = P/(AΔT) = 10.9/(0.0256 × 60) = 7.10 W/(m²·K). That is about what natural convection in still air achieves on the same cup, so the two carry similar amounts.\n\nFor a small difference, T⁴ − T₀⁴ ≈ 4T₀³(T − T₀), which gives h = 4εσT₀³ = 4 × 0.92 × 5.67 × 10⁻⁸ × 293.15³ = 5.26 W/(m²·K).\n\nThe ratio is 7.10/5.26 = 1.35. Algebraically (T⁴ − T₀⁴)/(T − T₀) = (T² + T₀²)(T + T₀), which exceeds 4T₀³ whenever T is above T₀. Newton's law of cooling, which needs a constant coefficient, is therefore 35 % off for radiation at this difference: as the cup cools, h_r falls from 7.1 towards 5.3, and the cooling slows more than an exponential would."
+}

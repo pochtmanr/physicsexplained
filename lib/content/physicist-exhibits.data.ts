@@ -7377,4 +7377,882 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
     ],
     terms: ["doppler-effect", "redshift", "blueshift", "relativistic-doppler", "transverse-doppler", "sonic-boom", "cosmological-redshift", "spectral-line", "stellar-aberration"],
   },
+  "daniel-fahrenheit": {
+    figures: [
+      figure("daniel-fahrenheit/thermometer-1718.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "A mercury thermometer from his workshop", he: "מד־חום כספית מבית המלאכה שלו" },
+        caption: {
+          en: "One of the few thermometers by Fahrenheit that survive. It is dated to Amsterdam, 1718, and described as the one he gave to the Leiden professor Willem 's Gravesande. The mercury sits in a long cylinder, not a ball. Fahrenheit wrote that a cylinder has more surface for its volume, so the mercury follows a change of temperature sooner. The scale is engraved on the brass plate behind the glass stem.",
+          he: "אחד ממדי־החום המעטים של פרנהייט ששרדו. הוא מתוארך לאמסטרדם, 1718, ומתואר כמד־החום שפרנהייט נתן לפרופסור וילם ׳סחרווסנדה מליידן. הכספית נמצאת בגליל ארוך ולא בכדור. פרנהייט כתב שלגליל יש יותר שטח פנים ביחס לנפחו, ולכן הכספית מגיבה מהר יותר לשינוי בטמפרטורה. הסולם חרוט על לוח הפליז שמאחורי צינור הזכוכית.",
+        },
+        alt: {
+          en: "A tall brass plate with engraved numbers, a thin glass tube down its middle and a long glass cylinder of mercury at the foot.",
+          he: "לוח פליז גבוה שחרוטים עליו מספרים, לאורך מרכזו צינור זכוכית דק ובתחתיתו גליל זכוכית ארוך מלא כספית.",
+        },
+        term: "thermometer",
+      }),
+      figure("daniel-fahrenheit/boiling-table-1724.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The table of boiling points, 1724", he: "טבלת נקודות הרתיחה, 1724" },
+        caption: {
+          en: "Page 2 of his first paper in the Philosophical Transactions. The three columns give the liquid, its specific gravity at 48 degrees with rain water as 10,000, and the degree it reaches when it boils. Aqua pluvia, rain water, stands at 212. Spirit of wine boils at 176 and oil of vitriol, which is sulphuric acid, at 546.",
+          he: "עמוד 2 במאמרו הראשון ב־Philosophical Transactions. בשלושת הטורים: הנוזל, המשקל הסגולי שלו ב־48 מעלות כשמי גשם הם 10,000, והמעלה שאליה הוא מגיע ברתיחה. Aqua pluvia, מי גשם, רשומים ב־212. כוהל היין רותח ב־176, ושמן הוויטריול, כלומר חומצה גופרתית, ב־546.",
+        },
+        alt: {
+          en: "A printed page in Latin with a small table of five liquids and two columns of numbers.",
+          he: "עמוד מודפס בלטינית ובו טבלה קטנה של חמישה נוזלים ושני טורי מספרים.",
+        },
+      }),
+      figure("daniel-fahrenheit/freezing-globe-1724.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "The globe in which water would not freeze", he: "הכדור שבו המים סירבו לקפוא" },
+        caption: {
+          en: "Fig. 6 of the 1724 paper on freezing. The glass ball A, about an inch across, was half filled with rain water, boiled to drive out the air, and sealed at the tip C. On a night of hard frost in March 1721 the water in it stayed liquid at 15 degrees. When Fahrenheit broke the tip and let the air in, thin plates of ice shot through the water at once.",
+          he: "איור 6 במאמר על הקיפאון מ־1724. כדור הזכוכית A, שקוטרו כאינץ׳, מולא עד חציו במי גשם, הורתח כדי לגרש את האוויר ונאטם בקצה C. בליל כפור קשה במרץ 1721 נשארו בו המים נוזליים ב־15 מעלות. כשפרנהייט שבר את הקצה והכניס אוויר, התמלאו המים בבת אחת בלוחיות קרח דקות.",
+        },
+        alt: {
+          en: "An engraving of a glass ball half full of liquid, with a long thin neck drawn out to a point.",
+          he: "תחריט של כדור זכוכית מלא נוזל עד חציו, עם צוואר ארוך ודק שמסתיים בחוד.",
+        },
+        term: "supercooling",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "T_{\\mathrm{F}} = \\tfrac{9}{5}\\,T_{\\mathrm{C}} + 32",
+        text: {
+          en: "From Celsius degrees to Fahrenheit degrees. Water freezes at 32 and boils at 212, so 180 Fahrenheit degrees cover the same span as 100 Celsius degrees, and one Fahrenheit degree is five ninths of a Celsius degree. The two scales show the same number at one temperature only, minus 40.",
+          he: "ממעלות צלזיוס למעלות פרנהייט. המים קופאים ב־32 ורותחים ב־212, ולכן 180 מעלות פרנהייט מכסות את אותו טווח כמו 100 מעלות צלזיוס, ומעלת פרנהייט אחת היא חמש תשיעיות של מעלת צלזיוס. רק בטמפרטורה אחת שני הסולמות מראים אותו מספר: מינוס 40.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "what-is-temperature" },
+      },
+      {
+        tex: "\\Delta V = \\beta\\,V\\,\\Delta T",
+        text: {
+          en: "Why a thermometer works. A liquid of volume V swells by ΔV when its temperature rises by ΔT, and β says how strongly. For mercury β is about 1.8 parts in 10,000 for each kelvin, several times more than for glass, so the mercury has to climb the stem. Fahrenheit measured how glass and mercury expand because the readings of his instruments depended on both.",
+          he: "למה מד־חום עובד. נוזל שנפחו V מתפשט ב־ΔV כשהטמפרטורה שלו עולה ב־ΔT, ו־β אומר עד כמה. בכספית β הוא בערך 1.8 חלקים ל־10,000 לכל קלווין, פי כמה מאשר בזכוכית, ולכן הכספית חייבת לטפס בצינור. פרנהייט מדד את ההתפשטות של הזכוכית ושל הכספית, כי הקריאות של המכשירים שלו היו תלויות בשתיהן.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "what-is-temperature" },
+      },
+    ],
+    table: {
+      title: { en: "Fahrenheit's boiling points of 1724", he: "נקודות הרתיחה של פרנהייט מ־1724" },
+      intro: {
+        en: "The first two columns of numbers are his own, from the Philosophical Transactions. The last is a modern conversion of his degrees.",
+        he: "שני טורי המספרים הראשונים הם שלו, מתוך ה־Philosophical Transactions. הטור האחרון הוא המרה מודרנית של המעלות שלו.",
+      },
+      header: [
+        { en: "Liquid", he: "הנוזל" },
+        { en: "Specific gravity (rain water 10,000)", he: "משקל סגולי (מי גשם 10,000)" },
+        { en: "Boils at, his degrees", he: "רתיחה, במעלות שלו" },
+        { en: "In °C today", he: "ב־°C היום" },
+      ],
+      rows: [
+        [{ en: "Spirit of wine (alcohol)", he: "כוהל היין (אלכוהול)" }, "8,260", "176", "80.0"],
+        [{ en: "Rain water", he: "מי גשם" }, "10,000", "212", "100.0"],
+        [{ en: "Spirit of nitre (nitric acid)", he: "רוח הניטר (חומצה חנקתית)" }, "12,935", "242", "116.7"],
+        [{ en: "Lye of potash", he: "תמיסת אשלג" }, "15,634", "240", "115.6"],
+        [{ en: "Oil of vitriol (sulphuric acid)", he: "שמן ויטריול (חומצה גופרתית)" }, "18,775", "546", "285.6"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/jstor-103730",
+        label: { en: "Experimenta circa gradum caloris liquorum nonnullorum ebullientium, 1724: the paper on boiling points", he: "Experimenta circa gradum caloris liquorum nonnullorum ebullientium‏, 1724: המאמר על נקודות הרתיחה" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/jstor-103744",
+        label: { en: "Experimenta et observationes de congelatione aquae in vacuo factae, 1724: the fixed points and the water that would not freeze", he: "Experimenta et observationes de congelatione aquae in vacuo factae‏, 1724: הנקודות הקבועות והמים שלא קפאו" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://web.lemoyne.edu/GIUNTA/fahrenheit.html",
+        label: { en: "The paper on boiling points in English", he: "המאמר על נקודות הרתיחה בתרגום לאנגלית" },
+        publisher: "Carmen Giunta, Le Moyne College",
+      },
+      {
+        url: "https://www.whipplemuseum.cam.ac.uk/node/114",
+        label: { en: "Early thermometers and temperature scales", he: "מדי־חום וסולמות טמפרטורה מוקדמים" },
+        publisher: "Whipple Museum of the History of Science, Cambridge",
+      },
+      {
+        url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/fahrenheit-daniel-gabriel",
+        label: { en: "Fahrenheit in the Dictionary of Scientific Biography, with the story of Rømer's scale", he: "פרנהייט במילון הביוגרפיות המדעיות, עם סיפור הסולם של רמר" },
+        publisher: "Encyclopedia.com",
+      },
+    ],
+    terms: ["thermometer", "temperature", "thermal-expansion", "supercooling", "atmospheric-pressure", "vapour-pressure", "kelvin-scale"],
+  },
+  "anders-celsius": {
+    figures: [
+      figure("anders-celsius/observatory-busser.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The observatory he built in Uppsala", he: "המצפה שבנה באופסלה" },
+        caption: {
+          en: "Celsius's house and observatory, finished in 1741, in an engraving from Busser's description of Uppsala of 1769 to 1773. He lived in the building, and the instruments stood in the room at the top. The house still stands in the middle of the town, without that upper room.",
+          he: "הבית והמצפה של צלזיוס, שהושלמו ב־1741, בתחריט מתוך תיאור אופסלה של בוסר מהשנים 1769 עד 1773. הוא גר בבניין, והמכשירים עמדו בחדר שבראשו. הבית עומד עד היום במרכז העיר, בלי החדר העליון.",
+        },
+        alt: {
+          en: "An engraving of a square stone house of three floors with a smaller tower rising from its roof, under the words Astronomiska Observatorium.",
+          he: "תחריט של בית אבן מרובע בן שלוש קומות שמגגו עולה מגדל קטן יותר, מתחת למילים Astronomiska Observatorium.",
+        },
+      }),
+      figure("anders-celsius/thermometer-replica.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "A thermometer that counts downwards", he: "מד־חום שסופר כלפי מטה" },
+        caption: {
+          en: "A copy of Celsius's own mercury thermometer, made for an exhibition in 1930. The original belongs to Uppsala University. The numbers grow towards the bulb: 0 is boiling water and 100 is freezing water, so a colder day gives a larger number. The scale runs on past 100, which spared him negative numbers in a Swedish winter.",
+          he: "העתק של מד־חום הכספית של צלזיוס עצמו, שנבנה לתערוכה ב־1930. המקור שייך לאוניברסיטת אופסלה. המספרים גדלים לכיוון הגולה: 0 הוא מים רותחים ו־100 הוא מים קופאים, ולכן ביום קר יותר המספר גדול יותר. הסולם ממשיך מעבר ל־100, וכך נחסכו ממנו מספרים שליליים בחורף השוודי.",
+        },
+        alt: {
+          en: "A long narrow wooden board carrying a glass thermometer tube with a bulb at the bottom and handwritten numbers beside the tube.",
+          he: "לוח עץ ארוך וצר שנושא צינור זכוכית של מד־חום עם גולה בתחתיתו ומספרים בכתב יד לצד הצינור.",
+        },
+        term: "thermometer",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "t_{1742} = 100 - t_{\\mathrm{C}}",
+        text: {
+          en: "The scale as Celsius wrote it in 1742 against the scale that carries his name. He put 0 at boiling water and 100 at freezing water, so his number is 100 minus today's. A mild day of 20 °C was 80 on his thermometer, and a frost of minus 15 °C was 115.",
+          he: "הסולם כפי שצלזיוס כתב אותו ב־1742, מול הסולם שנושא את שמו. הוא שם את ה־0 במים רותחים ואת ה־100 במים קופאים, ולכן המספר שלו הוא 100 פחות המספר של היום. יום נעים של ⁦20 °C⁩ היה 80 במד־החום שלו, וכפור של מינוס ⁦15 °C⁩ היה 115.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "what-is-temperature" },
+      },
+      {
+        tex: "T = t_{\\mathrm{C}} + 273.15",
+        text: {
+          en: "From the Celsius scale to the kelvin scale. The two have degrees of the same size and differ only in where zero is: T is counted from absolute zero, and t from a point 273.15 kelvin above it, very near the freezing point of water. That the hundred steps between ice and steam survive in the unit of physics is Celsius's legacy.",
+          he: "מסולם צלזיוס לסולם קלווין. לשני הסולמות מעלות באותו גודל, והם נבדלים רק במקום של האפס: T נספר מהאפס המוחלט, ו־t מנקודה שנמצאת 273.15 קלווין מעליו, קרוב מאוד לנקודת הקיפאון של המים. מאה המדרגות שבין קרח לאדים נשארו ביחידה של הפיזיקה, וזו המורשת של צלזיוס.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "what-is-temperature" },
+      },
+      {
+        tex: "\\frac{dT}{dP} = \\frac{T\\,\\Delta v}{L_v}",
+        text: {
+          en: "How the boiling point moves with pressure, in the form found a century after Celsius. T is the boiling temperature, Δv the volume gained when a kilogram of water becomes steam, and L_v the latent heat of vaporisation. For water near 100 °C it gives one degree for every 27 mm of mercury. Celsius found the rule by experiment: about one of his degrees for one inch on the barometer. Because of it he fixed his upper point at a stated height of the barometer.",
+          he: "כך זזה נקודת הרתיחה עם הלחץ, בצורה שנמצאה מאה שנים אחרי צלזיוס. T היא טמפרטורת הרתיחה, Δv הוא הנפח שנוסף כשקילוגרם מים הופך לאדים, ו־L_v הוא החום הכמוס של האידוי. במים ליד ⁦100 °C⁩ יוצאת מעלה אחת לכל 27 מ״מ כספית. צלזיוס מצא את הכלל בניסוי: בערך מעלה אחת שלו לכל אינץ׳ בברומטר. בגללו קבע את הנקודה העליונה שלו בגובה מוגדר של הברומטר.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "Four temperatures on three scales", he: "ארבע טמפרטורות בשלושה סולמות" },
+      intro: {
+        en: "Fahrenheit's fixed points are from his paper of 1724, with the boiling point he measured. The column for 1742 is the scale as Celsius wrote it, counted down from boiling water. The last column is a modern conversion.",
+        he: "הנקודות הקבועות של פרנהייט הן מהמאמר שלו מ־1724, עם נקודת הרתיחה שמדד. הטור של 1742 הוא הסולם כפי שצלזיוס כתב אותו, בספירה כלפי מטה ממים רותחים. הטור האחרון הוא המרה מודרנית.",
+      },
+      header: [
+        { en: "Temperature", he: "הטמפרטורה" },
+        { en: "Fahrenheit, 1724", he: "פרנהייט, 1724" },
+        { en: "Celsius, 1742", he: "צלזיוס, 1742" },
+        { en: "°C today", he: "°C היום" },
+      ],
+      rows: [
+        [{ en: "Ice, water and sal ammoniac", he: "קרח, מים ומלח אמוניאק" }, "0", "117.8", "−17.8"],
+        [{ en: "Water freezes", he: "המים קופאים" }, "32", "100", "0"],
+        [{ en: "Fahrenheit's mark for a healthy body", he: "הסימן של פרנהייט לגוף בריא" }, "96", "64.4", "35.6"],
+        [{ en: "Water boils", he: "המים רותחים" }, "212", "0", "100"],
+      ],
+    },
+    links: [
+      {
+        url: "https://www.uu.se/en/about-uu/history/celsius/",
+        label: { en: "Anders Celsius: the man behind the degrees", he: "אנדרס צלזיוס: האיש שמאחורי המעלות" },
+        publisher: "Uppsala University",
+      },
+      {
+        url: "https://www.astro.uu.se/history/celsius_scale.html",
+        label: { en: "History of the Celsius temperature scale (Olof Beckman, 2001)", he: "ההיסטוריה של סולם צלזיוס (אולוף בקמן, 2001)" },
+        publisher: "Uppsala Astronomical Observatory",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Celsius/",
+        label: { en: "Anders Celsius, a biography", he: "אנדרס צלזיוס, ביוגרפיה" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+      {
+        url: "https://archive.org/details/jstor-104014",
+        label: { en: "Observations of the Aurora Borealis Made in England, by Celsius, in the Philosophical Transactions", he: "תצפיות על הזוהר הצפוני שנעשו באנגליה, מאת צלזיוס, ב־Philosophical Transactions" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.lindahall.org/anders-celsius/",
+        label: { en: "Celsius and his thermometer, with photographs of the original", he: "צלזיוס ומד־החום שלו, עם תצלומים של המקור" },
+        publisher: "Linda Hall Library",
+      },
+    ],
+    terms: ["thermometer", "temperature", "kelvin-scale", "atmospheric-pressure", "vapour-pressure", "latent-heat-of-vaporisation", "absolute-zero"],
+  },
+  "joseph-black": {
+    figures: [
+      figure("joseph-black/lecture-figuier.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "The lecture, as imagined a century later", he: "ההרצאה, כפי שדמיינו אותה מאה שנה אחר כך" },
+        caption: {
+          en: "A French illustration of 1867 imagines Black's lecture on latent heat. It comes from Louis Figuier's Les Merveilles de la science, and it was drawn about a hundred years after the lectures, not from life. Its title says that Black is showing the experiment of latent caloric to the students of the University of Glasgow. The word caloric is later than these lectures: it was coined in France in 1787. Black spoke of the matter of heat, but his doctrine did not depend on any theory of what heat is.",
+          he: "איור צרפתי מ־1867 מדמיין את ההרצאה של בלק על החום הכמוס. הוא לקוח מהספר Les Merveilles de la science מאת לואי פיגייה, והוא צויר כמאה שנה אחרי ההרצאות ולא מהחיים. לפי הכותרת שלו, בלק מציג את ניסוי ״הקלוריק הכמוס״ לפני הסטודנטים של אוניברסיטת גלזגו. המילה קלוריק מאוחרת מההרצאות האלה: היא נטבעה בצרפת ב־1787. בלק דיבר על ״חומר החום״, אבל התורה שלו לא נשענה על שום תאוריה בשאלה מהו חום.",
+        },
+        alt: {
+          en: "A wood engraving of a lecture room: a man in a long coat stands at a table with a steaming bowl, and students in wigs sit on benches around him.",
+          he: "תחריט עץ של אולם הרצאות: גבר במעיל ארוך עומד ליד שולחן שעליו קערה מעלה אדים, וסביבו יושבים על ספסלים סטודנטים בפאות.",
+        },
+        term: "latent-heat",
+      }),
+      figure("joseph-black/alembics.avif", {
+        beside: "biography",
+        at: 7,
+        title: { en: "Black's alembics", he: "האלמביקים של בלק" },
+        caption: {
+          en: "Glass alembics that belonged to Black, in the National Museum of Scotland. An alembic is the head of a still: the liquid boils in the vessel below, the vapour condenses on the cooler glass above and runs off through the spout. His student William Irvine measured the latent heat of steam with an ordinary laboratory still, from the warming of the water that cooled it. Lyon Playfair gave the old chemical apparatus of the University of Edinburgh to the museum in 1858.",
+          he: "אלמביקים מזכוכית שהיו שייכים לבלק, במוזיאון הלאומי של סקוטלנד. אלמביק הוא ראש של מכשיר זיקוק: הנוזל רותח בכלי שלמטה, האדים מתעבים על הזכוכית הקרירה שלמעלה והנוזל זורם החוצה דרך הזרבובית. תלמידו ויליאם ארווין מדד את החום הכמוס של קיטור במכשיר זיקוק רגיל של מעבדה, לפי ההתחממות של המים שקיררו אותו. ליון פלייפייר מסר למוזיאון ב־1858 את הציוד הכימי הישן של אוניברסיטת אדינבורו.",
+        },
+        alt: {
+          en: "Two vessels of dark green glass in a museum case: a domed head with a spout standing on a flask, and a pear-shaped vessel with a long bent beak.",
+          he: "שני כלים מזכוכית ירוקה כהה בוויטרינה של מוזיאון: כיפה עם זרבובית שיושבת על בקבוק, וכלי בצורת אגס עם מקור ארוך וכפוף.",
+        },
+      }),
+      figure("joseph-black/lectures-1803-page-122.avif", {
+        beside: "formulas",
+        at: 1,
+        title: { en: "The sum that gave 140 degrees", he: "החשבון שנתן 140 מעלות" },
+        caption: {
+          en: "Page 122 of the first volume of the Lectures, printed in 1803. In the middle of the page Black works out the result of the two globes: 40 less 33, times 21, is 147 degrees. Then comes the conclusion: no part of this heat appeared in the ice-water except 8 degrees, and the remaining 139 or 140 \"had been absorbed by the melting ice\". The letter that looks like an f in many words is the long s of the printers of the time.",
+          he: "עמוד 122 בכרך הראשון של ההרצאות, שנדפס ב־1803. באמצע העמוד בלק מחשב את תוצאת ניסוי שני הכדורים: 40 פחות 33, כפול 21, הם 147 מעלות. אחר כך באה המסקנה: מכל החום הזה הופיעו במי הקרח רק 8 מעלות, ו־139 או 140 הנותרות ״נבלעו בקרח הנמס״. האות שנראית כמו f במילים רבות היא ה־s הארוכה של המדפיסים באותה תקופה.",
+        },
+        alt: {
+          en: "A printed page headed 122, Analysis of the Phenomena, in old type, with the line 40-33 x 21, or 7 x 21, or 147 degrees in the middle.",
+          he: "עמוד מודפס באותיות ישנות שכותרתו 122, Analysis of the Phenomena, ובאמצעו השורה ⁦40-33 x 21, or 7 x 21, or 147 degrees⁩.",
+        },
+        term: "latent-heat-of-fusion",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "Q = m L_f",
+        text: {
+          en: "Black's discovery in today's notation. To melt a mass m of ice that is already at its melting point takes a heat Q in proportion to the mass, and the temperature does not move while it happens. The constant L_f is the latent heat of fusion, 334 kJ for each kilogram of ice. Freezing gives the same heat back.",
+          he: "התגלית של בלק בסימון של היום. כדי להתיך מסה m של קרח שכבר נמצא בנקודת ההתכה שלו דרוש חום Q שפרופורציונלי למסה, והטמפרטורה לא זזה בזמן ההתכה. הקבוע L_f הוא החום הכמוס של ההתכה, ⁦334 kJ⁩ לכל קילוגרם קרח. בקיפאון חוזר אותו חום החוצה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "phase-changes-and-latent-heat" },
+      },
+      {
+        tex: "\\frac{L_f}{c} = 21 \\times 7\\ {}^\\circ\\mathrm{F} - 8\\ {}^\\circ\\mathrm{F} = 139\\ {}^\\circ\\mathrm{F}",
+        text: {
+          en: "The two globes of December 1761. Water gained 7 °F in half an hour, and the ice took 21 half-hours at the same rate of heating, so it received 147 degrees' worth. Only 8 of them showed as warmth. The other 139 are the latent heat, measured against the specific heat c of water. They equal 77 K, and with c = 4186 J/(kg·K) that makes 323 kJ/kg, within 4% of today's 334.",
+          he: "שני הכדורים מדצמבר 1761. המים עלו ב־⁦7 °F⁩ בחצי שעה, והקרח נזקק ל־21 חצאי שעה באותו קצב חימום, ולכן קיבל חום ששווה ל־147 מעלות. רק 8 מהן נראו כהתחממות. 139 האחרות הן החום הכמוס, ביחס לחום הסגולי c של מים. הן שוות ל־⁦77 K⁩, ועם ⁦c = 4186 J/(kg·K)⁩ מתקבל ⁦323 kJ/kg⁩, במרחק של פחות מ־4% מהערך של היום, 334.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "phase-changes-and-latent-heat" },
+      },
+      {
+        tex: "Q = m L_v",
+        text: {
+          en: "The same law for boiling, with the latent heat of vaporisation L_v. Black's water took 4 minutes to gain 162 °F and 20 more to boil away, so the steam carried off 5 times 162, or 810 degrees of water's heat. That is 450 K, or about 1880 kJ/kg. The value today at 100 °C is 2260 kJ/kg, a fifth more.",
+          he: "אותו חוק לרתיחה, עם החום הכמוס של האידוי L_v. המים של בלק נזקקו ל־4 דקות כדי לעלות ב־⁦162 °F⁩ ולעוד 20 דקות כדי להתאדות כולם, ולכן הקיטור לקח איתו 5 כפול 162, כלומר 810 מעלות מהחום של מים. אלה ⁦450 K⁩, בערך ⁦1880 kJ/kg⁩. הערך של היום ב־⁦100 °C⁩ הוא ⁦2260 kJ/kg⁩, גדול בחמישית.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "phase-changes-and-latent-heat" },
+      },
+      {
+        tex: "m_1 c_1 (T_f - T_1) = m_2 c_2 (T_2 - T_f)",
+        text: {
+          en: "The method of mixtures. No heat is lost, so what the cooler body gains the warmer one gives up, and the final temperature T_f tells the ratio of the two capacities. In the mixture Black analysed, equal volumes of water at 100 degrees and mercury at 150 came to 120: the water rose 20 while the mercury fell 30, so a volume of mercury takes two thirds of the heat that the same volume of water takes for each degree. Those were Fahrenheit's figures. Today's values give 0.45, and gram for gram mercury takes about one thirtieth of the heat that water takes.",
+          he: "שיטת התערובות. חום אינו הולך לאיבוד, ולכן מה שהגוף הקר מקבל הגוף החם מוסר, והטמפרטורה הסופית T_f מגלה את היחס בין שני הקיבולים. בתערובת שבלק ניתח, נפחים שווים של מים ב־100 מעלות ושל כספית ב־150 מעלות הגיעו ל־120: המים עלו ב־20 והכספית ירדה ב־30, ולכן נפח של כספית דורש שני שלישים מהחום שדורש אותו נפח מים לכל מעלה. אלה היו המספרים של פרנהייט. הערכים של היום נותנים 0.45, וגרם מול גרם הכספית קולטת בערך אחד חלקי שלושים מהחום שהמים קולטים.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "heat-capacity-and-calorimetry" },
+      },
+    ],
+    table: {
+      title: { en: "Black's numbers and today's", he: "המספרים של בלק והמספרים של היום" },
+      intro: {
+        en: "Black counted a latent heat as the number of Fahrenheit degrees by which it would have warmed the same weight of water. The middle column is that number, turned into calories per gram by multiplying by 5/9. The last column is the modern value.",
+        he: "בלק מנה חום כמוס כמספר מעלות הפרנהייט שבהן היה החום הזה מחמם אותו משקל של מים. הטור האמצעי הוא המספר הזה, שהופך לקלוריות לגרם כשכופלים אותו ב־5/9. הטור האחרון הוא הערך המודרני.",
+      },
+      header: [
+        { en: "Quantity", he: "הגודל" },
+        { en: "Black", he: "בלק" },
+        { en: "Today", he: "היום" },
+      ],
+      rows: [
+        [{ en: "Melting ice, December 1761", he: "התכת קרח, דצמבר 1761" }, { en: "139 or 140 °F: 77 to 78 cal/g", he: "139 או ⁦140 °F⁩: ⁦77–78 cal/g⁩" }, "79.8 cal/g (334 kJ/kg)"],
+        [{ en: "Boiling water, October 1762", he: "רתיחת מים, אוקטובר 1762" }, { en: "about 810 °F: 450 cal/g", he: "כ־⁦810 °F⁩: ⁦450 cal/g⁩" }, "540 cal/g (2260 kJ/kg)"],
+        [{ en: "Mercury against the same volume of water", he: "כספית לעומת אותו נפח מים" }, { en: "2/3, from Fahrenheit's mixtures", he: "2/3, לפי התערובות של פרנהייט" }, "0.45"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/b22014366_0003",
+        label: { en: "Lectures on the Elements of Chemistry, 1803, volume 1: the two globes are on pages 120 to 122, the boiling experiments on 157 and 158", he: "הרצאות על יסודות הכימיה, 1803, כרך ראשון: שני הכדורים בעמודים 120 עד 122, ניסויי הרתיחה בעמודים 157 ו־158" },
+        publisher: "Internet Archive, from the Wellcome Library",
+      },
+      {
+        url: "https://web.lemoyne.edu/giunta/blackheat.html",
+        label: { en: "Black on specific heat and latent heat, the passages from the Lectures", he: "בלק על חום סגולי ועל חום כמוס, הקטעים מתוך ההרצאות" },
+        publisher: "Carmen Giunta, Le Moyne College",
+      },
+      {
+        url: "https://chem.libretexts.org/Ancillary_Materials/Exemplars_and_Case_Studies/Exemplars/Culture/Original_Writings_of_Joseph_Black_on_the_Melting_of_Ice",
+        label: { en: "Black's writing on the melting of ice, with the experiment worked in modern units", he: "כתביו של בלק על התכת קרח, עם חישוב הניסוי ביחידות של היום" },
+        publisher: "Chemistry LibreTexts",
+      },
+      {
+        url: "https://www.encyclopedia.com/people/science-and-technology/chemistry-biographies/joseph-black",
+        label: { en: "Joseph Black, a long biography with notes on the sources", he: "ג׳וזף בלק, ביוגרפיה ארוכה עם הערות על המקורות" },
+        publisher: "Dictionary of Scientific Biography, on Encyclopedia.com",
+      },
+    ],
+    terms: ["latent-heat", "latent-heat-of-fusion", "latent-heat-of-vaporisation", "specific-heat-capacity", "calorimetry", "heat", "caloric-theory", "supercooling", "thermometer"],
+  },
+  "count-rumford": {
+    figures: [
+      figure("count-rumford/cannon-plate-1798.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The cannon in the boring machine", he: "התותח במכונת הקידוח" },
+        caption: {
+          en: "Rumford's own plate, Philosophical Transactions, 1798. Fig. 1 is the brass six-pounder as it came from the foundry, cast solid. In Fig. 2 it lies in the boring machine. A short cylinder has been turned on its end and stays joined to the gun by a narrow neck. The bar m pushes the blunt borer into the cylinder, and the bar w, driven by the horses, turns the whole gun. Fig. 3 shows the cylinder larger, inside the wooden box g, h, i, k that held the water. The hole from d to e took the thermometer.",
+          he: "הלוח של רמפורד עצמו, Philosophical Transactions‏, 1798. איור 1 הוא תותח הפליז, שיורה כדורים של שש ליברות, כפי שיצא מבית היציקה, יצוק מלא. באיור 2 הוא מונח במכונת הקידוח. בקצהו נחרט גליל קצר, שנשאר מחובר לתותח בצוואר צר. המוט m דוחף את המקדח הקהה אל תוך הגליל, והמוט w, שהסוסים מניעים, מסובב את התותח כולו. איור 3 מראה את הגליל בהגדלה, בתוך תיבת העץ g, h, i, k שהחזיקה את המים. הנקב מ־d עד e נועד למד־החום.",
+        },
+        alt: {
+          en: "An engraving with three drawings: a cannon barrel, the same barrel mounted between two supports with a rod pressed into one end, and a larger view of a thick cylinder inside a box.",
+          he: "תחריט ובו שלושה שרטוטים: קנה של תותח, אותו קנה מורכב בין שני מעמדים עם מוט שנלחץ אל אחד מקצותיו, ומבט מוגדל על גליל עבה בתוך תיבה.",
+        },
+        term: "caloric-theory",
+      }),
+      figure("count-rumford/borer-and-box-1798.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "The blunt borer and the box of water", he: "המקדח הקהה ותיבת המים" },
+        caption: {
+          en: "The other half of the same plate. Figs. 5 and 6 are two views of the blunt steel borer n on its iron bar m. It was made blunt on purpose, to rub the metal and not to cut it. In Figs. 7 and 8 the bar carries the piston p, which closed the mouth of the cylinder so that no air could reach the rubbing surfaces. Fig. 4 is the wooden box, with a slot in each end for the bar and for the neck of the cylinder. It held 18.77 pounds of water.",
+          he: "החצי השני של אותו לוח. איורים 5 ו־6 הם שני מבטים על מקדח הפלדה הקהה n שעל מוט הברזל m. הוא נעשה קהה בכוונה, כדי לשפשף את המתכת ולא לחתוך אותה. באיורים 7 ו־8 המוט נושא את הבוכנה p, שסגרה את פי הגליל כדי שאוויר לא יגיע אל המשטחים המשתפשפים. איור 4 הוא תיבת העץ, עם חריץ בכל קצה בשביל המוט ובשביל צוואר הגליל. היא הכילה 18.77 ליברות מים.",
+        },
+        alt: {
+          en: "An engraving of four short views of a flat-ended tool on a bar, two of them with a ring around the bar, and below them an open wooden box drawn in perspective.",
+          he: "תחריט של ארבעה מבטים קצרים על כלי שקצהו שטוח המורכב על מוט, בשניים מהם טבעת סביב המוט, ומתחתם תיבת עץ פתוחה בפרספקטיבה.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "Q = m\\,c\\,\\Delta T",
+        text: {
+          en: "The heat that warms a mass m of specific heat c by ΔT. Rumford added up everything his borer had warmed, the water, the brass cylinder and the iron bar, and found it equal to 26.58 pounds of ice-cold water brought to the boil, a rise of 180 Fahrenheit degrees. In modern units his printed total is 12.06 kg of water warmed by 100 K, about 5.0 MJ. His three items added up again, 14.7 kg of water warmed by 83.3 K, give 5.1 MJ, the figure this site uses. He left out the heat that went into the wooden box and the air, so the true figure was larger.",
+          he: "החום שמחמם מסה m שהחום הסגולי שלה c ב־ΔT. רמפורד סיכם את כל מה שהמקדח שלו חימם, המים, גליל הפליז ומוט הברזל, ומצא שהוא שווה ל־26.58 ליברות של מים קרים כקרח שהובאו לרתיחה, עלייה של 180 מעלות פרנהייט. ביחידות של היום הסיכום שהדפיס הוא ⁦12.06 kg⁩ מים שהתחממו ב־⁦100 K⁩, כלומר בערך ⁦5.0 MJ⁩. חיבור מחדש של שלושת הפריטים שלו, ⁦14.7 kg⁩ מים שהתחממו ב־⁦83.3 K⁩, נותן ⁦5.1 MJ⁩, וזה המספר שבאתר הזה. הוא לא חישב את החום שעבר לתיבת העץ ולאוויר, ולכן המספר האמיתי היה גדול יותר.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "heat-capacity-and-calorimetry" },
+      },
+      {
+        tex: "P = \\frac{Q}{t} \\approx \\frac{5.1\\ \\text{MJ}}{9000\\ \\text{s}} \\approx 570\\ \\text{W}",
+        text: {
+          en: "The rate at which the friction gave heat: the 5.1 MJ of his three items over his two and a half hours. His printed total, 5.0 MJ, gives 560 W. It is three quarters of a horsepower, and Rumford noted that one horse could have turned the machine, though he used two. His own comparison was with candles: the borer gave more heat than nine wax candles burning together. The heat did not slacken while the horses kept walking, which is the point of the experiment.",
+          he: "הקצב שבו החיכוך סיפק חום: ⁦5.1 MJ⁩ של שלושת הפריטים שלו בשעתיים וחצי של עבודה. הסיכום שהדפיס, ⁦5.0 MJ⁩, נותן ⁦560 W⁩. זה שלושה רבעים של כוח סוס, ורמפורד ציין שסוס אחד היה יכול לסובב את המכונה, אף שהשתמש בשניים. ההשוואה שלו עצמו הייתה לנרות: המקדח נתן יותר חום מתשעה נרות שעווה שדולקים יחד. החום לא נחלש כל עוד הסוסים המשיכו ללכת, וזה עיקר הניסוי.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "heat-and-the-caloric-theory" },
+      },
+      {
+        tex: "\\frac{W}{Q} = \\frac{33{,}000 \\times 150}{26.58 \\times 180} \\approx 1034",
+        text: {
+          en: "The number Rumford never worked out. In 1850 James Joule took the paper of 1798 and did the sum: one horse at Watt's figure of 33,000 foot-pounds a minute for 150 minutes, divided by Rumford's heat, gives 1034 foot-pounds for the heat that warms a pound of water by one Fahrenheit degree. Joule's own measured value was 772. Rumford's comes out too high, as Joule pointed out, because part of the heat escaped uncounted.",
+          he: "המספר שרמפורד מעולם לא חישב. ב־1850 לקח ג׳יימס ג׳ול את המאמר מ־1798 ועשה את החשבון: סוס אחד, לפי המספר של ואט, 33,000 רגל־ליברות בדקה, במשך 150 דקות, חלקי החום של רמפורד, נותן 1034 רגל־ליברות לחום שמחמם ליברה של מים במעלת פרנהייט אחת. הערך שג׳ול מדד בעצמו היה 772. המספר של רמפורד יוצא גבוה מדי, כפי שג׳ול ציין, כי חלק מהחום ברח בלי שנספר.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "heat-and-the-caloric-theory" },
+      },
+    ],
+    table: {
+      title: { en: "The water in the box, hour by hour", he: "המים בתיבה, שעה אחר שעה" },
+      intro: {
+        en: "Rumford's thermometer readings from the experiment with 18.77 pounds of water, as he printed them in 1798. The Celsius column is a modern conversion.",
+        he: "קריאות מד־החום של רמפורד בניסוי עם 18.77 ליברות מים, כפי שהדפיס אותן ב־1798. טור הצלזיוס הוא המרה מודרנית.",
+      },
+      header: [
+        { en: "Time from the start", he: "הזמן מתחילת הניסוי" },
+        { en: "Water, °F", he: "המים, °F" },
+        { en: "In °C", he: "ב־°C" },
+      ],
+      rows: [
+        [{ en: "Start", he: "התחלה" }, "60", "15.6"],
+        [{ en: "1 h", he: "שעה" }, "107", "41.7"],
+        [{ en: "1 h 30 min", he: "שעה וחצי" }, "142", "61.1"],
+        [{ en: "2 h", he: "שעתיים" }, "178", "81.1"],
+        [{ en: "2 h 20 min", he: "שעתיים ו־20 דקות" }, "200", "93.3"],
+        [{ en: "2 h 30 min", he: "שעתיים וחצי" }, { en: "boiling, 210 at Munich", he: "רתיחה, 210 במינכן" }, "98.9"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/jstor-106970",
+        label: { en: "An Inquiry concerning the Source of the Heat which is Excited by Friction, 1798, with the plate", he: "חקירה על מקור החום שמתעורר בחיכוך, 1798, עם הלוח" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/jstor-107032",
+        label: { en: "An Inquiry concerning the Weight Ascribed to Heat, 1799", he: "חקירה על המשקל שמייחסים לחום, 1799" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/jstor-108427",
+        label: { en: "Joule, On the Mechanical Equivalent of Heat, 1850, with his sum from Rumford's figures", he: "ג׳ול, על השקול המכני של החום, 1850, עם החשבון שלו לפי המספרים של רמפורד" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/completeworksofc11870rumf",
+        label: { en: "The Complete Works of Count Rumford, volume 1, 1870", he: "כל כתבי הרוזן רמפורד, כרך 1, 1870" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.rigb.org/about-us/our-history",
+        label: { en: "The history of the Royal Institution, which he founded in 1799", he: "ההיסטוריה של המכון המלכותי, שאותו ייסד ב־1799" },
+        publisher: "The Royal Institution",
+      },
+      {
+        url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/thompson-benjamin-count-rumford",
+        label: { en: "Thompson, Benjamin (Count Rumford), in the Dictionary of Scientific Biography", he: "תומפסון, בנג׳מין (הרוזן רמפורד), במילון הביוגרפיות המדעיות" },
+        publisher: "Encyclopedia.com",
+      },
+    ],
+    terms: ["caloric-theory", "heat", "mechanical-equivalent-of-heat", "friction", "specific-heat-capacity", "convection", "thermal-radiation", "calorie", "power"],
+  },
+  "pierre-louis-dulong": {
+    figures: [
+      figure("pierre-louis-dulong/cooling-memoir-1818.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The memoir that won the prize", he: "החיבור שזכה בפרס" },
+        caption: {
+          en: "The first page of the prize memoir in the Annales de chimie et de physique. Its title reads: researches on the measurement of temperatures and on the laws of the communication of heat, by Messrs Dulong and Petit. The note at the foot says that the memoir won the physics prize of the Académie des Sciences at its public session of 16 March 1818. Here Dulong's name comes first. On the paper of 1819 the order is turned round.",
+          he: "העמוד הראשון של החיבור שזכה בפרס, בכתב העת Annales de chimie et de physique. הכותרת שלו: מחקרים על מדידת הטמפרטורות ועל חוקי מעבר החום, מאת האדונים דולון ופטי. בהערה שבתחתית העמוד נאמר שהחיבור זכה בפרס הפיזיקה של האקדמיה למדעים בישיבה הפומבית שלה ב־16 במרץ 1818. כאן שמו של דולון מופיע ראשון. במאמר של 1819 הסדר הפוך.",
+        },
+        alt: {
+          en: "A printed French page numbered 113, headed Recherches sur la Mesure des Températures, with the line Par MM. Dulong et Petit and a footnote at the bottom.",
+          he: "עמוד מודפס בצרפתית שמספרו 113, בראשו הכותרת Recherches sur la Mesure des Températures, מתחתיה השורה ⁦Par MM. Dulong et Petit⁩, ובתחתיתו הערת שוליים.",
+        },
+        term: "thermometer",
+      }),
+      figure("pierre-louis-dulong/specific-heats-table-1819.avif", {
+        beside: "formulas",
+        at: 1,
+        title: { en: "Thirteen elements, one product", he: "שלושה־עשר יסודות, מכפלה אחת" },
+        caption: {
+          en: "The table of the paper of 1819. The first column is the specific heat with water as 1, the second the weight of the atom with oxygen as 1, the third their product. From bismuth to sulphur the specific heat grows more than six times, from 0.0288 to 0.1880, while every product stays between 0.3675 and 0.3830. The entries for tellurium and cobalt are the ones that later measurements changed most.",
+          he: "הטבלה מהמאמר של 1819. הטור הראשון הוא החום הסגולי כשהמים הם 1, השני הוא משקל האטום כשהחמצן הוא 1, והשלישי הוא המכפלה שלהם. מביסמוט ועד גופרית החום הסגולי גדל יותר מפי שישה, מ־0.0288 עד 0.1880, וכל המכפלות נשארות בין 0.3675 ל־0.3830. הערכים של הטלור ושל הקובלט הם אלה שמדידות מאוחרות שינו יותר מכולם.",
+        },
+        alt: {
+          en: "A printed French table of thirteen rows, from Bismuth to Soufre, with three columns of decimal numbers; the last column reads close to 0,37 in every row.",
+          he: "טבלה מודפסת בצרפתית ובה שלוש־עשרה שורות, מ־Bismuth ועד Soufre, ושלושה טורים של מספרים עשרוניים; בטור האחרון המספר קרוב ל־0,37 בכל שורה.",
+        },
+        term: "dulong-petit-law",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "c\\,M \\approx 3R = 24.9\\ \\mathrm{J/(mol\\,K)}",
+        text: {
+          en: "The Dulong–Petit law as it is written today. The specific heat c of a solid element, multiplied by its molar mass M, gives nearly the same heat capacity for a mole of any of them: three times the gas constant R. It holds for most metals at room temperature. It fails for light, hard solids such as diamond, and for every solid when it is cold enough, because the vibrations of the atoms can take energy only in quanta.",
+          he: "חוק דולון–פטי כפי שכותבים אותו היום. החום הסגולי c של יסוד מוצק, כפול המסה המולרית M שלו, נותן כמעט אותו קיבול חום למול של כל אחד מהם: שלוש פעמים קבוע הגזים R. החוק מתקיים ברוב המתכות בטמפרטורת החדר. הוא נכשל במוצקים קלים וקשים כמו יהלום, ובכל מוצק כשקר מספיק, כי התנודות של האטומים יכולות לקבל אנרגיה רק בקוונטים.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "heat-capacity-and-calorimetry" },
+      },
+      {
+        tex: "0.0949 \\times 3.957 = 0.3755",
+        text: {
+          en: "One row of their table, copper: the specific heat with water as 1, times the atomic weight with oxygen as 1. To read the product in today's units, multiply by 16 for the oxygen scale and by 4.186 J for the 15 °C calorie. That gives 25.1 J/(mol·K), within 1% of 3R. The unit they used hid how good the number was.",
+          he: "שורה אחת מהטבלה שלהם, נחושת: החום הסגולי כשהמים הם 1, כפול המשקל האטומי כשהחמצן הוא 1. כדי לקרוא את המכפלה ביחידות של היום כופלים ב־16 בגלל סולם החמצן וב־⁦4.186 J⁩ בגלל הקלוריה של ⁦15 °C⁩. מתקבל ⁦25.1 J/(mol·K)⁩, במרחק של פחות מ־1% מ־3R. היחידה שבה השתמשו הסתירה עד כמה המספר טוב.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "heat-capacity-and-calorimetry" },
+      },
+      {
+        tex: "C_V = 6 \\times \\tfrac{1}{2}R = 3R",
+        text: {
+          en: "Why the number is 3R, an explanation that came half a century after Dulong. Each atom of a solid vibrates about its place in three directions, and each direction has a kinetic and a potential energy: six quadratic terms. Equipartition gives every such term the same share, half of R for a mole, at any temperature high enough for the classical count to hold.",
+          he: "למה המספר הוא 3R, הסבר שהגיע חצי מאה אחרי דולון. כל אטום במוצק מתנודד סביב מקומו בשלושה כיוונים, ולכל כיוון יש אנרגיה קינטית ואנרגיה פוטנציאלית: שישה איברים ריבועיים. לפי עקרון החלוקה השווה כל איבר כזה מקבל אותו חלק, חצי R למול, בכל טמפרטורה שגבוהה מספיק כדי שהספירה הקלסית תהיה נכונה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "equipartition-and-degrees-of-freedom" },
+      },
+      {
+        tex: "h\\,\\rho = h'\\rho'",
+        text: {
+          en: "The balancing columns of the prize memoir. Two upright tubes of mercury, one hot and one cold, are joined at the bottom by a thin level tube. They press equally there, so the heights h and h′ are in the inverse ratio of the densities ρ and ρ′. Reading two heights gives the expansion of the mercury itself, whatever the glass does. Victor Regnault later refined the apparatus, and it became the standard one.",
+          he: "העמודים המאוזנים מהחיבור שזכה בפרס. שני צינורות זקופים של כספית, אחד חם ואחד קר, מחוברים בתחתית בצינור אופקי דק. הלחץ שם שווה משני הצדדים, ולכן הגבהים h ו־h′ הם ביחס הפוך לצפיפויות ρ ו־ρ′. קריאה של שני גבהים נותנת את ההתפשטות של הכספית עצמה, ולא משנה מה עושה הזכוכית. ויקטור רניו שכלל אחר כך את המכשיר, והוא נעשה המכשיר המקובל.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "what-is-temperature" },
+      },
+      {
+        tex: "\\gamma = \\frac{C_P}{C_V}",
+        text: {
+          en: "The ratio of the two heat capacities of a gas, at constant pressure and at constant volume. The speed of sound in a gas depends on it, and in 1829 Dulong found it for several gases from the note of a flute blown with each. His value for air, 1.421, is the number Julius Robert von Mayer put into his calculation of the mechanical equivalent of heat in 1842. Today's value for air is 1.40.",
+          he: "היחס בין שני קיבולי החום של גז, בלחץ קבוע ובנפח קבוע. מהירות הקול בגז תלויה בו, וב־1829 מצא אותו דולון לכמה גזים לפי הצליל של חליל שנשפו בו כל גז בתורו. הערך שלו לאוויר, 1.421, הוא המספר שיוליוס רוברט פון מאייר הכניס ב־1842 לחישוב שלו של השקול המכני של החום. הערך של היום לאוויר הוא 1.40.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "isothermal-and-adiabatic-processes" },
+      },
+    ],
+    table: {
+      title: { en: "Eight rows of the table of 1819", he: "שמונה שורות מהטבלה של 1819" },
+      intro: {
+        en: "The first three columns of numbers are theirs: specific heat with water as 1, atomic weight with oxygen as 1, and the product. The last column is the same product in today's units, multiplied by 16 and by 4.186 J. The rule predicts 3R = 24.9 J/(mol·K).",
+        he: "שלושת טורי המספרים הראשונים הם שלהם: חום סגולי כשהמים הם 1, משקל אטומי כשהחמצן הוא 1, והמכפלה. הטור האחרון הוא אותה מכפלה ביחידות של היום, אחרי כפל ב־16 וב־⁦4.186 J⁩. הכלל חוזה ⁦3R = 24.9 J/(mol·K)⁩.",
+      },
+      header: [
+        { en: "Element", he: "יסוד" },
+        { en: "Specific heat", he: "חום סגולי" },
+        { en: "Atomic weight", he: "משקל אטומי" },
+        { en: "Product", he: "מכפלה" },
+        { en: "J/(mol·K), converted", he: "⁦J/(mol·K)⁩, בהמרה" },
+      ],
+      rows: [
+        [{ en: "Bismuth", he: "ביסמוט" }, "0.0288", "13.30", "0.3830", "25.7"],
+        [{ en: "Lead", he: "עופרת" }, "0.0293", "12.95", "0.3794", "25.4"],
+        [{ en: "Gold", he: "זהב" }, "0.0298", "12.43", "0.3704", "24.8"],
+        [{ en: "Tin", he: "בדיל" }, "0.0514", "7.35", "0.3779", "25.3"],
+        [{ en: "Zinc", he: "אבץ" }, "0.0927", "4.03", "0.3736", "25.0"],
+        [{ en: "Copper", he: "נחושת" }, "0.0949", "3.957", "0.3755", "25.1"],
+        [{ en: "Iron", he: "ברזל" }, "0.1100", "3.392", "0.3731", "25.0"],
+        [{ en: "Sulphur", he: "גופרית" }, "0.1880", "2.011", "0.3780", "25.3"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/s3id13207780/page/n398/mode/1up",
+        label: { en: "The paper of 1819 in the Annales de chimie et de physique, volume 10, page 395, in French", he: "המאמר של 1819 ב־Annales de chimie et de physique‏, כרך 10, עמוד 395, בצרפתית" },
+        publisher: "Internet Archive, from the Wellcome Library",
+      },
+      {
+        url: "https://web.lemoyne.edu/giunta/petit.html",
+        label: { en: "The paper of 1819 in the English translation of the same year", he: "המאמר של 1819 בתרגום לאנגלית מאותה שנה" },
+        publisher: "Carmen Giunta, Le Moyne College",
+      },
+      {
+        url: "https://archive.org/details/s3id13207740/page/n116/mode/1up",
+        label: { en: "The prize memoir on thermometers and cooling, Annales, volume 7, page 113, in French", he: "החיבור שזכה בפרס, על מדי־חום ועל התקררות, Annales‏, כרך 7, עמוד 113, בצרפתית" },
+        publisher: "Internet Archive, from the Wellcome Library",
+      },
+      {
+        url: "https://arxiv.org/abs/1807.02270",
+        label: { en: "The strange case of Dr. Petit and Mr. Dulong: the law, its data and the charge of fraud (Roberto Piazza, 2018)", he: "המקרה המוזר של ד״ר פטי ומר דולון: החוק, הנתונים והאשמה בזיוף (רוברטו פיאצה, 2018)" },
+        publisher: "arXiv",
+      },
+      {
+        url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/dulong-pierre-louis",
+        label: { en: "Pierre Louis Dulong, with a list of his papers", he: "פייר לואי דולון, עם רשימת מאמריו" },
+        publisher: "Dictionary of Scientific Biography, on Encyclopedia.com",
+      },
+    ],
+    terms: ["dulong-petit-law", "molar-heat-capacity", "specific-heat-capacity", "calorimetry", "thermal-expansion", "thermometer", "thermal-radiation", "equipartition-theorem", "degrees-of-freedom"],
+  },
+  "humphry-davy": {
+    figures: [
+      figure("humphry-davy/air-holder-1800.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "The breathing machine of 1800", he: "מכונת הנשימה מ־1800" },
+        caption: {
+          en: "The frontispiece of Davy's book on nitrous oxide, laughing gas: the \"mercurial air-holder and breathing machine\" of the Pneumatic Institution in Bristol. A gas was stored in the vessel over mercury, and a person breathed it through the tube. With such apparatus Davy breathed the gas himself, described what he felt, and suggested that the gas might be used to dull pain in surgery.",
+          he: "האיור הפותח את ספרו של דייווי על גז הצחוק (חמצן דו־חנקני): ״מְכל האוויר הכספיתי ומכונת הנשימה״ של המכון הפנאומטי בבריסטול. גז נשמר בכלי מעל כספית, ואדם נשם אותו דרך הצינור. במכשירים כאלה נשם דייווי בעצמו את הגז, תיאר מה הרגיש, והציע שאפשר להשתמש בו כדי להקהות כאב בניתוחים.",
+        },
+        alt: {
+          en: "An engraved plate of a large cylindrical vessel on a stand with a counterweight on a wheel, a section through the same vessel, and a small drawing of tubes.",
+          he: "לוח חרוט של כלי גלילי גדול על מעמד עם משקולת נגדית על גלגל, חתך דרך אותו כלי ושרטוט קטן של צינורות.",
+        },
+      }),
+      figure("humphry-davy/gillray-1802.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "A lecture at the Royal Institution, 1802", he: "הרצאה במכון המלכותי, 1802" },
+        caption: {
+          en: "James Gillray's caricature \"Scientific Researches! New Discoveries in Pneumaticks!\", here in a copy engraved by C. Starcke. A lecturer, whom the Library of Congress tentatively names as Thomas Young, gives a gas to Sir J. C. Hippisley, with explosive results. The young man behind the bench with the bellows is Davy, in his second year at the Institution. The fashionable audience is taking notes.",
+          he: "הקריקטורה של ג׳יימס גילריי ״מחקרים מדעיים! תגליות חדשות בפנאומטיקה!״, כאן בהעתק שחרט ק׳ שטרקה. מרצה, שספריית הקונגרס מזהה בהיסוס כתומאס יאנג, נותן גז לסר ג׳ ק׳ היפיסלי, והתוצאה מתפוצצת. הצעיר שעומד מאחורי השולחן ומחזיק מפוח הוא דייווי, בשנתו השנייה במכון. הקהל האופנתי רושם הערות.",
+        },
+        alt: {
+          en: "A coloured print of a crowded lecture room: at a table of glass vessels a man holds a tube to another man's mouth while smoke bursts out behind him, and a young man beside them holds a pair of bellows.",
+          he: "הדפס צבעוני של אולם הרצאות מלא: ליד שולחן עמוס כלי זכוכית אדם מצמיד צינור לפיו של אדם אחר ועשן פורץ מאחוריו, ולידם צעיר שמחזיק מפוח.",
+        },
+      }),
+      figure("humphry-davy/safety-lamps-1858.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "Three miners' safety lamps", he: "שלוש מנורות ביטחון של כורים" },
+        caption: {
+          en: "The lamps in use in the collieries around Newcastle, from a paper by Nicholas Wood, 1858. In Davy's lamp, Fig. 23, the flame burns inside a tall cylinder of wire gauze. Air and gas pass through the gauze, but it cools a flame too much for the flame to get out and light the gas in the mine. Beside it are the lamps of George Stephenson and William Clanny, who worked on the same problem.",
+          he: "המנורות ששימשו במכרות הפחם סביב ניוקאסל, מתוך מאמר של ניקולס ווד מ־1858. במנורה של דייווי, איור 23, הלהבה בוערת בתוך גליל גבוה של רשת תיל. אוויר וגז עוברים דרך הרשת, אבל היא מקררת את הלהבה עד שהיא אינה יכולה לצאת ולהצית את הגז במכרה. לצידה המנורות של ג׳ורג׳ סטיבנסון ושל ויליאם קלני, שעבדו על אותה בעיה.",
+        },
+        alt: {
+          en: "A plate with three line drawings of tall lamps side by side, each with a ring at the top for carrying and a small burner at the base.",
+          he: "לוח ובו שלושה שרטוטי קו של מנורות גבוהות זו לצד זו, לכל אחת טבעת נשיאה למעלה ומבער קטן בבסיס.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "Q = m\\,L_f",
+        text: {
+          en: "The heat needed to melt a mass m of ice; for water the latent heat of fusion L_f is 334 kJ/kg. It is the test Davy's ice experiment of 1799 has to pass. His two slabs, each six inches by two by two thirds of an inch, held about 240 g of ice, so to melt them almost entirely would take about 80 kJ. Supplied in five minutes, that is some 270 W of friction between two wet pieces of ice. The water he collected was at 35 °F, above the freezing point, so heat had come in from outside. His reasoning was sound, but the experiment could not carry it.",
+          he: "החום שנדרש כדי להתיך מסה m של קרח; במים החום הכמוס של ההתכה L_f הוא ⁦334 kJ/kg⁩. זה המבחן שניסוי הקרח של דייווי מ־1799 צריך לעמוד בו. בשני הלוחות שלו, כל אחד שישה אינץ׳ על שניים על שני שלישים של אינץ׳, היו כ־⁦240 g⁩ קרח, ולכן כדי להתיך אותם כמעט לגמרי דרושים כ־⁦80 kJ⁩. אם החום הזה סופק בחמש דקות, מדובר ב־⁦270 W⁩ בערך של חיכוך בין שתי חתיכות קרח רטובות. המים שאסף היו ב־⁦35 °F⁩, מעל נקודת הקיפאון, כלומר חום נכנס מבחוץ. ההיגיון שלו היה נכון, אבל הניסוי לא יכול היה לשאת אותו.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "phase-changes-and-latent-heat" },
+      },
+    ],
+    links: [
+      {
+        url: "https://web.lemoyne.edu/GIUNTA/DAVYICE.html",
+        label: { en: "Davy's Essay on Heat, Light, and the Combinations of Light, 1799: the experiments on friction", he: "המסה של דייווי על החום, האור וצירופי האור, 1799: ניסויי החיכוך" },
+        publisher: "Carmen Giunta, Le Moyne College",
+      },
+      {
+        url: "https://archive.org/details/decompositionoff00davyrich",
+        label: { en: "The Decomposition of the Fixed Alkalies and Alkaline Earths: the Bakerian Lecture of 1807 on potassium and sodium", he: "פירוק האלקליות הקבועות והעפרות האלקליות: הרצאת בייקר מ־1807 על אשלגן ונתרן" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/jstor-107514",
+        label: { en: "An Account of an Invention for Giving Light in Explosive Mixtures of Fire-Damp in Coal Mines, 1816", he: "דיווח על המצאה לתאורה בתערובות נפיצות של גז מכרות במכרות פחם, 1816" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.sciencehistory.org/education/scientific-biographies/humphry-davy/",
+        label: { en: "Humphry Davy, a biography from the new manuscript sources", he: "האמפרי דייווי, ביוגרפיה לפי מקורות כתבי היד החדשים" },
+        publisher: "Science History Institute",
+      },
+      {
+        url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/davy-humphary",
+        label: { en: "Davy, Humphry, in the Dictionary of Scientific Biography", he: "דייווי, האמפרי, במילון הביוגרפיות המדעיות" },
+        publisher: "Encyclopedia.com",
+      },
+      {
+        url: "https://www.rigb.org/about-us/our-history",
+        label: { en: "The history of the Royal Institution, where he worked from 1801", he: "ההיסטוריה של המכון המלכותי, שבו עבד משנת 1801" },
+        publisher: "The Royal Institution",
+      },
+    ],
+    terms: ["caloric-theory", "heat", "latent-heat-of-fusion", "latent-heat", "friction", "mechanical-equivalent-of-heat", "thermal-conduction"],
+  },
+  "alexis-petit": {
+    figures: [
+      figure("alexis-petit/machines-1818.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The paper he wrote alone", he: "המאמר שכתב לבדו" },
+        caption: {
+          en: "The first page of Petit's paper of 1818 in the Annales de chimie et de physique, volume 8: on the use of the principle of vis viva in calculating the effect of machines. In the opening lines he says that the theory of machines, seen from this side, has almost entirely to be created. The pages that follow treat water wheels, the expansion of a gas behind a piston, and the heat needed to make steam.",
+          he: "העמוד הראשון של המאמר של פטי מ־1818, בכתב העת Annales de chimie et de physique‏, כרך 8: על השימוש בעקרון הכוח החי בחישוב הפעולה של מכונות. בשורות הפתיחה הוא כותב שתורת המכונות, מנקודת המבט הזאת, עוד צריכה להיבנות כמעט כולה. העמודים הבאים עוסקים בגלגלי מים, בהתפשטות של גז מאחורי בוכנה ובחום שנדרש כדי ליצור קיטור.",
+        },
+        alt: {
+          en: "A printed French page numbered 287, with the heading Sur l'Emploi du principe des forces vives dans le calcul de l'effet des machines and the line Par M. Petit above a block of text.",
+          he: "עמוד מודפס בצרפתית שמספרו 287, ובו הכותרת ⁦Sur l'Emploi du principe des forces vives dans le calcul de l'effet des machines⁩ והשורה ⁦Par M. Petit⁩ מעל גוש של טקסט.",
+        },
+        term: "vis-viva",
+      }),
+      figure("alexis-petit/heat-paper-1819.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "Petit's name first", he: "שמו של פטי ראשון" },
+        caption: {
+          en: "The heading of the paper of 1819: researches on some important points of the theory of heat, by Messrs Petit and Dulong, presented to the Académie des Sciences on 12 April 1819. On the prize memoir of the year before the names stood the other way round. No portrait of Petit with a known origin was found for this page, so this printed line stands in for one.",
+          he: "הכותרת של המאמר מ־1819: מחקרים על כמה נקודות חשובות בתורת החום, מאת האדונים פטי ודולון, שהוצג לפני האקדמיה למדעים ב־12 באפריל 1819. בחיבור שזכה בפרס שנה קודם לכן השמות הופיעו בסדר הפוך. לא נמצא לדף הזה דיוקן של פטי שמקורו ידוע, ולכן השורה המודפסת הזאת באה במקומו.",
+        },
+        alt: {
+          en: "The top of a printed French page: the title Recherches sur quelques points importans de la Théorie de la Chaleur, then Par MM. Petit et Dulong, and the date 12 avril 1819 in brackets.",
+          he: "החלק העליון של עמוד מודפס בצרפתית: הכותרת ⁦Recherches sur quelques points importans de la Théorie de la Chaleur⁩, אחריה ⁦Par MM. Petit et Dulong⁩, והתאריך ⁦12 avril 1819⁩ בסוגריים.",
+        },
+        term: "dulong-petit-law",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "c\\,M \\approx 3R = 24.9\\ \\mathrm{J/(mol\\,K)}",
+        text: {
+          en: "The Dulong–Petit law in today's form. Multiply the specific heat c of a solid element by its molar mass M and the answer is nearly the same for all of them, three times the gas constant R. Heavy atoms take less heat per gram only because a gram holds fewer of them. The law holds for most metals at room temperature. Diamond falls far below it, and so does every solid when it is cold enough.",
+          he: "חוק דולון–פטי בצורה של היום. כשכופלים את החום הסגולי c של יסוד מוצק במסה המולרית M שלו, התוצאה כמעט שווה בכולם: שלוש פעמים קבוע הגזים R. אטומים כבדים קולטים פחות חום לגרם רק מפני שבגרם יש פחות מהם. החוק מתקיים ברוב המתכות בטמפרטורת החדר. יהלום נמצא הרחק מתחתיו, וכך גם כל מוצק כשקר מספיק.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "heat-capacity-and-calorimetry" },
+      },
+      {
+        tex: "g M H = \\tfrac{1}{2} M V^2",
+        text: {
+          en: "The opening step of the paper of 1818. Lifting a mass M to a height H is an effect measured by gMH. A body that falls from H reaches a speed V with V² = 2gH, so the same effect can be written as half a vis viva, the mass times the square of the speed. Today gMH is called work, and ½MV² kinetic energy.",
+          he: "הצעד הראשון במאמר מ־1818. הרמה של מסה M לגובה H היא פעולה שנמדדת ב־gMH. גוף שנופל מהגובה H מגיע למהירות V שמקיימת ⁦V² = 2gH⁩, ולכן אפשר לכתוב את אותה פעולה כחצי מהכוח החי, המסה כפול ריבוע המהירות. היום קוראים ל־gMH עבודה, ול־⁦½MV²⁩ אנרגיה קינטית.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "energy-and-work" },
+      },
+      {
+        tex: "W = P\\,\\Delta V = 9.8 \\times 10^{4}\\ \\mathrm{Pa} \\times 1.7 \\times 10^{-3}\\ \\mathrm{m^3} \\approx 167\\ \\mathrm{J}",
+        text: {
+          en: "Petit's steam example in today's units. A gram of water becomes about 1,700 cm³ of steam at 100 °C, pushing with the pressure of a column of water 10 metres high. Pushing a piston through that volume does about 167 J of work, enough to lift 17 kilograms through one metre, which is the figure he printed. The heat spent to warm the water from 0 °C and turn it to steam is about 2,700 J, so only a sixteenth of it comes out as work.",
+          he: "הדוגמה של פטי לקיטור, ביחידות של היום. גרם מים הופך לכ־1,700 סמ״ק של קיטור ב־⁦100 °C⁩, שדוחף בלחץ של עמוד מים בגובה 10 מטרים. דחיפה של בוכנה לאורך הנפח הזה עושה עבודה של כ־⁦167 J⁩, מספיק כדי להרים 17 קילוגרם לגובה מטר אחד, וזה המספר שהדפיס. החום שהושקע כדי לחמם את המים מ־⁦0 °C⁩ ולהפוך אותם לקיטור הוא כ־⁦2,700 J⁩, כך שרק חלק אחד משישה־עשר ממנו יוצא כעבודה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "work-and-pv-diagrams" },
+      },
+      {
+        tex: "v_{\\text{paddle}} = \\tfrac{1}{2}\\, v_{\\text{stream}}",
+        text: {
+          en: "A result from the same paper. A paddle wheel pushed by a stream does nothing if it stands still and nothing if it moves as fast as the water. Petit showed that it does most when the paddles move at half the speed of the stream, and that even then it uses only half of the water's vis viva. He noted that John Smeaton's experiments had given nearly the same answer.",
+          he: "תוצאה מאותו מאמר. גלגל כפות שזרם דוחף אותו לא עושה דבר כשהוא עומד, ולא עושה דבר כשהוא נע במהירות של המים. פטי הראה שהוא עושה הכי הרבה כשהכפות נעות בחצי ממהירות הזרם, ושגם אז הוא מנצל רק חצי מהכוח החי של המים. הוא ציין שהניסויים של ג׳ון סמיטון נתנו כמעט אותה תשובה.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "energy-and-work" },
+      },
+    ],
+    table: {
+      title: { en: "A short life in dates", he: "חיים קצרים בתאריכים" },
+      intro: {
+        en: "The ages are counted from his birthday, 2 October 1791.",
+        he: "הגילים נספרים מיום הולדתו, 2 באוקטובר 1791.",
+      },
+      header: [
+        { en: "Year", he: "שנה" },
+        { en: "Age", he: "גיל" },
+        { en: "What happened", he: "מה קרה" },
+      ],
+      rows: [
+        ["1807", "16", { en: "Enters the École Polytechnique, first in the examination", he: "נכנס לאקול פוליטקניק, ראשון בבחינה" }],
+        ["1809", "17", { en: "Leaves it ranked outside the list", he: "מסיים בדירוג שמחוץ לרשימה" }],
+        ["1811", "20", { en: "Doctorate, on capillary action", he: "דוקטורט, על הנימיות" }],
+        ["1815", "23", { en: "Professor of physics at the Polytechnique; first work with Dulong", he: "פרופסור לפיזיקה בפוליטקניק; העבודה הראשונה עם דולון" }],
+        ["1818", "26", { en: "Prize of the Académie, with Dulong; the paper on machines", he: "פרס האקדמיה, עם דולון; המאמר על המכונות" }],
+        ["1819", "27", { en: "The law of atomic heats, presented on 12 April", he: "חוק החום האטומי, שהוצג ב־12 באפריל" }],
+        ["1820", "28", { en: "Dies in Paris on 21 June", he: "מת בפריז ב־21 ביוני" }],
+      ],
+    },
+    links: [
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Petit/",
+        label: { en: "Alexis Thérèse Petit: a biography with the school years and the family", he: "אלכסיס תרז פטי: ביוגרפיה עם שנות הלימודים והמשפחה" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+      {
+        url: "https://archive.org/details/s3id13207780/page/n398/mode/1up",
+        label: { en: "The paper of 1819 in the Annales de chimie et de physique, volume 10, page 395, in French", he: "המאמר של 1819 ב־Annales de chimie et de physique‏, כרך 10, עמוד 395, בצרפתית" },
+        publisher: "Internet Archive, from the Wellcome Library",
+      },
+      {
+        url: "https://web.lemoyne.edu/giunta/petit.html",
+        label: { en: "The paper of 1819 in the English translation of the same year", he: "המאמר של 1819 בתרגום לאנגלית מאותה שנה" },
+        publisher: "Carmen Giunta, Le Moyne College",
+      },
+      {
+        url: "https://archive.org/details/s3id13207760/page/n290/mode/1up",
+        label: { en: "The paper on machines and vis viva, Annales, volume 8, page 287, in French", he: "המאמר על מכונות ועל הכוח החי, Annales‏, כרך 8, עמוד 287, בצרפתית" },
+        publisher: "Internet Archive, from the Wellcome Library",
+      },
+      {
+        url: "https://arxiv.org/abs/1807.02270",
+        label: { en: "The strange case of Dr. Petit and Mr. Dulong: the two men, the law and its data (Roberto Piazza, 2018)", he: "המקרה המוזר של ד״ר פטי ומר דולון: שני האנשים, החוק והנתונים שלו (רוברטו פיאצה, 2018)" },
+        publisher: "arXiv",
+      },
+    ],
+    terms: ["dulong-petit-law", "molar-heat-capacity", "specific-heat-capacity", "vis-viva", "work", "kinetic-energy", "thermal-expansion", "thermometer", "heat-engine"],
+  },
+  "julius-von-mayer": {
+    figures: [
+      figure("julius-von-mayer/heilbronn-monument.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "The monument in Heilbronn", he: "האנדרטה בהיילברון" },
+        caption: {
+          en: "The monument to Mayer on the market square of Heilbronn, in front of the town hall and its astronomical clock, photographed by Heinrich Schuler a few years after it was unveiled on 25 November 1892. The plinth carries only two words, Robert Mayer. The town that had seen him taken to the asylum set him in bronze fourteen years after his death.",
+          he: "האנדרטה של מאייר בכיכר השוק של היילברון, מול בית העירייה והשעון האסטרונומי שלו, בצילום של היינריך שולר מהשנים הראשונות אחרי שנחנכה ב־25 בנובמבר 1892. על הכן כתובות רק שתי מילים, Robert Mayer. העיר שראתה אותו נלקח לבית החולים לחולי נפש יצקה אותו בברונזה ארבע־עשרה שנה אחרי מותו.",
+        },
+        alt: {
+          en: "An old sepia photograph of a bronze seated figure on a tall stone plinth lettered ROBERT MAYER, with a fountain basin at its foot and a town hall with a large ornate clock behind.",
+          he: "תצלום ישן בגוון חום של דמות ברונזה יושבת על כן אבן גבוה שעליו הכתובת ROBERT MAYER, לרגליו אגן של מזרקה ומאחוריו בית עירייה עם שעון גדול ומעוטר.",
+        },
+      }),
+      figure("julius-von-mayer/mechanical-equivalent-page.avif", {
+        beside: "formulas",
+        at: 1,
+        title: { en: "The sentence with 365 metres", he: "המשפט עם 365 המטרים" },
+        caption: {
+          en: "Page 11 of The Mechanics of Heat, the collection of 1867, which reprints the paper of 1842. The second paragraph holds the whole result: with the ratio of the heat capacities of air set at 1.421, the fall of a weight from a height of about 365 m corresponds to the warming of an equal weight of water from 0° to 1°. The lines after it compare this with the best steam engines, which turn only a small part of their heat into motion.",
+          he: "עמוד 11 בספר ״המכניקה של החום״, הקובץ מ־1867, שבו נדפס מחדש המאמר מ־1842. בפסקה השנייה נמצאת התוצאה כולה: כשהיחס בין קיבולי החום של האוויר נקבע כ־1.421, נפילה של משקל מגובה של כ־365 מטר שקולה לחימום של משקל שווה של מים מ־0° ל־1°. השורות שאחריה משוות זאת למנועי הקיטור הטובים ביותר, שהופכים רק חלק קטן מהחום שלהם לתנועה.",
+        },
+        alt: {
+          en: "A printed German page numbered 11, set in roman type; near the bottom the figures 1,421 and 365 m stand out in the text.",
+          he: "עמוד מודפס בגרמנית שמספרו 11, באותיות לטיניות; סמוך לתחתית בולטים בטקסט המספרים 1,421 ו־⁦365 m⁩.",
+        },
+        term: "mechanical-equivalent-of-heat",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "C_P - C_V = R",
+        text: {
+          en: "Mayer's relation, as it is written today for a mole of an ideal gas. Warming the gas at constant pressure takes more heat than warming it at constant volume, because the gas expands and does work on its surroundings. The difference is exactly that work, R for each kelvin. Mayer read the relation the other way round: knowing both heat capacities, he used it to find how much work a unit of heat is worth.",
+          he: "הקשר של מאייר, כפי שכותבים אותו היום למול של גז אידאלי. חימום של הגז בלחץ קבוע דורש יותר חום מחימום בנפח קבוע, כי הגז מתפשט ועושה עבודה על הסביבה. ההפרש הוא בדיוק העבודה הזאת, R לכל קלווין. מאייר קרא את הקשר בכיוון ההפוך: הוא ידע את שני קיבולי החום, ומצא בעזרתם כמה עבודה שווה יחידה אחת של חום.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "heat-capacity-and-calorimetry" },
+      },
+      {
+        tex: "\\frac{1033\\ \\mathrm{g} \\times \\tfrac{1}{274}\\ \\mathrm{cm}}{1.03 \\times 10^{-4}\\ \\mathrm{cal}} \\approx 365\\ \\mathrm{m}\\ \\text{per calorie and gram}",
+        text: {
+          en: "His calculation, printed in 1845. A cubic centimetre of air under a column of mercury 76 cm high carries 1,033 grams on each square centimetre. Warmed by one degree it expands by 1/274 of its volume and lifts that weight through 1/274 cm. The extra heat this takes, beyond warming at constant volume, he worked out as 1.03 × 10⁻⁴ calories. Dividing the work by the heat gives the height from which a gram must fall to yield one calorie.",
+          he: "החישוב שלו, שנדפס ב־1845. סנטימטר מעוקב של אוויר מתחת לעמוד כספית בגובה 76 ס״מ נושא 1,033 גרם על כל סנטימטר מרובע. כשמחממים אותו במעלה אחת הוא מתפשט ב־1/274 מנפחו, ומרים את המשקל הזה לגובה של 1/274 ס״מ. את החום הנוסף שנדרש לכך, מעבר לחימום בנפח קבוע, חישב כ־⁦1.03 × 10⁻⁴⁩ קלוריות. חילוק העבודה בחום נותן את הגובה שממנו גרם אחד צריך ליפול כדי לתת קלוריה אחת.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "work-and-pv-diagrams" },
+      },
+      {
+        tex: "g\\,h = 9.81\\ \\mathrm{m/s^2} \\times 365\\ \\mathrm{m} \\approx 3.58\\ \\mathrm{kJ/kg}",
+        text: {
+          en: "The number of 1842 in today's units. A kilogram that falls 365 metres gives up about 3.58 kJ. Warming a kilogram of water by one degree really takes 4.19 kJ, which matches a fall of 427 metres. Mayer was about 15% low, because the measurements of air he used were not yet good enough. James Joule's paddle wheel, which measured the exchange directly, gave 4.16 by 1850.",
+          he: "המספר מ־1842 ביחידות של היום. קילוגרם שנופל 365 מטר מוסר כ־⁦3.58 kJ⁩. חימום של קילוגרם מים במעלה אחת דורש למעשה ⁦4.19 kJ⁩, וזה מתאים לנפילה מגובה 427 מטר. מאייר קיבל ערך נמוך בכ־15%, כי מדידות האוויר שהשתמש בהן עוד לא היו טובות מספיק. גלגל הכפות של ג׳יימס ג׳ול, שמדד את ההמרה ישירות, נתן 4.16 עד 1850.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "heat-and-the-caloric-theory" },
+      },
+      {
+        tex: "\\Delta U = Q - W",
+        text: {
+          en: "The first law of thermodynamics, the careful form of what Mayer claimed in 1842. The energy U inside a body changes by the heat Q that enters it, less the work W that it does. Mayer's calculation also needs something he assumed without saying so: a gas that expands without pushing anything uses no heat. He knew an experiment by Joseph Louis Gay-Lussac that supported this, and cited it in 1845.",
+          he: "החוק הראשון של התרמודינמיקה, הצורה הזהירה של מה שמאייר טען ב־1842. האנרגיה U שבתוך גוף משתנה בחום Q שנכנס אליו, פחות העבודה W שהוא עושה. החישוב של מאייר נשען גם על הנחה שלא אמר במפורש: גז שמתפשט בלי לדחוף דבר לא צורך חום. הוא הכיר ניסוי של ז׳וזף לואי גה־ליסאק שתמך בכך, והביא אותו ב־1845.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "internal-energy-and-the-first-law" },
+      },
+    ],
+    table: {
+      title: { en: "The numbers in Mayer's calculation", he: "המספרים בחישוב של מאייר" },
+      intro: {
+        en: "Everything is for one cubic centimetre of air at 0 °C under one atmosphere, warmed by one degree. The last column repeats his steps with today's values.",
+        he: "הכול מתייחס לסנטימטר מעוקב אחד של אוויר ב־⁦0 °C⁩ ובלחץ של אטמוספרה אחת, שמחממים במעלה אחת. הטור האחרון חוזר על הצעדים שלו עם הערכים של היום.",
+      },
+      header: [
+        { en: "Quantity", he: "גודל" },
+        { en: "Mayer", he: "מאייר" },
+        { en: "Today", he: "היום" },
+      ],
+      rows: [
+        [{ en: "Heat to warm it at constant pressure", he: "החום לחימום בלחץ קבוע" }, "3.47 × 10⁻⁴ cal", "3.10 × 10⁻⁴ cal"],
+        [{ en: "Ratio of the two heat capacities", he: "היחס בין שני קיבולי החום" }, "1.421", "1.400"],
+        [{ en: "Extra heat that pays for the expansion", he: "החום הנוסף שמשלם על ההתפשטות" }, "1.03 × 10⁻⁴ cal", "0.89 × 10⁻⁴ cal"],
+        [{ en: "Expansion for one degree", he: "ההתפשטות במעלה אחת" }, "1/274", "1/273"],
+        [{ en: "Fall that equals one calorie for a gram", he: "הנפילה ששקולה לקלוריה אחת לגרם" }, "365 m", "427 m"],
+        [{ en: "The same in joules for a calorie", he: "אותו דבר בג׳אול לקלוריה" }, "3.58", "4.19"],
+      ],
+    },
+    links: [
+      {
+        url: "https://web.lemoyne.edu/giunta/mayer.html",
+        label: { en: "Remarks on the Forces of Inorganic Nature: the paper of 1842 in the English translation of 1862", he: "הערות על הכוחות של הטבע הדומם: המאמר מ־1842 בתרגום לאנגלית מ־1862" },
+        publisher: "Carmen Giunta, Le Moyne College",
+      },
+      {
+        url: "https://archive.org/details/b22354797/page/n18/mode/1up",
+        label: { en: "Die Mechanik der Wärme, 1867: the collected papers, open at page 11, in German", he: "Die Mechanik der Wärme‏, 1867: כל הכתבים, פתוח בעמוד 11, בגרמנית" },
+        publisher: "Internet Archive, from the Royal College of Surgeons of England",
+      },
+      {
+        url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/mayer-julius-robert",
+        label: { en: "Julius Robert Mayer: the life and each of his papers in detail", he: "יוליוס רוברט מאייר: חייו וכל אחד ממאמריו בפירוט" },
+        publisher: "Dictionary of Scientific Biography, on Encyclopedia.com",
+      },
+      {
+        url: "https://www.deutsche-biographie.de/sfz59524.html",
+        label: { en: "Mayer, Julius Robert von, in two German national biographies, in German", he: "Mayer, Julius Robert von, בשתי ביוגרפיות לאומיות גרמניות, בגרמנית" },
+        publisher: "Deutsche Biographie",
+      },
+    ],
+    terms: ["mechanical-equivalent-of-heat", "conservation-of-energy", "first-law-of-thermodynamics", "internal-energy", "heat", "work", "molar-heat-capacity", "calorie", "joule"],
+  },
 };

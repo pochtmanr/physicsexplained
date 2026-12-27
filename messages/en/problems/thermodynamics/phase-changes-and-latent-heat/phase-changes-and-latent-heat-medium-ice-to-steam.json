@@ -1,0 +1,62 @@
+{
+  "statement": "A heater of power 2.0 kW warms 0.50 kg of ice from −20 °C until all of it has become steam at 100 °C, at atmospheric pressure and with no heat lost. Find the heat that goes into raising the temperature, the heat that goes into the two changes of phase, the total, and the time it takes. Use c = 2.09 kJ/(kg·K) for ice and 4.186 kJ/(kg·K) for water, L_f = 334 kJ/kg and L_v = 2260 kJ/kg.",
+  "steps": {
+    "approach": {
+      "prompt": "How many separate pieces does the heat have, and of what kind?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "One: Q = m·c·ΔT with ΔT = 120 K and the specific heat of water.",
+          "why": "Ice and water have different specific heats, and this leaves out both changes of phase, which here are most of the heat."
+        },
+        {
+          "id": "b",
+          "text": "Two: m·L_f and m·L_v. The warming is negligible.",
+          "why": "The warming legs add up to 230 kJ, more than the heat of melting. They cannot be dropped."
+        },
+        {
+          "id": "c",
+          "text": "Three: warm the ice, warm the water, boil it. Melting at 0 °C needs no heat because the temperature does not change.",
+          "why": "A constant temperature does not mean no heat. Melting takes 334 kJ for each kilogram while the thermometer stays at 0 °C; that is what latent heat is."
+        },
+        {
+          "id": "d",
+          "text": "Four: warm the ice to 0 °C, melt it, warm the water to 100 °C, boil it away."
+        }
+      ]
+    },
+    "Q_warm": {
+      "prompt": "Find the heat that raises the temperature: the ice from −20 °C to 0 °C plus the water from 0 °C to 100 °C, in kJ.",
+      "hint": "Q = m·c_ice·20 K + m·c_water·100 K.",
+      "commonMistakes": [
+        "used the specific heat of water for the ice as well",
+        "took the rise as 120 K in one step"
+      ]
+    },
+    "Q_latent": {
+      "prompt": "Find the heat for the two changes of phase, melting and boiling away, in kJ.",
+      "hint": "Q = m·L_f + m·L_v.",
+      "commonMistakes": [
+        "forgot the melting and counted only the boiling",
+        "did not multiply by the mass of 0.50 kg"
+      ]
+    },
+    "Q_total": {
+      "prompt": "Find the total heat, in kJ.",
+      "hint": "Add the two results.",
+      "commonMistakes": [
+        "added only three of the four pieces"
+      ]
+    },
+    "t": {
+      "prompt": "Find the time the 2.0 kW heater needs, in minutes.",
+      "hint": "t = Q / P. With Q in kJ and P in kW the answer is in seconds; divide by 60.",
+      "commonMistakes": [
+        "gave the answer in seconds (764)",
+        "multiplied by the power instead of dividing"
+      ]
+    }
+  },
+  "finalAnswerProse": "The heat is 230 kJ for warming plus 1297 kJ for the changes of phase, 1527 kJ in all, which a 2.0 kW heater delivers in about 12.7 minutes.",
+  "walkthrough": "The heating curve has four legs here.\n\nWarming the ice: 0.50 × 2.09 × 20 = 20.9 kJ. Warming the water: 0.50 × 4.186 × 100 = 209.3 kJ. Together the two sloping legs take 230.2 kJ.\n\nMelting: 0.50 × 334 = 167 kJ. Boiling away: 0.50 × 2260 = 1130 kJ. Together the two flat legs take 1297 kJ.\n\nTotal: 230.2 + 1297 = 1527.2 kJ. At 2.0 kW that is 1527.2 / 2.0 = 764 s, or 12.7 minutes.\n\nNote the proportions. Eighty-five percent of the heat went in while the temperature was not changing, and the boiling alone took 9.4 of the 12.7 minutes."
+}

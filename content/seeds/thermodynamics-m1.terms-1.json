@@ -1,0 +1,114 @@
+{
+ "glossary": [
+  {
+   "slug": "thermometer",
+   "title": "Thermometer",
+   "subtitle": "An instrument that measures temperature: it comes to the temperature of what it touches and shows its own.",
+   "definition": [
+    "A thermometer is an instrument that measures temperature. It contains something that changes in a known way as it warms, such as the length of a thread of liquid, the resistance of a wire or the voltage of a junction, and a scale that turns the change into a number. A contact thermometer works by thermal equilibrium: it exchanges heat with the body until the two temperatures agree, and then shows its own.",
+    "In a liquid-in-glass thermometer a bulb feeds a fine bore, so the small swelling of the liquid becomes a long movement of the thread; mercury serves from −38.8 °C to 356.7 °C, ethanol from −114 °C to 78 °C. A platinum wire has 100 Ω at 0 °C and 138.5 Ω at 100 °C, a type K thermocouple gives about 41 microvolts per degree, and an infrared thermometer reads the radiation a body emits without touching it.",
+    "A scale is made by marking fixed points, such as melting ice and boiling water. Different thermometers marked this way agree at the marks and not between them, which is why readings are converted to the kelvin scale. A thermometer must be small beside what it measures and needs time to settle. It is not the same as a thermoscope, which shows a change but has no agreed numbers."
+   ],
+   "history": "Santorio Santorio of Padua described an air thermoscope in print in 1612; whether Galileo made one earlier is not known. Joseph Solomon Delmedigo described a sealed liquid thermometer in 1629, and such instruments were made in Florence about 1654. Daniel Fahrenheit made reliable mercury thermometers from 1714 and published his scale in 1724; Anders Celsius proposed 100 steps between boiling and freezing water in 1742. Thomas Seebeck found the thermocouple effect in 1821, and William Siemens proposed the platinum thermometer in 1871.",
+   "category": "instrument",
+   "relatedPhysicists": [
+    "galileo-galilei",
+    "daniel-fahrenheit",
+    "anders-celsius"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "what-is-temperature"
+    }
+   ]
+  },
+  {
+   "slug": "temperature",
+   "title": "Temperature",
+   "subtitle": "How hot or cold a body is: the quantity that decides which way heat flows and becomes equal when it stops.",
+   "definition": [
+    "Temperature is the quantity that tells how hot or cold a body is, and so which way heat will flow. Put two bodies in contact and heat passes from the one at the higher temperature to the one at the lower until the two are equal. Its SI unit is the kelvin (K); everyday scales are Celsius and Fahrenheit, with K = °C + 273.15.",
+    "In a gas the kelvin temperature is in proportion to the average kinetic energy with which the molecules fly about, (3/2)k_BT per molecule: 6.21 × 10⁻²¹ J at 300 K, where nitrogen molecules have a root-mean-square speed of 517 m/s. That holds for the flight of molecules in an ordinary gas and is not the general definition. In general 1/T is the entropy a system gains per joule of energy added.",
+    "Temperature is not heat and not an amount of energy. Two cups of water at 40 °C poured together are still at 40 °C, with twice the energy. A body does not contain heat; it holds internal energy, and heat is energy passing between bodies because their temperatures differ. A temperature belongs to matter in equilibrium: a single molecule has none."
+   ],
+   "history": "Temperature became a measured quantity with the thermoscope, described by Santorio Santorio in 1612, and with the reproducible scales of Daniel Fahrenheit (1724) and Anders Celsius (1742). William Thomson, later Lord Kelvin, defined it without reference to any substance in 1848, and with James Joule gave the form used today in 1854. James Clerk Maxwell tied it to the spread of molecular speeds in 1860. The kelvin was fixed by the triple point of water in 1954 and by the Boltzmann constant in 2019.",
+   "category": "concept",
+   "relatedPhysicists": [
+    "galileo-galilei",
+    "lord-kelvin"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "what-is-temperature"
+    },
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "the-ideal-gas-law"
+    }
+   ]
+  },
+  {
+   "slug": "kelvin-scale",
+   "title": "Kelvin scale",
+   "subtitle": "The temperature scale of science: it counts from absolute zero in steps of one Celsius degree, K = °C + 273.15.",
+   "definition": [
+    "The kelvin scale is the temperature scale that counts upwards from absolute zero in steps the size of a degree Celsius. Its unit is the kelvin, symbol K, written without a degree sign. To convert, add 273.15 to the Celsius value: ice melts at 273.15 K and a room at 20 °C is at 293.15 K.",
+    "Because its zero is the true lower end of temperature, ratios mean something: 300 K is twice 150 K, and a thin gas has twice the pressure at 300 K that it has at 150 K in the same vessel. The laws of gases, heat engines and radiation are therefore written in kelvin. A gas thermometer measures on this scale as 273.16 K times a ratio of pressures, in the limit of a very thin filling, where all gases agree.",
+    "The scale does not depend on any substance. It is defined so that the temperatures of two bodies are in the ratio of the heats an ideal engine exchanges with them. Since 2019 the size of the kelvin is set by the exact value of the Boltzmann constant, 1.380649 × 10⁻²³ J/K. Negative kelvin values do not occur for ordinary matter."
+   ],
+   "history": "William Thomson, later Lord Kelvin, proposed an absolute scale in 1848, based on the work of an ideal heat engine; on that first scale absolute zero lay infinitely far down. The scale in use today came in 1854 from his work with James Joule. In 1954 the triple point of water was fixed at exactly 273.16 degrees Kelvin, in 1967 the unit was renamed the kelvin, and since 20 May 2019 it is defined by the Boltzmann constant.",
+   "category": "concept",
+   "relatedPhysicists": [
+    "lord-kelvin"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "what-is-temperature"
+    },
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "the-third-law"
+    }
+   ]
+  },
+  {
+   "slug": "thermal-equilibrium",
+   "title": "Thermal equilibrium",
+   "subtitle": "The state of bodies that could exchange heat and do not, because they are at the same temperature.",
+   "definition": [
+    "Two bodies are in thermal equilibrium when no heat flows between them although nothing stops it. That happens when, and only when, they are at the same temperature. Bodies in contact reach it by themselves: heat passes from the hotter to the colder until the difference is gone.",
+    "If they exchange heat only with each other, they meet at the average of their starting temperatures weighted by their heat capacities, T_f = (C_A T_A + C_B T_B)/(C_A + C_B). Equal blocks at 80 °C and 20 °C meet at 50 °C; 100 g of iron at 100 °C in 200 g of water at 20 °C ends at 24 °C. The gap closes exponentially: it shrinks by the same fraction in every equal stretch of time.",
+    "Equilibrium is not rest: energy still passes both ways, in equal amounts. It is not a steady state either, in which temperatures are constant while heat flows through. And it is only one part of thermodynamic equilibrium, which also needs balanced pressures and no chemical change in progress."
+   ],
+   "history": "Isaac Newton's paper of 1701 took the rate of cooling to be in proportion to the temperature difference. Pierre Prévost argued in 1791 that bodies in equilibrium go on radiating and receive as much as they emit. Joseph Fourier gave the mathematics of how temperatures even out in 1807 and 1822. That equilibrium carries over through a third body was stated as a postulate by Constantin Carathéodory in 1909 and named the zeroth law by Ralph Fowler and Edward Guggenheim in 1939.",
+   "category": "concept",
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "what-is-temperature"
+    }
+   ]
+  },
+  {
+   "slug": "zeroth-law-of-thermodynamics",
+   "title": "Zeroth law of thermodynamics",
+   "subtitle": "If two bodies are each in thermal equilibrium with a third, they are in equilibrium with each other.",
+   "definition": [
+    "The zeroth law of thermodynamics says that if two bodies are each in thermal equilibrium with a third, they are in thermal equilibrium with each other. If A is as warm as C and B is as warm as C, no heat flows between A and B when they touch.",
+    "The third body can be a thermometer, so the law is what lets one thermometer compare bodies that never meet. It also makes temperature a property a body has: all bodies in mutual equilibrium share one label. The law is a fact of experience and not of logic, since many relations do not carry over through a third party.",
+    "The law says when two temperatures are equal. It does not fix a scale, and it does not say which way heat flows between unequal temperatures; both come from the second law. Different thermometers all obey it and still give different numbers between their fixed points."
+   ],
+   "history": "Thermometer makers relied on the law from the seventeenth century. James Clerk Maxwell discussed it in his Theory of Heat in 1871, and Constantin Carathéodory stated it as a postulate in 1909. According to Arnold Sommerfeld, Ralph Fowler coined the name while discussing a 1935 textbook by Meghnad Saha and B. N. Srivastava. Fowler and Edward Guggenheim wrote in 1939 that the postulate \"could with advantage be known as the zeroth law of thermodynamics\".",
+   "category": "concept",
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "what-is-temperature"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Cooling Rate and Time Constant",
+  "whatItSolves": "States Newton's law of cooling as a rate: a body's temperature approaches that of its surroundings at a rate proportional to the remaining difference. The time constant τ = mc/(hA) is the time in which the difference falls by a factor e.",
+  "whenToUse": "Estimating how long a drink, a thermometer bulb or a machine part takes to cool or warm; comparing a small object with a large one (τ grows with size); finding the heat-transfer coefficient h from a measured cooling curve.",
+  "whenNotTo": "Large temperature differences, where radiation (T⁴) and natural convection do not stay proportional to the difference. A body that is hotter inside than at its surface. Across melting, freezing or boiling, where heat flows without a change of temperature.",
+  "commonMistakes": "Using the temperature itself instead of its excess over the surroundings. Treating h as a property of the material; it describes the surface and the air flow. Expecting twice the mass to cool in twice the time for the same shape: the area grows too. Mixing minutes and seconds.",
+  "validity": "An approximation with two conditions: the heat loss is proportional to the temperature difference, and the body is at one temperature throughout. The first holds for conduction, forced convection and small differences; the second when the body conducts heat inside itself much better than it loses it at the surface.",
+  "symbols": {
+    "T": "Temperature of the body.",
+    "T0": "Temperature of the surroundings, taken as constant. (The entry for Newton's law of cooling calls this T_eq and uses T₀ for the starting temperature.)",
+    "t": "Time.",
+    "tau": "Time constant: the excess temperature falls to 37 % of its value in one τ. It is 1/k, where k is the rate constant in Newton's law of cooling.",
+    "m": "Mass of the body.",
+    "c": "Specific heat capacity of the body.",
+    "h": "Heat-transfer coefficient of the surface: watts lost per square metre per kelvin of difference.",
+    "A": "Surface area through which the heat is lost."
+  }
+}

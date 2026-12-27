@@ -1,0 +1,15 @@
+{
+  "name": "Equilibrium Temperature of Two Bodies",
+  "whatItSolves": "Gives the common temperature two bodies reach when they are put in contact and exchange heat only with each other. It is the average of the two starting temperatures, each weighted by its body's heat capacity.",
+  "whenToUse": "A hot block against a cold one, a thermometer dipped in a liquid, any two bodies inside good insulation. It also shows how much a thermometer disturbs what it measures: little, if its heat capacity is small.",
+  "whenNotTo": "When heat leaks to the surroundings during the exchange. When either body melts, freezes, boils or condenses on the way, which takes or gives heat with no change of temperature. When a heat capacity changes much over the range. For the temperature of the touching surfaces in the first moments, which depends on how fast each material conducts and stores heat: that is the contact temperature.",
+  "commonMistakes": "Taking the plain average of the two temperatures when the heat capacities differ. Using masses in place of heat capacities for bodies of different materials. Mixing kelvin and degrees Celsius among the three temperatures.",
+  "validity": "Exact for an isolated pair with constant heat capacities and no change of state: it is the conservation of energy. Any temperature scale may be used, as long as it is the same for all three temperatures.",
+  "symbols": {
+    "T_f": "Common final temperature.",
+    "C_A": "Heat capacity of body A: the energy needed to warm it by one kelvin, its mass times its specific heat capacity.",
+    "T_A": "Starting temperature of body A.",
+    "C_B": "Heat capacity of body B.",
+    "T_B": "Starting temperature of body B."
+  }
+}

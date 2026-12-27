@@ -1,0 +1,55 @@
+{
+  "statement": "A 120 g piece of an unknown metal is heated to 100 °C and dropped into 150 g of water at 20.0 °C, in a cup whose own heat capacity can be neglected. No heat escapes, and the water settles at 23.4 °C. Take c = 4.186 J/(g·K) for water and R = 8.314 J/(mol·K). Find the heat the water gained, the specific heat of the metal, and the molar mass that the Dulong–Petit law then predicts. Name the metal.",
+  "steps": {
+    "Q": {
+      "prompt": "Find the heat gained by the water, in joules.",
+      "hint": "Q = m_w c_w ΔT, with ΔT = 23.4 − 20.0 = 3.4 K.",
+      "commonMistakes": [
+        "used the final temperature 23.4 instead of the 3.4 K rise",
+        "used the metal's mass with the water's specific heat"
+      ]
+    },
+    "c_s": {
+      "prompt": "Find the specific heat of the metal, in J/(g·K).",
+      "hint": "The metal lost the same heat while falling from 100 °C to 23.4 °C: c_s = Q / (m_s × 76.6 K).",
+      "commonMistakes": [
+        "used 100 − 20.0 = 80 K for the metal's fall",
+        "divided by the water's mass instead of the metal's"
+      ]
+    },
+    "M": {
+      "prompt": "Use the Dulong–Petit law to estimate the molar mass, in g/mol.",
+      "hint": "M c ≈ 3R, so M ≈ 3R / c_s = 24.94 / c_s, with c_s in J/(g·K).",
+      "commonMistakes": [
+        "used R instead of 3R",
+        "multiplied 3R by c_s instead of dividing"
+      ]
+    },
+    "metal": {
+      "prompt": "Which metal is it?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Aluminium, 27.0 g/mol.",
+          "why": "A light atom means many atoms in each gram and a large specific heat, about 0.90 J/(g·K). Aluminium would have brought this water to 31.7 °C."
+        },
+        {
+          "id": "b",
+          "text": "Silver, 107.9 g/mol."
+        },
+        {
+          "id": "c",
+          "text": "Copper, 63.5 g/mol.",
+          "why": "Copper's specific heat, 0.385 J/(g·K), is two thirds larger than the measured value. It would have brought the water to 25.5 °C, a difference a thermometer shows easily."
+        },
+        {
+          "id": "d",
+          "text": "Lead, 207.2 g/mol.",
+          "why": "Lead's heavy atoms give it 0.130 J/(g·K), little more than half the measured value. It would have warmed the water only to 21.9 °C."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The water gained about 2135 J, so c_s ≈ 0.232 J/(g·K) and M ≈ 107 g/mol: silver.",
+  "walkthrough": "The water gained Q = 150 × 4.186 × 3.4 ≈ 2135 J. No heat escaped and the cup took none, so the metal lost the same amount while cooling from 100 °C to 23.4 °C, a fall of 76.6 K.\n\nThen c_s = 2135 / (120 × 76.6) ≈ 0.232 J/(g·K).\n\nDulong and Petit found that one mole of atoms of a solid element takes about 3R = 24.94 J/(mol·K). Since the molar heat capacity is M c, the molar mass is M ≈ 24.94 / 0.232 ≈ 107 g/mol.\n\nThe law holds to within several per cent for metals at room temperature, so the estimate cannot tell neighbours in the periodic table apart. It does not have to: among the four candidates only silver, at 107.9 g/mol, is anywhere near. This is how the law was used in the nineteenth century, to decide between candidate atomic weights that differed by a factor of two or more."
+}

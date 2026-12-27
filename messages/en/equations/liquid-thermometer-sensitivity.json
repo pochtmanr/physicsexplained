@@ -1,0 +1,16 @@
+{
+  "name": "Sensitivity of a Liquid-in-Glass Thermometer",
+  "whatItSolves": "Gives the distance the liquid thread moves along the stem of a thermometer for a given change of temperature. The liquid in the bulb expands more than the glass around it, and the surplus volume is pushed into the narrow bore.",
+  "whenToUse": "Designing or checking a mercury or alcohol thermometer: choosing a bulb and a bore for a wanted spacing of the degree marks, or finding the span of temperature a stem of given length can show.",
+  "whenNotTo": "For thermometers that do not work by a liquid expanding in glass: gas, resistance, thermocouple or infrared thermometers. When much of the thread is at a different temperature from the bulb, which needs a correction for the emergent stem.",
+  "commonMistakes": "Using the liquid's coefficient alone and forgetting that the glass bulb grows too. Using the bore's diameter where its cross-section is needed. Mixing cubic millimetres with cubic metres.",
+  "validity": "Assumes constant expansion coefficients, a bulb that holds nearly all the liquid, and a bore of uniform cross-section whose own expansion is neglected.",
+  "symbols": {
+    "dh": "Distance the end of the thread moves along the stem.",
+    "V": "Volume of liquid in the bulb.",
+    "beta_l": "Coefficient of volume expansion of the liquid.",
+    "beta_g": "Coefficient of volume expansion of the glass, three times its linear coefficient.",
+    "A": "Cross-section of the bore: π d²/4 for a bore of diameter d.",
+    "dT": "Change of temperature."
+  }
+}

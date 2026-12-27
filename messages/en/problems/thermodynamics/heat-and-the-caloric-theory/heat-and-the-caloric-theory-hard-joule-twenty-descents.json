@@ -1,0 +1,54 @@
+{
+  "statement": "In Joule's paddle-wheel experiment two weights, 26.3 kg together, sink 1.60 m and stir water in a copper vessel. The water, vessel and paddle together warm like 6.32 kg of water. The weights are wound up and let fall 20 times. Take g = 9.81 m/s² and c = 4186 J/(kg·K), and suppose all the work becomes heat in the vessel. Find the total work, the rise in temperature, and the rise from a single descent.",
+  "steps": {
+    "approach": {
+      "prompt": "Joule's thermometer could show a difference of about 3 mK. Why did he let the weights fall twenty times?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The water needs time to start moving, so the first descents give no heat.",
+          "why": "Every descent gives the same heat, m·g·h. The paddle works against the water from the first moment."
+        },
+        {
+          "id": "b",
+          "text": "Twenty descents raise the ratio of work to heat to its true value.",
+          "why": "The ratio is the same for one descent as for twenty. Only the precision with which it can be measured changes."
+        },
+        {
+          "id": "c",
+          "text": "The weights fall faster each time, so later descents do more work.",
+          "why": "The work of a descent is m·g·h whatever the speed, and Joule's weights sank at the same slow speed every time."
+        },
+        {
+          "id": "d",
+          "text": "One descent warms the water by only a few steps of the thermometer; twenty give a rise he can read to about one percent."
+        }
+      ]
+    },
+    "W": {
+      "prompt": "Find the total work done by the weights, in J.",
+      "hint": "Each descent does m·g·h. Multiply by the number of descents.",
+      "commonMistakes": [
+        "forgot the factor of 20",
+        "used the mass of the water instead of the mass of the weights"
+      ]
+    },
+    "dT": {
+      "prompt": "Find the rise in temperature after the twenty descents, in mK.",
+      "hint": "ΔT = W / (m_w·c). The result in kelvin times 1000 is in millikelvin.",
+      "commonMistakes": [
+        "used the mass of the weights in the denominator",
+        "left out the specific heat of water"
+      ]
+    },
+    "dT_one": {
+      "prompt": "Find the rise from a single descent, in mK.",
+      "hint": "One twentieth of the total.",
+      "commonMistakes": [
+        "divided the work by 20 but not the rise"
+      ]
+    }
+  },
+  "finalAnswerProse": "Twenty descents do 8256 J of work and warm the vessel by 312 mK; one descent gives only 15.6 mK.",
+  "walkthrough": "One descent does m·g·h = 26.3 kg × 9.81 m/s² × 1.60 m = 412.8 J. Twenty do W = 8256 J.\n\nThe heat capacity of the vessel and its contents is m_w·c = 6.32 kg × 4186 J/(kg·K) = 26 456 J/K, so ΔT = 8256 / 26 456 = 0.312 K = 312 mK. Joule measured 0.563 °F, which is 313 mK.\n\nA single descent gives 15.6 mK. With a thermometer that resolves about 3 mK, that could be read only to one part in five or six. Twenty descents give more than a hundred steps of the thermometer, and the rise can be read to about one percent."
+}

@@ -1020,16 +1020,16 @@
     "modified": null
   },
   "pierre-louis-dulong": {
-    "width": 241,
-    "height": 336,
-    "focusX": 50,
+    "width": 1316,
+    "height": 1600,
+    "focusX": 52,
     "focusY": 37,
     "note": null,
-    "credit": "Unknown artist",
-    "license": "Public domain",
-    "licenseUrl": null,
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre_louis_dulong.jpg",
-    "modified": null
+    "credit": "Ambroise Tardieu, drawn from life and engraved, 1825; Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre-Louis_Dulong._Stipple_engraving_by_A._Tardieu,_1825,_Wellcome_V0001696.jpg",
+    "modified": "Cropped"
   },
   "pierre-louis-maupertuis": {
     "width": 931,
@@ -1414,5 +1414,29 @@
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doppler-1.png",
     "modified": "Cropped"
+  },
+  "count-rumford": {
+    "width": 1310,
+    "height": 1600,
+    "focusX": 49,
+    "focusY": 29,
+    "note": null,
+    "credit": "Thomas Gainsborough, 1783; Harvard Art Museums",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_Sir_Benjamin_Thompson,_later_Count_Rumford_(1753-1814)_-_1922.1_-_Fogg_Museum.jpg",
+    "modified": null
+  },
+  "joseph-black": {
+    "width": 1230,
+    "height": 1545,
+    "focusX": 52,
+    "focusY": 33,
+    "note": null,
+    "credit": "James Heath after Henry Raeburn, engraving of 1800; from William Ramsay, The Gases of the Atmosphere, 1902",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black_Joseph.jpg",
+    "modified": null
   }
 }

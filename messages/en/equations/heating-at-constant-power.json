@@ -1,0 +1,15 @@
+{
+  "name": "Heating at Constant Power",
+  "whatItSolves": "Gives the temperature of a body after a time t when energy is supplied to it at a steady power P and nothing escapes. The temperature rises in a straight line whose slope is the power divided by the heat capacity.",
+  "whenToUse": "A kettle, an immersion heater, a stirrer or a brake warming a known heat capacity, when losses are small. Rumford's borer warming a box of water. Turned round, it gives the time to reach a temperature or the power from a measured rate of warming.",
+  "whenNotTo": "Once the body starts to melt or boil: the temperature then stays fixed while energy still arrives. When the body is much warmer than its surroundings and loses heat as fast as it gains it. When the heat capacity changes much over the range.",
+  "commonMistakes": "Using the mass of the water alone when the vessel warms too. Putting the time in minutes with the power in watts. Carrying the straight line past the boiling point.",
+  "validity": "Holds for steady power, no heat exchanged with the surroundings, a constant heat capacity and no change of state.",
+  "symbols": {
+    "T": "Temperature after the time t.",
+    "T_0": "Temperature at the start.",
+    "P": "Power supplied, all of which becomes heat in the body.",
+    "t": "Time since the heating began.",
+    "C": "Heat capacity of everything that warms: the sum of mass times specific heat over its parts."
+  }
+}

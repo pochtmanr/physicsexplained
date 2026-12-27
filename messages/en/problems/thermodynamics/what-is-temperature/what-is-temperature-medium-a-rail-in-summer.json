@@ -1,0 +1,48 @@
+{
+  "statement": "A steel rail is 25 m long when it is laid on a winter night at −10 °C. On a summer afternoon the rail reaches 40 °C. The coefficient of linear expansion of the steel is 1.2 × 10⁻⁵ per kelvin. Find the change of temperature and how much longer the rail becomes, in millimetres.",
+  "steps": {
+    "approach": {
+      "prompt": "Which temperature goes into ΔL = α L ΔT?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The final temperature in kelvin, 313 K.",
+          "why": "Expansion depends on how much the temperature has changed, not on the temperature itself. With 313 K the formula would give the growth from absolute zero, and the coefficient is not constant over such a range anyway."
+        },
+        {
+          "id": "b",
+          "text": "The change in kelvin, found by adding 273.15 to the change in degrees Celsius.",
+          "why": "The 273.15 moves the zero of the scale. It cancels when two temperatures are subtracted, so a change of 50 °C is a change of 50 K, not 323 K."
+        },
+        {
+          "id": "c",
+          "text": "The final temperature in degrees Celsius, 40 °C.",
+          "why": "That would be right only if the rail had been laid at 0 °C. It was laid at −10 °C, so it has warmed by more than 40 degrees."
+        },
+        {
+          "id": "d",
+          "text": "The difference between the two temperatures, which is the same number in kelvin and in degrees Celsius."
+        }
+      ]
+    },
+    "dT": {
+      "prompt": "Find the change of temperature, in kelvin.",
+      "hint": "ΔT = 40 − (−10). Subtracting a negative number adds.",
+      "commonMistakes": [
+        "subtracted 10 instead of adding it and got 30 K",
+        "added 273.15 to the difference"
+      ]
+    },
+    "dL": {
+      "prompt": "Find the increase in length, in millimetres.",
+      "hint": "ΔL = α L ΔT = 1.2 × 10⁻⁵ × 25 m × 50, in metres. Multiply by 1000 for millimetres.",
+      "commonMistakes": [
+        "left the answer in metres, 0.015",
+        "used three times the coefficient, which is the volume coefficient",
+        "used 40 K or 30 K for the change of temperature"
+      ]
+    }
+  },
+  "finalAnswerProse": "The rail warms by 50 K and grows by 15 mm.",
+  "walkthrough": "Thermal expansion follows the change of temperature. From −10 °C to 40 °C the rail warms by 40 − (−10) = 50 degrees Celsius, and a difference of 50 °C is a difference of 50 K, because the two scales have the same size of degree.\n\nThen ΔL = α L ΔT = 1.2 × 10⁻⁵ K⁻¹ × 25 m × 50 K = 0.015 m, which is 15 mm.\n\nThat is 0.06 % of the rail's length: invisible in one rail, but 100 such rails laid end to end with no joints would have to find room for a metre and a half. That is why joints are left between lengths of rail, and why a rail that cannot expand is under great stress on a hot day."
+}

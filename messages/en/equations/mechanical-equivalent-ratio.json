@@ -1,0 +1,13 @@
+{
+  "name": "Mechanical Equivalent of Heat",
+  "whatItSolves": "Gives the fixed ratio between an amount of work, measured in joules, and the heat it produces when it is turned entirely into heat, measured in calories. Joule found the same ratio for stirred water, stirred mercury and rubbed iron.",
+  "whenToUse": "Converting between work measured mechanically and heat measured by warming water. Working out the ratio from an experiment such as Joule's paddle wheel: the work comes from weights and heights, the heat from a mass of water and its rise in temperature.",
+  "whenNotTo": "When heat and work are both already in joules: the ratio is then 1 and has no use. For the reverse conversion in an engine, where only part of the heat can become work; that limit is the second law, not this ratio.",
+  "commonMistakes": "Taking the ratio as a law of nature with its own constant; it is the specific heat of water in mechanical units. Mixing the calorie with the kilocalorie of food labels. Using it to say that all the heat in a body can be turned back into work.",
+  "validity": "Exact as a conversion of units. As an experimental ratio it holds when all the work becomes heat in the body whose warming is measured. The value 4.186 belongs to the 15 °C calorie.",
+  "symbols": {
+    "J": "Mechanical equivalent of heat: joules of work for each calorie of heat.",
+    "W": "Work turned into heat.",
+    "Q": "Heat produced, measured by the warming of water, in 15 °C calories."
+  }
+}

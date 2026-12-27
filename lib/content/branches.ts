@@ -1054,9 +1054,9 @@ const THERMODYNAMICS_MODULES: readonly Module[] = [
 const THERMODYNAMICS_TOPICS: readonly Topic[] = [
   // Module 1 Temperature & Heat
   { slug: "what-is-temperature", title: "WHAT IS TEMPERATURE?", eyebrow: "FIG.01 · TEMPERATURE AND HEAT", subtitle: "Before thermometers, science couldn't even state the question.", readingMinutes: 9, status: "live", module: "temperature-and-heat" },
-  { slug: "heat-and-the-caloric-theory", title: "HEAT AND THE CALORIC THEORY", eyebrow: "FIG.02 · TEMPERATURE AND HEAT", subtitle: "How a cannon-boring contract proved heat is motion, not fluid.", readingMinutes: 11, status: "live", module: "temperature-and-heat" },
+  { slug: "heat-and-the-caloric-theory", title: "HEAT AND THE CALORIC THEORY", eyebrow: "FIG.02 · TEMPERATURE AND HEAT", subtitle: "How boring a cannon and stirring water showed that heat is motion, not a fluid.", readingMinutes: 11, status: "live", module: "temperature-and-heat" },
   { slug: "heat-capacity-and-calorimetry", title: "HEAT CAPACITY AND CALORIMETRY", eyebrow: "FIG.03 · TEMPERATURE AND HEAT", subtitle: "Why a pound of water and a pound of mercury refuse to warm alike.", readingMinutes: 10, status: "live", module: "temperature-and-heat" },
-  { slug: "how-heat-travels", title: "HOW HEAT TRAVELS", eyebrow: "FIG.04 · TEMPERATURE AND HEAT", subtitle: "Conduction, convection and radiation: the three ways a hot thing cools.", readingMinutes: 11, status: "coming-soon", module: "temperature-and-heat" },
+  { slug: "how-heat-travels", title: "HOW HEAT TRAVELS", eyebrow: "FIG.04 · TEMPERATURE AND HEAT", subtitle: "Conduction, convection and radiation: the three ways a hot thing cools.", readingMinutes: 11, status: "live", module: "temperature-and-heat" },
   { slug: "phase-changes-and-latent-heat", title: "PHASE CHANGES AND LATENT HEAT", eyebrow: "FIG.05 · TEMPERATURE AND HEAT", subtitle: "Where the energy hides while the thermometer stands still.", readingMinutes: 11, status: "live", module: "temperature-and-heat" },
   // Module 2 The First Law
   { slug: "internal-energy-and-the-first-law", title: "INTERNAL ENERGY AND THE FIRST LAW", eyebrow: "FIG.06 · THE FIRST LAW", subtitle: "Energy is conserved; heat and work are two ways to spend it.", readingMinutes: 10, status: "live", module: "first-law" },

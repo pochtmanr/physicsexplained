@@ -1,0 +1,47 @@
+{
+  "statement": "Joseph Black's example: one measure of water at 100 °F is shaken with an equal volume of mercury at 150 °F, and no heat escapes. Black, using Fahrenheit's results, gave the final temperature as 120 °F. Work it out with modern values: mercury has density 13.55 g/cm³ and specific heat 0.140 J/(g·K); water has 1.00 g/cm³ and 4.186 J/(g·K). Find the heat capacity of a measure of mercury as a fraction of that of an equal measure of water, then the final temperature.",
+  "steps": {
+    "approach": {
+      "prompt": "The two volumes are equal. What decides where between 100 °F and 150 °F the mixture ends?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The masses: the mercury is 13.55 times as heavy, so the mixture ends close to 150 °F.",
+          "why": "This was the belief Black overturned. Mass alone does not set the heat a body gives up; a gram of mercury gives up thirty times less than a gram of water for each degree."
+        },
+        {
+          "id": "b",
+          "text": "The volumes: they are equal, so the mixture ends halfway, at 125 °F.",
+          "why": "That is Boerhaave's conclusion, and the experiment contradicts it. Equal volumes end halfway only when both are the same substance."
+        },
+        {
+          "id": "c",
+          "text": "The specific heats per gram alone: mercury's is thirty times smaller, so the mixture ends within 2 °F of the water.",
+          "why": "The specific heat is per gram, and a measure of mercury holds 13.55 times as many grams as a measure of water. Both factors count."
+        },
+        {
+          "id": "d",
+          "text": "The heat capacity of each measure: its mass times its specific heat."
+        }
+      ]
+    },
+    "ratio": {
+      "prompt": "Find the heat capacity of a measure of mercury divided by that of an equal measure of water.",
+      "hint": "For equal volumes the masses are in the ratio of the densities, so the ratio is ρ c_m / c_w = 13.55 × 0.140 / 4.186.",
+      "commonMistakes": [
+        "left out the density and used 0.140 / 4.186",
+        "multiplied by the density of mercury twice"
+      ]
+    },
+    "T": {
+      "prompt": "Find the final temperature, in degrees Fahrenheit.",
+      "hint": "Heat lost equals heat gained: ratio × (150 − T) = 1 × (T − 100). Solve for T.",
+      "commonMistakes": [
+        "took the plain average, 125 °F",
+        "weighted the mercury by its mass alone"
+      ]
+    }
+  },
+  "finalAnswerProse": "A measure of mercury has 0.453 of the heat capacity of a measure of water, and the mixture ends at about 115.6 °F.",
+  "walkthrough": "What each body contributes is its heat capacity, mass times specific heat. For one cubic centimetre of each, mercury has 13.55 g × 0.140 J/(g·K) = 1.897 J/K and water has 1.00 g × 4.186 J/(g·K) = 4.186 J/K. The ratio is 0.453.\n\nNo heat escapes, so the heat the mercury loses is the heat the water gains: 0.453 × (150 − T) = T − 100. Then T = (100 + 0.453 × 150) / 1.453 ≈ 115.6 °F. The balance is linear in temperature, so it can be done in Fahrenheit degrees without converting.\n\nThe mercury cools by 34.4 degrees and the water warms by 15.6. Black's 120 °F corresponds to a ratio of 2/3, which is what Fahrenheit's rule of three measures of mercury to two of water amounts to. The old experiment overstated mercury's heat capacity, but its message stands: per volume mercury holds less than half the heat of water, and per gram one thirtieth."
+}
