@@ -2,8 +2,10 @@
  * Draws stills of the wormhole playground with its own shader and ray table, on
  * this Mac's GPU through Metal. No browser.
  *
- *   tsx scripts/playgrounds/render-wormhole.ts            the card and share pictures
- *   tsx scripts/playgrounds/render-wormhole.ts <dir>      every view in VIEWS, as PNG, to look at
+ *   tsx scripts/playgrounds/render-wormhole.ts <dir> [view...]   the views in VIEWS, as PNG, to look at
+ *
+ * The playground's cover (public/images/play/wormhole.avif and its share
+ * picture) is the owner's own image, not one of these.
  */
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -155,20 +157,11 @@ async function render(view: View, width: number, height: number, out: string) {
 
 async function main() {
   const dir = process.argv[2];
-  if (dir) {
-    const only = process.argv.slice(3);
-    for (const [name, view] of Object.entries(VIEWS)) {
-      if (!only.length || only.includes(name)) await render(view, 960, 540, join(dir, `${name}.png`));
-    }
-    return;
+  if (!dir) throw new Error("Give a folder for the pictures.");
+  const only = process.argv.slice(3);
+  for (const [name, view] of Object.entries(VIEWS)) {
+    if (!only.length || only.includes(name)) await render(view, 960, 540, join(dir, `${name}.png`));
   }
-  const tmp = mkdtempSync(join(tmpdir(), "wormhole-card-"));
-  const png = join(tmp, "card.png");
-  await render(CARD, 1200, 672, png);
-  await sharp(readFileSync(png)).avif({ quality: 62 }).toFile("public/images/play/wormhole.avif");
-  await sharp(readFileSync(png)).resize(1200, 630, { fit: "cover" }).jpeg({ quality: 84 }).toFile("lib/seo/og-templates/play/wormhole.jpg");
-  rmSync(tmp, { recursive: true, force: true });
-  console.log("Wrote public/images/play/wormhole.avif and lib/seo/og-templates/play/wormhole.jpg");
 }
 
 void main().finally(() => decoded && rmSync(decoded, { recursive: true, force: true }));

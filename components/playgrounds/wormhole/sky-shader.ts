@@ -4,8 +4,8 @@
  *
  * `EYE_BODY` is written in the part of GLSL that also compiles as Metal once a
  * few names are defined (no `out` arguments, no arrays, globals only read).
- * scripts/playgrounds/render-wormhole.ts wraps it for Metal to draw the card
- * picture, and the iOS app can do the same. Keep it that way. The names it
+ * scripts/playgrounds/render-wormhole.ts wraps it for Metal to draw stills,
+ * and the iOS app can do the same. Keep it that way. The names it
  * reads (uTable through FETCH, uCritical, …) are listed in `EYE_UNIFORMS`, and
  * its images, read through TEX_…, in `EYE_IMAGES`. An image that has not come
  * yet, or never does, leaves the drawn version of what it shows.
