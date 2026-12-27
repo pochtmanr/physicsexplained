@@ -40,7 +40,7 @@ Keep only `/opt/src/physics-web` (live) and `/opt/src/physics-web-prev` (rollbac
 DOTENV_CONFIG_PATH=.env.local pnpm content:publish --only <branch>/<topic>
 ```
 
-The scripts load `.env` by default, which does not exist here, hence the prefix. Dictionary and physicist rows have no source file in the repo: edit the rows in the database. Then deploy.
+The scripts load `.env` by default, which does not exist here, hence the prefix. `content:publish-problems` has no dry run: it writes even with `--dry-run`. A full `content:publish-term-articles` can hit the database's statement timeout; publish changed articles one at a time with `--only <slug>`. Dictionary and physicist rows have no source file in the repo: edit the rows in the database. Then deploy.
 
 ## Database changes
 

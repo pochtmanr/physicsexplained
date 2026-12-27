@@ -12,11 +12,11 @@ Wave briefs and prompts: `.claude/thermo/` (local, not in git).
 
 | FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 01 | what-is-temperature | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | — | old version |
-| 02 | heat-and-the-caloric-theory | ✅ | ✅ 2 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 2 | — | old version |
-| 03 | heat-capacity-and-calorimetry | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | — | old version |
-| 04 | how-heat-travels | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | — | no, page ready |
-| 05 | phase-changes-and-latent-heat | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | — | old version |
+| 01 | what-is-temperature | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | 2026-12-27 | yes, new version |
+| 02 | heat-and-the-caloric-theory | ✅ | ✅ 2 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 2 | 2026-12-27 | yes, new version |
+| 03 | heat-capacity-and-calorimetry | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | 2026-12-27 | yes, new version |
+| 04 | how-heat-travels | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | 2026-12-27 | yes, new version |
+| 05 | phase-changes-and-latent-heat | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | 2026-12-27 | yes, new version |
 
 | Also in the wave | State |
 |---|---|

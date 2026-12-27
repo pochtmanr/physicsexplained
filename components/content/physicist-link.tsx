@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { getLocale } from "next-intl/server";
 import { getContentEntry } from "@/lib/content/fetch";
+import { PHYSICISTS } from "@/lib/content/physicists";
 import { HoverCard } from "./hover-card";
 
 interface PhysicistLinkProps {
@@ -22,6 +23,12 @@ export async function PhysicistLink({
   const locale = await getLocale();
   const entry = await getContentEntry("physicist", slug, locale);
   if (!entry) {
+    // A person of the registry with no published row yet: the page would be a
+    // 404, so show the name without a link and keep the build going.
+    if (PHYSICISTS.some((p) => p.slug === slug)) {
+      console.warn(`PhysicistLink: "${slug}" has no published entry; shown as plain text`);
+      return <>{children ?? slug.replace(/(^|-)([a-z])/g, (_, dash, c) => (dash ? " " : "") + c.toUpperCase())}</>;
+    }
     throw new Error(`PhysicistLink: unknown slug "${slug}"`);
   }
 
