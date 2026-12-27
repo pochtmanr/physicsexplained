@@ -1,0 +1,68 @@
+{
+  "statement": "An idealised indicator diagram of an old low-pressure steam engine has four parts. Steam enters at 110 kPa while the piston moves from zero volume to 150 L. The supply is cut off and the steam expands to 600 L with PV constant. The exhaust valve opens and the pressure falls at constant volume to 15 kPa, the pressure in the condenser. The piston then returns to zero volume against 15 kPa. The engine takes steam on both sides of the piston and makes 40 such strokes per minute. Find the work of one stroke, the mean effective pressure and the power. (1 kPa × 1 L = 1 J.)",
+  "steps": {
+    "approach": {
+      "prompt": "How do you get the net work of one stroke from the diagram?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Add the areas under the inlet and the expansion, then subtract the area under the return stroke."
+        },
+        {
+          "id": "b",
+          "text": "Multiply the highest pressure by the full volume.",
+          "why": "That rectangle ignores both the fall of pressure after the supply is cut off and the pressure of the condenser."
+        },
+        {
+          "id": "c",
+          "text": "Take the area under the expansion curve only.",
+          "why": "The steam also pushes the piston while it is entering, at full pressure, and the piston has to push against the exhaust pressure on its way back."
+        },
+        {
+          "id": "d",
+          "text": "It is zero, because the piston returns to its starting point.",
+          "why": "The piston returns, but at a lower pressure than it went out. The loop has an area, and that area is the net work."
+        }
+      ]
+    },
+    "W_in": {
+      "prompt": "Find the work done on the piston while steam is entering.",
+      "hint": "Constant pressure: P1·Vc.",
+      "commonMistakes": [
+        "used the full 600 L"
+      ]
+    },
+    "W_exp": {
+      "prompt": "Find the work done during the expansion.",
+      "hint": "With PV constant, W = P1·Vc·ln(V2/Vc).",
+      "commonMistakes": [
+        "used a pressure times the change of volume although the pressure changes",
+        "inverted the volume ratio and got a negative work for an expansion"
+      ]
+    },
+    "W_net": {
+      "prompt": "Find the net work of one stroke.",
+      "hint": "Subtract the work done against the condenser pressure, P_b·V2.",
+      "commonMistakes": [
+        "forgot the return stroke, getting 39.4 kJ",
+        "used the volume at cut-off for the return stroke"
+      ]
+    },
+    "P_mean": {
+      "prompt": "Find the mean effective pressure: the constant pressure that would do the same net work over the full volume.",
+      "hint": "Divide the net work by V2.",
+      "commonMistakes": [
+        "averaged the highest and the lowest pressure, getting 62.5 kPa"
+      ]
+    },
+    "power": {
+      "prompt": "Find the power of the engine, in kW.",
+      "hint": "40 strokes in 60 s, each giving W_net.",
+      "commonMistakes": [
+        "used 40 strokes per second"
+      ]
+    }
+  },
+  "finalAnswerProse": "One stroke gives 30.4 kJ of net work. The mean effective pressure is 50.6 kPa and the power 20.2 kW, about 27 horsepower.",
+  "walkthrough": "While steam enters, the pressure is constant: 110 kPa × 150 L = 16 500 J.\n\nAfter the cut-off PV stays at 16 500 J, and the area under the curve is 16 500 × ln(600/150) = 22 874 J. The expansion gives more work than the inlet did, without using any more steam. This is why engine builders cut off the supply early.\n\nOn the way back the piston pushes against 15 kPa over the full 600 L, which costs 9000 J. The fall of pressure at constant volume does no work.\n\nNet: 16 500 + 22 874 − 9000 = 30 374 J, the area inside the diagram.\n\nMean effective pressure: 30 374 J / 600 L = 50.6 kPa. This one number is what an engineer read off the diagram, because with the size of the cylinder and the speed it gives the power: 30 374 J × 40 / 60 s = 20 249 W, or 20.2 kW.\n\nThe steam does not stay in the cylinder, so this is a loop of the pressure against the piston, not a cycle of one fixed body of gas. The area still gives the work."
+}

@@ -408,16 +408,16 @@
     "modified": null
   },
   "hermann-von-helmholtz": {
-    "width": 338,
-    "height": 440,
-    "focusX": 50,
-    "focusY": 37,
+    "width": 1210,
+    "height": 1600,
+    "focusX": 56,
+    "focusY": 30,
     "note": null,
-    "credit": "Unknown photographer",
-    "license": "Public domain",
-    "licenseUrl": null,
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hermann_von_Helmholtz.jpg",
-    "modified": null
+    "credit": "Unknown photographer, published by L. Meder, Heidelberg, 1858–1871; Universitätsbibliothek Heidelberg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hermann_von_Helmholtz_(HeidICON_53038).jpg",
+    "modified": "Cropped"
   },
   "hippolyte-fizeau": {
     "width": 1012,

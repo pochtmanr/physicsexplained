@@ -48,7 +48,7 @@ const P_TICKS = [0, 200, 400, 600];
 type Path = "isotherm" | "adiabat";
 
 /**
- * FIG.07a — the same squeeze, two laws. A gas is compressed from one start
+ * FIG.08c — the same squeeze, two laws. A gas is compressed from one start
  * point to one final volume, once at constant temperature (PV = const) and
  * once with no heat exchanged (PVᵞ = const).
  */

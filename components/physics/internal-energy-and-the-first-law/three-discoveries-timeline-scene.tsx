@@ -1,219 +1,260 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useTranslations } from "next-intl";
 import {
-  FONT_HUD,
-  FONT_HUD_SMALL,
-  FONT_HUD_LARGE,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_SHORT,
-  applyDpr,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawFocusRing,
+  drawLabel,
   hexToRgba,
-  drawSectionTitle,
+  syncCanvas,
+  useSceneHover,
   useSceneSize,
   useSceneTokens,
   type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
+} from "@/components/physics/_shared";
+import { signed, strokeLine } from "@/components/physics/dictionary-thermodynamics/heat-kit";
+import {
+  ENERGY_PUBLICATIONS,
+  errorAgainstToday,
+  type EnergyAuthor,
+} from "@/lib/physics/thermodynamics/first-law-figures";
+import { JOULES_PER_CALORIE_15C } from "@/lib/physics/thermodynamics/heat-from-work";
 
-/**
- * FIG.05b — three discoveries of one law.
- *
- * Energy conservation was found three times in a decade by men who never
- * collaborated: Mayer reasoned it from the colour of tropical blood (1842),
- * Joule measured it with a paddle wheel (1843), and Helmholtz proved it
- * mathematically (1847). The timeline pins all three; click a pin to read the
- * account. Beneath it, the law they converged on glows: ΔU = Q − W.
- */
+const MAX_HEIGHT = 360;
+const YEAR_MIN = 1841;
+const YEAR_MAX = 1851;
+const VALUE_MIN = 3;
+const VALUE_MAX = 5;
+const VALUE_TICKS = [3, 3.5, 4, 4.5, 5] as const;
 
-interface Discovery {
-  year: number;
-  name: string;
-  who: string;
-  blurb: string;
-  color: (t: SceneTokens) => string;
+/** Each author has a shape as well as a colour. */
+const COLORS: Record<EnergyAuthor, (t: SceneTokens) => string> = {
+  mayer: (t) => t.amber,
+  joule: (t) => t.cyan,
+  colding: (t) => t.magenta,
+  helmholtz: (t) => t.mint,
+  clausius: (t) => t.blue,
+};
+const SIDES: Record<EnergyAuthor, { corners: number; turn: number }> = {
+  mayer: { corners: 4, turn: 0 },
+  joule: { corners: 0, turn: 0 },
+  colding: { corners: 4, turn: Math.PI / 4 },
+  helmholtz: { corners: 3, turn: -Math.PI / 2 },
+  clausius: { corners: 3, turn: Math.PI / 2 },
+};
+/** Points whose author is named on the drawing: one for each cluster. */
+const NAMED: ReadonlySet<string> = new Set(["mayer1842", "joule1843", "colding1843", "colding1847", "helmholtz1847", "clausius1850"]);
+
+function drawMark(ctx: CanvasRenderingContext2D, author: EnergyAuthor, x: number, y: number, r: number) {
+  const { corners, turn } = SIDES[author];
+  ctx.beginPath();
+  if (corners === 0) ctx.arc(x, y, r, 0, Math.PI * 2);
+  for (let i = 0; i < corners; i++) {
+    const angle = turn + (i * 2 * Math.PI) / corners;
+    const px = x + r * 1.25 * Math.cos(angle);
+    const py = y + r * 1.25 * Math.sin(angle);
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
 }
 
-const DISCOVERIES: Discovery[] = [
-  {
-    year: 1842,
-    name: "Mayer",
-    who: "Julius von Mayer — philosophical",
-    blurb:
-      "A ship's doctor, Mayer noticed that venous blood ran brighter red in the tropics: the body burned less fuel to stay warm, so less oxygen was spent. From this clinical hint he argued that heat and mechanical work are interconvertible and that their sum is conserved — and even estimated the mechanical equivalent of heat. He published in 1842, before Joule's paddle-wheel paper, but as an outsider was ignored for years.",
-    color: (t) => t.amber,
-  },
-  {
-    year: 1843,
-    name: "Joule",
-    who: "James Joule — experimental",
-    blurb:
-      "A brewer's son with a private laboratory, Joule churned water with a falling-weight paddle wheel and measured the tiny temperature rise, pinning down how much work produces how much heat. His relentless precision turned Mayer's claim into a number the scientific establishment could not dismiss, and fixed the mechanical equivalent of heat by experiment.",
-    color: (t) => t.cyan,
-  },
-  {
-    year: 1847,
-    name: "Helmholtz",
-    who: "Hermann von Helmholtz — mathematical",
-    blurb:
-      "A physician turned physicist, Helmholtz gave conservation of energy its first rigorous mathematical statement in his 1847 memoir Über die Erhaltung der Kraft (On the Conservation of Force), deriving it as a universal principle spanning mechanics, heat, electricity, and physiology. What Mayer intuited and Joule measured, Helmholtz proved.",
-    color: (t) => t.mint,
-  },
-];
-
-const Y_MIN = 1840;
-const Y_MAX = 1850;
-
+/**
+ * Who published what, and when: the mechanical equivalent of heat that each
+ * paper gave, against its date. Papers that gave no number of their own stand
+ * in a row below the graph.
+ */
 export function ThreeDiscoveriesTimelineScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const t = useTranslations("scenes.threeDiscoveriesTimeline");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const [selected, setSelected] = useState(0);
-
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.42,
-    maxHeight: SCENE_HEIGHT_SHORT,
-    minHeight: 220,
+    ratio: 0.5,
+    maxHeight: MAX_HEIGHT,
+    minHeight: 300,
+    fullView: "fill",
   });
+  const [selected, setSelected] = useState(0);
+  const paper = ENERGY_PUBLICATIONS[selected];
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
-    if (!ctx) return;
-    draw(ctx, tokens, selected, width, height);
-  }, [selected, tokens, width, height]);
+  // ---- Layout ----
+  const u = (n: number) => n * tokens.scale;
+  const left = u(34);
+  const right = width - u(10);
+  const top = u(30);
+  const bottom = height - u(84);
+  const rowY = bottom + u(28);
+  const toX = (year: number) => left + ((year - YEAR_MIN) / (YEAR_MAX - YEAR_MIN)) * (right - left);
+  const toY = (value: number) => bottom - ((value - VALUE_MIN) / (VALUE_MAX - VALUE_MIN)) * (bottom - top);
+  const todayY = toY(JOULES_PER_CALORIE_15C);
+  const points = ENERGY_PUBLICATIONS.map((p) => ({ ...p, x: toX(p.year), y: p.value === null ? rowY : toY(p.value) }));
 
-  const axis = axisGeom(width, height);
-
-  const onPointer = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - r.left;
-    // nearest pin
-    let best = 0;
-    let bestD = Infinity;
-    DISCOVERIES.forEach((d, i) => {
-      const px = axis.x0 + ((d.year - Y_MIN) / (Y_MAX - Y_MIN)) * axis.w;
-      const dist = Math.abs(px - x);
-      if (dist < bestD) {
-        bestD = dist;
+  const nearest = (x: number, y: number) => {
+    let best = -1;
+    let reach = u(22);
+    points.forEach((p, i) => {
+      const distance = Math.hypot(p.x - x, p.y - y);
+      if (distance < reach) {
+        reach = distance;
         best = i;
       }
     });
-    setSelected(best);
+    return best;
   };
 
-  const sel = DISCOVERIES[selected];
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    const i = nearest(x, y);
+    if (i >= 0) return points[i].value === null ? "noValue" : i === selected ? "value" : "paper";
+    if (Math.abs(y - rowY) <= u(14)) return "noValue";
+    return Math.abs(y - todayY) <= u(7) && x >= left ? "today" : null;
+  });
+
+  // A static drawing: it repaints whenever the component renders.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const bounds = { width, height };
+    const small = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall } as const;
+
+    drawLabel(ctx, t("axis"), u(6), u(12), { ...small, color: tokens.textDim, font: tokens.fontLabel, direction: "inherit" });
+    ctx.lineWidth = 1;
+    for (const value of VALUE_TICKS) {
+      ctx.strokeStyle = hexToRgba(tokens.axes, 0.3);
+      strokeLine(ctx, left, toY(value), right, toY(value));
+      drawLabel(ctx, value.toFixed(1), left - u(5), toY(value), { ...small, align: "right" });
+    }
+
+    // Today's value
+    const todayOn = activeKey === "today" || activeKey === "difference";
+    ctx.strokeStyle = todayOn ? tokens.textBright : hexToRgba(tokens.textBright, 0.6);
+    ctx.lineWidth = u(todayOn ? 2.5 : 1.25);
+    ctx.setLineDash([u(5), u(4)]);
+    strokeLine(ctx, left, todayY, right, todayY);
+    ctx.setLineDash([]);
+
+    // The row of papers without a number
+    if (activeKey === "noValue") {
+      ctx.fillStyle = hexToRgba(tokens.textBright, 0.08);
+      ctx.fillRect(left, rowY - u(12), right - left, u(24));
+    }
+    ctx.strokeStyle = hexToRgba(tokens.axes, 0.5);
+    ctx.lineWidth = 1;
+    strokeLine(ctx, left, rowY, right, rowY);
+    drawLabel(ctx, t("noNumber"), left, bottom + u(9), { ...small, direction: "inherit" });
+
+    // Years
+    const axisY = height - u(24);
+    ctx.strokeStyle = tokens.axes;
+    strokeLine(ctx, left, axisY, right, axisY);
+    for (let year = YEAR_MIN; year <= YEAR_MAX; year++) {
+      const x = toX(year);
+      strokeLine(ctx, x, axisY, x, axisY + u(4));
+      if (year % 2 === 0) drawLabel(ctx, String(year), x, axisY + u(13), { ...small, align: "center" });
+    }
+
+    // How far the chosen value lies from today's
+    const chosen = points[selected];
+    if (chosen.value !== null) {
+      ctx.strokeStyle = COLORS[chosen.author](tokens);
+      ctx.lineWidth = u(activeKey === "difference" ? 3 : 1.5);
+      strokeLine(ctx, chosen.x, chosen.y, chosen.x, todayY);
+    }
+
+    drawLabel(ctx, t("todayLabel", { value: JOULES_PER_CALORIE_15C.toFixed(3) }), left + u(3), todayY + u(12), {
+      ...small,
+      color: tokens.textBright,
+      plate: tokens.bg1,
+      scale: tokens.scale,
+      direction: "inherit",
+    });
+
+    // Helmholtz and Clausius stand close on a phone: the longer name leans back
+    const lean = (author: EnergyAuthor) => (author === "helmholtz" ? u(19) : 0);
+    points.forEach((p, i) => {
+      const color = COLORS[p.author](tokens);
+      drawMark(ctx, p.author, p.x, p.y, u(i === selected ? 6 : 4.5));
+      ctx.fillStyle = color;
+      ctx.fill();
+      if (i === selected) drawFocusRing(ctx, p.x, p.y, u(activeKey === "value" || activeKey === "paper" ? 14 : 11), color, tokens.scale);
+      else if (NAMED.has(p.key)) {
+        // Below the point, except Joule's, which has room above
+        const above = p.author === "joule";
+        drawLabel(ctx, t(`authors.${p.author}`), p.x - lean(p.author), p.y + u(above ? -14 : 15), { ...small, color, align: "center", direction: "inherit" });
+      }
+    });
+    const name = t(`authors.${chosen.author}`);
+    const below = chosen.value === null || chosen.value < JOULES_PER_CALORIE_15C;
+    // The 1844 point has its neighbour of 1843 just above it, so its label goes beside
+    const beside = chosen.key === "joule1844";
+    drawLabel(ctx, chosen.value === null ? name : `${name} ${chosen.value.toFixed(2)}`, chosen.x + (beside ? u(8) : -lean(chosen.author)), chosen.y + u(below ? 21 : beside ? -18 : -21), {
+      bounds,
+      color: COLORS[chosen.author](tokens),
+      font: tokens.fontHud,
+      align: beside ? "left" : "center",
+      plate: tokens.bg1,
+      scale: tokens.scale,
+      direction: "inherit",
+    });
+  });
+
+  const pick = (event: PointerEvent<HTMLCanvasElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    const i = nearest(event.clientX - box.left, event.clientY - box.top);
+    if (i >= 0) setSelected(i);
+  };
+  const error = paper.value === null ? null : errorAgainstToday(paper.value) * 100;
 
   return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block", cursor: "pointer" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="A timeline from 1840 to 1850 with three pins: Mayer 1842, Joule 1843, Helmholtz 1847. Click a pin to read how each independently discovered the conservation of energy."
-        onPointerDown={onPointer}
-      />
-      <div className="mt-2 font-mono text-xs">
-        <p className="text-[var(--color-fg-1)]">
-          <span style={{ color: sel.color(tokens) }}>{sel.year} · {sel.who}</span>
-        </p>
-        <p className="mt-1 leading-relaxed text-[var(--color-fg-3)]">{sel.blurb}</p>
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={`${SCENE_CANVAS_CLASS} cursor-pointer`}
+            style={{ width, height }}
+            onPointerDown={pick}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: t("value"), value: paper.value === null ? "–" : `${paper.value.toFixed(2)} J/cal`, guideKey: "value" },
+              {
+                label: t("difference"),
+                value: error === null ? "–" : `${error > 0 ? "+" : ""}${signed(error, 1)} %`,
+                guideKey: "difference",
+              },
+            ]}
+          />
+          <div className="mt-2 min-h-24 px-2 text-sm leading-relaxed" aria-live="polite">
+            <p className="text-[var(--color-fg-0)]">{t(`papers.${paper.key}.title`)}</p>
+            <p className="mt-1 text-[var(--color-fg-2)]">{t(`papers.${paper.key}.text`)}</p>
+          </div>
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("paper")}
+            guideKey="paper"
+            value={selected}
+            min={0}
+            max={ENERGY_PUBLICATIONS.length - 1}
+            step={1}
+            onChange={setSelected}
+            display={`${selected + 1} / ${ENERGY_PUBLICATIONS.length}`}
+          />
+        </SceneControlGroup>
       </div>
     </div>
   );
-}
-
-function axisGeom(W: number, H: number) {
-  const x0 = 44;
-  const x1 = W - 28;
-  const y = H * 0.46;
-  return { x0, x1, w: x1 - x0, y };
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  selected: number,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-
-  drawSectionTitle(ctx, 16, 10, "ONE LAW, THREE TIMES — 1840s", tokens.textMute);
-
-  const { x0, w, y } = axisGeom(W, H);
-
-  // axis line
-  ctx.strokeStyle = tokens.axes;
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(x0, y);
-  ctx.lineTo(x0 + w, y);
-  ctx.stroke();
-
-  // year ticks
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "center";
-  for (let yr = Y_MIN; yr <= Y_MAX; yr++) {
-    const px = x0 + ((yr - Y_MIN) / (Y_MAX - Y_MIN)) * w;
-    ctx.strokeStyle = tokens.grid;
-    ctx.beginPath();
-    ctx.moveTo(px, y - 4);
-    ctx.lineTo(px, y + 4);
-    ctx.stroke();
-    if (yr % 2 === 0) {
-      ctx.fillStyle = tokens.textFaint;
-      ctx.fillText(String(yr), px, y + 18);
-    }
-  }
-
-  // pins
-  DISCOVERIES.forEach((d, i) => {
-    const px = x0 + ((d.year - Y_MIN) / (Y_MAX - Y_MIN)) * w;
-    const isSel = i === selected;
-    const col = d.color(tokens);
-    const pinTop = y - (isSel ? 46 : 30);
-
-    ctx.strokeStyle = isSel ? col : hexToRgba(col, 0.6);
-    ctx.lineWidth = isSel ? 2 : 1.5;
-    ctx.beginPath();
-    ctx.moveTo(px, y);
-    ctx.lineTo(px, pinTop);
-    ctx.stroke();
-
-    if (isSel) {
-      ctx.fillStyle = hexToRgba(col, 0.25);
-      ctx.beginPath();
-      ctx.arc(px, pinTop, 11, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.fillStyle = col;
-    ctx.beginPath();
-    ctx.arc(px, pinTop, isSel ? 6 : 4.5, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = isSel ? tokens.textBright : tokens.textMute;
-    ctx.font = isSel ? FONT_HUD : FONT_HUD_SMALL;
-    ctx.textAlign = "center";
-    ctx.fillText(d.name, px, pinTop - 14);
-    ctx.fillStyle = tokens.textFaint;
-    ctx.font = FONT_HUD_SMALL;
-    ctx.fillText(String(d.year), px, pinTop - 28);
-  });
-
-  // glowing law
-  const sel = DISCOVERIES[selected];
-  const gcol = sel.color(tokens);
-  ctx.textAlign = "center";
-  ctx.font = FONT_HUD_LARGE;
-  ctx.shadowColor = gcol;
-  ctx.shadowBlur = 12;
-  ctx.fillStyle = gcol;
-  ctx.fillText("ΔU = Q − W", W / 2, H - 14);
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = tokens.textFaint;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillText("energy is conserved", W / 2, H - 2);
-  ctx.textAlign = "left";
 }

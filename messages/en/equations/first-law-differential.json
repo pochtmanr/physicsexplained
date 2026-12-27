@@ -1,0 +1,13 @@
+{
+  "name": "First Law for a Small Step",
+  "whatItSolves": "Gives the change in the internal energy of a closed system in a very small step: the small amount of heat that enters minus the small amount of work the system does. The sign d marks a change in a property of the system, the sign δ an amount that crosses the boundary.",
+  "whenToUse": "Processes in which pressure or temperature changes along the way, so that heat and work have to be added up step by step. It is the starting point for the adiabatic law of a gas and for the definition of entropy.",
+  "whenNotTo": "When only the totals for a whole process are wanted; the form ΔU = Q − W is then enough. For open systems, unless the energy carried by the matter is added.",
+  "commonMistakes": "Reading δQ as a change in the heat a body contains; no such quantity exists. Integrating δQ or δW between two states without saying along which path. Putting P·dV for the work in a sudden process, where the gas has no single pressure.",
+  "validity": "Holds for every small step of a closed system, fast or slow. The work equals P·dV only when the process is slow enough for the pressure to be defined throughout.",
+  "symbols": {
+    "dU": "Small change in the internal energy.",
+    "dQ": "Small amount of heat that enters the system. Negative when heat leaves.",
+    "dW": "Small amount of work done by the system. Negative when work is done on it."
+  }
+}

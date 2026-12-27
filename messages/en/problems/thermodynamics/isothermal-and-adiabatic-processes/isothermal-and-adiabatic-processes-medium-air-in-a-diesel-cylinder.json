@@ -1,0 +1,47 @@
+{
+  "statement": "A diesel engine draws in air at 300 K and 101 kPa and squeezes it to one sixteenth of its volume, too fast for heat to escape. Take γ = 1.4. Find the temperature and the pressure of the air at the end of the stroke.",
+  "steps": {
+    "approach": {
+      "prompt": "Which law connects the two temperatures?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "T₂ = T₁: the pressure rises 16 times and the temperature stays the same.",
+          "why": "That is the isothermal law. It needs time for the heat to leave, and a fast stroke does not give it."
+        },
+        {
+          "id": "b",
+          "text": "T₂ = T₁(V₁/V₂)^(γ − 1): the work of the stroke stays in the air."
+        },
+        {
+          "id": "c",
+          "text": "T₂ = T₁(V₁/V₂)^γ: temperature follows the same power as pressure.",
+          "why": "The exponent γ belongs to the pressure. One power of the volume ratio is the denser packing, and only the other γ − 1 is the warming."
+        },
+        {
+          "id": "d",
+          "text": "T₂ = 16 T₁: sixteen times the squeeze gives sixteen times the temperature.",
+          "why": "That would be 4800 K. The temperature rises only as the ratio to the power 0.4."
+        }
+      ]
+    },
+    "T_2": {
+      "prompt": "Find the final temperature T₂, in kelvin.",
+      "hint": "T₂ = 300 × 16^0.4.",
+      "commonMistakes": [
+        "used the exponent 1.4",
+        "put in 27 °C in place of 300 K"
+      ]
+    },
+    "P_2": {
+      "prompt": "Find the final pressure P₂, in kilopascals.",
+      "hint": "P₂ = 101 × 16^1.4.",
+      "commonMistakes": [
+        "used P₂ = 16 P₁, which leaves out the heating",
+        "used the exponent 0.4"
+      ]
+    }
+  },
+  "finalAnswerProse": "The air reaches about 909 K, or 636 °C, at about 4900 kPa.",
+  "walkthrough": "No heat escapes, so TV^(γ − 1) is constant and T₂ = T₁(V₁/V₂)^(γ − 1) = 300 × 16^0.4. Since 16^0.4 = 2^1.6 = 3.03, T₂ = 909 K, which is 636 °C.\n\nFor the pressure, PV^γ is constant: P₂ = 101 × 16^1.4 = 101 × 48.5 = 4900 kPa, about 48 atmospheres.\n\nA check with the ideal gas law: packing the air 16 times closer raises the pressure 16 times, and heating it 3.03 times raises it 3.03 times more. The product is 48.5.\n\nA real cylinder is somewhat cooler, because the wall takes up some heat, but still hot enough to light the fuel without a spark."
+}

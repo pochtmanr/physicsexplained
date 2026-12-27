@@ -1,0 +1,99 @@
+{
+  "glossary": [
+    {
+      "slug": "irreversible-process",
+      "title": "Irreversible process",
+      "subtitle": "A change that cannot be completely undone: the total entropy grows, and something, somewhere, stays altered.",
+      "definition": [
+        "An irreversible process is a change that cannot be completely undone. The system can be brought back to its first state, but only by leaving a lasting change in its surroundings. Every real process is irreversible to some degree: tea cools, a rolling ball stops, ink spreads in water.",
+        "The usual causes are friction, heat crossing a difference in temperature, a pressure that is not balanced, and mixing. In each case the entropy of the system and its surroundings together grows. 1000 J of heat that passes straight from 600 K to 300 K makes 1.67 J/K of entropy; a mole of gas that spreads from 10 to 25 litres into a vacuum makes 7.62 J/K.",
+        "Energy is not lost in an irreversible process, but the chance to do work is. The lost work is the temperature of the surroundings times the entropy made. A reversible process, which makes none, is the ideal limit. Slowness alone is not enough to reach it: a slow leak of heat through an insulated wall is irreversible too."
+      ],
+      "history": "In 1824 Sadi Carnot wrote that heat passing directly from a warm body to a cold one is an actual loss of motive power. William Thomson, later Lord Kelvin, spoke in 1852 of unreversible processes, in which mechanical energy is dissipated. Rudolf Clausius treated irreversible cycles in 1854 and named entropy in 1865. Max Planck gave a strict definition in 1897: a process is irreversible if no means in nature can restore the complete initial state everywhere.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "rudolf-clausius"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "work-and-pv-diagrams"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "entropy-and-the-clausius-inequality"
+        }
+      ]
+    },
+    {
+      "slug": "free-expansion",
+      "title": "Free expansion",
+      "subtitle": "A gas rushing into a vacuum: it does no work and takes in no heat, so an ideal gas keeps its temperature.",
+      "definition": [
+        "Free expansion is the rush of a gas into an empty space, for example from a full vessel through a tap into one that has been pumped empty. The gas has nothing to push against and does no work (W = 0). If the vessels are insulated, no heat comes in either (Q = 0), so by the first law the internal energy stays the same (ΔU = 0).",
+        "For an ideal gas the temperature stays the same too, which shows that its internal energy depends on the temperature alone and not on the volume. The molecules of most real gases attract one another, and pulling them apart cools the gas slightly: at 300 K and 10 bar, doubling the volume cools nitrogen by 1.4 K and carbon dioxide by 5 K. Helium warms by a few hundredths of a degree.",
+        "A free expansion is irreversible. The gas does not gather again by itself, and its entropy grows by nR ln(V₂/V₁) although no heat has been added. While it rushes it has no single pressure, so a PV diagram shows only its start and its end. It is not the Joule–Thomson effect, in which gas is pressed steadily through a narrow opening."
+      ],
+      "history": "Joseph Louis Gay-Lussac let gases expand from one flask into another in 1807 and found that the first cooled as much as the second warmed. James Joule, who did not know of this, repeated the experiment under water and published in 1845 that there was no change of temperature; his water was too much to show the small cooling of air. From 1853 he and William Thomson, later Lord Kelvin, published measurements with a porous plug, a more sensitive method, in which air does cool.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "james-prescott-joule"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "isothermal-and-adiabatic-processes"
+        }
+      ]
+    },
+    {
+      "slug": "heat-reservoir",
+      "title": "Heat reservoir",
+      "subtitle": "A body so large that it can give or take heat without its own temperature changing.",
+      "definition": [
+        "A heat reservoir, or heat bath, is a body so large that it can give or take heat without its own temperature changing. The ocean, the air of a room or a large tank of stirred water can serve as one. No body is a perfect reservoir; what counts is its heat capacity next to the heat that passes.",
+        "A gas that expands slowly in contact with a reservoir stays at one temperature. With a finite body it cools a little. One mole of gas that grows from 10 to 25 litres at 300 K cools a kilogram of copper by 5.7 K and 100 kilograms by 0.06 K. A mixture of ice and water holds 0 °C even if it is small, as long as both are present.",
+        "A heat engine takes heat from a hot reservoir and passes part of it to a cold one, and the two temperatures set the limit on its efficiency. A reservoir at temperature T that takes in heat Q gains the entropy Q/T. In statistical physics a system in contact with a reservoir is found in each of its states with a probability given by the Boltzmann factor."
+      ],
+      "history": "In 1824 Sadi Carnot imagined two bodies that give or take heat without a change of temperature and called them unlimited reservoirs of caloric, the furnace and the refrigerator. William Thomson, later Lord Kelvin, used the heats exchanged with two reservoirs to fix the absolute temperature scale in 1854. Ludwig Boltzmann in 1884 and Josiah Willard Gibbs in 1902 described the states of a system in balance with a heat bath.",
+      "category": "concept",
+      "relatedPhysicists": [],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "isothermal-and-adiabatic-processes"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "heat-engines-and-carnot"
+        }
+      ]
+    },
+    {
+      "slug": "equation-of-state",
+      "title": "Equation of state",
+      "subtitle": "A relation between the pressure, volume and temperature of a substance: any two of them fix the third.",
+      "definition": [
+        "An equation of state is a relation between the pressure, volume and temperature of a substance in equilibrium. For a given amount of the substance any two of them can be chosen, and the equation gives the third. The simplest is the ideal gas law, PV = nRT.",
+        "The ideal gas law holds for thin gases. The van der Waals equation adds one constant for the attraction between the molecules and one for their size. For one mole of carbon dioxide at 320 K in 0.2 litres, the ideal gas law gives 133 bar, the van der Waals equation 78 bar and the reference data 78 bar. In a still smaller volume the van der Waals equation fails too.",
+        "Liquids and solids have equations of state of their own: 200 bar shrinks water at 20 °C by only 0.9 %. An equation of state does not follow from the laws of thermodynamics and must be measured or worked out from the behaviour of the molecules. It holds only in equilibrium, and it does not give the heat capacity."
+      ],
+      "history": "Robert Boyle published the relation between the pressure and volume of air in 1662, and Joseph Louis Gay-Lussac that between volume and temperature in 1802. Benoît Clapeyron joined them in one equation in 1834. Johannes van der Waals gave an equation for both gas and liquid in 1873 and received the Nobel Prize in 1910 for his work on the equation of state. Heike Kamerlingh Onnes wrote it as a series in 1901.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "benoit-clapeyron",
+        "johannes-van-der-waals"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "work-and-pv-diagrams"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-ideal-gas-law"
+        }
+      ]
+    }
+  ]
+}

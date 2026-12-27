@@ -6,6 +6,7 @@ import { renderCard } from "./shared";
 export const PLAYGROUND_OG_PICTURES: Readonly<Record<string, URL>> = {
   "black-hole": new URL("./play/black-hole.jpg", import.meta.url),
   "electric-field-lab": new URL("./play/electric-field-lab.jpg", import.meta.url),
+  "gas-lab": new URL("./play/gas-lab.jpg", import.meta.url),
   "matter-wave-lab": new URL("./play/matter-wave-lab.jpg", import.meta.url),
   "motion-lab": new URL("./play/motion-lab.jpg", import.meta.url),
   "orbital-mechanics": new URL("./play/orbital-mechanics.jpg", import.meta.url),

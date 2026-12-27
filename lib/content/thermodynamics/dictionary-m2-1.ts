@@ -2,4 +2,109 @@
 // Equations belong in the topic files; link existing ones.
 import type { FigureGuide } from "../figure-guides";
 
-export const guides: Readonly<Record<string, FigureGuide>> = {};
+export const guides: Readonly<Record<string, FigureGuide>> = {
+  GasEnergySharesScene: {
+    namespace: "gasEnergyShares",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "total" },
+      { key: "translation", color: "var(--color-cyan)" },
+      { key: "rotation", color: "var(--color-amber)" },
+      { key: "vibration", color: "var(--color-magenta)" },
+      { key: "cv" },
+    ],
+    controls: [{ key: "temperature" }, { key: "gas" }],
+    formulas: [
+      { key: "sum", tex: "U = \\tfrac32 RT + RT + \\sum \\dfrac{R\\,\\theta}{e^{\\theta/T}-1}" },
+      { key: "slope", tex: "C_V = \\dfrac{dU}{dT}" },
+    ],
+    trySteps: 4,
+    terms: ["internal-energy", "temperature", "molar-heat-capacity", "degrees-of-freedom", "equipartition-theorem"],
+    physicists: [],
+    equations: ["equipartition-energy", "equipartition-molar-heat-capacity"],
+    problems: [],
+  },
+  LapTotalsScene: {
+    namespace: "lapTotals",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "heat", color: "var(--color-amber)" },
+      { key: "work", color: "var(--color-cyan)" },
+      { key: "energy", color: "var(--color-mint)" },
+      { key: "state", color: "var(--color-magenta)" },
+    ],
+    controls: [{ key: "laps" }, { key: "direction" }],
+    formulas: [
+      { key: "cycle", tex: "\\oint dU = 0" },
+      { key: "net", tex: "Q_{\\text{net}} = W_{\\text{net}}" },
+    ],
+    trySteps: 4,
+    terms: ["state-function", "internal-energy", "heat", "work-thermodynamic", "pv-diagram"],
+    physicists: [],
+    equations: ["net-work-of-a-cycle", "path-dependence-of-work-and-heat", "first-law-of-thermodynamics"],
+    problems: [],
+  },
+  ThreeVesselsScene: {
+    namespace: "threeVessels",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "open", color: "var(--color-cyan)" },
+      { key: "closed", color: "var(--color-amber)" },
+      { key: "flask", color: "var(--color-magenta)" },
+      { key: "lost" },
+    ],
+    controls: [{ key: "time" }],
+    formulas: [
+      { key: "closed", tex: "\\Delta U = Q - W" },
+      { key: "open", tex: "\\dfrac{dU}{dt} = \\dot Q - \\dot W + \\dot m_{\\text{in}}\\,h_{\\text{in}} - \\dot m_{\\text{out}}\\,h_{\\text{out}}" },
+    ],
+    trySteps: 3,
+    terms: ["thermodynamic-system", "heat", "internal-energy", "enthalpy", "evaporative-cooling"],
+    physicists: ["james-dewar"],
+    equations: ["first-law-of-thermodynamics", "newtons-law-of-cooling"],
+    problems: [],
+  },
+  ChooseBoundaryScene: {
+    namespace: "chooseBoundary",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "heat", color: "var(--color-amber)" },
+      { key: "work", color: "var(--color-cyan)" },
+      { key: "change", color: "var(--color-mint)" },
+      { key: "temperature" },
+    ],
+    controls: [{ key: "boundary" }, { key: "time" }],
+    formulas: [
+      { key: "law", tex: "\\Delta U = Q - W" },
+      { key: "isolated", tex: "Q = 0,\\; W = 0 \\;\\Longrightarrow\\; \\Delta U = 0" },
+    ],
+    trySteps: 3,
+    terms: ["thermodynamic-system", "heat", "work-thermodynamic", "internal-energy", "first-law-of-thermodynamics"],
+    physicists: ["james-prescott-joule"],
+    equations: ["first-law-of-thermodynamics"],
+    problems: [],
+  },
+  EnthalpyLevelsScene: {
+    namespace: "enthalpyLevels",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "change" },
+      { key: "work" },
+      { key: "internal" },
+      { key: "amount" },
+      { key: "direct", color: "var(--color-amber)" },
+      { key: "first", color: "var(--color-cyan)" },
+      { key: "second", color: "var(--color-magenta)" },
+    ],
+    controls: [{ key: "route" }, { key: "carbon" }],
+    formulas: [
+      { key: "definition", tex: "H = U + PV" },
+      { key: "hess", tex: "\\Delta H_{\\text{C}\\to\\text{CO}_2} = \\Delta H_{\\text{C}\\to\\text{CO}} + \\Delta H_{\\text{CO}\\to\\text{CO}_2}" },
+    ],
+    trySteps: 4,
+    terms: ["enthalpy", "state-function", "internal-energy", "heat"],
+    physicists: ["josiah-willard-gibbs"],
+    equations: ["enthalpy-definition", "heat-at-constant-pressure"],
+    problems: [],
+  },
+};

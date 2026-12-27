@@ -222,7 +222,7 @@ export const adiabaticProcess: TermArticle = {
       title: { en: "Expansion without cooling", he: "התפשטות בלי התקררות" },
       text: {
         en: "[[person:james-prescott-joule|Joule]] lets compressed air burst into an empty vessel and finds no change in temperature. Without work there is nothing to pay for.",
-        he: "[[person:james-prescott-joule|ג׳אול]] נותן לאוויר דחוס לפרוץ אל כלי ריק ולא מוצא שינוי בטמפרטורה. בלי עבודה אין על מה לשלם.",
+        he: "[[person:james-prescott-joule|ג׳ול]] נותן לאוויר דחוס לפרוץ אל כלי ריק ולא מוצא שינוי בטמפרטורה. בלי עבודה אין על מה לשלם.",
       },
     },
     {
@@ -353,7 +353,7 @@ export const adiabaticProcess: TermArticle = {
     },
     {
       url: "https://en.wikipedia.org/wiki/Joule_expansion",
-      label: { en: "Joule's expansion of 1845", he: "ההתפשטות של ג׳אול מ־1845" },
+      label: { en: "Joule's expansion of 1845", he: "ההתפשטות של ג׳ול מ־1845" },
       publisher: "Wikipedia",
     },
   ],

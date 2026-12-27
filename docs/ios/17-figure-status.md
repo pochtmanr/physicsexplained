@@ -348,32 +348,35 @@ FIG.05 in `branches.ts`, module `temperature-and-heat`. Hebrew article: written 
 
 ### thermodynamics/internal-energy-and-the-first-law
 
-FIG.06 in `branches.ts`, module `first-law`. Hebrew article: no.
+FIG.06 in `branches.ts`, module `first-law`. Hebrew article: written in this wave.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 06a | `FirstLawAccountingScene` | outdated | todo | no | after web step | no | none | to check | no | group A; raw `Slider`; web lacks: cards, hover link, strings, guide |
-| 06b | `ThreeDiscoveriesTimelineScene` | outdated | todo | no | after web step | no | none | to check | no | group B; web lacks: cards, hover link, strings, guide |
+| 06a | `TwoRoutesSameEnergyScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartAGoldenTests` (golden) | no | new port 2026-12-27; the two mixes are a menu |
+| 06b | `FirstLawAccountingScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartAGoldenTests` (golden) | no | rewritten 2026-12-27; processes are a menu |
+| 06c | `ThreeDiscoveriesTimelineScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartAGoldenTests` (golden) | no | rewritten 2026-12-27; a tap picks a point |
 
 ### thermodynamics/work-and-pv-diagrams
 
-FIG.07 in `branches.ts`, module `first-law`. Hebrew article: no.
+FIG.07 in `branches.ts`, module `first-law`. Hebrew article: written in this wave.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 07a | `PvDiagramScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 3 formatted numbers; web lacks: cards, hover link, strings, guide |
-| 07b | `CycleWorkScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+E; `SceneTicker`; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 07c | `ReversibleVsIrreversibleScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 07a | `PvDiagramScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartAGoldenTests` (golden) | no | rewritten 2026-12-27; processes are a menu; ring can be dragged; probe left out |
+| 07b | `TwoPathsPvScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartAGoldenTests` (golden) | no | new port 2026-12-27; ring can be dragged; probe left out |
+| 07c | `CycleWorkScene` | current | done | yes | duration 12 s | yes | web | `ThermodynamicsM2PartAGoldenTests` (golden) | no | rewritten 2026-12-27; directions are a menu; ring can be dragged; probe left out |
+| 07d | `ReversibleVsIrreversibleScene` | current | done | yes | duration 8 s | yes | web | `ThermodynamicsM2PartAGoldenTests` (golden) | no | rewritten 2026-12-27; directions are a menu; probe left out |
 
 ### thermodynamics/isothermal-and-adiabatic-processes
 
-FIG.08 in `branches.ts`, module `first-law`. Hebrew article: no.
+FIG.08 in `branches.ts`, module `first-law`. Hebrew article: written in this wave.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 08a | `IsothermalVsAdiabaticScene` | current | done | yes | static | yes | web | `ProcessesTests`, `PvPlotTests` | no | gas buttons are a menu; no pointer guidelines (touch) |
-| 08b | `BicyclePumpScene` | current | done | yes | duration (time of the stroke, shown in 3 s), scrub | yes | web | `AdiabaticGoldenTests` (golden) | no | rewritten with the web scene: one stroke with a heat leak; stroke buttons are a menu; no pointer guidelines (touch) |
-| 08c | `CloudFormationScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 6 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 08a | `BicyclePumpScene` | current | done | yes | duration (time of the stroke, shown in 3 s), scrub | yes | web | `AdiabaticGoldenTests` (golden) | no | was 08b; web unchanged, port checked 2026-12-27; stroke buttons are a menu; probe left out |
+| 08b | `JouleFreeExpansionScene` | current | done | yes | duration 9 s | yes | web | `ThermodynamicsM2PartAGoldenTests` (golden) | no | new port 2026-12-27; gases are a menu |
+| 08c | `IsothermalVsAdiabaticScene` | current | done | yes | static | yes | web | `ProcessesTests`, `PvPlotTests` | no | was 08a; web unchanged, port checked 2026-12-27; gas buttons are a menu; probe left out |
+| 08d | `CloudFormationScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartAGoldenTests` (golden) | no | rewritten 2026-12-27; probe left out |
 
 ### thermodynamics/heat-engines-and-carnot
 
@@ -1124,3 +1127,29 @@ Registered in `SceneRegistry+ThermodynamicsM1.swift`; Swift files in `Scenes/the
 | phase-transition | `CoexistenceDomeScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartDGoldenTests` (golden) | no | new port 2026-12-27 |
 | triple-point | `TriplePointCellScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartDGoldenTests` (golden) | no | new port 2026-12-27 |
 | phase | `PhaseDensityScene` | current | done | yes | static | yes | web | `ThermodynamicsM1PartDGoldenTests` (golden) | no | new port 2026-12-27 |
+
+### dictionary, Thermodynamics module 2
+
+Registered in `SceneRegistry+ThermodynamicsM2.swift`; Swift files in `Scenes/dictionary/`, maths in `PXMath/Thermodynamics/`.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| internal-energy | `GasEnergySharesScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartBGoldenTests` (golden) | no | new port 2026-12-27; menu instead of buttons; probe left out |
+| state-function | `LapTotalsScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartBGoldenTests` (golden) | no | new port 2026-12-27; menu instead of buttons; probe left out |
+| thermodynamic-system | `ThreeVesselsScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartBGoldenTests` (golden) | no | new port 2026-12-27; probe left out; the room line takes no tap (its key has no guide entry on the web) |
+| thermodynamic-system | `ChooseBoundaryScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartBGoldenTests` (golden) | no | new port 2026-12-27; menu instead of buttons |
+| enthalpy | `EnthalpyLevelsScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartBGoldenTests` (golden) | no | new port 2026-12-27; menu instead of buttons |
+| work-thermodynamic | `LoadedPistonScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartBGoldenTests` (golden) | no | new port 2026-12-27 |
+| quasi-static-process | `PistonWavesScene` | current | done | yes | duration 8 s, scrub | yes | web | `ThermodynamicsM2PartBGoldenTests` (golden) | no | new port 2026-12-27 |
+| reversible-process | `RoundTripCostScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartBGoldenTests` (golden) | no | new port 2026-12-27 |
+| irreversible-process | `HeatingInStepsScene` | current | done | yes | duration 8 s, scrub | yes | web | `ThermodynamicsM2PartCGoldenTests` (golden) | no | new port 2026-12-27; pointer guideline left out |
+| free-expansion | `ThreeExpansionsScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartCGoldenTests` (golden) | no | new port 2026-12-27; menu instead of buttons; pointer guideline left out |
+| heat-reservoir | `ReservoirSizeScene` | current | done | yes | duration 6 s, scrub | yes | web | `ThermodynamicsM2PartCGoldenTests` (golden) | no | new port 2026-12-27; pointer guideline left out |
+| equation-of-state | `StateEquationScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartCGoldenTests` (golden) | no | new port 2026-12-27; menu instead of buttons; pointer guideline left out |
+| isobaric-process | `IsobaricHeatingScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartCGoldenTests` (golden) | no | new port 2026-12-27; menu instead of buttons; pointer guideline left out |
+| isochoric-process | `ClosedJarScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartCGoldenTests` (golden) | no | new port 2026-12-27; pointer guideline left out |
+| isothermal-process | `IsothermDoublingsScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartCGoldenTests` (golden) | no | new port 2026-12-27; pointer guideline left out |
+| cv-cp | `HeatCapacityPairScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartCGoldenTests` (golden) | no | new port 2026-12-27; menu instead of buttons; pointer guideline left out |
+| second-law-of-thermodynamics | `HeatFlowBlocksScene` | current | done | yes | duration 300 s at 20×, scrub | yes | web | `ThermodynamicsM2PartCGoldenTests` (golden) | no | new port 2026-12-27; also in the articles that share it; menu instead of buttons; pointer guideline left out |
+| entropy | `GasSpreadingScene` | current | done | yes | duration 60 s at 2×, scrub | yes | web | `ThermodynamicsM2PartCGoldenTests` (golden) | no | new port 2026-12-27; also in the articles that share it; same seeded run as the web; presets are a menu; pointer guideline left out |
+| second-law-of-thermodynamics | `HeatEngineLimitScene` | current | done | yes | static | yes | web | `ThermodynamicsM2PartCGoldenTests` (golden) | no | new port 2026-12-27; also in the articles that share it; stations are a menu; pointer guideline left out |

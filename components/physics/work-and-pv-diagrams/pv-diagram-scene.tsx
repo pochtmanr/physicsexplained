@@ -1,268 +1,235 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
-  FONT_HUD,
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawFocusRing,
   hexToRgba,
-  drawSectionTitle,
+  syncCanvas,
+  useSceneHover,
   useSceneSize,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
-import {
-  createPvMapping,
-  processCurve,
-  workUnderCurve,
-  axisTicks,
-  type PvPoint,
-  type ProcessKind,
-} from "@/lib/physics/thermodynamics/pv-plot";
+} from "@/components/physics/_shared";
+import { OptionRow } from "@/components/physics/how-heat-travels/option-row";
 import { MONATOMIC } from "@/lib/physics/thermodynamics/calorimetry";
+import { START, processOutcome } from "@/lib/physics/thermodynamics/pv-paths";
+import { isothermalCurve, processCurve, type ProcessKind } from "@/lib/physics/thermodynamics/pv-plot";
+import {
+  clamp,
+  dot,
+  drawHead,
+  drawPvAxes,
+  drawStateGuides,
+  hatch,
+  placeLabel,
+  pvFrame,
+  signedJoules,
+  strokePath,
+  traceUnder,
+  useCanvasDrag,
+} from "./pv-kit";
+
+const KINDS: readonly ProcessKind[] = ["isobaric", "isothermal", "adiabatic", "isochoric"];
+const V_MAX = 0.03;
+const P_MAX = 500_000;
+/** Range of the end volume, L, and of the end pressure of an isochore, kPa. */
+const VOLUME = { min: 7, max: 28 };
+const PRESSURE = { min: 50, max: 450 };
 
 /**
- * FIG.06a — the PV plane, drawn.
- *
- * A fixed start state sits on the plane; the reader drags the end point left or
- * right to set the final volume, and a chosen canonical process (isobaric,
- * isochoric, isothermal, adiabatic) draws the path between them automatically.
- * The area under the path is shaded — that area is the work W = ∫P dV done by
- * the gas. Expansion shades positive (work out); compression shades the area
- * with a minus sign (work in). The whole point Clapeyron made in 1834: a number
- * you integrate becomes a region you can see.
+ * FIG.07a — one mole of a monatomic ideal gas on the pressure–volume plane.
+ * From 10 L and 300 K it follows one of the four named processes to an end
+ * point the reader sets. The area under the path is the work of the gas.
  */
-
-const START: PvPoint = { V: 0.012, P: 240_000 }; // m³, Pa
-const DOMAIN = { vMin: 0.004, vMax: 0.05, pMin: 0, pMax: 320_000 };
-const GAMMA = MONATOMIC.gamma; // 5/3
-
-const PROCESSES: { kind: ProcessKind; label: string }[] = [
-  { kind: "isobaric", label: "isobaric" },
-  { kind: "isochoric", label: "isochoric" },
-  { kind: "isothermal", label: "isothermal" },
-  { kind: "adiabatic", label: "adiabatic" },
-];
-
 export function PvDiagramScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const t = useTranslations("scenes.pvDiagram");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const draggingRef = useRef(false);
-
-  const [kind, setKind] = useState<ProcessKind>("isothermal");
-  const [endV, setEndV] = useState(0.03); // m³, the draggable target volume
-
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.62,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 320,
+    ratio: 0.6,
+    maxHeight: 400,
+    minHeight: 290,
+    initialWidth: 600,
+    fullView: "fill",
   });
+  const [kind, setKind] = useState<ProcessKind>("isothermal");
+  const [volume, setVolume] = useState(25);
+  const [pressure, setPressure] = useState(100);
+  const isochoric = kind === "isochoric";
+  const target = isochoric ? pressure * 1000 : volume / 1000;
+  const out = processOutcome(kind, START, target);
 
-  // Isochoric holds volume fixed, so the drag has no horizontal effect: the path
-  // is a vertical line from the start pressure down to a fixed lower pressure,
-  // and the area under it (hence the work) is identically zero.
-  const ISOCHORIC_P2 = 100_000; // Pa
-  const curve =
-    kind === "isochoric"
-      ? processCurve("isochoric", START, ISOCHORIC_P2, { steps: 64 })
-      : processCurve(kind, START, endV, { gamma: GAMMA, steps: 64 });
-  const work = workUnderCurve(curve);
+  const u = (n: number) => n * tokens.scale;
+  const frame = pvFrame(
+    { left: u(40), top: u(28), width: width - u(40) - u(14), height: height - u(28) - u(28) },
+    V_MAX,
+    P_MAX,
+  );
+  const ex = frame.x(out.end.V);
+  const ey = frame.y(out.end.P);
+
+  const drag = useCanvasDrag(
+    (x, y) => Math.hypot(x - ex, y - ey) < u(22),
+    (x, y) => {
+      if (isochoric) setPressure(Math.round(clamp(frame.P(y) / 1000, PRESSURE.min, PRESSURE.max) / 5) * 5);
+      else setVolume(Math.round(clamp(frame.V(x) * 1000, VOLUME.min, VOLUME.max) * 2) / 2);
+    },
+  );
+
+  const hover = useSceneHover(canvasRef, (x, y) => {
+    if (Math.hypot(x - ex, y - ey) < u(14)) return "end";
+    if (!frame.inside(x, y)) return null;
+    const curve = processCurve(kind, START, target, { gamma: MONATOMIC.gamma });
+    if (curve.some((p) => Math.hypot(frame.x(p.V) - x, frame.y(p.P) - y) < u(9))) return "process";
+    const V = frame.V(x);
+    if (isochoric || V < Math.min(START.V, out.end.V) || V > Math.max(START.V, out.end.V)) return null;
+    return frame.P(y) < processOutcome(kind, START, V).end.P ? "work" : null;
+  });
+  const { activeKey, pointer } = hover;
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
+    const ctx = syncCanvas(canvas, width, height);
     if (!ctx) return;
-    draw(ctx, tokens, { kind, curve, work, endV }, width, height);
-  }, [kind, curve, work, endV, tokens, width, height]);
+    const bounds = { width, height };
+    drawPvAxes(ctx, tokens, frame, bounds);
 
-  const rect = plotRect(width, height);
-  const mapping = createPvMapping(DOMAIN, rect);
+    const curve = processCurve(kind, START, target, { gamma: MONATOMIC.gamma, steps: 80 });
+    const compressing = out.W < 0;
+    const color = compressing ? tokens.magenta : tokens.cyan;
 
-  const onPointer = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (kind === "isochoric") return; // volume is fixed in an isochore
-    const r = e.currentTarget.getBoundingClientRect();
-    const data = mapping.toData(e.clientX - r.left, e.clientY - r.top);
-    const v = Math.max(DOMAIN.vMin + 0.001, Math.min(DOMAIN.vMax - 0.001, data.V));
-    setEndV(v);
-  };
+    // The work: plain for an expansion, hatched for a compression.
+    if (!isochoric) {
+      traceUnder(ctx, frame, curve);
+      ctx.fillStyle = hexToRgba(color, activeKey === "work" ? 0.38 : 0.2);
+      ctx.fill();
+      if (compressing) hatch(ctx, frame, color, tokens.scale);
+    }
+
+    // The 300 K isotherm, for comparison.
+    ctx.strokeStyle = hexToRgba(tokens.amber, 0.75);
+    ctx.lineWidth = u(1.25);
+    ctx.setLineDash([u(4), u(4)]);
+    strokePath(ctx, frame, isothermalCurve({ V: 0.0055, P: (START.P * START.V) / 0.0055 }, V_MAX, 80));
+    ctx.setLineDash([]);
+
+    ctx.strokeStyle = color;
+    ctx.lineWidth = u(activeKey === "process" ? 4 : 2.5);
+    ctx.lineJoin = "round";
+    strokePath(ctx, frame, curve);
+    const m = curve[44];
+    const n = curve[45];
+    if (Math.hypot(ex - frame.x(START.V), ey - frame.y(START.P)) > u(30)) {
+      drawHead(ctx, frame.x(m.V), frame.y(m.P), Math.atan2(frame.y(n.P) - frame.y(m.P), frame.x(n.V) - frame.x(m.V)), u(11), color);
+    }
+
+    const sx = frame.x(START.V);
+    const sy = frame.y(START.P);
+    dot(ctx, sx, sy, u(5), tokens.textBright);
+    dot(ctx, ex, ey, u(7), color);
+    dot(ctx, ex, ey, u(3), tokens.bg);
+    if (activeKey === "end" || activeKey === "temperature") drawFocusRing(ctx, ex, ey, u(13), tokens.textBright, tokens.scale);
+
+    const plate = { bounds, font: tokens.fontHudSmall, plate: tokens.bg, scale: tokens.scale, direction: "inherit" as const };
+    const taken: { x: number; y: number; width: number; height: number }[] = [];
+    placeLabel(ctx, t("start"), [{ x: sx - u(9), y: sy + u(14), align: "right" }], { ...plate, color: tokens.textBright }, taken);
+    placeLabel(
+      ctx,
+      t("end"),
+      [
+        { x: ex + u(10), y: ey - u(13) },
+        { x: ex - u(10), y: ey - u(13), align: "right" },
+        { x: ex + u(12), y: ey + u(13) },
+      ],
+      { ...plate, color },
+      taken,
+    );
+    if (!isochoric) {
+      const mid = curve[40];
+      if (Math.abs(ex - sx) > u(80)) {
+        placeLabel(
+          ctx,
+          `W = ${signedJoules(out.W)}`,
+          [{ x: frame.x((START.V + out.end.V) / 2), y: frame.y(mid.P * 0.4), align: "center" }],
+          { ...plate, direction: "ltr", color: tokens.textBright },
+          taken,
+        );
+      }
+    }
+    placeLabel(
+      ctx,
+      "300 K",
+      [0.018, 0.0235, 0.0135, 0.0065].map((V) => ({ x: frame.x(V) + u(2), y: frame.y((START.P * START.V) / V) - u(12) })),
+      { ...plate, direction: "ltr", color: tokens.amber },
+      taken,
+    );
+    drawStateGuides(ctx, tokens, frame, pointer, bounds);
+  });
 
   return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block", touchAction: "none" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="A pressure–volume diagram. A gas starts at a fixed state; dragging sets the final volume, and the selected process draws the path. The shaded area beneath the path is the work done by the gas."
-        onPointerDown={(e) => {
-          draggingRef.current = true;
-          e.currentTarget.setPointerCapture(e.pointerId);
-          onPointer(e);
-        }}
-        onPointerMove={(e) => {
-          if (draggingRef.current) onPointer(e);
-        }}
-        onPointerUp={(e) => {
-          draggingRef.current = false;
-          e.currentTarget.releasePointerCapture(e.pointerId);
-        }}
-      />
-      <div className="mt-3 flex flex-wrap gap-2 font-mono text-xs">
-        {PROCESSES.map((p) => (
-          <button
-            key={p.kind}
-            type="button"
-            onClick={() => setKind(p.kind)}
-            className="cursor-pointer rounded-sm border px-2 py-0.5"
-            style={
-              kind === p.kind
-                ? { borderColor: "var(--color-cyan)", color: "var(--color-cyan)" }
-                : { borderColor: "var(--color-fg-4)", color: "var(--color-fg-3)" }
-            }
-          >
-            {p.label}
-          </button>
-        ))}
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height, ...drag.style }}
+            {...drag.handlers}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: "W", value: signedJoules(out.W), color: "var(--color-cyan)", guideKey: "work" },
+              { label: "Q", value: signedJoules(out.Q), guideKey: "heat" },
+              { label: "ΔU", value: signedJoules(out.dU), guideKey: "energy" },
+              { label: t("temperature"), value: `${out.T.toFixed(0)} K`, color: "var(--color-amber)", guideKey: "temperature" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <OptionRow
+            guideKey="process"
+            label={t("process")}
+            options={KINDS.map((key) => ({ key, label: t(`kinds.${key}`) }))}
+            value={kind}
+            onChange={setKind}
+          />
+          {isochoric ? (
+            <SceneSlider
+              label={t("endPressure")}
+              guideKey="end"
+              value={pressure}
+              min={PRESSURE.min}
+              max={PRESSURE.max}
+              step={5}
+              onChange={setPressure}
+              display={`${pressure} kPa`}
+            />
+          ) : (
+            <SceneSlider
+              label={t("endVolume")}
+              guideKey="end"
+              value={volume}
+              min={VOLUME.min}
+              max={VOLUME.max}
+              step={0.5}
+              onChange={setVolume}
+              display={`${volume.toFixed(1)} L`}
+            />
+          )}
+        </SceneControlGroup>
       </div>
-      <p className="mt-2 font-mono text-xs text-[var(--color-fg-3)]">
-        {kind === "isochoric"
-          ? "volume fixed — the path is vertical, area under it is zero, so W = 0"
-          : `drag the end point · W = ∫P dV = ${(work / 1000).toFixed(2)} kJ ${
-              work >= 0 ? "(done by the gas)" : "(done on the gas)"
-            }`}
-      </p>
     </div>
   );
-}
-
-function plotRect(W: number, H: number) {
-  const left = 56;
-  const top = 28;
-  const right = 18;
-  const bottom = 40;
-  return { left, top, width: W - left - right, height: H - top - bottom };
-}
-
-interface DrawState {
-  kind: ProcessKind;
-  curve: PvPoint[];
-  work: number;
-  endV: number;
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  s: DrawState,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-
-  const rect = plotRect(W, H);
-  const mapping = createPvMapping(DOMAIN, rect);
-
-  drawSectionTitle(ctx, rect.left, 10, "PRESSURE–VOLUME PLANE", tokens.textMute);
-
-  // gridlines + ticks
-  ctx.strokeStyle = tokens.grid;
-  ctx.lineWidth = 1;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillStyle = tokens.textFaint;
-  for (const v of axisTicks(DOMAIN.vMin, DOMAIN.vMax, 5)) {
-    const { x } = mapping.toPx({ V: v, P: DOMAIN.pMin });
-    ctx.beginPath();
-    ctx.moveTo(x, rect.top);
-    ctx.lineTo(x, rect.top + rect.height);
-    ctx.stroke();
-    ctx.textAlign = "center";
-    ctx.fillText((v * 1000).toFixed(0), x, rect.top + rect.height + 14);
-  }
-  for (const p of axisTicks(DOMAIN.pMin, DOMAIN.pMax, 4)) {
-    const { y } = mapping.toPx({ V: DOMAIN.vMin, P: p });
-    ctx.beginPath();
-    ctx.moveTo(rect.left, y);
-    ctx.lineTo(rect.left + rect.width, y);
-    ctx.stroke();
-    ctx.textAlign = "right";
-    ctx.fillText((p / 1000).toFixed(0), rect.left - 8, y + 3);
-  }
-
-  // axis labels
-  ctx.fillStyle = tokens.textMute;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "center";
-  ctx.fillText("volume V (L)", rect.left + rect.width / 2, H - 6);
-  ctx.save();
-  ctx.translate(14, rect.top + rect.height / 2);
-  ctx.rotate(-Math.PI / 2);
-  ctx.fillText("pressure P (kPa)", 0, 0);
-  ctx.restore();
-  ctx.textAlign = "left";
-
-  // shaded work area under the curve (down to the V axis)
-  const baseY = mapping.toPx({ V: DOMAIN.vMin, P: DOMAIN.pMin }).y;
-  const expanding = s.work >= 0;
-  const areaColor = expanding ? tokens.cyan : tokens.red;
-  ctx.beginPath();
-  const first = mapping.toPx(s.curve[0]);
-  ctx.moveTo(first.x, baseY);
-  for (const pt of s.curve) {
-    const px = mapping.toPx(pt);
-    ctx.lineTo(px.x, px.y);
-  }
-  const last = mapping.toPx(s.curve[s.curve.length - 1]);
-  ctx.lineTo(last.x, baseY);
-  ctx.closePath();
-  ctx.fillStyle = hexToRgba(areaColor, 0.18);
-  ctx.fill();
-
-  // the process path
-  ctx.strokeStyle = areaColor;
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  s.curve.forEach((pt, i) => {
-    const px = mapping.toPx(pt);
-    if (i === 0) ctx.moveTo(px.x, px.y);
-    else ctx.lineTo(px.x, px.y);
-  });
-  ctx.stroke();
-
-  // "W" label centered in the shaded region
-  if (s.kind !== "isochoric") {
-    const mid = mapping.toPx(s.curve[Math.floor(s.curve.length / 2)]);
-    ctx.fillStyle = areaColor;
-    ctx.font = FONT_HUD;
-    ctx.textAlign = "center";
-    ctx.fillText("W", mid.x, (mid.y + baseY) / 2);
-    ctx.textAlign = "left";
-  }
-
-  // start point
-  const sp = mapping.toPx(START);
-  ctx.fillStyle = tokens.amber;
-  ctx.beginPath();
-  ctx.arc(sp.x, sp.y, 5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = tokens.textBright;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillText("start", sp.x + 8, sp.y - 6);
-
-  // end / draggable point
-  const ep = mapping.toPx(s.curve[s.curve.length - 1]);
-  ctx.fillStyle = tokens.cyan;
-  ctx.beginPath();
-  ctx.arc(ep.x, ep.y, 6, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = tokens.bg;
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-  if (s.kind !== "isochoric") {
-    ctx.fillStyle = tokens.textMute;
-    ctx.fillText("drag", ep.x + 9, ep.y + 4);
-  }
 }

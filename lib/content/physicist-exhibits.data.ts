@@ -8255,4 +8255,240 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
     ],
     terms: ["mechanical-equivalent-of-heat", "conservation-of-energy", "first-law-of-thermodynamics", "internal-energy", "heat", "work", "molar-heat-capacity", "calorie", "joule"],
   },
+  "hermann-von-helmholtz": {
+    figures: [
+      figure("hermann-von-helmholtz/ophthalmoscope-plate.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The first ophthalmoscope", he: "האופתלמוסקופ הראשון" },
+        caption: {
+          en: "The plate of his Description of an Eye Mirror (Berlin, 1851), drawn by Helmholtz himself and engraved by Afinger. Figure 2 is the instrument, a disc on a handle that the doctor holds before his own eye. Figure 3 cuts through the disc and shows the slanting glass plates. Figure 1 is the path of the light: the flame at A, the glass at C, the patient's eye at D and the observer's eye at G. The glass throws light into the eye and lets part of what comes back through to the observer.",
+          he: "הלוח מתוך ״תיאור של מראת עין״ (ברלין, 1851), שהלמהולץ שרטט בעצמו ואפינגר חרט. איור 2 הוא המכשיר, דיסקה על ידית שהרופא מחזיק מול עינו. איור 3 הוא חתך בדיסקה, ורואים בו את לוחות הזכוכית המוטים. איור 1 הוא מסלול האור: הלהבה ב־A, הזכוכית ב־C, עין החולה ב־D ועין המתבונן ב־G. הזכוכית מטילה אור לתוך העין, ומעבירה למתבונן חלק מהאור שחוזר ממנה.",
+        },
+        alt: {
+          en: "An engraved plate with three figures: a round disc with a square window on a turned handle, a cross-section with a slanted stack of glass, and a ray diagram with two eyes and a flame.",
+          he: "לוח חרוט ובו שלושה איורים: דיסקה עגולה עם חלון מרובע על ידית מחורטת, חתך עם ערימת זכוכית מוטה, ותרשים קרניים עם שתי עיניים ולהבה.",
+        },
+      }),
+      figure("hermann-von-helmholtz/koenig-synthesiser.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "A machine that builds vowels", he: "מכונה שבונה תנועות" },
+        caption: {
+          en: "Apparatus after Helmholtz for putting a sound together from pure tones, in the price list of the Paris maker Rudolph Koenig, 1889. Electromagnets keep ten tuning forks in motion, and each fork stands before a hollow resonator of its own pitch. A key on the small keyboard opens the resonator and lets that tone be heard. With such forks Helmholtz imitated the vowels of the human voice.",
+          he: "מכשיר לפי הלמהולץ להרכבת צליל מצלילים טהורים, מתוך מחירון של היצרן הפריזאי רודולף קניג, 1889. אלקטרומגנטים מחזיקים עשרה קולנים בתנועה, וכל קולן ניצב מול מהוד חלול בגובה הצליל שלו. מקש במקלדת הקטנה פותח את המהוד ומשמיע את הצליל הזה. בעזרת קולנים כאלה חיקה הלמהולץ את התנועות של הקול האנושי.",
+        },
+        alt: {
+          en: "An engraving of a board with ten tuning forks of falling size, each between two magnets and in front of a metal cylinder, and a keyboard of ten keys lettered Rudolph Koenig.",
+          he: "תחריט של לוח ועליו עשרה קולנים בגודל הולך וקטן, כל אחד בין שני מגנטים ומול גליל מתכת, ומקלדת של עשרה מקשים עם הכיתוב Rudolph Koenig.",
+        },
+        term: "harmonic-series",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\tfrac12 mQ^2 - \\tfrac12 mq^2 = -\\int_r^R \\varphi\\,dr",
+        text: {
+          en: "The central equation of the essay of 1847, in his own letters. A particle of mass m moves from distance r, where its speed is q, to distance R, where its speed is Q, and a force φ that depends only on the distance pulls it back. What the motion loses is exactly what he called the sum of the tension forces between the two distances. We call it potential energy, and the two together never change.",
+          he: "המשוואה המרכזית בחיבור מ־1847, באותיות שלו. חלקיק שמסתו m נע ממרחק r, שבו מהירותו q, למרחק R, שבו מהירותו Q, וכוח φ שתלוי רק במרחק מושך אותו בחזרה. מה שהתנועה מאבדת הוא בדיוק מה שהלמהולץ קרא לו סכום כוחות המתיחה בין שני המרחקים. אנחנו קוראים לזה אנרגיה פוטנציאלית, והסכום של שתיהן לעולם אינו משתנה.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "energy-and-work" },
+      },
+      {
+        tex: "\\Delta U = Q - W",
+        text: {
+          en: "The first law of thermodynamics, the form his principle takes for heat. The internal energy U of a body grows by the heat Q that enters and falls by the work W that the body does. Helmholtz pictured U as the motion of the smallest particles together with the tension between them. The function U itself came three years later, from Rudolf Clausius.",
+          he: "החוק הראשון של התרמודינמיקה, הצורה שהעיקרון שלו לובש בשביל חום. האנרגיה הפנימית U של גוף גדלה בחום Q שנכנס אליו, וקטנה בעבודה W שהגוף עושה. הלמהולץ תיאר לעצמו את U כתנועה של החלקיקים הקטנים ביותר יחד עם המתח שביניהם. הפונקציה U עצמה באה שלוש שנים אחר כך, אצל רודולף קלאוזיוס.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "internal-energy-and-the-first-law" },
+      },
+      {
+        tex: "F = U - TS",
+        text: {
+          en: "The free energy of 1882. Of the energy U of a system at temperature T, the part TS is bound: it can leave only as heat. The rest, F, can be turned into work. At constant temperature and volume a reaction runs by itself only in the direction in which F falls, even when it takes in heat.",
+          he: "האנרגיה החופשית מ־1882. מתוך האנרגיה U של מערכת בטמפרטורה T, החלק TS קשור: הוא יכול לצאת רק כחום. השאר, F, יכול להפוך לעבודה. בטמפרטורה ובנפח קבועים תגובה מתרחשת מעצמה רק בכיוון שבו F קטנה, גם כשהיא קולטת חום.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "free-energies-and-maxwells-demon" },
+      },
+      {
+        tex: "f = \\frac{c}{2\\pi}\\sqrt{\\frac{A}{V\\ell}}",
+        text: {
+          en: "The tone of a Helmholtz resonator, in the form used today for a bottle. The air in the neck, of area A and effective length ℓ, is the mass, and the air in the volume V is the spring. With the speed of sound c = 343 m/s, a one-litre bottle whose neck has an area of 3 cm² and an effective length of 8 cm hums at about 106 Hz.",
+          he: "הצליל של מהוד הלמהולץ, בצורה שמשתמשים בה היום לבקבוק. האוויר בצוואר, ששטחו A ואורכו האפקטיבי ℓ, הוא המסה, והאוויר בנפח V הוא הקפיץ. כשמהירות הקול היא ⁦c = 343 m/s⁩, בקבוק של ליטר אחד עם צוואר ששטחו ⁦3 cm²⁩ ואורכו האפקטיבי ⁦8 cm⁩ מזמזם בכ־⁦106 Hz⁩.",
+        },
+      },
+      {
+        tex: "\\omega A = \\text{const}",
+        text: {
+          en: "One of his vortex laws of 1858. Along a thin vortex tube the speed of rotation ω times the cross-section A is the same everywhere, and in a fluid without friction it stays the same in time. Where the tube is stretched and grows thin, the fluid must therefore turn faster.",
+          he: "אחד מחוקי המערבולות שלו מ־1858. לאורך צינור מערבולת דק, מהירות הסיבוב ω כפול שטח החתך A זהה בכל מקום, ובנוזל בלי חיכוך היא נשארת קבועה גם בזמן. לכן במקום שבו הצינור נמתח ונעשה דק, הנוזל חייב להסתובב מהר יותר.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "What a unit of heat is worth, in his essay", he: "כמה שווה יחידת חום, לפי החיבור שלו" },
+      intro: {
+        en: "How high the heat that warms one kilogram of water by 1 °C could lift that kilogram. The first six numbers are the ones Helmholtz quoted in 1847. He warned that those from friction were probably too high and could claim no accuracy. Mayer's was added in his notes of 1881. The last column turns each into joules for a gram calorie.",
+        he: "לאיזה גובה יכול החום שמחמם קילוגרם מים ב־⁦1 °C⁩ להרים את הקילוגרם הזה. ששת המספרים הראשונים הם אלה שהלמהולץ הביא ב־1847. הוא הזהיר שהמספרים מחיכוך כנראה גבוהים מדי ואינם יכולים להתיימר לדיוק. המספר של מאייר נוסף בהערות שלו מ־1881. הטור האחרון ממיר כל אחד לג׳אול לקלוריה של גרם.",
+      },
+      header: [
+        { en: "Source", he: "מקור" },
+        { en: "Height", he: "גובה" },
+        { en: "J per calorie", he: "ג׳אול לקלוריה" },
+      ],
+      rows: [
+        [{ en: "Joule, friction of water in narrow tubes", he: "ג׳ול, חיכוך של מים בצינורות צרים" }, "452 m", "4.43"],
+        [{ en: "Joule, paddle wheel in water", he: "ג׳ול, גלגל כפות במים" }, "521 m", "5.11"],
+        [{ en: "Joule, other experiments", he: "ג׳ול, ניסויים אחרים" }, "481 m", "4.72"],
+        [{ en: "Joule, other experiments", he: "ג׳ול, ניסויים אחרים" }, "464 m", "4.55"],
+        [{ en: "Joule, other experiments", he: "ג׳ול, ניסויים אחרים" }, "479 m", "4.70"],
+        [{ en: "Holtzmann, from the speed of sound in gases", he: "הולצמן, ממהירות הקול בגזים" }, "374 m", "3.67"],
+        [{ en: "Mayer, 1842, added in 1881", he: "מאייר, 1842, נוסף ב־1881" }, "365 m", "3.58"],
+        [{ en: "Modern value", he: "הערך של היום" }, "427 m", "4.19"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/berdieerhaltun00helmuoft",
+        label: { en: "Über die Erhaltung der Kraft: the essay of 1847 with his notes of 1881, in German", he: "Über die Erhaltung der Kraft‏: החיבור מ־1847 עם ההערות שלו מ־1881, בגרמנית" },
+        publisher: "Internet Archive, from the University of Toronto",
+      },
+      {
+        url: "https://archive.org/details/b22285131",
+        label: { en: "Beschreibung eines Augen-Spiegels, 1851: the book of the ophthalmoscope, in German", he: "Beschreibung eines Augen-Spiegels‏, 1851: הספר על האופתלמוסקופ, בגרמנית" },
+        publisher: "Internet Archive, from the Royal College of Surgeons of England",
+      },
+      {
+        url: "https://www.whipplemuseum.cam.ac.uk/explore-whipple-collections/acoustics/hermann-von-helmholtz/helmholtzs-apparatus-synthesis-sound",
+        label: { en: "Helmholtz's apparatus for the synthesis of sound", he: "המכשיר של הלמהולץ להרכבת צליל" },
+        publisher: "Whipple Museum of the History of Science, Cambridge",
+      },
+      {
+        url: "https://archive.org/details/hermannvonhelmho00koenrich",
+        label: { en: "Hermann von Helmholtz by Leo Koenigsberger: the large biography, in the English edition of 1906", he: "הרמן פון הלמהולץ מאת ליאו קניגסברגר: הביוגרפיה הגדולה, במהדורה האנגלית מ־1906" },
+        publisher: "Internet Archive, from the University of California",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/DSB/Helmholtz.pdf",
+        label: { en: "Helmholtz: his work field by field", he: "הלמהולץ: עבודתו, תחום אחר תחום" },
+        publisher: "Dictionary of Scientific Biography, on MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["conservation-of-energy", "helmholtz-free-energy", "first-law-of-thermodynamics", "internal-energy", "perpetual-motion", "resonance", "harmonic-series", "beats", "vortex"],
+  },
+  "benoit-clapeyron": {
+    figures: [
+      figure("benoit-clapeyron/first-carnot-cycle-diagram.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "Carnot's engine becomes a curve", he: "המנוע של קרנו הופך לעקומה" },
+        caption: {
+          en: "Figure 1 of Clapeyron's memoir, in the English translation of 1837. Volume runs along AX and pressure along AY. The gas expands from C to E at the temperature of the boiler and from E to F with no heat entering, and is then compressed from F to K at the temperature of the condenser and from K back to C. The area CEFK is the work of one cycle. The upper and lower curves are hyperbolas. For the two steep ones Clapeyron had no equation, and he said that they follow an unknown law.",
+          he: "איור 1 בחיבור של קלפרון, בתרגום לאנגלית מ־1837. הנפח הוא לאורך AX והלחץ לאורך AY. הגז מתפשט מ־C ל־E בטמפרטורה של הדוד, ומ־E ל־F בלי שנכנס חום. אחר כך דוחסים אותו מ־F ל־K בטמפרטורה של המעבה, ומ־K בחזרה ל־C. השטח CEFK הוא העבודה במחזור אחד. העקומה העליונה והתחתונה הן היפרבולות. לשתי העקומות התלולות לא הייתה לקלפרון משוואה, והוא כתב שהן מצייתות לחוק לא ידוע.",
+        },
+        alt: {
+          en: "Page 350 of a printed book with a diagram: two axes, and a narrow closed figure of four curved sides lettered C, E, F and K, with dotted lines down to the horizontal axis.",
+          he: "עמוד 350 בספר מודפס ובו תרשים: שני צירים, וצורה סגורה וצרה עם ארבע צלעות עקומות המסומנות C,‏ E,‏ F ו־K, וקווים מקווקווים שיורדים אל הציר האופקי.",
+        },
+        term: "pv-diagram",
+      }),
+      figure("benoit-clapeyron/table-of-liquids.avif", {
+        beside: "formulas",
+        at: 2,
+        title: { en: "Four liquids test the theory", he: "ארבעה נוזלים בוחנים את התאוריה" },
+        caption: {
+          en: "The table on page 371 of the same translation. For ether, alcohol, water and turpentine at their boiling points it gives the rise of the vapour pressure for one degree, in atmospheres, the density of the vapour compared with air, and the latent heat of a kilogram. The last column, 1/C, follows from the other numbers. Carnot's reasoning demands that it depend on the temperature alone and not on the liquid.",
+          he: "הטבלה בעמוד 371 של אותו תרגום. היא נותנת לאתר, לכוהל, למים ולטרפנטין, בנקודת הרתיחה שלהם, את העלייה של לחץ האדים במעלה אחת באטמוספרות, את צפיפות האדים ביחס לאוויר, ואת החום הכמוס של קילוגרם. הטור האחרון, ⁦1/C⁩, נובע מהמספרים האחרים. ההיסק של קרנו דורש שהוא יהיה תלוי בטמפרטורה בלבד, ולא בנוזל.",
+        },
+        alt: {
+          en: "A printed table with the rows Sulphuric Ether, Alcohol, Water and Essence of Turpentine and five columns of numbers.",
+          he: "טבלה מודפסת עם השורות Sulphuric Ether,‏ Alcohol,‏ Water ו־Essence of Turpentine וחמישה טורים של מספרים.",
+        },
+        term: "vapour-pressure",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "W = \\oint P\\,dV",
+        text: {
+          en: "What the diagram shows. The work of an expanding gas is the pressure added up over the change of volume, which is the area under its curve. Compressing the gas again costs the area under the lower curve. Round a whole cycle the difference is left, the area inside the loop. Clapeyron noted that running the loop backwards takes in exactly the same work.",
+          he: "מה שהדיאגרמה מראה. העבודה של גז מתפשט היא הלחץ, מסוכם לאורך השינוי בנפח, כלומר השטח מתחת לעקומה שלו. דחיסת הגז בחזרה עולה את השטח שמתחת לעקומה התחתונה. במחזור שלם נשאר ההפרש, השטח שבתוך הלולאה. קלפרון ציין שהרצת הלולאה בכיוון ההפוך צורכת בדיוק אותה עבודה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "work-and-pv-diagrams" },
+      },
+      {
+        tex: "pv = R\\,(267 + t)",
+        text: {
+          en: "The gas law as he printed it in 1834, with t in degrees Celsius. Here R belongs to the particular amount of gas, not to one mole of any gas. The number 267 came from the measurements of thermal expansion then in use. Today it is 273.15, and 273.15 + t is simply the absolute temperature T, which gives PV = nRT.",
+          he: "חוק הגזים כפי שהדפיס אותו ב־1834, כש־t במעלות צלזיוס. כאן R שייך לכמות המסוימת של הגז, ולא למול אחד של גז כלשהו. המספר 267 בא ממדידות ההתפשטות התרמית שהיו אז בשימוש. היום הוא 273.15, ו־⁦273.15 + t⁩ הוא פשוט הטמפרטורה המוחלטת T, וכך מתקבל ⁦PV = nRT⁩.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
+      },
+      {
+        tex: "\\frac{dP}{dT} = \\frac{L}{T\\,\\Delta v}",
+        text: {
+          en: "The Clausius–Clapeyron relation in its modern form: the slope of the vapour pressure, from the latent heat L and the change of volume Δv, both for a kilogram. Clapeyron had an unknown function C of the temperature where the T stands now. For water at 100 °C, L = 2.26 MJ/kg and Δv = 1.67 m³/kg give 3.6 kPa for each degree, or 1/28 of an atmosphere. The measured value in his table is 1/29.1.",
+          he: "משוואת קלאוזיוס–קלפרון בצורתה המודרנית: השיפוע של לחץ האדים, מתוך החום הכמוס L והשינוי בנפח Δv, שניהם לקילוגרם. אצל קלפרון עמדה במקום של T פונקציה לא ידועה C של הטמפרטורה. במים ב־⁦100 °C⁩, הערכים ⁦L = 2.26 MJ/kg⁩ ו־⁦Δv = 1.67 m³/kg⁩ נותנים ⁦3.6 kPa⁩ לכל מעלה, כלומר ⁦1/28⁩ אטמוספרה. הערך המדוד בטבלה שלו הוא ⁦1/29.1⁩.",
+        },
+      },
+      {
+        tex: "\\frac{1}{C} = \\frac{J}{T}",
+        text: {
+          en: "The function he could only tabulate, as we know it now. 1/C is the most work that one unit of heat can give when it falls by one degree, and J is the mechanical equivalent of heat. It is Carnot's efficiency for a tiny step in temperature: work divided by heat equals dT/T. Clapeyron saw that the effect becomes smaller at high temperatures, though very slowly.",
+          he: "הפונקציה שהוא יכול היה רק לערוך בטבלה, כפי שאנחנו מכירים אותה היום. ⁦1/C⁩ היא העבודה הגדולה ביותר שיחידת חום אחת יכולה לתת כשהיא יורדת במעלה אחת, ו־J הוא השקול המכני של החום. זו הנצילות של קרנו לצעד זעיר בטמפרטורה: העבודה חלקי החום שווה ל־⁦dT/T⁩. קלפרון ראה שההשפעה קטנה בטמפרטורות גבוהות, אבל לאט מאוד.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
+      },
+      {
+        tex: "M_1\\ell_1 + 2M_2(\\ell_1+\\ell_2) + M_3\\ell_2 = -\\tfrac14\\left(w_1\\ell_1^3 + w_2\\ell_2^3\\right)",
+        text: {
+          en: "The theorem of three moments, in today's notation, for a uniform beam on level supports. M₁, M₂ and M₃ are the bending moments over three neighbouring supports, ℓ₁ and ℓ₂ the two spans between them, and w₁ and w₂ the loads on each metre. Written once for each inner support, it gives as many equations as there are unknowns. Two equal spans ℓ under a load w have −wℓ²/8 over the middle support.",
+          he: "משפט שלושת המומנטים, בסימון של היום, לקורה אחידה על תומכות באותו גובה. M₁,‏ M₂ ו־M₃ הם מומנטי הכפיפה מעל שלוש תומכות סמוכות, ℓ₁ ו־ℓ₂ הם שני המפתחים שביניהן, ו־w₁ ו־w₂ הם העומסים על כל מטר. כשכותבים אותו פעם אחת לכל תומכת פנימית, מקבלים משוואות כמספר הנעלמים. בשני מפתחים שווים ℓ תחת עומס w המומנט מעל התומכת האמצעית הוא ⁦−wℓ²/8⁩.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "Clapeyron's function against today's", he: "הפונקציה של קלפרון מול זו של היום" },
+      intro: {
+        en: "The most work, in kilograms lifted one metre, from the heat that warms a kilogram of water by one degree, when that heat falls by 1 °C. Clapeyron's numbers are from 1834. The last column is 427/T, with T in kelvin. He knew neither the 427 nor the T.",
+        he: "העבודה הגדולה ביותר, בקילוגרמים שמורמים לגובה מטר, מהחום שמחמם קילוגרם מים במעלה אחת, כשהחום הזה יורד ב־⁦1 °C⁩. המספרים של קלפרון הם מ־1834. הטור האחרון הוא ⁦427/T⁩, כש־T בקלווין. הוא לא הכיר לא את 427 ולא את T.",
+      },
+      header: [
+        { en: "Found from", he: "נמצא מתוך" },
+        { en: "Temperature", he: "טמפרטורה" },
+        { en: "Clapeyron", he: "קלפרון" },
+        { en: "Today", he: "היום" },
+      ],
+      rows: [
+        [{ en: "Speed of sound in air", he: "מהירות הקול באוויר" }, "0 °C", "1.410", "1.563"],
+        [{ en: "Ether vapour", he: "אדי אתר" }, "35.5 °C", "1.365", "1.383"],
+        [{ en: "Alcohol vapour", he: "אדי כוהל" }, "78.8 °C", "1.208", "1.213"],
+        [{ en: "Steam", he: "קיטור" }, "100 °C", "1.115", "1.144"],
+        [{ en: "Turpentine vapour", he: "אדי טרפנטין" }, "156.8 °C", "1.076", "0.993"],
+      ],
+    },
+    links: [
+      {
+        url: "https://www3.nd.edu/~powers/ame.20231/clapeyron1834.pdf",
+        label: { en: "Mémoire sur la puissance motrice de la chaleur, 1834: the memoir with its plate, in French", he: "Mémoire sur la puissance motrice de la chaleur‏, 1834: החיבור עם לוח האיורים שלו, בצרפתית" },
+        publisher: "University of Notre Dame, scan of the Bibliothèque nationale de France",
+      },
+      {
+        url: "https://archive.org/details/scientificmemoir37tayl/page/n358/mode/1up",
+        label: { en: "Memoir on the Motive Power of Heat: the English translation of 1837", he: "Memoir on the Motive Power of Heat‏: התרגום לאנגלית מ־1837" },
+        publisher: "Internet Archive, from the Natural History Museum, London",
+      },
+      {
+        url: "http://www.annales.org/archives/x/clapeyron.html",
+        label: { en: "Clapeyron: his life by J. Hirsch, 1897, and his family, in French", he: "קלפרון: חייו מאת ז׳ הירש, 1897, ומשפחתו, בצרפתית" },
+        publisher: "Annales des Mines",
+      },
+      {
+        url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/clapeyron-benoit-pierre-em",
+        label: { en: "Clapeyron: life, railways and papers", he: "קלפרון: חייו, הרכבות והמאמרים" },
+        publisher: "Dictionary of Scientific Biography, on Encyclopedia.com",
+      },
+    ],
+    terms: ["pv-diagram", "carnot-cycle", "clausius-clapeyron-relation", "equation-of-state", "ideal-gas-law", "latent-heat-of-vaporisation", "vapour-pressure", "heat-engine", "adiabatic-process"],
+  },
 };

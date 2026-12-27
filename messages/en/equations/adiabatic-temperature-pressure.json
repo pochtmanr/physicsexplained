@@ -1,0 +1,15 @@
+{
+  "name": "Adiabatic Law for Temperature and Pressure",
+  "whatItSolves": "Relates the temperature and pressure of an ideal gas at two points of a reversible adiabatic process. A fall in pressure means a fall in temperature.",
+  "whenToUse": "When the pressures are known and the volumes are not: air rising through the atmosphere, gas leaving a nozzle, the stages of a compressor.",
+  "whenNotTo": "For slow processes that exchange heat. For air in which water vapour is condensing, which cools less.",
+  "commonMistakes": "Using γ − 1 as the exponent, which belongs to the volume form. Using Celsius temperatures or gauge pressures.",
+  "validity": "Holds for an ideal gas with constant γ in a reversible process with no exchange of heat.",
+  "symbols": {
+    "T1": "Initial absolute temperature.",
+    "T2": "Final absolute temperature.",
+    "P1": "Initial absolute pressure.",
+    "P2": "Final absolute pressure.",
+    "gamma": "Adiabatic index, C_P/C_V."
+  }
+}

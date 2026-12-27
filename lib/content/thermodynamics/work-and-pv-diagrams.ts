@@ -1,9 +1,104 @@
-// Thermodynamics · work-and-pv-diagrams — structure only: equations.
-// Wording lives in messages/<locale>/equations/<slug>.json.
+// Thermodynamics · work-and-pv-diagrams — structure only: figure guides, equations, problems.
+// Wording lives in messages/<locale>/scenes.json, messages/<locale>/equations/<slug>.json
+// and messages/<locale>/problems/thermodynamics/work-and-pv-diagrams/<id>.json. Standards: docs/thermodynamics/charter.md.
 import type { Equation, Problem } from "../types";
 import type { FigureGuide } from "../figure-guides";
+import { R } from "./constants";
 
 const TOPIC = "work-and-pv-diagrams";
+const SOLVERS = `lib/problems/thermodynamics/${TOPIC}`;
+
+const P_EASY = `${TOPIC}-easy-air-in-a-cylinder`;
+const P_MEDIUM = `${TOPIC}-medium-two-paths`;
+const P_HARD = `${TOPIC}-hard-a-rectangular-cycle`;
+const P_CHALLENGE = `${TOPIC}-challenge-expansion-in-steps`;
+const P_EXAM = `${TOPIC}-exam-an-indicator-diagram`;
+
+export const guides: Readonly<Record<string, FigureGuide>> = {
+  PvDiagramScene: {
+    namespace: "pvDiagram",
+    prose: { before: 2, after: 1 },
+    readouts: [
+      { key: "work", color: "var(--color-cyan)" },
+      { key: "heat" },
+      { key: "energy" },
+      { key: "temperature", color: "var(--color-amber)" },
+    ],
+    controls: [{ key: "process" }, { key: "end" }],
+    formulas: [
+      { key: "work", tex: "W = \\int_{V_1}^{V_2} P\\,dV" },
+      { key: "energy", tex: "\\Delta U = \\tfrac32\\,(P_2V_2 - P_1V_1)" },
+      { key: "heat", tex: "Q = \\Delta U + W" },
+    ],
+    trySteps: 3,
+    terms: ["pv-diagram", "work-thermodynamic", "isobaric-process", "isochoric-process", "isothermal-process", "adiabatic-process"],
+    physicists: ["benoit-clapeyron"],
+    equations: ["pv-work-integral", "isobaric-work", "isothermal-work-ideal-gas", "ideal-gas-law"],
+    problems: [P_EASY],
+  },
+  TwoPathsPvScene: {
+    namespace: "twoPathsPv",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "pathC", color: "var(--color-cyan)" },
+      { key: "pathD", color: "var(--color-amber)" },
+      { key: "energy" },
+      { key: "difference" },
+    ],
+    controls: [{ key: "corner" }],
+    formulas: [
+      { key: "energy", tex: "\\Delta U = \\tfrac32\\,nR\\,(T_B - T_A) = 1871\\ \\text{J}" },
+      { key: "work", tex: "W = \\sum \\bar P\\,\\Delta V" },
+      { key: "difference", tex: "Q_C - Q_D = W_C - W_D" },
+    ],
+    trySteps: 3,
+    terms: ["state-function", "internal-energy", "work-thermodynamic", "heat"],
+    physicists: [],
+    equations: ["path-dependence-of-work-and-heat", "first-law-of-thermodynamics", "pv-work-integral"],
+    problems: [P_MEDIUM],
+  },
+  CycleWorkScene: {
+    namespace: "cycleWork",
+    prose: { before: 1, after: 2 },
+    readouts: [
+      { key: "legs", color: "var(--color-amber)" },
+      { key: "heatIn" },
+      { key: "heatOut" },
+      { key: "net", color: "var(--color-cyan)" },
+      { key: "energy" },
+    ],
+    controls: [{ key: "corner" }, { key: "direction" }, { key: "scrub" }],
+    formulas: [
+      { key: "net", tex: "W_{\\text{net}} = \\oint P\\,dV = (P_B - P_D)(V_B - V_D)" },
+      { key: "balance", tex: "\\oint dU = 0 \\;\\Longrightarrow\\; Q_{\\text{net}} = W_{\\text{net}}" },
+    ],
+    trySteps: 3,
+    terms: ["pv-diagram", "heat-engine", "refrigerator", "state-function"],
+    physicists: ["benoit-clapeyron", "sadi-carnot"],
+    equations: ["net-work-of-a-cycle", "isobaric-work", "first-law-of-thermodynamics"],
+    problems: [P_HARD, P_EXAM],
+  },
+  ReversibleVsIrreversibleScene: {
+    namespace: "reversibleVsIrreversible",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "slow", color: "var(--color-cyan)" },
+      { key: "stepped", color: "var(--color-amber)" },
+      { key: "gap" },
+    ],
+    controls: [{ key: "steps" }, { key: "volume" }, { key: "direction" }, { key: "scrub" }],
+    formulas: [
+      { key: "slow", tex: "W_{\\text{rev}} = nRT\\ln\\dfrac{V_2}{V_1}" },
+      { key: "stepped", tex: "W_N = N\\,nRT\\left[1 - \\left(\\dfrac{V_1}{V_2}\\right)^{1/N}\\right]" },
+      { key: "one", tex: "W_1 = P_2\\,(V_2 - V_1)" },
+    ],
+    trySteps: 3,
+    terms: ["quasi-static-process", "reversible-process", "irreversible-process", "heat-reservoir"],
+    physicists: [],
+    equations: ["isothermal-work-in-steps", "isothermal-work-ideal-gas", "work-against-constant-pressure"],
+    problems: [P_CHALLENGE],
+  },
+};
 
 export const equations: readonly Equation[] = [
   {
@@ -18,7 +113,7 @@ export const equations: readonly Equation[] = [
       { key: "V2", tex: "V_2", unit: "m³" },
     ],
     forms: [],
-    relatedEquations: ["isobaric-work", "isothermal-work-ideal-gas", "first-law-of-thermodynamics", "work-constant-force"],
+    relatedEquations: ["isobaric-work", "isothermal-work-ideal-gas", "net-work-of-a-cycle", "first-law-of-thermodynamics", "work-constant-force"],
     terms: ["work-thermodynamic", "pv-diagram", "quasi-static-process", "reversible-process"],
   },
   {
@@ -35,11 +130,222 @@ export const equations: readonly Equation[] = [
       { solvesFor: "P", tex: "P = \\frac{W}{\\Delta V}" },
       { solvesFor: "DV", tex: "\\Delta V = \\frac{W}{P}" },
     ],
-    relatedEquations: ["pv-work-integral", "first-law-of-thermodynamics", "enthalpy-definition", "isothermal-work-ideal-gas"],
+    relatedEquations: ["pv-work-integral", "work-against-constant-pressure", "first-law-of-thermodynamics", "enthalpy-definition", "isothermal-work-ideal-gas"],
     terms: ["isobaric-process", "work-thermodynamic", "pv-diagram"],
+  },
+  {
+    slug: "path-dependence-of-work-and-heat",
+    latex: "\\Delta U = Q_1 - W_1 = Q_2 - W_2 \\quad\\Longrightarrow\\quad Q_1 - Q_2 = W_1 - W_2",
+    relatedTopicSlugs: [TOPIC, "internal-energy-and-the-first-law"],
+    kind: "derived",
+    symbols: [
+      { key: "DU", tex: "\\Delta U", unit: "J" },
+      { key: "Q1", tex: "Q_1", unit: "J" },
+      { key: "W1", tex: "W_1", unit: "J" },
+      { key: "Q2", tex: "Q_2", unit: "J" },
+      { key: "W2", tex: "W_2", unit: "J" },
+    ],
+    forms: [
+      { solvesFor: "Q1", tex: "Q_1 = Q_2 + W_1 - W_2" },
+      { solvesFor: "W1", tex: "W_1 = W_2 + Q_1 - Q_2" },
+    ],
+    relatedEquations: ["first-law-of-thermodynamics", "pv-work-integral", "net-work-of-a-cycle"],
+    terms: ["state-function", "internal-energy", "work-thermodynamic", "heat"],
+  },
+  {
+    slug: "net-work-of-a-cycle",
+    latex: "\\oint dU = 0 \\quad\\Longrightarrow\\quad W_{\\text{net}} = Q_{\\text{net}} = \\oint P\\,dV",
+    relatedTopicSlugs: [TOPIC, "internal-energy-and-the-first-law", "heat-engines-and-carnot"],
+    kind: "derived",
+    symbols: [
+      { key: "U", tex: "U", unit: "J" },
+      { key: "W", tex: "W_{\\text{net}}", unit: "J" },
+      { key: "Q", tex: "Q_{\\text{net}}", unit: "J" },
+      { key: "P", tex: "P", unit: "Pa" },
+      { key: "V", tex: "V", unit: "m³" },
+    ],
+    forms: [],
+    relatedEquations: ["first-law-of-thermodynamics", "pv-work-integral", "heat-engine-work", "path-dependence-of-work-and-heat"],
+    terms: ["pv-diagram", "state-function", "heat-engine", "refrigerator"],
+  },
+  {
+    slug: "work-against-constant-pressure",
+    latex: "W = P_{\\text{ext}}\\,(V_2 - V_1)",
+    relatedTopicSlugs: [TOPIC],
+    kind: "derived",
+    symbols: [
+      { key: "W", tex: "W", unit: "J" },
+      { key: "Pext", tex: "P_{\\text{ext}}", unit: "Pa" },
+      { key: "V1", tex: "V_1", unit: "m³" },
+      { key: "V2", tex: "V_2", unit: "m³" },
+    ],
+    forms: [
+      { solvesFor: "Pext", tex: "P_{\\text{ext}} = \\frac{W}{V_2 - V_1}" },
+      { solvesFor: "V2", tex: "V_2 = V_1 + \\frac{W}{P_{\\text{ext}}}" },
+    ],
+    relatedEquations: ["isobaric-work", "isothermal-work-in-steps", "pv-work-integral"],
+    terms: ["irreversible-process", "work-thermodynamic", "free-expansion"],
+  },
+  {
+    slug: "isothermal-work-in-steps",
+    latex: "W_N = N\\,nRT\\left[1 - \\left(\\frac{V_1}{V_2}\\right)^{1/N}\\right] \\;\\xrightarrow{N\\to\\infty}\\; nRT\\ln\\frac{V_2}{V_1}",
+    relatedTopicSlugs: [TOPIC, "isothermal-and-adiabatic-processes"],
+    kind: "derived",
+    symbols: [
+      { key: "W", tex: "W_N", unit: "J" },
+      { key: "N", tex: "N", unit: "1" },
+      { key: "n", tex: "n", unit: "mol" },
+      R,
+      { key: "T", tex: "T", unit: "K" },
+      { key: "V1", tex: "V_1", unit: "m³" },
+      { key: "V2", tex: "V_2", unit: "m³" },
+    ],
+    forms: [
+      { solvesFor: "T", tex: "T = \\frac{W_N}{N\\,nR\\left[1 - (V_1/V_2)^{1/N}\\right]}" },
+      { solvesFor: "n", tex: "n = \\frac{W_N}{N\\,RT\\left[1 - (V_1/V_2)^{1/N}\\right]}" },
+    ],
+    relatedEquations: ["isothermal-work-ideal-gas", "work-against-constant-pressure", "pv-work-integral"],
+    terms: ["reversible-process", "irreversible-process", "quasi-static-process", "isothermal-process"],
   },
 ];
 
-export const problems: readonly Problem[] = [];
+const CHOICE = { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6 } as const;
 
-export const guides: Readonly<Record<string, FigureGuide>> = {};
+export const problems: readonly Problem[] = [
+  {
+    id: P_EASY,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["internal-energy-and-the-first-law"],
+    difficulty: "easy",
+    equationSlugs: ["isobaric-work", "first-law-of-thermodynamics"],
+    inputs: {
+      P: { value: 101.325, units: "kPa" },
+      V1: { value: 2, units: "L" },
+      V2: { value: 3.5, units: "L" },
+      Q: { value: 532, units: "J" },
+    },
+    steps: [
+      { ...CHOICE, answer: { kind: "choice", correct: "c" } },
+      { id: "W", varName: "W", canonicalExpr: "P * (V2 - V1)", units: "J",
+        inputDomain: { P: [90, 110], V1: [1, 2.5], V2: [3, 6] }, toleranceRel: 1e-6 },
+      { id: "dU", varName: "ΔU", canonicalExpr: "Q - P * (V2 - V1)", units: "J",
+        inputDomain: { Q: [700, 900], P: [90, 110], V1: [1, 2.5], V2: [3, 6] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "dU",
+    solverPath: `${SOLVERS}/${P_EASY}.ts`,
+  },
+  {
+    id: P_MEDIUM,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["internal-energy-and-the-first-law"],
+    difficulty: "medium",
+    equationSlugs: ["path-dependence-of-work-and-heat", "first-law-of-thermodynamics", "isobaric-work"],
+    inputs: {
+      PA: { value: 200, units: "kPa" },
+      VA: { value: 5, units: "L" },
+      PB: { value: 300, units: "kPa" },
+      VB: { value: 15, units: "L" },
+    },
+    steps: [
+      { ...CHOICE, answer: { kind: "choice", correct: "a" } },
+      { id: "dU", varName: "ΔU", canonicalExpr: "1.5 * (PB * VB - PA * VA)", units: "J",
+        inputDomain: { PA: [150, 250], VA: [3, 6], PB: [260, 350], VB: [10, 20] }, toleranceRel: 1e-6 },
+      { id: "W1", varName: "W₁", canonicalExpr: "PB * (VB - VA)", units: "J",
+        inputDomain: { PB: [260, 350], VA: [3, 6], VB: [10, 20] }, toleranceRel: 1e-6 },
+      { id: "Q1", varName: "Q₁", canonicalExpr: "1.5 * (PB * VB - PA * VA) + PB * (VB - VA)", units: "J",
+        inputDomain: { PA: [150, 250], VA: [3, 6], PB: [260, 350], VB: [10, 20] }, toleranceRel: 1e-6 },
+      { id: "W2", varName: "W₂", canonicalExpr: "PA * (VB - VA)", units: "J",
+        inputDomain: { PA: [150, 250], VA: [3, 6], VB: [10, 20] }, toleranceRel: 1e-6 },
+      { id: "Q2", varName: "Q₂", canonicalExpr: "1.5 * (PB * VB - PA * VA) + PA * (VB - VA)", units: "J",
+        inputDomain: { PA: [150, 250], VA: [3, 6], PB: [260, 350], VB: [10, 20] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "Q2",
+    solverPath: `${SOLVERS}/${P_MEDIUM}.ts`,
+  },
+  {
+    id: P_HARD,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["heat-engines-and-carnot"],
+    difficulty: "hard",
+    equationSlugs: ["net-work-of-a-cycle", "isobaric-work", "first-law-of-thermodynamics"],
+    inputs: {
+      P_low: { value: 100, units: "kPa" },
+      P_high: { value: 300, units: "kPa" },
+      V_low: { value: 2, units: "L" },
+      V_high: { value: 6, units: "L" },
+    },
+    steps: [
+      { ...CHOICE, answer: { kind: "choice", correct: "d" } },
+      { id: "W_net", varName: "W_net", canonicalExpr: "(P_high - P_low) * (V_high - V_low)", units: "J",
+        inputDomain: { P_low: [80, 150], P_high: [200, 400], V_low: [1, 3], V_high: [4, 8] }, toleranceRel: 1e-6 },
+      { id: "Q_in", varName: "Q_in", canonicalExpr: "3.5 * P_high * (V_high - V_low) + 2.5 * V_low * (P_high - P_low)", units: "J",
+        inputDomain: { P_low: [80, 150], P_high: [200, 400], V_low: [1, 3], V_high: [4, 8] }, toleranceRel: 1e-6 },
+      { id: "Q_out", varName: "Q_out", canonicalExpr: "2.5 * V_high * (P_high - P_low) + 3.5 * P_low * (V_high - V_low)", units: "J",
+        inputDomain: { P_low: [80, 150], P_high: [200, 400], V_low: [1, 3], V_high: [4, 8] }, toleranceRel: 1e-6 },
+      { id: "fraction", varName: "W_net/Q_in", canonicalExpr: "100 * (P_high - P_low) * (V_high - V_low) / (3.5 * P_high * (V_high - V_low) + 2.5 * V_low * (P_high - P_low))", units: "%",
+        inputDomain: { P_low: [80, 150], P_high: [200, 400], V_low: [1, 3], V_high: [4, 8] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "fraction",
+    solverPath: `${SOLVERS}/${P_HARD}.ts`,
+  },
+  {
+    id: P_CHALLENGE,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["isothermal-and-adiabatic-processes"],
+    difficulty: "challenge",
+    equationSlugs: ["isothermal-work-in-steps", "work-against-constant-pressure", "isothermal-work-ideal-gas"],
+    inputs: {
+      n: { value: 2, units: "mol" },
+      R: { value: 8.314, units: "J/(mol·K)" },
+      T: { value: 290, units: "K" },
+      V1: { value: 8, units: "L" },
+      V2: { value: 32, units: "L" },
+      N: { value: 2, units: "" },
+    },
+    steps: [
+      { ...CHOICE, answer: { kind: "choice", correct: "b" } },
+      { id: "W_N_formula", varName: "W_N", canonicalExpr: "N * n * R * T * (1 - (V1 / V2)^(1 / N))", units: "J",
+        inputDomain: { N: [1, 10], n: [0.5, 5], R: [8.3, 8.33], T: [250, 400], V1: [5, 12], V2: [20, 50] }, toleranceRel: 1e-6,
+        answer: { kind: "formula" } },
+      { id: "W_1", varName: "W₁", canonicalExpr: "n * R * T * (1 - V1 / V2)", units: "J",
+        inputDomain: { n: [0.5, 5], R: [8.3, 8.33], T: [250, 400], V1: [5, 12], V2: [20, 50] }, toleranceRel: 1e-6 },
+      { id: "W_2", varName: "W₂", canonicalExpr: "2 * n * R * T * (1 - sqrt(V1 / V2))", units: "J",
+        inputDomain: { n: [0.5, 5], R: [8.3, 8.33], T: [250, 400], V1: [5, 12], V2: [20, 50] }, toleranceRel: 1e-6 },
+      { id: "W_rev", varName: "W_rev", canonicalExpr: "n * R * T * log(V2 / V1)", units: "J",
+        inputDomain: { n: [0.5, 5], R: [8.3, 8.33], T: [250, 400], V1: [5, 12], V2: [20, 50] }, toleranceRel: 1e-6 },
+      { id: "lost", varName: "lost work", canonicalExpr: "n * R * T * (log(V2 / V1) - 2 * (1 - sqrt(V1 / V2)))", units: "J",
+        inputDomain: { n: [0.5, 5], R: [8.3, 8.33], T: [250, 400], V1: [5, 12], V2: [20, 50] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "lost",
+    solverPath: `${SOLVERS}/${P_CHALLENGE}.ts`,
+  },
+  {
+    id: P_EXAM,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["heat-engines-and-carnot"],
+    difficulty: "exam",
+    equationSlugs: ["net-work-of-a-cycle", "pv-work-integral", "isobaric-work"],
+    inputs: {
+      P1: { value: 110, units: "kPa" },
+      Vc: { value: 150, units: "L" },
+      V2: { value: 600, units: "L" },
+      Pb: { value: 15, units: "kPa" },
+      f: { value: 40, units: "1/min" },
+    },
+    steps: [
+      { ...CHOICE, answer: { kind: "choice", correct: "a" } },
+      { id: "W_in", varName: "W_in", canonicalExpr: "P1 * Vc", units: "J",
+        inputDomain: { P1: [100, 200], Vc: [100, 200] }, toleranceRel: 1e-6 },
+      { id: "W_exp", varName: "W_exp", canonicalExpr: "P1 * Vc * log(V2 / Vc)", units: "J",
+        inputDomain: { P1: [100, 200], Vc: [100, 200], V2: [400, 800] }, toleranceRel: 1e-6 },
+      { id: "W_net", varName: "W_net", canonicalExpr: "P1 * Vc * (1 + log(V2 / Vc)) - Pb * V2", units: "J",
+        inputDomain: { P1: [100, 200], Vc: [100, 200], V2: [400, 800], Pb: [5, 20] }, toleranceRel: 1e-6 },
+      { id: "P_mean", varName: "P_mean", canonicalExpr: "(P1 * Vc * (1 + log(V2 / Vc)) - Pb * V2) / V2", units: "kPa",
+        inputDomain: { P1: [100, 200], Vc: [100, 200], V2: [400, 800], Pb: [5, 20] }, toleranceRel: 1e-6 },
+      { id: "power", varName: "power", canonicalExpr: "(P1 * Vc * (1 + log(V2 / Vc)) - Pb * V2) * f / 60000", units: "kW",
+        inputDomain: { P1: [100, 200], Vc: [100, 200], V2: [400, 800], Pb: [5, 20], f: [20, 60] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "power",
+    solverPath: `${SOLVERS}/${P_EXAM}.ts`,
+  },
+];

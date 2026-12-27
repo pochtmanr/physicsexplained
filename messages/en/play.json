@@ -1740,6 +1740,333 @@
   },
   "indexSeoTitle": "Physics simulations and playgrounds, free online",
   "indexSeoDescription": "Free interactive physics simulations in your browser: orbits, a black hole, quantum light, electric fields and relativity. Change the values and watch.",
+  "gas-lab": {
+    "title": "Gas Lab",
+    "subtitle": "Watch a gas of moving discs, or run one gas round an engine cycle",
+    "indexCardDescription": "Put helium and argon in a box and pull out the partition, squeeze them with a piston or turn every velocity round. Then take an ideal gas round a Carnot, Otto or Stirling loop, forwards as an engine or backwards as a refrigerator, and follow its heat, work and entropy leg by leg.",
+    "aiPrompt": "I'm using a gas lab simulation. On one bench hard discs with the masses and sizes of argon and helium atoms fly in a flat two-dimensional box: I set the gas, the number of discs, the temperature, insulated walls or a heat bath, a piston, and a partition that can be out, shut or tended by Maxwell's demon, and I can turn every velocity round. It shows the speeds against the two-dimensional law, and temperature, pressure or the share in one half against time. On the other bench one ideal gas goes round a closed cycle (Carnot, Otto, Stirling, Brayton or a rectangle) as an engine or in reverse, drawn as pressure against volume and temperature against entropy, with heat, work, energy and entropy for each leg. Explain what I'm seeing with my settings, and what I should change next to test the idea.",
+    "modeLabel": "Bench",
+    "modes": {
+      "molecules": "Molecules",
+      "cycle": "Cycle"
+    },
+    "gases": {
+      "argon": "Argon",
+      "helium": "Helium",
+      "mixed": "Both"
+    },
+    "starts": {
+      "all": "Whole box",
+      "half": "Only in A",
+      "apart": "One gas each"
+    },
+    "partitions": {
+      "out": "Out",
+      "in": "Shut",
+      "oneway": "One way",
+      "sort": "Sorting demon"
+    },
+    "walls": {
+      "insulated": "Insulated",
+      "bath": "Heat bath"
+    },
+    "reversals": {
+      "never": "Never",
+      "exact": "Exactly",
+      "nudged": "1 % off"
+    },
+    "graphs": {
+      "temperature": "Temperature",
+      "pressure": "Pressure",
+      "share": "Share in A"
+    },
+    "cycles": {
+      "carnot": "Carnot",
+      "otto": "Otto",
+      "stirling": "Stirling",
+      "brayton": "Brayton",
+      "rectangle": "Rectangle"
+    },
+    "directions": {
+      "engine": "Engine",
+      "fridge": "Reversed"
+    },
+    "workings": {
+      "monatomic": "One atom",
+      "diatomic": "Two atoms"
+    },
+    "pace": {
+      "slow": "Slow",
+      "normal": "Normal",
+      "fast": "Fast"
+    },
+    "legs": {
+      "isothermal": "Isotherm",
+      "adiabatic": "Adiabat",
+      "isochoric": "Isochore",
+      "isobaric": "Isobar"
+    },
+    "controls": {
+      "count": "Discs",
+      "temperature": "Temperature",
+      "volume": "Piston",
+      "pistonSpeed": "Piston speed",
+      "gas": "Gas",
+      "start": "It begins",
+      "partition": "Partition",
+      "walls": "Walls",
+      "reversal": "Turn the velocities round",
+      "graph": "Second graph",
+      "pace": "Speed of the picture",
+      "round": "Place in the round",
+      "tHot": "Hottest",
+      "tCold": "Coldest",
+      "ratio": "Volume ratio",
+      "amount": "Amount of gas",
+      "cycle": "Loop",
+      "direction": "Direction",
+      "working": "Molecules of the gas"
+    },
+    "controlsLong": {
+      "count": "Number of discs in the box",
+      "temperature": "Temperature at the start, and of the heat bath",
+      "volume": "Where the piston goes, as a share of the full box",
+      "pistonSpeed": "How fast the piston moves",
+      "round": "Moment of the round that is shown",
+      "tHot": "Highest temperature the gas reaches",
+      "tCold": "Lowest temperature the gas reaches",
+      "ratio": "Ratio of the volumes of the leg that sets the loop",
+      "amount": "Amount of gas in moles"
+    },
+    "startAgain": "Start again",
+    "turnRound": "Turn round now",
+    "intro": {
+      "molecules": {
+        "title": "Heat as motion",
+        "text": "Each disc flies straight until it hits another disc, a wall or the piston. Nothing else is put in. Temperature is the mean energy of the discs, pressure is the push of their blows on the walls, and the piston does work on them when it moves."
+      },
+      "cycle": {
+        "title": "Once round and back",
+        "text": "A gas that comes back to its first state has its first energy again. So the work it gave in the round equals the heat it kept: what came in from the hot side less what went out to the cold side. The work is the area inside the loop in both diagrams."
+      }
+    },
+    "presetsTitle": "Known cases",
+    "presets": {
+      "free": {
+        "name": "Free expansion",
+        "meta": "Into an empty half",
+        "story": "The gas starts in A with nothing in B. After 10 ps the partition is gone and the discs spread. They push nothing out of the way, so they do no work, and the walls let no heat through: the energy and the temperature stay exactly as they were. B looks hotter at first only because the fastest discs arrive first. No law of collisions forbids their all coming back, but with 80 discs you will not see it.",
+        "source": "OpenStax, University Physics, Vol. 2, section 3.6."
+      },
+      "mixing": {
+        "name": "Mixing",
+        "meta": "Argon meets helium",
+        "story": "Argon waits in A and helium in B, at one temperature. Once the partition is out, each gas spreads through the whole box, the light helium much sooner. For one mole of each the entropy grows by 11.5 J/K although no heat flows and the temperature stays the same.",
+        "source": "Entropy of mixing, 2R ln 2 for two different gases, as derived in Wikipedia, Entropy of mixing."
+      },
+      "helium": {
+        "name": "Helium and argon",
+        "meta": "Equal energy",
+        "story": "An argon atom has ten times the mass of a helium atom. Mixed at one temperature they share energy through collisions until each has the same amount on average, so helium moves about three times as fast. Compare the two mean energies below: they waver, because there are only 40 discs of each, but neither stays ahead.",
+        "source": "OpenStax, University Physics, Vol. 2, section 2.2, where the pair is helium and xenon."
+      },
+      "pump": {
+        "name": "Bicycle pump",
+        "meta": "Squeezed 3.2 times",
+        "story": "The piston squeezes the gas 3.2 times and no heat escapes. Each disc that hits the moving piston bounces off faster: the work becomes heat motion. Air squeezed so slowly goes from 295 K to 470 K. These flat discs warm far more, to about 1200 K, because they have only two directions to share the energy among (γ is 2, not 1.4) and take up room themselves.",
+        "source": "The pump of the article on isothermal and adiabatic processes; γ of discs from two degrees of freedom."
+      },
+      "loschmidt": {
+        "name": "Turned round",
+        "meta": "Loschmidt, 1876",
+        "story": "The gas spreads for 60 ps, then every velocity is turned round. All 80 discs find their way back into A, against everything one expects of a gas, and then spread again. Now choose 1 % off: collisions multiply the small errors, and many discs miss the way. This was Loschmidt's objection to Boltzmann: the laws of motion alone do not say which way time runs.",
+        "source": "J. Loschmidt (1876), quoted in the Stanford Encyclopedia of Philosophy, Boltzmann's Work in Statistical Physics."
+      },
+      "demon": {
+        "name": "Maxwell's demon",
+        "meta": "Maxwell, 1871",
+        "story": "A being at the partition lets only swift discs pass from A to B and only slow ones from B to A. B gets hot and A cold without any work. The second law survives because the demon has to observe and remember, and wiping that memory costs at least as much as the sorting gains. The lab leaves that bill out.",
+        "source": "J. C. Maxwell, Theory of Heat (1871), as quoted in Wikipedia, Maxwell's demon."
+      },
+      "carnot": {
+        "name": "Carnot engine",
+        "meta": "600 K and 300 K",
+        "story": "Two isotherms joined by two adiabats. In a round the gas takes 1000 J from a body at 600 K, gives 500 J to one at 300 K and does 500 J of work: half the heat, and no engine between these temperatures can do better. In the diagram of temperature and entropy the loop is a rectangle.",
+        "source": "The engine of the article on heat engines; formula in OpenStax, University Physics, Vol. 2, section 4.5."
+      },
+      "otto": {
+        "name": "Petrol engine",
+        "meta": "Otto loop, 6 to 1",
+        "story": "Air and petrol vapour at 20 °C are squeezed from 240 to 40 cm³, which heats them to 600 K. Burning is replaced here by heating at fixed volume, up to 2000 K, our choice. The ideal loop turns 51 % of the heat into work, whatever that peak is. Real petrol engines reach about 25 %.",
+        "source": "Compression from OpenStax, University Physics, Vol. 2, example 3.7."
+      },
+      "stirling": {
+        "name": "Stirling loop",
+        "meta": "133 °C and 33 °C",
+        "story": "A thousandth of a mole of a monatomic gas doubles its volume at 133 °C and is squeezed back at 33 °C. It gives 0.58 J for 3.59 J of heat, 16 %, while a Carnot engine would reach 25 %. The textbook, rounding as it goes, finds 14 %. A regenerator that stores the heat of one isochore for the other would close the gap.",
+        "source": "OpenStax, University Physics, Vol. 2, example 4.6."
+      },
+      "fridge": {
+        "name": "Refrigerator",
+        "meta": "255 K to 298 K",
+        "story": "The Carnot loop run backwards. The gas takes heat from a freezer at 255 K and gives it off in a kitchen at 298 K, and work has to be put in. Each joule of work moves 5.9 J out of the cold, the most that is possible between these temperatures. Real refrigerators move much less.",
+        "source": "Temperatures of a freezer and a warm kitchen, chosen here; formula in OpenStax, University Physics, Vol. 2, section 4.5."
+      }
+    },
+    "status": {
+      "waiting": "About to begin: the box is as it was filled.",
+      "running": "The discs move by themselves.",
+      "piston": "The piston is moving.",
+      "forward": "Spreading. The velocities turn round at 70 ps.",
+      "back": "Turned round. The start should come back at 130 ps.",
+      "after": "Past the moment of return."
+    },
+    "gasTitle": "The gas now",
+    "partsTitle": "The two parts",
+    "read": {
+      "temperature": "Temperature",
+      "pressure": "Pressure on the walls",
+      "ideal": "N k T / area",
+      "discs": "With the size of the discs",
+      "energy": "Energy U",
+      "heat": "Heat in Q",
+      "work": "Work out W",
+      "collisions": "Collisions",
+      "argonEnergy": "Mean energy, argon",
+      "heliumEnergy": "Mean energy, helium",
+      "passed": "Let through",
+      "inPart": "Discs in {part}",
+      "partTemperature": "Temperature of {part}",
+      "partPressure": "Pressure in {part}",
+      "gasHint": "Energies are in zeptojoules, 1 zJ = 10⁻²¹ J. In a flat gas pressure is force per length. The change of U since the start is always Q less W.",
+      "work_cycle": "Net work out",
+      "heatIn": "Heat in",
+      "heatOut": "Heat out",
+      "efficiency": "Efficiency W/Q",
+      "limit": "Carnot limit",
+      "cop": "Heat moved per joule",
+      "copLimit": "Most possible",
+      "made": "Entropy made",
+      "madeHint": "Entropy made in a round when all heat comes from one body at the hottest temperature and goes to one at the coldest. Only the Carnot loop makes none.",
+      "reversedHint": "Run backwards, this loop takes in heat while the gas is warmer than the cold body, so one cold and one hot body cannot drive it. Only the Carnot loop is a plain refrigerator.",
+      "carnotFridgeHint": "All the heat is taken in at the coldest temperature and given off at the hottest, so the entropy made in a round is zero.",
+      "state": "At this moment",
+      "volume": "Volume",
+      "entropy": "Entropy"
+    },
+    "ledgerTitle": "Leg by leg",
+    "ledger": {
+      "leg": "Leg",
+      "round": "Round"
+    },
+    "ledgerHint": "Q is heat into the gas, W the work it does, ΔU = Q − W. Round the loop ΔU and ΔS come to zero; Q and W do not.",
+    "fillTitle": "The gas",
+    "fillHint": "Changing the gas, the number of discs, the way it begins or, with insulated walls, the temperature starts a new run.",
+    "boxTitle": "The box",
+    "boxHint": "Every run begins with the full box; after 10 ps the piston sets off or the partition goes. A standing partition needs the full box. You can also drag the piston in the picture.",
+    "echoHint": "This happens 60 ps after the partition goes. It works only with insulated walls, a still piston and no demon: a heat bath and a demon do not run backwards.",
+    "loopTitle": "The loop",
+    "loopHint": "The volume ratio is that of the isotherms (Carnot, Stirling), the compression (Otto, Brayton) or the isobars (rectangle). Where a larger ratio would leave no loop between these temperatures, the slider ends sooner. The lowest pressure is always 100 kPa.",
+    "viewTitle": "What is shown",
+    "seeTitle": "What you see",
+    "see": {
+      "argon": {
+        "term": "Full discs.",
+        "text": "Argon, with the mass and size of the atom. The line behind each shows where it was 1.2 ps ago."
+      },
+      "helium": {
+        "term": "Rings.",
+        "text": "Helium: a tenth of the mass, and smaller."
+      },
+      "walls": {
+        "term": "Walls.",
+        "text": "A heavy plain line insulates. A hatched one is a heat bath: a disc leaves it with a speed drawn at the temperature of the bath."
+      },
+      "bars": {
+        "term": "Bars and curve.",
+        "text": "How often each speed occurs over about the last 20 ps, and the law for a flat gas in equilibrium at this temperature."
+      },
+      "record": {
+        "term": "Second graph.",
+        "text": "The last 240 ps of the quantity you chose. With both gases in one box, temperature is shown for each gas, averaged over about 20 ps. Where there are two curves the names above them tell them apart."
+      },
+      "loop": {
+        "term": "Loop.",
+        "text": "Four legs from corner 1 on; the arrows show the direction. The enclosed area is the net work, in both diagrams."
+      },
+      "now": {
+        "term": "Moving point.",
+        "text": "The state of the gas now. Drag it along the loop in either diagram."
+      },
+      "carnotBox": {
+        "term": "Dashed rectangle.",
+        "text": "The Carnot loop between the same temperatures and entropies. What your loop leaves empty is work not gained."
+      },
+      "heatArrow": {
+        "term": "Arrow Q.",
+        "text": "Heat entering or leaving the gas. No arrow on an adiabat."
+      },
+      "workArrow": {
+        "term": "Arrow on the rod.",
+        "text": "Work: outwards when the gas pushes the piston, inwards when it is pushed."
+      }
+    },
+    "readMore": "Read more",
+    "topics": {
+      "temperature": "What is temperature",
+      "firstLaw": "Internal energy and the first law",
+      "work": "Work and p–V diagrams",
+      "processes": "Isothermal and adiabatic processes",
+      "engines": "Heat engines and Carnot",
+      "entropy": "Entropy and the Clausius inequality",
+      "arrow": "The arrow of time",
+      "speeds": "The Maxwell–Boltzmann distribution",
+      "pressure": "Pressure from molecular collisions",
+      "demon": "Free energies and Maxwell's demon"
+    },
+    "modelTitle": "The model",
+    "modelNote": {
+      "molecules": "A flat box of 24 by 12 nanometres with hard, smooth discs. Masses are those of the atoms, diameters 340 pm for argon and 260 pm for helium. Real atoms also attract each other, and real gases have three dimensions: their speed law and their γ are different ones.",
+      "moleculesMethod": "The lab computes the exact moment of every collision and jumps from one to the next, so energy is kept to about one part in 10¹³. Random numbers come from a fixed seed: the same setting always gives the same run.",
+      "cycle": "One ideal gas with a constant heat capacity: 3/2 R at constant volume for molecules of one atom, 5/2 R for two. Every leg is reversible. A real engine burns fuel, changes its gas and loses heat to its walls.",
+      "cycleMethod": "Heat, work and entropy of each leg come from exact formulas. Each leg takes a quarter of the time shown, whatever a real machine would need."
+    },
+    "hint": {
+      "molecules": {
+        "a": "Drag the piston",
+        "b": "Try a known case"
+      },
+      "cycle": {
+        "a": "Drag the point along the loop",
+        "b": "Run it backwards"
+      }
+    },
+    "canvas": {
+      "pace": "{ps} ps in 1 s",
+      "speeds": "speeds",
+      "temperature": "temperature",
+      "pressure": "pressure",
+      "share": "share in A",
+      "argon": "argon",
+      "helium": "helium",
+      "all": "all discs",
+      "measured": "walls",
+      "ideal": "NkT/A",
+      "gasPressure": "pressure",
+      "volume": "volume",
+      "entropy": "entropy",
+      "heatIn": "heat goes in",
+      "heatOut": "heat goes out",
+      "noHeat": "no heat",
+      "workOut": "gas does work",
+      "workIn": "work is put in",
+      "noWork": "no work"
+    },
+    "canvasLabel": {
+      "molecules": "{count} discs moving in a flat box at {temperature}. Gas: {gas}. Walls: {walls}. Partition: {partition}. The piston is at {volume} % of the full box. Below, a histogram of the speeds and a graph against time.",
+      "cycle": "An ideal gas on a closed loop ({cycle}, {direction}) between {tCold} and {tHot}, drawn as pressure against volume and temperature against entropy. Net work out in a round: {work}."
+    }
+  },
   "wormhole": {
     "title": "Wormhole",
     "subtitle": "Fly through a tunnel in space",

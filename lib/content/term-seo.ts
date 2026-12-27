@@ -310,12 +310,6 @@ export const TERM_SEO: Record<string, TermSeo> = {
       he: "ג׳ירוסקופ הוא גלגל שמסתובב מהר, והתנע הזוויתי שלו מתנגד להטיה. כשדוחפים אותו הוא פונה הצידה במקום ליפול. התנועה הזאת נקראת נקיפה.",
     },
   },
-  "heat-reservoir": {
-    title: { en: "Heat Reservoir: Definition and Role in Thermodynamics" },
-    description: {
-      en: "A heat reservoir is a body so large that it can give or take heat without changing temperature, like the sea or the air. Heat engines run between two.",
-    },
-  },
   spacelike: {
     title: { en: "Spacelike Interval: Meaning in Special Relativity" },
     description: {

@@ -1,0 +1,47 @@
+{
+  "statement": "One mole of an ideal gas is held at 300 K by a large bath. It expands slowly from 10 L to 25 L. Find the work it does and its final pressure. Use R = 8.314 J/(mol·K).",
+  "steps": {
+    "approach": {
+      "prompt": "Which statement gives the work?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "W = 0, because the temperature, and so the internal energy, does not change.",
+          "why": "The internal energy stays the same because heat replaces exactly the energy spent on work. That is ΔU = 0, not W = 0."
+        },
+        {
+          "id": "b",
+          "text": "W = P₁(V₂ − V₁), with the pressure at the start.",
+          "why": "The pressure falls all the way as the gas expands. Using its first value gives an area that is too large, 3741 J."
+        },
+        {
+          "id": "c",
+          "text": "W = nRT ln(V₂/V₁), the area under P = nRT/V."
+        },
+        {
+          "id": "d",
+          "text": "W = nC_V(T₁ − T₂), the internal energy the gas loses.",
+          "why": "That is the work with the heat shut out. Here the temperatures are equal, and it would give zero."
+        }
+      ]
+    },
+    "W": {
+      "prompt": "Find the work W done by the gas, in joules.",
+      "hint": "W = 1 × 8.314 × 300 × ln(25/10).",
+      "commonMistakes": [
+        "used log base 10, which gives 993 J",
+        "turned the ratio over, which gives a negative work for an expansion"
+      ]
+    },
+    "P_2": {
+      "prompt": "Find the final pressure P₂, in kilopascals.",
+      "hint": "P₂ = nRT/V₂. Joules per litre are kilopascals.",
+      "commonMistakes": [
+        "used the first volume, which gives 249 kPa",
+        "used the volume in litres and called the answer pascals"
+      ]
+    }
+  },
+  "finalAnswerProse": "The gas does 2285 J of work, takes in the same amount of heat, and ends at 99.8 kPa.",
+  "walkthrough": "At constant temperature the pressure of an ideal gas is P = nRT/V, and the work is the area under that curve: W = nRT ln(V₂/V₁).\n\nHere nRT = 1 × 8.314 × 300 = 2494 J and ln 2.5 = 0.9163, so W = 2494 × 0.9163 = 2285 J.\n\nThe final pressure is P₂ = nRT/V₂ = 2494 J / 25 L = 99.8 kPa, two fifths of the 249 kPa at the start, as Boyle's law asks.\n\nThe internal energy has not changed, because the temperature has not. By the first law the gas took in 2285 J of heat from the bath, all of which left as work."
+}

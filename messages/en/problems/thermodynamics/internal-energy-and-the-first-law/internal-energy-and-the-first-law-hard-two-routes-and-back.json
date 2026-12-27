@@ -1,0 +1,53 @@
+{
+  "statement": "A gas is taken from state A to state B by two different routes. On the first it takes in 800 J of heat and does 300 J of work. On the second 150 J of work is done on it. Afterwards it is brought back from B to A, and during the return 620 J of heat leaves it. Find the change in internal energy from A to B, the heat on the second route, and the work done by the gas on the return.",
+  "steps": {
+    "approach": {
+      "prompt": "Which quantity is the same on the first and the second route?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The heat Q, because the end states are the same.",
+          "why": "Heat depends on the route. The first route took in 800 J; the second needs less, because work is done on the gas."
+        },
+        {
+          "id": "b",
+          "text": "The work W, because the volumes at the ends are the same.",
+          "why": "Equal end volumes do not fix the work, which depends on the pressure along the way. Here W is +300 J on one route and −150 J on the other."
+        },
+        {
+          "id": "c",
+          "text": "All three: Q, W and ΔU.",
+          "why": "Q and W are amounts that cross the boundary, and they differ from route to route."
+        },
+        {
+          "id": "d",
+          "text": "Only the change in internal energy ΔU."
+        }
+      ]
+    },
+    "dU": {
+      "prompt": "Find the change in internal energy from A to B, in J.",
+      "hint": "Use the first route, where both Q and W are known.",
+      "commonMistakes": [
+        "added the heat and the work"
+      ]
+    },
+    "Q2": {
+      "prompt": "Find the heat the gas takes in on the second route, in J.",
+      "hint": "Q = ΔU + W, and W = −150 J because the work is done on the gas.",
+      "commonMistakes": [
+        "used W = +150 J and got 650 J"
+      ]
+    },
+    "W3": {
+      "prompt": "Find the work done by the gas on the return from B to A, in J, with its sign.",
+      "hint": "On the way back ΔU is −500 J, and Q = −620 J. W = Q − ΔU.",
+      "commonMistakes": [
+        "used +500 J for the return",
+        "gave the size without the sign"
+      ]
+    }
+  },
+  "finalAnswerProse": "ΔU from A to B is 500 J, the second route takes in 350 J of heat, and on the return the gas does −120 J of work, so 120 J is done on it.",
+  "walkthrough": "On the first route ΔU = 800 − 300 = 500 J. Internal energy is a state function, so this holds for every route from A to B.\n\nOn the second route W = −150 J, so Q = ΔU + W = 500 − 150 = 350 J.\n\nOn the return the change is ΔU = −500 J, and heat leaves, Q = −620 J. The work is W = Q − ΔU = −620 + 500 = −120 J: 120 J of work is done on the gas.\n\nCheck with a full cycle, out by the first route and back. Net heat 800 − 620 = 180 J, net work 300 − 120 = 180 J. They are equal, as they must be."
+}

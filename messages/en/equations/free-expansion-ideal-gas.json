@@ -1,0 +1,15 @@
+{
+  "name": "Free Expansion of an Ideal Gas",
+  "whatItSolves": "Says what happens when a gas bursts into an empty, insulated space. It pushes against nothing, so it does no work, and it receives no heat, so its internal energy stays the same. For an ideal gas the temperature then stays the same too.",
+  "whenToUse": "A gas released into a vacuum inside a rigid, insulated container. As the test of whether the internal energy of a gas depends on its volume.",
+  "whenNotTo": "For an expansion against a piston, where the gas does work and cools. For real gases when small changes matter: most cool slightly.",
+  "commonMistakes": "Using the adiabatic law PV^γ = const because no heat flows; that law needs a reversible process. Calling the process reversible because nothing in the energy changes.",
+  "validity": "No work, no heat and no change of energy hold for any gas in a rigid, insulated container. The equal temperatures hold exactly only for an ideal gas.",
+  "symbols": {
+    "Q": "Heat taken in by the gas: zero.",
+    "W": "Work done by the gas on its surroundings: zero.",
+    "dU": "Change of internal energy.",
+    "T1": "Temperature before.",
+    "T2": "Temperature after, once the gas has settled."
+  }
+}

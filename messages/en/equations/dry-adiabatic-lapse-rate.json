@@ -1,0 +1,16 @@
+{
+  "name": "Dry Adiabatic Lapse Rate",
+  "whatItSolves": "Gives the rate at which rising air cools when it exchanges no heat and none of its water vapour condenses: about 9.8 K for each kilometre. Sinking air warms at the same rate.",
+  "whenToUse": "Air lifted by the Sun's heating or by a mountain, below the cloud base. Air sinking down the far side of a range.",
+  "whenNotTo": "Inside a cloud, where condensing water slows the cooling. For the temperature of the still air around, which falls by about 6.5 K per kilometre on average.",
+  "commonMistakes": "Taking it for the average fall of temperature with height in the atmosphere. Using the heat capacity at constant volume. Using the molar mass in grams.",
+  "validity": "Holds for unsaturated air treated as an ideal gas, rising with its pressure equal to that of its surroundings.",
+  "symbols": {
+    "Gamma": "Fall of temperature per unit of height.",
+    "T": "Temperature of the rising air.",
+    "h": "Height.",
+    "M": "Molar mass of air, 0.0290.",
+    "g": "Acceleration of free fall.",
+    "C_p": "Molar heat capacity at constant pressure: 29.1 for air."
+  }
+}

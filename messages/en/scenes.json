@@ -22206,5 +22206,1387 @@
   },
   "dampedPendulum": {
     "damping": "Damping (γ)"
+  },
+  "pvDiagram": {
+    "aria": "A graph of pressure against volume for one mole of gas. A path runs from a start point at 10 litres and 249 kilopascals to an end point that can be dragged, and the area between the path and the volume axis is shaded: it is the work done by the gas. A dashed curve marks the states at 300 kelvin.",
+    "start": "start",
+    "end": "end",
+    "temperature": "end T",
+    "process": "process",
+    "endVolume": "End volume",
+    "endPressure": "End pressure",
+    "kinds": {
+      "isobaric": "constant P",
+      "isothermal": "constant T",
+      "adiabatic": "no heat",
+      "isochoric": "constant V"
+    },
+    "guide": {
+      "items": {
+        "work": {
+          "label": "Work W",
+          "text": "Work done by the gas: the area between the path and the volume axis. Positive for an expansion, negative for a compression, when the area is also hatched."
+        },
+        "heat": {
+          "label": "Heat Q",
+          "text": "Heat that enters the gas along this path, found from the first law as ΔU + W. Negative when heat leaves."
+        },
+        "energy": {
+          "label": "Change of internal energy ΔU",
+          "text": "For this gas it is 3/2 of the change in PV, so it depends on the temperature change alone."
+        },
+        "temperature": {
+          "label": "End temperature",
+          "text": "Temperature at the end point, from PV = nRT. The dashed curve joins all states at 300 K, so an end point above it is warmer than the start and one below it is colder."
+        },
+        "process": {
+          "label": "Process",
+          "text": "What is held fixed on the way: the pressure (isobaric), the temperature (isothermal), the volume (isochoric), or no heat allowed through the walls (adiabatic)."
+        },
+        "end": {
+          "label": "End volume or end pressure",
+          "text": "Sets where the path stops. You can also drag the ring on the diagram."
+        }
+      },
+      "formulas": {
+        "work": "Work is the area under the path. A vertical path has none.",
+        "energy": "Internal energy of a monatomic ideal gas, from the end states only.",
+        "heat": "The first law gives the heat."
+      },
+      "try": {
+        "1": "Keep constant T and set 25 L. The gas does 2286 J of work and takes in 2286 J of heat; ΔU is zero.",
+        "2": "Change to no heat at the same 25 L. The path falls below the dashed curve: the gas ends at 163 K and does only 1710 J, all of it out of its own internal energy.",
+        "3": "Choose constant V and set 100 kPa. The path is vertical and the work is zero, although 2242 J of heat leaves the gas."
+      },
+      "limits": "One mole of a monatomic ideal gas, taken slowly enough to have one pressure and one temperature at every stage. A real gas would follow almost the same curves at these pressures, except near the temperature where it condenses."
+    }
+  },
+  "twoPathsPv": {
+    "aria": "A graph of pressure against volume with two states, A and B, joined by two paths. One path goes down to a corner D and then across; the other goes through a corner C that can be dragged. The area under each path is marked differently. The work and the heat of the two paths differ, and the change of internal energy is the same.",
+    "viaC": "through C",
+    "viaD": "through D",
+    "energy": "ΔU, both",
+    "difference": "W(C) − W(D)",
+    "cornerV": "Volume at C",
+    "cornerP": "Pressure at C",
+    "guide": {
+      "items": {
+        "pathC": {
+          "label": "Path through C",
+          "text": "Work done by the gas and heat taken in on the solid path A → C → B. Its work is the plain shaded area."
+        },
+        "pathD": {
+          "label": "Path through D",
+          "text": "The same two quantities for the dashed path A → D → B, which does not change: the gas is cooled at constant volume, then expands at constant pressure. Its work is the hatched area."
+        },
+        "energy": {
+          "label": "Change of internal energy",
+          "text": "The same number for both paths, and for every position of C. It is fixed by the temperatures at A (300 K) and B (450 K)."
+        },
+        "difference": {
+          "label": "Difference of the works",
+          "text": "Area between the two paths. The heats differ by exactly the same amount."
+        },
+        "corner": {
+          "label": "Corner C",
+          "text": "Where the solid path turns. Use the two sliders or drag the ring."
+        }
+      },
+      "formulas": {
+        "energy": "One mole of a monatomic ideal gas: only the end temperatures enter.",
+        "work": "Each straight piece adds a trapezium: mean pressure times change of volume.",
+        "difference": "Subtract the first law written for one path from the same law for the other."
+      },
+      "try": {
+        "1": "Leave C at 25.0 L and 249 kPa. This path does 3742 J of work and takes in 5612 J of heat; the path through D does 2245 J and takes in 4116 J. The two differences are equal, 1497 J.",
+        "2": "Put C at 10.0 L and 150 kPa, on top of D. The two paths are now one and the difference is zero.",
+        "3": "Lower C to 60 kPa. Now the solid path does less work than the dashed one, and ΔU still reads +1871 J."
+      },
+      "limits": "One mole of a monatomic ideal gas. Along the straight pieces the temperature changes all the time, so heat must be supplied or removed at every stage by surroundings at a matching temperature."
+    }
+  },
+  "cycleWork": {
+    "aria": "A rectangular loop on a graph of pressure against volume, with corners A, B, C and D. A point walks round it once. Arrows on the four sides show where heat enters and leaves the gas, and the enclosed area gives the net work.",
+    "heatIn": "heat in",
+    "heatOut": "heat out",
+    "net": "net work",
+    "energy": "U − U(A)",
+    "cornerV": "Volume at B",
+    "cornerP": "Pressure at B",
+    "direction": "direction",
+    "forward": "A→B→C→D",
+    "backward": "A→D→C→B",
+    "guide": {
+      "items": {
+        "legs": {
+          "label": "The four legs",
+          "text": "Heat taken in and work done by the gas on each leg, for the whole leg. The leg being walked is highlighted. The arrows point towards the loop where heat enters and away from it where heat leaves."
+        },
+        "heatIn": {
+          "label": "Heat in",
+          "text": "Sum of the heats that enter the gas during one lap."
+        },
+        "heatOut": {
+          "label": "Heat out",
+          "text": "Sum of the heats that leave the gas during one lap, as a positive amount."
+        },
+        "net": {
+          "label": "Net work",
+          "text": "Area inside the loop, equal to heat in minus heat out. It is negative, and the area is hatched, when the loop runs the other way."
+        },
+        "energy": {
+          "label": "Internal energy since A",
+          "text": "How far U is now from its value at the starting corner. It rises and falls during the lap and is back at zero at the end."
+        },
+        "corner": {
+          "label": "Corner B",
+          "text": "Sets the largest volume and the highest pressure of the loop. The corner D stays at 10 L and 100 kPa. You can drag the ring instead."
+        },
+        "direction": {
+          "label": "Direction",
+          "text": "Runs the loop one way or the other. Every work and every heat changes sign."
+        },
+        "scrub": {
+          "label": "Time slider",
+          "text": "Moves the state along the lap, three seconds for each leg."
+        }
+      },
+      "formulas": {
+        "net": "Net work of one lap: the enclosed area, here a rectangle.",
+        "balance": "U comes back to its first value, so the net heat equals the net work."
+      },
+      "try": {
+        "1": "Leave B at 25.0 L and 249 kPa and play one lap. 11 599 J of heat goes in, 9354 J comes out, and the difference is the net work, 2245 J. U − U(A) ends at zero.",
+        "2": "Raise B to 370 kPa and 27.0 L. The area grows to 4594 J.",
+        "3": "Change the direction. The net work becomes −2245 J at the first setting: the surroundings now have to supply it."
+      },
+      "limits": "One mole of a monatomic ideal gas taken slowly round the loop. The corners lie between 120 K and more than 1200 K, so a real machine would need heat supplied and removed at many different temperatures. For the same reason the reversed loop takes work in but is not a model of a household refrigerator. The speed of the lap has no physical meaning."
+    }
+  },
+  "reversibleVsIrreversible": {
+    "aria": "Two cylinders hold the same gas at 300 kelvin. In one the load on the piston changes gradually; in the other it changes in steps. Beside them a graph of pressure against volume shows a smooth curve for the first and a staircase for the second, with the area under each shaded.",
+    "slowTitle": "gradually",
+    "stepsTitle": "steps",
+    "slow": "W, gradual",
+    "stepped": "W, in steps",
+    "gap": "lost",
+    "steps": "Number of steps",
+    "volume": "Large volume",
+    "direction": "direction",
+    "expand": "expand",
+    "compress": "compress",
+    "guide": {
+      "items": {
+        "slow": {
+          "label": "Gradual change",
+          "text": "Work done by the gas so far when the load follows the pressure of the gas all the way. The plain area under the curve. Negative in a compression."
+        },
+        "stepped": {
+          "label": "Change in steps",
+          "text": "Work done by the gas so far when the load changes in steps. During each step the gas pushes against a constant outside pressure, so each step adds a rectangle. The hatched area under the staircase."
+        },
+        "gap": {
+          "label": "Lost work",
+          "text": "Area between the curve and the staircase for the whole change: work not obtained in an expansion, or extra work paid in a compression."
+        },
+        "steps": {
+          "label": "Number of steps",
+          "text": "How many equal ratios the outside pressure is divided into. With one step the load goes to its final value at once."
+        },
+        "volume": {
+          "label": "Large volume",
+          "text": "The volume at the far end of the change. The other end is always 10 L."
+        },
+        "direction": {
+          "label": "Direction",
+          "text": "Expand goes from 10 L to the large volume; compress goes back."
+        },
+        "scrub": {
+          "label": "Time slider",
+          "text": "Moves through the eight seconds of the run."
+        }
+      },
+      "formulas": {
+        "slow": "Load and gas in balance at every stage: the largest work an expansion at this temperature can give.",
+        "stepped": "Work in N steps of equal ratio, each against a constant pressure.",
+        "one": "With one step this is the final pressure times the change of volume."
+      },
+      "try": {
+        "1": "Play the expansion to 25 L in one step. The gradual run gives 2286 J, the single step 1497 J, and 789 J is lost.",
+        "2": "Raise the number of steps to 2, 5 and 20. The lost work falls to 452 J, 197 J and 52 J, as the staircase closes on the curve.",
+        "3": "Change to compress with one step. The gradual run costs 2286 J, the single step 3742 J. Out and back in single steps costs 2245 J in all; out and back gradually costs nothing."
+      },
+      "limits": "One mole of ideal gas that is at 300 K at the start and end of every step, because the cylinder stands in surroundings at 300 K. During a sudden step the gas has no single pressure, so the staircase shows the pressure outside, not that of the gas. The block on the piston stands for the whole outside pressure, the atmosphere included. Friction and the mass of the piston are left out, and the gradual run would take far longer than eight seconds."
+    }
+  },
+  "twoRoutesSameEnergy": {
+    "aria": "Three columns between the same two energy levels. In the first an arrow of heat joins them, in the second an arrow of stirring work, in the third a mix set by the reader. Under each column a box of gas shows the same final temperature",
+    "axis": "energy above the start (J)",
+    "heatOnly": "heat only",
+    "workOnly": "work only",
+    "mix": "your mix",
+    "afterwards": "the gas afterwards",
+    "heat": "Heat Q",
+    "work": "Work W",
+    "change": "Change ΔU",
+    "temperature": "Final temperature",
+    "share": "Stirred in",
+    "rise": "Temperature rise",
+    "half": "Half and half",
+    "tooMuch": "Stir too much",
+    "guide": {
+      "items": {
+        "heat": {
+          "label": "Heat Q",
+          "text": "Energy that crosses the wall of the box because the plate under it is at another temperature. It is negative when heat leaves the gas; the arrow then points down."
+        },
+        "work": {
+          "label": "Work W",
+          "text": "The work done by the gas. A stirrer does work on the gas, so W is negative and the drawing shows −W, the energy that comes in."
+        },
+        "change": {
+          "label": "Change ΔU",
+          "text": "The distance between the two level lines, Q − W. The slider that shares out the energy does not move it."
+        },
+        "temperature": {
+          "label": "Final temperature",
+          "text": "What a thermometer shows in each box when the route is finished. It is the same in all three, and so is every other property of the gas."
+        },
+        "share": {
+          "label": "Stirred in",
+          "text": "How much of ΔU comes in as stirring work in your mix. Above 100 % the stirrer delivers more than the gas may keep, and the rest has to leave as heat."
+        },
+        "rise": {
+          "label": "Temperature rise",
+          "text": "Picks the last state: how much warmer than 300 K the gas ends up. This does change ΔU."
+        },
+        "preset": {
+          "label": "Half and half, Stir too much",
+          "text": "Two mixes ready-made: 50 % and 125 % of ΔU stirred in."
+        }
+      },
+      "formulas": {
+        "law": "The first law, solved for the heat: what the stirring does not supply must cross as heat.",
+        "energy": "The internal energy of a diatomic ideal gas near room temperature depends only on its temperature."
+      },
+      "try": {
+        "1": "Press “Half and half”. Q is 1039 J and W is −1039 J; ΔU is 2079 J, as in the other two columns.",
+        "2": "Drag “Stirred in” from 0 to 100 %. The arrows trade length, while the two level lines and the three thermometers stay put.",
+        "3": "Press “Stir too much”. The stirrer puts in 2598 J, and 520 J must leave as heat to end in the same state.",
+        "4": "Lower the temperature rise to 40 K. ΔU falls to 831 J on every route: only a different final state changes it."
+      },
+      "limits": "The box holds 1 mol of a diatomic ideal gas at fixed volume, with 5/2 R of heat capacity per mole. The stirring is drawn first and the heat second, but the order does not matter. In a real box the walls and the stirrer warm too, and stirring a gas this hard would take a long time."
+    }
+  },
+  "firstLawAccounting": {
+    "aria": "A cylinder of gas with an arrow of heat through its floor and an arrow of work at its piston, beside three bars: the heat, the work, and the change in internal energy they add up to",
+    "system": "gas",
+    "workOut": "work out",
+    "workIn": "work in",
+    "noWork": "no work",
+    "heatIn": "heat in",
+    "heatOut": "heat out",
+    "noHeat": "no heat",
+    "axis": "energy (J)",
+    "heat": "Heat Q",
+    "work": "Work W",
+    "change": "Change ΔU",
+    "heatSlider": "Heat Q",
+    "workSlider": "Work W",
+    "heating": "Heating",
+    "expansion": "Expansion",
+    "stirring": "Stirring",
+    "cycle": "Full cycle",
+    "guide": {
+      "items": {
+        "heat": {
+          "label": "Heat Q",
+          "text": "Heat into the gas counts as positive, heat out of it as negative. It is the first bar and starts from zero."
+        },
+        "work": {
+          "label": "Work W",
+          "text": "Work done by the gas counts as positive. The second bar shows −W, so it goes down when the gas does work and up when work is done on it. It starts where the first bar ended."
+        },
+        "change": {
+          "label": "Change ΔU",
+          "text": "Where the second bar ends: the energy the gas has gained or lost."
+        },
+        "heatSlider": {
+          "label": "Heat Q slider",
+          "text": "Sets the heat from 1000 J out to 1000 J in."
+        },
+        "workSlider": {
+          "label": "Work W slider",
+          "text": "Sets the work from 1000 J done on the gas to 1000 J done by it."
+        },
+        "process": {
+          "label": "Heating, Expansion, Stirring, Full cycle",
+          "text": "Four ready-made processes. In a full cycle the gas returns to its first state, so ΔU must be zero and the two sliders are locked together."
+        }
+      },
+      "formulas": {
+        "law": "The account in one line, with the signs used throughout this site.",
+        "cycle": "Over a full cycle nothing stays in the gas."
+      },
+      "try": {
+        "1": "Press “Heating”. With no work, all 800 J of heat stays in the gas.",
+        "2": "Press “Expansion”. 1000 J comes in as heat, 600 J leaves as work, and U rises by 400 J.",
+        "3": "Press “Stirring”. No heat flows, W is −600 J, and U rises by 600 J.",
+        "4": "Press “Full cycle” and drag either slider. The other follows and ΔU stays at zero: no setting gives work without heat."
+      },
+      "limits": "The figure keeps accounts and nothing else: it does not say how the pressure, volume or temperature of the gas change, or whether heat can be turned into work without waste. The second of those is a question for the second law. The arrows and the piston are schematic, and the piston stands for any way of doing work, stirring included."
+    }
+  },
+  "threeDiscoveriesTimeline": {
+    "aria": "A graph of the mechanical equivalent of heat against the year of publication, 1842 to 1850, with one point for each paper by Mayer, Joule and Colding, a dashed line at the modern value, and a row beneath for the papers by Colding, Helmholtz and Clausius that gave no number",
+    "axis": "mechanical equivalent (J/cal)",
+    "todayLabel": "today {value}",
+    "noNumber": "no number of its own",
+    "value": "Value given",
+    "difference": "Against today's",
+    "paper": "Paper",
+    "authors": {
+      "mayer": "Mayer",
+      "joule": "Joule",
+      "colding": "Colding",
+      "helmholtz": "Helmholtz",
+      "clausius": "Clausius"
+    },
+    "papers": {
+      "mayer1842": {
+        "title": "Julius Robert Mayer, May 1842",
+        "text": "States that heat and motion are forms of one indestructible “force”, and gives 365 metres as the fall that would warm water by 1 °C. The number comes from the two heat capacities of air, not from an experiment of his own."
+      },
+      "joule1843": {
+        "title": "James Joule, August 1843",
+        "text": "Turns a small electromagnet between the poles of a larger one and compares the work it takes with the heat its current makes: 838 foot-pounds for a pound of water and 1 °F. Read at a meeting in Cork."
+      },
+      "colding1843": {
+        "title": "Ludvig Colding, 1843",
+        "text": "Drags a loaded sled over metal rails and finds the heat of friction proportional to the work. He gives no equivalent yet. The paper was read to the Danish academy but printed only in 1856."
+      },
+      "joule1844": {
+        "title": "James Joule, June 1844",
+        "text": "Pumps air into a copper vessel and lets it out again, and finds 798 foot-pounds as the mean of his best three series."
+      },
+      "joule1845": {
+        "title": "James Joule, June 1845",
+        "text": "Shows his first paddle wheel to a meeting in Cambridge. This run gives 890 foot-pounds, the highest of his values."
+      },
+      "joule1847": {
+        "title": "James Joule, June 1847",
+        "text": "Repeats the paddle wheel with greater care: 781.5 foot-pounds from stirring water, 782.1 from sperm oil."
+      },
+      "colding1847": {
+        "title": "Ludvig Colding, 1847",
+        "text": "Reports better friction experiments to a meeting in Copenhagen, with a value that corresponds to 3.7 J/cal. Printed in Danish in 1850, it went almost unread abroad."
+      },
+      "helmholtz1847": {
+        "title": "Hermann von Helmholtz, July 1847",
+        "text": "Assumes that no machine can make work from nothing, and follows the consequence through mechanics, heat, electricity and magnetism. He quotes Joule's numbers and does not know Mayer's paper."
+      },
+      "joule1850": {
+        "title": "James Joule, 1850",
+        "text": "The final paddle-wheel paper: 772.692 foot-pounds, within one percent of today's value."
+      },
+      "clausius1850": {
+        "title": "Rudolf Clausius, 1850",
+        "text": "Introduces the function U that depends only on the state, and with it the first law as an equation."
+      }
+    },
+    "guide": {
+      "items": {
+        "value": {
+          "label": "Value given",
+          "text": "The work that makes one calorie of heat according to the chosen paper, converted to joules from the author's own units. It is blank for a paper that gave no number."
+        },
+        "difference": {
+          "label": "Against today's",
+          "text": "How far that value lies above or below the 15 °C calorie of 4.186 J. The upright line at the chosen point shows it."
+        },
+        "today": {
+          "label": "Dashed line",
+          "text": "The modern value, 4.186 J for the calorie that warms 1 g of water from 14.5 to 15.5 °C."
+        },
+        "noValue": {
+          "label": "Lower row",
+          "text": "Papers that mattered for the idea and not for the number."
+        },
+        "paper": {
+          "label": "Paper",
+          "text": "Steps through the ten papers in the order they are listed. You can also click a point."
+        }
+      },
+      "formulas": {
+        "mayer": "A fall h in metres that warms water by 1 °C, as joules per calorie.",
+        "joule": "Joule's unit, foot-pounds for one pound of water and 1 °F, as joules per calorie."
+      },
+      "try": {
+        "1": "Choose the first paper. Mayer's 3.58 J/cal is 14.5 % too low, because the heat capacities of air he took from others were not accurate.",
+        "2": "Step through Joule's five papers. They give 4.51, 4.29, 4.79, 4.20 and 4.16 J/cal: scattered at first, and settled by 1850.",
+        "3": "Choose Helmholtz. His paper stands in the lower row: his contribution was the general principle."
+      },
+      "limits": "The points are the values the authors published, in chronological order by the date of reading or printing. Colding's is a historian's conversion, given to two figures. The figure lists ten papers and is not a full history: Marc Seguin, Karl Holtzmann and others also belong to it."
+    }
+  },
+  "cloudFormation": {
+    "aria": "A parcel of moist air rising through the sky, beside a graph of its temperature and dew point against height. The two curves meet at the cloud base, and above it the air cools more slowly",
+    "heightAxis": "Height (km)",
+    "temperatureAxis": "Temperature (°C)",
+    "risingAir": "rising air",
+    "dewPoint": "dew point",
+    "ifDry": "if dry",
+    "cloudBase": "cloud base",
+    "temperature": "Rising air",
+    "rate": "Cooling",
+    "volume": "Volume",
+    "height": "Height of the air",
+    "humidity": "Humidity at the ground",
+    "guide": {
+      "items": {
+        "temperature": {
+          "label": "Rising air",
+          "text": "Temperature of the lifted air: the solid curve and its dot. It starts at 24 °C at the ground."
+        },
+        "dew": {
+          "label": "Dew point",
+          "text": "The temperature at which the vapour in this air begins to condense: the dashed curve. It falls by 1.8 K per kilometre, because the vapour spreads out as the air swells. Inside the cloud it equals the temperature."
+        },
+        "base": {
+          "label": "Cloud base",
+          "text": "The height at which the two curves meet. It depends only on the gap between them at the ground: 125 m for each kelvin."
+        },
+        "rate": {
+          "label": "Cooling",
+          "text": "How fast the air cools at this height: 9.8 K per kilometre below the base, about 6 above it."
+        },
+        "volume": {
+          "label": "Volume",
+          "text": "The volume of the parcel compared with its volume at the ground. The circle in the sky grows to match."
+        },
+        "dry": {
+          "label": "If dry",
+          "text": "The dotted line shows the temperature the air would have if nothing condensed. The gap between it and the solid curve is the warmth given up by the condensing water."
+        },
+        "height": {
+          "label": "Height of the air",
+          "text": "Lifts the parcel from the ground to 4 km."
+        },
+        "humidity": {
+          "label": "Humidity at the ground",
+          "text": "Relative humidity of the air before it rises: the vapour it holds as a share of the most it could hold at 24 °C."
+        }
+      },
+      "formulas": {
+        "lapse": "The cooling of air with no condensation. M is the molar mass of air and g the acceleration of free fall.",
+        "base": "Where the curves meet. Γ is 9.8 K/km for the air and Γ_d is 1.8 K/km for its dew point."
+      },
+      "try": {
+        "1": "Leave the humidity at 50% and raise the air slowly. It meets its dew point of 10.5 °C at 1.38 km, and droplets appear.",
+        "2": "Go on to 3 km. The air is at 0.8 °C. Without condensation it would be at −5.4 °C, as the dotted line shows.",
+        "3": "Set the humidity to 95%. The cloud base drops to about 100 m, close to fog.",
+        "4": "Set it to 30%. The base climbs to 2.33 km. Clouds over dry land start high."
+      },
+      "limits": "The air mixes with nothing on its way and is pushed up by hand; whether it would rise by itself depends on the air around it. The rate of 6 K per kilometre inside the cloud is a round value for mild weather: real values run from about 4 in warm, moist air towards 9.8 in very cold air. The dew point at the ground comes from the IAPWS vapour pressure of water. The parcel is not to scale with the height."
+    }
+  },
+  "jouleFreeExpansion": {
+    "aria": "Two round vessels joined by a tap stand in water. Compressed air rushes from the full one into the empty one, the first turns cold and the second hot, and a scale below shows the change in the water's temperature",
+    "bath": "water",
+    "empty": "empty",
+    "scaleTitle": "Change in the water (K)",
+    "first": "First vessel",
+    "second": "Second vessel",
+    "gasChange": "Gas alone, in the end",
+    "water": "Water, in the end",
+    "steps": "Steps of Joule's thermometer",
+    "air": "Real air",
+    "ideal": "Ideal gas",
+    "mass": "Water around the vessels",
+    "guide": {
+      "items": {
+        "first": {
+          "label": "First vessel",
+          "text": "Temperature of the gas in the vessel that is full at the start. The gas that stays behind pushes the rest out, does work on it and cools."
+        },
+        "second": {
+          "label": "Second vessel",
+          "text": "Temperature of the gas that has arrived. It has been pushed in from behind, so it is hotter than at the start."
+        },
+        "gasChange": {
+          "label": "Gas alone, in the end",
+          "text": "How far the gas would cool if it gave no heat to the water. For an ideal gas this is zero."
+        },
+        "water": {
+          "label": "Water, in the end",
+          "text": "The change once gas and water have reached one temperature: the pointer on the lower scale."
+        },
+        "steps": {
+          "label": "Steps of Joule's thermometer",
+          "text": "The change of the water counted in the smallest steps Joule could read, 1/200 of a degree Fahrenheit or 0.0028 K."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "Real air, whose molecules attract one another weakly, or an ideal gas, whose molecules do not."
+        },
+        "mass": {
+          "label": "Water around the vessels",
+          "text": "From 10 g to the 7.5 kg Joule used. The slider moves in equal ratios. The more water shares the cooling, the smaller it looks."
+        },
+        "run": {
+          "label": "Time",
+          "text": "Moves through the experiment: tap shut, gas rushing, temperatures settling."
+        }
+      },
+      "formulas": {
+        "ideal": "No work and no heat, so no change of internal energy. For an ideal gas that also means no change of temperature.",
+        "real": "The cooling of a real gas. The constant a measures the attraction between its molecules, and V₁ and V₂ are the volumes of the vessels.",
+        "water": "The gas shares its cooling with a mass m of water of specific heat c."
+      },
+      "try": {
+        "1": "Play the run with real air and all the water. The rush leaves the first vessel at −38 °C and the second at 94 °C. In the end the water has changed by only 0.0042 K, about one and a half steps of Joule's thermometer.",
+        "2": "Cut the water to about 100 g. The same expansion now cools it by 0.28 K, about a hundred steps. Joule would have seen it.",
+        "3": "Switch to the ideal gas. The first vessel still turns cold and the second hot, but the end is exactly where the start was, with any amount of water.",
+        "4": "With real air, go down to 10 g of water and watch the pointer. It moves by 1.5 K, half of the 3.0 K that the air alone would show."
+      },
+      "limits": "A model of the experiment with Joule's numbers: vessels of 136.5 and 134 cubic inches, about 22 atmospheres, 16½ pounds of water. The copper of the vessels is left out; it would make the change smaller still. During the rush no heat reaches the water, so the real swings of temperature were smaller. The attraction of air is taken from the van der Waals equation, with a = 0.137 Pa·m⁶/mol². The times and the sizes are not to scale. Source: Joule, Philosophical Magazine 26, 369 (1845)."
+    }
+  },
+  "pistonWaves": {
+    "aria": "A closed cylinder of air above a graph that shares its axis. A piston moves towards the far wall, and each push runs through the gas as a step of pressure. The graph shows the pressure at the piston and at the far wall as two staircases about a dashed curve, the path of a very slow stroke.",
+    "wallName": "far wall",
+    "pistonName": "piston",
+    "piston": "P at piston",
+    "wall": "P at far wall",
+    "slow": "very slow stroke",
+    "crossings": "crossings",
+    "extra": "extra work",
+    "speed": "Piston speed",
+    "guide": {
+      "items": {
+        "piston": {
+          "label": "Pressure at the piston",
+          "text": "Pressure of the gas that touches the piston now. It jumps each time a step sets out from the piston."
+        },
+        "wall": {
+          "label": "Pressure at the far wall",
+          "text": "Pressure of the gas at the closed end. It changes only when a step arrives there."
+        },
+        "slow": {
+          "label": "Very slow stroke",
+          "text": "The dashed curve: the one pressure the whole gas would have at this volume if the piston crept. No heat passes the walls, so it is an adiabat, and it ends at 267 kPa."
+        },
+        "crossings": {
+          "label": "Crossings",
+          "text": "How many times a pressure step sets out across the cylinder during the stroke. Many crossings mean that the two ends keep in touch."
+        },
+        "extra": {
+          "label": "Extra work",
+          "text": "How much more work this stroke costs than a very slow one to the same volume, in per cent."
+        },
+        "speed": {
+          "label": "Piston speed",
+          "text": "Constant during the stroke, from 1 to 300 m/s. Sound in this air travels at 347 m/s. Every stroke is played in 8 seconds."
+        },
+        "scrub": {
+          "label": "Time slider",
+          "text": "Moves the piston along its stroke."
+        }
+      },
+      "formulas": {
+        "step": "A gentle push raises the pressure by this fraction. u is the speed of the piston, a the speed of sound.",
+        "slow": "The dashed curve, for air with γ = 1.4. L is the length of the gas column.",
+        "crossings": "Crossings by sound during the stroke, roughly: slow means that this number is large."
+      },
+      "try": {
+        "1": "Play the stroke at 100 m/s. There are only 3 crossings. At the end the piston feels 308 kPa and the far wall 217 kPa: the gas has no single pressure, and the stroke costs 8.7 % more work than a slow one.",
+        "2": "Set 10 m/s, a usual speed for the piston of an engine. The two staircases hug the dashed curve, and the extra work falls to 0.05 %.",
+        "3": "Set 1 m/s. The steps are too small to see, and the extra work is about a hundred times smaller again.",
+        "4": "Set 300 m/s and stop just before the end. The first step has not yet reached the far wall, where the pressure is still 101 kPa."
+      },
+      "limits": "Air as an ideal gas with γ = 1.4 at 300 K and 101 kPa, in an insulated cylinder 10 cm long, squeezed to 5 cm. Each step is treated as a sharp jump, with viscosity acting only inside it. Friction, turbulence and the speeding up and stopping of the piston are left out. Each dot stands for the same share of the gas; the dots do not show the motion of single molecules."
+    }
+  },
+  "roundTripCost": {
+    "aria": "A graph of pressure against volume for a gas that expands from 10 to 25 litres and is then compressed back. Two staircases show the outside pressure on the way out and on the way back, on the two sides of a dashed curve. The shaded loop between them is the work lost.",
+    "out": "out",
+    "back": "back",
+    "got": "work got",
+    "paid": "work paid",
+    "lost": "lost",
+    "entropy": "entropy made",
+    "steps": "Steps each way",
+    "friction": "Friction",
+    "guide": {
+      "items": {
+        "got": {
+          "label": "Work got",
+          "text": "Work the surroundings receive while the gas expands: the area under the lower staircase."
+        },
+        "paid": {
+          "label": "Work paid",
+          "text": "Work the surroundings spend on pushing the gas back: the area under the upper staircase."
+        },
+        "lost": {
+          "label": "Lost",
+          "text": "The difference, the area of the shaded loop. The gas is back in its first state, so this work has gone into the surroundings as heat."
+        },
+        "entropy": {
+          "label": "Entropy made",
+          "text": "The lost work divided by 300 K, the temperature of the surroundings. Zero would mean a reversible process."
+        },
+        "steps": {
+          "label": "Steps each way",
+          "text": "How many equal ratios the outside pressure is divided into. More steps mean a gentler, slower change."
+        },
+        "friction": {
+          "label": "Friction",
+          "text": "The friction force on the piston divided by its area. The outside pressure must differ from that of the gas by this much before the piston moves."
+        }
+      },
+      "formulas": {
+        "lost": "Work lost in N steps each way, with r the ratio of the volumes in one step. The first term fades as N grows. The friction term does not contain N.",
+        "entropy": "All the lost work ends as heat in surroundings at temperature T."
+      },
+      "try": {
+        "1": "Set 1 step and no friction. The surroundings get 1497 J, pay 3742 J and lose 2245 J.",
+        "2": "Raise the steps to 10, then to 50. The loop closes on the dashed curve and the loss falls to 210 J, then to 42 J.",
+        "3": "Stay at 50 steps and set the friction to 10 kPa. The loss is 342 J, and 300 J of it would remain however slowly you went."
+      },
+      "limits": "One mole of ideal gas in surroundings at 300 K; it is back at 300 K at the end of every step. The staircases show the outside pressure, not that of the gas, which has no single value during a sudden step. The friction force is taken as constant, and its heat goes to the surroundings."
+    }
+  },
+  "loadedPiston": {
+    "aria": "A cylinder of gas with a loaded piston that has risen above its old place, marked by a dashed line. Beside it a graph of pressure against the volume gained shows the work as a rectangle in two parts: one for the load, one for the outside air.",
+    "loadName": "load",
+    "airName": "air",
+    "pressure": "gas pressure",
+    "load": "raising the load",
+    "air": "pushing the air",
+    "work": "work of the gas",
+    "mass": "Load",
+    "rise": "Rise",
+    "guide": {
+      "items": {
+        "pressure": {
+          "label": "Gas pressure",
+          "text": "What the gas needs to hold up the load and the air above it. It stays the same while the piston rises, because the load does."
+        },
+        "load": {
+          "label": "Raising the load",
+          "text": "The weight of the load times the rise: the upper part of the rectangle."
+        },
+        "air": {
+          "label": "Pushing the air",
+          "text": "The outside pressure, 101 kPa, times the volume gained: the lower part of the rectangle. The atmosphere has to make room."
+        },
+        "work": {
+          "label": "Work of the gas",
+          "text": "The whole rectangle, the sum of the two parts."
+        },
+        "mass": {
+          "label": "Load",
+          "text": "Mass of the block on the piston, its own mass included."
+        },
+        "rise": {
+          "label": "Rise",
+          "text": "How far the piston has gone up from the dashed line. The gas is warmed to make it rise."
+        }
+      },
+      "formulas": {
+        "pressure": "The gas carries the air and the load. A is the area of the piston, 100 cm².",
+        "work": "The same work written as force times distance and as pressure times volume."
+      },
+      "try": {
+        "1": "Leave 50 kg and 20 cm. The gas is at 150 kPa and does 301 J of work: 98 J raises the load and 203 J pushes the air back.",
+        "2": "Take the load away. The gas still does 203 J, all of it on the air.",
+        "3": "Set 105 kg. The two parts are almost equal: the air presses on this small piston like a load of 103 kg."
+      },
+      "limits": "The piston rises slowly and without friction, so the gas has one pressure that balances the load and the air at every stage. The heat that warms the gas is not shown. The size of the block stands for its mass and is not to scale."
+    }
+  },
+  "isobaricHeating": {
+    "aria": "One mole of gas in a cylinder under a loaded piston, beside a graph of pressure against volume. Heat goes in, the piston rises, and the path on the graph is a horizontal line whose area is the work done. A bar below shows how the heat is divided between internal energy and work.",
+    "heat": "Heat Q",
+    "pressure": "Pressure",
+    "gas": "gas",
+    "gases": {
+      "monatomic": "Single atoms",
+      "diatomic": "Pairs of atoms"
+    },
+    "guide": {
+      "items": {
+        "temperature": {
+          "label": "Temperature T",
+          "text": "Temperature of the gas after the heating. It started at 300 K. At constant pressure the volume grows in the same ratio as this number."
+        },
+        "volume": {
+          "label": "Volume V",
+          "text": "Volume before and after the heating. The dashed line in the cylinder marks where the piston started; its height is to scale."
+        },
+        "energy": {
+          "label": "Change of internal energy ΔU",
+          "text": "The part of the heat that stays in the gas and makes it hotter. The first piece of the bar."
+        },
+        "work": {
+          "label": "Work W",
+          "text": "The part of the heat that leaves again as work, spent on lifting the piston. It is the shaded rectangle on the graph and the second piece of the bar."
+        },
+        "share": {
+          "label": "Share of the heat, W/Q",
+          "text": "The fraction of the heat that becomes work. It depends on the kind of gas and on nothing else in this figure."
+        },
+        "heat": {
+          "label": "Heat Q",
+          "text": "Heat given to the gas, from 0 to 6000 J. The full length of the bar stands for 6000 J."
+        },
+        "pressure": {
+          "label": "Pressure",
+          "text": "The constant pressure, set by the air and the load on the piston. Each block on the piston stands for 50 kPa above 100 kPa, about the pressure of the air."
+        },
+        "gas": {
+          "label": "Kind of gas",
+          "text": "Single atoms, as in helium, or molecules of two atoms, as in nitrogen and nearly all of air."
+        }
+      },
+      "formulas": {
+        "work": "The rectangle under a horizontal path: its height times its width.",
+        "heat": "All the heat, with the molar heat capacity at constant pressure.",
+        "share": "The part that becomes work: 2/5 for single atoms, 2/7 for pairs."
+      },
+      "try": {
+        "1": "Leave the heat at 3000 J and the pressure at 200 kPa. The gas goes from 12.5 to 18.5 L and reaches 444 K; 1200 J leave as work.",
+        "2": "Raise the pressure to 400 kPa. The rectangle becomes twice as high and half as wide, and the work is still 1200 J.",
+        "3": "Choose pairs of atoms. The same heat now warms the gas only to 403 K, and 857 J become work, 28.6 % of the heat."
+      },
+      "limits": "One mole of an ideal gas, heated slowly under a piston without weight of its own and without friction. For pairs of atoms the heat capacity is taken as constant, which is good to about 2 % up to 500 K."
+    }
+  },
+  "closedJar": {
+    "aria": "A closed jar of air beside a graph of pressure against temperature in kelvin. The pressure follows a straight line through zero. Above the pressure of the room the air pushes the lid out, below it the room pushes the lid in.",
+    "closedTag": "closed here",
+    "roomTag": "room",
+    "push": "push on the lid",
+    "now": "Temperature now",
+    "closed": "Closed at",
+    "guide": {
+      "items": {
+        "pressure": {
+          "label": "Pressure P",
+          "text": "Pressure of the air in the jar. The line on the graph shows it for every temperature. Its dashed part continues to zero kelvin, below the range of the slider."
+        },
+        "heat": {
+          "label": "Heat Q and energy ΔU",
+          "text": "Heat the air has taken in since the lid was closed. All of it is internal energy. Negative when heat has left. The heat that warms the glass is not counted."
+        },
+        "work": {
+          "label": "Work W",
+          "text": "Always zero. The air pushes on the walls and the lid, but nothing moves, and a force that moves nothing does no work."
+        },
+        "push": {
+          "label": "Push on the lid",
+          "text": "Net force on a lid 8 cm across: the pressure inside minus the pressure of the room, times the area of 50 cm². Negative when the room pushes the lid in. The dotted line on the graph is the pressure of the room, 101.3 kPa."
+        },
+        "now": {
+          "label": "Temperature now",
+          "text": "Temperature of the air in the closed jar, from −70 to 400 °C."
+        },
+        "closed": {
+          "label": "Closed at",
+          "text": "Temperature at which the lid was put on. Hot air is thinner, so a jar closed hot holds less air."
+        }
+      },
+      "formulas": {
+        "pressure": "At fixed volume the pressure is proportional to the temperature in kelvin. T₀ and P₀ belong to the moment of closing.",
+        "heat": "No work is done, so all the heat is internal energy."
+      },
+      "try": {
+        "1": "Leave the lid closed at 20 °C and heat to 200 °C. The pressure rises to 163.5 kPa and pushes the lid out with 311 N, about the weight of 32 kg, for only 156 J of heat.",
+        "2": "Close the lid at 95 °C and cool to 20 °C. The pressure falls to 80.7 kPa and the room holds the lid down with 103 N.",
+        "3": "Close at 0 °C and go from 100 to 200 °C. The temperature in degrees doubles, but the pressure rises only from 138.4 to 175.5 kPa: it is the kelvin temperature that counts."
+      },
+      "limits": "Dry air as an ideal gas with a constant heat capacity, in a jar of one litre that neither stretches nor leaks. A jar with food in it also holds water vapour, whose pressure grows much faster with temperature. The bending of the lid is exaggerated."
+    }
+  },
+  "isothermDoublings": {
+    "aria": "A graph of pressure against volume for one mole of gas at a constant temperature. The path is a hyperbola. The area under it is cut into strips at every doubling of the volume, and every complete strip has the same area.",
+    "temperature": "Temperature",
+    "from": "Volume at the start",
+    "to": "Volume at the end",
+    "doubling": "work per doubling",
+    "pressure": "end P",
+    "guide": {
+      "items": {
+        "work": {
+          "label": "Work W and heat Q",
+          "text": "Work done by the gas, the whole shaded area, and the heat that flows in to replace it. The two are equal. Negative, with a hatched area, when the gas is compressed: then work goes in and heat comes out."
+        },
+        "energy": {
+          "label": "Change of internal energy ΔU",
+          "text": "Always zero here. The internal energy of an ideal gas depends on its temperature alone, and that does not change."
+        },
+        "doubling": {
+          "label": "Work per doubling",
+          "text": "The work of the gas each time its volume doubles, whatever the volume was. It is the area of every complete strip."
+        },
+        "pressure": {
+          "label": "End pressure",
+          "text": "Pressure at the end of the path, where the ring is."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "The temperature that is held constant. The dashed curves are the isotherms at 150, 300 and 450 K. A hotter gas has a higher curve."
+        },
+        "from": {
+          "label": "Volume at the start",
+          "text": "Where the path begins, from 8 to 40 L."
+        },
+        "to": {
+          "label": "Volume at the end",
+          "text": "Where the path stops. Choose it smaller than the start and the gas is compressed."
+        }
+      },
+      "formulas": {
+        "path": "One mole at a fixed temperature: the product of pressure and volume stays the same.",
+        "work": "The area under the hyperbola. Only the ratio of the two volumes counts.",
+        "doubling": "The work of one doubling."
+      },
+      "try": {
+        "1": "At 300 K go from 10 to 40 L. From 10 to 20 L the gas does 1729 J of work and from 20 to 40 L again 1729 J: the second strip is twice as wide and half as high.",
+        "2": "Stop at 25 L. The work is 2286 J, and 2286 J of heat came in.",
+        "3": "Halve the temperature to 150 K. Every pressure is halved, and so is the work of a doubling: 864 J.",
+        "4": "Start at 40 L and end at 10 L. The same area now counts as negative: 3458 J of work go in and 3458 J of heat come out."
+      },
+      "limits": "One mole of an ideal gas that changes slowly, in contact with something large at the same temperature. A quick change does not follow this curve."
+    }
+  },
+  "heatCapacityPair": {
+    "aria": "A graph of the two molar heat capacities of a gas against temperature from 50 to 2500 kelvin. Both curves climb as the gas gets hotter, and the distance between them is the same everywhere: the gas constant R.",
+    "notGas": "not a gas",
+    "temperature": "Temperature",
+    "gas": "gas",
+    "gases": {
+      "helium": "helium",
+      "hydrogen": "hydrogen",
+      "nitrogen": "nitrogen",
+      "carbonDioxide": "carbon dioxide"
+    },
+    "guide": {
+      "items": {
+        "cv": {
+          "label": "C_V, constant volume",
+          "text": "Heat that warms one mole by one kelvin in a rigid vessel, in J/(mol·K). The lower curve. It counts the ways in which the molecules can hold energy at this temperature."
+        },
+        "cp": {
+          "label": "C_P, constant pressure",
+          "text": "The same for a gas that is free to expand, in J/(mol·K). The upper curve."
+        },
+        "gap": {
+          "label": "The gap, C_P − C_V",
+          "text": "The work one mole does on its surroundings when it warms by one kelvin at constant pressure. It is R = 8.31 J/(mol·K) for every ideal gas at every temperature: the shaded band."
+        },
+        "gamma": {
+          "label": "Ratio γ",
+          "text": "C_P divided by C_V. The gap stays the same while C_V grows, so the ratio falls towards 1."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "From 50 to 2500 K. The axis is logarithmic: equal steps multiply the temperature."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "Atoms on their own, two kinds of paired atoms, and a molecule of three atoms. A curve starts where the substance becomes a gas at atmospheric pressure."
+        }
+      },
+      "formulas": {
+        "gap": "Mayer's relation, the constant width of the band.",
+        "gamma": "The ratio, written with C_V alone."
+      },
+      "try": {
+        "1": "Nitrogen at 300 K: 20.8 and 29.1, a ratio of 1.40. Go to 1000 K. Vibration has begun, and the two are 24.3 and 32.6. The gap is still 8.31.",
+        "2": "Choose helium. Single atoms can only move about, so the curves are flat: 12.5 and 20.8 at every temperature.",
+        "3": "Choose hydrogen at 50 K. The molecules do not turn in such cold, and the values are those of helium. By 300 K they have risen to 20.4 and 28.8.",
+        "4": "Carbon dioxide at 300 K has 28.8 and 37.1, more than any gas of two atoms here, because it bends easily."
+      },
+      "limits": "Computed for ideal gases from the energy steps of rotation and vibration, not measured. Near room temperature the curves agree with tables to about 1 %. Real gases close to the point where they turn liquid have a wider gap, and above about 2000 K some molecules begin to break up, which is left out."
+    }
+  },
+  "reservoirSize": {
+    "aria": "A cylinder of gas stands on a copper block. The gas expands and pushes up its piston while heat comes out of the block. A graph of pressure against volume shows the path between two dashed curves, one for no block and one for a block without limit.",
+    "gas": "gas",
+    "copper": "copper",
+    "endless": "block without limit",
+    "none": "no block",
+    "temperature": "Temperature",
+    "drop": "Block cooled by",
+    "heat": "Heat from the block",
+    "work": "Work by the gas",
+    "mass": "Copper block",
+    "guide": {
+      "items": {
+        "temperature": {
+          "label": "Temperature",
+          "text": "Temperature of the gas and the block together. The gas expands slowly enough for the two always to agree. Both start at 300 K."
+        },
+        "block": {
+          "label": "Block cooled by",
+          "text": "How far the block has cooled. For a true reservoir this would be zero. The block is drawn larger when its mass is larger."
+        },
+        "heat": {
+          "label": "Heat from the block",
+          "text": "Heat that has passed from the block into the gas so far: the heat capacity of the block times its fall in temperature."
+        },
+        "work": {
+          "label": "Work by the gas",
+          "text": "Work the gas has done on the piston, the shaded area under the path. It is paid for by the heat from the block and by the gas's own internal energy."
+        },
+        "mass": {
+          "label": "Copper block",
+          "text": "Mass of the block, from 10 g to 100 kg. The slider moves in equal ratios. One kilogram of copper gives up 385 J for every kelvin it cools."
+        },
+        "scrub": {
+          "label": "Time slider",
+          "text": "Moves through the expansion from 10 to 25 litres."
+        }
+      },
+      "formulas": {
+        "path": "Temperature of gas and block after the expansion. C is the heat capacity of the block and C_V that of the gas.",
+        "limits": "The two dashed curves. With no block the gas follows the adiabat; with an endless one the exponent is zero and the temperature stays at T₀.",
+        "drop": "Heat Q changes the temperature of a body by less, the larger its heat capacity C."
+      },
+      "try": {
+        "1": "Play the expansion with 100 g of copper. The block gives 1603 J and cools from 300 K to 258 K. It is no reservoir for this job.",
+        "2": "Set 1 kg. The fall shrinks to 5.7 K, and the path runs close to the upper dashed curve.",
+        "3": "Go to 100 kg. The block gives 2285 J and cools by 0.059 K. A larger one could hardly make a difference to the gas.",
+        "4": "Go down to 10 g. The gas gets only 431 J of heat, and it ends at 188 K, not far from the 163 K of a gas with no block at all."
+      },
+      "limits": "One mole of ideal gas of single atoms, such as helium, starting at 300 K. The piston has no friction and the expansion is slow, so it would take far longer than the few seconds here. The specific heat of copper is held at 385 J/(kg·K), although it falls by several per cent on the way to 190 K. No heat comes from the cylinder or the air. The size of the block follows the cube root of its mass; the cylinder is not to the same scale."
+    }
+  },
+  "heatingInSteps": {
+    "aria": "A row of water baths at rising temperatures. A vessel with one kilogram of water moves from bath to bath and warms from 20 to 100 degrees Celsius. A graph below shows the entropy made so far against the temperature of the water.",
+    "bath": "bath",
+    "madeAxis": "entropy made (J/K)",
+    "waterAxis": "water temperature (°C)",
+    "oneBath": "one bath",
+    "water": "Water",
+    "gained": "Entropy gained by the water",
+    "given": "Entropy lost by the baths",
+    "made": "Entropy made",
+    "baths": "Number of baths",
+    "guide": {
+      "items": {
+        "water": {
+          "label": "Water",
+          "text": "Temperature of the kilogram of water in the vessel. It starts at 20 °C and leaves each bath at the temperature of that bath."
+        },
+        "gained": {
+          "label": "Entropy gained by the water",
+          "text": "It depends only on the temperature the water has reached, and at 100 °C is 1010.1 J/K however it got there."
+        },
+        "given": {
+          "label": "Entropy lost by the baths",
+          "text": "Each bath loses the heat it gives divided by its own temperature. A hotter bath loses less entropy for the same heat."
+        },
+        "made": {
+          "label": "Entropy made",
+          "text": "The gain of the water minus the loss of the baths: the curve. It measures how irreversible the warming was."
+        },
+        "baths": {
+          "label": "Number of baths",
+          "text": "How many baths the water visits, from 1 to 20. Their temperatures are equally spaced and the last is at 100 °C."
+        },
+        "scrub": {
+          "label": "Time slider",
+          "text": "Moves through the whole warming."
+        }
+      },
+      "formulas": {
+        "water": "Entropy gained by water of mass m and specific heat c that warms from T₁ to T₂, in kelvin.",
+        "made": "Entropy made in all. Q is the heat one bath gives and T with an index the temperature of that bath."
+      },
+      "try": {
+        "1": "Play the run with one bath. The curve climbs steeply at first, while the water is much colder than the bath, and ends at 112.6 J/K.",
+        "2": "Set 2 baths. The total falls to 58.7 J/K, about half.",
+        "3": "Set 10 and then 20. The total falls to 12.1 and 6.1 J/K. Twice as many baths, half the entropy; only an endless row would make none.",
+        "4": "Compare the first two readouts at the end. The water always gains 1010.1 J/K. Only the loss of the baths changes, from 897.4 J/K with one bath to 1004.0 J/K with twenty."
+      },
+      "limits": "The specific heat of water is held at 4186 J/(kg·K); it changes by less than one per cent over this range. The baths are so large that they do not cool. The vessel holds no heat, and nothing is lost on the way between baths. The pace is chosen for the figure. With many baths each step would need as long as before, so the nearly reversible warming would be a very slow one."
+    }
+  },
+  "threeExpansions": {
+    "aria": "A graph of pressure against volume with one starting point and three ways to a larger volume: a free expansion, which has no curve, an isothermal curve and a steeper adiabatic curve. Bars show the change of entropy of the gas, of the surroundings and of both together.",
+    "entropyAxis": "entropy change (J/K)",
+    "noPath": "no path between",
+    "bars": {
+      "gas": "gas",
+      "around": "outside",
+      "total": "total"
+    },
+    "work": "Work by the gas",
+    "heat": "Heat taken in",
+    "temperature": "Final temperature",
+    "dsGas": "Entropy, gas",
+    "dsAround": "Entropy, outside",
+    "dsTotal": "Entropy, total",
+    "kind": "Expansion",
+    "free": "free",
+    "isothermal": "isothermal",
+    "adiabatic": "adiabatic",
+    "volume": "Final volume",
+    "guide": {
+      "items": {
+        "kind": {
+          "label": "Expansion",
+          "text": "Free: a tap opens to an empty vessel. Isothermal: the gas slowly pushes a piston and a reservoir keeps it at 300 K. Adiabatic: it slowly pushes a piston with all heat shut out."
+        },
+        "volume": {
+          "label": "Final volume",
+          "text": "The volume at the end, from 15 to 40 litres. The start is always 10 litres at 300 K."
+        },
+        "work": {
+          "label": "Work by the gas",
+          "text": "The shaded area under the curve. A free expansion has no curve and does no work."
+        },
+        "heat": {
+          "label": "Heat taken in",
+          "text": "Heat that has come in from outside. Only the isothermal expansion needs any."
+        },
+        "temperature": {
+          "label": "Final temperature",
+          "text": "Temperature of the gas at the end, written beside the final point. It stays at 300 K unless the gas does work without getting heat."
+        },
+        "gas": {
+          "label": "Entropy, gas",
+          "text": "Change of entropy of the gas. It depends only on the first and the last state, so it is the same for the free and the isothermal expansion."
+        },
+        "around": {
+          "label": "Entropy, outside",
+          "text": "Change of entropy of everything else. The reservoir of the isothermal expansion loses heat, and so entropy."
+        },
+        "total": {
+          "label": "Entropy, total",
+          "text": "The two added together. Zero for the two slow expansions, which can be run backwards, and more than zero for the free one."
+        }
+      },
+      "formulas": {
+        "gas": "Entropy change of n moles of ideal gas between two volumes at the same temperature.",
+        "free": "What a free expansion of an ideal gas leaves unchanged.",
+        "adiabatic": "Final temperature of the slow adiabatic expansion; for a gas of single atoms the exponent is 2/3."
+      },
+      "try": {
+        "1": "Leave the free expansion at 25 litres. The work and the heat are zero and the temperature is still 300 K, but the total entropy has grown by 7.62 J/K.",
+        "2": "Choose the isothermal expansion. The final point does not move: it is the same state. Now the gas has done 2286 J of work, and the total entropy change is zero.",
+        "3": "Choose the adiabatic expansion. The gas has done 1710 J of work out of its own energy and is down to 163 K, at a different final point.",
+        "4": "Set the volume to 40 litres with the free expansion. The entropy made rises to 11.53 J/K. It depends on the ratio of the volumes only."
+      },
+      "limits": "One mole of ideal gas of single atoms. A real gas would cool slightly in the free expansion, because its molecules attract one another. While the gas rushes out it has no single pressure, so there is nothing to draw between the two points. The two other expansions are taken to be slow and free of friction."
+    }
+  },
+  "stateEquation": {
+    "aria": "A graph of the pressure of one mole of carbon dioxide against its volume, on a logarithmic volume axis. Dots mark reference data. A dashed curve is the ideal gas law and a solid curve the van der Waals equation; both follow the data at large volumes and part from them when the gas is dense.",
+    "volumeAxis": "volume of 1 mol (L, log scale)",
+    "names": {
+      "ideal": "ideal gas",
+      "vdw": "van der Waals",
+      "reference": "reference"
+    },
+    "volume": "Volume",
+    "temperature": "Temperature",
+    "guide": {
+      "items": {
+        "ideal": {
+          "label": "Ideal gas",
+          "text": "Pressure from PV = nRT, the dashed curve. It leaves out the size of the molecules and the attraction between them."
+        },
+        "vdw": {
+          "label": "Van der Waals",
+          "text": "Pressure from the van der Waals equation, the plain curve. It adds one number for the attraction and one for the size of the molecules."
+        },
+        "reference": {
+          "label": "Reference",
+          "text": "Pressure of real carbon dioxide, the line with dots, from the tables of the NIST Chemistry WebBook."
+        },
+        "volume": {
+          "label": "Volume",
+          "text": "Volume of the one mole, about 44 g, from 0.06 to 2 litres. The slider and the axis move in equal ratios."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Three temperatures. Carbon dioxide can turn liquid at 280 K. At 320 K and 400 K, above its critical temperature of 304.1 K, it cannot."
+        }
+      },
+      "formulas": {
+        "general": "An equation of state in general: a relation that leaves only two of the three quantities free to choose.",
+        "ideal": "The ideal gas law, for a gas so thin that its molecules hardly feel each other.",
+        "vdw": "The van der Waals equation for one mole of volume V_m. For carbon dioxide a = 0.364 Pa·m⁶/mol² and b = 42.7 cm³/mol."
+      },
+      "try": {
+        "1": "At 320 K, set the volume to 2 litres. The three pressures are 13.3, 12.7 and 12.6 bar: in a thin gas all equations nearly agree.",
+        "2": "Move to 0.2 litres. The ideal gas law says 133 bar, while the real gas has only 78.",
+        "3": "Move on to 0.06 litres. Now the van der Waals equation is wrong too, by more than three times. No simple equation holds everywhere.",
+        "4": "Choose 280 K. The reference turns flat at 41.6 bar: gas condenses to liquid and the pressure stays put. The van der Waals curve makes a wave there instead."
+      },
+      "limits": "The reference points are not single measurements. They are computed by NIST from an equation that Span and Wagner fitted to measurements in 1996; between the points of the table the figure interpolates, to within 0.6 %. The van der Waals wave at 280 K is not found in a gas at rest: in its place the pressure stays constant while liquid and gas share the cylinder. The curves are cut off at 150 bar."
+    }
+  },
+  "gasEnergyShares": {
+    "aria": "Graph of the internal energy of one mole of a gas against its temperature from 0 to 2000 kelvin. The area under the curve is split into three stacked bands: flight of the molecules, their rotation and their vibration.",
+    "total": "Internal energy U",
+    "translation": "flight",
+    "rotation": "rotation",
+    "vibration": "vibration",
+    "temperature": "Temperature",
+    "gas": "Gas",
+    "helium": "Helium",
+    "nitrogen": "Nitrogen",
+    "carbonDioxide": "Carbon dioxide",
+    "guide": {
+      "items": {
+        "total": {
+          "label": "Internal energy U",
+          "text": "Energy of all the molecules in one mole together: the upper curve. It is counted from molecules that stand still in their lowest state."
+        },
+        "translation": {
+          "label": "Flight",
+          "text": "Kinetic energy of the molecules moving from place to place: 3/2 RT for every gas. This is the part that sets the pressure."
+        },
+        "rotation": {
+          "label": "Rotation",
+          "text": "Energy of the molecules tumbling: RT for a straight molecule such as N₂ or CO₂. A single atom, as in helium, has none."
+        },
+        "vibration": {
+          "label": "Vibration",
+          "text": "Energy of the atoms swinging against each other, above the amount they can never lose. It comes in steps, so in a cool gas it is almost absent."
+        },
+        "cv": {
+          "label": "Heat capacity C_V",
+          "text": "How steeply U rises with temperature: the heat that warms the mole by one kelvin in a closed rigid box."
+        },
+        "temperature": {
+          "label": "Temperature T",
+          "text": "Moves the marker along the curve, from 200 K to 2000 K."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "Helium flies as single atoms, nitrogen as pairs, carbon dioxide as three atoms in a line."
+        }
+      },
+      "formulas": {
+        "sum": "Internal energy of one mole of a dilute gas of straight molecules. θ stands for the temperature at which a vibration wakes up; there is one term for each vibration.",
+        "slope": "The heat capacity at constant volume is the slope of the curve."
+      },
+      "try": {
+        "1": "Leave nitrogen at 300 K. U is 6.24 kJ: 3.74 in flight, 2.49 in rotation, and next to nothing in vibration.",
+        "2": "Drag T to 2000 K. Vibration has grown to 6.41 kJ, and C_V has risen from 20.8 to 27.4 J/(mol·K).",
+        "3": "Choose helium. U is a straight line, and C_V stays at 12.5 J/(mol·K).",
+        "4": "Choose carbon dioxide at 2000 K. Half of its 83.5 kJ is vibration."
+      },
+      "limits": "The gas is dilute, so the forces between molecules are left out; in a liquid or a solid they hold a large share of U. Above about 1500 K a little of real carbon dioxide breaks up, which is not shown. The line begins at the temperature where the substance becomes a gas at atmospheric pressure. Chemical and nuclear energy are not counted, because they do not change here."
+    }
+  },
+  "lapTotals": {
+    "aria": "Above, a rectangular loop on a graph of pressure against volume with a point walking round it. Below, a graph of the total heat, the total work and the change of internal energy against the number of laps. Heat and work grow from lap to lap; the internal energy returns to zero after each lap.",
+    "axis": "total since the start (kJ)",
+    "laps": "Laps",
+    "heat": "Heat so far",
+    "work": "Work so far",
+    "energy": "U − U(A)",
+    "state": "State now",
+    "direction": "Direction",
+    "guide": {
+      "items": {
+        "heat": {
+          "label": "Heat so far",
+          "text": "All the heat that has entered the gas since the start, less all that has left. It has a different value each time the gas passes through the same state."
+        },
+        "work": {
+          "label": "Work so far",
+          "text": "All the work the gas has done since the start, less the work done on it. It too keeps growing from lap to lap."
+        },
+        "energy": {
+          "label": "U − U(A)",
+          "text": "How far the internal energy is from its value at corner A. It depends only on where the point is on the loop, so its curve repeats itself exactly."
+        },
+        "state": {
+          "label": "State now",
+          "text": "Volume and pressure of the gas: the point on the loop."
+        },
+        "laps": {
+          "label": "Laps",
+          "text": "How far round the gas has been taken, from 0 to 3 laps. The faint part of each curve is still to come."
+        },
+        "direction": {
+          "label": "Direction",
+          "text": "Which way round the loop the gas is taken. Backwards, the totals of heat and work fall instead of rising."
+        }
+      },
+      "formulas": {
+        "cycle": "Round a full cycle the change of any state function is zero.",
+        "net": "Heat and work do not vanish round a cycle, but they are equal."
+      },
+      "try": {
+        "1": "Set the laps to 1, 2 and 3. Heat and work both read 2245, 4490 and 6735 J, while U − U(A) reads 0 each time.",
+        "2": "Set 0.25 laps, corner B. The gas has taken in 9354 J, done 3742 J of work, and holds 5612 J more than at A.",
+        "3": "Set 0.50 laps, corner C. U − U(A) is 0 here too, because C has the same temperature as A, 300 K.",
+        "4": "Turn the direction round and set 1 lap. The totals are now −2245 J, and U is back where it was."
+      },
+      "limits": "One mole of a monatomic ideal gas, taken slowly between 10 and 25 L and between 100 and 249 kPa. The four legs take the same length on the axis, whatever time they would need."
+    }
+  },
+  "threeVessels": {
+    "aria": "Three vessels of hot water: an open cup with vapour rising from it, a closed jar, and a vacuum flask. Arrows show the energy leaving each. Below, a graph of the three temperatures over three hours. The open cup cools fastest, the flask slowest.",
+    "open": "open",
+    "closed": "closed",
+    "flask": "flask",
+    "lost": "Water lost, open cup",
+    "time": "Time",
+    "timeAxis": "time (h)",
+    "room": "room, 20 °C",
+    "guide": {
+      "items": {
+        "open": {
+          "label": "Open system",
+          "text": "A cup without a lid. Heat leaves through its sides and its surface, and water leaves as vapour, drawn as dashed arrows. Each gram of vapour carries off about 2.4 kJ."
+        },
+        "closed": {
+          "label": "Closed system",
+          "text": "The same water in the same cup with a tight lid. Heat still leaves, but no matter does. The water weighs 250 g to the end."
+        },
+        "flask": {
+          "label": "Nearly isolated system",
+          "text": "The same water in a vacuum flask. Matter stays in and only a trickle of heat gets out. A perfect flask would hold its temperature for ever."
+        },
+        "lost": {
+          "label": "Water lost",
+          "text": "Mass that has crossed the boundary of the open system as vapour."
+        },
+        "time": {
+          "label": "Time",
+          "text": "Minutes since the three were filled with 250 g of water at 90 °C."
+        }
+      },
+      "formulas": {
+        "closed": "Closed: the energy changes only through heat and work.",
+        "open": "Open: matter that leaves takes energy with it, h for every kilogram."
+      },
+      "try": {
+        "1": "Set the time to 0. The open cup loses 58 W, half of it with the vapour; the closed one loses 28 W and the flask 2.8 W.",
+        "2": "Set 30 minutes. The open cup is at 45 °C and 7.8 g lighter, the closed one at 57 °C, the flask at 85 °C.",
+        "3": "Set 180 minutes. Two of the three have almost reached the temperature of the room. The flask is still at 67 °C."
+      },
+      "limits": "Calculated, not measured. The cup loses heat by conduction, by convection in still air and by radiation; the vapour follows from the humidity of the room, 50 %. The model stops the evaporation at room temperature, where a real open cup goes on drying slowly. The flask is modelled on a half-litre one whose water cools from 95 to 70 °C in six hours. The falling water level is drawn larger than it is."
+    }
+  },
+  "chooseBoundary": {
+    "aria": "A battery wired to a heater inside an insulated cup of water, with a dashed boundary that can be drawn round the water, round water and heater, or round everything. Beside it, bars for heat, work and the change in internal energy of whatever is inside the boundary.",
+    "battery": "battery",
+    "boundary": "Boundary round",
+    "water": "The water",
+    "heater": "Water and heater",
+    "everything": "Everything",
+    "heat": "Heat Q",
+    "work": "Work W",
+    "change": "Change ΔU",
+    "temperature": "Water",
+    "time": "Time",
+    "guide": {
+      "items": {
+        "heat": {
+          "label": "Heat Q",
+          "text": "Energy that crosses the chosen boundary because one side is hotter. It counts only if the hot heater is outside the boundary."
+        },
+        "work": {
+          "label": "Work W",
+          "text": "Work done by the system. Current pushed in through the wires is work done on it, so W is negative and the bar shows −W."
+        },
+        "change": {
+          "label": "Change ΔU",
+          "text": "Rise in the internal energy of what is inside the boundary, Q − W."
+        },
+        "temperature": {
+          "label": "Water",
+          "text": "Temperature of the 200 g of water. It does not care where the boundary is drawn."
+        },
+        "boundary": {
+          "label": "Boundary",
+          "text": "The dashed line that separates system from surroundings. With “The water” it runs round the outside of the water and round the heater, which is then not part of the system."
+        },
+        "time": {
+          "label": "Time",
+          "text": "How long the battery has been connected. It supplies 40 W."
+        }
+      },
+      "formulas": {
+        "law": "The first law for what is inside the boundary.",
+        "isolated": "Nothing crosses the boundary of an isolated system, so its internal energy cannot change."
+      },
+      "try": {
+        "1": "Start with the water, at 5 minutes. 12 kJ has entered as heat, and the water has warmed from 20 to 34.3 °C.",
+        "2": "Choose “Water and heater”. The same 12 kJ is now work done on the system: W = −12 kJ and no heat at all.",
+        "3": "Choose “Everything”. Nothing crosses the line. What the battery lost the water gained, and ΔU is zero."
+      },
+      "limits": "The insulation and the wires are perfect, the battery does not warm, and the energy that stays in the small heater itself is left out."
+    }
+  },
+  "enthalpyLevels": {
+    "aria": "Three levels of enthalpy: carbon and oxygen at the top, carbon monoxide between, carbon dioxide at the bottom. One long arrow goes straight from the top to the bottom, two shorter arrows go by way of carbon monoxide.",
+    "route": "Reaction",
+    "direct": "C → CO₂",
+    "first": "C → CO",
+    "second": "CO → CO₂",
+    "carbon": "Carbon burnt",
+    "amount": "Amount",
+    "guide": {
+      "items": {
+        "change": {
+          "label": "ΔH",
+          "text": "Change of enthalpy, equal to the heat taken in at constant pressure. It is negative here: the reactions give heat out."
+        },
+        "work": {
+          "label": "P·ΔV",
+          "text": "Work done in pushing the air back when the number of gas molecules grows. It is negative when the gas shrinks, and zero when the count does not change."
+        },
+        "internal": {
+          "label": "ΔU",
+          "text": "Change of internal energy, ΔH − PΔV. This is the heat you would find in a sealed steel vessel, where nothing can expand."
+        },
+        "amount": {
+          "label": "Amount",
+          "text": "Moles of carbon in the chosen mass, at 12.01 g each."
+        },
+        "direct": {
+          "label": "C → CO₂",
+          "text": "Carbon burnt in plenty of air, in one step: the long arrow."
+        },
+        "first": {
+          "label": "C → CO",
+          "text": "Carbon burnt with too little oxygen, as deep in a bed of coals: the first of the two short arrows."
+        },
+        "second": {
+          "label": "CO → CO₂",
+          "text": "The carbon monoxide burnt afterwards, with the pale flame seen over hot coals: the second short arrow."
+        },
+        "route": {
+          "label": "Reaction",
+          "text": "Chooses the arrow whose numbers are shown."
+        },
+        "carbon": {
+          "label": "Carbon burnt",
+          "text": "Mass of carbon, from 1 to 24 g. All the distances grow in proportion."
+        }
+      },
+      "formulas": {
+        "definition": "The definition of enthalpy.",
+        "hess": "Hess's law: the changes along two routes between the same levels are equal."
+      },
+      "try": {
+        "1": "Leave 12 g of carbon and C → CO₂. ΔH is −393.1 kJ: that much heat comes out.",
+        "2": "Choose C → CO, then CO → CO₂. The two give −110.4 and −282.7 kJ, which add up to the same −393.1.",
+        "3": "Compare ΔH with ΔU for C → CO. Half a mole of extra gas costs 1.24 kJ of work to make room for.",
+        "4": "Double the carbon to 24 g. Every number doubles: enthalpy grows with the amount."
+      },
+      "limits": "Before and after, everything is at 25 °C and 1 bar; the high temperature of the flame in between does not matter. The zero of the scale is a convention: carbon as graphite and oxygen gas count as zero. The gases are treated as ideal."
+    }
   }
 }

@@ -53,6 +53,7 @@ export const EMBED_PLAYGROUND_SLUGS = [
   "motion-lab",
   "electric-field-lab",
   "relativity-lab",
+  "gas-lab",
   "wormhole",
 ] as const;
 

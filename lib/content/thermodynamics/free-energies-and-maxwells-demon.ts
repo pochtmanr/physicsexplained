@@ -10,7 +10,7 @@ export const equations: readonly Equation[] = [
   {
     slug: "enthalpy-definition",
     latex: "H = U + PV",
-    relatedTopicSlugs: [TOPIC],
+    relatedTopicSlugs: ["internal-energy-and-the-first-law", TOPIC],
     kind: "definition",
     symbols: [
       { key: "H", tex: "H", unit: "J" },

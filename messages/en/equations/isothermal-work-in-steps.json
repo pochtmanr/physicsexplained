@@ -1,0 +1,17 @@
+{
+  "name": "Isothermal Work in N Steps",
+  "whatItSolves": "Gives the work an ideal gas does when its outside pressure is lowered in N steps of equal ratio while its surroundings stay at temperature T. As N grows the work rises towards the reversible value nRT ln(V₂/V₁).",
+  "whenToUse": "Comparing a sudden expansion with a gradual one. With N = 1 it is the final pressure times the change in volume. For a compression it gives the work, negative, that the surroundings must pay, always more than the reversible amount.",
+  "whenNotTo": "When the gas is not brought back to the temperature T after each step. When the steps have unequal ratios; add the steps one by one instead.",
+  "commonMistakes": "Using the pressure at the start of each step. Expecting many steps to give more than the reversible work.",
+  "validity": "Holds for an ideal gas that is in equilibrium at temperature T before and after every step, with a constant outside pressure during each one.",
+  "symbols": {
+    "W": "Work done by the gas in N steps. Negative for a compression.",
+    "N": "Number of steps, 1 or more.",
+    "n": "Amount of gas.",
+    "R": "Molar gas constant.",
+    "T": "Absolute temperature of the surroundings, and of the gas between steps.",
+    "V1": "Volume before.",
+    "V2": "Volume after."
+  }
+}

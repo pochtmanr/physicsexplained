@@ -1,0 +1,67 @@
+{
+  "statement": "A monatomic ideal gas is taken from state A (5.0 L, 200 kPa) to state B (15 L, 300 kPa). On path 1 it is first heated at constant volume until its pressure is 300 kPa, then expands at that pressure. On path 2 it first expands at 200 kPa to 15 L, then is heated at constant volume. For this gas U = (3/2)PV. Find the change in internal energy, and the work and the heat on each path. (1 kPa × 1 L = 1 J.)",
+  "steps": {
+    "approach": {
+      "prompt": "Which of the three quantities ΔU, W and Q can you find without knowing the path?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ΔU only."
+        },
+        {
+          "id": "b",
+          "text": "Q only.",
+          "why": "Heat depends on the path. The two paths here take in different amounts, as the last steps show."
+        },
+        {
+          "id": "c",
+          "text": "W only, from the end pressures and volumes.",
+          "why": "The work is the area under the path, and the two paths have different areas although they share their ends."
+        },
+        {
+          "id": "d",
+          "text": "All three.",
+          "why": "Only the internal energy is a property of the state. Work and heat describe what crossed the boundary on the way."
+        }
+      ]
+    },
+    "dU": {
+      "prompt": "Find the change in internal energy from A to B.",
+      "hint": "ΔU = (3/2)(P_B V_B − P_A V_A).",
+      "commonMistakes": [
+        "used (3/2)(P_B − P_A)(V_B − V_A), which is not the change of a product",
+        "used PV without the factor 3/2"
+      ]
+    },
+    "W1": {
+      "prompt": "Find the work done by the gas on path 1.",
+      "hint": "Nothing on the vertical part. On the horizontal part the pressure is 300 kPa.",
+      "commonMistakes": [
+        "used the average pressure, 250 kPa, which belongs to the straight line from A to B"
+      ]
+    },
+    "Q1": {
+      "prompt": "Find the heat taken in on path 1.",
+      "hint": "Q = ΔU + W.",
+      "commonMistakes": [
+        "subtracted the work: with ΔU = Q − W the heat is ΔU + W"
+      ]
+    },
+    "W2": {
+      "prompt": "Find the work done by the gas on path 2.",
+      "hint": "Now the expansion happens at 200 kPa.",
+      "commonMistakes": [
+        "assumed the same work as on path 1 because the ends are the same"
+      ]
+    },
+    "Q2": {
+      "prompt": "Find the heat taken in on path 2.",
+      "hint": "Same ΔU, smaller W.",
+      "commonMistakes": [
+        "used the work of path 1"
+      ]
+    }
+  },
+  "finalAnswerProse": "ΔU is 5250 J on both paths. Path 1 does 3000 J of work and takes in 8250 J of heat; path 2 does 2000 J and takes in 7250 J.",
+  "walkthrough": "The internal energy depends on the state alone: at A it is 1.5 × 200 × 5.0 = 1500 J, at B it is 1.5 × 300 × 15 = 6750 J. So ΔU = 5250 J, whatever happens in between.\n\nThe work is the area under the path. Path 1 expands at 300 kPa: W = 300 × 10 = 3000 J. Path 2 expands at 200 kPa: W = 200 × 10 = 2000 J. The parts at constant volume add nothing.\n\nThe first law gives the heat, Q = ΔU + W: 8250 J on path 1 and 7250 J on path 2.\n\nThe works differ by 1000 J and so do the heats. That is the area of the rectangle between the two paths, 100 kPa by 10 L. Go out along path 1 and come back along path 2, and those 1000 J are the net work of one lap."
+}

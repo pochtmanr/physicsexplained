@@ -1,0 +1,55 @@
+{
+  "statement": "One mole of nitrogen (γ = 1.4) at 300 K expands smoothly from 10 L to 25 L in an insulated cylinder. Find its final temperature, the work it does, and that work as a fraction of the work it would have done at a constant 300 K. Use R = 8.314 J/(mol·K).",
+  "steps": {
+    "T_2": {
+      "prompt": "Find the final temperature T₂, in kelvin.",
+      "hint": "T₂ = 300 × (10/25)^0.4.",
+      "commonMistakes": [
+        "turned the ratio over, so that the gas warms as it expands",
+        "used the exponent 1.4"
+      ]
+    },
+    "approach": {
+      "prompt": "Where does the work come from in the insulated cylinder?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "From heat drawn in through the wall, as in the isothermal case.",
+          "why": "The wall is insulated, so Q = 0. No heat comes in to pay for the work."
+        },
+        {
+          "id": "b",
+          "text": "From nowhere: with Q = 0 the first law gives W = 0.",
+          "why": "The first law gives ΔU = −W. With no heat the work need not be zero; it is paid for by the internal energy."
+        },
+        {
+          "id": "c",
+          "text": "From the pressure of the gas, which is not a form of energy, so energy is not conserved.",
+          "why": "Pressure is how the gas passes energy to the piston. The energy itself comes from the motion of the molecules, and the total is conserved."
+        },
+        {
+          "id": "d",
+          "text": "From the internal energy: W = nC_V(T₁ − T₂), with C_V = R/(γ − 1)."
+        }
+      ]
+    },
+    "W_ad": {
+      "prompt": "Find the work W_ad done by the gas, in joules.",
+      "hint": "C_V = 8.314/0.4 = 20.8 J/(mol·K), and the gas cools by about 92 K.",
+      "commonMistakes": [
+        "used C_P in place of C_V",
+        "used C_V = 3R/2, which belongs to gases of single atoms"
+      ]
+    },
+    "ratio": {
+      "prompt": "Divide W_ad by the work done at a constant 300 K.",
+      "hint": "At constant temperature W = nRT ln(V₂/V₁) = 2285 J.",
+      "commonMistakes": [
+        "turned the fraction over",
+        "used W = PΔV for the isothermal work"
+      ]
+    }
+  },
+  "finalAnswerProse": "The gas cools to 208 K and does 1913 J of work, 84% of the 2285 J it would do at constant temperature.",
+  "walkthrough": "With the heat shut out, TV^(γ − 1) stays constant: T₂ = 300 × 0.4^0.4 = 300 × 0.693 = 208 K.\n\nThe work is the internal energy lost. For nitrogen C_V = R/(γ − 1) = 20.8 J/(mol·K), so W = 20.785 × (300 − 207.9) = 1913 J.\n\nAt a constant 300 K the same expansion gives nRT ln 2.5 = 2285 J, so the insulated gas does 1913/2285 = 0.837 of that. The isothermal gas does more because the bath keeps feeding it heat and holds the pressure up. The insulated gas cools, and its pressure falls faster."
+}

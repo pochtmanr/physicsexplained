@@ -548,6 +548,9 @@ export const PHYSICISTS: readonly Physicist[] = [
     died: "1894",
     nationality: "German",
     relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "internal-energy-and-the-first-law" },
+      { branchSlug: "classical-mechanics", topicSlug: "energy-and-work" },
+      { branchSlug: "thermodynamics", topicSlug: "free-energies-and-maxwells-demon" },
       { branchSlug: "classical-mechanics", topicSlug: "standing-waves-and-modes" },
     ],
   },
@@ -1648,6 +1651,7 @@ export const PHYSICISTS: readonly Physicist[] = [
     died: "1864",
     nationality: "French",
     relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "work-and-pv-diagrams" },
       { branchSlug: "thermodynamics", topicSlug: "phase-changes-and-latent-heat" },
       { branchSlug: "thermodynamics", topicSlug: "the-clausius-clapeyron-relation" },
       { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },

@@ -1,0 +1,14 @@
+{
+  "name": "Work Against a Constant Outside Pressure",
+  "whatItSolves": "Gives the work a gas does when it pushes a piston against an outside pressure that stays constant: that pressure times the change in volume. It holds even when the change is so sudden that the gas itself has no single pressure.",
+  "whenToUse": "A load dropped to a new value and left there; a gas released against the atmosphere; a sudden compression under a fixed weight. For an ideal gas that ends in balance with the load, the outside pressure equals the final pressure nRT/V₂.",
+  "whenNotTo": "When the outside pressure changes during the motion. For an expansion into a vacuum it gives zero, which is correct.",
+  "commonMistakes": "Using the starting pressure of the gas in place of the outside pressure. Integrating the pressure of the gas, which is not defined during a sudden change. Losing the sign: a compression gives negative work by the gas.",
+  "validity": "Holds for any speed of the change, as long as the piston is at rest at the start and at the end and friction is negligible.",
+  "symbols": {
+    "W": "Work done by the gas on its surroundings. Negative for a compression.",
+    "Pext": "Constant pressure of the surroundings on the piston.",
+    "V1": "Volume before.",
+    "V2": "Volume after."
+  }
+}

@@ -5,18 +5,22 @@ import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import { PvDiagramScene } from "@/components/physics/work-and-pv-diagrams/pv-diagram-scene";
+import { TwoPathsPvScene } from "@/components/physics/work-and-pv-diagrams/two-paths-pv-scene";
 import { CycleWorkScene } from "@/components/physics/work-and-pv-diagrams/cycle-work-scene";
 import { ReversibleVsIrreversibleScene } from "@/components/physics/work-and-pv-diagrams/reversible-vs-irreversible-scene";
 
 <TopicPageLayout aside={[
-  { type: "physicist", label: "Benoît Clapeyron", href: "/physicists/benoit-clapeyron" },
+  { type: "physicist", label: "James Watt", href: "/physicists/james-watt" },
   { type: "physicist", label: "Sadi Carnot", href: "/physicists/sadi-carnot" },
+  { type: "physicist", label: "Benoît Clapeyron", href: "/physicists/benoit-clapeyron" },
   { type: "term", label: "PV diagram", href: "/dictionary/pv-diagram" },
   { type: "term", label: "Thermodynamic work", href: "/dictionary/work-thermodynamic" },
-  { type: "term", label: "Reversible process", href: "/dictionary/reversible-process" },
+  { type: "term", label: "State function", href: "/dictionary/state-function" },
+  { type: "term", label: "Isobaric process", href: "/dictionary/isobaric-process" },
+  { type: "term", label: "Isochoric process", href: "/dictionary/isochoric-process" },
   { type: "term", label: "Quasi-static process", href: "/dictionary/quasi-static-process" },
-  { type: "term", label: "Isothermal process", href: "/dictionary/isothermal-process" },
-  { type: "term", label: "Adiabatic process", href: "/dictionary/adiabatic-process" },
+  { type: "term", label: "Reversible process", href: "/dictionary/reversible-process" },
+  { type: "term", label: "Irreversible process", href: "/dictionary/irreversible-process" },
 ]}>
 
 <TopicHeader
@@ -25,87 +29,141 @@ import { ReversibleVsIrreversibleScene } from "@/components/physics/work-and-pv-
   subtitle="When Clapeyron drew Carnot's prose, engineers could read thermodynamics."
 />
 
-<Section index={1} title="Carnot in prose, Clapeyron in pictures">
+<Section index={1} title="A pencil on a steam engine">
 
-In 1824 a young French engineer named <PhysicistLink slug="sadi-carnot" /> published *Réflexions sur la puissance motrice du feu* — Reflections on the Motive Power of Fire — the founding work of thermodynamics. It was almost entirely prose. Carnot reasoned about heat and engines in words and analogies, with scarcely a formula, and the book sank without trace.
+On 14 March 1796 John Southern, draughtsman to <PhysicistLink slug="james-watt" /> at the firm of Boulton & Watt in Birmingham, wrote in a letter that he had "contrived an instrument that shall tell accurately what power any engine exerts". As far as is known, it was a small cylinder connected to the big one, with a piston held by a spring, so that the steam pressure moved a pencil up and down. That August Southern described the decisive part: the board that carried the paper should not slide past at a steady pace, but go back and forth in step with the piston. The pencil then drew pressure against the position of the piston, which is to say against volume, and with every double stroke it came back to where it had started and closed a loop.
 
-Ten years later <PhysicistLink slug="benoit-clapeyron" /> picked it up and did one decisive thing: he drew it. He put pressure on the vertical axis and volume on the horizontal, and suddenly every state of a gas was a *point* on a plane, every process a *curve*, and every engine cycle a *closed loop*. The abstract became visible. Engineers who would never follow Carnot's verbal reasoning could now read a heat engine off a chart. That chart is the <Term slug="pv-diagram" />, and it is still how physicists think about gases two centuries later.
+The firm did not advertise it. Watt kept the indicator "a profound secret for many years", the engineer John Farey told a parliamentary committee, in evidence printed in 1829, and a description reached a public journal only in 1822.
 
-<SceneCard caption="FIG.07a — the pressure–volume plane. A gas starts at the amber point. Pick a process and drag the end point to set the final volume: the path draws itself, and the shaded region beneath it is the work W = ∫P dV. Expand and the area is positive (the gas does work, shaded cyan); compress and it flips negative (work is done on the gas, shaded red). The isochore is the exception — a vertical line encloses no area, so a constant-volume process does no work at all.">
+The same picture entered physics by another door. In June 1824 <PhysicistLink slug="sadi-carnot" /> published *Réflexions sur la puissance motrice du feu*, 600 copies printed at his own expense. It asked how much work heat can do, and argued almost entirely in words. The book was presented to the Academy of Sciences and well reviewed, then all but forgotten. Carnot died in 1832. Two years later the engineer <PhysicistLink slug="benoit-clapeyron" /> went through the argument again in the journal of the École polytechnique. This time it had figures: volume along one axis, pressure along the other, and Carnot's engine as a closed figure with four curved sides. Thomson and Clausius both met Carnot's ideas through that paper.
+
+This page is about how to read the drawing.
+
+</Section>
+
+<Section index={2} title="Work is an area">
+
+Take a gas in a cylinder with a piston of area $A$. The gas pushes with the force $PA$. If the piston moves out by a small distance $dx$, the gas does the work $PA\,dx$, and $A\,dx$ is the volume the gas has gained. So the small piece of <Term slug="work-thermodynamic" /> is $P\,dV$. The pressure usually changes on the way, so the pieces must be added one by one:
+
+<EquationBlock id="EQ.01">
+$$W = \int_{V_1}^{V_2} P\,dV$$
+</EquationBlock>
+
+On a <Term slug="pv-diagram" />, with volume along the horizontal axis and pressure up the vertical one, each piece is a thin strip of height $P$ and width $dV$. All the strips together fill the region between the path and the volume axis. Clapeyron states exactly this in 1834: the work of the expanding gas is the integral of the pressure times the change of volume, and is represented by the surface under the curve.
+
+Here $W$ is work done *by* the gas, as in [the first law](/thermodynamics/internal-energy-and-the-first-law), $\Delta U = Q - W$. An expansion counts as positive. In a compression $dV$ is negative and so is the work: the surroundings are pushing the gas. The units are friendly, because one kilopascal times one litre is exactly one joule.
+
+A point on the diagram is a state of the gas. For a fixed amount of an ideal gas, volume and pressure also fix the temperature, through the <Term slug="ideal-gas-law" />:
+
+<EquationBlock id="EQ.02">
+$$PV = nRT$$
+</EquationBlock>
+
+Its own story comes [later in the branch](/thermodynamics/the-ideal-gas-law); here it is enough that temperature rises as you move away from both axes. One mole at 300 K in 10 litres sits at 249 kPa. That state is the starting point of every figure below.
+
+</Section>
+
+<Section index={3} title="Four ways across the diagram">
+
+Hold one thing fixed, or keep heat out, and the path has a name. In an <Term slug="isobaric-process" /> the pressure is constant: the path is horizontal, the area is a rectangle, and $W = P\,\Delta V$. In an <Term slug="isochoric-process" /> the volume is constant: the path is vertical, there is no area, and no work is done however much heat goes in. In an <Term slug="isothermal-process" /> the temperature is constant, so $PV$ is constant and the path is a hyperbola. In an <Term slug="adiabatic-process" /> no heat crosses the walls. The gas pays for its work out of its own internal energy and cools, so its pressure drops faster than along the hyperbola and the curve is steeper. Clapeyron drew that last curve in 1834 without an equation for it: the pressure falls, he wrote, "following an unknown law".
+
+Run all four from the same start to see how unequal the areas are. From 10 to 25 litres, our mole of gas does 3742 J of work at constant pressure, 2286 J at constant temperature and 1710 J without heat.
+
+<SceneCard caption="FIG.07a — four paths from one state, and the work under each. One mole of a monatomic ideal gas starts at 10 L and 300 K. Choose what is held constant and move the end point: the shaded area is the work, hatched when it is negative.">
   <PvDiagramScene />
 </SceneCard>
 
-</Section>
-
-<Section index={2} title="Work is the area under the curve">
-
-When a gas pushes a piston outward by a small volume $dV$, it does work against the pressure holding the piston in: a force $P\,A$ over a distance $dx$, and since $A\,dx = dV$, the work is $P\,dV$. Add up the increments along the whole expansion and you get the <Term slug="work-thermodynamic" />:
-
-<EquationBlock id="EQ.01">$$W = \int_{V_1}^{V_2} P\,dV$$</EquationBlock>
-
-In words: the work done *by* a gas is the integral of its pressure over the change in its volume — geometrically, the area between the process curve and the volume axis. For the special case of constant pressure this collapses to the rectangle $W = P\,\Delta V$. The sign follows the physics convention from [the first law](/thermodynamics/internal-energy-and-the-first-law): expansion ($\Delta V > 0$) is positive work out, compression is negative.
-
-This is why the PV diagram is not just a bookkeeping device but a calculating one. You do not need calculus to read off the work — you measure an area.
+The figure also gives the heat. For a monatomic gas the internal energy is $U = \tfrac32 PV$, so the end points give $\Delta U$, and then $Q = \Delta U + W$. At constant pressure the gas took in 9354 J to do its 3742 J of work; the rest warmed it from 300 K to 750 K. At constant temperature $\Delta U$ is zero, and heat and work are equal. The formulas for the two curved paths, and why a fast stroke follows one and a slow stroke the other, are the subject of [the next page](/thermodynamics/isothermal-and-adiabatic-processes).
 
 </Section>
 
-<Section index={3} title="The four canonical processes">
+<Section index={4} title="Same journey, different bill">
 
-Four idealised paths recur so often that they have names, and each is a distinctive shape on the plane.
+The three expansions above ended in three different states. Now fix both ends. Let A be the usual start, 300 K in 10 litres, and let B be 450 K in 25 litres. There is no single work of going from A to B. You could heat the gas while it expands at 249 kPa and then cool it at constant volume. Or you could cool it first, down to 150 kPa, and let it expand at that lower pressure. The second path runs lower on the diagram and has less area under it.
 
-An **isobaric** process holds pressure constant: a horizontal line, work $P\,\Delta V$. An **isochoric** process holds volume constant: a vertical line, zero work — the gas cannot push what does not move. An **isothermal** process holds temperature constant, so by the ideal gas law $PV = nRT$ is fixed and the path is a hyperbola $P = nRT/V$. An **adiabatic** process exchanges no heat at all; its curve $PV^{\gamma} = \text{const}$ is a *steeper* hyperbola than the isotherm, because an expanding gas with no heat coming in must cool, losing pressure faster.
+<SceneCard caption="FIG.07b — from A to B along two paths. The path through D is fixed; the path through C turns wherever you put the corner. Compare the two works, the two heats and the one change of internal energy.">
+  <TwoPathsPvScene />
+</SceneCard>
 
-<Callout variant="math">
-The two hyperbolae are easy to tell apart. The isotherm obeys $PV = \text{const}$ (exponent 1); the adiabat obeys $PV^{\gamma} = \text{const}$ with $\gamma > 1$ (5/3 for a monatomic gas, 7/5 for a diatomic one). Same starting point, but the adiabat always falls away more sharply — heat starvation makes the pressure drop faster than temperature-pinned expansion would. The full story of $\gamma$ and these two processes is [isothermal and adiabatic processes](/thermodynamics/isothermal-and-adiabatic-processes).
+The high path gives 3742 J of work and the low one 2245 J. The internal energy, though, is a <Term slug="state-function" />. It depends on the temperatures at A and B and on nothing between them: $\Delta U = \tfrac32 nR\,(T_B - T_A) = 1871$ J on both. The first law can then be written once for each path, and the common $\Delta U$ removed:
+
+<EquationBlock id="EQ.03">
+$$\Delta U = Q_1 - W_1 = Q_2 - W_2 \quad\Longrightarrow\quad Q_1 - Q_2 = W_1 - W_2$$
+</EquationBlock>
+
+The path that does more work also takes in more heat, by the same 1497 J: here 5612 J against 4116 J. That number is the area between the two paths.
+
+So work and <Term slug="heat" /> are not properties of a gas. They belong to what happened to it. The notation keeps the two kinds of quantity apart: $dU$ is a small change of something the gas has, while $\delta Q$ and $\delta W$ are small amounts of something that crossed its boundary.
+
+<Callout variant="intuition">
+Think of a walk from a valley to a hilltop. The gain in height is fixed by the two places. The distance walked is not, and no surveyor could find it by examining the summit. Internal energy is like the height; heat and work are like the distance.
 </Callout>
 
 </Section>
 
-<Section index={4} title="Reversibility — the physicist's fiction">
+<Section index={5} title="Once around the loop">
 
-Every curve drawn so far assumes something subtle: that the gas has a single, well-defined pressure at each instant. Squeeze a gas suddenly and it does not — it bunches up near the piston, swirls, and has no one pressure to plot. A path on the PV plane only exists if the process is **quasi-static**: carried out so slowly that the gas is in equilibrium at every step.
+Go from A to B along one path and return along another. The gas is back in its first state, with its first temperature and its first internal energy. But the work done on the way out need not equal the work taken back on the way home. If the expansion runs along the higher path, there is a surplus, and it is the area inside the loop:
 
-A <Term slug="quasi-static-process" /> that is also frictionless can be run backwards through the very same states — that is a <Term slug="reversible-process" />. No real process is reversible; it is a limiting ideal, like a frictionless plane. But it is an indispensable one, because the maximum work a process can deliver, and the entire Second Law, are stated in terms of reversible paths.
+<EquationBlock id="EQ.04">
+$$\oint dU = 0 \quad\Longrightarrow\quad W_{\text{net}} = Q_{\text{net}} = \oint P\,dV$$
+</EquationBlock>
 
-<SceneCard caption="FIG.07c — two routes from the same start to the same finish. On the left the gas expands quasi-statically, staying in step with a slowly lowered pressure; it traces the full isotherm and does the maximum work W_rev = nRT·ln(V₂/V₁). On the right the restraint is pulled away and the gas expands suddenly against the low final pressure, doing only W_irr = P₂·ΔV. Same ΔV, same endpoints — but the slow path extracts more work, and only it can be reversed step for step. Press release to compare.">
-  <ReversibleVsIrreversibleScene />
-</SceneCard>
+The circle on the integral sign means once around. Since $U$ returns to its first value, the net work of a cycle equals the net heat. This is what an engine is: a body of gas that keeps coming back to the same state, and each time turns part of the heat passing through it into work.
 
-The work gap between the slow and sudden expansions is not a rounding error. It is energy that became disordered and can never be fully recovered — the first hint of why [the second law](/thermodynamics/the-second-law) forbids perfect engines.
-
-</Section>
-
-<Section index={5} title="Work and heat depend on the path; energy does not">
-
-Here is the deepest lesson the diagram teaches. Take a gas from state A to state B by two different routes — say, expand first then drop the pressure, versus drop the pressure first then expand. The two paths enclose different areas, so they do *different amounts of work*. By the first law $\Delta U = Q - W$, and since the internal energy $U$ is a state function that depends only on the endpoints, $\Delta U$ is the same for both routes. Therefore the heat $Q$ must also differ between them, by exactly as much as the work does.
-
-<EquationBlock id="EQ.02">$$\Delta U = U_B - U_A \quad\text{(same for every path)}, \qquad W, Q \quad\text{(path-dependent)}$$</EquationBlock>
-
-In words: where you end up fixes the change in internal energy, but *how you travel* fixes how much of that change was paid in work and how much in heat. This is why you cannot speak of the "work in" or "heat in" a gas — only of work and heat that crossed its boundary along a particular path.
-
-</Section>
-
-<Section index={6} title="Cycles and net work">
-
-Close the path into a loop — return the gas to exactly the state it started in — and something clean happens. Over one full cycle the internal energy comes back to its initial value, so $\Delta U = 0$, and the first law reduces to
-
-<EquationBlock id="EQ.03">$$\oint dU = 0 \quad\Longrightarrow\quad Q_{\text{net}} = W_{\text{net}} = \text{area enclosed by the loop}$$</EquationBlock>
-
-In words: over a cycle, the net heat absorbed equals the net work done, and both equal the area inside the loop on the PV diagram. The direction matters. A **clockwise** loop encloses positive work — it takes in heat and delivers net work, a heat engine. Run the same loop **counter-clockwise** and the work flips sign: now net work goes *in* and heat is pumped from cold to hot — a refrigerator.
-
-<SceneCard caption="FIG.07b — a four-corner cycle (two isobaric legs, two isochoric legs). Press run and the marker walks the loop; over one lap the gas returns to its exact starting state, so ΔU = 0 and the net work is just the enclosed area, ∮P dV, printed at the centre. Clockwise the area counts positive — a heat engine delivering work. Hit reverse and the identical loop runs counter-clockwise: the area turns negative and the device becomes a refrigerator, consuming work to move heat.">
+<SceneCard caption="FIG.07c — a cycle of four legs, and the area inside it. The point walks once round the loop. Arrows show where heat enters and where it leaves; the enclosed area is the net work of the lap. Reverse the direction and every sign changes.">
   <CycleWorkScene />
 </SceneCard>
 
-Every real engine — steam, petrol, diesel, the Stirling cycle, the refrigerator in your kitchen — is some loop on a PV diagram, and its useful output is an area. Clapeyron's picture turned the design of engines into the geometry of curves.
+Follow the four legs. The gas takes in heat while it expands at high pressure, and again while it is heated at small volume, 11 599 J in all. It gives out 9354 J on the other two legs. The difference, 2245 J, is the rectangle: 150 kPa high and 15 litres wide. The cooling cannot be left out: at the same volume only a cooler gas has the lower pressure that makes the way back cheaper than the way out. How little heat an engine can get away with giving out is the question of [Carnot's book](/thermodynamics/heat-engines-and-carnot).
+
+Run the loop the other way, with the compression at the higher pressure, and the area counts as negative. Work must be put in, and more heat comes out than went in. That is the principle of a <Term slug="refrigerator" />, although a real one runs a different loop from this rectangle. Clapeyron described the reversed cycle too: every quantity of work produced in the first direction is absorbed in the second, with the same value, because the elements of the integrals are the same.
 
 </Section>
 
-<Section index={7} title="What's next">
+<Section index={6} title="How slowly is slowly enough?">
 
-We can now read work straight off a chart, distinguish the four canonical processes by their shapes, and see why a cycle's output is the area it encloses. Two of those processes deserve a closer look, because they sit at opposite extremes of how a gas trades heat for work: the isothermal path, pinned to a temperature by a slow exchange with its surroundings, and the adiabatic path, sealed off from heat entirely.
+A path on the diagram claims that the gas had one pressure at every moment. Let a piston go suddenly and that is false: the gas next to it thins out first, and the news travels through the rest at about the speed of sound. A change slow enough for the gas to stay in balance throughout is a <Term slug="quasi-static-process" />. "Slow" is relative. Sound crosses a 10 cm cylinder of air in about 0.3 ms, while one stroke of a car engine at 3000 revolutions per minute takes 10 ms. For the pressure, even that is leisurely. Exchanging heat takes far longer.
 
-That is the subject of [isothermal and adiabatic processes](/thermodynamics/isothermal-and-adiabatic-processes) — why a bicycle pump scalds when you work it fast and barely warms when you work it slow, and where the steep adiabatic curve comes from. From there, the loops on this plane become real engines, and the question that consumed Carnot returns: of all the cycles you could draw, which one does the most work?
+What does haste cost? Keep our mole of gas in surroundings at 300 K and let it expand from 10 to 25 litres. If the load on the piston is reduced little by little, the gas follows the hyperbola and does 2286 J. If the load is dropped at once to its final 99.8 kPa, the piston shoots out against that constant pressure, and the work is only a rectangle:
+
+<EquationBlock id="EQ.05">
+$$W = P_{\text{ext}}\,(V_2 - V_1) = 99.8\ \text{kPa} \times 15\ \text{L} = 1497\ \text{J}$$
+</EquationBlock>
+
+Between the extremes, take the load off in $N$ steps of equal ratio. Each step multiplies the volume by $r = (V_2/V_1)^{1/N}$. A step that starts at volume $V$ ends at $rV$, where the pressure is $nRT/rV$, so it gives $\dfrac{nRT}{rV}\,(rV - V) = nRT\,(1 - 1/r)$, the same for every step:
+
+<EquationBlock id="EQ.06">
+$$W_N = N\,nRT\left[1 - \left(\frac{V_1}{V_2}\right)^{1/N}\right] \;\xrightarrow{N\to\infty}\; nRT\ln\frac{V_2}{V_1}$$
+</EquationBlock>
+
+Two steps give 1834 J, five give 2088 J, twenty give 2234 J. The staircase climbs towards the curve and never crosses it.
+
+<SceneCard caption="FIG.07d — one expansion, done gradually and in steps. Both cylinders start and end in the same states. The curve is the gradual change, the staircase the outside pressure in the stepped one. The area between them is the work lost. Then try the way back.">
+  <ReversibleVsIrreversibleScene />
+</SceneCard>
+
+The missing 789 J has not vanished. Both cylinders end in the same state, so $\Delta U$ is zero for both and each took in as much heat as it did work. The hasty one drew 789 J less heat from the surroundings. The energy account balances; what was lost is a chance to turn that heat into work. Putting a measure on that loss needs [entropy](/thermodynamics/entropy-and-the-clausius-inequality).
+
+</Section>
+
+<Section index={7} title="The road back">
+
+Now return the gas to 10 litres. Done gradually, the compression follows the same hyperbola backwards and costs 2286 J, exactly what the expansion gave. The gas is as it was, and so is everything around it. A change that can be undone like this, leaving no trace anywhere, is a <Term slug="reversible-process" />.
+
+Done in one step, the compression needs the full 249 kPa on the piston from the beginning, and costs 3742 J. The round trip out and back in single steps yields 1497 J and costs 3742 J. The gas is again as it was, but the surroundings have paid 2245 J of work and received 2245 J of heat. That trace marks an <Term slug="irreversible-process" />. On the diagram it is the same rectangle as in FIG.07c, run the wrong way.
+
+Slowness alone does not make a change reversible. A piston that rubs against its cylinder can be moved as slowly as you like, and the friction still warms the walls in both directions. Reversible means quasi-static *and* free of friction, with heat crossing only between bodies at practically the same temperature. No real process meets this in full. It is a limit, like the frictionless plane, and it matters because it sets the best that any real process can approach.
+
+<Callout variant="note">
+Real engines are not closed loops of one body of gas. A petrol engine burns its charge, blows it out and draws in a fresh one, so the loop on its indicator diagram is the pressure against the piston, not the life of a fixed sample. The area still gives the work on the piston. Divided by the swept volume it is the mean effective pressure, the number by which engineers still compare engines of different sizes. Textbook cycles replace the burning with heat from outside and the exhaust with cooling.
+</Callout>
+
+</Section>
+
+<Section index={8} title="What's next">
+
+Everything on this page can be read off a drawing: work as the area under a path, net work as the area inside a loop, the cost of haste as the gap between a staircase and a curve. Two of the paths were used without being derived. One keeps the temperature fixed, the other lets no heat through, and which of them a real gas follows depends on how fast you push. They explain why a bicycle pump gets hot, how a diesel engine lights its fuel without a spark, and at what height a cloud begins. Next: [isothermal and adiabatic processes](/thermodynamics/isothermal-and-adiabatic-processes).
 
 </Section>
 

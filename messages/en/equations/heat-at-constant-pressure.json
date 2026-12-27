@@ -1,0 +1,15 @@
+{
+  "name": "Heat at Constant Pressure",
+  "whatItSolves": "Gives the heat a system takes in at constant pressure as its change in enthalpy: the rise in internal energy plus the work of pushing the surroundings back as the system expands.",
+  "whenToUse": "Heating, melting, boiling and chemical reactions in a vessel open to the atmosphere. Splitting a latent heat into the part that separates the molecules and the part that makes room for the vapour.",
+  "whenNotTo": "At constant volume, where the heat equals the change in internal energy. When the pressure changes, or when stirring, electric or other work is done besides expansion.",
+  "commonMistakes": "Calling enthalpy the heat contained in a body. Leaving out P·ΔV for a gas, where it matters, or worrying about it for a liquid or solid, where it is usually tiny. Mixing kilopascals and litres with joules without checking the units.",
+  "validity": "Holds for a closed system at constant pressure when expansion is the only work. The pressure is that of the surroundings, equal to the system's own at the start and at the end.",
+  "symbols": {
+    "Q_P": "Heat taken in at constant pressure.",
+    "DH": "Change in enthalpy.",
+    "DU": "Change in internal energy.",
+    "P": "Constant pressure.",
+    "DV": "Change in volume."
+  }
+}

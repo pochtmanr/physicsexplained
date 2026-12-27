@@ -4,6 +4,7 @@ import { SceneCard } from "@/components/layout/scene-card";
 import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { TwoRoutesSameEnergyScene } from "@/components/physics/internal-energy-and-the-first-law/two-routes-same-energy-scene";
 import { FirstLawAccountingScene } from "@/components/physics/internal-energy-and-the-first-law/first-law-accounting-scene";
 import { ThreeDiscoveriesTimelineScene } from "@/components/physics/internal-energy-and-the-first-law/three-discoveries-timeline-scene";
 
@@ -11,10 +12,13 @@ import { ThreeDiscoveriesTimelineScene } from "@/components/physics/internal-ene
   { type: "physicist", label: "Julius von Mayer", href: "/physicists/julius-von-mayer" },
   { type: "physicist", label: "James Joule", href: "/physicists/james-prescott-joule" },
   { type: "physicist", label: "Hermann von Helmholtz", href: "/physicists/hermann-von-helmholtz" },
+  { type: "physicist", label: "Rudolf Clausius", href: "/physicists/rudolf-clausius" },
   { type: "term", label: "Internal energy", href: "/dictionary/internal-energy" },
   { type: "term", label: "First law of thermodynamics", href: "/dictionary/first-law-of-thermodynamics" },
   { type: "term", label: "State function", href: "/dictionary/state-function" },
+  { type: "term", label: "Thermodynamic system", href: "/dictionary/thermodynamic-system" },
   { type: "term", label: "Thermodynamic work", href: "/dictionary/work-thermodynamic" },
+  { type: "term", label: "Enthalpy", href: "/dictionary/enthalpy" },
 ]}>
 
 <TopicHeader
@@ -23,75 +27,125 @@ import { ThreeDiscoveriesTimelineScene } from "@/components/physics/internal-ene
   subtitle="Energy is conserved; heat and work are two ways to spend it."
 />
 
-<Section index={1} title="A doctor reads it in the blood">
+<Section index={1} title="A ship's doctor in Batavia">
 
-In 1840 a young German ship's doctor, <PhysicistLink slug="julius-von-mayer" />, was bleeding feverish sailors off the coast of Java when he noticed something that should not have mattered. Their venous blood — the dark blood returning to the lungs — was far brighter red than he was used to seeing in cold Heilbronn. In the tropical heat the body needed to burn less fuel to stay warm, so it drew less oxygen from the blood, and what came back was less depleted.
+In June 1840 the sailing ship *Java* reached Batavia, now Jakarta, after more than three months at sea from the Netherlands. Its doctor was <PhysicistLink slug="julius-von-mayer">Julius Robert Mayer</PhysicistLink>, twenty-five years old, from Heilbronn in southern Germany. Soon after landing some of the crew fell ill in the lungs, and Mayer did what doctors then did: he opened a vein. The blood that came out should have been dark, but it was as bright a red as blood from an artery. Local doctors told him that in this climate it was usual.
 
-From this clinical accident Mayer reasoned his way, alone and without a laboratory, to one of the deepest principles in physics: that heat and mechanical work are two forms of one conserved thing, and that the body's chemical fuel, its heat, and its motion must all balance in a single ledger. He published in 1842 — a year before Joule's famous paddle-wheel experiment — and was ignored for a decade. The principle he glimpsed is the **first law of thermodynamics**.
+Mayer had an explanation. The body keeps warm by slowly burning food with the oxygen in the blood. In the tropics it loses less heat, so it burns less, and the blood comes back to the heart with more of its oxygen, and its brightness, left over. Then he took a further step. A body also does work, and work can make heat, by friction. If the food is the only source, it has to pay for both: heat and work must be drawn on one account, at a fixed rate of exchange.
+
+He came home in 1841 with that idea and almost no training in physics. It is now the <Term slug="first-law-of-thermodynamics">first law of thermodynamics</Term>. This page builds the law from experiments, puts it to use, and then returns to the question of who found it.
 
 </Section>
 
-<Section index={2} title="Internal energy, the only thing that's stored">
+<Section index={2} title="What a body holds">
 
-A gas, a block of iron, a cup of coffee — each holds a definite amount of energy in the motion and arrangement of its molecules: their kinetic energy as they fly and vibrate, the potential energy of the forces between them. The sum of all of it is the <Term slug="internal-energy" /> $U$.
+First, draw a boundary. Whatever is inside is the <Term slug="thermodynamic-system">system</Term>; the rest is its surroundings. If nothing at all crosses the boundary, neither matter nor energy, the system is *isolated*, as the contents of a perfect vacuum flask would be. If energy can cross but matter cannot, it is *closed*, like gas behind a tight piston. If matter crosses too, it is *open*, like a boiling pan without a lid or a living body. Until the section on enthalpy every system on this page is closed.
 
-The crucial property of $U$ is that it is a <Term slug="state-function" />: it depends only on the *current* state of the system — its temperature, pressure, volume — and not at all on how the system got there. Two identical cups of coffee at the same temperature have the same internal energy whether one was heated on a stove and the other in a microwave. The history is forgotten; only the state remains.
+The <Term slug="internal-energy">internal energy</Term> $U$ of a system is the energy of its molecules: their flight, rotation and vibration, and the energy of the forces between them. The motion of the system as a whole does not count, nor does its height above the ground. The amounts are large. The molecules in one mole of nitrogen, 28 grams, carry 6.2 kJ of moving and tumbling at 300 K. To have as much kinetic energy as a single lump, those 28 grams would have to fly at 670 m/s.
+
+Nobody measures $U$ by adding up molecules. What experiments give is how much it changes, and that rests on a fact about work. Wrap a system in good insulation and change its state by work alone. <PhysicistLink slug="james-prescott-joule">Joule</PhysicistLink> did it to water with [a paddle wheel, with friction and with electric currents](/thermodynamics/heat-and-the-caloric-theory), and within his errors the same work always produced the same warming. So the work needed to take an insulated system from state $A$ to state $B$ depends on $A$ and $B$ and not on the method. That makes it possible to give each state a number $U$, such that $U_B - U_A$ is the work done on the system along any insulated route.
+
+A quantity that depends only on the present state is a <Term slug="state-function">state function</Term>. Temperature, pressure and volume are others. A cup of coffee at 60 °C has the same internal energy whether it was warmed on a stove or in a microwave oven, and nothing measured on it afterwards will tell you which.
+
+</Section>
+
+<Section index={3} title="Where heat comes in">
+
+Now take the insulation away and go from $A$ to $B$ again. The change $U_B - U_A$ is already known, because the states are the same. But the work is different: stand the box on a hot plate and you may need no work at all. The energy that work does not account for came through the wall, driven by a difference in temperature, and this is the exact meaning of <Term slug="heat">heat</Term>. Write $Q$ for the heat that enters and $W$ for the <Term slug="work-thermodynamic">work</Term> the system does on its surroundings. Heat adds to the store and work done by the system takes from it:
+
+<EquationBlock id="EQ.01">$$\Delta U = Q - W$$</EquationBlock>
+
+For a small step the law is written with small amounts, and the notation keeps the difference in view. $dU$ is a change in something the system has. $\delta Q$ and $\delta W$ are amounts that passed the boundary, and there is no "$Q$ of the gas" for them to be changes of:
+
+<EquationBlock id="EQ.02">$$dU = \delta Q - \delta W$$</EquationBlock>
+
+The figure takes one mole of gas in a rigid box from 300 K to a chosen temperature. The walls cannot move, so the only work is stirring. Share the job between a hot plate and a stirrer in any proportion.
+
+<SceneCard caption="FIG.06a — three routes between the same two states. The arrows show the energy that enters as heat and as stirring work, on a scale of internal energy. The level lines and the final temperature do not depend on the shares. One mole of a diatomic ideal gas at constant volume." className="w-full">
+  <TwoRoutesSameEnergyScene />
+</SceneCard>
+
+Warming the gas by 100 K raises $U$ by 2079 J, and the slider that shares out the energy cannot change that. It can even be set past 100 %. The stirrer then delivers more than the change needs, and the surplus has to leave as heat, so that $Q$ turns negative. Heat and work can each take any value. Only their difference is fixed by the two states.
 
 <Callout variant="intuition">
-Internal energy is like the balance in a bank account. The balance is a state: it does not record whether the money arrived as a paycheck or a gift, only how much is there now. Heat and work are like deposits and withdrawals — they are *transactions*, not balances. You can ask how much was deposited, but never how much "deposit" is sitting in the account.
+Think of a bank account that takes cash and transfers. The balance does not record how the money came in, and nobody asks how much of it "is" cash. Heat and work are like the two kinds of payment, and internal energy is the balance.
 </Callout>
 
 </Section>
 
-<Section index={3} title="The first law stated">
+<Section index={4} title="Signs, and keeping the account">
 
-There are exactly two ways to change a system's internal energy: add heat to it, or do work on it (equivalently, let it do work). The first law is the bookkeeping that ties them together:
+The law contains two choices of sign. On this site $Q$ is positive when heat flows into the system, and $W$ is positive when the system does work on its surroundings. That suits engines, which take in heat and give out work. Chemists usually count work done *on* the system as positive and write $\Delta U = Q + W$. The physics is the same, and the only mistake is to change conventions halfway through a calculation.
 
-<EquationBlock id="EQ.01">$$\Delta U = Q - W$$</EquationBlock>
-
-In words: the change in internal energy equals the heat added to the system minus the work done *by* the system on its surroundings. Pour in heat and $U$ rises; let the gas push a piston and do work, and $U$ falls by the amount it spent. Energy is never created or destroyed — only moved across the boundary as heat or as work, and banked as internal energy.
-
-<SceneCard caption="FIG.06a — the first law as a live ledger. The box is the system; heat Q flows in from below (amber), work W is done out to the right (cyan), and the bar tracks the internal energy U. Drag the sliders and U changes by exactly ΔU = Q − W, shown in the running equation. Switch modes: an engine takes heat in and pushes work out (U barely moves); pure heating banks every joule into U; friction does work on the box with no heat, and U climbs anyway.">
+<SceneCard caption="FIG.06b — heat and work as an account. The first bar is the heat, the second is the work with its sign reversed, and the third is what they leave: the change in internal energy. In a full cycle the third bar must be zero, so heat and work are locked together." className="w-full">
   <FirstLawAccountingScene />
 </SceneCard>
 
-</Section>
+Try the four processes. In heating at constant volume all 800 J stays in the gas. In the expansion 1000 J comes in, 600 J leaves as work, and $U$ rises by 400 J. In stirring no heat flows at all; the surroundings do 600 J of work on the gas, so $W = -600\ \text{J}$ and
 
-<Section index={4} title="Sign conventions — pick one and keep it">
+$$\Delta U = 0 - (-600\ \text{J}) = +600\ \text{J}$$
 
-The equation hides a choice. We have written $\Delta U = Q - W$ with $Q$ positive when heat flows *in* and $W$ positive when the system does work *out* — the **physics convention**, and the one used throughout this branch. Chemists often write $\Delta U = Q + W$ instead, defining $W$ as the work done *on* the system, which flips its sign.
-
-Both are correct; they describe the same physics with opposite labels on one arrow. The only sin is to mix them mid-calculation. The mnemonic for our convention: heat *in* is a credit ($+Q$); work *out* is a debit ($-W$), because the system spent that energy on the world.
+A minus sign lost at this point is the commonest error in the subject. It turns a gas that warms into one that cools.
 
 </Section>
 
-<Section index={5} title="Three discoveries, no contact">
+<Section index={5} title="Cycles, and machines that cannot work">
 
-What makes the first law remarkable is not just its truth but its triple birth. Within five years, three men in different countries and different disciplines arrived at energy conservation by completely different roads, none of them aware of the others.
+An engine runs in cycles. After each one the steam, or whatever does the work, is back in the state it started from, and since $U$ depends only on the state, its change is zero. The circle on the integral sign means "once round the cycle":
 
-<SceneCard caption="FIG.06b — three independent discoveries in one decade. Click each pin. Mayer (1842) reasoned it from physiology — the colour of tropical blood. Joule (1843) measured it with a falling weight and a paddle wheel, fixing the mechanical equivalent of heat. Helmholtz (1847) proved it as a universal mathematical principle in Über die Erhaltung der Kraft. Three men, no collaboration, one law — energy conservation was in the air.">
+<EquationBlock id="EQ.03">$$\oint dU = 0 \quad\Longrightarrow\quad W_{\text{net}} = Q_{\text{net}}$$</EquationBlock>
+
+The net work *equals* the net heat: the heat taken in minus the heat given off. More work than that would be a <Term slug="perpetual-motion">perpetual motion</Term> machine of the first kind, a source of energy with nothing behind it. An engine that takes 1000 J from its boiler and gives 700 J to its cooling water delivers 300 J, and no cleverness in the gearing makes it 301.
+
+People believed this long before they had the law. On 3 May 1775 the Royal Academy of Sciences in Paris resolved to examine no more papers on squaring the circle, on trisecting the angle or on machines claimed to show perpetual motion. In 1847 <PhysicistLink slug="hermann-von-helmholtz">Hermann von Helmholtz</PhysicistLink> turned the experience into an argument. Suppose that a change yields more work by one route than it costs to undo by another. Then you could go out by the first, come back by the second, and collect the difference every time round. If it is impossible to make work from nothing, the difference must be zero. That is the statement that $U$ is a state function.
+
+The first law does allow one machine you will never see. A ship that cooled the sea and drove its propeller with the heat would break no rule on this page, since its work would equal its heat. Something else forbids it, and that is [the second law](/thermodynamics/the-second-law).
+
+</Section>
+
+<Section index={6} title="Enthalpy: heat at constant pressure">
+
+In a sealed rigid vessel a gas can do no work by expanding, so if nothing stirs it all the heat goes into internal energy, $Q = \Delta U$. Most things, however, are heated in the open, under the steady pressure of the atmosphere, and they expand. Pushing the air back by a volume $\Delta V$ against a constant pressure $P$ costs the work $P\,\Delta V$, so the heat must cover both:
+
+$$Q = \Delta U + P\,\Delta V = \Delta(U + PV)$$
+
+The second step holds because $P$ does not change. The combination in brackets is made only of quantities that belong to the state, so it is a state function as well. It is called the <Term slug="enthalpy">enthalpy</Term>:
+
+<EquationBlock id="EQ.04">$$H = U + PV$$</EquationBlock>
+
+and at constant pressure, when expansion is the only work, the heat taken in is its change:
+
+<EquationBlock id="EQ.05">$$Q_P = \Delta H$$</EquationBlock>
+
+Boiling shows both parts. Turning one mole of water, 18 grams, into steam at 100 °C and one atmosphere takes 40.65 kJ, the <Term slug="latent-heat">latent heat</Term>. The steam fills about 31 litres where the water filled a fiftieth of one, and making that room takes $P\,\Delta V \approx RT = 8.314 \times 373\ \text{J} = 3.1\ \text{kJ}$. So 37.5 kJ goes into pulling the molecules apart, and 8 % of the kettle's effort goes into lifting the atmosphere. The latent heats in [the tables](/thermodynamics/phase-changes-and-latent-heat) are changes in enthalpy.
+
+The same bookkeeping explains why a gas has [two heat capacities](/thermodynamics/heat-capacity-and-calorimetry). At constant volume, warming it by $\Delta T$ takes $\Delta U = nC_V\Delta T$. At constant pressure it takes $\Delta H$, and since $PV = nRT$ for an ideal gas, that is larger by $nR\,\Delta T$. Per mole and per kelvin the difference is $C_P - C_V = R$, which is known as Mayer's relation, and it is where Mayer found his rate of exchange between heat and work.
+
+Enthalpy is also the right account for open systems. A kilogram of steam that enters a turbine brings its internal energy with it, and the steam behind it does the work $PV$ to push it in. What crosses the boundary with the matter is $U + PV$. It is still not "heat content": like $U$, it can be raised by work as well as by heat.
+
+</Section>
+
+<Section index={7} title="Who found it first?">
+
+The answer depends on what is meant by "it". The idea that heat and work are exchangeable was written down before 1832 by <PhysicistLink slug="sadi-carnot">Sadi Carnot</PhysicistLink>, in private notes: motive power, he wrote, is "in quantity, invariable in nature". His figure for the exchange comes to 370 kilogram-metres for the heat that warms a kilogram of water by one degree. He died in 1832, and the notes were printed only in 1878.
+
+Mayer was the first to publish. His first paper went to the *Annalen der Physik* in 1841; its editor, Poggendorff, neither printed it nor sent it back. A second appeared in Liebig's chemical journal in May 1842 and gave the rate: water warms by 1 °C if it falls "about 365 metres", 3.58 J per calorie. The number is 14.5 % too low, because the heat capacities of air he worked from were inaccurate, but the reasoning is sound. Joule had the best evidence. He published values from 1843, showed his first paddle wheel in June 1845, and in 1850 came within one percent of the modern figure. In Copenhagen the engineer Ludvig Colding found in 1843, knowing of neither man, that the heat of friction is proportional to the work. His academy did not print the paper until 1856.
+
+<SceneCard caption="FIG.06c — ten papers that made the first law, 1842 to 1850. Each point is the value of the mechanical equivalent of heat its author published, converted to joules per calorie. Papers without a value of their own stand in the lower row. Click a point, or step through them." className="w-full">
   <ThreeDiscoveriesTimelineScene />
 </SceneCard>
 
-<PhysicistLink slug="james-prescott-joule" /> brought the experimental precision, churning water with a weighted paddle and measuring the faint warming. <PhysicistLink slug="hermann-von-helmholtz" /> brought the mathematics, deriving conservation as a law spanning mechanics, heat, electricity, and life itself. That a physician, a brewer, and a polymath converged on the same equation is a sign that the idea's time had simply come.
+Helmholtz, a young army doctor, read his memoir *Über die Erhaltung der Kraft* to the Physical Society of Berlin on 23 July 1847. He was not working alone: he quoted Joule's numbers, though he did not know Mayer's paper. Nor did he prove the law. He assumed that perpetual motion is impossible and that nature consists of particles with central forces between them, and drew the consequences for mechanics, heat, electricity and magnetism. What he added was the reach of the principle. In 1850 <PhysicistLink slug="rudolf-clausius">Rudolf Clausius</PhysicistLink> introduced the function $U$, and the first law became an equation.
+
+The quarrel over priority was loud and partly national. Helmholtz's own verdict, in a letter printed in 1868, was that Joule had done far more than Mayer, and that Mayer must still be regarded as a man who found the idea "independently and on his own". Both halves are fair. Several people reached the same law by different roads within a few years: a doctor through blood, an experimenter through thermometers, an engineer through friction, a physiologist through the failure of perpetual motion.
 
 </Section>
 
-<Section index={6} title="Why you cannot build a perpetual motion machine">
+<Section index={8} title="What's next">
 
-The first law has teeth. A machine that runs forever, producing useful work from nothing, is called a **perpetual motion machine of the first kind** — and the first law forbids it outright. Over any complete cycle the working substance returns to its starting state, so $\Delta U = 0$, and the law collapses to $Q_{\text{net}} = W_{\text{net}}$: you can only get out as much work as you put in as heat. There is no surplus to harvest.
+The first law says that $Q - W$ is fixed by the two end states, and leaves $W$ itself open. For a gas behind a piston there is a way to see it. Plot the pressure against the volume, and the work of any slow process is an area on the page. Two routes between the same points have different areas under them, and that is why heat and work depend on the path when $U$ does not. That picture is the subject of [work and PV diagrams](/thermodynamics/work-and-pv-diagrams).
 
-<EquationBlock id="EQ.02">$$\oint dU = 0 \quad\Longrightarrow\quad W_{\text{net}} = Q_{\text{net}}$$</EquationBlock>
-
-In words: around a closed cycle the internal energy comes back to where it began, so the net work out can never exceed the net heat in. The Académie Française stopped accepting perpetual-motion proposals as early as 1775, on hard-won engineering instinct; the first law later explained *why* every one of them must fail. Inventors still send such designs to patent offices today.
-
-</Section>
-
-<Section index={7} title="What's next">
-
-We now have the central accounting principle: internal energy is the only stored quantity, and it changes only through heat and work crossing the boundary. But the work term $W$ has so far been an abstract number on a slider. What does it actually look like for a gas? How does pushing a piston turn into joules?
-
-That is the geometry of [work and PV diagrams](/thermodynamics/work-and-pv-diagrams), where work becomes an area you can measure and the four canonical processes take shape — building toward the heat engines that drove the whole subject into existence, and that took root in the work of [heat capacity and calorimetry](/thermodynamics/heat-capacity-and-calorimetry) on which the measurement of heat depends.
+After it come two special routes, one at constant temperature and one without heat, in [isothermal and adiabatic processes](/thermodynamics/isothermal-and-adiabatic-processes). They are the parts from which Carnot built his engine.
 
 </Section>
 

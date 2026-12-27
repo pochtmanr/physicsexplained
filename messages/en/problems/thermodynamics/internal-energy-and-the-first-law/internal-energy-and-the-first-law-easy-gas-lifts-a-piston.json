@@ -1,0 +1,46 @@
+{
+  "statement": "One mole of a diatomic gas is warmed in a cylinder. It takes in 750 J of heat and, as it expands, does 320 J of work on the piston. Its internal energy rises by 20.8 J for each kelvin. Find the change in internal energy and the rise in temperature.",
+  "steps": {
+    "approach": {
+      "prompt": "Which signs do the heat and the work have here, with ΔU = Q − W?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Q is positive and W is positive, because heat enters and the gas does the work."
+        },
+        {
+          "id": "b",
+          "text": "Q is positive and W is negative, because the gas loses the energy it spends.",
+          "why": "The loss is already in the minus sign of the law. W itself is the work done by the gas, and that is +320 J."
+        },
+        {
+          "id": "c",
+          "text": "Both are negative, because the gas is expanding.",
+          "why": "Expansion says something about the work only, and it makes W positive. Heat that enters is positive."
+        },
+        {
+          "id": "d",
+          "text": "Q is negative and W is positive, because the heat came from outside.",
+          "why": "Heat that comes from outside enters the gas, and heat that enters counts as positive."
+        }
+      ]
+    },
+    "dU": {
+      "prompt": "Find the change in internal energy, in J.",
+      "hint": "ΔU = Q − W.",
+      "commonMistakes": [
+        "added the work to the heat",
+        "gave the heat as the whole change and forgot the work"
+      ]
+    },
+    "dT": {
+      "prompt": "Find the rise in temperature, in K.",
+      "hint": "The internal energy rises by 20.8 J per kelvin: ΔT = ΔU / C.",
+      "commonMistakes": [
+        "divided the heat by the heat capacity instead of ΔU"
+      ]
+    }
+  },
+  "finalAnswerProse": "The internal energy rises by 430 J and the gas warms by 20.7 K.",
+  "walkthrough": "Heat enters, so Q = +750 J. The gas does work on the piston, so W = +320 J.\n\nΔU = Q − W = 750 − 320 = 430 J.\n\nEach kelvin takes 20.8 J of internal energy, so ΔT = 430 / 20.8 = 20.7 K.\n\nWith the piston clamped the same heat would have warmed the gas by 750 / 20.8 = 36 K. The difference is the energy that went into moving the piston."
+}

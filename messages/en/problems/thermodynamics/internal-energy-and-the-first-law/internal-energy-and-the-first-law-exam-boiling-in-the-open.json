@@ -1,0 +1,60 @@
+{
+  "statement": "A pan without a lid boils away 0.250 kg of water at 100 °C, under an atmospheric pressure of 101.325 kPa. The latent heat of vaporisation is 2260 kJ/kg, and one kilogram of steam at this temperature and pressure fills 1.67 m³. The volume of the liquid can be neglected. Find the heat taken in, the work done in pushing back the atmosphere, the change in internal energy, and the share of the heat that became work.",
+  "steps": {
+    "approach": {
+      "prompt": "The water boils at constant pressure. What does the heat it takes in equal?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The change in its enthalpy, ΔH."
+        },
+        {
+          "id": "b",
+          "text": "The change in its internal energy, ΔU.",
+          "why": "That holds at constant volume. Here the steam also does work on the atmosphere, and the heat must pay for it."
+        },
+        {
+          "id": "c",
+          "text": "Zero, because the temperature does not change.",
+          "why": "Heat can flow without a change in temperature. In boiling it separates the molecules and pushes back the air."
+        },
+        {
+          "id": "d",
+          "text": "The work done on the atmosphere, P·ΔV.",
+          "why": "That is only a small part. For an ideal gas at constant temperature the two would be equal, but here the liquid turns into vapour and its internal energy rises."
+        }
+      ]
+    },
+    "Q": {
+      "prompt": "Find the heat taken in, in kJ.",
+      "hint": "Q = m·L_v. At constant pressure this is also ΔH.",
+      "commonMistakes": [
+        "used the heat capacity of water instead of the latent heat"
+      ]
+    },
+    "W": {
+      "prompt": "Find the work done in pushing back the atmosphere, in kJ.",
+      "hint": "W = P·ΔV, and ΔV is the volume of the steam. One kPa·m³ is one kJ.",
+      "commonMistakes": [
+        "used the volume of 1 kg of steam instead of 0.250 kg",
+        "converted to pascals and called the result kilojoules"
+      ]
+    },
+    "dU": {
+      "prompt": "Find the change in internal energy, in kJ.",
+      "hint": "ΔU = Q − W.",
+      "commonMistakes": [
+        "added the work to the heat"
+      ]
+    },
+    "share": {
+      "prompt": "Find the share of the heat that became work, in percent.",
+      "hint": "Divide W by Q and multiply by 100.",
+      "commonMistakes": [
+        "divided by ΔU instead of Q"
+      ]
+    }
+  },
+  "finalAnswerProse": "Boiling the water away takes 565 kJ. Of this 42.3 kJ, or 7.5 %, pushes back the atmosphere and 523 kJ becomes internal energy.",
+  "walkthrough": "The heat is Q = 0.250 × 2260 = 565 kJ. At constant pressure it equals the change in enthalpy.\n\nThe steam fills 0.250 × 1.67 = 0.4175 m³. Making that room against the atmosphere takes W = 101.325 kPa × 0.4175 m³ = 42.3 kJ.\n\nThe internal energy rises by ΔU = 565 − 42.3 = 523 kJ. This is the energy it takes to pull the molecules apart.\n\nThe share is 42.3 / 565 = 7.5 %. A latent heat measured in the open therefore includes the work done on the air, and a table of latent heats is a table of enthalpies."
+}

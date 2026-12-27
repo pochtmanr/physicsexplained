@@ -1,0 +1,15 @@
+{
+  "name": "Net Work of a Cycle",
+  "whatItSolves": "Gives the work left over when a system returns to its starting state. The internal energy comes back to its first value, so the net work equals the net heat, and both equal the area enclosed on a PV diagram.",
+  "whenToUse": "Any engine, refrigerator or other machine whose working substance repeats a cycle. Positive when the loop is run with the expansion at the higher pressure, negative when it is run the other way.",
+  "whenNotTo": "When the system does not return to its first state. When the gas is replaced on every cycle the area still gives the work, but the heat has to be found from an energy balance that includes the gas flowing in and out.",
+  "commonMistakes": "Setting the net heat to zero because the internal energy does not change. Dividing the net work by the net heat to get an efficiency, which always gives 1. Counting only the expansion and forgetting the work spent on the compression.",
+  "validity": "The equality of net work and net heat holds for every cycle of a closed system. The area rule needs a quasi-static cycle, in which the pressure is defined at every stage.",
+  "symbols": {
+    "U": "Internal energy; its total change over the cycle is zero.",
+    "W": "Net work done by the system in one cycle.",
+    "Q": "Net heat taken in during one cycle: heat in minus heat out.",
+    "P": "Pressure of the system along the loop.",
+    "V": "Volume of the system."
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "glossary": [
+    {
+      "slug": "work-thermodynamic",
+      "title": "Thermodynamic work",
+      "subtitle": "Energy a system passes on by pushing its surroundings; for a gas, the pressure times the change of volume, added up along the path.",
+      "definition": [
+        "Thermodynamic work is energy that a system hands to its surroundings by pushing on them, or receives when they push on it. A gas that drives a piston outwards does work. At constant pressure the work is W = P ΔV, so a gas that grows by one litre in open air, at 101 kPa, does 101 J just to push the air back.",
+        "If the pressure changes on the way, the small amounts P dV are added up: W = ∫P dV, the area under the path on a PV diagram. The work depends on that path and not only on its ends, so it is not a property of the gas. In a sudden change the outside pressure counts instead; a gas that expands into a vacuum does no work.",
+        "On this site W is the work done by the system, positive in an expansion, and the first law reads ΔU = Q − W. Chemistry books usually count work done on the system and write ΔU = Q + W. Over a full cycle the net work equals the net heat taken in."
+      ],
+      "history": "James Watt and Matthew Boulton set the horsepower at 33,000 foot-pounds of work a minute in 1783. Sadi Carnot measured motive power by a weight raised to a height in 1824, Gaspard-Gustave de Coriolis used the word travail, work, for force times distance in 1829, and in 1834 Benoît Clapeyron wrote the work of a gas as the integral of pressure over volume. Joule's value of 1850, 772 foot-pounds to warm a pound of water by 1 °F, put work and heat into one account.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "internal-energy-and-the-first-law"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "work-and-pv-diagrams"
+        }
+      ]
+    },
+    {
+      "slug": "pv-diagram",
+      "title": "PV diagram",
+      "subtitle": "A graph of pressure against volume: a point is a state of the gas, a line a process, the area under it the work, a closed loop a cycle.",
+      "definition": [
+        "A PV diagram is a graph of the pressure of a gas against its volume. Each point stands for one state, a line shows the way from one state to another, and the area between the line and the volume axis is the work done by the gas. For an ideal gas the point also gives the temperature, T = PV/nR.",
+        "A horizontal line is an isobaric process and a vertical one an isochoric process, in which no work is done. An isotherm is a hyperbola, PV = const. An adiabat is steeper than the isotherm through the same point by the factor γ. A closed loop is a cycle, and the area inside it is the net work: clockwise for an engine, anticlockwise for a refrigerator.",
+        "A line can be drawn only for a quasi-static change, in which the gas has one pressure at every moment. For a sudden change only the first and last points exist. The diagram does not show time, and heat is not an area on it."
+      ],
+      "history": "In 1796 John Southern, assistant to James Watt, made a steam engine draw its own pressure against the position of its piston. The firm kept this indicator diagram secret, and it was described in public in 1822. Benoît Clapeyron used pressure and volume axes in 1834 to explain Sadi Carnot's ideal engine, and by 1873 Josiah Willard Gibbs could say that such diagrams were in general use.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "benoit-clapeyron",
+        "sadi-carnot"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "work-and-pv-diagrams"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "isothermal-and-adiabatic-processes"
+        }
+      ]
+    },
+    {
+      "slug": "reversible-process",
+      "title": "Reversible process",
+      "subtitle": "An ideal change that can be undone with no trace left in the system or around it; it makes no entropy and gives the most work.",
+      "definition": [
+        "A reversible process is a change that can be undone so completely that no trace is left, either in the system or in its surroundings. It must be in balance at every stage, and so very slow; it must be free of friction; and heat may cross only between bodies at practically the same temperature. No real process meets this in full.",
+        "One mole of gas at 300 K that expands gradually from 10 to 25 litres does 2286 J of work, and the same work brings it back. In a single step each way it does 1497 J and costs 3742 J: the gas is as it was, but 2245 J of work has become heat in the surroundings.",
+        "Of all ways to carry out a given change in surroundings at one temperature, the reversible one yields the most work, and a reversible engine has the highest efficiency possible between two temperatures. The total entropy of system and surroundings stays the same in a reversible process and grows in every real one."
+      ],
+      "history": "Lazare Carnot wrote in 1808 that a machine gives its greatest effect when nothing in it collides. His son Sadi Carnot showed in 1824 that no heat engine can beat one that can run backwards. William Thomson contrasted reversible and unreversible processes in 1852, Rudolf Clausius described the reversible change as a limiting case in 1864, and in 1865 he defined entropy by means of it.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "sadi-carnot"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "work-and-pv-diagrams"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "heat-engines-and-carnot"
+        }
+      ]
+    },
+    {
+      "slug": "quasi-static-process",
+      "title": "Quasi-static process",
+      "subtitle": "A change slow enough for the system to stay in balance all the way, so that it has one pressure and one temperature at every moment.",
+      "definition": [
+        "A quasi-static process is a change so slow that the system stays in balance the whole way and has one pressure and one temperature at every moment. Slow is a comparison: the change must take much longer than the system needs to even itself out. Sound crosses a 10 cm cylinder of air in about 0.3 ms, so a stroke that lasts 10 ms is slow for the pressure, though not for the heat.",
+        "Only a quasi-static process can be drawn as a line on a PV diagram, and only for such a process is the work equal to ∫P dV with P the pressure of the gas. The laws of the isothermal and adiabatic curves assume it too.",
+        "Every reversible process is quasi-static, but not the other way round. A box dragged slowly over a rough floor, or heat that seeps slowly from hot to cold, passes through states of balance and still cannot be undone without a trace. Some authors use the word only when there is no friction."
+      ],
+      "history": "Sadi Carnot used changes with differences of temperature as slight as we please in 1824, and Rudolf Clausius described the reversible change as an unattainable limiting case in 1864. The word quasi-static comes from Constantin Carathéodory's paper of 1909, which calls a change quasi-static when it is so slow that its work cannot be told from the limiting value.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "work-and-pv-diagrams"
+        }
+      ]
+    }
+  ]
+}

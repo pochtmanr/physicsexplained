@@ -48,7 +48,7 @@ const celsius = (kelvin: number) => kelvin - 273.15;
 const seconds = (d: number) => (d < 1 ? d.toFixed(2) : d < 10 ? d.toFixed(1) : d.toFixed(0));
 
 /**
- * FIG.07b — the bicycle pump. One stroke with the outlet shut. The time the
+ * FIG.08a — the bicycle pump. One stroke with the outlet shut. The time the
  * stroke takes decides how much of the heat escapes, and so where the
  * temperature runs between the adiabatic and the isothermal limit.
  */

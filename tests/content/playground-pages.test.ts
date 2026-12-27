@@ -4,6 +4,7 @@ import { z } from "zod";
 import { PLAYGROUND_SLUGS } from "@/app/[locale]/play/_components/playground-meta";
 import { blackHoleSchema } from "@/components/playgrounds/black-hole/schema";
 import { electricFieldLabSchema } from "@/components/playgrounds/electric-field-lab/schema";
+import { gasLabSchema } from "@/components/playgrounds/gas-lab/schema";
 import { matterWaveLabSchema } from "@/components/playgrounds/matter-wave-lab/schema";
 import { motionLabSchema } from "@/components/playgrounds/motion-lab/schema";
 import { orbitalSchema } from "@/components/playgrounds/orbital-mechanics/schema";
@@ -18,6 +19,7 @@ import { isPublished } from "@/lib/seo/published";
 const SCHEMAS: Record<string, z.ZodObject<z.ZodRawShape>> = {
   "black-hole": blackHoleSchema,
   "electric-field-lab": electricFieldLabSchema,
+  "gas-lab": gasLabSchema,
   "matter-wave-lab": matterWaveLabSchema,
   "motion-lab": motionLabSchema,
   "orbital-mechanics": orbitalSchema,

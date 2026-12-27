@@ -1,0 +1,17 @@
+{
+  "name": "Speed of Sound in a Gas",
+  "whatItSolves": "Gives the speed of sound in a gas from its pressure and density, or from its temperature and molar mass. The factor γ is there because the squeezes of a sound wave are too quick for heat to spread.",
+  "whenToUse": "Ordinary sound in air and other gases. Finding γ of a gas from a measured speed of sound.",
+  "whenNotTo": "For shock waves and explosions, which travel faster. For liquids and solids, which need their own stiffness.",
+  "commonMistakes": "Leaving out γ, which gives Newton's value, too low by about 15% in air. Using the molar mass in grams. Using Celsius temperatures. Thinking the speed grows with pressure: at a fixed temperature the density grows in step.",
+  "validity": "Holds for an ideal gas and sound of small amplitude, at frequencies low enough for each squeeze to be adiabatic and smooth.",
+  "symbols": {
+    "v": "Speed of sound.",
+    "gamma": "Adiabatic index, C_P/C_V: 1.40 for air.",
+    "P": "Pressure of the gas.",
+    "rho": "Density of the gas.",
+    "R": "Molar gas constant.",
+    "T": "Absolute temperature.",
+    "M": "Molar mass: 0.0290 for air."
+  }
+}

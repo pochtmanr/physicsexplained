@@ -4,13 +4,16 @@ import { SceneCard } from "@/components/layout/scene-card";
 import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
-import { IsothermalVsAdiabaticScene } from "@/components/physics/isothermal-and-adiabatic-processes/isothermal-vs-adiabatic-scene";
 import { BicyclePumpScene } from "@/components/physics/isothermal-and-adiabatic-processes/bicycle-pump-scene";
+import { JouleFreeExpansionScene } from "@/components/physics/isothermal-and-adiabatic-processes/joule-free-expansion-scene";
+import { IsothermalVsAdiabaticScene } from "@/components/physics/isothermal-and-adiabatic-processes/isothermal-vs-adiabatic-scene";
 import { CloudFormationScene } from "@/components/physics/isothermal-and-adiabatic-processes/cloud-formation-scene";
 
 <TopicPageLayout aside={[
-  { type: "physicist", label: "Siméon Denis Poisson", href: "/physicists/simeon-denis-poisson" },
   { type: "physicist", label: "James Joule", href: "/physicists/james-prescott-joule" },
+  { type: "physicist", label: "Siméon Denis Poisson", href: "/physicists/simeon-denis-poisson" },
+  { type: "physicist", label: "Pierre-Simon Laplace", href: "/physicists/pierre-simon-laplace" },
+  { type: "physicist", label: "Rudolf Diesel", href: "/physicists/rudolf-diesel" },
   { type: "term", label: "Isothermal process", href: "/dictionary/isothermal-process" },
   { type: "term", label: "Adiabatic process", href: "/dictionary/adiabatic-process" },
   { type: "term", label: "Adiabatic exponent", href: "/dictionary/adiabatic-exponent" },
@@ -24,83 +27,153 @@ import { CloudFormationScene } from "@/components/physics/isothermal-and-adiabat
   subtitle="Why a bicycle pump scalds when fast and barely warms when slow."
 />
 
-<Section index={1} title="Two strokes of the same pump">
+<Section index={1} title="The rag that caught fire">
 
-Pump a bicycle tyre fast and the barrel of the pump grows hot enough to be uncomfortable. Pump it slowly and the same barrel barely warms, even though you have compressed exactly the same air to the same pressure. The air does not know how hard you are breathing; what differs is *time* — whether the heat of compression has a chance to leak away before the next stroke. That single difference is the gap between the two most important idealised processes in thermodynamics, and it is built into every tyre valve on Earth.
+On 29 December 1802 a letter from Lyon was read to the Institute in Paris. Joseph Mollet, a professor of physics, reported what a workman at the arms factory of Saint-Étienne had seen: a scrap of linen, lodged in the outlet of the pump used to charge an air gun, had caught fire. Nothing hot had been near it. The two members asked to check the claim could not repeat it, but Mollet was right. Within a few years a Paris instrument maker was selling fire pistons, small tubes in which one sharp push on a plunger lights a piece of tinder.
 
-<SceneCard caption="FIG.08b — one stroke of a bicycle pump, fast or slow. The slider sets how long the stroke takes. Take half a minute and the heat leaks into the barrel and the room as quickly as it is made: the gas stays near room temperature, almost an isothermal process. Finish in a tenth of a second and the heat is trapped, almost an adiabatic process, and the temperature climbs sharply. Same air, same compression, opposite outcome, decided entirely by speed.">
+A bicycle pump does the same thing more gently. Work goes into the air at every stroke, and the <Term slug="internal-energy">internal energy</Term> it adds shows up as a higher temperature. How much higher depends on the time allowed. Squeeze the air quickly and the energy is still there when the stroke ends. Squeeze it slowly and it leaks through the wall of the barrel as fast as it arrives.
+
+<SceneCard caption="FIG.08a — one stroke of a bicycle pump, fast or slow. The outlet is shut and the air is always squeezed to the same volume. The time of the stroke decides how much heat escapes, and so where the temperature runs between two limits: no heat escapes, or all of it does. The leak time of one second is a round value for a small pump.">
   <BicyclePumpScene />
 </SceneCard>
 
-</Section>
-
-<Section index={2} title="Isothermal — temperature pinned">
-
-An <Term slug="isothermal-process" /> is one carried out at constant temperature. To hold a gas at fixed $T$ while you compress or expand it, you must let it exchange heat freely with a large body whose temperature does not budge — a <Term slug="heat-reservoir" /> — and you must do it slowly enough that the gas keeps pace. For an ideal gas the internal energy depends only on temperature, so along an isotherm $\Delta U = 0$, and the first law collapses to $Q = W$: every joule of work the gas does is supplied as heat from the reservoir, and every joule done on it is dumped back.
-
-<EquationBlock id="EQ.01">$$W_{\text{iso}} = Q = nRT\ln\!\left(\frac{V_2}{V_1}\right)$$</EquationBlock>
-
-In words: the work done in a reversible isothermal change is the number of moles times $RT$ times the natural log of the volume ratio. Expand to twice the volume and the gas does $nRT\ln 2$ of work, all of it drawn from the reservoir as heat. The path on a PV diagram is the hyperbola $PV = nRT = \text{const}$ — Boyle's law, drawn.
+In the model of the figure the air starts at 22 °C and is squeezed 3.2 times. A stroke of a tenth of a second ends at 189 °C, close to the 197 °C of a perfectly sealed pump. A stroke of half a minute ends at 30 °C. The two dashed limits have names. If the temperature never changes, the process is <Term slug="isothermal-process">isothermal</Term>. If no heat crosses the wall, it is <Term slug="adiabatic-process">adiabatic</Term>. Every real stroke lies somewhere between, and this page works out both ends.
 
 </Section>
 
-<Section index={3} title="Adiabatic — heat sealed out">
+<Section index={2} title="Joule opens a tap">
 
-An <Term slug="adiabatic-process" /> is the opposite extreme: no heat crosses the boundary at all, $Q = 0$, either because the walls are perfectly insulating or because the change happens too fast for heat to flow. Now the first law reads $\Delta U = -W$. The gas has no external heat to draw on, so the work of expansion must be paid for out of its own internal energy — and it cools. Compress it, and the work you do piles into its internal energy — and it heats.
+One question has to be settled first. If a gas takes up more room at the same temperature, does its internal energy change? <PhysicistLink slug="james-prescott-joule">James Joule</PhysicistLink> put it to the test near Manchester and published the answer in May 1845. He pumped dry air to about 22 atmospheres into a copper vessel, joined it to an almost equal one that he had emptied, and stood both in a can with 16½ pounds of water, about 7.5 kg. Then he opened the tap between them. This is a <Term slug="free-expansion">free expansion</Term>: the gas as a whole pushes nothing outside itself, so $W = 0$. If the water shows no change, then $Q = 0$ as well, and the [first law](/thermodynamics/internal-energy-and-the-first-law), $\Delta U = Q - W$, leaves $\Delta U = 0$. Joule read the water with a thermometer good to 1/200 of a degree Fahrenheit and concluded that there was no change of temperature.
 
-<EquationBlock id="EQ.02">$$\Delta U = -W \quad\Longrightarrow\quad \text{expansion cools, compression heats}$$</EquationBlock>
-
-In words: with the heat channel shut, work and internal energy trade directly. This is why the fast pump scalds: each rapid compression is nearly adiabatic, and the work of the stroke goes straight into the gas's temperature with nowhere to escape.
-
-</Section>
-
-<Section index={4} title="The adiabatic exponent and PVᵞ = const">
-
-How much does an adiabatic gas cool as it expands? The answer turns on the <Term slug="adiabatic-exponent" /> $\gamma$, the ratio of the gas's two heat capacities:
-
-<EquationBlock id="EQ.03">$$\gamma = \frac{C_p}{C_v}, \qquad PV^{\gamma} = \text{const}$$</EquationBlock>
-
-In words: $\gamma$ is the constant-pressure heat capacity divided by the constant-volume one, and along an adiabat the product $PV^{\gamma}$ stays fixed. Its value is 5/3 for a monatomic gas like helium and 7/5 for a diatomic gas like the nitrogen and oxygen of air — numbers that come from counting each molecule's ways of storing energy, a story told in full by [equipartition and degrees of freedom](/thermodynamics/equipartition-and-degrees-of-freedom). The relation $PV^{\gamma} = \text{const}$ was first derived by <PhysicistLink slug="simeon-denis-poisson" /> in 1823, which is why these are sometimes called Poisson's equations.
-
-<SceneCard caption="FIG.08a — same squeeze, two laws. Both curves start at the amber point and are compressed to the same final volume. The isotherm (red) obeys PV = const; the adiabat (cyan) obeys the steeper PVᵞ = const and ends both higher in pressure and hotter, because its trapped work has raised its temperature. Drag the slider to change how far you compress, and switch γ between monatomic and diatomic. The adiabat always finishes above the isotherm.">
-  <IsothermalVsAdiabaticScene />
+<SceneCard caption="FIG.08b — Joule's experiment of 1845, with his water or with less. Compressed air bursts into an empty vessel under water. The first vessel turns cold and the second hot, and the two cancel. Real air should cool by about 3 K in all, but shared with 7.5 kg of water that is 0.004 K. Take the water away, or choose an ideal gas, and compare. Times are not to scale.">
+  <JouleFreeExpansionScene />
 </SceneCard>
 
-<Callout variant="math">
-Because $\gamma > 1$, the adiabat $PV^{\gamma} = \text{const}$ always falls more steeply than the isotherm $PV = \text{const}$ through the same point. The temperature form $TV^{\gamma-1} = \text{const}$ says the same thing in temperature: halving the volume of air ($\gamma = 1.4$) multiplies its absolute temperature by $2^{0.4} \approx 1.32$.
+He had been given a slightly wrong answer. The molecules of air attract one another weakly, so pulling them further apart uses up some of their energy of motion, and the air itself should have cooled by about 3 K. That much air holds little heat. Spread through the water, its 3 K become 0.004 K, one or two of the smallest steps Joule could read, and single runs differed by up to five such steps for other reasons, such as the stirring. When he put the two vessels in separate cans he did see large changes, cold round the first and heat round the second, and they cancelled almost exactly. The small remainder came out in the 1850s, when he and William Thomson, later <PhysicistLink slug="lord-kelvin">Lord Kelvin</PhysicistLink>, pushed gases through a porous plug and measured the <Term slug="joule-thomson-effect">cooling</Term> directly.
+
+The rule Joule stated is still the right one for a gas so thin that its molecules hardly feel each other. For an ideal gas it is exact:
+
+<EquationBlock id="EQ.01">
+$$Q = 0,\quad W = 0 \;\Longrightarrow\; \Delta U = 0,\quad T_2 = T_1$$
+</EquationBlock>
+
+The volume has changed and the energy has not, so the internal energy of an ideal gas depends on its temperature alone, $U = U(T)$. Everything below rests on this.
+
+</Section>
+
+<Section index={3} title="Temperature held fixed">
+
+To keep a gas at one temperature while it expands, stand its cylinder in something so large that it can give heat without cooling, a <Term slug="heat-reservoir">heat reservoir</Term>, and move the piston slowly. Since $U$ depends only on $T$, and $T$ does not change, $\Delta U = 0$ and the first law reduces to $Q = W$. The gas passes heat straight through: whatever the reservoir supplies leaves again as work on the piston.
+
+The amount is an [area on the pressure–volume diagram](/thermodynamics/work-and-pv-diagrams). With $PV = nRT$ and $T$ constant, the pressure is $P = nRT/V$, and adding up $P\,dV$ from $V_1$ to $V_2$ gives a logarithm:
+
+<EquationBlock id="EQ.02">
+$$W_{\text{iso}} = Q = nRT\ln\!\left(\frac{V_2}{V_1}\right)$$
+</EquationBlock>
+
+One mole at 300 K that expands from 10 to 25 litres does $8.3145 \times 300 \times \ln 2.5 = 2286\ \text{J}$ of work and takes in 2286 J of heat. The logarithm means that only the ratio of the volumes counts. From 1 to 2 litres the gas does as much work as from 10 to 20. The path itself is the curve $PV = \text{const}$, the law <PhysicistLink slug="robert-boyle">Robert Boyle</PhysicistLink> found for air in the seventeenth century. Boyle's law is an isothermal law, and holds only if the gas is given time.
+
+</Section>
+
+<Section index={4} title="Heat shut out">
+
+Now insulate the cylinder, or move the piston before heat can follow. With $Q = 0$ the first law reads
+
+<EquationBlock id="EQ.03">
+$$\Delta U = -W$$
+</EquationBlock>
+
+A gas that expands pays for the work out of its own energy and cools. A gas that is squeezed keeps the work done on it and warms. To find by how much, take one small step. The internal energy of $n$ moles changes by $n\,C_V\,dT$, where $C_V$ is the <Term slug="molar-heat-capacity">molar heat capacity</Term> at constant volume, and the work is $P\,dV$ with $P = nRT/V$. So $n\,C_V\,dT = -nRT\,dV/V$, or
+
+$$\frac{dT}{T} = -\frac{R}{C_V}\,\frac{dV}{V}$$
+
+The fraction $R/C_V$ is usually written through the ratio of the gas's [two heat capacities](/thermodynamics/heat-capacity-and-calorimetry), the <Term slug="adiabatic-exponent">adiabatic exponent</Term>:
+
+<EquationBlock id="EQ.04">
+$$\gamma = \frac{C_P}{C_V}$$
+</EquationBlock>
+
+Because $C_P - C_V = R$, that fraction is $\gamma - 1$. Add up the small steps, and $\ln T + (\gamma - 1)\ln V$ stays constant:
+
+<EquationBlock id="EQ.05">
+$$T V^{\gamma - 1} = \text{const}$$
+</EquationBlock>
+
+Replacing $T$ by $PV/nR$ turns this into a law for the pressure:
+
+<EquationBlock id="EQ.06">
+$$P V^{\gamma} = \text{const}$$
+</EquationBlock>
+
+For helium and other gases of single atoms $\gamma = 5/3$. For gases of two-atom molecules, and so for air, it is $7/5$ near room temperature; [equipartition](/thermodynamics/equipartition-and-degrees-of-freedom) explains both numbers. Halve the volume of air and its absolute temperature rises by a factor $2^{0.4} = 1.32$, from 20 °C to 114 °C, while its pressure rises 2.64 times instead of twice. <PhysicistLink slug="simeon-denis-poisson">Siméon Denis Poisson</PhysicistLink> published these relations in August 1823, a quarter of a century before the first law had its modern form. He reasoned about a "quantity of heat" held by the gas, an idea now abandoned, but for a gas that exchanges no heat the algebra comes out the same.
+
+<Callout variant="warning">
+The two laws for an adiabat need more than zero heat. The gas must also have one pressure at every moment, pushing on a piston that gives way smoothly. In Joule's free expansion no heat flows overall either, yet an ideal gas does not cool at all, because it does no work. That process is violent and cannot be run backwards, and it has no curve on the diagram.
 </Callout>
 
 </Section>
 
-<Section index={5} title="Diesel engines and the birth of clouds">
+<Section index={5} title="Two curves from one point">
 
-These are not blackboard idealisations; the adiabat runs real machines and real weather. A diesel engine has no spark plug. It compresses air to about a twentieth of its volume so quickly that the process is essentially adiabatic, and $TV^{\gamma-1} = \text{const}$ drives the temperature past 700 °C — hot enough that injected fuel ignites on contact. Rudolf Diesel's engine is an adiabatic compression turned into a controlled explosion.
+Draw both laws from the same starting point. On the isotherm the pressure changes only because the gas is packed more or less closely. On the adiabat it changes for a second reason too, because the gas warms or cools. The adiabat is therefore steeper at every crossing, by exactly the factor $\gamma$: the slopes are $-P/V$ and $-\gamma P/V$.
 
-The same physics paints the sky. A parcel of warm, moist air that is nudged upward finds lower pressure above it and expands. Sealed from the surrounding air, it expands adiabatically and cools at about 9.8 K per kilometre. Lift it far enough and it reaches its dew point; the water vapour it carries condenses into droplets, and a cloud is born. The flat base of every fair-weather cumulus is the altitude — the lifting condensation level — where rising air first cools to saturation.
+<SceneCard caption="FIG.08c — the same squeeze, two laws. One mole of gas goes from 40 litres to a chosen volume, once at constant temperature and once with no heat exchanged. The adiabatic path ends at a higher pressure because the gas is hotter as well as denser. The area under each path is the work done on the gas.">
+  <IsothermalVsAdiabaticScene />
+</SceneCard>
 
-<SceneCard caption="FIG.08c — a cloud from an adiabat. Drag the moist parcel upward. Pressure drops with height, so it expands and cools adiabatically at 9.8 K per kilometre. When its temperature meets the dew point — the dashed lifting condensation level — the vapour condenses into droplets and a cloud forms. That altitude is the flat bottom you see on cumulus clouds: the height at which the air first cools to saturation.">
+Squeeze to 20 litres in the figure and the isothermal pressure doubles, from 62 to 125 kPa. A gas of single atoms with the heat kept in reaches 198 kPa. The sealed squeeze also costs more work, because the piston meets a higher pressure all the way. In an expansion the order is reversed: the sealed gas falls below the isotherm and does less work, having no reservoir to draw on.
+
+That work needs no integral. All of it comes from the internal energy, $W = n\,C_V\,(T_1 - T_2)$. With $nRT = PV$ and $C_V = R/(\gamma - 1)$,
+
+<EquationBlock id="EQ.07">
+$$W_{\text{ad}} = \frac{P_1V_1 - P_2V_2}{\gamma - 1}$$
+</EquationBlock>
+
+Take the mole at 300 K again, from 10 to 25 litres, as a two-atom gas with the heat shut out. It ends at 208 K and does 1914 J of work, against 2286 J at constant temperature.
+
+</Section>
+
+<Section index={6} title="Sound, and an engine with no spark">
+
+The first great success of the adiabatic law was a number that had been wrong for more than a century. Sound is a train of small squeezes and stretches, and <PhysicistLink slug="isaac-newton">Newton</PhysicistLink> had worked out its speed as if they left the temperature alone. For air at 6 °C his formula gives 282 m/s. Members of the Paris Academy had measured 337 m/s in 1738. On 23 December 1816 <PhysicistLink slug="pierre-simon-laplace">Laplace</PhysicistLink> told the Academy why. The squeezed air warms, and the heat has no time to spread before the next half of the wave arrives. The air is stiffer than Newton thought by the factor $\gamma$:
+
+<EquationBlock id="EQ.08">
+$$v = \sqrt{\frac{\gamma P}{\rho}} = \sqrt{\frac{\gamma R T}{M}}$$
+</EquationBlock>
+
+Here $\rho$ is the density of the gas and $M$ its molar mass. At 0 °C this gives 331 m/s for air, as measured, where Newton's version without $\gamma$ gives 280 m/s. Laplace also ran the argument the other way: the measured speed of sound gave him 1.4254 for the ratio of the heat capacities, close to today's 1.40.
+
+<PhysicistLink slug="rudolf-diesel">Rudolf Diesel</PhysicistLink> used the law to replace the spark. His patent is dated February 1893, and in February 1897 an engine in Augsburg passed its main test. A diesel engine draws in plain air and squeezes it to between a fourteenth and a twentieth of its volume. With no heat lost, air that starts at 20 °C would reach 570 to 700 °C. The cylinder wall takes some of that, so about 500 to 700 °C is a fair range, still hot enough for the fuel sprayed in at the end to light by itself. It is the workman's rag again, many times a second.
+
+</Section>
+
+<Section index={7} title="Where clouds begin">
+
+The largest adiabatic processes are overhead. Air conducts heat badly, and a rising mass hundreds of metres across has little contact with its surroundings for its size. As it climbs, the pressure round it falls, it swells, and it pays for the swelling with its own energy. The small step of the adiabat, written with the pressure in place of the volume, is $C_P\,dT = V\,dP$ for one mole. The pressure of the atmosphere falls with height as $dP = -\rho g\,dh$, and $\rho V = M$. The volume drops out, leaving a constant rate of cooling:
+
+<EquationBlock id="EQ.09">
+$$\Gamma = -\frac{dT}{dh} = \frac{Mg}{C_P} \approx 9.8\ \text{K/km}$$
+</EquationBlock>
+
+Air also carries water vapour, and it has a dew point, the temperature at which that vapour begins to condense. The dew point falls as well when air rises, because the vapour is spread through more space, but only by about 1.8 K per kilometre. The air therefore catches up with its dew point by 8 K in every kilometre. If it starts at temperature $T$ with dew point $T_d$, the two meet at the height
+
+<EquationBlock id="EQ.10">
+$$h = \frac{T - T_d}{9.8 - 1.8}\ \text{km} \approx 125\ \text{m} \times (T - T_d)$$
+</EquationBlock>
+
+with the temperatures in degrees. There the cloud begins. The rule goes back to the American meteorologist James Espy, in the 1830s. Neighbouring air has much the same temperature and moisture, so neighbouring clouds start at the same height, and that is why a sky full of fair-weather cumulus has one flat floor.
+
+<SceneCard caption="FIG.08d — moist air lifted until it makes a cloud. Air that is 24 °C at the ground cools by 9.8 K per kilometre until it meets its dew point. Above that height vapour condenses, its latent heat warms the air, and the cooling slows to about 6 K per kilometre. Damper air makes a lower cloud.">
   <CloudFormationScene />
 </SceneCard>
 
-</Section>
-
-<Section index={6} title="Joule's free expansion — work without a piston">
-
-There is a third case that sharpens what "adiabatic" really means. In the 1840s <PhysicistLink slug="james-prescott-joule" /> connected a flask of compressed gas to an evacuated flask and opened the valve, letting the gas rush into the vacuum — a <Term slug="free-expansion" />. The gas expanded, but it pushed against *nothing*, so it did no work: $W = 0$. The apparatus was insulated, so no heat flowed: $Q = 0$. By the first law $\Delta U = 0$, and Joule measured the temperature before and after.
-
-For an ideal gas, it did not change. No work, no heat, no temperature change — which can only be true if the internal energy depends on temperature alone, not on volume:
-
-<EquationBlock id="EQ.04">$$\text{free expansion:}\quad W = 0,\; Q = 0,\; \Delta U = 0 \;\Longrightarrow\; U = U(T)$$</EquationBlock>
-
-In words: a gas expanding into vacuum does no work and exchanges no heat, so for an ideal gas its temperature is unchanged — proof that $U$ is a function of $T$ only. This is the assumption that made every isothermal $\Delta U = 0$ in this topic legitimate. (A free expansion is adiabatic, $Q = 0$, but it is violently *irreversible* — it has no path on a PV diagram, unlike the smooth adiabat $PV^{\gamma} = \text{const}$.)
+With half the vapour it could hold, air at 24 °C has a dew point of 12.9 °C and makes its cloud at 1.4 km. Above that, 9.8 K per kilometre no longer applies. Condensing water gives up its <Term slug="latent-heat">latent heat</Term>, and the air inside the cloud cools at a slower rate that depends on how much vapour is left; about 6 K per kilometre is typical in mild weather. If the cloud drops its rain on a mountain and the air comes down the other side, it warms at the full 9.8 K per kilometre and arrives hotter than it left. That warm, dry wind is the foehn of the Alps and the chinook of the Rockies.
 
 </Section>
 
-<Section index={7} title="What's next">
+<Section index={8} title="What's next">
 
-We now have the full vocabulary of how a gas changes state: the four canonical processes from [work and PV diagrams](/thermodynamics/work-and-pv-diagrams), and the two extremes — isothermal and adiabatic — laid out here, with the exponent $\gamma$ that distinguishes them and the free expansion that pins $U$ to temperature alone.
-
-Every cycle we could draw on the PV plane is now built from these legs. So the question Sadi Carnot asked in 1824 finally has a setting: of all the engines you could assemble from isothermal and adiabatic strokes, which one extracts the most work from a given flow of heat? That is the threshold of the Second Law and of [heat engines and Sadi Carnot](/thermodynamics/heat-engines-and-carnot) — the pinnacle of classical thermodynamics.
+A gas can now be taken along two exact paths. On the isotherm it turns heat into work one for one while a reservoir holds its temperature. On the adiabat it moves between two temperatures without exchanging any heat. Put two of each together and the gas comes back to its starting point having done net work, using only a hot reservoir and a cold one. In 1824 Sadi Carnot asked how much work such an engine could give, and whether any other could do better. That is the subject of [heat engines and Carnot](/thermodynamics/heat-engines-and-carnot).
 
 </Section>
 

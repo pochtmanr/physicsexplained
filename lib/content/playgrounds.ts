@@ -210,6 +210,32 @@ export const PLAYGROUND_LIST: readonly PlaygroundInfo[] = [
       term("light-clock", "Light clock", "שעון אור"),
     ],
   },
+  {
+    slug: "gas-lab",
+    branch: "thermodynamics",
+    is3D: false,
+    added: "2026-12-27",
+    image: "/images/play/gas-lab.avif",
+    topics: topic(
+      "thermodynamics",
+      "isothermal-and-adiabatic-processes",
+      "internal-energy-and-the-first-law",
+      "work-and-pv-diagrams",
+      "heat-engines-and-carnot",
+      "entropy-and-the-clausius-inequality",
+      "the-arrow-of-time",
+      "the-maxwell-boltzmann-distribution",
+      "pressure-from-molecular-collisions",
+      "what-is-temperature",
+      "free-energies-and-maxwells-demon",
+    ),
+    terms: [
+      term("free-expansion", "Free expansion", "התפשטות חופשית"),
+      term("carnot-cycle", "Carnot cycle", "מחזור קרנו"),
+      term("maxwells-demon", "Maxwell's demon", "השד של מקסוול"),
+      term("entropy-of-mixing", "Entropy of mixing", "אנטרופיית ערבוב"),
+    ],
+  },
 ];
 
 export function getPlaygroundInfo(slug: string): PlaygroundInfo | undefined {

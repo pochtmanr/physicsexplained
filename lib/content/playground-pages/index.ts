@@ -1,6 +1,7 @@
 import type { PlaygroundPage } from "./types";
 import { blackHole } from "./black-hole";
 import { electricFieldLab } from "./electric-field-lab";
+import { gasLab } from "./gas-lab";
 import { matterWaveLab } from "./matter-wave-lab";
 import { motionLab } from "./motion-lab";
 import { orbitalMechanics } from "./orbital-mechanics";
@@ -20,6 +21,7 @@ export const PLAYGROUND_PAGES: Readonly<Record<string, PlaygroundPage>> = {
   "motion-lab": motionLab,
   "electric-field-lab": electricFieldLab,
   "relativity-lab": relativityLab,
+  "gas-lab": gasLab,
   wormhole,
 };
 

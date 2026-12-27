@@ -1,0 +1,20 @@
+{
+  "name": "Work in a Reversible Adiabatic Process",
+  "whatItSolves": "Gives the work an ideal gas does between two states of a reversible adiabatic process. With no heat coming in, the work equals the internal energy the gas loses.",
+  "whenToUse": "Compression and expansion strokes of engines, and any smooth, insulated change of volume. Use the pressures and volumes, or the temperatures, whichever are known.",
+  "whenNotTo": "For an isothermal process, where the work has a logarithm. For a free expansion, where no work is done. With pressures and volumes that are not joined by PV^γ = const.",
+  "commonMistakes": "Swapping the two states, which changes the sign. Dividing by γ in place of γ − 1. Mixing litres with pascals.",
+  "validity": "Holds for an ideal gas with constant heat capacities in a reversible process with no exchange of heat.",
+  "symbols": {
+    "W": "Work done by the gas. Negative for compression.",
+    "P1": "Initial pressure.",
+    "V1": "Initial volume.",
+    "P2": "Final pressure.",
+    "V2": "Final volume.",
+    "gamma": "Adiabatic index, C_P/C_V.",
+    "n": "Amount of gas.",
+    "C_v": "Molar heat capacity at constant volume.",
+    "T1": "Initial absolute temperature.",
+    "T2": "Final absolute temperature."
+  }
+}

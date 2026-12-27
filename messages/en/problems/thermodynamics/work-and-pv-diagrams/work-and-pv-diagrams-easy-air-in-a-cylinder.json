@@ -1,0 +1,47 @@
+{
+  "statement": "Air in a cylinder under a freely moving piston is heated slowly. The outside pressure is 101.325 kPa throughout, and the air expands from 2.00 L to 3.50 L while it takes in 532 J of heat. The weight of the piston can be neglected. Find the work done by the air and the change in its internal energy. (1 kPa × 1 L = 1 J.)",
+  "steps": {
+    "approach": {
+      "prompt": "What does the path look like on a PV diagram, and what is the work?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A curve on which PV stays constant; the work is the area under it.",
+          "why": "That is the path at constant temperature. This air is heated and warms; what stays fixed is its pressure, because the piston moves freely against the atmosphere."
+        },
+        {
+          "id": "b",
+          "text": "A vertical line, so the work is zero.",
+          "why": "A vertical line means constant volume. The volume here grows by 1.50 L."
+        },
+        {
+          "id": "c",
+          "text": "A horizontal line; the work is the rectangle under it, P·ΔV."
+        },
+        {
+          "id": "d",
+          "text": "A horizontal line; the work is P times the final volume.",
+          "why": "That rectangle starts at zero volume. Only the part between the first and the last volume belongs to this expansion."
+        }
+      ]
+    },
+    "W": {
+      "prompt": "Find the work done by the air.",
+      "hint": "W = P (V2 − V1), with P in kPa and V in L, gives joules directly.",
+      "commonMistakes": [
+        "used the final volume instead of the change, getting 355 J",
+        "mixed pascals with litres, getting 152 000"
+      ]
+    },
+    "dU": {
+      "prompt": "Find the change in the internal energy of the air.",
+      "hint": "First law with W as the work done by the gas: ΔU = Q − W.",
+      "commonMistakes": [
+        "added the work to the heat, getting 684 J",
+        "took all the heat as a gain in internal energy"
+      ]
+    }
+  },
+  "finalAnswerProse": "The air does 152 J of work on its surroundings, and its internal energy rises by 380 J.",
+  "walkthrough": "The piston moves freely, so the pressure of the air stays equal to the outside pressure and the path is a horizontal line. The area under it is a rectangle: W = 101.325 kPa × (3.50 − 2.00) L = 152 J.\n\nThe volume grew, so the air did work on the atmosphere and W is positive.\n\nThe first law then gives ΔU = Q − W = 532 − 152 = 380 J.\n\nOf every 7 J of heat, 5 J stayed in the air and 2 J went out again as work. That ratio is the same for any gas of two-atom molecules heated at constant pressure near room temperature, and it is why such a gas needs more heat for each kelvin at constant pressure than at constant volume."
+}

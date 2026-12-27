@@ -1,0 +1,54 @@
+{
+  "statement": "In 1845 Joule let 2.08 mol of dry air burst from a vessel of 2.24 L into an empty one of 2.20 L, both standing in 7.5 kg of water. The attraction between the molecules of air is measured by a = 0.137 Pa·m⁶/mol². Take C_V = 20.8 J/(mol·K) and c = 4186 J/(kg·K) for water. Find how far the air alone would cool, and by how much the water cools once air and water share one temperature. Leave out the vessels themselves.",
+  "steps": {
+    "approach": {
+      "prompt": "Why does the air cool at all, although it does no work on anything outside?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Pulling its molecules apart against their attraction uses some of their energy of motion."
+        },
+        {
+          "id": "b",
+          "text": "It obeys TV^(γ − 1) = const, as in any expansion without heat.",
+          "why": "That law needs the gas to push a piston and do work. It would give a fall of about 70 K, and nothing of the kind happens."
+        },
+        {
+          "id": "c",
+          "text": "Heat flows from the air into the empty vessel, because empty space is cold.",
+          "why": "Empty space has no temperature that could draw heat from the gas. What counts is the energy of the gas itself."
+        },
+        {
+          "id": "d",
+          "text": "It loses pressure, and a lower pressure always means a lower temperature.",
+          "why": "An ideal gas in the same experiment loses half its pressure and does not cool. Pressure can fall because the gas is spread out."
+        }
+      ]
+    },
+    "dT_gas": {
+      "prompt": "Find how far the air alone would cool, in kelvin.",
+      "hint": "ΔT = (an/C_V)(1/V₁ − 1/V), with V = V₁ + V₂ the whole final volume, in cubic metres.",
+      "commonMistakes": [
+        "used V₂ in place of V₁ + V₂",
+        "left the volumes in litres"
+      ]
+    },
+    "C_gas": {
+      "prompt": "Find the heat capacity of the air, nC_V, in J/K.",
+      "hint": "Multiply 2.08 mol by 20.8 J/(mol·K).",
+      "commonMistakes": [
+        "gave the molar value"
+      ]
+    },
+    "dT_water": {
+      "prompt": "Find how far the water cools, in kelvin.",
+      "hint": "The air's shortage of heat, nC_V ΔT, is shared by nC_V + mc.",
+      "commonMistakes": [
+        "assumed that the water cools as far as the air",
+        "divided the heat capacities the wrong way round"
+      ]
+    }
+  },
+  "finalAnswerProse": "The air alone would cool by about 3.0 K, but the water by only about 0.0042 K.",
+  "walkthrough": "The attraction gives the air a potential energy of −an²/V. When V grows from 2.24 L to 4.44 L this rises, and with the total energy fixed the energy of motion falls by the same amount: nC_V ΔT = an²(1/V₁ − 1/V).\n\nSo ΔT = (0.137 × 2.08/20.8) × (1/0.00224 − 1/0.00444) = 0.0137 × 221.2 = 3.03 K.\n\nThe heat capacity of the air is nC_V = 2.08 × 20.8 = 43.3 J/K, and that of the water is mc = 7.5 × 4186 = 31 400 J/K. Together they end at one temperature, lower than the start by 43.3 × 3.03/(43.3 + 31 400) = 0.0042 K.\n\nJoule could read 1/200 of a degree Fahrenheit, which is 0.0028 K. The change he was looking for was one or two of those steps, and his runs differed from one another by more than that. He reported no change."
+}

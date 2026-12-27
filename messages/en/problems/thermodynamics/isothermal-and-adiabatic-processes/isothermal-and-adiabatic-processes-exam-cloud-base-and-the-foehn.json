@@ -1,0 +1,63 @@
+{
+  "statement": "Air at the foot of a mountain is at 28 °C with a dew point of 16 °C. The wind pushes it over a ridge 3.0 km higher. Rising air cools at 9.8 K/km until it is saturated, while its dew point falls at 1.8 K/km. Above the cloud base it cools at 6.0 K/km. All the condensed water falls as rain before the ridge. Find the height of the cloud base, the temperature there, the temperature at the ridge, and the temperature of the air when it has come down to its first height on the other side.",
+  "steps": {
+    "h": {
+      "prompt": "Find the height h of the cloud base above the foot, in kilometres.",
+      "hint": "The gap of 12 K closes at 9.8 − 1.8 = 8.0 K per kilometre.",
+      "commonMistakes": [
+        "divided by 9.8 and forgot that the dew point falls too, which gives 1.22 km",
+        "added the two rates"
+      ]
+    },
+    "T_base": {
+      "prompt": "Find the temperature of the air at the cloud base, in °C.",
+      "hint": "T = 28 − 9.8 × 1.5.",
+      "commonMistakes": [
+        "gave the dew point at the ground, 16 °C",
+        "used the rate of the dew point"
+      ]
+    },
+    "T_top": {
+      "prompt": "Find the temperature of the air at the ridge, in °C.",
+      "hint": "From the base there are 3.0 − 1.5 = 1.5 km left, at 6.0 K/km.",
+      "commonMistakes": [
+        "used 9.8 K/km all the way, which gives −1.4 °C",
+        "used 6.0 K/km for the whole 3 km"
+      ]
+    },
+    "approach": {
+      "prompt": "At what rate does the air warm on the way down?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "6.0 K/km for the first 1.5 km and 9.8 K/km after that, back along the same path.",
+          "why": "To go back along the same path the air would need its water back, to evaporate it again. The water has rained out."
+        },
+        {
+          "id": "b",
+          "text": "6.0 K/km all the way, the rate of moist air.",
+          "why": "The slower rate comes from condensing or evaporating water. As soon as the air starts to sink and warm it is no longer saturated."
+        },
+        {
+          "id": "c",
+          "text": "9.8 K/km all the way, because no water is left to evaporate."
+        },
+        {
+          "id": "d",
+          "text": "It does not warm: it stays at the temperature of the ridge until it mixes.",
+          "why": "Sinking air is squeezed by the higher pressure below. With no heat exchanged, that work warms it."
+        }
+      ]
+    },
+    "T_down": {
+      "prompt": "Find the temperature of the air at the foot of the far side, in °C.",
+      "hint": "Add 9.8 × 3.0 K to the temperature at the ridge.",
+      "commonMistakes": [
+        "said that the air returns to 28 °C",
+        "subtracted in place of adding"
+      ]
+    }
+  },
+  "finalAnswerProse": "The cloud base is at 1.5 km and 13.3 °C, the ridge air is at 4.3 °C, and the air comes down at 33.7 °C, 5.7 K warmer than it started.",
+  "walkthrough": "The gap between temperature and dew point is 12 K at the ground and closes at 9.8 − 1.8 = 8.0 K per kilometre, so the cloud begins at h = 12/8.0 = 1.5 km.\n\nThe air there is at 28 − 9.8 × 1.5 = 13.3 °C. The dew point has fallen to 16 − 1.8 × 1.5 = 13.3 °C as well, a useful check.\n\nFrom there to the ridge is another 1.5 km at 6.0 K/km: 13.3 − 9.0 = 4.3 °C.\n\nOn the way down there is no water to evaporate, so the air warms at 9.8 K/km over the full 3.0 km: 4.3 + 29.4 = 33.7 °C.\n\nThe gain of 5.7 K is the latent heat of the water that was left on the mountain as rain. The arriving wind is warm and dry: a foehn."
+}

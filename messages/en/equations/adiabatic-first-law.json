@@ -1,0 +1,13 @@
+{
+  "name": "First Law Without Heat",
+  "whatItSolves": "Gives the change of internal energy when no heat enters or leaves: it is minus the work the system does. A gas that expands against a piston loses energy and cools; a gas that is squeezed gains energy and warms.",
+  "whenToUse": "Fast changes and well-insulated ones: a stroke of an engine or a pump, rising air, a sound wave. It holds whether or not the change is smooth.",
+  "whenNotTo": "When heat can follow the change, as in a slow process in contact with the surroundings.",
+  "commonMistakes": "Forgetting the sign: W is the work done by the system, so a compression has a negative W and a positive change of energy. Taking no heat to mean no change of temperature.",
+  "validity": "Exact for any closed system that exchanges no heat, reversible or not.",
+  "symbols": {
+    "Q": "Heat taken in by the system: zero.",
+    "dU": "Change of internal energy.",
+    "W": "Work done by the system. Negative when it is compressed."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "glossary": [
+    {
+      "slug": "isobaric-process",
+      "title": "Isobaric process",
+      "subtitle": "A change at constant pressure, such as heating a gas under a freely sliding piston. The work is the pressure times the change of volume, W = PΔV.",
+      "definition": [
+        "An isobaric process is a change during which the pressure stays the same, while the volume, the temperature and the energy may change. Everything heated in the open air is heated almost isobarically. The standard picture is a gas under a piston that slides freely and carries a fixed load. On a diagram of pressure against volume the path is a horizontal line.",
+        "The work done by the system is the rectangle under that line, W = PΔV. For n moles of an ideal gas this equals nRΔT, whatever the pressure. The heat pays for the work as well as for the rise in internal energy: Q = nC_PΔT, where C_P is larger than C_V by R. Two fifths of the heat become work in a gas of single atoms, two sevenths in air. If the only work is that of expansion, the heat equals the change of enthalpy.",
+        "At constant pressure the volume of a gas is proportional to its temperature in kelvin, which is Charles's law. Boiling in an open pan is isobaric and isothermal at once: a kilogram of water takes 2260 kJ, of which 170 kJ push the air aside. The ideal Brayton cycle of the gas turbine has two isobaric steps and the ideal Diesel cycle has one."
+      ],
+      "history": "Gay-Lussac reported in 1802 that gases heated at constant pressure from 0 to 100 °C all expand by the same fraction, 37.5 %, and credited earlier unpublished work of Jacques Charles. Delaroche and Bérard published heat capacities of gases at constant pressure in 1813. Clapeyron's diagram of 1834 made the work a visible area, and in 1842 Mayer explained the extra heat a gas needs at constant pressure as work. George Brayton patented an engine with burning at constant pressure in 1872.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "work-and-pv-diagrams"
+        }
+      ]
+    },
+    {
+      "slug": "isochoric-process",
+      "title": "Isochoric process",
+      "subtitle": "A change at constant volume, such as heating a gas in a rigid closed vessel. No work of expansion is done, so all the heat becomes internal energy.",
+      "definition": [
+        "An isochoric process is a change during which the volume stays the same. It is also called isovolumetric or isometric. Heating a gas in a closed rigid vessel is the standard case. On a diagram of pressure against volume the path is a vertical line, with no area under it.",
+        "Because no wall moves, no work of expansion is done, and the first law reduces to Q = ΔU: all the heat becomes internal energy. For n moles of a gas Q = nC_VΔT, where C_V is the heat capacity at constant volume. The pressure of an ideal gas is then proportional to its temperature in kelvin. Air shut in a jar at 20 °C and one atmosphere reaches 164 kPa at 200 °C and falls to 88 kPa at −18 °C.",
+        "The ideal Otto cycle of the petrol engine takes in and gives out its heat at constant volume, because the charge burns while the piston hardly moves. A bomb calorimeter burns samples in a rigid steel vessel and so measures the change of internal energy directly. Gas thermometers of fixed volume read temperature from pressure."
+      ],
+      "history": "About 1702 Guillaume Amontons found that the pressure of trapped air rises by about a third between cold and boiling water, and reasoned that at some lowest temperature it would vanish. Gibbs called a line of constant volume an isometric in 1873. Otto's four-stroke engine appeared in 1876, Berthelot's bomb calorimeter in 1881, and in 1888 John Joly reported direct measurements of the heat capacity of gases at constant volume.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "work-and-pv-diagrams"
+        }
+      ]
+    },
+    {
+      "slug": "isothermal-process",
+      "title": "Isothermal process",
+      "subtitle": "A change at constant temperature, kept so by heat flowing in or out. For an ideal gas the heat equals the work, Q = W = nRT ln(V₂/V₁).",
+      "definition": [
+        "An isothermal process is a change during which the temperature stays the same. Heat usually has to flow to keep it so: a gas that expands slowly in contact with a large body at the same temperature, a heat reservoir, takes in heat as fast as it does work. Zero heat is a different condition, that of an adiabatic process.",
+        "The internal energy of an ideal gas depends on temperature alone, so along an isotherm ΔU = 0 and the heat equals the work. The product of pressure and volume is constant, which is Boyle's law, and the work is W = nRT ln(V₂/V₁). Only the ratio of the volumes counts: every doubling gives the same work, 1729 J per mole at 300 K. From 10 to 25 litres it is 2286 J.",
+        "Compressing a gas isothermally from the temperature of its surroundings takes the least work, so large compressors work in stages with cooling between them. Two of the four steps of the ideal Carnot cycle are isothermal. Melting and boiling at constant pressure are isothermal too, but there the internal energy rises. Real changes are isothermal only approximately, when they are slow enough for heat to keep up."
+      ],
+      "history": "Boyle published the law of the isotherm for air in 1662, and Mariotte found it independently in 1679. Humboldt drew isothermal lines on a map in 1817. Carnot built his ideal engine of 1824 from two isothermal and two adiabatic steps, and Clapeyron drew them as curves in 1834. Thomas Andrews measured the isotherms of carbon dioxide in the 1860s and found the critical point at about 31 °C.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "isothermal-and-adiabatic-processes"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "work-and-pv-diagrams"
+        }
+      ]
+    },
+    {
+      "slug": "cv-cp",
+      "title": "Heat capacity at constant volume and pressure (C_v, C_p)",
+      "subtitle": "The two heat capacities of a gas: at fixed volume, and the larger one at fixed pressure, where the gas also does work. For one mole of ideal gas they differ by R.",
+      "definition": [
+        "A gas has two heat capacities. C_V is the heat that warms it by one kelvin while its volume is fixed, and C_P the heat that does so while its pressure is fixed and it can expand. C_P is larger, because an expanding gas does work on its surroundings and the heat has to pay for that too.",
+        "For one mole of an ideal gas the difference is exactly the gas constant, C_P − C_V = R = 8.314 J/(mol·K), which is Mayer's relation. The values themselves depend on the molecules: 12.5 and 20.8 J/(mol·K) for single atoms such as helium, 20.8 and 29.1 for nitrogen and air near room temperature. Both rise with temperature as rotation and vibration join in, but the difference stays the same.",
+        "The ratio γ = C_P/C_V, 5/3 for single atoms and 1.40 for air, sets how strongly a gas heats when it is squeezed with no heat exchanged, and enters the speed of sound. The internal energy of an ideal gas changes by nC_VΔT in every process, not only at constant volume. In liquids and solids the two capacities are nearly equal because they hardly expand: the difference is about 1 % in water and 3 % in copper."
+      ],
+      "history": "Delaroche and Bérard published heat capacities of gases at constant pressure in 1813. Laplace used the ratio of the two capacities to correct the speed of sound in 1816, and Clément and Desormes published a way to measure it in 1819. In 1842 Julius von Mayer explained the difference as the work of expansion and computed from it the mechanical value of heat. Kundt and Warburg found the ratio 1.67 in mercury vapour in 1876, and John Joly reported direct measurements at constant volume in 1888.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "heat-capacity-and-calorimetry"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "isothermal-and-adiabatic-processes"
+        }
+      ]
+    }
+  ]
+}

@@ -1941,6 +1941,33 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   TriplePointCellScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/triple-point-cell-scene").then((m) => ({ default: m.TriplePointCellScene })),
   ),
+  GasEnergySharesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/gas-energy-shares-scene").then((m) => ({ default: m.GasEnergySharesScene })),
+  ),
+  LapTotalsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/lap-totals-scene").then((m) => ({ default: m.LapTotalsScene })),
+  ),
+  ThreeVesselsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/three-vessels-scene").then((m) => ({ default: m.ThreeVesselsScene })),
+  ),
+  ChooseBoundaryScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/choose-boundary-scene").then((m) => ({ default: m.ChooseBoundaryScene })),
+  ),
+  EnthalpyLevelsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/enthalpy-levels-scene").then((m) => ({ default: m.EnthalpyLevelsScene })),
+  ),
+  IsobaricHeatingScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/isobaric-heating-scene").then((m) => ({ default: m.IsobaricHeatingScene })),
+  ),
+  ClosedJarScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/closed-jar-scene").then((m) => ({ default: m.ClosedJarScene })),
+  ),
+  IsothermDoublingsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/isotherm-doublings-scene").then((m) => ({ default: m.IsothermDoublingsScene })),
+  ),
+  HeatCapacityPairScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/heat-capacity-pair-scene").then((m) => ({ default: m.HeatCapacityPairScene })),
+  ),
 
   // ─── Module 5 kinetic-theory (thermo sprint 2026-06-20) ───
   GasLawsTripleScene: lazyScene(() =>
@@ -1981,6 +2008,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   PvDiagramScene: lazyScene(() =>
     import("@/components/physics/work-and-pv-diagrams/pv-diagram-scene").then((m) => ({ default: m.PvDiagramScene })),
   ),
+  TwoPathsPvScene: lazyScene(() =>
+    import("@/components/physics/work-and-pv-diagrams/two-paths-pv-scene").then((m) => ({ default: m.TwoPathsPvScene })),
+  ),
   CycleWorkScene: lazyScene(() =>
     import("@/components/physics/work-and-pv-diagrams/cycle-work-scene").then((m) => ({ default: m.CycleWorkScene })),
   ),
@@ -1992,6 +2022,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   ThreeDiscoveriesTimelineScene: lazyScene(() =>
     import("@/components/physics/internal-energy-and-the-first-law/three-discoveries-timeline-scene").then((m) => ({ default: m.ThreeDiscoveriesTimelineScene })),
+  ),
+  TwoRoutesSameEnergyScene: lazyScene(() =>
+    import("@/components/physics/internal-energy-and-the-first-law/two-routes-same-energy-scene").then((m) => ({ default: m.TwoRoutesSameEnergyScene })),
   ),
   IsothermalVsAdiabaticScene: lazyScene(() =>
     import("@/components/physics/isothermal-and-adiabatic-processes/isothermal-vs-adiabatic-scene").then((m) => ({ default: m.IsothermalVsAdiabaticScene })),
@@ -2007,6 +2040,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   CloudFormationScene: lazyScene(() =>
     import("@/components/physics/isothermal-and-adiabatic-processes/cloud-formation-scene").then((m) => ({ default: m.CloudFormationScene })),
+  ),
+  JouleFreeExpansionScene: lazyScene(() =>
+    import("@/components/physics/isothermal-and-adiabatic-processes/joule-free-expansion-scene").then((m) => ({ default: m.JouleFreeExpansionScene })),
   ),
 
   // ─── Module 3 second-law (thermo sprint 2026-06-20) ───
@@ -2756,6 +2792,29 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   ZerothLawScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/zeroth-law-scene").then((m) => ({ default: m.ZerothLawScene })),
+  ),
+  // Thermodynamics dictionary, wave 2 set 3
+  ReservoirSizeScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/reservoir-size-scene").then((m) => ({ default: m.ReservoirSizeScene })),
+  ),
+  HeatingInStepsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/heating-in-steps-scene").then((m) => ({ default: m.HeatingInStepsScene })),
+  ),
+  ThreeExpansionsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/three-expansions-scene").then((m) => ({ default: m.ThreeExpansionsScene })),
+  ),
+  StateEquationScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/state-equation-scene").then((m) => ({ default: m.StateEquationScene })),
+  ),
+  // Thermodynamics dictionary, wave 2 set 2
+  LoadedPistonScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/loaded-piston-scene").then((m) => ({ default: m.LoadedPistonScene })),
+  ),
+  PistonWavesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/piston-waves-scene").then((m) => ({ default: m.PistonWavesScene })),
+  ),
+  RoundTripCostScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/round-trip-cost-scene").then((m) => ({ default: m.RoundTripCostScene })),
   ),
 };
 

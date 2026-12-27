@@ -1,242 +1,223 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
-  FONT_HUD,
-  FONT_HUD_SMALL,
-  FONT_HUD_LARGE,
   SCENE_CANVAS_CLASS,
   SCENE_HEIGHT_DEFAULT,
-  applyDpr,
-  hexToRgba,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
   drawArrow,
-  drawSectionTitle,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useSceneHover,
   useSceneSize,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
-import {
-  modeAccount,
-  MODE_LABELS,
-  type ProcessMode,
-  type FirstLawAccount,
-} from "@/lib/physics/thermodynamics/first-law";
+} from "@/components/physics/_shared";
+import { LinkedRow, signed, strokeLine } from "@/components/physics/dictionary-thermodynamics/heat-kit";
+import { PROCESS_PRESETS, firstLaw, type ProcessPreset } from "@/lib/physics/thermodynamics/first-law";
+
+/** Largest heat or work the sliders allow, J, either way. */
+const FLOW_MAX = 1000;
+/** ΔU can reach twice that, so the axis does too. */
+const AXIS_MAX = 2 * FLOW_MAX;
+const TICKS = [-2000, -1000, 0, 1000, 2000] as const;
+const PRESETS: readonly ProcessPreset[] = ["heating", "expansion", "stirring", "cycle"];
 
 /**
- * FIG.05a — the first law as live bookkeeping.
- *
- * A box stands for the system. Heat Q flows in from below (amber); work W is
- * done out to the right (cyan). The tall bar is the internal energy U, and it
- * rises or falls by exactly ΔU = Q − W as the sliders move. Three modes wire the
- * two flows differently: an engine takes heat in and pushes work out; pure
- * heating sends every joule into U; friction does work *on* the box with no heat
- * at all, and U still climbs. The running equation underneath always balances —
- * that is the whole content of the first law.
+ * The first law as an account: a cylinder with its heat and work arrows, and
+ * beside it the same two amounts as bars that add up to ΔU. A full cycle locks
+ * W to Q, because the gas ends in the state it started from.
  */
-
-const MODES: ProcessMode[] = ["engine", "heating", "friction"];
-const U0 = 1200; // J baseline internal energy, for the bar
-
 export function FirstLawAccountingScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const t = useTranslations("scenes.firstLawAccounting");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-
-  const [mode, setMode] = useState<ProcessMode>("engine");
-  const [qIn, setQIn] = useState(1000); // J
-  const [wOut, setWOut] = useState(600); // J
-
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.58,
+    ratio: 0.52,
     maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 320,
+    minHeight: 300,
+    fullView: "fill",
+  });
+  const [heat, setHeat] = useState(PROCESS_PRESETS.expansion.Q);
+  const [work, setWork] = useState(PROCESS_PRESETS.expansion.W);
+  const [cycle, setCycle] = useState(false);
+
+  const { Q, W, deltaU } = firstLaw(heat, work);
+  const changeHeat = (value: number) => {
+    setHeat(value);
+    if (cycle) setWork(value);
+  };
+  const changeWork = (value: number) => {
+    setWork(value);
+    if (cycle) setHeat(value);
+  };
+  const choose = (preset: ProcessPreset) => {
+    setHeat(PROCESS_PRESETS[preset].Q);
+    setWork(PROCESS_PRESETS[preset].W);
+    setCycle(preset === "cycle");
+  };
+  const isPreset = (preset: ProcessPreset) =>
+    cycle ? preset === "cycle" : preset !== "cycle" && heat === PROCESS_PRESETS[preset].Q && work === PROCESS_PRESETS[preset].W;
+
+  // ---- Layout: the cylinder on one side, the account on the other ----
+  const u = (n: number) => n * tokens.scale;
+  const systemWidth = Math.max(u(100), Math.min(width * 0.36, u(250)));
+  const system = {
+    cx: systemWidth / 2,
+    half: Math.min(systemWidth * 0.3, u(56)),
+    top: height * 0.36,
+    bottom: height * 0.68,
+  };
+  const left = systemWidth + u(44);
+  const right = width - u(8);
+  const top = u(44);
+  const bottom = height - u(20);
+  const lane = (right - left) / 3;
+  const barHalf = Math.min(lane * 0.3, u(30));
+  const barX = (i: number) => left + lane * (i + 0.5);
+  const toY = (joules: number) => bottom - ((joules + AXIS_MAX) / (2 * AXIS_MAX)) * (bottom - top);
+  const zero = toY(0);
+  const arrow = (joules: number) => u(16) + (Math.abs(joules) / FLOW_MAX) * u(28);
+
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    if (x < systemWidth) {
+      if (y > system.bottom) return "heat";
+      if (y < system.top) return "work";
+      return Math.abs(x - system.cx) <= system.half + u(4) ? "change" : null;
+    }
+    if (x < left || x > right || y < top - u(24) || y > bottom + u(4)) return null;
+    return (["heat", "work", "change"] as const)[Math.min(2, Math.floor((x - left) / lane))];
   });
 
-  const account = modeAccount(mode, qIn, wOut);
-
+  // A static drawing: it repaints whenever the component renders.
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
+    const ctx = syncCanvas(canvas, width, height);
     if (!ctx) return;
-    draw(ctx, tokens, { mode, account }, width, height);
-  }, [mode, account, tokens, width, height]);
+    const bounds = { width, height };
+    const small = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall } as const;
+    const alpha = (key: string) => (activeKey && activeKey !== key && ["heat", "work", "change"].includes(activeKey) ? 0.35 : 1);
 
-  // which sliders are live in this mode
-  const qLive = mode !== "friction";
-  const wLive = mode !== "heating";
+    // ---- The cylinder ----
+    ctx.globalAlpha = alpha("change");
+    ctx.fillStyle = hexToRgba(tokens.mint, 0.12 + 0.3 * Math.max(0, deltaU / AXIS_MAX));
+    ctx.fillRect(system.cx - system.half, system.top, system.half * 2, system.bottom - system.top);
+    ctx.strokeStyle = tokens.axes;
+    ctx.lineWidth = u(2);
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(system.cx - system.half, system.top - u(14));
+    ctx.lineTo(system.cx - system.half, system.bottom);
+    ctx.lineTo(system.cx + system.half, system.bottom);
+    ctx.lineTo(system.cx + system.half, system.top - u(14));
+    ctx.stroke();
+    ctx.lineWidth = u(5);
+    strokeLine(ctx, system.cx - system.half + u(3), system.top, system.cx + system.half - u(3), system.top);
+    drawLabel(ctx, t("system"), system.cx, (system.top + system.bottom) / 2, { ...small, color: tokens.textBright, align: "center", direction: "inherit" });
+    ctx.globalAlpha = 1;
+
+    // Work through the piston, heat through the floor
+    ctx.globalAlpha = alpha("work");
+    const workNear = system.top - u(6);
+    const workFar = workNear - arrow(W);
+    if (W > 0) drawArrow(ctx, system.cx, workNear, system.cx, workFar, tokens.cyan, u(3), u(9));
+    if (W < 0) drawArrow(ctx, system.cx, workFar, system.cx, workNear, tokens.cyan, u(3), u(9));
+    drawLabel(ctx, t(W > 0 ? "workOut" : W < 0 ? "workIn" : "noWork"), system.cx, W === 0 ? workNear - u(16) : workFar - u(10), {
+      ...small,
+      color: W === 0 ? tokens.textLabel : tokens.cyan,
+      align: "center",
+      direction: "inherit",
+    });
+    ctx.globalAlpha = alpha("heat");
+    const heatNear = system.bottom + u(6);
+    const heatFar = heatNear + arrow(Q);
+    if (Q > 0) drawArrow(ctx, system.cx, heatFar, system.cx, heatNear, tokens.amber, u(3), u(9));
+    if (Q < 0) drawArrow(ctx, system.cx, heatNear, system.cx, heatFar, tokens.amber, u(3), u(9));
+    drawLabel(ctx, t(Q > 0 ? "heatIn" : Q < 0 ? "heatOut" : "noHeat"), system.cx, Q === 0 ? heatNear + u(16) : heatFar + u(10), {
+      ...small,
+      color: Q === 0 ? tokens.textLabel : tokens.amber,
+      align: "center",
+      direction: "inherit",
+    });
+    ctx.globalAlpha = 1;
+
+    // ---- The account ----
+    drawLabel(ctx, t("axis"), left - u(36), u(12), { ...small, color: tokens.textDim, font: tokens.fontLabel, direction: "inherit" });
+    ctx.lineWidth = 1;
+    for (const joules of TICKS) {
+      const y = toY(joules);
+      ctx.strokeStyle = joules === 0 ? tokens.axes : hexToRgba(tokens.axes, 0.3);
+      strokeLine(ctx, left, y, right, y);
+      drawLabel(ctx, signed(joules, 0), left - u(5), y, { ...small, align: "right" });
+    }
+    const bars = [
+      { key: "heat", name: "+Q", from: 0, to: Q, color: tokens.amber },
+      { key: "work", name: "−W", from: Q, to: deltaU, color: tokens.cyan },
+      { key: "change", name: "ΔU", from: 0, to: deltaU, color: tokens.mint },
+    ] as const;
+    bars.forEach((bar, i) => {
+      const x = barX(i);
+      const y0 = toY(bar.from);
+      const y1 = toY(bar.to);
+      ctx.globalAlpha = alpha(bar.key);
+      ctx.fillStyle = hexToRgba(bar.color, 0.45);
+      ctx.fillRect(x - barHalf, Math.min(y0, y1), barHalf * 2, Math.abs(y1 - y0));
+      ctx.strokeStyle = bar.color;
+      ctx.lineWidth = u(activeKey === bar.key ? 3 : 2);
+      strokeLine(ctx, x - barHalf, y1, x + barHalf, y1);
+      drawLabel(ctx, bar.name, x, u(31), { ...small, color: bar.color, font: tokens.fontHud, align: "center" });
+      ctx.globalAlpha = 1;
+      // Where one bar ends the next begins
+      if (i < 2) {
+        ctx.strokeStyle = hexToRgba(tokens.textBright, 0.5);
+        ctx.lineWidth = u(1);
+        ctx.setLineDash([u(3), u(3)]);
+        strokeLine(ctx, x + barHalf, y1, barX(i + 1) - barHalf, y1);
+        ctx.setLineDash([]);
+      }
+    });
+    ctx.strokeStyle = tokens.axes;
+    ctx.lineWidth = 1;
+    strokeLine(ctx, left, zero, right, zero);
+  });
+
+  const joules = (value: number) => `${signed(value, 0)} J`;
 
   return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="A box represents a thermodynamic system. Heat flows in, work flows out, and the internal-energy bar changes by ΔU = Q − W. Sliders set the heat and work; buttons switch between engine, heating, and friction modes."
-      />
-      <div className="mt-3 flex flex-col gap-2 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="flex items-center gap-3" style={{ opacity: qLive ? 1 : 0.4 }}>
-          <span className="w-36 shrink-0">heat in Q: {qIn} J</span>
-          <input
-            type="range"
-            min={0}
-            max={2000}
-            step={50}
-            value={qIn}
-            disabled={!qLive}
-            onChange={(e) => setQIn(parseFloat(e.target.value))}
-            className="flex-1"
-            style={{ accentColor: "var(--color-amber)" }}
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas ref={canvasRef} role="img" aria-label={t("aria")} className={SCENE_CANVAS_CLASS} style={{ width, height }} />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: t("heat"), value: joules(Q), color: "var(--color-amber)", guideKey: "heat" },
+              { label: t("work"), value: joules(W), color: "var(--color-cyan)", guideKey: "work" },
+              { label: t("change"), value: joules(deltaU), color: "var(--color-mint)", guideKey: "change" },
+            ]}
           />
-        </span>
-        <span className="flex items-center gap-3" style={{ opacity: wLive ? 1 : 0.4 }}>
-          <span className="w-36 shrink-0">work out W: {wOut} J</span>
-          <input
-            type="range"
-            min={0}
-            max={2000}
-            step={50}
-            value={wOut}
-            disabled={!wLive}
-            onChange={(e) => setWOut(parseFloat(e.target.value))}
-            className="flex-1"
-            style={{ accentColor: "var(--color-cyan)" }}
-          />
-        </span>
-      </div>
-      <div className="mt-2 flex flex-wrap gap-2 font-mono text-xs">
-        {MODES.map((m) => (
-          <button
-            key={m}
-            type="button"
-            onClick={() => setMode(m)}
-            className="cursor-pointer rounded-sm border px-2 py-0.5"
-            style={
-              mode === m
-                ? { borderColor: "var(--color-cyan)", color: "var(--color-cyan)" }
-                : { borderColor: "var(--color-fg-4)", color: "var(--color-fg-3)" }
-            }
-          >
-            {MODE_LABELS[m]}
-          </button>
-        ))}
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider label={t("heatSlider")} guideKey="heatSlider" value={heat} min={-FLOW_MAX} max={FLOW_MAX} step={50} onChange={changeHeat} display={joules(heat)} />
+          <SceneSlider label={t("workSlider")} guideKey="workSlider" value={work} min={-FLOW_MAX} max={FLOW_MAX} step={50} onChange={changeWork} display={joules(work)} />
+          <LinkedRow guideKey="process">
+            {PRESETS.map((preset) => (
+              <Button key={preset} active={isPreset(preset)} onClick={() => choose(preset)}>
+                {t(preset)}
+              </Button>
+            ))}
+          </LinkedRow>
+        </SceneControlGroup>
       </div>
     </div>
   );
-}
-
-interface DrawState {
-  mode: ProcessMode;
-  account: FirstLawAccount;
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  s: DrawState,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-
-  const { Q, W: work, deltaU } = s.account;
-
-  drawSectionTitle(ctx, 16, 10, "THE SYSTEM — ΔU = Q − W", tokens.textMute);
-
-  // ── system box (left-centre) ──
-  const boxX = W * 0.26;
-  const boxY = H * 0.28;
-  const boxW = W * 0.24;
-  const boxH = H * 0.4;
-
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.lineWidth = 2;
-  ctx.strokeRect(boxX, boxY, boxW, boxH);
-  ctx.fillStyle = hexToRgba(tokens.mint, 0.1 + Math.max(0, Math.min(0.35, deltaU / 3000)));
-  ctx.fillRect(boxX, boxY, boxW, boxH);
-  ctx.fillStyle = tokens.textBright;
-  ctx.font = FONT_HUD;
-  ctx.textAlign = "center";
-  ctx.fillText("system", boxX + boxW / 2, boxY + boxH / 2 - 6);
-  ctx.fillStyle = tokens.textMute;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillText("internal energy U", boxX + boxW / 2, boxY + boxH / 2 + 10);
-  ctx.textAlign = "left";
-
-  // ── heat-in arrow (from below) ──
-  if (Q > 0) {
-    drawArrow(
-      ctx,
-      boxX + boxW / 2,
-      boxY + boxH + 46,
-      boxX + boxW / 2,
-      boxY + boxH + 6,
-      tokens.amber,
-      2 + Math.min(4, Q / 400),
-      9,
-    );
-    ctx.fillStyle = tokens.amber;
-    ctx.font = FONT_HUD_SMALL;
-    ctx.textAlign = "center";
-    ctx.fillText(`Q = ${Q} J`, boxX + boxW / 2, boxY + boxH + 60);
-    ctx.textAlign = "left";
-  }
-
-  // ── work arrow (out to the right, or in from the right if negative) ──
-  const wy = boxY + boxH / 2;
-  if (work > 0) {
-    drawArrow(ctx, boxX + boxW + 4, wy, boxX + boxW + 56, wy, tokens.cyan, 2 + Math.min(4, work / 400), 9);
-    ctx.fillStyle = tokens.cyan;
-  } else if (work < 0) {
-    // work done ON the system (friction): arrow points inward
-    drawArrow(ctx, boxX + boxW + 56, wy, boxX + boxW + 4, wy, tokens.cyan, 2 + Math.min(4, -work / 400), 9);
-    ctx.fillStyle = tokens.cyan;
-  }
-  if (work !== 0) {
-    ctx.font = FONT_HUD_SMALL;
-    ctx.textAlign = "center";
-    ctx.fillText(`W = ${work} J`, boxX + boxW + 30, wy - 10);
-    ctx.textAlign = "left";
-  }
-
-  // ── internal-energy bar (right side) ──
-  const barX = W * 0.74;
-  const barW = 34;
-  const barBase = H * 0.78;
-  const barFullH = H * 0.5;
-  const uMax = U0 + 2000;
-  const uNow = U0 + deltaU;
-  const baseFrac = U0 / uMax;
-  const nowFrac = Math.max(0, Math.min(1, uNow / uMax));
-
-  // track
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.lineWidth = 1;
-  ctx.strokeRect(barX, barBase - barFullH, barW, barFullH);
-  // baseline U
-  ctx.fillStyle = hexToRgba(tokens.textFaint, 0.5);
-  ctx.fillRect(barX, barBase - barFullH * baseFrac, barW, barFullH * baseFrac);
-  // delta region
-  const deltaColor = deltaU >= 0 ? tokens.mint : tokens.red;
-  const top = barBase - barFullH * nowFrac;
-  const baseTop = barBase - barFullH * baseFrac;
-  ctx.fillStyle = hexToRgba(deltaColor, 0.7);
-  ctx.fillRect(barX, Math.min(top, baseTop), barW, Math.abs(top - baseTop));
-
-  ctx.fillStyle = tokens.textMute;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "center";
-  ctx.fillText("U", barX + barW / 2, barBase + 14);
-  ctx.fillStyle = deltaColor;
-  ctx.fillText(`${deltaU >= 0 ? "+" : ""}${deltaU} J`, barX + barW / 2, barBase - barFullH - 8);
-  ctx.textAlign = "left";
-
-  // ── running equation ──
-  ctx.font = FONT_HUD_LARGE;
-  ctx.textAlign = "center";
-  ctx.fillStyle = tokens.textBright;
-  const eq = `ΔU = Q − W  =  ${Q} − (${work})  =  ${deltaU} J`;
-  ctx.fillText(eq, W / 2, H - 10);
-  ctx.textAlign = "left";
 }

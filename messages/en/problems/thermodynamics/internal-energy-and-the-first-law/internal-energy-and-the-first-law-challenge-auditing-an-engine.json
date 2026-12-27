@@ -1,0 +1,53 @@
+{
+  "statement": "The maker of a small steam engine claims a shaft power of 12 kW. A test over many cycles finds that the furnace gives the engine 2.50 MJ of heat a minute, that 14.0 kg of cooling water a minute passes through and warms by 30 K, and that 0.21 MJ a minute is lost to the air. Take c = 4186 J/(kg·K). Find the heat carried off by the cooling water, the power the first law leaves for the shaft, and how much of the claim has no source.",
+  "steps": {
+    "approach": {
+      "prompt": "The engine runs steadily, cycle after cycle. What does the first law say about it?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The work equals the heat taken from the furnace.",
+          "why": "That ignores the heat given off. Over a cycle the work equals the net heat: heat in minus heat out."
+        },
+        {
+          "id": "b",
+          "text": "The work equals the heat taken in minus all the heat given off."
+        },
+        {
+          "id": "c",
+          "text": "The work can have any value below the heat taken in.",
+          "why": "The heat given off has been measured here, and that fixes the work exactly. A smaller value would mean that energy had vanished."
+        },
+        {
+          "id": "d",
+          "text": "Nothing, because the internal energy of the steam changes all the time.",
+          "why": "It changes within a cycle, but over a complete cycle the steam returns to its starting state and ΔU is zero."
+        }
+      ]
+    },
+    "Qw": {
+      "prompt": "Find the heat the cooling water carries off, in MJ per minute.",
+      "hint": "Q = m·c·ΔT for the water that passes in one minute.",
+      "commonMistakes": [
+        "forgot to convert joules to megajoules"
+      ]
+    },
+    "P": {
+      "prompt": "Find the power left for the shaft, in kW.",
+      "hint": "Subtract both heat flows out from the heat flow in, then change MJ per minute into kW: 1 MJ/min = 1000/60 kW.",
+      "commonMistakes": [
+        "left out the heat lost to the air",
+        "forgot to divide by 60 seconds"
+      ]
+    },
+    "excess": {
+      "prompt": "Find how much of the claimed 12 kW has no source, in kW.",
+      "hint": "Compare the claim with the power the energy balance leaves.",
+      "commonMistakes": [
+        "subtracted from the furnace power instead of the claim"
+      ]
+    }
+  },
+  "finalAnswerProse": "The cooling water carries off 1.76 MJ a minute, the shaft can deliver 8.86 kW, and 3.14 kW of the claim has no source.",
+  "walkthrough": "The cooling water takes 14.0 × 4186 × 30 = 1 758 120 J, or 1.76 MJ, each minute.\n\nThe engine returns to the same state after every cycle, so its net work equals its net heat: 2.50 − 1.758 − 0.21 = 0.532 MJ a minute. That is 532 000 / 60 = 8860 W = 8.86 kW.\n\nThe claim exceeds this by 12 − 8.86 = 3.14 kW. Either the claim is wrong or one of the heat flows was measured badly. Engine tests are checked in this way: the energy account must close."
+}

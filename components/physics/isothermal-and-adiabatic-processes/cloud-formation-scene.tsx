@@ -1,222 +1,336 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
-  FONT_HUD,
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawFocusRing,
+  drawLabel,
   hexToRgba,
-  drawSectionTitle,
+  syncCanvas,
+  useSceneHover,
   useSceneSize,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
-import {
-  DRY_ADIABATIC_LAPSE_RATE,
-  parcelTemperatureAfterAscent,
-} from "@/lib/physics/thermodynamics/processes";
+} from "@/components/physics/_shared";
+import { cloudBaseKm, dewPoint, risingAir } from "@/lib/physics/thermodynamics/sealed-gas";
+
+/** Air temperature at the ground, °C. */
+const SURFACE_C = 24;
+const MAX_KM = 4;
+/** Top of the height axis, km: the legend sits above the highest point of the curves. */
+const AXIS_KM = 4.9;
+const T_MIN = -20;
+const T_MAX = 36;
+const T_TICKS = [-20, -10, 0, 10, 20, 30];
+const KM_TICKS = [0, 1, 2, 3, 4];
+/** Puffs of the cloud: position across the column and size, as shares of its width. */
+const PUFFS = [
+  [0.2, 0.16],
+  [0.34, 0.21],
+  [0.5, 0.24],
+  [0.67, 0.2],
+  [0.81, 0.16],
+] as const;
+
+type Curve = "temperature" | "dew" | "dry";
+
+const signed = (v: number, digits: number) => {
+  const text = v.toFixed(digits);
+  return Number(text) === 0 ? (0).toFixed(digits) : text.replace("-", "−");
+};
 
 /**
- * FIG.07c — how an adiabat makes a cloud.
- *
- * A moist air parcel is nudged upward. Pressure falls with height, so the parcel
- * expands; sealed from the air around it, it does that expansion adiabatically
- * and cools at the dry rate, about 9.8 K per kilometre. Raise it far enough and
- * its temperature meets the dew point — the lifting condensation level — and the
- * vapour it carries condenses into droplets. That altitude is the flat base you
- * see on every fair-weather cumulus. Drag the parcel up to find it.
+ * FIG.08d — a parcel of moist air is lifted. It expands, cools at 9.8 K/km and
+ * meets its dew point at the cloud base; above it the heat of condensation
+ * slows the cooling to about 6 K/km.
  */
-
-const T_SURFACE_C = 24; // °C at the ground
-const DEWPOINT_SURFACE_C = 11; // °C — the moisture the parcel carries
-const MAX_KM = 4;
-// dew point falls slowly with height (~1.8 K/km); parcel falls at ~9.8 K/km.
-const DEWPOINT_LAPSE = 1.8;
-// LCL where parcel temp meets dew point:
-const LCL_KM =
-  (T_SURFACE_C - DEWPOINT_SURFACE_C) / (DRY_ADIABATIC_LAPSE_RATE - DEWPOINT_LAPSE);
-
 export function CloudFormationScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const t = useTranslations("scenes.cloudFormation");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const [km, setKm] = useState(0.4);
-
   const { width, height } = useSceneSize(containerRef, {
     ratio: 0.62,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
+    maxHeight: 400,
     minHeight: 320,
+    fullView: "fill",
+  });
+  const [km, setKm] = useState(0.8);
+  const [humidity, setHumidity] = useState(50);
+
+  const surfaceDew = dewPoint(SURFACE_C, humidity / 100);
+  const base = cloudBaseKm(SURFACE_C, surfaceDew);
+  const air = risingAir(SURFACE_C, surfaceDew, km);
+
+  // ---- Layout: the sky, then the graph on the same height axis ----
+  const u = (n: number) => n * tokens.scale;
+  const top = u(28);
+  const bottom = height - u(42);
+  const sky = { left: u(26), right: u(26) + (width - u(40)) * 0.34 };
+  const plot = { left: sky.right + u(14), right: width - u(10) };
+  const toY = (k: number) => bottom - (k / AXIS_KM) * (bottom - top);
+  const toKm = (y: number) => Math.min(MAX_KM, Math.max(0, ((bottom - y) / (bottom - top)) * AXIS_KM));
+  const toX = (c: number) => plot.left + ((c - T_MIN) / (T_MAX - T_MIN)) * (plot.right - plot.left);
+  const at = (curve: Curve, k: number) => {
+    const s = risingAir(SURFACE_C, surfaceDew, k);
+    return curve === "temperature" ? s.temperature : curve === "dew" ? s.dewPoint : s.dry;
+  };
+  const parcel = {
+    x: (sky.left + sky.right) / 2,
+    y: toY(km),
+    r: Math.min((sky.right - sky.left) * 0.2, (bottom - top) * 0.075) * Math.cbrt(air.volume),
+  };
+  const nearest = (x: number, y: number): Curve => {
+    const k = toKm(y);
+    const gap = (c: Curve) => Math.abs(x - toX(at(c, k)));
+    const curves: Curve[] = k > base ? ["temperature", "dry"] : ["temperature", "dew"];
+    return curves.reduce((best, c) => (gap(c) < gap(best) ? c : best));
+  };
+  const inPlot = (x: number, y: number) => x >= plot.left && x <= plot.right && y >= top && y <= bottom;
+
+  const { activeKey, pointer } = useSceneHover(canvasRef, (x, y) => {
+    if (Math.hypot(x - parcel.x, y - parcel.y) < parcel.r + u(6)) return "volume";
+    if (Math.abs(y - toY(base)) < u(6) && x >= sky.left && x < plot.left) return "base";
+    return inPlot(x, y) ? nearest(x, y) : null;
   });
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
+    const ctx = syncCanvas(canvas, width, height);
     if (!ctx) return;
-    draw(ctx, tokens, km, width, height);
-  }, [km, tokens, width, height]);
+    const on = (...keys: string[]) => activeKey !== null && keys.includes(activeKey);
+    const bounds = { width, height };
+    const small = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall } as const;
+    const prose = { bounds, color: tokens.textDim, font: tokens.fontLabel, direction: "inherit" } as const;
+    const colors: Record<Curve, string> = { temperature: tokens.red, dew: tokens.blue, dry: tokens.textLabel };
+    const line = (ax: number, ay: number, bx: number, by: number) => {
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(bx, by);
+      ctx.stroke();
+    };
 
-  const parcelTempC = T_SURFACE_C - DRY_ADIABATIC_LAPSE_RATE * km;
-  const condensing = km >= LCL_KM;
+    // ---- Axes ----
+    ctx.lineWidth = 1;
+    for (const k of KM_TICKS) {
+      ctx.strokeStyle = tokens.grid;
+      line(plot.left, toY(k), plot.right, toY(k));
+      ctx.strokeStyle = tokens.axes;
+      line(sky.left - u(4), toY(k), sky.left, toY(k));
+      drawLabel(ctx, String(k), sky.left - u(8), toY(k), { ...small, align: "right" });
+    }
+    ctx.strokeStyle = tokens.axes;
+    line(sky.left, top, sky.left, bottom);
+    line(sky.left, bottom, sky.right, bottom);
+    line(plot.left, top, plot.left, bottom);
+    line(plot.left, bottom, plot.right, bottom);
+    for (const c of T_TICKS) {
+      line(toX(c), bottom, toX(c), bottom + u(4));
+      drawLabel(ctx, signed(c, 0), toX(c), bottom + u(13), { ...small, align: "center" });
+    }
+    drawLabel(ctx, t("heightAxis"), u(6), top - u(15), prose);
+    drawLabel(ctx, t("temperatureAxis"), (plot.left + plot.right) / 2, bottom + u(31), { ...prose, align: "center" });
+
+    // ---- Cloud, flat at the base and as high as the parcel ----
+    const skyW = sky.right - sky.left;
+    if (air.condensing) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(sky.left + 1, top, skyW - 1, toY(base) - top);
+      ctx.clip();
+      ctx.fillStyle = hexToRgba(tokens.textLabel, 0.28);
+      const cloudTop = parcel.y - parcel.r * 0.6;
+      const depth = Math.max(0, toY(base) - cloudTop);
+      ctx.beginPath();
+      for (const [px, size] of PUFFS) {
+        const tall = depth * (0.55 + 1.9 * size);
+        const r = Math.min(skyW * size, tall);
+        const x = sky.left + skyW * px;
+        const crown = toY(base) - (tall - r);
+        ctx.moveTo(x + r, crown);
+        ctx.arc(x, crown, r, 0, Math.PI * 2);
+        ctx.rect(x - r, crown, 2 * r, toY(base) - crown);
+      }
+      ctx.fill("nonzero");
+      ctx.restore();
+    }
+
+    // ---- Cloud base ----
+    ctx.strokeStyle = tokens.amber;
+    ctx.lineWidth = u(on("base", "humidity") ? 2.5 : 1.5);
+    ctx.setLineDash([u(5), u(4)]);
+    line(sky.left, toY(base), plot.right, toY(base));
+    ctx.setLineDash([]);
+
+    // ---- Curves: temperature across, height up ----
+    const focused = on("temperature", "dew", "dry");
+    const stroke = (curve: Curve, from: number, to: number, alpha = 1) => {
+      if (to <= from) return;
+      const a = focused && !on(curve) ? alpha * 0.35 : alpha;
+      ctx.strokeStyle = hexToRgba(colors[curve], a);
+      ctx.lineWidth = u(on(curve) ? 3 : 2);
+      ctx.beginPath();
+      // Each curve is straight below and above the base.
+      const stops = [from, ...(base > from && base < to ? [base] : []), to];
+      stops.forEach((k, i) => (i === 0 ? ctx.moveTo(toX(at(curve, k)), toY(k)) : ctx.lineTo(toX(at(curve, k)), toY(k))));
+      ctx.stroke();
+    };
+    stroke("temperature", 0, MAX_KM, 0.35);
+    ctx.setLineDash([u(6), u(4)]);
+    stroke("dew", 0, base);
+    ctx.setLineDash([u(2), u(4)]);
+    stroke("dry", base, MAX_KM);
+    ctx.setLineDash([]);
+    stroke("temperature", 0, km);
+
+    // ---- Labels ----
+    const baseX = toX(at("temperature", base));
+    // Above the base line, on the side of the curves that has room for it.
+    ctx.font = tokens.fontLabel;
+    const beyond = baseX < plot.right - ctx.measureText(t("cloudBase")).width - u(2);
+    drawLabel(ctx, t("cloudBase"), beyond ? plot.right : plot.left + u(2), toY(base) - u(10), {
+      ...prose,
+      color: tokens.amber,
+      align: beyond ? "right" : "left",
+    });
+    const rows: [string, Curve, number[]][] = [
+      [t("risingAir"), "temperature", []],
+      [t("dewPoint"), "dew", [u(6), u(4)]],
+      [t("ifDry"), "dry", [u(2), u(4)]],
+    ];
+    ctx.font = tokens.fontLabel;
+    const textW = Math.max(...rows.map(([text]) => ctx.measureText(text).width));
+    const legendX = plot.right - textW - u(10);
+    rows.forEach(([text, curve, dash], i) => {
+      const y = top + u(1 + 16 * i);
+      ctx.strokeStyle = colors[curve];
+      ctx.lineWidth = u(2);
+      ctx.setLineDash(dash);
+      line(legendX - u(24), y, legendX - u(4), y);
+      ctx.setLineDash([]);
+      drawLabel(ctx, text, legendX, y, { ...prose, plate: tokens.bg, scale: tokens.scale });
+    });
+
+    // ---- The parcel, in the sky and on its curve ----
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, width, bottom); // a parcel at the ground is half a bubble
+    ctx.clip();
+    ctx.fillStyle = hexToRgba(tokens.red, 0.2);
+    ctx.strokeStyle = tokens.red;
+    ctx.lineWidth = u(on("volume", "height") ? 3 : 2);
+    ctx.beginPath();
+    ctx.arc(parcel.x, parcel.y, parcel.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+    if (air.condensing) {
+      ctx.fillStyle = tokens.blue;
+      for (let i = 0; i < 8; i++) {
+        const angle = (i / 8) * Math.PI * 2;
+        const reach = parcel.r * (i % 2 ? 0.35 : 0.68);
+        ctx.beginPath();
+        ctx.arc(parcel.x + Math.cos(angle) * reach, parcel.y + Math.sin(angle) * reach, u(1.8), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    if (on("volume")) drawFocusRing(ctx, parcel.x, parcel.y, parcel.r + u(5), tokens.red, tokens.scale);
+    ctx.fillStyle = tokens.red;
+    ctx.beginPath();
+    ctx.arc(toX(air.temperature), parcel.y, u(5), 0, Math.PI * 2);
+    ctx.fill();
+    if (on("temperature", "rate")) {
+      drawFocusRing(ctx, toX(air.temperature), parcel.y, u(10), tokens.red, tokens.scale);
+    }
+
+    // ---- Measurement at the pointer ----
+    if (pointer && inPlot(pointer.x, pointer.y)) {
+      const curve = nearest(pointer.x, pointer.y);
+      const k = toKm(pointer.y);
+      const value = at(curve, k);
+      const x = toX(value);
+      const y = toY(k);
+      ctx.strokeStyle = tokens.textBright;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([u(4), u(3)]);
+      line(plot.left, y, x, y);
+      line(x, y, x, bottom);
+      ctx.setLineDash([]);
+      ctx.fillStyle = tokens.bg1;
+      ctx.strokeStyle = colors[curve];
+      ctx.lineWidth = u(2);
+      ctx.beginPath();
+      ctx.arc(x, y, u(4), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      const plate = { ...small, plate: tokens.bg1, scale: tokens.scale } as const;
+      drawLabel(ctx, signed(value, 1), x, bottom + u(13), { ...plate, color: colors[curve], align: "center" });
+      drawLabel(ctx, k.toFixed(2), plot.left - u(2), y, { ...plate, color: tokens.textBright, align: "right" });
+    }
+  });
 
   return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="A moist air parcel rises through the atmosphere, expanding and cooling adiabatically. At the lifting condensation level its temperature reaches the dew point and droplets form — the base of a cloud."
-      />
-      <div className="mt-3 flex items-center gap-3 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="w-32 shrink-0">altitude: {km.toFixed(2)} km</span>
-        <input
-          type="range"
-          min={0}
-          max={MAX_KM}
-          step={0.02}
-          value={km}
-          onChange={(e) => setKm(parseFloat(e.target.value))}
-          className="flex-1"
-          style={{ accentColor: "var(--color-cyan)" }}
-        />
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              {
+                label: t("temperature"),
+                value: `${signed(air.temperature, 1)} °C`,
+                color: "var(--color-red)",
+                guideKey: "temperature",
+              },
+              {
+                label: t("dewPoint"),
+                value: `${signed(air.dewPoint, 1)} °C`,
+                color: "var(--color-blue)",
+                guideKey: "dew",
+              },
+              { label: t("cloudBase"), value: `${base.toFixed(2)} km`, color: "var(--color-amber)", guideKey: "base" },
+              { label: t("rate"), value: `${air.rate.toFixed(1)} K/km`, guideKey: "rate" },
+              { label: t("volume"), value: `${air.volume.toFixed(2)}×`, guideKey: "volume" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("height")}
+            guideKey="height"
+            value={km}
+            min={0}
+            max={MAX_KM}
+            step={0.02}
+            onChange={setKm}
+            display={`${km.toFixed(2)} km`}
+          />
+          <SceneSlider
+            label={t("humidity")}
+            guideKey="humidity"
+            value={humidity}
+            min={30}
+            max={95}
+            step={1}
+            onChange={setHumidity}
+            display={`${humidity}%`}
+          />
+        </SceneControlGroup>
       </div>
-      <p className="mt-2 font-mono text-xs text-[var(--color-fg-3)]">
-        parcel {parcelTempC.toFixed(1)} °C · cooling 9.8 K/km ·{" "}
-        {condensing
-          ? `condensing — cloud base at ${LCL_KM.toFixed(2)} km`
-          : `dry, clear (dew point reached at ${LCL_KM.toFixed(2)} km)`}
-      </p>
     </div>
   );
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  km: number,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-
-  drawSectionTitle(ctx, 16, 10, "RISING PARCEL — ADIABATIC COOLING", tokens.textMute);
-
-  const colX = 50;
-  const colW = W - colX - 150;
-  const groundY = H - 36;
-  const topY = 28;
-  const colH = groundY - topY;
-
-  const kmToY = (k: number) => groundY - (k / MAX_KM) * colH;
-
-  // altitude axis
-  ctx.strokeStyle = tokens.axes;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(colX, topY);
-  ctx.lineTo(colX, groundY);
-  ctx.stroke();
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillStyle = tokens.textFaint;
-  ctx.textAlign = "right";
-  for (let k = 0; k <= MAX_KM; k++) {
-    const y = kmToY(k);
-    ctx.beginPath();
-    ctx.moveTo(colX - 4, y);
-    ctx.lineTo(colX, y);
-    ctx.stroke();
-    ctx.fillText(`${k} km`, colX - 8, y + 3);
-  }
-
-  // ground
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(colX, groundY);
-  ctx.lineTo(colX + colW, groundY);
-  ctx.stroke();
-
-  // LCL line
-  const lclY = kmToY(LCL_KM);
-  ctx.strokeStyle = hexToRgba(tokens.amber, 0.8);
-  ctx.lineWidth = 1;
-  ctx.setLineDash([5, 4]);
-  ctx.beginPath();
-  ctx.moveTo(colX, lclY);
-  ctx.lineTo(colX + colW, lclY);
-  ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle = tokens.amber;
-  ctx.textAlign = "left";
-  ctx.fillText("lifting condensation level (cloud base)", colX + 6, lclY - 6);
-
-  // cloud band above LCL once the parcel has reached it
-  if (km >= LCL_KM) {
-    ctx.fillStyle = hexToRgba(tokens.textBright, 0.12);
-    const cloudBot = lclY;
-    const cloudTop = kmToY(Math.min(MAX_KM, km + 0.2));
-    for (let i = 0; i < 9; i++) {
-      const cx = colX + 26 + (i * colW) / 9 + ((i % 2) * 12);
-      const cy = cloudBot - 6 - ((i * 37) % 26);
-      ctx.beginPath();
-      ctx.arc(cx, Math.max(cloudTop, cy), 14 + ((i * 13) % 8), 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  // the parcel
-  const parcelX = colX + colW * 0.5;
-  const parcelY = kmToY(km);
-  // expands as it rises (pressure ~ exp(-z/8.4km))
-  const expansion = Math.exp(km / 8.4);
-  const r = 16 * expansion;
-  const parcelTempC = T_SURFACE_C - DRY_ADIABATIC_LAPSE_RATE * km;
-  const warmFrac = Math.max(0, Math.min(1, (parcelTempC + 5) / (T_SURFACE_C + 5)));
-  const parcelColor = warmFrac > 0.5 ? tokens.amber : tokens.cyan;
-
-  ctx.fillStyle = hexToRgba(parcelColor, 0.22);
-  ctx.strokeStyle = parcelColor;
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.arc(parcelX, parcelY, r, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // droplets if condensing
-  if (km >= LCL_KM) {
-    ctx.fillStyle = tokens.blue;
-    for (let i = 0; i < 7; i++) {
-      const a = (i / 7) * Math.PI * 2;
-      const dx = parcelX + Math.cos(a) * r * 0.55;
-      const dy = parcelY + Math.sin(a) * r * 0.55;
-      ctx.beginPath();
-      ctx.arc(dx, dy, 2.2, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  // up arrow
-  ctx.strokeStyle = tokens.textMute;
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(parcelX, parcelY + r + 4);
-  ctx.lineTo(parcelX, parcelY + r + 20);
-  ctx.stroke();
-
-  // readout panel (right)
-  const px = colX + colW + 18;
-  ctx.textAlign = "left";
-  ctx.font = FONT_HUD;
-  ctx.fillStyle = tokens.textBright;
-  ctx.fillText(`${parcelTempC.toFixed(1)} °C`, px, topY + 30);
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillStyle = tokens.textMute;
-  ctx.fillText(`altitude ${km.toFixed(2)} km`, px, topY + 50);
-  ctx.fillText(`surface ${T_SURFACE_C} °C`, px, topY + 66);
-  ctx.fillText(`dew pt ${DEWPOINT_SURFACE_C} °C`, px, topY + 82);
-  ctx.fillStyle = km >= LCL_KM ? tokens.blue : tokens.textFaint;
-  ctx.fillText(km >= LCL_KM ? "condensing" : "clear", px, topY + 102);
 }

@@ -1,0 +1,53 @@
+{
+  "statement": "A motor-driven paddle does 5.0 kJ of work on 2.0 kg of water. The vessel is badly insulated, and while the paddle turns 1.2 kJ of heat leaks out to the room. Take c = 4186 J/(kg·K) and neglect the vessel. Find the work done by the water, the change in its internal energy and its rise in temperature.",
+  "steps": {
+    "approach": {
+      "prompt": "What are Q and W for the water?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Q = +1.2 kJ and W = +5.0 kJ.",
+          "why": "These are the sizes with the signs left out. Heat leaves the water and work is done on it, so both are negative."
+        },
+        {
+          "id": "b",
+          "text": "Q = −1.2 kJ and W = +5.0 kJ.",
+          "why": "W is the work done by the water. Here the paddle does the work on the water, so W is negative."
+        },
+        {
+          "id": "c",
+          "text": "Q = −1.2 kJ and W = −5.0 kJ."
+        },
+        {
+          "id": "d",
+          "text": "Q = 0 and W = −3.8 kJ.",
+          "why": "The leak is heat, because a difference in temperature drives it. It has to be counted as Q and not taken off the work."
+        }
+      ]
+    },
+    "W": {
+      "prompt": "Give the work done by the water, in kJ, with its sign.",
+      "hint": "The paddle does work on the water, so the water does the opposite amount.",
+      "commonMistakes": [
+        "gave +5.0 kJ, the work done on the water"
+      ]
+    },
+    "dU": {
+      "prompt": "Find the change in internal energy, in kJ.",
+      "hint": "ΔU = Q − W, with both terms negative numbers here.",
+      "commonMistakes": [
+        "lost one minus sign and got −6.2 kJ or +6.2 kJ"
+      ]
+    },
+    "dT": {
+      "prompt": "Find the rise in temperature, in K.",
+      "hint": "The water's internal energy rises by m·c for each kelvin. Convert kilojoules to joules.",
+      "commonMistakes": [
+        "used all 5.0 kJ and ignored the leak",
+        "left the energy in kilojoules"
+      ]
+    }
+  },
+  "finalAnswerProse": "The water does −5.0 kJ of work, its internal energy rises by 3.8 kJ, and it warms by 0.45 K.",
+  "walkthrough": "The paddle works on the water, so the work done by the water is W = −5.0 kJ. Heat leaves, so Q = −1.2 kJ.\n\nΔU = Q − W = −1.2 − (−5.0) = +3.8 kJ.\n\nThe rise in temperature is ΔT = 3800 / (2.0 × 4186) = 0.454 K.\n\nThe water is warmer although heat has only left it. Work did the warming, which is what Joule showed with his paddle wheel. He measured the leak separately and corrected for it."
+}

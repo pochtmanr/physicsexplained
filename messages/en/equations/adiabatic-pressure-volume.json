@@ -10,6 +10,6 @@
     "V1": "Initial volume.",
     "P2": "Final absolute pressure.",
     "V2": "Final volume.",
-    "gamma": "Adiabatic index, C_p/C_v."
+    "gamma": "Adiabatic index, C_P/C_V."
   }
 }

@@ -68,6 +68,10 @@ import { eccentricity } from "./eccentricity";
 import { elasticCollision } from "./elastic-collision";
 import { ellipse } from "./ellipse";
 import { entropy } from "./entropy";
+import { equationOfState } from "./equation-of-state";
+import { heatReservoir } from "./heat-reservoir";
+import { freeExpansion } from "./free-expansion";
+import { irreversibleProcess } from "./irreversible-process";
 import { epicycle } from "./epicycle";
 import { escapeVelocity } from "./escape-velocity";
 import { faradayCage } from "./faraday-cage";
@@ -187,6 +191,10 @@ import { thermalConduction } from "./thermal-conduction";
 import { dulongPetitLaw } from "./dulong-petit-law";
 import { convection } from "./convection";
 import { molarHeatCapacity } from "./molar-heat-capacity";
+import { isobaricProcess } from "./isobaric-process";
+import { isochoricProcess } from "./isochoric-process";
+import { isothermalProcess } from "./isothermal-process";
+import { cvCp } from "./cv-cp";
 import { specificHeatCapacity } from "./specific-heat-capacity";
 import { thermalRadiation } from "./thermal-radiation";
 import { thermometer } from "./thermometer";
@@ -203,7 +211,16 @@ import { supercooling } from "./supercooling";
 import { thermalEquilibrium } from "./thermal-equilibrium";
 import { thermalExpansion } from "./thermal-expansion";
 import { zerothLawOfThermodynamics } from "./zeroth-law-of-thermodynamics";
+import { enthalpy } from "./enthalpy";
+import { thermodynamicSystem } from "./thermodynamic-system";
+import { firstLawOfThermodynamics } from "./first-law-of-thermodynamics";
+import { stateFunction } from "./state-function";
+import { internalEnergy } from "./internal-energy";
 import { phase } from "./phase";
+import { workThermodynamic } from "./work-thermodynamic";
+import { pvDiagram } from "./pv-diagram";
+import { quasiStaticProcess } from "./quasi-static-process";
+import { reversibleProcess } from "./reversible-process";
 
 const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "aether-luminiferous": luminiferousAether,
@@ -268,6 +285,10 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "adiabatic-demagnetisation": adiabaticDemagnetisation,
   "adiabatic-exponent": adiabaticExponent,
   "adiabatic-process": adiabaticProcess,
+  "reversible-process": reversibleProcess,
+  "quasi-static-process": quasiStaticProcess,
+  "pv-diagram": pvDiagram,
+  "work-thermodynamic": workThermodynamic,
   "angular-acceleration": angularAcceleration,
   "angular-momentum": angularMomentum,
   "angular-velocity": angularVelocity,
@@ -300,6 +321,10 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "elastic-collision": elasticCollision,
   ellipse,
   entropy,
+  "equation-of-state": equationOfState,
+  "heat-reservoir": heatReservoir,
+  "free-expansion": freeExpansion,
+  "irreversible-process": irreversibleProcess,
   epicycle,
   "escape-velocity": escapeVelocity,
   "faraday-cage": faradayCage,
@@ -394,6 +419,10 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "dulong-petit-law": dulongPetitLaw,
   convection,
   "molar-heat-capacity": molarHeatCapacity,
+  "isobaric-process": isobaricProcess,
+  "isochoric-process": isochoricProcess,
+  "isothermal-process": isothermalProcess,
+  "cv-cp": cvCp,
   "specific-heat-capacity": specificHeatCapacity,
   "thermal-radiation": thermalRadiation,
   thermometer: thermometer,
@@ -410,6 +439,11 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "thermal-equilibrium": thermalEquilibrium,
   "thermal-expansion": thermalExpansion,
   "zeroth-law-of-thermodynamics": zerothLawOfThermodynamics,
+  enthalpy,
+  "thermodynamic-system": thermodynamicSystem,
+  "first-law-of-thermodynamics": firstLawOfThermodynamics,
+  "state-function": stateFunction,
+  "internal-energy": internalEnergy,
   phase,
 };
 

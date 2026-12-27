@@ -1,0 +1,61 @@
+{
+  "statement": "Air (C_V = 5R/2, C_P = 7R/2) is taken slowly round a cycle of four legs: expansion from 2.0 L to 6.0 L at 300 kPa, cooling at 6.0 L to 100 kPa, compression at 100 kPa back to 2.0 L, and heating at 2.0 L back to 300 kPa. Find the net work of one cycle, the heat taken in, the heat given out, and the fraction of the heat taken in that becomes work. (1 kPa × 1 L = 1 J.)",
+  "steps": {
+    "approach": {
+      "prompt": "On which legs does heat enter the gas?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Only on the leg at 300 kPa.",
+          "why": "The heating at 2.0 L also needs heat. No work is done there, but the pressure and with it the temperature rises."
+        },
+        {
+          "id": "b",
+          "text": "On all four legs.",
+          "why": "If heat entered everywhere, the internal energy could not come back to its first value while the net work is only 800 J. The gas cools on two of the legs."
+        },
+        {
+          "id": "c",
+          "text": "On the two legs at constant volume.",
+          "why": "On one of them, at 6.0 L, the pressure falls, so the gas cools and gives heat out."
+        },
+        {
+          "id": "d",
+          "text": "On the expansion at 300 kPa and the heating at 2.0 L."
+        }
+      ]
+    },
+    "W_net": {
+      "prompt": "Find the net work done by the gas in one cycle.",
+      "hint": "The area of the rectangle: (P_high − P_low)(V_high − V_low).",
+      "commonMistakes": [
+        "used only the expansion, 1200 J, and left out the 400 J spent on the compression"
+      ]
+    },
+    "Q_in": {
+      "prompt": "Find the total heat taken in during one cycle.",
+      "hint": "At constant pressure Q = n C_P ΔT = (7/2) P ΔV. At constant volume Q = n C_V ΔT = (5/2) V ΔP.",
+      "commonMistakes": [
+        "counted the expansion only, 4200 J",
+        "used 5/2 on the leg at constant pressure and so forgot the work done there"
+      ]
+    },
+    "Q_out": {
+      "prompt": "Find the total heat given out during one cycle, as a positive amount.",
+      "hint": "Work out the other two legs, or use Q_in − Q_out = W_net.",
+      "commonMistakes": [
+        "added the net work to the heat taken in instead of subtracting it"
+      ]
+    },
+    "fraction": {
+      "prompt": "What percentage of the heat taken in becomes net work?",
+      "hint": "100 × W_net / Q_in.",
+      "commonMistakes": [
+        "divided by the heat given out",
+        "divided by the net heat, which gives 100 % for any cycle"
+      ]
+    }
+  },
+  "finalAnswerProse": "One cycle gives 800 J of net work. It takes in 5200 J of heat and gives out 4400 J, so 15.4 % of the heat becomes work.",
+  "walkthrough": "The enclosed area is a rectangle 200 kPa high and 4.0 L wide, so W_net = 800 J. Leg by leg: 300 × 4.0 = 1200 J out, 100 × 4.0 = 400 J back in, nothing at constant volume.\n\nHeat enters where the gas warms. Expansion: (7/2) × 300 × 4.0 = 4200 J. Heating at 2.0 L: (5/2) × 2.0 × 200 = 1000 J. Together 5200 J.\n\nHeat leaves where it cools. At 6.0 L: (5/2) × 6.0 × 200 = 3000 J. Compression: (7/2) × 100 × 4.0 = 1400 J. Together 4400 J.\n\nCheck: 5200 − 4400 = 800 J, the net work, as it must be when U returns to its first value.\n\nThe fraction is 800/5200 = 15.4 %. Part of the heat taken in always has to be given out again in a cycle like this. How small that part can be is Carnot's question, and the answer belongs to the second law."
+}

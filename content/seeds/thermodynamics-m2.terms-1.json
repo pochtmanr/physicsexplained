@@ -1,0 +1,122 @@
+{
+  "glossary": [
+    {
+      "slug": "internal-energy",
+      "title": "Internal energy",
+      "subtitle": "The energy of a body's own molecules: their flight, rotation and vibration, and the forces between them. Symbol U, in joules.",
+      "definition": [
+        "Internal energy, U, is the energy a body has in its own molecules: the energy of their flight, rotation and vibration, and the energy of the forces between them. The motion of the body as a whole and its height above the ground do not count. One mole of nitrogen, 28 grams, has 6.2 kJ at 300 K, as much as those 28 grams would have flying at 670 m/s.",
+        "It changes by what crosses the boundary. For a closed system ΔU = Q − W, the heat that enters less the work the system does. Warming a mole of nitrogen in a rigid box by 100 K raises U by 2079 J, whether it is done with a hot plate, with a stirrer or with both. Afterwards nothing shows which it was, so a body contains internal energy and does not contain heat.",
+        "Internal energy is a state function: it is fixed by the present state and returns to its first value after a cycle. For an ideal gas it depends only on the temperature, ΔU = nC_VΔT. In other substances the forces between molecules count as well: boiling a mole of water at 100 °C raises U by 37.5 kJ with no change of temperature. Only differences can be measured; the zero is a matter of choice."
+      ],
+      "history": "Rudolf Clausius introduced the quantity in 1850 as the sum of the heat present in a body and the work done against its inner forces, and gave it only the letter U. William Thomson wrote in 1851 of the mechanical energy of a body in a given state, and Gustav Zeuner called it interior heat in 1860 and internal work in 1866. Clausius found both of Zeuner's names too narrow and took Thomson's word, energy.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "julius-von-mayer",
+        "hermann-von-helmholtz"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "internal-energy-and-the-first-law"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "isothermal-and-adiabatic-processes"
+        }
+      ]
+    },
+    {
+      "slug": "first-law-of-thermodynamics",
+      "title": "First law of thermodynamics",
+      "subtitle": "Energy is never made or destroyed, and heat counts as energy: ΔU = Q − W, heat in less work done by the system.",
+      "definition": [
+        "The first law of thermodynamics says that energy is never made and never destroyed, and that heat counts as energy. For a system that exchanges no matter, the change of internal energy equals the heat that enters less the work the system does on its surroundings: ΔU = Q − W. A gas that takes in 1000 J and does 600 J of work has gained 400 J.",
+        "Over a full cycle the internal energy returns to its first value, so the net work equals the net heat. An engine that takes in 1000 J and gives off 700 J delivers 300 J. A machine that gave out work for ever with nothing going in, a perpetual motion machine of the first kind, is impossible. Chemistry books often write ΔU = Q + W, where W is the work done on the system; the physics is the same.",
+        "The law does not say in which direction things happen, nor how a change is shared between heat and work. A stone that cooled down and jumped into the air would obey it. The direction is given by the second law. If matter crosses the boundary, the energy it carries must be added to the account."
+      ],
+      "history": "Julius Robert Mayer published the idea and a rate of exchange between heat and work in 1842. James Joule measured the rate from 1843 and came within one percent of the modern value in 1850. Ludvig Colding in Copenhagen reached the law from friction in 1843, and Hermann von Helmholtz showed its reach across physics in 1847, assuming that perpetual motion is impossible. In 1850 Rudolf Clausius made it an equation with the function U, and in 1851 William Thomson put it at the head of his theory of heat as Joule's proposition.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "julius-von-mayer",
+        "james-prescott-joule",
+        "hermann-von-helmholtz"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "internal-energy-and-the-first-law"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "work-and-pv-diagrams"
+        }
+      ]
+    },
+    {
+      "slug": "state-function",
+      "title": "State function",
+      "subtitle": "A quantity fixed by the present state of a system, not by how it got there: temperature, pressure, internal energy, entropy.",
+      "definition": [
+        "A state function is a quantity whose value depends only on the present state of a system. Temperature, pressure, volume, internal energy, enthalpy and entropy are state functions. Heat and work are not: their amounts depend on the route. On a mountain walk the height gained is fixed by the start and the end, while the distance walked depends on the path.",
+        "One mole of a monatomic gas can go from 300 K in 10 litres to 450 K in 25 litres by a path that takes in 5612 J of heat and does 3742 J of work, or by one that takes in 4116 J and does 2245 J. Both raise the internal energy by 1871 J. Round a closed cycle a state function changes by zero, ∮dU = 0, while the totals of heat and work go on growing from lap to lap.",
+        "Because the route does not matter, changes of a state function can be calculated along any convenient path and listed in tables. Small changes are written dU, and small amounts of heat and work δQ and δW. Divided by the temperature, the heat of a reversible path becomes the change of a state function, the entropy."
+      ],
+      "history": "Germain Hess found in 1840 that the heat of a chemical combination is the same whether it is made directly or in steps. Rudolf Clausius introduced the energy U in 1850 and entropy in 1865, and stressed that they depend on the state and not on the way it was reached. In 1873 Willard Gibbs proposed the name “functions of the state of the body” for volume, pressure, temperature, energy and entropy.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "internal-energy-and-the-first-law"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "work-and-pv-diagrams"
+        }
+      ]
+    },
+    {
+      "slug": "thermodynamic-system",
+      "title": "Thermodynamic system",
+      "subtitle": "The part of the world chosen for study, inside a real or imagined boundary. It can be open, closed or isolated.",
+      "definition": [
+        "A thermodynamic system is the part of the world chosen for study: the gas in a cylinder, the tea in a cup, a power station. The rest is its surroundings, and the surface between them is the boundary, which may be a real wall or an imagined line. An open system exchanges matter and energy with its surroundings, a closed one only energy, and an isolated one nothing.",
+        "Hot water shows the three. In a calculation, 250 g of water at 90 °C in a room at 20 °C cools to 45 °C in half an hour in an open cup, which also loses 7.8 g as vapour; to 57 °C in the same cup with a tight lid; and only to 85 °C in a vacuum flask. A living body is open, gas behind a tight piston is closed, the Earth is nearly closed. Nothing within reach is isolated perfectly.",
+        "Where the boundary runs is a choice, and it decides what is called heat and what work. If a battery warms water through a heater, the water alone receives heat; the water and heater together receive work; and for water, heater and battery together nothing crosses at all. The choice must be made before the first equation, and kept."
+      ],
+      "history": "Sadi Carnot thought through his ideal engine of 1824 with a fixed body of air or steam between a hot and a cold body. Willard Gibbs stated the condition of equilibrium of any isolated system in 1875–1878. James Dewar's vacuum flask of 1892 came close to isolating its contents. In 1909 Constantin Carathéodory built thermodynamics on changes behind walls that let no heat through, and Ilya Prigogine received the Nobel Prize in Chemistry in 1977 for the thermodynamics of systems far from equilibrium.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "internal-energy-and-the-first-law"
+        }
+      ]
+    },
+    {
+      "slug": "enthalpy",
+      "title": "Enthalpy",
+      "subtitle": "H = U + PV: internal energy plus the work of making room. At constant pressure its change equals the heat taken in.",
+      "definition": [
+        "Enthalpy, H = U + PV, is the internal energy of a system plus the work of making room for it against the surrounding pressure. When something is heated at constant pressure, and expansion is the only work, the heat it takes in equals the rise of its enthalpy, Q = ΔH. Boiling a mole of water at 100 °C takes 40.65 kJ: 37.5 kJ to separate the molecules and 3.1 kJ to push the air back.",
+        "Chemists use it because most reactions run in the open. A negative ΔH means that heat comes out, as in burning; a positive one that heat goes in, as in melting. Enthalpy is a state function, so the route does not matter: carbon burnt to carbon dioxide gives 393.5 kJ per mole, in one step or by way of carbon monoxide. That is Hess's law.",
+        "For solids and liquids enthalpy and internal energy hardly differ. For a gas the difference is PV, about 2.5 kJ per mole at room temperature. In a steady flow, matter brings its enthalpy across the boundary, and a gas pushed through a valve without heat or work keeps the same enthalpy. It is not “heat content”: work can raise it too, and only differences have a meaning."
+      ],
+      "history": "Germain Hess found his law of constant heat sums in 1840. Willard Gibbs defined the quantity in 1875–1878 and called it the heat function for constant pressure. The word enthalpy, from the Greek for warmth, appears in a paper by J. P. Dalton presented in Amsterdam in March 1909, which credits it to Heike Kamerlingh Onnes. Alfred Porter proposed the symbol H for it in 1922.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "josiah-willard-gibbs"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "free-energies-and-maxwells-demon"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "heat-capacity-and-calorimetry"
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import { matterWaveLabSchema } from "@/components/playgrounds/matter-wave-lab/sc
 import { motionLabSchema } from "@/components/playgrounds/motion-lab/schema";
 import { electricFieldLabSchema } from "@/components/playgrounds/electric-field-lab/schema";
 import { relativityLabSchema } from "@/components/playgrounds/relativity-lab/schema";
+import { gasLabSchema } from "@/components/playgrounds/gas-lab/schema";
 import { wormholeSchema } from "@/components/playgrounds/wormhole/schema";
 
 /**
@@ -124,6 +125,18 @@ export const PLAYGROUNDS: Record<string, PlaygroundMeta> = {
     loader: () =>
       import("@/components/playgrounds/relativity-lab").then((m) => ({
         default: m.RelativityLabPlayground,
+      })),
+  },
+  "gas-lab": {
+    slug: "gas-lab",
+    titleKey: "play.gas-lab.title",
+    aiPromptKey: "play.gas-lab.aiPrompt",
+    sceneId: "GasLabPlayground",
+    schema: gasLabSchema,
+    urlMode: "blob",
+    loader: () =>
+      import("@/components/playgrounds/gas-lab").then((m) => ({
+        default: m.GasLabPlayground,
       })),
   },
   wormhole: {

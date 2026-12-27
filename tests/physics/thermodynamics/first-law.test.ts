@@ -3,7 +3,7 @@ import {
   firstLaw,
   heatFrom,
   workFrom,
-  modeAccount,
+  PROCESS_PRESETS,
   violatesFirstLaw,
 } from "@/lib/physics/thermodynamics/first-law";
 
@@ -18,35 +18,19 @@ describe("ΔU = Q − W", () => {
   });
 });
 
-describe("teaching modes", () => {
-  it("engine spends part of the heat as work", () => {
-    const a = modeAccount("engine", 1000, 600);
-    expect(a.Q).toBe(1000);
-    expect(a.W).toBe(600);
-    expect(a.deltaU).toBe(400);
+describe("ready-made processes", () => {
+  const change = (p: keyof typeof PROCESS_PRESETS) => firstLaw(PROCESS_PRESETS[p].Q, PROCESS_PRESETS[p].W).deltaU;
+  it("heating puts all the heat into internal energy", () => expect(change("heating")).toBe(800));
+  it("expansion spends part of the heat as work", () => expect(change("expansion")).toBe(400));
+  it("stirring raises U with no heat, and W is negative", () => {
+    expect(PROCESS_PRESETS.stirring.W).toBe(-600);
+    expect(change("stirring")).toBe(600);
   });
-  it("heating puts all heat into internal energy", () => {
-    const a = modeAccount("heating", 1000, 999);
-    expect(a.W).toBe(0);
-    expect(a.deltaU).toBe(1000);
-  });
-  it("friction: work done on the system raises U with no heat", () => {
-    const a = modeAccount("friction", 0, 750);
-    expect(a.Q).toBe(0);
-    expect(a.W).toBe(-750); // system's work output is negative
-    expect(a.deltaU).toBe(750); // ΔU = 0 − (−750)
-  });
-  it("rejects negative magnitudes", () => {
-    expect(() => modeAccount("engine", -1, 1)).toThrow();
-  });
+  it("a cycle leaves U where it was", () => expect(change("cycle")).toBe(0));
 });
 
-describe("perpetual motion of the first kind", () => {
-  it("a cycle outputting more work than heat in is forbidden", () => {
-    expect(violatesFirstLaw(500, 600)).toBe(true);
-  });
-  it("a cycle balancing work to heat is allowed", () => {
-    expect(violatesFirstLaw(600, 600)).toBe(false);
-    expect(violatesFirstLaw(600, 400)).toBe(false);
-  });
+describe("claims about a complete cycle", () => {
+  it("forbids more work than heat", () => expect(violatesFirstLaw(500, 600)).toBe(true));
+  it("forbids energy that vanishes, too", () => expect(violatesFirstLaw(600, 400)).toBe(true));
+  it("allows work equal to the net heat", () => expect(violatesFirstLaw(600, 600)).toBe(false));
 });

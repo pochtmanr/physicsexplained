@@ -27,15 +27,15 @@ Wave briefs and prompts: `.claude/thermo/` (local, not in git).
 
 | FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 06 | internal-energy-and-the-first-law | — | — | — | — | — | — | — | — | old version |
-| 07 | work-and-pv-diagrams | — | — | — | — | — | — | — | — | old version |
-| 08 | isothermal-and-adiabatic-processes | — | — | — | — | — | — | — | — | old version |
+| 06 | internal-energy-and-the-first-law | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | — | old version |
+| 07 | work-and-pv-diagrams | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | — | old version |
+| 08 | isothermal-and-adiabatic-processes | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | — | old version |
 
 | Also in the wave | State |
 |---|---|
-| Dictionary: 17 full articles | — |
-| Scientists: Helmholtz, Clapeyron | — |
-| Gas Lab, `/play/gas-lab`, web and iOS | — |
+| Dictionary: 17 full articles, 16 new figures | ✅ English and Hebrew, read by the lead, no review agent |
+| Scientists: Helmholtz, Clapeyron | ✅ English and Hebrew, SQL not run; Clapeyron keeps his low-resolution portrait |
+| Gas Lab, `/play/gas-lab`, web and iOS | ✅ English and Hebrew; migration 0034 written, to be applied before it goes live |
 
 ## Wave 3 · The Second Law
 

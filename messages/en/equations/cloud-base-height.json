@@ -1,0 +1,15 @@
+{
+  "name": "Height of the Cloud Base",
+  "whatItSolves": "Estimates how high air must rise before its water vapour begins to condense. The air cools faster than its dew point falls, and the cloud begins where the two meet: about 125 m for each degree between them at the ground.",
+  "whenToUse": "Clouds made by air that rises from the ground, such as fair-weather cumulus.",
+  "whenNotTo": "For fog and layered clouds, whose air did not come from the ground below. For air that mixes with drier air on the way up.",
+  "commonMistakes": "Dividing by 9.8 alone and forgetting that the dew point falls too. Using the relative humidity in place of the dew point.",
+  "validity": "An approximation with constant rates, within a few per cent in ordinary weather.",
+  "symbols": {
+    "h": "Height of the cloud base above the ground.",
+    "T": "Air temperature at the ground.",
+    "T_d": "Dew point at the ground.",
+    "Gamma": "Cooling rate of rising unsaturated air: 9.8.",
+    "Gamma_d": "Fall of the dew point of rising air: about 1.8."
+  }
+}

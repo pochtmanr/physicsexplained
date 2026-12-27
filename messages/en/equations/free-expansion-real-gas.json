@@ -1,0 +1,16 @@
+{
+  "name": "Cooling of a Real Gas in Free Expansion",
+  "whatItSolves": "Gives the small drop in temperature of a real gas that expands into a vacuum without exchanging heat. Its molecules attract one another, and pulling them apart uses some of their energy of motion.",
+  "whenToUse": "Estimating how far a dense gas departs from the ideal rule. Air at 22 atmospheres that doubles its volume cools by about 3 K.",
+  "whenNotTo": "For an expansion against a piston or through a valve, which are different processes. For helium near room temperature, which warms slightly instead.",
+  "commonMistakes": "Using litres with a in SI units. Forgetting that V₂ is the whole final volume, not the volume added. Expecting a thermometer in a large bath to show the full change.",
+  "validity": "Follows from the van der Waals equation with a constant C_V, where the internal energy per mole is C_V·T minus a·n/V. Good for gases of moderate density well above their boiling point.",
+  "symbols": {
+    "dT": "Change of temperature of the gas. Negative: it cools.",
+    "a": "Van der Waals constant for the attraction between the molecules: 0.137 for nitrogen.",
+    "n": "Amount of gas.",
+    "C_v": "Molar heat capacity at constant volume.",
+    "V1": "Volume before.",
+    "V2": "Whole volume after."
+  }
+}

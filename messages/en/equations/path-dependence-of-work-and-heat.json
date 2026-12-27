@@ -1,0 +1,15 @@
+{
+  "name": "Work and Heat on Two Paths",
+  "whatItSolves": "Compares two ways of taking a system from one state to another. The change of internal energy is the same for both, so the works and the heats differ by the same amount.",
+  "whenToUse": "Finding the heat on one path when the heat and work on another are known. Showing that heat and work are not properties of a state. On a PV diagram the common difference is the area between the paths.",
+  "whenNotTo": "When the paths do not share both end states. When matter enters or leaves the system.",
+  "commonMistakes": "Taking the work to depend on the end states alone. Mixing sign conventions between the two paths. Speaking of the heat contained in a gas.",
+  "validity": "Holds for any closed system and any two paths between the same two equilibrium states, reversible or not. Reading the difference as an area needs quasi-static paths.",
+  "symbols": {
+    "DU": "Change of internal energy, equal on both paths.",
+    "Q1": "Heat taken in on the first path.",
+    "W1": "Work done by the system on the first path.",
+    "Q2": "Heat taken in on the second path.",
+    "W2": "Work done by the system on the second path."
+  }
+}

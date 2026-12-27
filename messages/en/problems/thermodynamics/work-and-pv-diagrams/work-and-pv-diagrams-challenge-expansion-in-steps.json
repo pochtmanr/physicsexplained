@@ -1,0 +1,67 @@
+{
+  "statement": "A cylinder with 2.00 mol of ideal gas stands in a room at 290 K. The gas expands from 8.00 L to 32.0 L and is at 290 K before and after each step. In the first experiment the outside pressure is lowered at once to its final value. In the second it is lowered in two steps of equal ratio, with a halt at 16.0 L. In the third it is lowered so gradually that the gas is always in balance with it. Find the work done by the gas in each, and the work lost in the second. Use R = 8.314 J/(mol·K).",
+  "steps": {
+    "approach": {
+      "prompt": "During a sudden step, which pressure enters the work?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The pressure of the gas at the start of the step.",
+          "why": "The gas starts the step at a higher pressure than the load, which is why the piston moves. The work done on the surroundings is set by the force they push back with."
+        },
+        {
+          "id": "b",
+          "text": "The constant outside pressure, equal to the pressure of the gas at the end of the step."
+        },
+        {
+          "id": "c",
+          "text": "The average of the first and last pressures.",
+          "why": "The gas has no single pressure while it rushes out, and nothing makes the average the right one. The force the piston works against is known: it is the outside pressure."
+        },
+        {
+          "id": "d",
+          "text": "None: a sudden expansion does no work.",
+          "why": "That holds for an expansion into a vacuum, where nothing pushes back. Here the piston has to push its load out of the way."
+        }
+      ]
+    },
+    "W_N_formula": {
+      "prompt": "Write the work of an expansion in N steps of equal ratio as a formula in n, R, T, V1, V2 and N.",
+      "hint": "In every step the volume grows by the ratio r = (V2/V1)^(1/N). The step from V to rV against the pressure nRT/(rV) gives nRT(1 − 1/r), the same for each step.",
+      "commonMistakes": [
+        "used the pressure at the start of each step, which gives r − 1 in place of 1 − 1/r",
+        "forgot the factor N"
+      ]
+    },
+    "W_1": {
+      "prompt": "Find the work in the first experiment, with one step.",
+      "hint": "N = 1: W = nRT(1 − V1/V2).",
+      "commonMistakes": [
+        "used the starting pressure, getting 14.5 kJ"
+      ]
+    },
+    "W_2": {
+      "prompt": "Find the work in the second experiment, with two steps.",
+      "hint": "N = 2 and (V1/V2)^(1/2) = 1/2.",
+      "commonMistakes": [
+        "took equal changes of volume instead of the halt at 16.0 L"
+      ]
+    },
+    "W_rev": {
+      "prompt": "Find the work in the third experiment.",
+      "hint": "W = nRT ln(V2/V1).",
+      "commonMistakes": [
+        "used the logarithm to base 10"
+      ]
+    },
+    "lost": {
+      "prompt": "How much work is lost in the second experiment, compared with the third?",
+      "hint": "W_rev − W_2.",
+      "commonMistakes": [
+        "compared with the first experiment instead of the third"
+      ]
+    }
+  },
+  "finalAnswerProse": "One step gives 3.62 kJ, two steps give 4.82 kJ, and the gradual expansion 6.68 kJ. The two-step expansion loses 1.86 kJ of work.",
+  "walkthrough": "In a sudden step the piston moves against a constant outside pressure, so the work is that pressure times the change of volume. At the end of the step the gas is in balance with the load, so the pressure is nRT/V at the new volume.\n\nWith equal ratios r = (V2/V1)^(1/N), the step from V to rV gives nRT/(rV) × (rV − V) = nRT(1 − 1/r). All N steps give the same work: W_N = N nRT [1 − (V1/V2)^(1/N)].\n\nHere nRT = 2.00 × 8.314 × 290 = 4822 J and V2/V1 = 4.\n\nOne step: 4822 × 0.75 = 3617 J. Two steps: 2 × 4822 × 0.50 = 4822 J. Gradually: 4822 × ln 4 = 6685 J.\n\nThe two-step expansion falls short by 6685 − 4822 = 1863 J. In every case the gas ends in the same state, so ΔU is zero and Q = W: the expansion that does more work also draws more heat from the room. More steps bring the work closer to nRT ln(V2/V1), and no number of steps goes past it."
+}

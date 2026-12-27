@@ -1573,5 +1573,41 @@
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robert-Mayer-Denkmal_Heilbronn_by_Heinrich_Schuler_StadtA-HN-F001F-19915131_(cropped).jpg",
     "modified": null
+  },
+  "hermann-von-helmholtz/ophthalmoscope-plate.avif": {
+    "width": 1030,
+    "height": 1600,
+    "credit": "H. Helmholtz, Beschreibung eines Augen-Spiegels, Berlin, 1851, plate; Internet Archive, from the Royal College of Surgeons of England",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/b22285131/page/n48/mode/1up",
+    "modified": "Cropped"
+  },
+  "hermann-von-helmholtz/koenig-synthesiser.avif": {
+    "width": 1250,
+    "height": 1230,
+    "credit": "Rudolph Koenig, Catalogue des appareils d'acoustique, Paris, 1889, p. 26",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koenig_apparatus_after_Helmholtz_(ten_resonators),_1889.jpg",
+    "modified": null
+  },
+  "benoit-clapeyron/first-carnot-cycle-diagram.avif": {
+    "width": 1500,
+    "height": 1140,
+    "credit": "E. Clapeyron, Memoir on the Motive Power of Heat, in Taylor's Scientific Memoirs, vol. 1, London, 1837, p. 350; Internet Archive, from the Natural History Museum, London",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/scientificmemoir37tayl/page/n361/mode/1up",
+    "modified": "Cropped"
+  },
+  "benoit-clapeyron/table-of-liquids.avif": {
+    "width": 1440,
+    "height": 1280,
+    "credit": "E. Clapeyron, Memoir on the Motive Power of Heat, in Taylor's Scientific Memoirs, vol. 1, London, 1837, p. 371; Internet Archive, from the Natural History Museum, London",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/scientificmemoir37tayl/page/n382/mode/1up",
+    "modified": "Cropped"
   }
 }
