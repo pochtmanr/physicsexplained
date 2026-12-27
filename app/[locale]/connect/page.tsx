@@ -49,6 +49,7 @@ import {
 } from "@/components/ui/icons";
 import { exampleCards } from "@/lib/mcp/examples";
 import { SITE } from "@/lib/seo/config";
+import { mdUrl } from "@/lib/seo/hub-markdown";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
 
 export function generateStaticParams() {
@@ -69,6 +70,8 @@ export async function generateMetadata({
     description: t("description"),
     // The colocated opengraph-image.tsx supplies the image.
     defaultImage: false,
+    // The Markdown version is in English only.
+    markdownUrl: locale === "en" ? mdUrl("/connect") : undefined,
   });
 }
 

@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { buildLlmsTxt } from "@/lib/seo/llms";
 import { BRANCHES } from "@/lib/content/branches";
 import { SITE } from "@/lib/seo/config";
-import { getTermArticle, termArticleSlugs } from "@/lib/content/term-articles";
+import { termArticleSlugs } from "@/lib/content/term-articles";
 import { SUPPORT_PRODUCTS } from "@/components/support/products";
 import { buildLlmsDictionary } from "@/lib/seo/llms-dictionary";
 import type { ContentEntry } from "@/lib/content/fetch";
@@ -16,28 +16,24 @@ describe("llms.txt builder", () => {
     expect(lines[2]).toBe(`> ${SITE.tagline}`);
   });
 
-  it("lists every live branch and no coming-soon branch", () => {
+  it("links every live branch and topic as Markdown, and nothing that is not live", () => {
     for (const b of BRANCHES) {
-      const url = `${SITE.baseUrl}/${b.slug})`;
-      if (b.status === "live") {
-        expect(txt).toContain(url);
-      } else {
-        expect(txt).not.toContain(url);
+      const branchUrl = `(${SITE.baseUrl}/${b.slug}.md)`;
+      if (b.status === "live") expect(txt).toContain(branchUrl);
+      else expect(txt).not.toContain(branchUrl);
+      for (const t of b.topics) {
+        const listed = b.status === "live" && t.status === "live";
+        if (listed) expect(txt).toContain(`(${SITE.baseUrl}/${b.slug}/${t.slug}.md)`);
+        else expect(txt).not.toContain(`/${b.slug}/${t.slug}`);
       }
     }
   });
 
-  it("includes live topics and excludes non-live ones", () => {
-    for (const b of BRANCHES.filter((b) => b.status === "live")) {
-      for (const t of b.topics) {
-        const url = `${SITE.baseUrl}/${b.slug}/${t.slug})`;
-        if (t.status === "live") {
-          expect(txt).toContain(url);
-        } else {
-          expect(txt).not.toContain(url);
-        }
-      }
-    }
+  it("names the connector before any long list, and stays short enough to be read whole", () => {
+    expect(txt.indexOf(`${SITE.baseUrl}/api/mcp`)).toBeGreaterThan(0);
+    expect(txt.indexOf(`${SITE.baseUrl}/api/mcp`)).toBeLessThan(3000);
+    expect(txt.indexOf(`(${SITE.baseUrl}/connect.md)`)).toBeLessThan(txt.indexOf("## Branches"));
+    expect(new TextEncoder().encode(txt).length).toBeLessThan(80_000);
   });
 
   it("only emits absolute URLs on the canonical origin, plus the company's own properties", () => {
@@ -67,30 +63,17 @@ describe("llms.txt builder", () => {
     expect(txt).toContain(`${SITE.baseUrl}/sitemap.xml`);
   });
 
-  it("tells assistants about class mode, translations and the MCP server", () => {
-    expect(txt).toContain(`${SITE.baseUrl}/api/mcp`);
+  it("tells assistants about class mode and translations", () => {
     expect(txt).toContain(`${SITE.baseUrl}/present/{page-path}`);
-    expect(txt).toContain(`${SITE.baseUrl}/{locale}/{page-path}.md`);
+    expect(txt).toContain(`${SITE.baseUrl}/he/{page-path}.md`);
     expect(txt).toContain(`[For teachers](${SITE.baseUrl}/teach)`);
   });
 
-  it("lists every dictionary term that has a full article", () => {
-    for (const slug of termArticleSlugs()) {
-      if (!getTermArticle(slug)?.seo) continue;
-      expect(txt).toContain(`${SITE.baseUrl}/dictionary/${slug})`);
+  it("leaves the long lists to their own files", () => {
+    for (const list of ["dictionary", "equations", "physicists"]) {
+      expect(txt).toContain(`(${SITE.baseUrl}/${list}.md)`);
     }
-  });
-
-  it("lists the equations it is given, and points to the Markdown lists", () => {
-    const withEquations = buildLlmsTxt({
-      equations: [{ slug: "velocity-definition", name: "Instantaneous Velocity" }],
-    });
-    expect(withEquations).toContain(
-      `- [Instantaneous Velocity](${SITE.baseUrl}/equations/velocity-definition)`,
-    );
     expect(txt).not.toContain("## Equations\n");
-    expect(txt).toContain(`${SITE.baseUrl}/dictionary.md`);
-    expect(txt).toContain(`${SITE.baseUrl}/equations.md`);
   });
 });
 

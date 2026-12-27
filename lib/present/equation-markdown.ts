@@ -10,7 +10,7 @@ import { SITE } from "@/lib/seo/config";
 
 /**
  * Plain-Markdown versions of the reference pages, for AI assistants: one
- * equation, the list of all equations, and the list of all dictionary terms.
+ * equation, and the lists of all equations, dictionary terms and physicists.
  * English only, like the equation pages themselves. Formulas are LaTeX.
  */
 
@@ -110,5 +110,20 @@ export async function dictionaryIndexMarkdown(): Promise<string> {
       .map((e) => `- [${e.title}](${SITE.buildUrl(`/dictionary/${e.slug}`)})${e.subtitle ? `: ${e.subtitle}` : ""}`)
       .join("\n"),
     `---\n\nSource: ${SITE.buildUrl("/dictionary")}`,
+  ].join("\n\n") + "\n";
+}
+
+/** `/physicists.md`: every biography, by name, with its one-line summary and a link. */
+export async function physicistsIndexMarkdown(): Promise<string> {
+  const entries = (await getContentEntriesByKind("physicist", defaultLocale))
+    .filter((e) => isPublished("physicist", e.slug))
+    .sort((a, b) => a.title.localeCompare(b.title, "en", { sensitivity: "base" }));
+  return [
+    `# Physicists — ${SITE.name}`,
+    `Every biography on ${SITE.baseUrl}. Append \`.md\` to a link for the full biography as plain Markdown.`,
+    entries
+      .map((e) => `- [${e.title}](${SITE.buildUrl(`/physicists/${e.slug}`)})${e.subtitle ? `: ${e.subtitle}` : ""}`)
+      .join("\n"),
+    `---\n\nSource: ${SITE.buildUrl("/physicists")}`,
   ].join("\n\n") + "\n";
 }

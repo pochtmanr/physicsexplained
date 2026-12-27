@@ -45,10 +45,11 @@ const nextConfig = {
         source: "/:head/:tail\\.md",
         destination: "/md/:head/:tail",
       },
-      // The two lists: /equations.md and /dictionary.md.
+      // Lists and guides: /{branch}.md, /equations.md, /dictionary.md,
+      // /physicists.md, /play.md, /connect.md. Any other name is a 404 there.
       {
-        source: "/:list(equations|dictionary)\\.md",
-        destination: "/md/:list",
+        source: "/:page([a-z-]+)\\.md",
+        destination: "/md/:page",
       },
       // The same in a translation: /{locale}/{page-path}.md.
       {
@@ -68,6 +69,8 @@ const nextConfig = {
         destination: `${source.replace("(en|he)", "")}/run`,
         permanent: false,
       })),
+      // A common misspelling of the index for AI assistants.
+      { source: "/llm.txt", destination: "/llms.txt", permanent: true },
       {
         source: "/harmonic-motion",
         destination: "/classical-mechanics/the-simple-pendulum",

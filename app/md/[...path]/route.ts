@@ -5,7 +5,9 @@ import {
   dictionaryIndexMarkdown,
   equationMarkdown,
   equationsIndexMarkdown,
+  physicistsIndexMarkdown,
 } from "@/lib/present/equation-markdown";
+import { hubMarkdown } from "@/lib/seo/hub-markdown";
 import { SITE } from "@/lib/seo/config";
 
 export const revalidate = 86400;
@@ -18,17 +20,24 @@ export const revalidate = 86400;
 //   /md/equations/{slug}     → one equation
 //   /md/equations            → the list of equations
 //   /md/dictionary           → the list of dictionary terms
+//   /md/physicists           → the list of physicists
+//   /md/{branch}, /md/play, /md/play/{slug}, /md/connect
+//                            → list and guide pages (lib/seo/hub-markdown.ts)
 // A translation is at /md/{locale}/…, i.e. /{locale}/{page-path}.md. English
-// has no prefix, like its pages. Equations and the two lists are English only.
+// has no prefix, like its pages. Equations, lists and guides are English only.
 export async function GET(
   _req: Request,
   { params }: { params: Promise<{ path: string[] }> },
 ): Promise<Response> {
   const { path } = await params;
 
+  const hub = hubMarkdown(path);
+  if (hub !== null) return markdown(hub, `/${path.join("/")}`);
+
   if (path.length === 1) {
     if (path[0] === "equations") return markdown(await equationsIndexMarkdown(), "/equations");
     if (path[0] === "dictionary") return markdown(await dictionaryIndexMarkdown(), "/dictionary");
+    if (path[0] === "physicists") return markdown(await physicistsIndexMarkdown(), "/physicists");
     return notFound();
   }
   if (path.length === 2 && path[0] === "equations") {

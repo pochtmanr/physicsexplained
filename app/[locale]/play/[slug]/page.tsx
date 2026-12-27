@@ -15,6 +15,7 @@ import { PAGE_SHELL } from "@/lib/layout";
 import { pageSummaries } from "@/lib/playgrounds/ratings";
 import { SITE } from "@/lib/seo/config";
 import { buildBreadcrumbJsonLd, buildFaqPageJsonLd, buildSimulationJsonLd } from "@/lib/seo/jsonld";
+import { mdUrl } from "@/lib/seo/hub-markdown";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
 import {
   Badge3D,
@@ -49,6 +50,8 @@ export async function generateMetadata({ params }: { params: Params }) {
     absoluteTitle: true,
     // The colocated opengraph-image.tsx supplies the image.
     defaultImage: false,
+    // The Markdown version is in English only.
+    markdownUrl: locale === "en" ? mdUrl(`/play/${slug}`) : undefined,
   });
 }
 

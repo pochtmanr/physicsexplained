@@ -168,7 +168,11 @@ export function makeBranchMetadata(branchSlug: string) {
       metadataBase: new URL(SITE.baseUrl),
       title: { absolute: title },
       description,
-      alternates: buildAlternates(path, locale),
+      alternates: {
+        ...buildAlternates(path, locale),
+        // The branch's Markdown list of articles, in English only.
+        ...(branch.status === "live" && locale === "en" ? { types: { "text/markdown": `${localeUrl}.md` } } : {}),
+      },
       // Coming-soon branches are a signup placeholder, not content.
       ...(branch.status !== "live"
         ? { robots: { index: false, follow: true } }
