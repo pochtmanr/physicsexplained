@@ -1,6 +1,12 @@
 import { z } from "zod";
 
-export type UrlMode = "params" | "blob";
+/**
+ * - "params": every field as a plain parameter.
+ * - "blob": the whole state in one `s` parameter, for states with lists.
+ * - "short": plain parameters for the fields that are not at their default, so
+ *   an untouched simulation has no query at all. Numbers get two decimals. Still opens old `s` links.
+ */
+export type UrlMode = "params" | "blob" | "short";
 
 function toUrlSafeBase64(s: string): string {
   // Browser-safe base64 with URL-safe alphabet (no padding).
@@ -22,12 +28,20 @@ function fromUrlSafeBase64(s: string): string {
 
 export function encodeState<S extends z.ZodTypeAny>(
   state: z.infer<S>,
-  _schema: S,
+  schema: S,
   mode: UrlMode,
 ): URLSearchParams {
   const sp = new URLSearchParams();
   if (mode === "blob") {
     sp.set("s", toUrlSafeBase64(JSON.stringify(state)));
+    return sp;
+  }
+  if (mode === "short") {
+    const defaults = schema.parse({}) as Record<string, unknown>;
+    for (const [k, v] of Object.entries(state as Record<string, unknown>)) {
+      const short = typeof v === "number" ? Math.round(v * 100) / 100 : v;
+      if (short !== undefined && short !== null && short !== defaults[k]) sp.set(k, String(short));
+    }
     return sp;
   }
   // params mode — set every defined primitive
@@ -48,7 +62,7 @@ export function decodeState<S extends z.ZodTypeAny>(
   schema: S,
   mode: UrlMode,
 ): z.infer<S> {
-  if (mode === "blob") {
+  if (mode === "blob" || (mode === "short" && sp.has("s"))) {
     const raw = sp.get("s");
     if (!raw) return schema.parse({}) as z.infer<S>;
     try {
@@ -70,5 +84,11 @@ export function decodeState<S extends z.ZodTypeAny>(
     else raw[key] = value;
   });
   const parsed = schema.safeParse(raw);
+  if (!parsed.success && mode === "short") {
+    // One bad field does not cost the reader the others.
+    for (const issue of parsed.error.issues) delete raw[String(issue.path[0])];
+    const rest = schema.safeParse(raw);
+    if (rest.success) return rest.data;
+  }
   return parsed.success ? parsed.data : (schema.parse({}) as z.infer<S>);
 }

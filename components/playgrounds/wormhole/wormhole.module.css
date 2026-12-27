@@ -31,21 +31,6 @@
   container-type: size;
 }
 
-.frame[data-aspect="16:9"] {
-  width: min(100cqw, 177.778cqh);
-  height: min(100cqh, 56.25cqw);
-}
-
-.frame[data-aspect="9:16"] {
-  width: min(100cqw, 56.25cqh);
-  height: min(100cqh, 177.778cqw);
-}
-
-.frame[data-aspect="1:1"] {
-  width: min(100cqw, 100cqh);
-  height: min(100cqw, 100cqh);
-}
-
 .scene {
   position: absolute;
   inset: 0;
@@ -69,13 +54,14 @@
   align-items: flex-end;
   padding: 0;
   border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 2px;
   background: none;
   cursor: pointer;
 }
 
 .inset span {
   margin: 0.375rem;
-  padding: 0.125rem 0.5rem;
+  padding: 0.1875rem 0.625rem;
   border-radius: 999px;
   background: rgb(0 0 0 / 0.55);
   font-size: 0.75rem;
@@ -107,36 +93,147 @@
   pointer-events: none;
 }
 
-.frame[data-aspect="9:16"] .cleanCaption {
-  bottom: 14cqh;
-  width: 84cqw;
-  font-size: 4.2cqw;
+/* The only thing on the picture while the controls are hidden. */
+.showControls {
+  position: absolute;
+  inset-inline-end: 1rem;
+  bottom: 1rem;
+  z-index: 62;
+  border-color: rgb(255 255 255 / 0.35);
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
 }
 
-.cleanBar {
+/* Our side is blue and the other side orange, here and in the pictures. */
+.stops,
+.noteCard {
+  --ours: var(--color-blue);
+  --other: var(--color-orange);
+}
+
+.stops {
+  display: flex;
+  gap: 0.125rem;
+  padding: 0.1875rem;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+}
+
+.stop {
+  --side: var(--color-fg-1);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  min-height: 2rem;
+  padding-inline: 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  color: var(--color-fg-1);
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) ease-out,
+    background-color var(--duration-fast) ease-out;
+}
+
+.stop[data-stop="ours"] {
+  --side: var(--ours);
+}
+
+.stop[data-stop="other"] {
+  --side: var(--other);
+}
+
+.stop span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--side);
+}
+
+.stop:hover {
+  color: var(--color-fg-0);
+  background: color-mix(in srgb, var(--side) 10%, transparent);
+}
+
+.stop[aria-current] {
+  border-color: var(--side);
+  background: color-mix(in srgb, var(--side) 16%, transparent);
+  color: var(--color-fg-0);
+}
+
+.stop:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+.dockButtons {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Above the dock; the dock covers it when it opens on a phone. */
+.note {
   position: absolute;
-  top: 1rem;
   inset-inline: 1rem;
-  z-index: 62;
+  bottom: 5.75rem;
+  z-index: 39;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.noteCard {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 0.5rem;
-  width: fit-content;
-  margin-inline: auto;
-  padding: 0.25rem 0.5rem;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  max-width: 28rem;
+  padding-block: 0.625rem;
+  padding-inline: 1rem 0.75rem;
   border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
   border-radius: var(--radius-tray);
-  background: color-mix(in srgb, var(--color-surface-raised) 90%, transparent);
-  color: var(--color-fg-1);
-  opacity: 0;
-  transition: opacity 250ms;
+  background: color-mix(in srgb, var(--color-surface-raised) 88%, transparent);
+  box-shadow: var(--shadow-overlay);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--color-fg-0);
+  pointer-events: auto;
 }
 
-.cleanBar[data-awake],
-.cleanBar:focus-within,
-.cleanBar:hover {
-  opacity: 1;
+.noteCard[data-side="other"] {
+  border-color: color-mix(in srgb, var(--other) 60%, var(--color-fg-4));
+}
+
+.noteButtons {
+  display: flex;
+  gap: 0.375rem;
+}
+
+@media (max-width: 47.99rem) {
+  .stops {
+    flex: 1;
+  }
+
+  .stop {
+    flex: 1;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding-inline: 0.375rem;
+  }
+
+  .note {
+    bottom: 4.75rem;
+  }
+
+  .showControls {
+    min-height: 2.5rem;
+  }
 }
 
 .player {

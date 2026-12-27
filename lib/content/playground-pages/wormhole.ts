@@ -26,11 +26,11 @@ export const wormhole: PlaygroundPage = {
       state: { mode: "story", chapter: 6 },
     },
     {
-      id: "one-ball",
-      title: { en: "See one ball many times", he: "ראו כדור אחד כמה פעמים" },
+      id: "one-planet",
+      title: { en: "See one planet many times", he: "ראו כוכב לכת אחד כמה פעמים" },
       text: {
-        en: "A single orange ball stands on our side. Go round the mouth until the ball is behind it, and its images close into a ring.",
-        he: "כדור כתום אחד עומד בצד שלנו. הקיפו את הפתח עד שהכדור יהיה מאחוריו, והתמונות שלו ייסגרו לטבעת.",
+        en: "A single blue planet stands on our side. Go round the mouth until the planet is behind it, and its images close into a ring.",
+        he: "כוכב לכת כחול אחד עומד בצד שלנו. הקיפו את הפתח עד שכוכב הלכת יהיה מאחוריו, והתמונות שלו ייסגרו לטבעת.",
       },
       state: { mode: "explore", kind: "film", width: 0.43, l: 6, markers: true },
     },
@@ -47,8 +47,8 @@ export const wormhole: PlaygroundPage = {
       id: "bridge",
       title: { en: "Race the bridge", he: "התחרו בגשר" },
       text: {
-        en: "Press the play button to send a flash of light into the Einstein–Rosen bridge. It never comes out on the other side.",
-        he: "לחצו על כפתור ההפעלה כדי לשלוח הבזק אור אל גשר איינשטיין–רוזן. הוא אף פעם לא יוצא בצד השני.",
+        en: "Press Send light in to send a flash of light into the Einstein–Rosen bridge. It never comes out on the other side.",
+        he: "לחצו על ״שליחת אור פנימה״ כדי לשלוח הבזק אור אל גשר איינשטיין–רוזן. הוא אף פעם לא יוצא בצד השני.",
       },
       state: { mode: "explore", kind: "bridge", view: "shape", time: -0.98 },
     },
@@ -92,16 +92,16 @@ export const wormhole: PlaygroundPage = {
     {
       title: { en: "What the model leaves out", he: "מה המודל לא כולל" },
       text: {
-        en: "The shapes are chosen first, and the matter they need is worked out from them. Whether such a wormhole would be stable is another question, and the simulation does not answer it. It shows you at rest at each point of the way, without the changes of colour that come with speed. The skies are drawn, not photographed.",
-        he: "קודם בוחרים את הצורה, וממנה מחשבים את החומר הדרוש. האם חור תולעת כזה היה יציב זו שאלה אחרת, והסימולציה לא עונה עליה. היא מראה אתכם במנוחה בכל נקודה בדרך, בלי שינויי הצבע שמגיעים עם המהירות. השמיים מצוירים ולא מצולמים.",
+        en: "The shapes are chosen first, and the matter they need is worked out from them. Whether such a wormhole would be stable is another question, and the simulation does not answer it. It shows you at rest at each point of the way, without the changes of colour that come with speed. The skies and planets are real pictures and maps, chosen for the view.",
+        he: "קודם בוחרים את הצורה, וממנה מחשבים את החומר הדרוש. האם חור תולעת כזה היה יציב זו שאלה אחרת, והסימולציה לא עונה עליה. היא מראה אתכם במנוחה בכל נקודה בדרך, בלי שינויי הצבע שמגיעים עם המהירות. השמיים וכוכבי הלכת הם תמונות ומפות אמיתיות, שנבחרו בשביל המראה.",
       },
     },
   ],
   controls: [
     { en: "The story plays by itself. Pause it, move the slider or pick a chapter; Explore freely gives you all the controls.", he: "הסיפור מתנגן לבד. השהו אותו, הזיזו את המחוון או בחרו פרק; חקירה חופשית נותנת לכם את כל הבקרות." },
-    { en: "Drag to go round the wormhole or to look around. Scroll or pinch to move closer, and right through.", he: "גררו כדי להקיף את חור התולעת או להסתכל סביב. גללו או צבטו כדי להתקרב, וגם כדי לעבור דרכו." },
+    { en: "Drag to go round the wormhole or to look around. Scroll or pinch to move the way you look, right through to the other side.", he: "גררו כדי להקיף את חור התולעת או להסתכל סביב. גללו או צבטו כדי לנוע לכיוון המבט, ועד לצד השני." },
     { en: "Tap the small picture to swap it with the large one: your eyes, the shape, or light seen from outside.", he: "הקישו על התמונה הקטנה כדי להחליף אותה עם הגדולה: מבט מהעיניים, הצורה, או האור מבחוץ." },
-    { en: "Press H to hide every control. There you can choose a frame for video and, in most browsers, record it.", he: "הקישו H כדי להסתיר את כל הבקרות. שם אפשר לבחור מסגרת לסרטון, וברוב הדפדפנים גם להקליט אותו." },
+    { en: "Our side, Throat and Other side fly you there. On the other side, Fly home brings you back. Press H to hide every control.", he: "הצד שלנו, הגרון והצד השני מטיסים אתכם לשם. בצד השני, ״לטוס הביתה״ מחזיר אתכם. הקישו H כדי להסתיר את כל הבקרות." },
   ],
   faq: [
     {
@@ -114,8 +114,8 @@ export const wormhole: PlaygroundPage = {
     {
       q: { en: "Is this the wormhole from Interstellar?", he: "זה חור התולעת מ״בין כוכבים״?" },
       a: {
-        en: "It has the same shape. The film's team published their formula and the numbers they used, and the simulation starts with them. The skies here are our own.",
-        he: "הצורה זהה. צוות הסרט פרסם את הנוסחה ואת המספרים שבהם השתמש, והסימולציה מתחילה מהם. השמיים כאן הם שלנו.",
+        en: "It has the same shape. The film's team published their formula and the numbers they used, and the simulation starts with them. The skies here are different: a map of the Milky Way and a Hubble picture of the Carina Nebula.",
+        he: "הצורה זהה. צוות הסרט פרסם את הנוסחה ואת המספרים שבהם השתמש, והסימולציה מתחילה מהם. השמיים כאן אחרים: מפה של שביל החלב ותמונה של ערפילית קארינה מטלסקופ האבל.",
       },
     },
     {
@@ -128,8 +128,8 @@ export const wormhole: PlaygroundPage = {
     {
       q: { en: "Can I use it in a video?", he: "אפשר להשתמש בזה בסרטון?" },
       a: {
-        en: "Yes. Press H for a view without controls, choose a wide, tall or square frame, and record. Each chapter plays the same way every time, so you can film it again.",
-        he: "כן. הקישו H לתצוגה בלי בקרות, בחרו מסגרת רחבה, גבוהה או מרובעת, והקליטו. כל פרק מתנגן בדיוק אותו דבר בכל פעם, כך שאפשר לצלם אותו שוב.",
+        en: "Yes. Press H for a view without controls, and record it with a screen recorder. The credits for the pictures are at the end of the side panel. Each chapter plays the same way every time, so you can film it again.",
+        he: "כן. הקישו H לתצוגה בלי בקרות, והקליטו עם תוכנה להקלטת מסך. הקרדיטים לתמונות נמצאים בסוף לוח הצד. כל פרק מתנגן בדיוק אותו דבר בכל פעם, כך שאפשר לצלם אותו שוב.",
       },
     },
   ],

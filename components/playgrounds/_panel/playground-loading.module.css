@@ -16,6 +16,31 @@
   opacity: 0.14;
 }
 
+.bar {
+  position: absolute;
+  top: calc(50% + 4.5rem);
+  inset-inline: 0;
+  width: 9rem;
+  height: 3px;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-cyan) 22%, transparent);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-cyan);
+  transform-origin: left;
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+:global([dir="rtl"]) .bar span {
+  transform-origin: right;
+}
+
 @keyframes backdrop-in {
   from {
     opacity: 0;
@@ -25,5 +50,9 @@
 @media (prefers-reduced-motion: reduce) {
   .backdrop {
     animation: none;
+  }
+
+  .bar span {
+    transition: none;
   }
 }

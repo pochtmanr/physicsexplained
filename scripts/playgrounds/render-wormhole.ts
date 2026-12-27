@@ -11,10 +11,14 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { BUOY_OTHER, BUOY_OURS, eyeCamera } from "@/components/playgrounds/wormhole/camera";
-import { EYE_BODY, EYE_UNIFORMS } from "@/components/playgrounds/wormhole/sky-shader";
+import { EYE_BODY, EYE_IMAGES, EYE_UNIFORMS } from "@/components/playgrounds/wormhole/sky-shader";
 import { bridgeCameraRadius, buildBridgeTable } from "@/components/playgrounds/wormhole/bridge";
 import { HALF, buildRayTable, type RayTable } from "@/components/playgrounds/wormhole/ray-table";
 import type { WormholeKind } from "@/components/playgrounds/wormhole/physics";
+
+// sharp comes with Next.js.
+const require = createRequire(import.meta.url);
+const sharp = createRequire(require.resolve("next/package.json"))("sharp");
 
 const FATE = { ours: 0, other: 1, captured: 2 } as const;
 /** Each output pixel is the mean of SS × SS. */
@@ -30,6 +34,8 @@ interface View {
   lookYaw?: number;
   lookPitch?: number;
   fov?: number;
+  /** Without the images, as it looks until they come. */
+  drawn?: boolean;
   /** Grid, rings, markers. */
   show?: [number, number, number];
 }
@@ -44,6 +50,10 @@ const VIEWS: Record<string, View> = {
   middle: { ...CARD, a: 3, l: 0, lookYaw: Math.PI / 2, fov: 90, show: [0, 1, 0] },
   leaving: { ...CARD, l: -4, lookYaw: Math.PI, fov: 60, show: [0, 0, 1] },
   ellis: { ...CARD, kind: "ellis", l: 5, lookYaw: 0, fov: 60 },
+  drawn: { ...CARD, l: 6, lookYaw: -0.1, fov: 50, show: [0, 0, 1], drawn: true },
+  earth: { ...CARD, l: 8, yaw: 1.17, elevation: 0.1, lookYaw: 0.5, fov: 24, show: [0, 0, 1] },
+  mars: { ...CARD, l: -3, yaw: 0.857, elevation: -0.12, lookYaw: 0, fov: 40, show: [0, 0, 1] },
+  saturn: { ...CARD, l: 8, yaw: 1.437, elevation: 0, lookYaw: 0.5, fov: 24 },
   bridge: { ...CARD, kind: "bridge", l: 5, lookYaw: 0, fov: 50, show: [1, 0, 0] },
 };
 
@@ -56,17 +66,23 @@ using namespace metal;
 #define vec3 float3
 #define vec4 float4
 #define FETCH(i) uTable.read(uint2(uint(i), 0))
+constexpr sampler maps(s_address::repeat, t_address::clamp_to_edge, filter::linear, mip_filter::linear);
+${EYE_IMAGES.map(([id, name]) => `#define TEX_${id}(at, size) ${name}.sample(maps, at, level(size))`).join("\n")}
 inline float atan(float y, float x) { return atan2(y, x); }
 struct U { ${fields.map((f) => `${type[f.t]} ${f.name};`).join(" ")} };
 struct Eye {
   texture2d<float, access::read> uTable;
+  ${EYE_IMAGES.map(([, name]) => `texture2d<float> ${name};`).join("\n  ")}
   ${fields.map((f) => `${f.t} ${f.name};`).join("\n  ")}
   ${EYE_BODY}
 };
 kernel void still(constant float *raw [[buffer(0)]], texture2d<float, access::read> table [[texture(0)]],
-                  texture2d<float, access::write> target [[texture(1)]], uint2 at [[thread_position_in_grid]]) {
+                  texture2d<float, access::write> target [[texture(1)]],
+                  ${EYE_IMAGES.map(([, name], i) => `texture2d<float> ${name} [[texture(${i + 2})]],`).join(" ")}
+                  uint2 at [[thread_position_in_grid]]) {
   Eye e;
   e.uTable = table;
+  ${EYE_IMAGES.map(([, name]) => `e.${name} = ${name};`).join(" ")}
   ${(() => {
     let i = 0;
     return fields
@@ -89,8 +105,25 @@ kernel void still(constant float *raw [[buffer(0)]], texture2d<float, access::re
 `;
 }
 
-function render(view: View, width: number, height: number, out: string) {
+const IMAGES = "public/images/play/wormhole";
+let decoded: string | null = null;
+/** Every image as plain pixels for the GPU, once a run. */
+async function decodeImages(): Promise<string> {
+  if (decoded) return decoded;
+  decoded = mkdtempSync(join(tmpdir(), "wormhole-images-"));
+  for (const [, name, file] of EYE_IMAGES) {
+    const { data, info } = await sharp(join(IMAGES, `${file}.webp`)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const size = Buffer.alloc(8);
+    size.writeUInt32LE(info.width, 0);
+    size.writeUInt32LE(info.height, 4);
+    writeFileSync(join(decoded, name), new Uint8Array(Buffer.concat([size, data])));
+  }
+  return decoded;
+}
+
+async function render(view: View, width: number, height: number, out: string) {
   const dir = mkdtempSync(join(tmpdir(), "wormhole-"));
+  const images = await decodeImages();
   try {
     const table: RayTable =
       view.kind === "bridge"
@@ -106,13 +139,15 @@ function render(view: View, width: number, height: number, out: string) {
       uMeets: table.meets.flat().map(Number),
       uBuoyOurs: BUOY_OURS, uBuoyOther: BUOY_OTHER,
       uShow: [...(view.show ?? [0, 0, 0]), 1],
+      uImages: view.drawn ? [0, 0, 0] : [1, 1, 1],
+      uSkyTexels: [4096 / (2 * Math.PI)],
     };
     writeFileSync(join(dir, "s.metal"), metalSource());
     writeFileSync(join(dir, "u.bin"), new Float32Array(EYE_UNIFORMS.flatMap(([name]) => values[name])));
     writeFileSync(join(dir, "t.bin"), table.data);
     const args = ["s.metal", "u.bin", "t.bin"].map((f) => join(dir, f));
     const script = join(process.cwd(), "scripts/playgrounds/render-wormhole.swift");
-    execFileSync("swift", [script, ...args, String(HALF * 2), String(width), String(height), out], { stdio: "inherit" });
+    execFileSync("swift", [script, ...args, String(HALF * 2), String(width), String(height), out, ...EYE_IMAGES.map(([, name]) => join(images, name))], { stdio: "inherit" });
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -123,20 +158,17 @@ async function main() {
   if (dir) {
     const only = process.argv.slice(3);
     for (const [name, view] of Object.entries(VIEWS)) {
-      if (!only.length || only.includes(name)) render(view, 960, 540, join(dir, `${name}.png`));
+      if (!only.length || only.includes(name)) await render(view, 960, 540, join(dir, `${name}.png`));
     }
     return;
   }
-  // sharp comes with Next.js.
-  const require = createRequire(import.meta.url);
-  const sharp = createRequire(require.resolve("next/package.json"))("sharp");
   const tmp = mkdtempSync(join(tmpdir(), "wormhole-card-"));
   const png = join(tmp, "card.png");
-  render(CARD, 1200, 672, png);
+  await render(CARD, 1200, 672, png);
   await sharp(readFileSync(png)).avif({ quality: 62 }).toFile("public/images/play/wormhole.avif");
   await sharp(readFileSync(png)).resize(1200, 630, { fit: "cover" }).jpeg({ quality: 84 }).toFile("lib/seo/og-templates/play/wormhole.jpg");
   rmSync(tmp, { recursive: true, force: true });
   console.log("Wrote public/images/play/wormhole.avif and lib/seo/og-templates/play/wormhole.jpg");
 }
 
-void main();
+void main().finally(() => decoded && rmSync(decoded, { recursive: true, force: true }));

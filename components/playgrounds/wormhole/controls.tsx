@@ -1,18 +1,22 @@
 "use client";
 import { useId } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Eye } from "@/components/ui/icons";
+import { BookOpen, EyeOff, Pause, Play, RotateCcw } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
-import { PanelDock, PanelGroup, PanelSlider, Transport } from "@/components/playgrounds/_panel";
+import { PanelDock, PanelGroup, PanelSlider } from "@/components/playgrounds/_panel";
 import { BRIDGE_T, throatRadius } from "./bridge";
-import { CAMERA_OUT } from "./physics";
+import { placeEnd, stopAt, type Stop } from "./explore";
 import type { WormholeState } from "./schema";
+import { Stops } from "./stops";
+import styles from "./wormhole.module.css";
 
-/** The dock while exploring: fly through (or send light into the bridge), and where you are. */
+/** The dock while exploring: the three places to fly to (or light to send into the bridge), and where you are. */
 export function Controls({
   state,
   running,
   onRun,
+  onFly,
+  onStory,
   onReset,
   onChange,
   onClean,
@@ -20,6 +24,8 @@ export function Controls({
   state: WormholeState;
   running: boolean;
   onRun: () => void;
+  onFly: (stop: Stop) => void;
+  onStory: () => void;
   onReset: () => void;
   onChange: (next: Partial<WormholeState>) => void;
   onClean: () => void;
@@ -30,10 +36,10 @@ export function Controls({
   const placeId = useId();
   const timeId = useId();
   const bridge = state.kind === "bridge";
-  const end = CAMERA_OUT + (state.kind === "film" ? state.length / 2 : 0);
+  const end = placeEnd(state);
   // The slider runs from our side to the other, the way the trip goes.
   const place = Math.min(end, Math.max(bridge ? 0.5 : -end, state.l));
-  const side = bridge || place > 0.05 ? t("ourSide") : place < -0.05 ? t("otherSide") : t("throat");
+  const side = t(`stops.${stopAt(state)}`);
   const run = t(bridge ? "sendLight" : "flyThrough");
   return (
     <PanelDock
@@ -41,11 +47,13 @@ export function Controls({
       moreLabel={tControls("moreControls")}
       lessLabel={tControls("lessControls")}
       primary={
-        <Transport playing={running} onToggle={onRun} onReset={onReset} playLabel={run} pauseLabel={tControls("pause")} resetLabel={tControls("reset")}>
-          <Button variant="ghost" size="icon" onClick={onClean} aria-label={t("clean.enter")} title={t("clean.enter")}>
-            <Eye size={15} aria-hidden="true" />
+        <>
+          <Button variant="primary" size={bridge ? "sm" : "icon"} onClick={onRun} aria-label={running ? tControls("pause") : run} title={running ? tControls("pause") : run}>
+            {running ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" className={bridge ? undefined : "ms-0.5"} />}
+            {bridge ? (running ? tControls("pause") : run) : null}
           </Button>
-        </Transport>
+          {bridge ? null : <Stops state={state} onFly={onFly} />}
+        </>
       }
     >
       <PanelGroup label={t("place")} htmlFor={placeId} value={`${nf.format(Math.abs(place))} ${bridge ? "rₛ" : "ρ"} · ${side}`}>
@@ -62,6 +70,18 @@ export function Controls({
           />
         </PanelGroup>
       ) : null}
+      <PanelGroup className={styles.dockButtons}>
+        <Button variant="ghost" size="icon" onClick={onReset} aria-label={tControls("reset")} title={tControls("reset")}>
+          <RotateCcw size={15} aria-hidden="true" />
+        </Button>
+        <Button variant="ghost" size="icon" onClick={onClean} aria-label={t("hideControls")} title={t("hideControls")}>
+          <EyeOff size={15} aria-hidden="true" />
+        </Button>
+        <Button variant="ghost" size="sm" onClick={onStory}>
+          <BookOpen size={14} aria-hidden="true" />
+          {t("story.label")}
+        </Button>
+      </PanelGroup>
     </PanelDock>
   );
 }

@@ -2072,7 +2072,7 @@
     "subtitle": "Fly through a tunnel in space",
     "indexCardDescription": "Fly through a wormhole whose light is traced through curved space, and watch another sky open around you. A story in eight chapters, then every control is yours: three kinds of wormhole, their shape in 3D, the exotic matter they need and the tides on a traveller.",
     "aiPrompt": "I'm looking at a wormhole simulation. It has three kinds: the one drawn for the film Interstellar (a Morris-Thorne type with a tunnel length and a lensing width), the Ellis wormhole, and the Einstein-Rosen bridge inside a black hole. It shows the view through a traveller's eyes with light traced through curved space, the shape as an embedding diagram with light rays on it, and light bending round a mouth over a model city. Graphs show the shape, the exotic matter and the tides, or a Kruskal diagram for the bridge. Explain what I'm seeing with my settings: why the other side looks like a ball, why there are several images of one thing, why the first two kinds need matter that breaks the null energy condition, and why the bridge closes before even light gets across. Say clearly that no wormhole has been observed.",
-    "canvasLabel": "A wormhole, with light bent by curved space. Drag or use the arrow keys to turn the view. While exploring, scroll or press plus and minus to move closer or farther, and Home to reset the view. Space plays or pauses. H hides every control.",
+    "canvasLabel": "A wormhole, with light bent by curved space. Drag or use the arrow keys to turn the view. While exploring, scroll or press plus and minus to move forward or back, right through to the other side, and Home to go back to our side. Space plays or pauses. H hides every control.",
     "pickKind": "Kind of wormhole",
     "playStory": "Play the story",
     "kinds": {
@@ -2117,7 +2117,8 @@
     "dragTitle": "Drag",
     "dragOrbit": "Go round it",
     "dragLook": "Look around",
-    "dragHint": "Scroll or pinch to move closer or farther, and right through.",
+    "dragHint": "Scroll or pinch to move the way you look: in, through the throat and out on the other side.",
+    "dragHintBridge": "Scroll or pinch to move closer or farther.",
     "lookBack": "Turn around",
     "overlaysTitle": "Show",
     "overlays": {
@@ -2127,11 +2128,11 @@
       },
       "rings": {
         "title": "Rings on the mouths",
-        "text": "Blue on ours, pink on the far one"
+        "text": "Blue on ours, orange on the far one"
       },
       "markers": {
-        "title": "Marker balls",
-        "text": "Orange on our side, blue on the other"
+        "title": "Marker planets",
+        "text": "A blue one on our side, an orange one on the other"
       },
       "rays": {
         "title": "Light rays",
@@ -2233,11 +2234,8 @@
       "singularity-theorems": "Singularity theorems",
       "penrose-diagrams": "Penrose diagrams"
     },
-    "modelNote": "No wormhole has ever been observed. The bending of light is calculated for each shape; the skies, the planet and the city are drawn. The picture shows a traveller at rest at each point of the way, so it leaves out the shift of colour and direction that comes with speed. The marker balls are drawn as discs.",
+    "modelNote": "No wormhole has ever been observed. The bending of light is calculated for each shape; the city is drawn. The skies and planets are real pictures and maps, put here for the view: no nebula like this is known to be at the end of a wormhole. The picture shows a traveller at rest at each point of the way, so it leaves out the shift of colour and direction that comes with speed. The marker planets are drawn as discs.",
     "place": "Place",
-    "ourSide": "our side",
-    "otherSide": "other side",
-    "throat": "throat",
     "bridgeTime": "Time",
     "shut": "shut",
     "flyThrough": "Fly through",
@@ -2256,17 +2254,36 @@
       "h": "h",
       "days": "days"
     },
-    "clean": {
-      "enter": "Clean view for filming (H)",
-      "exit": "Leave clean view (H)",
-      "frame": "Shape of the frame",
-      "free": "Full",
-      "captions": "Captions",
-      "record": "Record",
-      "stop": "Stop"
+    "controls": "Controls",
+    "exit": "Exit",
+    "hideControls": "Hide controls (H)",
+    "showControls": "Show controls",
+    "flyTo": "Fly to",
+    "stops": {
+      "ours": "Our side",
+      "throat": "Throat",
+      "other": "Other side"
+    },
+    "whereTitle": "Where you are",
+    "fromThroat": "To the throat",
+    "thatIs": "With this throat",
+    "where": {
+      "other": "You are on the other side. Home is inside the ball.",
+      "otherAway": "You are on the other side. The way home is behind you.",
+      "throat": "You are in the throat, between the two sides.",
+      "oursAway": "The wormhole is behind you.",
+      "turn": "Turn to face it",
+      "home": "Fly home"
+    },
+    "credits": {
+      "title": "Pictures:",
+      "sky": "our sky, NASA/Goddard, from ESA Gaia data",
+      "nebula": "the Carina Nebula, NASA, ESA, N. Smith (UC Berkeley), the Hubble Heritage Team (STScI/AURA), and NOAO/AURA/NSF",
+      "planets": "planets, Solar System Scope, adapted",
+      "licence": "licence CC BY 4.0"
     },
     "story": {
-      "label": "The story",
+      "label": "Story",
       "scrub": "Moment of the chapter",
       "previous": "Previous chapter",
       "next": "Next chapter",
@@ -2300,9 +2317,9 @@
         "4": {
           "title": "The same thing twice",
           "captions": {
-            "1": "One orange ball marks a spot on our side. Count how many times you see it.",
+            "1": "One blue planet marks a spot on our side. Count how many times you see it.",
             "2": "As it passes behind the mouth, its image stretches and closes into a ring.",
-            "3": "One ball, several rays. Each takes its own way round the throat and reaches you from its own direction."
+            "3": "One planet, several rays. Each takes its own way round the throat and reaches you from its own direction."
           }
         },
         "5": {
