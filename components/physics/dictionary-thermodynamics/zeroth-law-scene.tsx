@@ -46,7 +46,10 @@ const pick: Record<BodyKey, (s: ZerothLawState) => number> = {
 };
 
 const minus = (s: string) => s.replace("-", "−");
-const signed = (v: number, digits: number) => (v > 0 ? "+" : "") + minus(v.toFixed(digits));
+const signed = (v: number, digits: number) => {
+  const r = Number(v.toFixed(digits)) || 0; // no sign on a value that rounds to zero
+  return (r > 0 ? "+" : "") + minus(r.toFixed(digits));
+};
 
 /**
  * The zeroth law as a prediction. A thermometer C rests on body A for 100 s,
