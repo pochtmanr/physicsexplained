@@ -2,6 +2,7 @@
 // topics, dictionary terms, physicists and equations, the formulas inside
 // the articles (./formulas.ts) and the live figures (./figures.ts). Pure, so the tests run it as is.
 
+import { hebrewTitle } from "./titles";
 import { defaultLocale, locales, type Locale } from "@/i18n/config";
 import { getBranch, getLiveBranches } from "@/lib/content/branches";
 import { EQUATIONS } from "@/lib/content/equations";
@@ -35,13 +36,6 @@ export interface CatalogHit {
 
 const HEBREW_TOPICS: Record<string, { title?: string; subtitle?: string } | undefined> = homeHe.topics.items;
 const HEBREW_BRANCHES: Record<string, { title?: string } | undefined> = homeHe.branches.items;
-
-/** The Hebrew name of a page, where the site has one. */
-function hebrewTitle(path: string): string | undefined {
-  const [head, slug] = path.split("/");
-  if (head === "equations") return EQUATION_NAMES[slug]?.he;
-  return HEBREW_TITLES[path] ?? HEBREW_TOPICS[slug]?.title;
-}
 
 /**
  * Every page, titled in one language and searchable in both: the title in the

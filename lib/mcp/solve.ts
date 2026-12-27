@@ -34,6 +34,21 @@ export function equationRelations(slug: string): readonly EquationRelation[] {
   return one ? [{ exprs: one }] : [];
 }
 
+/** A relation with one of the two roots its unknown has. */
+interface RootedRelation extends EquationRelation {
+  root?: boolean;
+}
+
+/** The entry stores one root of a quadratic in time, "(-v0 + sqrt(…))/a"; the solver looks at both. */
+function withOtherRoot(relation: EquationRelation, target: string): RootedRelation[] {
+  const expr = relation.exprs[target];
+  if (!expr.startsWith("(-v0 + sqrt(")) return [relation];
+  return [
+    { ...relation, root: true },
+    { ...relation, root: true, exprs: { ...relation.exprs, [target]: expr.replace("+ sqrt(", "- sqrt(") } },
+  ];
+}
+
 /** A relation as the result states it: its first expression, "U = q*V". */
 export function relationStatement(relation: EquationRelation): string {
   const [key, expr] = Object.entries(relation.exprs)[0];
@@ -108,6 +123,8 @@ export interface SolveAlternative {
   relationLabel?: string;
   expression: string;
   value: number;
+  /** The second root of the relation used, not another relation. */
+  otherRoot?: boolean;
 }
 
 /** A number as people write it: six significant figures, powers of ten past 1e5 and below 1e-3. */
@@ -163,7 +180,7 @@ export function solveEquation(
     };
   }
   const target = solveFor ?? keys[0];
-  const candidates = relations.filter((r) => r.exprs[target] !== undefined);
+  const candidates = relations.filter((r) => Object.hasOwn(r.exprs, target)).flatMap((r) => withOtherRoot(r, target));
   if (candidates.length === 0) {
     return {
       ok: false,
@@ -186,8 +203,11 @@ export function solveEquation(
     return values[key] ?? (symbol ? symbolDefault(symbol) : undefined);
   };
 
+  const cold = symbols.find((s) => s.unit === "K" && (values[s.key] ?? 0) < 0);
+  if (cold) return { ok: false, reason: `${cold.key} = ${values[cold.key]} K is below absolute zero. Give temperatures in kelvin.` };
+
   // What each candidate relation needs, and what of it is not known.
-  const plans: { relation: EquationRelation; expression: string; inputs: SolveInput[]; missing: string[] }[] = [];
+  const plans: { relation: RootedRelation; expression: string; inputs: SolveInput[]; missing: string[] }[] = [];
   for (const relation of candidates) {
     const expression = relation.exprs[target];
     const safe = checkSafeExpr(parse(expression), SOLVER_SAFE_OPTIONS);
@@ -251,8 +271,15 @@ export function solveEquation(
   }
   if (answers.length === 0) return { ok: false, reason: overflowed ? TOO_LARGE(target) : NO_REAL_VALUE(target) };
 
-  const [used, ...others] = answers;
   const symbol = byKey.get(target);
+  // Of the two roots of one relation for a time, the first one from now on is the one meant.
+  const first = answers[0].plan.relation;
+  if (symbol?.unit === "s" && first.root) {
+    const roots = answers.filter(({ plan }) => plan.relation.root && relationStatement(plan.relation) === relationStatement(first));
+    const next = roots.filter(({ value }) => value >= 0).sort((a, b) => a.value - b.value)[0];
+    if (next) answers.unshift(...answers.splice(answers.indexOf(next), 1));
+  }
+  const [used, ...others] = answers;
   return {
     ok: true,
     slug,
@@ -272,6 +299,7 @@ export function solveEquation(
         ...(o.plan.relation.label ? { relationLabel: o.plan.relation.label } : {}),
         expression: o.plan.expression,
         value: o.value,
+        ...(o.plan.relation.root && used.plan.relation.root && relationStatement(o.plan.relation) === relationStatement(used.plan.relation) ? { otherRoot: true } : {}),
       })),
   };
 }

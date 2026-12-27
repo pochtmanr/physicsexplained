@@ -5,8 +5,10 @@ import "katex/dist/katex.min.css";
 import { locales } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
 import { CapabilityCards, type Capability } from "@/components/connect/capability-cards";
+import { ConnectionCheck } from "@/components/connect/connection-check";
 import { CopyButton } from "@/components/connect/copy-button";
 import { LiveFigurePreview } from "@/components/connect/live-figure";
+import { RangeExplorer } from "@/components/connect/range-explorer";
 import {
   EquationPreview,
   GraphPreview,
@@ -45,6 +47,7 @@ import {
   UserRound,
   type AppIcon,
 } from "@/components/ui/icons";
+import { exampleCards } from "@/lib/mcp/examples";
 import { SITE } from "@/lib/seo/config";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
 
@@ -226,6 +229,57 @@ function Step({ index, icon: Icon, title, text }: { index: number; icon: AppIcon
   );
 }
 
+/** One use of the connector: the question, a working preview, what comes back, where from, what next. */
+function Showcase({
+  title,
+  prompt,
+  answer,
+  followUp,
+  source,
+  labels,
+  children,
+}: {
+  title: string;
+  prompt: string;
+  answer: string;
+  followUp: string;
+  source: { href: string; label: string };
+  labels: { ask: string; answer: string; then: string; source: string; copy: string; copied: string };
+  children: React.ReactNode;
+}) {
+  return (
+    <section className={clsx(CARD, "flex flex-col gap-4")}>
+      <h3 className={CARD_TITLE}>{title}</h3>
+      <div className="flex items-start justify-between gap-3 rounded-[var(--radius-tile)] bg-[var(--color-surface-2)] py-3 ps-4 pe-2">
+        <p className="min-w-0 text-sm leading-relaxed text-[var(--color-fg-0)]">
+          <span className="block text-xs font-medium text-[var(--color-fg-2)]">{labels.ask}</span>
+          {prompt}
+        </p>
+        <CopyButton text={prompt} label={labels.copy} copiedLabel={labels.copied} />
+      </div>
+      <div className="min-w-0">{children}</div>
+      <dl className="mt-auto flex flex-col gap-2 text-sm leading-relaxed text-[var(--color-fg-1)]">
+        <div>
+          <dt className="text-xs font-medium text-[var(--color-fg-2)]">{labels.answer}</dt>
+          <dd>{answer}</dd>
+        </div>
+        <div>
+          <dt className="text-xs font-medium text-[var(--color-fg-2)]">{labels.then}</dt>
+          <dd>{followUp}</dd>
+        </div>
+        <div>
+          <dt className="text-xs font-medium text-[var(--color-fg-2)]">{labels.source}</dt>
+          <dd>
+            <Link href={source.href} className="text-[var(--color-cyan)] underline-offset-4 hover:underline">
+              {source.label}
+            </Link>
+          </dd>
+        </div>
+      </dl>
+    </section>
+  );
+}
+
 /**
  * The connector's public documentation: what it does, how to add it to an
  * assistant, what to ask, what it receives. The Claude and ChatGPT
@@ -273,6 +327,19 @@ export default async function ConnectPage({ params }: { params: Promise<{ locale
     links: links.map((href, i) => ({ href, label: t(`what.items.${key}.more.links.${LINK_KEYS[i]}`) })),
   }));
 
+  // The questions and answers `show_examples` gives, which a test checks against the tools.
+  const examples = new Map(exampleCards(locale === "he" ? "he" : "en").map((e) => [e.id, e]));
+  const calculation = examples.get("projectile")!;
+  const lesson = examples.get("lesson")!;
+  const showcaseLabels = {
+    ask: t("showcase.ask"),
+    answer: t("showcase.answer"),
+    then: t("showcase.then"),
+    source: t("showcase.source"),
+    copy: t("copy.prompt"),
+    copied,
+  };
+
   return (
     <main className="pb-6 md:pb-10">
       <PageHero
@@ -310,6 +377,41 @@ export default async function ConnectPage({ params }: { params: Promise<{ locale
         }
         figure={preview}
       />
+
+      <SectionShell id="showcase" title={t("showcase.title")} intro={t("showcase.intro")}>
+        <div className={clsx(GRID, "lg:grid-cols-3")}>
+          <Showcase
+            title={t("showcase.calculation.title")}
+            prompt={calculation.prompt}
+            answer={calculation.expect}
+            followUp={calculation.followUp}
+            source={{ href: "/equations/projectile-range", label: t("what.items.equation.more.links.a") }}
+            labels={showcaseLabels}
+          >
+            <RangeExplorer />
+          </Showcase>
+          <Showcase
+            title={t("showcase.experiment.title")}
+            prompt={t("showcase.experiment.prompt")}
+            answer={t("showcase.experiment.answer")}
+            followUp={t("showcase.experiment.follow")}
+            source={{ href: "/classical-mechanics/oscillators-everywhere", label: t("what.items.figure.more.links.a") }}
+            labels={showcaseLabels}
+          >
+            <LiveFigurePreview title={t("previews.figure.title")} badge={t("previews.figure.badge")} />
+          </Showcase>
+          <Showcase
+            title={t("showcase.lesson.title")}
+            prompt={lesson.prompt}
+            answer={lesson.expect}
+            followUp={lesson.followUp}
+            source={{ href: "/present/relativity/time-dilation", label: t("showcase.lesson.link") }}
+            labels={showcaseLabels}
+          >
+            <LessonPreview t={t} />
+          </Showcase>
+        </div>
+      </SectionShell>
 
       <SectionShell id="basics" title={t("basics.title")} intro={t("basics.intro")}>
         <div className={clsx(GRID, "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.9fr)]")}>
@@ -424,6 +526,26 @@ export default async function ConnectPage({ params }: { params: Promise<{ locale
                 />
               </div>
             </section>
+          </div>
+        </div>
+      </SectionShell>
+
+      <SectionShell id="check" title={t("check.title")}>
+        <div className={clsx(GRID, "lg:grid-cols-2")}>
+          <div className={CARD}>
+            <ConnectionCheck />
+          </div>
+          <div className={CARD}>
+            <h3 className={CARD_TITLE}>{t("check.verifyTitle")}</h3>
+            <p className={clsx(CARD_TEXT, "mt-2 mb-4")}>{t("check.verifyText")}</p>
+            <CodeBlock
+              label={t("check.verifyLabel")}
+              text={t("check.verifyPrompt")}
+              copyLabel={t("copy.prompt")}
+              copiedLabel={copied}
+              wrap
+              dir={locale === "he" ? "rtl" : "ltr"}
+            />
           </div>
         </div>
       </SectionShell>

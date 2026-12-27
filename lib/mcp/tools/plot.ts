@@ -12,7 +12,8 @@ const point = z.object({ at: z.number(), value: z.number() }).nullable();
 
 const WORDS = {
   en: {
-    from: "from", to: "to",
+    range: (name: string, from: number, to: number) => `${name} from ${from} to ${to}`,
+    up: "grows without limit near", down: "falls without limit near", first: "the first", of: "of", notDrawn: "no positive values, so nothing can be drawn on a logarithmic axis",
     lowest: "lowest sampled value", highest: "highest sampled value", at: "at", end: "an end of the range",
     zero: "crosses zero near", constant: "constant at", none: "no real values on this range",
     broken: "it jumps or diverges here, so these are not a true minimum or maximum",
@@ -21,25 +22,31 @@ const WORDS = {
     graph: "Graph", parametric: "Parametric curve",
   },
   he: {
-    from: "מ־", to: "עד",
-    lowest: "הערך הנמוך ביותר שנדגם", highest: "הערך הגבוה ביותר שנדגם", at: "ב־", end: "קצה הטווח",
+    range: (name: string, from: number, to: number) => `${name} בין ${from} ל־${to}`,
+    up: "עולה בלי גבול ליד", down: "יורדת בלי גבול ליד", first: "הראשונות", of: "מתוך", notDrawn: "אין ערכים חיוביים, ולכן אין מה לשרטט על ציר לוגריתמי",
+    lowest: "הערך הנמוך ביותר שנדגם", highest: "הערך הגבוה ביותר שנדגם", at: "כאשר", end: "קצה הטווח",
     zero: "חוצה את האפס ליד", constant: "קבוע בערך", none: "אין ערכים ממשיים בטווח הזה",
     broken: "העקומה קופצת או מתבדרת כאן, ולכן אלה אינם מינימום או מקסימום אמיתיים",
     log: "על ציר לוגריתמי מופיעות רק קואורדינטות חיוביות.",
     note: "הערכים נקראו מדגימות של כל עקומה ולא מפתרון מדויק: פרט צר מהמרווח בין הדגימות, או נקודה שבה העקומה נוגעת באפס בלי לחצות אותו, עלולים להתפספס.",
     graph: "גרף", parametric: "עקומה פרמטרית",
   },
-} as const satisfies Record<Locale, Record<string, string>>;
+} as const;
 
-function describe(summary: CurveSummary, variable: string, ends: readonly number[], w: Record<string, string>): string {
-  if (!summary.min || !summary.max) return `- ${summary.label}: ${w.none}`;
-  if (summary.min.value === summary.max.value) return `- ${summary.label}: ${w.constant} ${summary.min.value}`;
+function describe(summary: CurveSummary, variable: string, ends: readonly number[], logY: boolean, w: (typeof WORDS)[Locale]): string {
+  const { min, max, divergesAt } = summary;
+  if (!min && !max && divergesAt.up === null && divergesAt.down === null) return `- ${summary.label}: ${w.none}`;
+  if (logY && max && max.value <= 0) return `- ${summary.label}: ${w.notDrawn}`;
+  if (min && max && min.value === max.value) return `- ${summary.label}: ${w.constant} ${min.value}`;
   const place = (at: number) => `${w.at} ${variable} = ${at}${ends.includes(at) ? ` (${w.end})` : ""}`;
   const parts = [
-    `${w.lowest} ${summary.min.value} ${place(summary.min.at)}`,
-    `${w.highest} ${summary.max.value} ${place(summary.max.at)}`,
-    summary.zeros.length > 0 ? `${w.zero} ${variable} = ${summary.zeros.join(", ")}` : null,
-    summary.discontinuous ? w.broken : null,
+    min && `${w.lowest} ${min.value} ${place(min.at)}`,
+    max && `${w.highest} ${max.value} ${place(max.at)}`,
+    divergesAt.up !== null && `${w.up} ${variable} = ${divergesAt.up}`,
+    divergesAt.down !== null && `${w.down} ${variable} = ${divergesAt.down}`,
+    summary.zeros.length > 0 &&
+      `${w.zero} ${variable} = ${summary.zeros.join(", ")}${summary.zeroCount > summary.zeros.length ? ` (${w.first} ${summary.zeros.length} ${w.of} ${summary.zeroCount})` : ""}`,
+    summary.discontinuous && divergesAt.up === null && divergesAt.down === null && w.broken,
   ].filter(Boolean);
   return `- ${summary.label}: ${parts.join("; ")}`;
 }
@@ -83,7 +90,7 @@ export function registerPlotTools(server: McpServer): void {
         variable: z.string(),
         from: z.number(),
         to: z.number(),
-        curves: z.array(z.object({ label: z.string(), min: point, max: point, zeros: z.array(z.number()), discontinuous: z.boolean() })),
+        curves: z.array(z.object({ label: z.string(), min: point, max: point, zeros: z.array(z.number()), zeroCount: z.number().describe("All zeros found; `zeros` lists at most 12."), discontinuous: z.boolean(), divergesAt: z.object({ up: z.number().nullable(), down: z.number().nullable() }) })),
         sampled: z.literal(true).describe("Extremes and zeros are read from samples, not solved exactly."),
       },
       annotations: READ_ONLY,
@@ -103,9 +110,9 @@ export function registerPlotTools(server: McpServer): void {
 
       const heading = title ?? (result.kind === "parametric" ? w.parametric : w.graph);
       const markdown = [
-        `${heading}, ${name} ${w.from}${lang === "he" ? "" : " "}${from} ${w.to} ${to}:`,
+        `${heading}, ${w.range(name, from, to)}:`,
         ...(x_scale === "log" || y_scale === "log" ? [`x: ${x_scale ?? "linear"}, y: ${y_scale ?? "linear"}. ${w.log}`] : []),
-        ...result.summary.map((s) => describe(s, result.kind === "parametric" ? "x" : name, result.kind === "parametric" ? [] : [Number(from.toPrecision(6)), Number(to.toPrecision(6))], w)),
+        ...result.summary.map((s) => describe(s, result.kind === "parametric" ? "x" : name, result.kind === "parametric" ? [] : [Number(from.toPrecision(6)), Number(to.toPrecision(6))], y_scale === "log", w)),
         w.note,
       ].join("\n");
       return widgetResult(

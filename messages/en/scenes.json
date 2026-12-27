@@ -22203,5 +22203,8 @@
       },
       "limits": "The molecules are drawn as dots, at rest, in a flat slice; real ones move all the time, and the true lattice of ice is an open three-dimensional one, not this flat pattern. Distances are to scale. Liquid densities are from the Wagner and Pruss equation for water in balance with its vapour, which differs from water at one atmosphere by less than 0.01 % here and reads 999.92 at 4 °C where the accepted value is 999.97. Ice is a straight line through 916.7 kg/m³ at 0 °C fitted to the Engineering ToolBox table. Steam is the measured density at the boiling point scaled as an ideal gas. On this model the boiling point is 99.97 °C, so the slider's 100 °C is already steam."
     }
+  },
+  "dampedPendulum": {
+    "damping": "Damping (γ)"
   }
 }

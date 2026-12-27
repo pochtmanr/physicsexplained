@@ -368,7 +368,7 @@
             "title": "Shows equations",
             "text": "A card with the formula, what each symbol means and its unit, the rearranged forms, when the formula holds and the common mistakes.",
             "more": {
-              "p1": "Ask for a formula and the assistant shows a card from the site's equation index, not a line typed from memory. The card has the formula, the meaning and unit of every symbol, and the same formula solved for each of its symbols.",
+              "p1": "Ask for a formula and the assistant shows a card from the site's equation index, not a line typed from memory. The card has the formula, the meaning and unit of every symbol, and, for many equations, the same formula rearranged for its other symbols.",
               "p2": "Under that it says when the formula holds and which mistakes are common, and it links to the articles that derive it.",
               "prompt": "Show me the equation for the range of a projectile.",
               "links": {
@@ -419,7 +419,7 @@
             "title": "Runs live figures",
             "text": "An interactive figure from an article, or a whole playground, running inside the chat where the assistant allows it. Everywhere else you get its caption and a link that opens it.",
             "more": {
-              "p1": "The articles on Physics.explained have interactive figures, and the site has whole playgrounds. The assistant can put one in the chat, set up the way your question needs, and you can move its controls there.",
+              "p1": "The articles on Physics.explained have interactive figures, and the site has whole playgrounds. The assistant can put one in the chat, and you can move its controls there. A few figures can also start with the values from your question.",
               "p2": "Some assistants do not allow a live page inside the chat. There you get the figure's caption and a link that opens it on the site.",
               "prompt": "Show me a live figure of a damped pendulum.",
               "links": {
@@ -670,10 +670,49 @@
         "lesson": {
           "badge": "Lesson outline",
           "title": "Time dilation",
-          "s1": "The question: does a moving clock run slow?",
-          "s2": "Live figure: the light clock",
-          "s3": "The formula, and what each symbol means"
+          "s1": "The light clock: the derivation in three lines",
+          "s2": "Live figure: two light clocks side by side",
+          "s3": "What the formula does and doesn't say"
         }
+      },
+      "showcase": {
+        "title": "See what it can do",
+        "intro": "Three real uses. The first two run here; move the controls.",
+        "ask": "Ask",
+        "answer": "What comes back",
+        "then": "Then ask",
+        "source": "Source",
+        "calculation": {
+          "title": "Calculate, then see what matters",
+          "range": "Range",
+          "ofBest": "{percent}% of the longest range at this speed",
+          "chart": "The range against the launch angle, from 0 to 90 degrees. It is longest at 45 degrees.",
+          "speed": "Launch speed",
+          "angle": "Launch angle"
+        },
+        "experiment": {
+          "title": "Run an experiment beside its equation",
+          "prompt": "Show me a live figure of a damped pendulum and the equation behind it.",
+          "answer": "The figure running in the chat, where the chat allows it, or a link that opens it. Beside it, the equation of the swing: the damping γ sets how fast it dies away.",
+          "follow": "How many swings does it take to fall to half its size?"
+        },
+        "lesson": {
+          "title": "Prepare a lesson",
+          "link": "Open these slides"
+        }
+      },
+      "check": {
+        "title": "Check the connection",
+        "button": "Check the server",
+        "idle": "This makes the same two calls an assistant makes when it connects.",
+        "checking": "Checking…",
+        "ok": "The server is up and offers {tools} tools. It answered in {ms} ms.",
+        "failed": "The server did not answer. Check your network and try again in a minute.",
+        "limits": "This checks our server only. It cannot see whether the connector is installed or switched on in your assistant.",
+        "verifyTitle": "Then check your assistant",
+        "verifyText": "Paste this into a new chat with the connector on. An answer that used it gives 40.7886 m, says g = 9.80665 m/s², and links to physics.it.com.",
+        "verifyLabel": "Verification prompt",
+        "verifyPrompt": "Using Physics.explained, work out the range of a projectile at 20 m/s and 45 degrees. Give the exact result, the value of g you used, and the link to the source page. If you cannot see the Physics.explained tools, say so."
       }
     }
   },

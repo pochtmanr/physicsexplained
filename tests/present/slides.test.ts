@@ -160,7 +160,8 @@ describe("slidesToOutline", () => {
     expect(outline).toContain("# Lesson outline: The pendulum");
     expect(outline).toContain(opts.presentUrl);
     expect(outline).toContain("- The period is $T = 2.0$ s.");
-    expect(outline).not.toContain("does not depend on mass");
+    // A first sentence too short to say much takes the next one along.
+    expect(outline).toContain("It does not depend on mass.");
     expect(outline).toContain("- Equation: $$T = 2\\pi$$");
     expect(outline).toContain("Live interactive figure: FIG.1 — A pendulum");
     expect(outline).toMatch(/## 1\. The pendulum \(title\)/);

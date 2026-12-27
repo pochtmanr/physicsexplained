@@ -238,7 +238,8 @@ export interface CaptionParts {
 export function captionParts(raw: string, id: string | null = null): CaptionParts {
   const hebrew = /[\u0590-\u05ff]/.test(raw);
   const own = id && !hebrew ? { title: TITLES[id], caption: CAPTIONS[id] } : null;
-  const body = plainWords((own?.caption ?? raw).replace(TAG, ""));
+  // Links written inside a caption keep their words only.
+  const body = plainWords((own?.caption ?? raw).replace(TAG, "").replace(/<(Term|PhysicistLink)\b[^>]*>([^<]*)<\/\1>/g, "$2"));
   const split = splitCaption(body);
   if (own?.title) {
     // The first sentence stays in the text unless the title already says it.

@@ -7,7 +7,24 @@ export interface OutlineOptions extends MarkdownOptions {
   url: string;
   /** Where the same slides open ready to present. */
   presentUrl: string;
+  /** The language of the article's text; English when left out. */
+  locale?: "en" | "he";
 }
+
+const WORDS = {
+  en: {
+    title: "Lesson outline", slides: (n: number, url: string) => `${n} slides. Present them with live figures at ${url}`, full: "Full text",
+    kinds: { title: "title", section: "section", equation: "equation", figure: "figure", question: "question", answer: "answer", end: "end" } as Record<string, string>,
+    equation: "Equation", picture: "Picture", figure: "Live interactive figure", runs: "runs in class mode", table: "Table", rows: "rows",
+    notes: { intuition: "Intuition", math: "Maths", warning: "Warning", info: "Note", note: "Note" } as Record<string, string>,
+  },
+  he: {
+    title: "מתווה שיעור", slides: (n: number, url: string) => `${n} שקפים. להצגה עם איורים חיים: ${url}`, full: "הטקסט המלא",
+    kinds: { title: "פתיחה", section: "פרק", equation: "משוואה", figure: "איור", question: "שאלה", answer: "תשובה", end: "סיום" } as Record<string, string>,
+    equation: "משוואה", picture: "תמונה", figure: "איור אינטראקטיבי חי", runs: "פועל במצב כיתה", table: "טבלה", rows: "שורות",
+    notes: { intuition: "אינטואיציה", math: "מתמטיקה", warning: "אזהרה", info: "הערה", note: "הערה" } as Record<string, string>,
+  },
+};
 
 /** Words that end in a full stop without ending a sentence. */
 const ABBREVIATION = /(?:^|[\s(])(?:e\.g|i\.e|cf|vs|etc|approx|ca|Dr|Mr|Mrs|Prof|St|No|Fig|Eq|al|[A-Z])\.$/;
@@ -65,7 +82,7 @@ export function keyPoint(markdown: string): string {
   let rest = markdown.trim();
   let out = "";
   while (rest && out.length < POINT_MIN) {
-    const sentence = keyPoint(rest);
+    const sentence = firstSentence(rest);
     out = out ? `${out} ${sentence}` : sentence;
     rest = rest.slice(sentence.length).trim();
   }
@@ -73,26 +90,27 @@ export function keyPoint(markdown: string): string {
 }
 
 function points(blocks: readonly Block[], opts: OutlineOptions): string[] {
+  const w = WORDS[opts.locale ?? "en"];
   return blocks.flatMap((block): string[] => {
     switch (block.type) {
       case "paragraph":
-{
-        const sentence = firstSentence(inlinesToMarkdown(block.inlines, opts));
-        return sentence ? [`- ${sentence}`] : [];
+      {
+        const point = keyPoint(inlinesToMarkdown(block.inlines, opts)).replace(/\s*:$/, ".");
+        return point ? [`- ${point}`] : [];
       }
       case "list":
         return block.items.map((item) => `- ${inlinesToMarkdown(item, opts)}`);
       case "equation":
-        return block.tex ? [`- Equation: $$${block.tex}$$`] : block.prose ? [`- ${block.prose}`] : [];
+        return block.tex ? [`- ${w.equation}: $$${block.tex}$$`] : block.prose ? [`- ${block.prose}`] : [];
       case "figure":
         return block.content.kind === "image"
-          ? [`- Picture: ${block.caption ?? block.content.alt}`]
-          : [`- Live interactive figure${block.caption ? `: ${block.caption}` : ""} (runs in class mode)`];
+          ? [`- ${w.picture}: ${block.caption ?? block.content.alt}`]
+          : [`- ${w.figure}${block.caption ? `: ${block.caption}` : ""} (${w.runs})`];
       case "callout":
-        return [`- ${block.variant} note:`, ...points(block.children, opts).map((p) => `  ${p}`)];
+        return [`- ${w.notes[block.variant] ?? block.variant}:`, ...points(block.children, opts).map((p) => `  ${p}`)];
       case "table":
         return [
-          `- Table${block.header ? `: ${block.header.map((h) => inlinesToMarkdown(h, opts)).join(" | ")}` : ""} (${block.rows.length} rows)`,
+          `- ${w.table}${block.header ? `: ${block.header.map((h) => inlinesToMarkdown(h, opts)).join(" | ")}` : ""} (${block.rows.length} ${w.rows})`,
         ];
       case "heading":
         return [`- ${block.text}`];
@@ -109,15 +127,16 @@ function points(blocks: readonly Block[], opts: OutlineOptions): string[] {
  */
 export function slidesToOutline(slides: readonly Slide[], opts: OutlineOptions): string {
   const [first] = slides;
+  const w = WORDS[opts.locale ?? "en"];
   const lines: string[] = [
-    `# Lesson outline: ${first?.title ?? ""}`,
+    `# ${w.title}: ${first?.title ?? ""}`,
     "",
     ...(first?.subtitle ? [first.subtitle, ""] : []),
-    `${slides.length} slides. Present them with live figures at ${opts.presentUrl}`,
-    `Full text: ${opts.url}`,
+    w.slides(slides.length, opts.presentUrl),
+    `${w.full}: ${opts.url}`,
   ];
   slides.forEach((slide, i) => {
-    const tag = slide.kind === "content" ? "" : ` (${slide.kind})`;
+    const tag = slide.kind === "content" ? "" : ` (${w.kinds[slide.kind] ?? slide.kind})`;
     lines.push("", `## ${i + 1}. ${slide.title}${tag}`);
     const body = points(slide.blocks, opts);
     if (body.length > 0) lines.push("", ...body);

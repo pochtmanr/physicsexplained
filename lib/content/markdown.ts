@@ -68,6 +68,8 @@ function blockToMarkdown(block: Block, opts: MarkdownOptions): string {
     case "paragraph":
       return inlinesToMarkdown(block.inlines, opts);
     case "equation": {
+      // Older articles write an equation as plain text and leave the TeX empty.
+      if (!block.tex.trim()) return block.prose ?? "";
       const math = `$$\n${block.tex}\n$$`;
       return block.prose ? `${math}\n\n${block.prose}` : math;
     }

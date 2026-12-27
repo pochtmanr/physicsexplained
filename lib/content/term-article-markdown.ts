@@ -33,18 +33,22 @@ export function termArticleMarkdown(
   opts: MarkdownOptions,
   locale: Locale = "en",
   labels: TermMarkdownLabels = ENGLISH_LABELS,
+  /** Changes the article's blocks before they are printed, one for one and in order. */
+  prepare: (blocks: Block[]) => Block[] = (blocks) => blocks,
 ): string[] {
   const body = termBody(article, locale);
   const inline = (text: string) => inlinesToMarkdown(parseInlines(text), opts);
-  const parts = (list: readonly TermPart[]) =>
-    blocksToMarkdown(
-      list.flatMap((part): Block[] => (part.kind === "blocks" ? part.blocks : [])),
-      opts,
-    );
+  const flatten = (list: readonly TermPart[]) =>
+    list.flatMap((part): Block[] => (part.kind === "blocks" ? part.blocks : []));
+  // The whole article at once: a sentence may point to a figure of another section.
+  const lists = [body.definition, ...body.sections.map((section) => section.parts)].map(flatten);
+  const all = prepare(lists.flat());
+  let from = 0;
+  const [definition, ...sections] = lists.map((list) => blocksToMarkdown(all.slice(from, (from += list.length)), opts));
 
   return [
-    `## ${labels.definition}\n\n${parts(body.definition)}`,
-    ...body.sections.map((section) => `## ${section.title}\n\n${parts(section.parts)}`),
+    `## ${labels.definition}\n\n${definition}`,
+    ...body.sections.map((section, i) => `## ${section.title}\n\n${sections[i]}`),
     ...(article.formulas.length > 0
       ? [formulasMarkdown(labels.formulas, article.formulas, locale)]
       : []),

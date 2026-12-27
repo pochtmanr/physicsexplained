@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { dampedFree, qualityFactor } from "@/lib/physics/damped-oscillator";
+import { SceneSlider } from "@/components/physics/_shared/scene-slider";
 import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
 import { useThemeColors } from "@/lib/hooks/use-theme-colors";
 
@@ -17,6 +19,7 @@ export function DampedPendulumScene({
   theta0 = 0.4,
   length = 1.2,
 }: DampedPendulumSceneProps) {
+  const t = useTranslations("scenes.dampedPendulum");
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const colors = useThemeColors();
@@ -43,6 +46,8 @@ export function DampedPendulumScene({
   const traceRef = useRef<Array<{ t: number; x: number }>>([]);
   const t0Ref = useRef(0);
 
+  // The trace fills its band; a pendulum released at rest at the bottom has nothing to scale by.
+  const scale = Math.abs(theta0) || 1;
   const omega0 = Math.sqrt(9.80665 / length);
 
   useAnimationFrame({
@@ -136,7 +141,7 @@ export function DampedPendulumScene({
             sign * theta0 * Math.exp((-gamma * tSample) / 2);
           const px =
             traceLeft + (traceW * (tSample - (tLocal - traceWindow))) / traceWindow;
-          const py = traceMid - (envVal / theta0) * (traceH / 2) * 0.9;
+          const py = traceMid - (envVal / scale) * (traceH / 2) * 0.9;
           if (i === 0 || tSample - traceWindow + traceWindow < 0.01) {
             ctx.moveTo(px, py);
           } else {
@@ -155,7 +160,7 @@ export function DampedPendulumScene({
       for (const p of traceRef.current) {
         const px =
           traceLeft + (traceW * (p.t - (tLocal - traceWindow))) / traceWindow;
-        const py = traceMid - (p.x / theta0) * (traceH / 2) * 0.9;
+        const py = traceMid - (p.x / scale) * (traceH / 2) * 0.9;
         if (!started) {
           ctx.moveTo(px, py);
           started = true;
@@ -170,7 +175,7 @@ export function DampedPendulumScene({
       ctx.fillStyle = colors.fg1;
       ctx.font = "13px monospace";
       ctx.textAlign = "left";
-      ctx.fillText(`Q = ${Q.toFixed(1)}`, traceLeft, traceTop - 2);
+      ctx.fillText(`Q = ${Number.isFinite(Q) ? Q.toFixed(1) : "∞"}`, traceLeft, traceTop - 2);
     },
   });
 
@@ -181,26 +186,20 @@ export function DampedPendulumScene({
         style={{ width, height }}
         className="block"
       />
-      <div className="mt-2 flex items-center gap-3 px-2">
-        <label className="text-sm text-[var(--color-fg-3)]">
-          Damping (γ)
-        </label>
-        <input
-          type="range"
+      <div className="mt-2 px-2">
+        <SceneSlider
+          label={t("damping")}
           min={0}
           max={2}
           step={0.05}
           value={gamma}
-          onChange={(e) => {
-            setGamma(parseFloat(e.target.value));
+          display={gamma.toFixed(2)}
+          onChange={(value) => {
+            setGamma(value);
             traceRef.current = [];
             t0Ref.current = -1; // mark for reset on next frame
           }}
-          className="flex-1 accent-[#6FB8C6]"
         />
-        <span className="w-10 text-right text-sm font-mono text-[var(--color-fg-1)]">
-          {gamma.toFixed(1)}
-        </span>
       </div>
     </div>
   );

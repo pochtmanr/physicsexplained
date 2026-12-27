@@ -29,6 +29,8 @@ export function renderGraph(view: GraphView, signal?: AbortSignal): HTMLElement 
   const description = el("p", "plot-description", view.labels.sampledData);
   description.id = descriptionId;
   const readout = el("output", "readout", "\u00a0");
+  // Rewritten on every move of the pointer; read on focus, not announced each time.
+  readout.setAttribute("aria-live", "off");
   const reference = view.series.find((s) => s.points.length > 0)!.points;
   const scrub = el("input", "sample-range");
   scrub.type = "range";

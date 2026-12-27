@@ -1,4 +1,5 @@
 import "server-only";
+import { localTitle } from "./titles";
 import { defaultLocale, type Locale } from "@/i18n/config";
 import { getLiveBranches } from "@/lib/content/branches";
 import type { EquationKind } from "@/lib/content/types";
@@ -38,7 +39,7 @@ function topicLinks(slugs: readonly string[], locale: Locale): EquationCard["top
     for (const topic of branch.topics) {
       if (topic.status !== "live" || !slugs.includes(topic.slug)) continue;
       links.push({
-        title: toTitleCase(topic.title),
+        title: localTitle(`${branch.slug}/${topic.slug}`, toTitleCase(topic.title), locale),
         url: SITE.localizedUrl(`/${branch.slug}/${topic.slug}`, locale),
       });
     }
@@ -79,13 +80,17 @@ export async function loadEquationCard(slug: string, locale: Locale): Promise<Eq
   };
 }
 
+/** A lead-in ("…collapses to one line:") goes before the formula it leads to. */
+const leadsIn = (text: string) => /[:,]\s*$/.test(text);
+
 /** The card as Markdown: what a host without widgets shows, and what `fetch` returns. */
 export function equationMarkdown(card: EquationCard): string {
-  const parts = [`# ${card.name}`, `$$\n${card.latex}\n$$`];
-  if (card.whatItSolves) parts.push(card.whatItSolves);
+  const w = widgetLabels(card.locale);
+  const formula = `$$\n${card.latex}\n$$`;
+  const parts = [`# ${card.name}`, ...(leadsIn(card.whatItSolves) ? [card.whatItSolves, formula] : [formula, card.whatItSolves].filter(Boolean))];
   if (card.symbols.length > 0) {
     parts.push(
-      "## Symbols\n\n" +
+      `## ${w.symbols}\n\n` +
         card.symbols
           .map((s) => {
             const value = s.value ? ` = $${s.value}$` : "";
@@ -96,19 +101,19 @@ export function equationMarkdown(card: EquationCard): string {
     );
   }
   if (card.forms.length > 0) {
-    parts.push("## Rearranged\n\n" + card.forms.map((f) => `- $${f.latex}$`).join("\n"));
+    parts.push(`## ${w.forms}\n\n` + card.forms.map((f) => `- $${f.latex}$`).join("\n"));
   }
-  if (card.validity) parts.push(`## Holds when\n\n${card.validity}`);
-  if (card.whenToUse) parts.push(`## When to use\n\n${card.whenToUse}`);
-  if (card.whenNotTo) parts.push(`## When not to\n\n${card.whenNotTo}`);
-  if (card.commonMistakes) parts.push(`## Common mistakes\n\n${card.commonMistakes}`);
+  if (card.validity) parts.push(`## ${w.validity}\n\n${card.validity}`);
+  if (card.whenToUse) parts.push(`## ${w.whenToUse}\n\n${card.whenToUse}`);
+  if (card.whenNotTo) parts.push(`## ${w.whenNotTo}\n\n${card.whenNotTo}`);
+  if (card.commonMistakes) parts.push(`## ${w.commonMistakes}\n\n${card.commonMistakes}`);
   if (card.topics.length > 0) {
-    parts.push("## Derived in\n\n" + card.topics.map((t) => `- [${t.title}](${t.url})`).join("\n"));
+    parts.push(`## ${w.topics}\n\n` + card.topics.map((t) => `- [${t.title}](${t.url})`).join("\n"));
   }
   if (card.canSolveFor.length > 0) {
-    parts.push(`solve_equation can evaluate this for: ${card.canSolveFor.join(", ")}.`);
+    parts.push(`${w.solvesFor} ${card.canSolveFor.map((key) => `\`${key}\``).join(", ")} (solve_equation).`);
   }
-  parts.push(`Source: ${card.url}`);
+  parts.push(`${w.source}: ${card.url}`);
   return parts.join("\n\n") + "\n";
 }
 

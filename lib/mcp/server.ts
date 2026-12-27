@@ -23,13 +23,16 @@ import { localeArg as locale, problem, READ_ONLY, text } from "./tools/shared";
 import { registerTimelineTools } from "./tools/timeline";
 import { registerWidget } from "./widgets/register";
 
+/** "force" → "Force"; a title that opens with a symbol ("v(t)") is left alone. */
+const capitalised = (title: string) => title.replace(/^\p{Ll}(?=\p{Ll})/u, (letter) => letter.toUpperCase());
+
 /** An article as it reads away from its page: numbered references in words, titles in title case. */
 const standalone: NonNullable<ContentMarkdownOptions["prepare"]> = (entry, path, lang) => ({
-  title: toTitleCase(entry.title),
+  title: capitalised(toTitleCase(entry.title)),
   subtitle: entry.subtitle && resolveReferences(entry.subtitle, { topic: path, locale: lang }),
   blocks: standaloneBlocks(entry.blocks, path, lang),
 });
-const articleMarkdown = (parts: string[], lang: Locale) => contentMarkdown(parts, lang, { prepare: standalone });
+const articleMarkdown = (parts: string[], lang: Locale) => contentMarkdown(parts, lang, { prepare: standalone, prepareBlocks: standaloneBlocks });
 
 /** The first line of a Markdown page, without the "# ". */
 const titleOf = (markdown: string, fallback: string) => /^#\s+(.+)$/m.exec(markdown)?.[1]?.trim() ?? fallback;
@@ -266,8 +269,10 @@ export function createPhysicsMcpServer(): McpServer {
       const language: Locale = lang ?? defaultLocale;
       const doc = await loadExportable(parts, language);
       if (!doc) return problem(`${NOT_FOUND} Outlines exist for topic articles and dictionary terms.`);
+      const textLanguage = doc.localeFallback ? defaultLocale : language;
       return text(
-        slidesToOutline(buildSlides({ ...doc, ...standalone(doc, doc.pagePath.slice(1), language) }), {
+        slidesToOutline(buildSlides({ ...doc, ...standalone(doc, doc.pagePath.slice(1), textLanguage) }), {
+          locale: textLanguage,
           baseUrl: SITE.baseUrl,
           url: SITE.localizedUrl(doc.pagePath, language),
           presentUrl: SITE.localizedUrl(`/present${doc.pagePath}`, language),

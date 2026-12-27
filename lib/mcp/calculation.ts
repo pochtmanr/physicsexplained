@@ -2,6 +2,7 @@ import { parse, type MathNode } from "mathjs";
 import type { Locale } from "@/i18n/config";
 import type { EquationCard } from "./equation-card";
 import { richText, texHtml } from "./math-html";
+import { resultNote } from "./result-notes";
 import { formatNumber, type SolveResult } from "./solve";
 import { widgetDir, widgetLabels } from "./widgets/labels";
 import type { CalculationView } from "./widgets/views";
@@ -80,10 +81,11 @@ export function calculationView(result: Solved, card: EquationCard): Calculation
       standard: i.from === "default",
     })),
     alternatives: result.alternatives.map((a) => ({
-      label: a.relationLabel ?? a.relation,
+      label: a.otherRoot ? widgetLabels(locale).otherRoot : (a.relationLabel ?? a.relation),
       value: `${result.solvedFor} = ${formatNumber(a.value)}${unit}`,
     })),
     validity: card.validity ? richText(card.validity) : null,
+    note: resultNote(result.slug, { ...Object.fromEntries(values), [result.solvedFor]: result.value }, locale),
     precision: precisionNote(card.kind, locale),
   };
 }

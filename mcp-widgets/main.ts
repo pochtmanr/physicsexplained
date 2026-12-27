@@ -38,7 +38,7 @@ function clearView(): void {
  */
 function openThroughHost(url: string, beside?: HTMLElement): void {
   const failed = () => {
-    if (root.querySelector(".link-failed")) return;
+    root.querySelector(".link-failed")?.remove();
     const field = el("input", "copy-field");
     field.readOnly = true;
     field.value = url;

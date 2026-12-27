@@ -19,6 +19,7 @@ export function renderCalculation(view: CalculationView, signal?: AbortSignal): 
   const result = scroller(L.result, view.resultHtml);
   card.append(el("div", "result", copyButton(view.resultText, L, L.copyResult, signal), result));
 
+  if (view.note) card.append(el("p", "notice", el("strong", "", `${L.note}: `), view.note));
   card.append(scroller(view.name, view.formulaHtml));
   if (view.usedHtml) card.append(el("h2", "label", L.rearranged), scroller(L.rearranged, view.usedHtml));
   card.append(el("h2", "label", L.substituted), scroller(L.substituted, view.substitutionHtml));

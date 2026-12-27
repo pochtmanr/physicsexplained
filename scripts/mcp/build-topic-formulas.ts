@@ -45,6 +45,8 @@ function leadOf(paragraph: string): string {
 /** Plain words as TeX text, for an equation an article wrote without TeX. */
 function asText(prose: string): string {
   const escaped = prose
+    // A string attribute of the MDX may hold escapes: "\\u2202H".
+    .replace(/\\u([0-9a-fA-F]{4})/g, (_match, code: string) => String.fromCharCode(parseInt(code, 16)))
     .replace(/\s+/g, " ")
     .trim()
     .replace(/\\/g, "\\textbackslash ")

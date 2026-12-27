@@ -8,9 +8,9 @@ import type { Locale } from "@/i18n/config";
 import type { Block, Inline } from "@/lib/content/blocks";
 import { getBranch } from "@/lib/content/branches";
 import { toTitleCase } from "@/lib/seo/title";
-import homeHe from "@/messages/he/home.json";
 import { captionParts, plainWords } from "./display";
-import { HEBREW_TITLES } from "./names.generated";
+import { isPublished } from "@/lib/seo/published";
+import { localTitle } from "./titles";
 import { TOPIC_FORMULAS } from "./topic-formulas.generated";
 
 export interface ReferenceContext {
@@ -25,16 +25,13 @@ export interface ReferenceContext {
   sections?: ReadonlyMap<number, string>;
 }
 
-const HEBREW_TOPICS: Record<string, { title?: string } | undefined> = homeHe.topics.items;
-
 const WORDS = {
   en: { quote: (s: string) => `“${s}”`, figure: "the figure", equation: "equation", theEquation: "the equation", section: "an earlier section" },
   he: { quote: (s: string) => `„${s}”`, figure: "האיור", equation: "משוואה", theEquation: "המשוואה", section: "סעיף קודם" },
 } as const satisfies Record<Locale, unknown>;
 
 function topicTitle(branch: string, slug: string, title: string, locale: Locale): string {
-  const hebrew = HEBREW_TITLES[`${branch}/${slug}`] ?? HEBREW_TOPICS[slug]?.title;
-  return locale === "he" && hebrew ? hebrew : toTitleCase(title);
+  return localTitle(`${branch}/${slug}`, toTitleCase(title), locale);
 }
 
 /**
@@ -167,6 +164,13 @@ export function resolveReferences(text: string, context: ReferenceContext): stri
 /** A trailing reference that the link after it repeats: "the §02.2 [length contraction]". */
 const BEFORE_LINK = /(?:\b(?:RT|SR|EM|CM)\s+)?§\s?\d{1,2}(?:\.\d{1,2})?\s*$/;
 
+/** A link to a dictionary or biography page, or only its words where there is no such page. */
+function pageLink(link: Extract<Inline, { kind: "term" | "physicist" }>): Inline {
+  if (isPublished(link.kind === "term" ? "glossary" : "physicist", link.slug)) return link;
+  const words = link.slug.replace(/-/g, " ");
+  return link.text?.trim() || (link.kind === "term" ? words : words.replace(/(^|\s)\p{Ll}/gu, (c) => c.toUpperCase()));
+}
+
 function inlines(list: readonly Inline[], context: ReferenceContext): Inline[] {
   return list.map((inline, i): Inline => {
     if (typeof inline === "string") {
@@ -174,12 +178,18 @@ function inlines(list: readonly Inline[], context: ReferenceContext): Inline[] {
       const linked = typeof next === "object" && ["link", "term", "physicist"].includes(next.kind);
       return resolveReferences(linked ? inline.replace(BEFORE_LINK, "") : inline, context);
     }
+    // A link the article's author set as code by mistake.
+    if (inline.kind === "code") {
+      const tag = /^<(Term|PhysicistLink)\s+slug=["']([^"']+)["']\s*\/?>(?:([^<]*)<\/\1>)?$/.exec(inline.text.trim());
+      if (tag) return pageLink({ kind: tag[1] === "Term" ? "term" : "physicist", slug: tag[2], text: tag[3] ?? "" });
+    }
     // "`§07`": a reference set as code is still a reference.
     if (inline.kind === "code" && /^§\s?\d/.test(inline.text)) return resolveReferences(inline.text, context);
     if (inline.kind === "em" || inline.kind === "strong") return { ...inline, inlines: inlines(inline.inlines, context) };
-    if ((inline.kind === "link" || inline.kind === "term" || inline.kind === "physicist") && inline.text) {
-      return { ...inline, text: resolveReferences(inline.text, context) };
+    if (inline.kind === "term" || inline.kind === "physicist") {
+      return pageLink({ ...inline, text: inline.text ? resolveReferences(inline.text, context) : inline.text });
     }
+    if (inline.kind === "link" && inline.text) return { ...inline, text: resolveReferences(inline.text, context) };
     return inline;
   });
 }

@@ -4,6 +4,10 @@ import type { Locale } from "@/i18n/config";
 const LABELS = {
   en: {
     symbols: "Symbols",
+    solvesFor: "Can be calculated here for",
+    source: "Source",
+    otherRoot: "The other root",
+    note: "Note",
     forms: "Rearranged",
     validity: "Holds when",
     whenToUse: "When to use",
@@ -51,6 +55,10 @@ const LABELS = {
   },
   he: {
     symbols: "סימנים",
+    solvesFor: "אפשר לחשב כאן את",
+    source: "מקור",
+    otherRoot: "השורש השני",
+    note: "שימו לב",
     forms: "בצורות אחרות",
     validity: "נכון כאשר",
     whenToUse: "מתי להשתמש",

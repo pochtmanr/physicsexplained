@@ -85,6 +85,44 @@ export const CONSTANTS: readonly PhysicalConstant[] = [
   c("planck-temperature", "Planck temperature", "T_P", 1.416784e32, "1.416 784 e32", "0.000 016 e32", "K", ["t_planck"]),
 ];
 
+/** Symbols as people type them, and Hebrew names, by the id they mean. */
+const WRITTEN: Readonly<Record<string, string>> = {
+  ε0: "vacuum-permittivity",
+  "ϵ0": "vacuum-permittivity",
+  μ0: "vacuum-permeability",
+  µ0: "vacuum-permeability",
+  ħ: "reduced-planck-constant",
+  ℏ: "reduced-planck-constant",
+  α: "fine-structure-constant",
+  σ: "stefan-boltzmann-constant",
+  "מהירות האור": "speed-of-light",
+  "קבוע פלאנק": "planck-constant",
+  "קבוע פלנק": "planck-constant",
+  "קבוע פלאנק המצומצם": "reduced-planck-constant",
+  "המטען היסודי": "elementary-charge",
+  "מטען היסודי": "elementary-charge",
+  "מטען האלקטרון": "elementary-charge",
+  "קבוע בולצמן": "boltzmann-constant",
+  "מספר אבוגדרו": "avogadro-constant",
+  "קבוע אבוגדרו": "avogadro-constant",
+  "קבוע הגזים": "molar-gas-constant",
+  "קבוע הכבידה": "gravitational-constant",
+  "קבוע הגרביטציה": "gravitational-constant",
+  "תאוצת הכובד": "standard-gravity",
+  "תאוצת הנפילה החופשית": "standard-gravity",
+  "קבוע המבנה הדק": "fine-structure-constant",
+  "מסת האלקטרון": "electron-mass",
+  "מסת הפרוטון": "proton-mass",
+  "מסת הנויטרון": "neutron-mass",
+  "מסת הניוטרון": "neutron-mass",
+  "קבוע רידברג": "rydberg-constant",
+  "רדיוס בוהר": "bohr-radius",
+  "קבוע סטפן־בולצמן": "stefan-boltzmann-constant",
+  "קבוע סטפן-בולצמן": "stefan-boltzmann-constant",
+  "קבוע פאראדיי": "faraday-constant",
+  "לחץ אטמוספרי": "standard-atmosphere",
+};
+
 const norm = (text: string) =>
   text
     .toLowerCase()
@@ -98,7 +136,7 @@ const norm = (text: string) =>
  * A bare letter is ambiguous on purpose ("g" gives both G and gₙ).
  */
 export function findConstants(query: string): PhysicalConstant[] {
-  const raw = query.trim();
+  const raw = Object.entries(WRITTEN).reduce((text, [mark, name]) => (text === mark ? name : text), query.trim().replace(/₀/g, "0").replace(/[ ]+/g, " "));
   const q = norm(raw);
   if (!q) return [];
   // Case matters for a bare symbol: "G" is not "g".

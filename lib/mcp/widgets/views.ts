@@ -79,6 +79,8 @@ export interface CalculationView extends ViewBase {
   /** When the equation holds. */
   validity: RichRuns | null;
   /** How the number was reached and rounded. */
+  /** A warning that the values do not belong together, or null. */
+  note: string | null;
   precision: string;
 }
 

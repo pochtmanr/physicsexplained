@@ -1,4 +1,5 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { equationByFormula, looksLikeFormula } from "../formula-lookup";
 import { registerAppTool } from "@modelcontextprotocol/ext-apps/server";
 import { z } from "zod";
 import { defaultLocale, type Locale } from "@/i18n/config";
@@ -29,11 +30,21 @@ async function resolveCard(input: string, locale: Locale): Promise<EquationCard 
   if (getEquation(last) && parts.length <= 2) return loadEquationCard(last, locale);
   const byId = getFormula(parts.join("/"));
   if (byId) return formulaCard(byId, locale);
+  const named = equationByFormula(input);
+  if (named) return loadEquationCard(named, locale);
+  // An id that names nothing, or a formula the index does not state: a search
+  // would answer with some other equation as if it were this one.
+  if (looksLikeFormula(input) || input.trim().startsWith(FORMULA_ID_PREFIX)) return null;
   const hit = searchCatalog(input, "equation", 1)[0];
   if (!hit) return null;
   const formula = hit.id.startsWith(FORMULA_ID_PREFIX) ? getFormula(hit.id) : undefined;
   return formula ? formulaCard(formula, locale) : loadEquationCard(hit.id.split("/").at(-1) ?? "", locale);
 }
+
+const SOLVED = {
+  en: { from: "From", rearranged: "Rearranged from the relation", with: "With", standard: "standard value", otherRoot: "The other root of the same relation", other: "Another relation of this equation", note: "Note", holds: "Holds when", source: "Source" },
+  he: { from: "מתוך", rearranged: "לאחר בידוד מהקשר", with: "הערכים שהוצבו", standard: "ערך תקני", otherRoot: "השורש השני של אותו קשר", other: "קשר אחר של אותה משוואה", note: "שימו לב", holds: "נכון כאשר", source: "מקור" },
+} as const satisfies Record<Locale, Record<string, string>>;
 
 const NO_EQUATION = (name: string) => {
   const near = searchCatalog(name, "equation", 5).map((h) =>
@@ -161,7 +172,7 @@ export function registerEquationTools(server: McpServer): void {
       const card = (await loadEquationCard(slug, lang))!;
       const url = card.url;
       const used = result.inputs
-        .map((i) => `${i.key} = ${valueText(i.value, i.unit)}${i.from === "default" ? " (standard value)" : ""}`)
+        .map((i) => `${i.key} = ${valueText(i.value, i.unit)}${i.from === "default" ? ` (${SOLVED[card.locale].standard})` : ""}`)
         .join(", ");
       const named = (label: string | undefined) => (label ? ` (${label})` : "");
       const evaluated = `${result.solvedFor} = ${result.expression}`;
@@ -172,21 +183,26 @@ export function registerEquationTools(server: McpServer): void {
         value: a.value,
         formatted: `${formatNumber(a.value)}${unit}`,
       }));
+      const textLang = card.locale;
+      const w = SOLVED[textLang];
+      const view = calculationView(result, card);
       return widgetResult(
-          [
-            `${result.solvedFor} = ${formatted}`,
-            `From ${card.name}${named(result.relationLabel)}: ${evaluated}`,
-            // The relation is the line above unless a rearrangement of it was evaluated.
-            ...(result.relation !== evaluated ? [`Rearranged from the relation ${result.relation}`] : []),
-            `With ${used}.`,
-            ...alternatives.map(
-              (a) =>
-                `Another relation of this equation${named(a.relationLabel ?? undefined)}, ${a.relation}, gives ${result.solvedFor} = ${a.formatted} from the same values.`,
-            ),
-            ...(card.validity ? [`Holds when: ${card.validity}`] : []),
-            precisionNote(card.kind, "en"),
-            `Source: ${url}`,
-          ].join("\n"),
+        [
+          `${result.solvedFor} = ${formatted}`,
+          `${w.from} ${card.name}${named(result.relationLabel)}: ${evaluated}`,
+          // The relation is the line above unless a rearrangement of it was evaluated.
+          ...(result.relation !== evaluated ? [`${w.rearranged} ${result.relation}`] : []),
+          `${w.with}: ${used}.`,
+          ...result.alternatives.map((a, i) =>
+            a.otherRoot
+              ? `${w.otherRoot}: ${result.solvedFor} = ${alternatives[i].formatted}.`
+              : `${w.other}${named(a.relationLabel)}, ${a.relation}: ${result.solvedFor} = ${alternatives[i].formatted}.`,
+          ),
+          ...(view.note ? [`${w.note}: ${view.note}`] : []),
+          ...(card.validity ? [`${w.holds}: ${card.validity}`] : []),
+          precisionNote(card.kind, textLang),
+          `${w.source}: ${url}`,
+        ].join("\n"),
         {
           slug,
           solvedFor: result.solvedFor,
@@ -202,7 +218,7 @@ export function registerEquationTools(server: McpServer): void {
           validity: card.validity,
           url,
         },
-        calculationView(result, card),
+        view,
       );
     },
   );

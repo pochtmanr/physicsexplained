@@ -28,6 +28,10 @@ export interface CurveSummary {
   zeros: number[];
   /** The curve jumps or runs off to infinity somewhere: its extremes are only those of the samples. */
   discontinuous: boolean;
+  /** Where it grows without limit, upwards or downwards; the side has no highest or lowest value then. */
+  divergesAt: { up: number | null; down: number | null };
+  /** How many zeros there are in all, where `zeros` lists only the first. */
+  zeroCount: number;
 }
 
 export type PlotResult =
@@ -107,14 +111,17 @@ function summarise(label: string, points: Point[], breaks: readonly number[] = [
     }
     if (!min || y < min.value) min = { at: round(x), value: round(y) };
     if (!max || y > max.value) max = { at: round(x), value: round(y) };
-    if (y === 0) zeros.push(round(x));
+    // A stretch that lies on zero counts once, where it begins.
+    if (y === 0) {
+      if (previous?.[1] !== 0) zeros.push(round(x));
+    }
     else if (previous && previous[1] !== 0 && Math.sign(previous[1]) !== Math.sign(y)) {
       const [x0, y0] = previous;
       zeros.push(round(plotValue(plotFraction(0, [y0, y]), [x0, x])));
     }
     previous = [x, y];
   }
-  return { label, min, max, zeros: zeros.slice(0, 12), discontinuous: breaks.length > 0 };
+  return { label, min, max, zeros: zeros.slice(0, 12), zeroCount: zeros.length, discontinuous: breaks.length > 0, divergesAt: { up: null, down: null } };
 }
 
 function checkDomain(domain: readonly [number, number]): string | null {
@@ -146,6 +153,65 @@ function discontinuityBetween(run: Evaluate, scope: Record<string, number>, vari
   return plotValue(0.5, [lo, hi]);
 }
 
+/**
+ * Whether the curve grows without limit beside the sample at `index`. The
+ * neighbourhood is looked at closer and closer: at a pole, or beside log 0,
+ * each step finds a value higher by as much as the last one or more; at an
+ * ordinary peak, however narrow, the gain dies away.
+ */
+function growsBeside(f: (x: number) => number | null, points: readonly Point[], index: number, sign: 1 | -1): boolean {
+  let lo = points[Math.max(0, index - 1)][0];
+  let hi = points[Math.min(points.length - 1, index + 1)][0];
+  const start = sign * points[index][1]!;
+  // The sample may sit on the pole itself: walk up to it from either side.
+  const [x] = points[index];
+  for (const edge of [lo, hi]) {
+    if (edge === x) continue;
+    const steps = [0, 1, 2, 3, 4].map((k) => f(x + (edge - x) / 20 ** k));
+    if (steps.some((y) => y === null)) continue;
+    const gains = steps.slice(1).map((y, k) => sign * (y! - steps[k]!));
+    if (gains[3] > 0 && gains[3] > gains[2] * 0.5 && sign * steps[4]! > sign * steps[0]! + Math.abs(steps[0]!) * 0.05) return true;
+  }
+  const peaks: number[] = [];
+  for (let step = 0; step < 6; step++) {
+    let best = -Infinity;
+    let at = 0;
+    for (let i = 0; i <= 40; i++) {
+      const y = f(lo + ((hi - lo) * i) / 40);
+      if (y !== null && sign * y > best) [best, at] = [sign * y, i];
+    }
+    if (best === -Infinity) return false;
+    // Landed on the pole itself, to the last digit.
+    if (best > (Math.abs(start) || 1) * 1e10) return true;
+    peaks.push(best);
+    const width = (hi - lo) / 40;
+    const centre = lo + width * at;
+    [lo, hi] = [Math.max(lo, centre - width), Math.min(hi, centre + width)];
+  }
+  const gain = peaks.slice(1).map((p, i) => p - peaks[i]);
+  const [before, last] = gain.slice(-2);
+  return last > 0 && last > before * 0.5 && peaks.at(-1)! > start + Math.abs(start) * 0.05;
+}
+
+/** The summary of y = f(x), with a side that grows without limit said to do so. */
+function summariseFunction(label: string, points: Point[], breaks: readonly number[], f: (x: number) => number | null): CurveSummary {
+  const summary = summarise(label, points, breaks);
+  for (const [side, sign] of [["max", 1], ["min", -1]] as const) {
+    let index = -1;
+    points.forEach(([, y], i) => {
+      if (y !== null && (index < 0 || sign * y > sign * points[index][1]!)) index = i;
+    });
+    if (index < 0 || !growsBeside(f, points, index, sign)) continue;
+    summary.divergesAt[sign === 1 ? "up" : "down"] = round(points[index][0]);
+    summary.discontinuous = true;
+    summary[side] = null;
+    // A sample that fell on the pole itself would flatten the rest of the graph.
+    const beside = Math.max(...[index - 1, index + 1].map((i) => Math.abs(points[i]?.[1] ?? 0)));
+    if (beside > 0 && Math.abs(points[index][1]!) > beside * 1e3) points[index] = [points[index][0], null];
+  }
+  return summary;
+}
+
 export interface FunctionPlot {
   curves: readonly { expr: string; label?: string }[];
   variable: string;
@@ -162,6 +228,7 @@ export function sampleFunctions(plot: FunctionPlot): PlotResult {
   if (plot.sampling === "log" && from <= 0) return { ok: false, reason: "A logarithmic x axis needs a positive domain." };
   const params = plot.params ?? {};
   const series: PlotSeries[] = [];
+  const summary: CurveSummary[] = [];
   for (const curve of plot.curves) {
     const compiled = compileSafe(curve.expr);
     if (!compiled.ok) return compiled;
@@ -189,9 +256,18 @@ export function sampleFunctions(plot: FunctionPlot): PlotResult {
       // an entire valid domain into one point; summaries are rounded separately.
       points.push([x, y]);
     }
-    series.push({ label: curve.label?.trim() || curve.expr, points, ...(breaks.length ? { breaks } : {}) });
+    const label = curve.label?.trim() || curve.expr;
+    const at = (x: number): number | null => {
+      try {
+        return compiled.run({ ...params, [plot.variable]: x });
+      } catch {
+        return null;
+      }
+    };
+    summary.push(summariseFunction(label, points, breaks, at));
+    series.push({ label, points, ...(breaks.length ? { breaks } : {}) });
   }
-  return { ok: true, kind: "function", series, summary: series.map((s) => summarise(s.label, s.points, s.breaks)) };
+  return { ok: true, kind: "function", series, summary };
 }
 
 export interface ParametricPlot {

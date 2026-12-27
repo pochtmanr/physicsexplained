@@ -21,7 +21,7 @@ export function registerFigureTools(server: McpServer): void {
     {
       title: "Show a live figure",
       description:
-        "One interactive figure or playground from Physics.explained, running in the conversation: an animated, accurate simulation from an article (a damped pendulum, field lines of a dipole, a light clock) or a full playground (orbital mechanics, black hole, electric field lab). Use it when seeing a phenomenon move explains it better than text, or when a simulation is asked for. Returns the figure's caption and the addresses of the live figure and of its article, which work where the figure cannot be shown inline. `figure` is an id from search with kind \"figure\" (e.g. \"figures/DampedPendulumScene\", \"play/black-hole\") or words describing it. A few figures accept starting settings in `params`; the result lists the names and ranges a figure accepts, and most accept none.",
+        "One interactive figure or playground from Physics.explained, running in the conversation: an animated, accurate simulation from an article (a damped pendulum, field lines of a dipole, a light clock) or a full playground (orbital mechanics, black hole, electric field lab). Use it when seeing a phenomenon move explains it better than text, or when a simulation is asked for. Returns the figure's caption and the addresses of the live figure and of its article, which work where the figure cannot be shown inline. `figure` is an id from search with kind \"figure\" (e.g. \"figures/DampedPendulumScene\", \"play/black-hole\") or words describing it. A few figures accept starting settings in `params`; the result's data lists the names and ranges a figure accepts, and most accept none.",
       inputSchema: {
         figure: z
           .string()

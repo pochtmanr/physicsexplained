@@ -51,7 +51,7 @@ Current secret expires: not set yet (web setup pending).
 ## Database
 
 - Row level security is enabled on every table. Users can read their own rows in the user tables and write only where a policy says so (conversations, saved items, favourites, and their own `user_profiles` row: the optional profile answers, written through the cookie client, or the bearer client of `/api/profile` for the iOS app, so the policy enforces the owner; no delete policy, the row goes with the account). Billing, usage, attempts and the Business OS tables are written by the server only.
-- `playground_ratings` (0032): readers see and change only their own rows. Averages are public through `playground_rating_summary()`, a `security definer` function that returns slug, count and average and no user ids. The API hides an average below five ratings.
+- `playground_ratings` (0032, 0033): readers see and change only their own rows, and only for playgrounds that exist: the database holds the list, as a reader can write past the API. Averages are public through `playground_rating_summary()`, a `security definer` function that returns slug, count and average and no user ids. The API hides an average below five ratings.
 - Public content tables are readable by anyone; that is intended.
 - Functions meant for the server have EXECUTE revoked from `anon` and `authenticated`. `security definer` functions set `search_path = ''`.
 - The public forms (contact, email sign-up, newsletter) are inserted by server actions with the service role after CAPTCHA and the rate limit; anonymous INSERT policies on those tables are a bug.

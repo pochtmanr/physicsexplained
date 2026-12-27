@@ -111,6 +111,7 @@ Two providers write the same row per user in `user_billing`:
 | `0022` | December 2026 audit changes |
 | `0031` | `user_profiles`: the optional welcome-flow answers and `welcomed_at` |
 | `0032` | `playground_ratings` and `playground_rating_summary()`: star ratings of the playgrounds (applied 2026-12-27) |
+| `0033` | `playground_ratings` accepts only the playgrounds that exist. A new playground needs a new migration that replaces the list (applied 2026-12-27) |
 
 Add a new numbered file for every schema change and never edit one that has been applied. Row level security is on for every table; the browser and the iOS app use the public anon key and see only what policies allow, while server code that must write uses the service role.
 

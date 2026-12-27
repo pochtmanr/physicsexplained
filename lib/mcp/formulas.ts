@@ -7,6 +7,7 @@
 // evaluated. These have the formula, the words the article puts with it and
 // the page it is on.
 
+import { localTitle, termName } from "./titles";
 import { defaultLocale, type Locale } from "@/i18n/config";
 import { getTopic } from "@/lib/content/branches";
 import { EQUATIONS } from "@/lib/content/equations";
@@ -106,7 +107,7 @@ function build(): FormulaEntry[] {
         tex: formula.tex,
         number: null,
         pagePath: `/dictionary/${slug}`,
-        pageTitle: titleFromSlug(slug),
+        pageTitle: termName(slug),
         section: {},
         text: { en: plain(formula.text.en), he: plain(formula.text.he) },
         derivedIn: derived && isPublished("topic", derived) ? derived : null,
@@ -147,7 +148,8 @@ const referencesOf = (formula: FormulaEntry, locale: Locale) => ({
 /** What a formula is called in a list: the section and article, without internal numbering. */
 export function formulaName(formula: FormulaEntry, locale: Locale = defaultLocale): string {
   const section = formula.section[locale] || formula.section[defaultLocale];
-  const name = section && section !== formula.pageTitle ? `${section} · ${formula.pageTitle}` : formula.pageTitle;
+  const page = localTitle(formula.pagePath, formula.pageTitle, locale);
+  const name = section && section !== formula.pageTitle && section !== page ? `${section} · ${page}` : page;
   return resolveReferences(name, referencesOf(formula, locale));
 }
 
@@ -193,7 +195,7 @@ export function formulaCard(formula: FormulaEntry, locale: Locale = defaultLocal
     const [branchSlug, topicSlug] = formula.derivedIn.split("/");
     const topic = getTopic(branchSlug, topicSlug);
     topics.push({
-      title: topic ? toTitleCase(topic.title) : titleFromSlug(topicSlug),
+      title: localTitle(formula.derivedIn, topic ? toTitleCase(topic.title) : titleFromSlug(topicSlug), locale),
       url: SITE.localizedUrl(`/${formula.derivedIn}`, locale),
     });
   }

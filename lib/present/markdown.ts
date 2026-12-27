@@ -18,6 +18,8 @@ export interface ContentMarkdownOptions {
     path: string,
     locale: Locale,
   ) => { title: string; subtitle: string | null; blocks: Block[] };
+  /** The same for the text of a full dictionary article, which is not an entry. */
+  prepareBlocks?: (blocks: Block[], path: string, locale: Locale) => Block[];
 }
 
 /**
@@ -38,8 +40,10 @@ export async function contentMarkdown(
 
   const stored = await getContentEntry(target.kind, target.slug, locale);
   if (!stored) return null;
-  const entry = options.prepare ? { ...stored, ...options.prepare(stored, target.pagePath.slice(1), locale) } : stored;
-  const figureLabel = locale === "he" ? "איור אינטראקטיבי" : undefined;
+  // An article with no translation comes back in English, and what is added to it is English too.
+  const textLocale = stored.localeFallback ? defaultLocale : locale;
+  const entry = options.prepare ? { ...stored, ...options.prepare(stored, target.pagePath.slice(1), textLocale) } : stored;
+  const figureLabel = textLocale === "he" ? "איור אינטראקטיבי" : undefined;
 
   if (target.kind === "physicist") {
     if (translated && entry.localeFallback) return contentMarkdown(path, defaultLocale, options);
@@ -67,6 +71,8 @@ export async function contentMarkdown(
   // A full article takes the place of the term's stored text, as on the page.
   const article = target.kind === "glossary" ? getTermArticle(target.slug) : undefined;
 
+  const { prepareBlocks } = options;
+  const prepare = prepareBlocks && ((blocks: Block[]) => prepareBlocks(blocks, target.pagePath.slice(1), locale));
   let articleSections: string[] | undefined;
   if (article && translated) {
     const [t, tPeople] = await Promise.all([
@@ -79,9 +85,9 @@ export async function contentMarkdown(
       timeline: t("sectionTimeline"),
       questions: t("sectionQuestions"),
       elsewhere: tPeople("sectionElsewhere"),
-    });
+    }, prepare);
   } else if (article) {
-    articleSections = termArticleMarkdown(article, { baseUrl: SITE.baseUrl });
+    articleSections = termArticleMarkdown(article, { baseUrl: SITE.baseUrl }, locale, undefined, prepare);
   }
 
   return entryToMarkdown(article ? { ...entry, blocks: [] } : entry, {

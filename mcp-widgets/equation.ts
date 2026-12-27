@@ -13,9 +13,11 @@ export function renderEquation(view: EquationView, signal?: AbortSignal): HTMLEl
   formula.tabIndex = 0;
   formula.setAttribute("role", "region");
   formula.setAttribute("aria-label", view.name);
-  card.append(el("div", "formula", copyButton(view.tex, L, L.copyTex, signal), formula));
-
-  if (view.whatItSolves.length > 0) card.append(rich("p", "lead", view.whatItSolves));
+  const box = el("div", "formula", copyButton(view.tex, L, L.copyTex, signal), formula);
+  const lead = view.whatItSolves.length > 0 ? rich("p", "lead", view.whatItSolves) : null;
+  // A sentence that leads to the formula ("…collapses to one line:") goes before it.
+  if (lead && /[:,]\s*$/.test(lead.textContent ?? "")) card.append(lead, box);
+  else card.append(box, ...(lead ? [lead] : []));
 
   if (view.symbols.length > 0) {
     const rows = view.symbols.map((s) =>
