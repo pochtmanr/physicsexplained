@@ -258,7 +258,7 @@ The ad-hoc capsules (formula keys in
   chip, no email), then plain list rows Saved, Account and Plan (`PXPlanChip` `.small` as the value), About, Legal,
   then Sign out last (`SignOutSection`; its confirmation opens at the button).
 - **Account** (`AccountView.swift`): cards You, About you, Sign-in, Support, Delete account, Sign out. Each field is an
-  icon tile, label, value and one line saying what it is for; User ID has a Copy button.
+  icon tile, label and value, with no line under them; User ID has a Copy button.
 - **Edit profile** (`ProfileEditorSheet`): bar title, the live `ProfileCard` first, no picture header.
 - **Profile, continued.** Signed out: `ProfileSignedOutCard`, the default cover is the card, and one glass panel over it reads
   down the centre: the mark and "Physics.exp" on one line at one size (`figureTitle`), one sentence (`bodySmall`), the buttons, "Free, with 3 Ask
