@@ -10,6 +10,7 @@ import { orbitalSchema } from "@/components/playgrounds/orbital-mechanics/schema
 import { quantumLightLabSchema } from "@/components/playgrounds/quantum-light-lab/schema";
 import { relativityLabSchema } from "@/components/playgrounds/relativity-lab/schema";
 import { spacecraftSchema } from "@/components/playgrounds/spacecraft-globe/schema";
+import { wormholeSchema } from "@/components/playgrounds/wormhole/schema";
 import { PLAYGROUND_PAGES } from "@/lib/content/playground-pages";
 import { FEATURED_PLAYGROUNDS, PLAYGROUND_LIST, sortPlaygrounds, type SortableCard } from "@/lib/content/playgrounds";
 import { isPublished } from "@/lib/seo/published";
@@ -23,6 +24,7 @@ const SCHEMAS: Record<string, z.ZodObject<z.ZodRawShape>> = {
   "quantum-light-lab": quantumLightLabSchema,
   "relativity-lab": relativityLabSchema,
   spacecraft: spacecraftSchema,
+  wormhole: wormholeSchema,
 } as never;
 
 /** Every { en, he } pair in a page. */

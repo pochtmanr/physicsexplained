@@ -2,7 +2,7 @@
  * What each playground is, apart from the simulation itself: its branch, its
  * place in the index, what to read next. No React and no simulation code here,
  * so the server pages, the sitemap, the API and the iOS export can all read it
- * without loading eight playgrounds.
+ * without loading the playgrounds.
  *
  * The simulations are registered in app/[locale]/play/_components/playground-meta.ts,
  * the text of the description pages is in lib/content/playground-pages/.
@@ -75,10 +75,24 @@ export const PLAYGROUND_LIST: readonly PlaygroundInfo[] = [
     ],
   },
   {
+    slug: "wormhole",
+    branch: "relativity",
+    is3D: true,
+    featured: 3,
+    added: "2026-12-27",
+    image: "/images/play/wormhole.avif",
+    topics: topic("relativity", "einsteins-field-equations", "the-schwarzschild-metric", "singularity-theorems", "penrose-diagrams"),
+    terms: [
+      term("einstein-field-equations", "Einstein field equations", "משוואות השדה של איינשטיין"),
+      term("energy-conditions", "Energy conditions", "תנאי האנרגיה"),
+      term("gravitational-lensing", "Gravitational lensing", "עידוש כבידתי"),
+      term("singularity", "Singularity", "סינגולריות"),
+    ],
+  },
+  {
     slug: "orbital-mechanics",
     branch: "classical-mechanics",
     is3D: false,
-    featured: 3,
     added: "2026-04-30",
     image: "/images/play/orbital-mechanics.avif",
     focus: "bottom",

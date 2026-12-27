@@ -7,6 +7,7 @@ import { orbitalMechanics } from "./orbital-mechanics";
 import { quantumLightLab } from "./quantum-light-lab";
 import { relativityLab } from "./relativity-lab";
 import { spacecraft } from "./spacecraft";
+import { wormhole } from "./wormhole";
 
 export type { PlaygroundPage, PlaygroundTry, Text } from "./types";
 
@@ -19,6 +20,7 @@ export const PLAYGROUND_PAGES: Readonly<Record<string, PlaygroundPage>> = {
   "motion-lab": motionLab,
   "electric-field-lab": electricFieldLab,
   "relativity-lab": relativityLab,
+  wormhole,
 };
 
 export function textIn(text: { en: string; he: string }, locale: string): string {

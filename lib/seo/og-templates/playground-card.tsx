@@ -12,6 +12,7 @@ export const PLAYGROUND_OG_PICTURES: Readonly<Record<string, URL>> = {
   "quantum-light-lab": new URL("./play/quantum-light-lab.jpg", import.meta.url),
   "relativity-lab": new URL("./play/relativity-lab.jpg", import.meta.url),
   spacecraft: new URL("./play/spacecraft.jpg", import.meta.url),
+  wormhole: new URL("./play/wormhole.jpg", import.meta.url),
 };
 
 async function pictureData(slug: string): Promise<string | undefined> {

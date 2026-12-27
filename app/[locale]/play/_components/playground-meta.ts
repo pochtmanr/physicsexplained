@@ -9,6 +9,7 @@ import { matterWaveLabSchema } from "@/components/playgrounds/matter-wave-lab/sc
 import { motionLabSchema } from "@/components/playgrounds/motion-lab/schema";
 import { electricFieldLabSchema } from "@/components/playgrounds/electric-field-lab/schema";
 import { relativityLabSchema } from "@/components/playgrounds/relativity-lab/schema";
+import { wormholeSchema } from "@/components/playgrounds/wormhole/schema";
 
 /**
  * The simulations themselves. What the index and the description pages say about
@@ -123,6 +124,18 @@ export const PLAYGROUNDS: Record<string, PlaygroundMeta> = {
     loader: () =>
       import("@/components/playgrounds/relativity-lab").then((m) => ({
         default: m.RelativityLabPlayground,
+      })),
+  },
+  wormhole: {
+    slug: "wormhole",
+    titleKey: "play.wormhole.title",
+    aiPromptKey: "play.wormhole.aiPrompt",
+    sceneId: "WormholePlayground",
+    schema: wormholeSchema,
+    urlMode: "blob",
+    loader: () =>
+      import("@/components/playgrounds/wormhole").then((m) => ({
+        default: m.WormholePlayground,
       })),
   },
 };

@@ -1,0 +1,225 @@
+.well {
+  position: absolute;
+  inset: 0.5rem;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
+  border-radius: var(--radius-tray);
+  background: #000;
+}
+
+@media (min-width: 48rem) {
+  .well {
+    inset: 0.75rem;
+  }
+}
+
+.well[data-clean] {
+  inset: 0;
+  z-index: 60;
+  border: 0;
+  border-radius: 0;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+}
+
+.frame[data-aspect="16:9"] {
+  width: min(100cqw, 177.778cqh);
+  height: min(100cqh, 56.25cqw);
+}
+
+.frame[data-aspect="9:16"] {
+  width: min(100cqw, 56.25cqh);
+  height: min(100cqh, 177.778cqw);
+}
+
+.frame[data-aspect="1:1"] {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.scene:active {
+  cursor: grabbing;
+}
+
+.scene:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: -3px;
+}
+
+/* The second picture is drawn by the canvas; this is its edge and its button. */
+.inset {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  background: none;
+  cursor: pointer;
+}
+
+.inset span {
+  margin: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.55);
+  font-size: 0.75rem;
+  color: #fff;
+}
+
+.inset:hover {
+  border-color: rgb(255 255 255 / 0.7);
+}
+
+.inset:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+.cleanCaption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 8cqh;
+  margin-inline: auto;
+  width: 62cqw;
+  text-align: center;
+  text-wrap: balance;
+  font-size: max(0.9rem, 3.4cqmin);
+  font-weight: 500;
+  line-height: 1.35;
+  color: #fff;
+  text-shadow: 0 0 0.6em rgb(0 0 0 / 0.95), 0 0 0.2em rgb(0 0 0 / 0.8);
+  pointer-events: none;
+}
+
+.frame[data-aspect="9:16"] .cleanCaption {
+  bottom: 14cqh;
+  width: 84cqw;
+  font-size: 4.2cqw;
+}
+
+.cleanBar {
+  position: absolute;
+  top: 1rem;
+  inset-inline: 1rem;
+  z-index: 62;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
+  border-radius: var(--radius-tray);
+  background: color-mix(in srgb, var(--color-surface-raised) 90%, transparent);
+  color: var(--color-fg-1);
+  opacity: 0;
+  transition: opacity 250ms;
+}
+
+.cleanBar[data-awake],
+.cleanBar:focus-within,
+.cleanBar:hover {
+  opacity: 1;
+}
+
+.player {
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: 1rem;
+  z-index: 41;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.playerCard {
+  pointer-events: auto;
+  width: min(100%, 40rem);
+  padding: 0.75rem 0.875rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
+  border-radius: var(--radius-tray);
+  background: color-mix(in srgb, var(--color-surface-raised) 86%, transparent);
+  box-shadow: var(--shadow-overlay);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+
+.chapters {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.chapter {
+  flex: 1;
+  height: 1.25rem;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(var(--color-fg-4), var(--color-fg-4)) center / 100% 3px no-repeat;
+  cursor: pointer;
+}
+
+.chapter[data-state="done"] {
+  background-image: linear-gradient(var(--color-cyan-dim), var(--color-cyan-dim));
+}
+
+.chapter[data-state="now"],
+.chapter:hover {
+  background-image: linear-gradient(var(--color-cyan), var(--color-cyan));
+}
+
+.chapter:focus-visible {
+  outline: 2px solid var(--color-cyan);
+}
+
+.chapterTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-fg-0);
+}
+
+.chapterNumber {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--color-cyan-dim);
+}
+
+/* Room for three lines, so the card does not jump between captions. */
+.captionText {
+  min-height: 4.6em;
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-fg-1);
+}
+
+.playerRow {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+}
+
