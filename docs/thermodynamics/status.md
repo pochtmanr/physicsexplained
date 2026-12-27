@@ -41,15 +41,15 @@ Wave briefs and prompts: `.claude/thermo/` (local, not in git).
 
 | FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 09 | heat-engines-and-carnot | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | — | old version |
-| 10 | engine-cycles | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | — | new page |
-| 11 | the-second-law | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | — | old version |
-| 12 | entropy-and-the-clausius-inequality | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | — | old version |
+| 09 | heat-engines-and-carnot | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | ✅ | live 2026-12-27 |
+| 10 | engine-cycles | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | ✅ | live 2026-12-27 |
+| 11 | the-second-law | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | ✅ | live 2026-12-27 |
+| 12 | entropy-and-the-clausius-inequality | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | ✅ | live 2026-12-27 |
 
 | Also in the wave | State |
 |---|---|
-| Dictionary: 15 full articles, 14 new figures | ✅ English and Hebrew, web and iOS; read by the lead, no review agent; not published |
-| Scientists: S. Carnot, L. Carnot, Clausius, Planck, Otto, Diesel | ✅ English and Hebrew; Otto and Diesel are new pages; not published |
+| Dictionary: 15 full articles, 14 new figures | ✅ English and Hebrew, web and iOS; read by the lead, no review agent; live on the web 2026-12-27 |
+| Scientists: S. Carnot, L. Carnot, Clausius, Planck, Otto, Diesel | ✅ English and Hebrew; Otto and Diesel are new pages; live on the web 2026-12-27 |
 
 ## Wave 4 · Entropy and the Arrow of Time
 
@@ -90,7 +90,7 @@ Wave briefs and prompts: `.claude/thermo/` (local, not in git).
 
 | Also in the wave | State |
 |---|---|
-| Dictionary: 15 full articles, 14 new figures | ✅ English and Hebrew, web and iOS; read by the lead, no review agent; not published |
+| Dictionary: 15 full articles | — |
 | Scientists: Szilárd, Landauer, Bennett, Johnson, Nyquist, Kubo, Bose | — |
 
 ## Wave 7 · Phase Transitions
