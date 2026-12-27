@@ -55,6 +55,10 @@
       "relatedTopics": [
         {
           "branchSlug": "thermodynamics",
+          "topicSlug": "engine-cycles"
+        },
+        {
+          "branchSlug": "thermodynamics",
           "topicSlug": "heat-engines-and-carnot"
         },
         {
@@ -123,6 +127,10 @@
         }
       ],
       "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "engine-cycles"
+        },
         {
           "branchSlug": "thermodynamics",
           "topicSlug": "heat-engines-and-carnot"

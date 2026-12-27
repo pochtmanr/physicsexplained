@@ -56,7 +56,12 @@
       "relatedPhysicists": [
         "nikolaus-otto"
       ],
-      "relatedTopics": []
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "engine-cycles"
+        }
+      ]
     },
     {
       "slug": "diesel-cycle",
@@ -72,7 +77,12 @@
       "relatedPhysicists": [
         "rudolf-diesel"
       ],
-      "relatedTopics": []
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "engine-cycles"
+        }
+      ]
     },
     {
       "slug": "rankine-cycle",
@@ -86,7 +96,12 @@
       "history": "James Watt gave the steam engine a separate condenser, an idea of 1765. William Rankine analysed the ideal steam engine and published a manual of steam engines in 1859. Charles Parsons built the first modern steam turbine in 1884. The first commercial plant above the critical point of water started in Ohio in 1957.",
       "category": "concept",
       "relatedPhysicists": [],
-      "relatedTopics": []
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "engine-cycles"
+        }
+      ]
     }
   ]
 }

@@ -60,7 +60,12 @@
       "relatedPhysicists": [
         "nikolaus-otto"
       ],
-      "relatedTopics": []
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "engine-cycles"
+        }
+      ]
     },
     {
       "slug": "diesel-cycle",
@@ -76,7 +81,12 @@
       "relatedPhysicists": [
         "rudolf-diesel"
       ],
-      "relatedTopics": []
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "engine-cycles"
+        }
+      ]
     },
     {
       "slug": "rankine-cycle",
@@ -90,7 +100,12 @@
       "history": "ג׳יימס ואט נתן למנוע הקיטור מעבה נפרד, רעיון מ־1765. ויליאם רנקין ניתח את מנוע הקיטור האידאלי ופרסם ב־1859 מדריך למנועי קיטור. צ׳ארלס פרסונס בנה את טורבינת הקיטור המודרנית הראשונה ב־1884. התחנה המסחרית הראשונה מעל הנקודה הקריטית של מים התחילה לפעול באוהיו ב־1957.",
       "category": "concept",
       "relatedPhysicists": [],
-      "relatedTopics": []
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "engine-cycles"
+        }
+      ]
     }
   ]
 }

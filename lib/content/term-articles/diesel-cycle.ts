@@ -83,8 +83,8 @@ export const dieselCycle: TermArticle = {
           he: "מנועי דיזל אמיתיים מגיעים עד ⁦43 %⁩ במכוניות, ⁦45 %⁩ במשאיות ויותר מ־⁦50 %⁩ באוניות הגדולות ביותר, שבמנועים האיטיים שלהן יש גלילים ברוחב של כמעט מטר. במנועים מודרניים מהירים הרבה מהדלק בוער לפני שהבוכנה זזה הרבה, ולכן הלולאה האמיתית שלהם נמצאת בין הצורה של אוטו לזו של דיזל.",
         },
         {
-          en: "Both cycles stay below the [[term:carnot-efficiency|Carnot efficiency]] between their highest and lowest temperatures. You can run the engine itself in the [[/play/gas-lab|Gas Lab]].",
-          he: "שני המחזורים נשארים מתחת ל[[term:carnot-efficiency|נצילות קרנו]] בין הטמפרטורה הגבוהה ביותר לנמוכה ביותר שלהם. את המנוע עצמו אפשר להריץ ב[[/play/gas-lab|מעבדת הגז]].",
+          en: "Both cycles stay below the [[term:carnot-efficiency|Carnot efficiency]] between their highest and lowest temperatures. You can run the engine itself in the [[/play/gas-lab|Gas Lab]]. Our [[/thermodynamics/engine-cycles|topic on engine cycles]] derives the efficiency.",
+          he: "שני המחזורים נשארים מתחת ל[[term:carnot-efficiency|נצילות קרנו]] בין הטמפרטורה הגבוהה ביותר לנמוכה ביותר שלהם. את המנוע עצמו אפשר להריץ ב[[/play/gas-lab|מעבדת הגז]]. [[/thermodynamics/engine-cycles|העמוד על מחזורי מנוע]] גוזר את הנצילות.",
         },
       ],
     },
@@ -96,6 +96,7 @@ export const dieselCycle: TermArticle = {
         en: "The efficiency of the ideal cycle. The last factor is always larger than 1, so the result is below that of an Otto cycle with the same r. For air γ = 1.4; r = 18 and ρ = 2 give 63.2 %.",
         he: "הנצילות של המחזור האידאלי. הגורם האחרון תמיד גדול מ־1, ולכן התוצאה נמוכה מזו של מחזור אוטו עם אותו r. באוויר ⁦γ = 1.4⁩; ⁦r = 18⁩ ו־⁦ρ = 2⁩ נותנים ⁦63.2 %⁩.",
       },
+      topic: { branchSlug: "thermodynamics", topicSlug: "engine-cycles" },
     },
     {
       tex: "r = \\frac{V_1}{V_2}, \\qquad \\rho = \\frac{V_3}{V_2}",
@@ -103,6 +104,7 @@ export const dieselCycle: TermArticle = {
         en: "The compression ratio and the cut-off ratio. V₁ is the largest volume, V₂ the smallest, and V₃ the volume when the heating ends.",
         he: "יחס הדחיסה ויחס הניתוק. ⁦V₁⁩ הוא הנפח הגדול ביותר, ⁦V₂⁩ הקטן ביותר, ו־⁦V₃⁩ הנפח כשהחימום מסתיים.",
       },
+      topic: { branchSlug: "thermodynamics", topicSlug: "engine-cycles" },
     },
     {
       tex: "T_2 = T_1\\,r^{\\,\\gamma-1}",

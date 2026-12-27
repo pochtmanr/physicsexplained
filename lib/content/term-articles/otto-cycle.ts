@@ -87,8 +87,8 @@ export const ottoCycle: TermArticle = {
           he: "ההפסדים האחרים באים ממה שהמודל משמיט. הבעירה אורכת זמן, הדפנות לוקחות חום, החלקים משתפשפים, ולגז חם מאוד יש [[term:adiabatic-exponent|מעריך]] γ נמוך יותר מאשר לאוויר קר. מכונית בנזין הופכת לעבודה בערך רבע מהאנרגיה של הדלק שלה. מנוע בנקודת הפעולה הטובה ביותר שלו מצליח יותר.",
         },
         {
-          en: "The [[term:diesel-cycle|Diesel cycle]] avoids knock by squeezing air alone. The two loops, and the [[term:carnot-cycle|Carnot cycle]] that limits both, can be run with several gases in the [[/play/gas-lab|Gas Lab]].",
-          he: "[[term:diesel-cycle|מחזור דיזל]] נמנע מנקישה כי הוא דוחס אוויר לבדו. את שתי הלולאות, ואת [[term:carnot-cycle|מחזור קרנו]] שמגביל את שתיהן, אפשר להריץ עם כמה גזים ב[[/play/gas-lab|מעבדת הגז]].",
+          en: "The [[term:diesel-cycle|Diesel cycle]] avoids knock by squeezing air alone. The two loops, and the [[term:carnot-cycle|Carnot cycle]] that limits both, can be run with several gases in the [[/play/gas-lab|Gas Lab]]. Our [[/thermodynamics/engine-cycles|topic on engine cycles]] derives the efficiency step by step.",
+          he: "[[term:diesel-cycle|מחזור דיזל]] נמנע מנקישה כי הוא דוחס אוויר לבדו. את שתי הלולאות, ואת [[term:carnot-cycle|מחזור קרנו]] שמגביל את שתיהן, אפשר להריץ עם כמה גזים ב[[/play/gas-lab|מעבדת הגז]]. [[/thermodynamics/engine-cycles|העמוד על מחזורי מנוע]] גוזר את הנצילות צעד אחר צעד.",
         },
       ],
     },
@@ -100,10 +100,12 @@ export const ottoCycle: TermArticle = {
         en: "The compression ratio: volume with the piston at the bottom over volume with the piston at the top. It is a ratio of volumes, not of pressures.",
         he: "יחס הדחיסה: הנפח כשהבוכנה למטה חלקי הנפח כשהבוכנה למעלה. זה יחס של נפחים, לא של לחצים.",
       },
+      topic: { branchSlug: "thermodynamics", topicSlug: "engine-cycles" },
     },
     {
       tex: "\\eta = 1 - r^{\\,1-\\gamma} = 1 - \\frac{1}{r^{\\,\\gamma-1}}",
       text: { en: "The efficiency of the ideal cycle. For air γ = 1.4, and r = 10 gives 60.2 %.", he: "הנצילות של המחזור האידאלי. באוויר ⁦γ = 1.4⁩, ו־⁦r = 10⁩ נותן ⁦60.2 %⁩." },
+      topic: { branchSlug: "thermodynamics", topicSlug: "engine-cycles" },
     },
     {
       tex: "\\frac{T_2}{T_1} = r^{\\,\\gamma-1}, \\qquad \\frac{p_2}{p_1} = r^{\\,\\gamma}",

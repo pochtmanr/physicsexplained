@@ -79,8 +79,8 @@ export const rankineCycle: TermArticle = {
           he: "בקצה הקר המעבה הוא החשוב ביותר. לקיטור ב־⁦45 °C⁩ יש עשירית מהלחץ של האוויר, ולכן הטורבינה יכולה להמשיך להפיק ממנו עבודה הרבה אחרי שמנוע קיטור ישן היה פולט אותו החוצה. עם אותו דוד, וקיטור שמשתחרר ב־⁦100 °C⁩, הנצילות יורדת מ־⁦40.3 %⁩ ל־⁦33.0 %⁩.",
         },
         {
-          en: "Real plants stay a few points below the ideal of their own cycle, because turbines and pumps lose work and some heat goes up the chimney. A steam cycle can also run on the hot exhaust of a gas turbine. Such combined plants pass 60 %.",
-          he: "תחנות אמיתיות נשארות כמה נקודות מתחת לאידאל של המחזור שלהן, כי טורבינות ומשאבות מפסידות עבודה וחלק מהחום יוצא בארובה. מחזור קיטור יכול לפעול גם על הפליטה החמה של טורבינת גז. תחנות משולבות כאלה עוברות את ⁦60 %⁩.",
+          en: "Real plants stay a few points below the ideal of their own cycle, because turbines and pumps lose work and some heat goes up the chimney. A steam cycle can also run on the hot exhaust of a gas turbine. Such combined plants pass 60 %, as our [[/thermodynamics/engine-cycles|topic on engine cycles]] shows.",
+          he: "תחנות אמיתיות נשארות כמה נקודות מתחת לאידאל של המחזור שלהן, כי טורבינות ומשאבות מפסידות עבודה וחלק מהחום יוצא בארובה. מחזור קיטור יכול לפעול גם על הפליטה החמה של טורבינת גז. תחנות משולבות כאלה עוברות את ⁦60 %⁩, כפי שמראה [[/thermodynamics/engine-cycles|העמוד על מחזורי מנוע]].",
         },
       ],
     },
@@ -92,6 +92,7 @@ export const rankineCycle: TermArticle = {
         en: "The efficiency from the enthalpy h of a kilogram of water at the four corners: work of the turbine less work of the pump, over the heat of the boiler. The values come from steam tables.",
         he: "הנצילות מתוך האנתלפיה h של קילוגרם מים בארבע הפינות: עבודת הטורבינה פחות עבודת המשאבה, חלקי החום של הדוד. הערכים באים מטבלאות קיטור.",
       },
+      topic: { branchSlug: "thermodynamics", topicSlug: "engine-cycles" },
     },
     {
       tex: "w_{\\text{pump}} = h_2 - h_1 \\approx v\\,(p_2 - p_1)",
@@ -99,6 +100,7 @@ export const rankineCycle: TermArticle = {
         en: "The work of the pump for one kilogram. The volume v of a kilogram of water is about 0.001 m³, so 10 MPa costs only 10 kJ.",
         he: "עבודת המשאבה לקילוגרם אחד. הנפח v של קילוגרם מים הוא בערך ⁦0.001 m³⁩, ולכן ⁦10 MPa⁩ עולים רק ⁦10 kJ⁩.",
       },
+      topic: { branchSlug: "thermodynamics", topicSlug: "engine-cycles" },
     },
     {
       tex: "\\eta = 1 - \\frac{T_c}{\\bar T_h}",

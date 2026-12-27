@@ -8980,6 +8980,7 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
           en: "The compression ratio: the volume of the gas with the piston fully out, divided by the volume with the piston fully in. The engine tested at Deutz in 1881 had a compression space of 4,770 cm³, and its piston swept 7,888 cm³ more. So r = 12,658/4,770 = 2.65. It is a ratio of volumes, not of pressures.",
           he: "יחס הדחיסה: נפח הגז כשהבוכנה בחוץ עד הסוף, חלקי הנפח כשהיא בפנים עד הסוף. במנוע שנבדק בדויץ ב־1881 היה נפח הדחיסה ⁦4,770 cm³⁩, והבוכנה עברה עוד ⁦7,888 cm³⁩. לכן ⁦r = 12,658/4,770 = 2.65⁩. זה יחס של נפחים, לא של לחצים.",
         },
+        topic: { branchSlug: "thermodynamics", topicSlug: "engine-cycles" },
       },
       {
         tex: "\\eta = 1 - r^{\\,1-\\gamma}",
@@ -8987,6 +8988,7 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
           en: "The efficiency of the ideal Otto cycle, with γ = 1.4 for air. It depends on the compression alone, not on how much gas is burned. For r = 2.65 it gives 32 per cent. The real engine of 1881 reached 16, because heat escaped into the cylinder walls and the burning took time.",
           he: "הנצילות של מחזור אוטו האידאלי, עם ⁦γ = 1.4⁩ לאוויר. היא תלויה רק בדחיסה, ולא בכמות הגז שנשרף. עבור ⁦r = 2.65⁩ מתקבלים 32 אחוזים. המנוע הממשי מ־1881 הגיע ל־16, כי חום ברח לדפנות הצילינדר והבעירה ארכה זמן.",
         },
+        topic: { branchSlug: "thermodynamics", topicSlug: "engine-cycles" },
       },
       {
         tex: "T_2 = T_1\\, r^{\\,\\gamma-1}",
@@ -9102,6 +9104,7 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
           en: "The efficiency of the ideal cycle that bears his name today, in which the fuel burns at constant pressure. r is the compression ratio and ρ says by what factor the gas expands while it burns. The longer it burns, the larger ρ and the lower the efficiency. With r = 13 and ρ = 2 it is 58 per cent.",
           he: "הנצילות של המחזור האידאלי שנושא היום את שמו, שבו הדלק בוער בלחץ קבוע. r הוא יחס הדחיסה, ו־ρ אומר פי כמה מתפשט הגז בזמן הבעירה. ככל שהבעירה ארוכה יותר, ρ גדול יותר והנצילות קטנה יותר. עם ⁦r = 13⁩ ו־⁦ρ = 2⁩ היא 58 אחוזים.",
         },
+        topic: { branchSlug: "thermodynamics", topicSlug: "engine-cycles" },
       },
       {
         tex: "\\eta_{\\text{eff}} = \\frac{W_{\\text{shaft}}}{m\\,H}",
@@ -9109,6 +9112,7 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
           en: "What Schröter measured: the work at the shaft divided by the heat of the fuel, its mass m times its heating value H. In one hour the engine burned 0.238 kg of petroleum of 10,206 kcal/kg for each horsepower. That is 2,429 kcal of heat for a horsepower-hour of work, worth about 636 kcal, or 26.2 per cent.",
           he: "מה ששרטר מדד: העבודה על הציר חלקי החום של הדלק, כלומר המסה שלו m כפול ערך ההיסק H. בשעה אחת שרף המנוע ⁦0.238 kg⁩ נפט של ⁦10,206 kcal/kg⁩ לכל כוח סוס. אלה ⁦2,429 kcal⁩ של חום עבור כוח סוס־שעה של עבודה, ששווה כ־⁦636 kcal⁩, כלומר 26.2 אחוזים.",
         },
+        topic: { branchSlug: "thermodynamics", topicSlug: "engine-cycles" },
       },
     ],
     table: {

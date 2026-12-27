@@ -1064,7 +1064,7 @@ const THERMODYNAMICS_TOPICS: readonly Topic[] = [
   { slug: "isothermal-and-adiabatic-processes", title: "ISOTHERMAL AND ADIABATIC PROCESSES", eyebrow: "FIG.08 · THE FIRST LAW", subtitle: "Why a bicycle pump scalds when fast and barely warms when slow.", readingMinutes: 12, status: "live", module: "first-law" },
   // Module 3 The Second Law
   { slug: "heat-engines-and-carnot", title: "HEAT ENGINES AND SADI CARNOT", eyebrow: "FIG.09 · THE SECOND LAW", subtitle: "How much work can heat do? Sadi Carnot's answer holds for every engine.", readingMinutes: 13, status: "live", module: "second-law" },
-  { slug: "engine-cycles", title: "ENGINE CYCLES: OTTO, DIESEL, RANKINE", eyebrow: "FIG.10 · THE SECOND LAW", subtitle: "The loops that petrol engines, diesel engines and power stations run.", readingMinutes: 12, status: "coming-soon", module: "second-law" },
+  { slug: "engine-cycles", title: "ENGINE CYCLES: OTTO, DIESEL, RANKINE", eyebrow: "FIG.10 · THE SECOND LAW", subtitle: "The loops that petrol engines, diesel engines and power stations run.", readingMinutes: 12, status: "live", module: "second-law" },
   { slug: "the-second-law", title: "THE SECOND LAW", eyebrow: "FIG.11 · THE SECOND LAW", subtitle: "The energy of the universe is constant; its entropy tends to a maximum.", readingMinutes: 12, status: "live", module: "second-law" },
   { slug: "entropy-and-the-clausius-inequality", title: "ENTROPY AS HEAT OVER TEMPERATURE", eyebrow: "FIG.12 · THE SECOND LAW", subtitle: "The quantity that holds steady on reversible trips and grows on every other one.", readingMinutes: 12, status: "live", module: "second-law" },
   // Module 4 Entropy & the Arrow of Time

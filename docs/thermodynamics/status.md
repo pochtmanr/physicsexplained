@@ -42,7 +42,7 @@ Wave briefs and prompts: `.claude/thermo/` (local, not in git).
 | FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 09 | heat-engines-and-carnot | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | — | old version |
-| 10 | engine-cycles | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | — | no, coming soon until published |
+| 10 | engine-cycles | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | — | new page |
 | 11 | the-second-law | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | — | old version |
 | 12 | entropy-and-the-clausius-inequality | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | — | old version |
 

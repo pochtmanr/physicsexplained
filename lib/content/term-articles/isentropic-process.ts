@@ -124,6 +124,7 @@ export const isentropicProcess: TermArticle = {
         en: "Isentropic efficiency for a gas with a constant specific heat. T₂ₛ is the temperature a perfect machine would give.",
         he: "נצילות איזנטרופית לגז עם חום סגולי קבוע. ⁦T₂ₛ⁩ היא הטמפרטורה שמכונה מושלמת הייתה נותנת.",
       },
+      topic: { branchSlug: "thermodynamics", topicSlug: "engine-cycles" },
     },
   ],
   table: {
