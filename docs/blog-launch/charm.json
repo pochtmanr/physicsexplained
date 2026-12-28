@@ -1,0 +1,164 @@
+{
+  "id": "9d9cf86e-a377-4d72-b1b6-6eedfe842dbc",
+  "locale": "en",
+  "post": {
+    "slug": "alice-charm-quarks-elliptic-flow",
+    "title": "How a tiny drop of plasma leaves a shape in particle tracks",
+    "seoTitle": "ALICE Measures Elliptic Flow in Charm Baryons at CERN",
+    "seoDescription": "CERN’s ALICE experiment found a difference in how two particles carrying charm fly out of a collision. Their directions give clues to how quarks join up.",
+    "summary": "Two particles carry the same heavy quark out of a lead collision. The directions they favour offer a clue to how they formed.",
+    "category": "news",
+    "branch": null,
+    "tags": [
+      "cern",
+      "alice",
+      "quarks",
+      "particle-physics"
+    ],
+    "sources": [
+      {
+        "title": "Charming baryons go with the flow",
+        "url": "https://home.cern/charming-baryons-go-with-the-flow/",
+        "publisher": "CERN · ALICE Collaboration"
+      },
+      {
+        "title": "ALICE measurement of charm baryon and D-meson elliptic flow in lead collisions",
+        "url": "https://doi.org/10.1103/kvk5-1h1r",
+        "publisher": "Physical Review Letters"
+      },
+      {
+        "title": "Evidence of different Λc-baryon and D-meson elliptic flow in Pb–Pb collisions at 5.36 TeV",
+        "url": "https://arxiv.org/abs/2603.18966",
+        "publisher": "ALICE Collaboration · arXiv"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "paragraph",
+        "inlines": [
+          "Imagine looking straight down the beam pipe at CERN. Two lead nuclei are coming towards one another. Each looks roughly circular, but their centres are slightly offset. The part they have in common looks like an almond. Which way will the debris prefer to fly?"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "inlines": [
+          "If the almond stands upright, more particles tend to fly sideways. On December 22, 2026, CERN reported that the ALICE experiment had measured this preference for the first time in a short-lived particle called the ",
+          {
+            "kind": "formula",
+            "tex": "\\Lambda_c^+"
+          },
+          " baryon. The most revealing part was how it differed from another particle carrying the same heavy quark."
+        ]
+      },
+      {
+        "type": "section",
+        "index": 1,
+        "title": "From an almond to a pair of preferred directions",
+        "children": [
+          {
+            "type": "paragraph",
+            "inlines": [
+              "The collision deposits so much energy in the overlap region that quarks and gluons can move beyond the confines of individual protons and neutrons. For a fleeting moment the material behaves like a fluid. Physicists call it a quark–gluon plasma."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "inlines": [
+              "Start at the centre of our upright almond. Going sideways, you reach the edge sooner than you would going up. The pressure therefore falls more steeply in the sideways direction. That steeper gradient gives the fluid a stronger push along the short axis."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "inlines": [
+              "This creates a puzzle if you try to add up the ",
+              {
+                "kind": "link",
+                "text": "momentum",
+                "href": "/classical-mechanics/momentum-and-collisions"
+              },
+              " of all the particles. A track pointing left can cancel one pointing right. The total could be zero even if every particle went sideways."
+            ]
+          },
+          {
+            "type": "figure",
+            "caption": "Drag the two arrows until they have equal lengths and point in opposite directions. Rotate the pair by a quarter turn. The sum stays zero in both cases.",
+            "content": {
+              "kind": "simulation",
+              "component": "VectorAdditionScene"
+            }
+          },
+          {
+            "type": "paragraph",
+            "inlines": [
+              "To keep the information that the ",
+              {
+                "kind": "link",
+                "text": "vector sum",
+                "href": "/classical-mechanics/vectors-and-projectile-motion"
+              },
+              " loses, give each track an angle ",
+              {
+                "kind": "formula",
+                "tex": "\\phi"
+              },
+              " measured from the short axis in our example. Double the angle before taking its cosine, then average the scores."
+            ]
+          },
+          {
+            "type": "equation",
+            "tex": "v_2 = \\left\\langle \\cos(2\\phi) \\right\\rangle"
+          },
+          {
+            "type": "paragraph",
+            "inlines": [
+              "Left and right both score plus one. Up and down both score minus one. A uniform spread averages to zero. This simplified picture captures what the elliptic flow coefficient measures. In the experiment, ALICE uses correlations among particles to estimate the preferred directions."
+            ]
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "index": 2,
+        "title": "One heavy quark, different partners",
+        "children": [
+          {
+            "type": "paragraph",
+            "inlines": [
+              "A charm quark is heavy enough that most are made early in the collision. It experiences the expanding plasma before the material cools and quarks bind together again. A charm quark can combine with an up antiquark to make a neutral D meson. With an up quark and a down quark it can form a charm baryon instead."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "inlines": [
+              "ALICE found a larger elliptic flow for the charm baryons than for neutral D mesons at transverse momenta between 4 and 12 GeV/c. The team reported a statistical significance of 3.7 standard deviations for the difference in that interval."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "inlines": [
+              "Why should the number of partners matter? The lighter quarks already share the collective motion of the fluid. If nearby quarks join up as the plasma cools, each partner contributes momentum to the particle that emerges. The measured difference supports that picture of assembly. It also gives physicists a precise test for models that try to follow a charm quark from its first instant in the collision to its last moments in the plasma."
+            ]
+          }
+        ]
+      }
+    ],
+    "cover": {
+      "src": "blog/2026/12/9d9cf86e-a377-4d72-b1b6-6eedfe842dbc.jpg",
+      "alt": "Conceptual illustration of particle tracks spreading sideways from an almond-shaped region of hot plasma.",
+      "credit": "AI-generated illustration for Physics.explained",
+      "width": 1672,
+      "height": 941
+    },
+    "related": {
+      "topics": [
+        "classical-mechanics/vectors-and-projectile-motion",
+        "classical-mechanics/momentum-and-collisions"
+      ],
+      "terms": [],
+      "physicists": [],
+      "playgrounds": []
+    },
+    "author": "roman-pochtman",
+    "correction": null
+  }
+}

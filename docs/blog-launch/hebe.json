@@ -1,0 +1,153 @@
+{
+  "id": "29b6eb58-2a44-48c1-8c31-5ebc3cc850bc",
+  "locale": "en",
+  "post": {
+    "slug": "webb-hebe-first-stars",
+    "title": "What Webb saw in Hebe, and what was missing",
+    "seoTitle": "Webb Finds Clues to the First Stars in Hebe",
+    "seoDescription": "Two bright lines and two missing ones in Webb’s spectrum of Hebe point to unusually hot stars just 440 million years after the Big Bang.",
+    "summary": "Webb found hydrogen and helium in Hebe. The empty spaces where oxygen and neon might have appeared help explain why astronomers are excited.",
+    "category": "news",
+    "branch": "relativity",
+    "tags": [
+      "james-webb",
+      "first-stars",
+      "spectroscopy",
+      "redshift"
+    ],
+    "sources": [
+      {
+        "title": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form",
+        "url": "https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/",
+        "publisher": "NASA"
+      },
+      {
+        "title": "Identifying Massive, Pristine Stars in Hebe (NIRSpec IFU Spectrum)",
+        "url": "https://science.nasa.gov/asset/webb/identifying-massive-pristine-stars-in-hebe-nirspec-ifu-spectrum/",
+        "publisher": "NASA and STScI"
+      },
+      {
+        "title": "The search for Population III: Confirmation of a HeII emitter with no metal lines at z=10.6",
+        "url": "https://doi.org/10.1093/mnras/stag2336",
+        "publisher": "Monthly Notices of the Royal Astronomical Society"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "paragraph",
+        "inlines": [
+          "On the right side of ",
+          {
+            "kind": "link",
+            "text": "Webb’s spectrum of Hebe",
+            "href": "https://science.nasa.gov/asset/webb/identifying-massive-pristine-stars-in-hebe-nirspec-ifu-spectrum/"
+          },
+          ", a peak rises at about 5.03 micrometres. A little farther along, a grey stripe marks the spot where oxygen might have made a second peak. The trace stays flat."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "inlines": [
+          "That small stretch of graph is part of the case for finding some of the first stars in the universe. On December 18, 2026, NASA reported new observations of Hebe, a faint object near the galaxy GN-z11. We see it as it was roughly 440 million years after the Big Bang."
+        ]
+      },
+      {
+        "type": "section",
+        "index": 1,
+        "title": "How to recognise a stretched line",
+        "children": [
+          {
+            "type": "paragraph",
+            "inlines": [
+              "The bright peak comes from hydrogen. An electron bound to a proton can occupy only certain energy levels. When it drops from level five to level two, it releases the difference in energy as a photon. Here in the laboratory, that photon has a wavelength of about 434 nanometres. Astronomers call the line Hγ."
+            ]
+          },
+          {
+            "type": "figure",
+            "caption": "Find the Balmer series and follow the transition from level five to level two. Its violet line is the one Webb detects in the infrared.",
+            "content": {
+              "kind": "simulation",
+              "component": "HydrogenSeriesScene"
+            }
+          },
+          {
+            "type": "paragraph",
+            "inlines": [
+              "How did violet light end up in an infrared telescope? Space expanded during the journey. The wavelength grew by the same factor as the cosmic scale factor. Astronomers describe that stretch with the ",
+              {
+                "kind": "link",
+                "text": "cosmological redshift",
+                "href": "/relativity/hubble-and-cosmological-redshift"
+              },
+              ", written as ",
+              {
+                "kind": "formula",
+                "tex": "z"
+              },
+              "."
+            ]
+          },
+          {
+            "type": "equation",
+            "tex": "1+z=\\frac{\\lambda_{\\rm observed}}{\\lambda_{\\rm emitted}}\\approx\\frac{5030}{434}\\approx11.6"
+          },
+          {
+            "type": "paragraph",
+            "inlines": [
+              "Subtract one and you get a redshift of about 10.6. Use that same stretch on a helium line at 164 nanometres and you predict a peak near 1.90 micrometres. There it is, on the left of the spectrum."
+            ]
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "index": 2,
+        "title": "What could light up that helium?",
+        "children": [
+          {
+            "type": "paragraph",
+            "inlines": [
+              "Stripping the last electron from helium takes four times as much energy as ionising hydrogen. The bright helium emission, produced as electrons rejoin bare helium nuclei and cascade down through the levels, points to an intense source of high-energy ultraviolet photons."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "inlines": [
+              "Very hot, massive stars could supply them. But hot stars exist today too. The chemical evidence helps narrow the field. Earlier generations of stars made oxygen and neon and scattered them into space. Stars born from gas that had escaped that enrichment would have had mostly hydrogen and helium to work with. Astronomers call this first generation Population III."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "inlines": [
+              "Webb detected neither oxygen nor neon in these observations. A missing line sets a limit on how bright it could be. Even a very sensitive instrument can miss a trace amount of an element."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "inlines": [
+              "The researchers also tested whether a feeding black hole in nearby GN-z11 could illuminate the gas. At that separation, too little radiation would reach Hebe to explain the helium signal. Intense ultraviolet light and the absence of detectable oxygen and neon make Hebe a promising place to look for first-generation stars. A deeper exposure could still change the picture by putting a peak in that empty grey stripe."
+            ]
+          }
+        ]
+      }
+    ],
+    "cover": {
+      "src": "blog/2026/12/29b6eb58-2a44-48c1-8c31-5ebc3cc850bc.jpg",
+      "alt": "Artist’s impression of two blue-white star clusters illuminating a cloud of early gas.",
+      "credit": "AI-generated illustration for Physics.explained",
+      "width": 1672,
+      "height": 941
+    },
+    "related": {
+      "topics": [
+        "quantum/the-bohr-atom",
+        "relativity/hubble-and-cosmological-redshift"
+      ],
+      "terms": [],
+      "physicists": [],
+      "playgrounds": []
+    },
+    "author": "roman-pochtman",
+    "correction": null
+  }
+}

@@ -2,7 +2,15 @@
 
 `/blog` is the site's news and explainer section: physics news with the physics behind it, written around the site's own figures, formulas, dictionary terms and physicists. Posts are written in Business OS and stored in this project's database. English comes first; a post has a Hebrew page only when Hebrew was written for it by hand.
 
-Status (2026-12-28): reading side and writing side are built. Likes, views and sharing, the Trending and For you rows, comments and moderation, and the "In the news" links from topic pages are not built yet. Migration `0036_blog.sql` has to be applied before the blog shows anything; until then every page shows its empty state.
+On 2026-12-28 we verified both tables from migration `0036_blog.sql`, connected the production editor with dedicated blog credentials and saved three unpublished English drafts. Their original editor files and illustrations are in [blog-launch](./blog-launch/). Edit the database copies in Business OS. Replaying a file with the same ID overwrites subsequent draft edits.
+
+## Open the editor
+
+Sign in as an owner or admin and open [Business OS → Projects → Physics.explained](https://simnetiq.com/admin?section=project&project=physics#blog). Look for Blog between Requests and Support. The public blog stays empty until the first English post is published. Select a title to edit it or use Preview to open a 30-minute link. Anyone with that link can read the draft. Cover images in the public images bucket are accessible by URL even before publication.
+
+If the card is missing, check the project, role and deployed version. Older builds hide it when credentials are missing. Set both `BLOG_PHYSICS_KEY_ID` and `BLOG_PHYSICS_SECRET` in Business OS and a matching active key in `BOS_BLOG_KEYS` in Physics, with project ID `physics` and environment matching `BOS_ENVIRONMENT`. Restart each affected service after a server configuration change. A successful signed `list` verifies the connection and database read. Applying the table migration alone does not connect the editor.
+
+Likes, views and sharing, the Trending and For you rows, comments and moderation, and the "In the news" links from topic pages are not built yet.
 
 ## Where things are
 

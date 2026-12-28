@@ -256,6 +256,19 @@ describe("POST /api/business-os/blog: publishing", () => {
     expect(tables.blog_posts[0].seo_description).not.toBe("Too short.");
   });
 
+  it("checks shared fields against the live English post before saving a draft translation", async () => {
+    const { tables } = fakeDb();
+    await save();
+    await call({ op: "publish", id: ID, locale: "en" });
+    const before = structuredClone(tables.blog_posts);
+    const res = await save(validPost({ cover: null, sources: [], blocks: [] }), ID, "he");
+    expect(res.status).toBe(422);
+    expect(res.body.failed).toEqual(["cover", "sources"]);
+    expect(tables.blog_posts).toEqual(before);
+    // The translation's own body need not be complete yet.
+    expect((await save(validPost({ blocks: [] }), ID, "he")).status).toBe(200);
+  });
+
   it("keeps the first publish date and leaves a redirect when the slug changes", async () => {
     const { tables } = fakeDb();
     await save();

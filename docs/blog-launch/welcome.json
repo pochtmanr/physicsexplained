@@ -1,0 +1,161 @@
+{
+  "id": "734c5dcf-92b5-4358-8ba9-94afb1a7ef93",
+  "locale": "en",
+  "post": {
+    "slug": "welcome-to-physics-explained",
+    "title": "Welcome to Physics.explained. How long is a swing?",
+    "seoTitle": "Welcome to Physics.explained | Try a Pendulum",
+    "seoDescription": "A swing, a stopwatch and a trip to the Moon introduce the live figures, worked problems and physics stories you can explore on Physics.explained.",
+    "summary": "What would you change to make a swing take twice as long? Try your answer on Earth and on the Moon in our first post.",
+    "category": "updates",
+    "branch": "classical-mechanics",
+    "tags": [
+      "pendulums",
+      "gravity",
+      "getting-started"
+    ],
+    "sources": [],
+    "blocks": [
+      {
+        "type": "paragraph",
+        "inlines": [
+          "Hello, and welcome to Physics.explained. Imagine you’re at a playground, holding an empty swing. You pull it back a little, let go and count two seconds before it comes back to your hand. You’d like it to take four. How much longer should the chains be?"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "inlines": [
+          "My favourite part of a question like this is the few seconds before anyone writes down a formula. You can already picture the swing. You probably have a guess. Keep it in mind while you try the first figure."
+        ]
+      },
+      {
+        "type": "section",
+        "index": 1,
+        "title": "Build a slower swing",
+        "children": [
+          {
+            "type": "paragraph",
+            "inlines": [
+              "Start on Earth with a one-metre string. Follow the bob from one end of its path to the other and all the way back. That round trip is one period. On the graph it’s the distance in time from one peak to the next."
+            ]
+          },
+          {
+            "type": "figure",
+            "caption": "Keep Earth selected and try lengths of 1, 2 and 4 metres. Watch the spacing between successive peaks.",
+            "content": {
+              "kind": "simulation",
+              "component": "PendulumPeriodScene"
+            }
+          },
+          {
+            "type": "paragraph",
+            "inlines": [
+              "Doubling the length buys you less than a second. To get a four-second swing you need about four metres of string. You can read the reason in the small-angle formula for ",
+              {
+                "kind": "link",
+                "text": "a simple pendulum",
+                "href": "/classical-mechanics/the-simple-pendulum"
+              },
+              "."
+            ]
+          },
+          {
+            "type": "equation",
+            "tex": "T \\approx 2\\pi\\sqrt{\\frac{L}{g}}"
+          },
+          {
+            "type": "paragraph",
+            "inlines": [
+              "The length sits under a square root. Multiply it by four and the time doubles. Gravity sits underneath the fraction bar, so weaker gravity makes the swing slower. Switch to the Moon, leave the length at one metre and the round trip takes almost five seconds."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "inlines": [
+              "There’s a lovely experiment hiding in that last result. If you landed somewhere unfamiliar with a string, a small weight and a watch, you could use the timing to work out the local gravity."
+            ]
+          },
+          {
+            "type": "equation",
+            "tex": "g \\approx \\frac{4\\pi^2L}{T^2}"
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "index": 2,
+        "title": "What happens if you pull back farther?",
+        "children": [
+          {
+            "type": "paragraph",
+            "inlines": [
+              "The little approximation sign matters. Try releasing two identical swings from different heights. At small angles they keep time remarkably well. Give one a big head start up the arc and, after several trips, the two drift visibly apart."
+            ]
+          },
+          {
+            "type": "figure",
+            "caption": "Watch the bobs cross the centre. Which change puts them out of step, the mass or the release angle?",
+            "content": {
+              "kind": "simulation",
+              "component": "PendulumRaceScene"
+            }
+          },
+          {
+            "type": "paragraph",
+            "inlines": [
+              "That drift is where the next article, ",
+              {
+                "kind": "link",
+                "text": "Beyond small angles",
+                "href": "/classical-mechanics/beyond-small-angles"
+              },
+              ", starts. You can follow the maths there, look up an unfamiliar word in the ",
+              {
+                "kind": "link",
+                "text": "dictionary",
+                "href": "/dictionary"
+              },
+              " or try a question from the ",
+              {
+                "kind": "link",
+                "text": "problem collection",
+                "href": "/train"
+              },
+              "."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "inlines": [
+              "We’ll bring the same habit to the news here. When a telescope team says it may have found some of the first stars, we’ll look at the light it measured. When a particle experiment reports a new effect, we’ll ask what the detectors actually counted. Each story will link to the original work so you can check our reading of it."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "inlines": [
+              "For now, take one more trip to the Moon. Can you find a length that gives you a three-second swing there?"
+            ]
+          }
+        ]
+      }
+    ],
+    "cover": {
+      "src": "blog/2026/12/734c5dcf-92b5-4358-8ba9-94afb1a7ef93.jpg",
+      "alt": "An orange pendulum bob with faint impressions marking its path across an arc.",
+      "credit": "AI-generated illustration for Physics.explained",
+      "width": 1672,
+      "height": 941
+    },
+    "related": {
+      "topics": [
+        "classical-mechanics/the-simple-pendulum",
+        "classical-mechanics/beyond-small-angles"
+      ],
+      "terms": [],
+      "physicists": [],
+      "playgrounds": []
+    },
+    "author": "roman-pochtman",
+    "correction": null
+  }
+}

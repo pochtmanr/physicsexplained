@@ -261,11 +261,6 @@ async function save(args: Args, deps: BlogDeps): Promise<Outcome> {
   // after its confirmed-browser check; a caller without it may edit drafts only.
   if (rows.some((r) => r.status === "published") && args.confirmed !== true) return fail(409, "NEEDS_CONFIRM");
 
-  const checks = runPublishChecks(post);
-  if (own?.status === "published" && failures(checks).length > 0) {
-    return fail(422, "CHECKS_FAILED", { failed: failures(checks) });
-  }
-
   const shared = {
     slug: post.slug,
     category: post.category,
@@ -275,6 +270,21 @@ async function save(args: Args, deps: BlogDeps): Promise<Outcome> {
     related: post.related,
     author: post.author,
   };
+  // A translation can still be a draft while its shared fields are live.
+  // Check the exact changes to every published language before the first write.
+  const others = rows.filter((r) => r.locale !== locale).map((row) => {
+    const alt = parseCover(row.cover)?.alt || post.cover?.alt || "";
+    return { row, patch: { ...shared, cover: post.cover ? { ...post.cover, alt } : null } };
+  });
+  const livePosts = others
+    .filter(({ row }) => row.status === "published")
+    .map(({ row, patch }) => ({ ...draftOf(row), ...patch }));
+  if (own?.status === "published") livePosts.push(post);
+  for (const livePost of livePosts) {
+    const failed = failures(runPublishChecks(livePost));
+    if (failed.length > 0) return fail(422, "CHECKS_FAILED", { failed });
+  }
+
   const { error: writeError } = await deps.db.from("blog_posts").upsert(
     {
       id,
@@ -294,12 +304,8 @@ async function save(args: Args, deps: BlogDeps): Promise<Outcome> {
   );
   check(writeError);
 
-  // The post's other languages take its shared fields. Their picture keeps
-  // its own description, in their language.
-  for (const other of rows.filter((r) => r.locale !== locale)) {
-    const theirs = parseCover(other.cover);
-    const cover = post.cover ? { ...post.cover, alt: theirs?.alt || post.cover.alt } : null;
-    const { error } = await deps.db.from("blog_posts").update({ ...shared, cover }).eq("id", id).eq("locale", other.locale);
+  for (const { row, patch } of others) {
+    const { error } = await deps.db.from("blog_posts").update(patch).eq("id", id).eq("locale", row.locale);
     check(error);
   }
 
