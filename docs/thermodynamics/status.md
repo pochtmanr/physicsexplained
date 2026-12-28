@@ -55,29 +55,29 @@ Wave briefs and prompts: `.claude/thermo/` (local, not in git).
 
 | FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 13 | microstates-and-macrostates | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | 2026-12-27 | yes, new version |
-| 14 | boltzmanns-entropy-formula | ✅ | ✅ 2 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 2 | 2026-12-27 | yes, new version |
-| 15 | the-arrow-of-time | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | 2026-12-27 | yes, new version |
+| 13 | microstates-and-macrostates | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | 2026-12-28 | yes, new version |
+| 14 | boltzmanns-entropy-formula | ✅ | ✅ 2 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 2 | 2026-12-28 | yes, new version |
+| 15 | the-arrow-of-time | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | 2026-12-28 | yes, new version |
 
 | Also in the wave | State |
 |---|---|
-| Dictionary: 17 full articles, 21 new figures | ✅ English and Hebrew, web and iOS; read by the lead, no review agent; published (confirmed by the owner 2026-12-27) |
+| Dictionary: 17 full articles, 21 new figures | ✅ English and Hebrew, web and iOS; read by the lead, no review agent; published 2026-12-28 |
 | Scientists: Boltzmann, Ostwald, Eddington, Loschmidt, Zermelo | ✅ English and Hebrew, published; Ostwald has a portrait for the first time; the rights to Loschmidt's picture are not confirmed |
 
 ## Wave 5 · Kinetic Theory of Gases
 
 | FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 16 | the-ideal-gas-law | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | — | old version |
-| 17 | pressure-from-molecular-collisions | ✅ | ✅ 2 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 2 | — | old version |
-| 18 | the-maxwell-boltzmann-distribution | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | — | old version |
-| 19 | equipartition-and-degrees-of-freedom | ✅ | ✅ 2 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 2 | — | old version |
-| 20 | brownian-motion | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | — | old version |
+| 16 | the-ideal-gas-law | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | 2026-12-28 | yes, new version |
+| 17 | pressure-from-molecular-collisions | ✅ | ✅ 2 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 2 | 2026-12-28 | yes, new version |
+| 18 | the-maxwell-boltzmann-distribution | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | 2026-12-28 | yes, new version |
+| 19 | equipartition-and-degrees-of-freedom | ✅ | ✅ 2 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 2 | 2026-12-28 | yes, new version |
+| 20 | brownian-motion | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | 2026-12-28 | yes, new version |
 
 | Also in the wave | State |
 |---|---|
-| Dictionary: 22 full articles, 28 new figures | ✅ English and Hebrew, web and iOS; read by the lead, no review agent; not published |
-| Scientists: Boyle, Charles, Gay-Lussac, Avogadro, van der Waals, D. Bernoulli, Krönig, Stern, Brown, Perrin, Smoluchowski, Debye | ✅ English and Hebrew; not published; Krönig has no free portrait (initials) |
+| Dictionary: 22 full articles, 28 new figures | ✅ English and Hebrew, web and iOS; read by the lead, no review agent; published 2026-12-28 |
+| Scientists: Boyle, Charles, Gay-Lussac, Avogadro, van der Waals, D. Bernoulli, Krönig, Stern, Brown, Perrin, Smoluchowski, Debye | ✅ English and Hebrew; published 2026-12-28; Krönig has no free portrait (initials) |
 
 ## Wave 6 · Statistical Mechanics
 

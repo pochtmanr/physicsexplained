@@ -190,12 +190,16 @@ async function syncDb(rows: CatalogRow[]): Promise<void> {
     const { error } = await db.from("scene_catalog").upsert(rows.slice(i, i + CHUNK), { onConflict: "id" });
     if (error) throw new Error(`Upsert error (rows ${i}–${i + CHUNK}): ${error.message}`);
   }
-  const ids = rows.map((r) => r.id);
-  const { error: delErr } = await db
-    .from("scene_catalog")
-    .delete()
-    .not("id", "in", `(${ids.map((i) => `"${i}"`).join(",")})`);
+  // Name the stale rows instead of every row to keep: the full list of ids no
+  // longer fits in a request URL.
+  const { data: live, error: liveErr } = await db.from("scene_catalog").select("id");
+  if (liveErr) throw new Error(`Read error: ${liveErr.message}`);
+  const ids = new Set(rows.map((r) => r.id));
+  const stale = (live ?? []).map((r) => r.id as string).filter((id) => !ids.has(id));
+  if (stale.length === 0) return;
+  const { error: delErr } = await db.from("scene_catalog").delete().in("id", stale);
   if (delErr) throw new Error(`Delete error: ${delErr.message}`);
+  console.log(`removed: ${stale.join(", ")}`);
 }
 
 async function main() {

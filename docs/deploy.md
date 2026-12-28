@@ -5,7 +5,7 @@ The site runs on the Azure VM `core-apps` (resource group `doppler-core`): `next
 ## When a deploy is needed
 
 - Any code change.
-- **Not a topic publish.** Topic pages read the database on every request, so `pnpm content:publish` shows on the live site at once (checked 2026-12-23, English and Hebrew). Dictionary and physicist pages are built ahead of time (`generateStaticParams`): publish first, then build and swap.
+- **Any published content.** Topic, dictionary and physicist pages are all built ahead of time (`generateStaticParams`; the live pages answer `x-nextjs-cache: HIT`, checked 2026-12-28). Publish first, then build and swap: until the swap the site keeps showing the old text, and a build fails if the database still holds a page that uses a figure the new code removed. The iOS app reads the database, so it shows new text at once.
 - Any change to a `NEXT_PUBLIC_*` value: those are read at build time.
 
 ## Steps
