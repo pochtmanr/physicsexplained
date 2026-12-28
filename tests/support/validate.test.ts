@@ -109,4 +109,14 @@ describe("formatTicketNumber", () => {
     expect(formatTicketNumber("7")).toBe("PX-000007");
     expect(formatTicketNumber(1234567)).toBe("PX-1234567");
   });
+
+  it("keeps a page address only when it is an http(s) URL", () => {
+    const base = { category: "other", email: "ada@example.com", message: "Ten characters at least.", source: "web" };
+    for (const page_url of ["javascript:alert(1)", "data:text/html,x", "not a url"]) {
+      const res = validateSupportRequest({ ...base, page_url }, null);
+      expect(res.ok && res.ticket.pageUrl).toBe(null);
+    }
+    const ok = validateSupportRequest({ ...base, page_url: "https://physics.it.com/he/support" }, null);
+    expect(ok.ok && ok.ticket.pageUrl).toBe("https://physics.it.com/he/support");
+  });
 });

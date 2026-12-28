@@ -46,6 +46,18 @@ function detail(value: unknown, max: number): string | null {
   return s ? s.slice(0, max) : null;
 }
 
+/** A page address: kept only when it is an http(s) URL, so no `javascript:` link is ever stored. */
+function pageAddress(value: unknown, max: number): string | null {
+  const s = detail(value, max);
+  if (!s) return null;
+  try {
+    const { protocol } = new URL(s);
+    return protocol === "https:" || protocol === "http:" ? s : null;
+  } catch {
+    return null;
+  }
+}
+
 /** True when the hidden `website` field was filled in, which only a bot does. */
 export function isHoneypotFilled(body: unknown): boolean {
   if (typeof body !== "object" || body === null) return false;
@@ -92,7 +104,7 @@ export function validateSupportRequest(body: unknown, accountEmail?: string | nu
       message,
       locale: locale && LOCALE_RE.test(locale) ? locale : null,
       source,
-      pageUrl: detail(b.page_url, 500),
+      pageUrl: pageAddress(b.page_url, 500),
       appVersion: detail(b.app_version, 80),
       osVersion: detail(b.os_version, 80),
       device: detail(b.device, 80),
