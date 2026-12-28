@@ -55,6 +55,25 @@
       "paid": "Optional paid plans for more Physics.Ask"
     }
   },
+  "editorial": {
+    "title": "How the blog is written",
+    "intro": "The blog reports physics news and explains the physics behind it. These are the rules each post follows.",
+    "readBlog": "Read the blog",
+    "items": {
+      "authors": {
+        "title": "A named author",
+        "body": "Every post names the person who wrote it and links to their page."
+      },
+      "sources": {
+        "title": "Sources you can open",
+        "body": "A news post links to the paper, the data or the announcement it reports, so you can check it yourself."
+      },
+      "corrections": {
+        "title": "Corrections in the open",
+        "body": "When we get something wrong we fix it and say what changed in a note on the post. Write to us if you spot an error."
+      }
+    }
+  },
   "contact": {
     "title": "Contact",
     "intro": "Spotted an error? Have a branch you'd like to see next? Want to collaborate? Drop us a line.",

@@ -137,6 +137,18 @@ function BlockNode({
       );
     }
 
+    case "quote":
+      return (
+        <figure className="my-8 border-s-2 border-[var(--color-cyan)] ps-5">
+          <blockquote className="text-lg italic leading-relaxed text-[var(--color-fg-0)]">
+            <p><ContentInline inlines={block.inlines} /></p>
+          </blockquote>
+          {block.cite ? (
+            <figcaption className="mt-2 text-sm text-[var(--color-fg-2)]">{block.cite}</figcaption>
+          ) : null}
+        </figure>
+      );
+
     case "table":
       // A rounded well that scrolls sideways when the table is wider than
       // the column.

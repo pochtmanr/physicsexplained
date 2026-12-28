@@ -16,6 +16,7 @@ A visual-first physics site, live at [physics.it.com](https://physics.it.com). E
 | Teaching exports | Handouts and presentation mode for teachers | `app/[locale]/teach/`, `handout/`, `present/` |
 | Accounts and billing | Google and Apple sign-in, free tier, one paid plan shown as Pro (plan id `starter`; the former `pro` id is kept for existing subscribers) (Revolut on the web, Apple through RevenueCat in the app) | `lib/billing/`, `app/api/billing/` |
 | AI connector (MCP) | Read-only tools for Claude, ChatGPT and other assistants: search and read pages, show and evaluate equations, constants, graphs, timelines, live figures | `app/api/mcp/`, `lib/mcp/`, `mcp-widgets/`, `docs/connector.md` |
+| Blog | Physics news and explainers at `/blog`, written in Business OS: posts, categories, tags, authors, RSS, news sitemap | `app/[locale]/blog/`, `lib/blog/`, `components/blog/`, `docs/blog.md` |
 | iOS app | Separate repository checked out at `ios/` and ignored here | `docs/ios/` |
 
 Languages: English and Hebrew (right-to-left). Hebrew covers part of the content; the rest falls back to English.
@@ -53,6 +54,7 @@ The site reads content from Supabase. To preview unpublished MDX without publish
 | `pnpm ask:sync-scenes` | Rebuild the scene catalog the tutor searches |
 | `pnpm ask:eval` | Run the tutor evaluation set |
 | `pnpm mcp:build-widgets` | Rebuild the connector's widget into `lib/mcp/widgets/generated.ts` (after any change in `mcp-widgets/`) |
+| `pnpm blog:draft <post.json>` | Send a post file to the blog as a draft (never publishes); see `docs/blog.md` |
 | `pnpm mcp:package-chatgpt` | Zip `integrations/chatgpt/` for the ChatGPT directory submission |
 | `pnpm seo:check`, `pnpm seo:codemod`, `pnpm seo:indexnow` | Title uniqueness check, metadata codemod, IndexNow ping |
 

@@ -64,6 +64,7 @@ export function buildLlmsTxt(): string {
     `- [Equations](${mdUrl("/equations")}): ${EQUATIONS.length} equations with their formulas in LaTeX; each page says what it solves, when to use it and the common mistakes`,
     `- [Physicists](${mdUrl("/physicists")}): ${PHYSICISTS.length} biographies with timelines and major works`,
     `- [Library](${SITE.buildUrl("/library")}): ${BOOKS.length} recommended physics books in three reading levels, each with a line on why to read it`,
+    `- [Blog](${mdUrl("/blog")}): physics news with the physics behind it, newest first; each post cites its sources and links to the articles it rests on. RSS at ${SITE.buildUrl("/blog/feed.xml")}`,
   );
 
   for (const b of branches) {
@@ -89,8 +90,8 @@ export function buildLlmsTxt(): string {
     "## About",
     "",
     `- [About ${SITE.name}](${SITE.buildUrl("/about")}): who makes the site and how to get in touch (${SITE.company.email})`,
-    `- [${SITE.company.name}](${SITE.company.url}/): the independent software studio that builds and operates ${SITE.name}`,
     `- [Support](${SITE.buildUrl("/support")}): answers about plans, payments, cancelling, accounts, the iOS app and Physics.Ask, and the form that reaches the team`,
+    `- [${SITE.company.name}](${SITE.company.url}/): the independent software studio that builds and operates ${SITE.name}`,
     `- [${SITE.iosApp.name} for iPhone and iPad](${SITE.buildUrl("/app")}): the free native app, what it holds and which devices it runs on`,
     `- [${SITE.iosApp.name} on the App Store](${SITE.iosApp.url}): the download page`,
     "",

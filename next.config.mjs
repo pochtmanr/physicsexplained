@@ -39,6 +39,9 @@ const nextConfig = {
   },
   async rewrites() {
     return [
+      // The blog's RSS feed, in English and in a translation.
+      { source: "/blog/feed.xml", destination: "/feeds/blog/en" },
+      { source: "/:locale([a-z]{2})/blog/feed.xml", destination: "/feeds/blog/:locale" },
       // Markdown mirrors for AI crawlers: /{page-path}.md → app/md/[...path].
       // Covers /{branch}/{topic}.md, /dictionary/{slug}.md, /physicists/{slug}.md.
       {

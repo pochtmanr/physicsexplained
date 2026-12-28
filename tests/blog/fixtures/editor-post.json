@@ -1,0 +1,239 @@
+{
+  "slug": "why-a-rocket-needs-nothing-to-push-against",
+  "title": "Why a rocket needs nothing to push against",
+  "seoTitle": "Why a Rocket Needs Nothing to Push Against",
+  "seoDescription": "A rocket works in empty space because it pushes on its own exhaust. Newton's third law explains it, with a live figure to try.",
+  "summary": "A rocket does not push on the air or the ground. It pushes on its own exhaust, and the exhaust pushes back.",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "inlines": [
+        "Every launch brings back an old question: what does a rocket push against once it has left the air behind? The answer is that it never needed the air. A rocket pushes on its own exhaust, and by ",
+        {
+          "kind": "term",
+          "slug": "newtons-third-law",
+          "text": "Newton's third law"
+        },
+        " the exhaust pushes back on the rocket with a force of the same size in the opposite direction."
+      ]
+    },
+    {
+      "type": "section",
+      "index": 1,
+      "title": "The mistake that made the front page",
+      "children": [
+        {
+          "type": "paragraph",
+          "inlines": [
+            "In 1920 a newspaper editorial said that ",
+            {
+              "kind": "physicist",
+              "slug": "robert-goddard",
+              "text": "Robert Goddard"
+            },
+            " did not understand the relation of action to reaction, because a rocket in a vacuum would have nothing to react against. The paper printed a correction in 1969, while a crew was on its way to the Moon. The mistake is a natural one. On the ground we move by pushing on things outside ourselves: a foot on the floor, a tyre on the road, a swimmer's hand on the water."
+          ]
+        },
+        {
+          "type": "quote",
+          "inlines": [
+            "Every vision is a joke until the first man accomplishes it."
+          ],
+          "cite": "Robert Goddard"
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            "A rocket carries the thing it pushes on. The engine throws gas backwards at several kilometres per second. To speed the gas up, the engine has to push on it, and the gas pushes on the engine just as hard. That second force is the thrust. Nothing outside the rocket is involved, which is why the same engine works better in a vacuum, where no air gets in the way of the exhaust."
+          ]
+        },
+        {
+          "type": "figure",
+          "caption": "Two bodies push on each other. The two forces are always equal in size and opposite in direction.",
+          "content": {
+            "kind": "simulation",
+            "component": "ActionReactionScene"
+          }
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "index": 2,
+      "title": "How much push",
+      "children": [
+        {
+          "type": "paragraph",
+          "inlines": [
+            "The size of the thrust depends on two things: how much gas leaves each second, and how fast it leaves. For exhaust that leaves at speed ",
+            {
+              "kind": "formula",
+              "tex": "v_e"
+            },
+            " the thrust is"
+          ]
+        },
+        {
+          "type": "equation",
+          "tex": "F = \\dot{m}\\, v_e"
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            "where ",
+            {
+              "kind": "formula",
+              "tex": "\\dot{m}"
+            },
+            " is the mass of gas thrown out per second. This is ",
+            {
+              "kind": "link",
+              "href": "/classical-mechanics/momentum-and-collisions",
+              "text": "conservation of momentum"
+            },
+            " written for a steady stream: the momentum the gas gains backwards each second is the momentum the rocket gains forwards."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "What that means for a real engine"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              "A faster exhaust gives more thrust from the same amount of propellant."
+            ],
+            [
+              "A heavier flow gives more thrust, and empties the tanks sooner."
+            ],
+            [
+              {
+                "kind": "strong",
+                "inlines": [
+                  "Neither"
+                ]
+              },
+              " depends on what is outside the rocket."
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "header": [
+            [
+              "Engine"
+            ],
+            [
+              "Exhaust speed"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Cold gas thruster"
+              ],
+              [
+                "about 0.7 km/s"
+              ]
+            ],
+            [
+              [
+                "Kerosene and oxygen"
+              ],
+              [
+                "about 3 km/s"
+              ]
+            ],
+            [
+              [
+                "Hydrogen and oxygen"
+              ],
+              [
+                "about 4.4 km/s"
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "intuition",
+          "children": [
+            {
+              "type": "paragraph",
+              "inlines": [
+                "Sit on an office chair and throw a heavy bag away from you. You roll backwards. You did not push on the air, you pushed on the bag. A rocket does this with gas, many times a second, ",
+                {
+                  "kind": "em",
+                  "inlines": [
+                    "and it never stops throwing"
+                  ]
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "figure",
+          "caption": "A rocket engine on a test stand.",
+          "content": {
+            "kind": "image",
+            "src": "blog/2026/12/engine-test.jpg",
+            "alt": "A rocket engine firing on a test stand, with a long bright exhaust plume",
+            "credit": "NASA",
+            "width": 1600,
+            "height": 900
+          }
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            "The same idea explains a jet of water from a hose, the kick of a rifle and a squid shooting backwards through the sea. In each case something is thrown one way, and the thrower goes the other. Use ",
+            {
+              "kind": "code",
+              "text": "F = ma"
+            },
+            " on the gas and on the rocket separately, and the two answers agree."
+          ]
+        }
+      ]
+    }
+  ],
+  "cover": {
+    "src": "blog/2026/12/launch.jpg",
+    "alt": "A rocket rising from its launch pad on a column of flame",
+    "credit": "NASA",
+    "width": 1600,
+    "height": 900
+  },
+  "category": "explained",
+  "branch": "classical-mechanics",
+  "tags": [
+    "rockets",
+    "newtons-laws"
+  ],
+  "sources": [
+    {
+      "title": "A Method of Reaching Extreme Altitudes",
+      "url": "https://www.biodiversitylibrary.org/item/60161",
+      "publisher": "Smithsonian Institution"
+    }
+  ],
+  "related": {
+    "topics": [
+      "classical-mechanics/newtons-three-laws"
+    ],
+    "terms": [
+      "momentum"
+    ],
+    "physicists": [
+      "isaac-newton"
+    ],
+    "playgrounds": []
+  },
+  "author": "roman-pochtman",
+  "correction": null
+}

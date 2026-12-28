@@ -9,6 +9,7 @@
     "lint": "next lint",
     "test": "vitest run",
     "test:watch": "vitest",
+    "blog:draft": "tsx --conditions=react-server scripts/blog/draft.ts",
     "content:publish": "tsx --conditions=react-server scripts/content/publish.ts",
     "content:publish-problems": "tsx --conditions=react-server scripts/content/publish-problems.ts",
     "content:publish-guides": "tsx --conditions=react-server scripts/content/publish-guides.ts",

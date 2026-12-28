@@ -112,6 +112,8 @@ function points(blocks: readonly Block[], opts: OutlineOptions): string[] {
         return [
           `- ${w.table}${block.header ? `: ${block.header.map((h) => inlinesToMarkdown(h, opts)).join(" | ")}` : ""} (${block.rows.length} ${w.rows})`,
         ];
+      case "quote":
+        return [`- "${inlinesToMarkdown(block.inlines, opts)}"${block.cite ? ` (${block.cite})` : ""}`];
       case "heading":
         return [`- ${block.text}`];
       case "section":

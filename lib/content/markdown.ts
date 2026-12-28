@@ -100,6 +100,10 @@ function blockToMarkdown(block: Block, opts: MarkdownOptions): string {
           return `${marker} ${inlinesToMarkdown(item, opts)}`;
         })
         .join("\n");
+    case "quote": {
+      const words = inlinesToMarkdown(block.inlines, opts);
+      return block.cite ? `> ${words}\n>\n> — ${block.cite}` : `> ${words}`;
+    }
     case "table": {
       const width = block.header?.length ?? block.rows[0]?.length ?? 0;
       const header = block.header

@@ -13,6 +13,7 @@ import { ContactForm } from "@/components/forms/contact-form";
 import { PageHero } from "@/components/layout/page-hero";
 import { SectionShell } from "@/components/sections/section-shell";
 import surface from "@/components/sections/surface.module.css";
+import { buttonVariants } from "@/components/ui/button";
 import {
   ArrowUpRight,
   Atom,
@@ -54,6 +55,8 @@ const PRINCIPLES: { key: string; icon: AppIcon; motif: string }[] = [
 ];
 
 const FACTS = ["free", "ads", "analytics", "paid"] as const;
+/** The blog's editorial rules, in the order shown. */
+const EDITORIAL = ["authors", "sources", "corrections"] as const;
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -180,6 +183,30 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </SectionShell>
 
       <SectionShell
+        id="editorial"
+        title={t("editorial.title")}
+        intro={t("editorial.intro")}
+        actions={
+          <Link href="/blog" className={buttonVariants({ variant: "ghost", size: "sm", className: "nav-link" })}>
+            {t("editorial.readBlog")}
+          </Link>
+        }
+      >
+        <ul className="grid gap-2 md:grid-cols-3 md:gap-3">
+          {EDITORIAL.map((key) => (
+            <li key={key} className={clsx(surface.card, "p-5 md:p-6")}>
+              <h3 className="text-lg leading-snug font-semibold text-[var(--color-fg-0)]">
+                {t(`editorial.items.${key}.title`)}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-fg-2)] md:text-[15px]">
+                {t(`editorial.items.${key}.body`)}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </SectionShell>
+
+      <SectionShell
         id="contact"
         title={t("contact.title")}
         layout="split-start"
@@ -193,6 +220,15 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 {SITE.company.email}
               </a>
               <p className="mt-2 text-xs text-[var(--color-fg-3)]">{t("contact.reply")}</p>
+              <p className="mt-2 text-xs text-[var(--color-fg-3)]">
+                {t.rich("contact.support", {
+                  link: (chunks) => (
+                    <Link href="/support" className="text-[var(--color-fg-1)] underline underline-offset-4 hover:text-[var(--color-cyan)]">
+                      {chunks}
+                    </Link>
+                  ),
+                })}
+              </p>
             </div>
             <div className={clsx(surface.card, "p-4")}>
               <div className={LABEL}>{t("contact.elsewhereLabel")}</div>
@@ -211,12 +247,3 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     </main>
   );
 }
-              <p className="mt-2 text-xs text-[var(--color-fg-3)]">
-                {t.rich("contact.support", {
-                  link: (chunks) => (
-                    <Link href="/support" className="text-[var(--color-fg-1)] underline underline-offset-4 hover:text-[var(--color-cyan)]">
-                      {chunks}
-                    </Link>
-                  ),
-                })}
-              </p>

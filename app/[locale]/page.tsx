@@ -9,6 +9,7 @@ import { DictionarySection } from "@/components/sections/dictionary-section";
 import { PhilosophySection } from "@/components/sections/philosophy-section";
 import { SupportSection } from "@/components/sections/support-section";
 import { PopularTopicsSection } from "@/components/sections/popular-topics-section";
+import { BlogSection } from "@/components/sections/blog-section";
 import { FaqSection } from "@/components/sections/faq-section";
 import { JsonLd } from "@/components/seo/jsonld";
 import {
@@ -60,6 +61,7 @@ export default async function HomePage({
       <BranchesSection />
       <PhysicsAskSection />
       <PopularTopicsSection />
+      <BlogSection />
       <PhysicistsSection />
       <DictionarySection />
       <PhilosophySection />

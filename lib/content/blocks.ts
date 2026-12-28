@@ -15,7 +15,7 @@ export type Inline =
   | { kind: "physicist"; slug: string; text?: string };
 
 export type FigureContent =
-  | { kind: "image"; src: string; alt: string }
+  | { kind: "image"; src: string; alt: string; credit?: string; width?: number; height?: number }
   | { kind: "simulation"; component: string; props?: Record<string, unknown> };
 
 export type Block =
@@ -26,10 +26,12 @@ export type Block =
   | { type: "figure"; caption?: string; content: FigureContent }
   | { type: "callout"; variant: CalloutVariant; children: Block[] }
   | { type: "list"; ordered: boolean; items: Inline[][] }
+  // Someone's words, set apart, with who said them. Used by blog posts.
+  | { type: "quote"; inlines: Inline[]; cite?: string }
   | { type: "table"; header?: Inline[][]; rows: Inline[][][] };
 
 const BLOCK_TYPES = new Set<Block["type"]>([
-  "section", "heading", "paragraph", "equation", "figure", "callout", "list", "table",
+  "section", "heading", "paragraph", "equation", "figure", "callout", "list", "quote", "table",
 ]);
 
 const INLINE_KINDS = new Set([

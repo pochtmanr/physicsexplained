@@ -48,7 +48,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: DISALLOWED_PATHS,
       },
     ],
-    sitemap: `${SITE.baseUrl}/sitemap.xml`,
+    sitemap: [`${SITE.baseUrl}/sitemap.xml`, `${SITE.baseUrl}/news-sitemap.xml`],
     host: SITE.baseUrl,
   };
 }

@@ -22,6 +22,7 @@ Next.js 15 App Router site (physics.it.com) with an iOS app in `ios/`. `README.m
 | UI strings | `messages/en/*.json`, `messages/he/*.json` | Translation rule below |
 | Search titles and descriptions | `lib/content/topic-seo/<branch>.ts` (every live topic needs an entry; a test checks), `lib/content/term-seo.ts`, patterns in `lib/seo/title.ts` | Limits in `lib/content/topic-seo/types.ts` |
 | The connector for Claude and ChatGPT (MCP) | `lib/mcp/`, `app/api/mcp/`, `mcp-widgets/` (run `pnpm mcp:build-widgets` after a widget change) | `docs/connector.md` |
+| The blog (pages, publish checks, the endpoint Business OS writes through) | `lib/blog/`, `app/[locale]/blog/`, `components/blog/`, `lib/business-os/blog/`, `app/api/business-os/blog/` | `docs/blog.md` |
 | The AI tutor | `lib/ask/`, `app/api/ask/` | `docs/architecture.md` |
 | Problems and Train | `lib/problems/`, `lib/train/`, `app/api/problems/` | `docs/architecture.md` |
 | Sign-in, sessions | `lib/auth/`, `lib/supabase-server.ts`, `middleware.ts`, `app/auth/callback/` | `docs/security.md` |

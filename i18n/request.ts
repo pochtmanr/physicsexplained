@@ -24,12 +24,14 @@ export default getRequestConfig(async ({ requestLocale }) => {
   const dashboard = (await import(`../messages/${locale}/dashboard.json`)).default;
   // Read on the server only (the Library page); not sent to the browser.
   const library = (await import(`../messages/${locale}/library.json`)).default;
+  // Read on the server only (the blog's pages); client parts get their words as props.
+  const blog = (await import(`../messages/${locale}/blog.json`)).default;
   // Read on the server only (the Support page); its form gets its words as props.
   const support = (await import(`../messages/${locale}/support.json`)).default;
 
   return {
     locale,
-    messages: { common, home, about, legal, app, play, scenes, dashboard, library, support },
+    messages: { common, home, about, legal, app, play, scenes, dashboard, library, blog, support },
   };
 });
 

@@ -5,6 +5,7 @@ import { clsx } from "clsx";
 import {
   ArrowRight,
   Gamepad2,
+  Newspaper,
   GitBranch,
   LogIn,
   Moon,
@@ -235,6 +236,7 @@ export function MobileSheet({ open, onClose, recent, next, account }: Props) {
             <div className={SECTION_LABEL}>{t("explore")}</div>
             {place("/branches", t("branches"), GitBranch)}
             {place("/play", t("play"), Gamepad2)}
+            {place("/blog", t("blog"), Newspaper)}
 
             <div className={SECTION_LABEL}>{t("knowledge")}</div>
             {KNOWLEDGE_LINKS.map(({ href, key, Icon }) => (

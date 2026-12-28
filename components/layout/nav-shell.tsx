@@ -7,6 +7,7 @@ import {
   ChevronDown,
   ChevronRight,
   Gamepad2,
+  Newspaper,
   GitBranch,
   Menu,
 } from "@/components/ui/icons";
@@ -274,7 +275,10 @@ export function NavShell() {
   const { account, recheck } = useNavSession();
 
   // Dictionary, physicists, library and train are in the Knowledge menu.
-  const sections = [{ href: "/play", label: t("play"), Icon: Gamepad2 }] as const;
+  const sections = [
+    { href: "/play", label: t("play"), Icon: Gamepad2 },
+    { href: "/blog", label: t("blog"), Icon: Newspaper },
+  ] as const;
 
   const isCurrent = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined;

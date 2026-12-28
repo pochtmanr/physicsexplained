@@ -54,8 +54,8 @@ describe("robots.txt", () => {
     expect(aiRule?.disallow).toEqual(EXPECTED_DISALLOWS);
   });
 
-  it("points at the sitemap and host on the canonical domain", () => {
-    expect(result.sitemap).toBe(`${SITE.baseUrl}/sitemap.xml`);
+  it("points at the sitemap, the news sitemap and the host on the canonical domain", () => {
+    expect(result.sitemap).toEqual([`${SITE.baseUrl}/sitemap.xml`, `${SITE.baseUrl}/news-sitemap.xml`]);
     expect(result.host).toBe(SITE.baseUrl);
   });
 });

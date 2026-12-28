@@ -10,6 +10,11 @@ import { PROBLEMS, problemPath } from "@/lib/content/problems";
 import { buildAlternates } from "@/lib/seo/alternates";
 import { termArticleLocales } from "@/lib/seo/term-locales";
 import { termArticleSlugs } from "@/lib/content/term-articles";
+import { getBlogIndex } from "@/lib/blog/queries";
+import { blogPath } from "@/lib/blog/paths";
+import { countBy } from "@/lib/blog/related";
+import { BLOG_AUTHORS } from "@/lib/blog/authors";
+import { BLOG_PAGE_SIZE, BLOG_TAG_INDEX_MIN } from "@/lib/blog/types";
 
 type ChangeFreq = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 
@@ -68,12 +73,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/app", "monthly", 0.7, locales],
     ["/teach", "monthly", 0.6, locales],
     ["/connect", "monthly", 0.6, locales],
+    ["/support", "monthly", 0.5, locales],
     ["/physicists", "monthly", 0.7, locales],
     ["/dictionary", "monthly", 0.7, locales],
     ["/branches", "monthly", 0.8, locales],
     ["/equations", "monthly", 0.7, EN_ONLY],
     ["/train", "monthly", 0.7, locales],
-    ["/support", "monthly", 0.5, locales],
     ["/library", "monthly", 0.6, locales],
     ["/play", "weekly", 0.8, locales],
     ...EQUATIONS.map((e): StaticPath => [
@@ -162,5 +167,52 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return entry(path, r.locale, realSet, r.updated_at ?? now, "monthly", priority);
   });
 
-  return [...staticPages, ...dynamicPages];
+  return [...staticPages, ...dynamicPages, ...(await blogPages(now))];
+}
+
+/**
+ * The blog: every post in each language it is published in, and the lists
+ * that hold at least one post. A list takes the date of its newest post.
+ */
+async function blogPages(now: string): Promise<MetadataRoute.Sitemap> {
+  const index = await getBlogIndex();
+  const english = index.filter((row) => row.locale === defaultLocale);
+  if (english.length === 0) return [];
+
+  const localesById = new Map<string, Set<string>>();
+  for (const row of index) {
+    if (!localesById.has(row.id)) localesById.set(row.id, new Set());
+    localesById.get(row.id)!.add(row.locale);
+  }
+  const posts = index.map((row) =>
+    entry(blogPath.post(row.slug), row.locale, localesById.get(row.id)!, row.updatedAt, "weekly", 0.7),
+  );
+
+  const newest = (rows: typeof english) =>
+    rows.reduce((latest, row) => (row.updatedAt > latest ? row.updatedAt : latest), rows[0]?.updatedAt ?? now);
+  const pages = Math.ceil(english.length / BLOG_PAGE_SIZE);
+  const lists: [string, string][] = [
+    [blogPath.page(1), newest(english)],
+    ...Array.from({ length: Math.max(0, pages - 1) }, (_, i): [string, string] => [blogPath.page(i + 2), newest(english)]),
+    ...countBy(index, "category").map(({ value }): [string, string] => [
+      blogPath.category(value),
+      newest(english.filter((row) => row.category === value)),
+    ]),
+    ...countBy(index, "branch")
+      .filter(({ value }) => BRANCHES.some((b) => b.slug === value && b.status === "live"))
+      .map(({ value }): [string, string] => [blogPath.branch(value), newest(english.filter((row) => row.branch === value))]),
+    // A tag's page is kept out of search until the tag has enough posts.
+    ...countBy(index, "tags")
+      .filter(({ count }) => count >= BLOG_TAG_INDEX_MIN)
+      .map(({ value }): [string, string] => [blogPath.tag(value), newest(english.filter((row) => row.tags.includes(value)))]),
+    ...countBy(index, "author")
+      .filter(({ value }) => BLOG_AUTHORS.some((a) => a.slug === value))
+      .map(({ value }): [string, string] => [blogPath.author(value), newest(english.filter((row) => row.author === value))]),
+  ];
+  return [
+    ...lists.flatMap(([path, lastModified]) =>
+      locales.map((l) => entry(path, l, locales, lastModified, "daily", path === blogPath.page(1) ? 0.8 : 0.5)),
+    ),
+    ...posts,
+  ];
 }

@@ -1,0 +1,94 @@
+{
+  "title": "Blog",
+  "metaTitle": "Physics News and the Physics Behind It",
+  "metaDescription": "Physics news with the physics behind it: new results explained with live figures, formulas and links to the full articles and the sources.",
+  "subtitle": "Physics news with the physics behind it. Each post explains a result with live figures and formulas, and links to the sources.",
+  "stats": "{count, plural, =0 {No posts yet} one {# post} other {# posts}}",
+  "empty": "The first posts are being written. Come back soon.",
+  "emptyList": "No posts here yet.",
+  "categoriesNav": "Blog categories",
+  "all": "All",
+  "lead": "Lead story",
+  "latest": "Latest",
+  "byBranch": "By branch",
+  "tags": "Tags",
+  "pageTitle": "Blog, page {page}",
+  "pageMetaDescription": "Page {page} of the Physics.explained blog: physics news explained with live figures, formulas and links to the sources.",
+  "feed": "RSS feed",
+  "feedTitle": "Physics.explained blog",
+  "backToBlog": "All posts",
+  "pagination": {
+    "nav": "Pages of the blog",
+    "previous": "Newer",
+    "next": "Older",
+    "page": "Page {page}",
+    "status": "Page {page} / {pages}"
+  },
+  "categories": {
+    "news": {
+      "label": "News",
+      "title": "Physics news",
+      "description": "New results in physics, each explained with the physics behind it, with live figures and links to the papers and institutions."
+    },
+    "explained": {
+      "label": "Explained",
+      "title": "Physics explained",
+      "description": "The physics behind things in the news and in everyday life, explained step by step with live figures and formulas you can check."
+    },
+    "history": {
+      "label": "History",
+      "title": "History of physics",
+      "description": "The people, experiments and arguments that made physics what it is today, with the original works and what each one changed."
+    },
+    "study": {
+      "label": "Study",
+      "title": "Studying physics",
+      "description": "How to learn physics: methods that work, exam preparation and clear ways through the topics students find hardest."
+    },
+    "updates": {
+      "label": "Updates",
+      "title": "Site updates",
+      "description": "What is new on Physics.explained: new branches and articles, new playgrounds and changes to the site and the app."
+    }
+  },
+  "branch": {
+    "title": "{branch}: blog posts",
+    "description": "Blog posts about {branch}: news and explanations with live figures, formulas and links to the full articles of the branch.",
+    "openBranch": "Open the {branch} branch"
+  },
+  "tag": {
+    "title": "Posts tagged {tag}",
+    "description": "Every post on the Physics.explained blog tagged {tag}, newest first."
+  },
+  "author": {
+    "title": "{name}: posts",
+    "description": "Posts by {name} on the Physics.explained blog.",
+    "eyebrow": "Author",
+    "profiles": "Profiles"
+  },
+  "card": {
+    "minutes": "{count} min read",
+    "english": "In English",
+    "pinned": "Lead story"
+  },
+  "previewNote": "Preview of a draft. Only people with this link can see it, and it stops working after 30 minutes.",
+  "post": {
+    "by": "By {name}",
+    "published": "Published {date}",
+    "updated": "Updated {date}",
+    "correction": "Correction",
+    "sources": "Sources",
+    "sourcesIntro": "The papers, data and announcements this post is based on.",
+    "related": "Read next",
+    "onTheSite": "On the site",
+    "aboutAuthor": "About the author",
+    "allBy": "All posts by {name}",
+    "inBranch": "More about {branch}",
+    "playground": "Playground",
+    "breadcrumbHome": "Home"
+  },
+  "markdown": {
+    "indexIntro": "Every post on the blog, newest first. Add .md to a post's address for its plain Markdown.",
+    "source": "Source"
+  }
+}

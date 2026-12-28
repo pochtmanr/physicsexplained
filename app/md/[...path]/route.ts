@@ -9,6 +9,7 @@ import {
 } from "@/lib/present/equation-markdown";
 import { hubMarkdown } from "@/lib/seo/hub-markdown";
 import { SITE } from "@/lib/seo/config";
+import { blogIndexMarkdown, blogPostMarkdown } from "@/lib/blog/markdown";
 
 export const revalidate = 86400;
 
@@ -21,6 +22,7 @@ export const revalidate = 86400;
 //   /md/equations            → the list of equations
 //   /md/dictionary           → the list of dictionary terms
 //   /md/physicists           → the list of physicists
+//   /md/blog, /md/blog/{slug} → the blog's list and one post (lib/blog/markdown.ts)
 //   /md/{branch}, /md/play, /md/play/{slug}, /md/connect
 //                            → list and guide pages (lib/seo/hub-markdown.ts)
 // A translation is at /md/{locale}/…, i.e. /{locale}/{page-path}.md. English
@@ -30,6 +32,17 @@ export async function GET(
   { params }: { params: Promise<{ path: string[] }> },
 ): Promise<Response> {
   const { path } = await params;
+
+  // The blog: its list, and a post in English or in a translation.
+  if (path.length === 1 && path[0] === "blog") return markdown(await blogIndexMarkdown(), "/blog");
+  if (path.length === 2 && path[0] === "blog") {
+    const body = await blogPostMarkdown(path[1], defaultLocale);
+    return body === null ? notFound() : markdown(body, `/blog/${path[1]}`);
+  }
+  if (path.length === 3 && path[1] === "blog" && isLocale(path[0]) && path[0] !== defaultLocale) {
+    const body = await blogPostMarkdown(path[2], path[0]);
+    return body === null ? notFound() : markdown(body, `/blog/${path[2]}`, path[0]);
+  }
 
   const hub = hubMarkdown(path);
   if (hub !== null) return markdown(hub, `/${path.join("/")}`);

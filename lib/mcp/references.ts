@@ -267,6 +267,8 @@ export function standaloneBlocks(blocks: readonly Block[], topic: string | null,
           return { ...block, tex: tagged(block.tex, idOf(block)), prose: block.prose ? text(block.prose) : block.prose };
         case "list":
           return { ...block, items: block.items.map((item) => inlines(item, context)) };
+        case "quote":
+          return { ...block, inlines: inlines(block.inlines, context) };
         case "table":
           return {
             ...block,

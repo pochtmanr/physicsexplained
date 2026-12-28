@@ -60,6 +60,7 @@ import { LockIcon as PLock } from "@phosphor-icons/react/dist/ssr/Lock";
 import { MagnifyingGlassIcon as PMagnifyingGlass } from "@phosphor-icons/react/dist/ssr/MagnifyingGlass";
 import { MoonIcon as PMoon } from "@phosphor-icons/react/dist/ssr/Moon";
 import { MountainsIcon as PMountains } from "@phosphor-icons/react/dist/ssr/Mountains";
+import { NewspaperIcon as PNewspaper } from "@phosphor-icons/react/dist/ssr/Newspaper";
 import { NotePencilIcon as PNotePencil } from "@phosphor-icons/react/dist/ssr/NotePencil";
 import { PaperPlaneRightIcon as PPaperPlaneRight } from "@phosphor-icons/react/dist/ssr/PaperPlaneRight";
 import { PaperclipIcon as PPaperclip } from "@phosphor-icons/react/dist/ssr/Paperclip";
@@ -196,6 +197,7 @@ export const MessageCircleQuestion = /*#__PURE__*/ make(PChatCircleDots, "Messag
 export const Moon = /*#__PURE__*/ make(PMoon, "Moon");
 export const MoreHorizontal = /*#__PURE__*/ make(PDotsThree, "MoreHorizontal");
 export const Mountain = /*#__PURE__*/ make(PMountains, "Mountain");
+export const Newspaper = /*#__PURE__*/ make(PNewspaper, "Newspaper");
 export const NotebookPen = /*#__PURE__*/ make(PNotePencil, "NotebookPen");
 export const PanelLeft = /*#__PURE__*/ make(PSidebar, "PanelLeft");
 export const PanelLeftClose = /*#__PURE__*/ make(PSidebarSimple, "PanelLeftClose");
