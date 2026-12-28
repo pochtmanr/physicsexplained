@@ -65,6 +65,7 @@ export function buildRssFeed(cards: readonly BlogCard[], locale: string, text: F
 /** Google News sitemap: every post published in the last 48 hours, in each language it has. */
 export function buildNewsSitemap(index: readonly BlogIndexRow[], now: number): string {
   const recent = index.filter((row) => {
+    if (row.category !== "news") return false;
     const age = now - new Date(row.publishedAt).getTime();
     return age >= 0 && age <= NEWS_WINDOW_MS;
   });

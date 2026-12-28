@@ -143,12 +143,13 @@ describe("feeds", () => {
     expect(xml).toContain(`href="${SITE.baseUrl}/he/blog/feed.xml"`);
   });
 
-  it("puts only the last 48 hours in the news sitemap", () => {
+  it("puts only news from the last 48 hours in the news sitemap", () => {
     const now = new Date("2026-12-02T10:00:00.000Z").getTime();
     const xml = buildNewsSitemap(
       [
         row({ slug: "fresh" }),
         row({ slug: "fresh", locale: "he" }),
+        row({ slug: "welcome", category: "updates" }),
         row({ slug: "old", publishedAt: "2026-11-20T10:00:00.000Z" }),
         row({ slug: "future", publishedAt: "2026-12-03T10:00:00.000Z" }),
       ],
@@ -160,5 +161,6 @@ describe("feeds", () => {
     expect(xml).toContain(`<news:name>${SITE.name}</news:name>`);
     expect(xml).not.toContain("/blog/old");
     expect(xml).not.toContain("/blog/future");
+    expect(xml).not.toContain("/blog/welcome");
   });
 });

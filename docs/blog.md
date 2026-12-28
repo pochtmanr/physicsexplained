@@ -2,7 +2,7 @@
 
 `/blog` is the site's news and explainer section: physics news with the physics behind it, written around the site's own figures, formulas, dictionary terms and physicists. Posts are written in Business OS and stored in this project's database. English comes first; a post has a Hebrew page only when Hebrew was written for it by hand.
 
-On 2026-12-28 we verified both tables from migration `0036_blog.sql`, connected the production editor with dedicated blog credentials and saved three unpublished English drafts. Their original editor files and illustrations are in [blog-launch](./blog-launch/). Edit the database copies in Business OS. Replaying a file with the same ID overwrites subsequent draft edits.
+On 2026-12-28 we verified both tables from migration `0036_blog.sql`, connected the production editor with dedicated blog credentials and published the three English launch articles. Their original editor files and illustrations are in [blog-launch](./blog-launch/). Edit the database copies in Business OS. Replaying a file with the same ID overwrites subsequent draft edits.
 
 ## Open the editor
 
