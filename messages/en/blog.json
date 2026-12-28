@@ -73,7 +73,6 @@
   },
   "previewNote": "Preview of a draft. Only people with this link can see it, and it stops working after 30 minutes.",
   "post": {
-    "by": "By {name}",
     "published": "Published {date}",
     "updated": "Updated {date}",
     "correction": "Correction",
@@ -81,8 +80,6 @@
     "sourcesIntro": "The papers, data and announcements this post is based on.",
     "related": "Read next",
     "onTheSite": "On the site",
-    "aboutAuthor": "About the author",
-    "allBy": "All posts by {name}",
     "inBranch": "More about {branch}",
     "playground": "Playground",
     "breadcrumbHome": "Home"

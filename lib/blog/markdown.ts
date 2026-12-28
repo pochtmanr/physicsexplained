@@ -3,8 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { defaultLocale } from "@/i18n/config";
 import { blocksToMarkdown } from "@/lib/content/markdown";
 import { SITE } from "@/lib/seo/config";
-import { getBlogAuthor } from "./authors";
-import { formatBlogDate } from "./format";
+import { readingMinutes } from "./text";
+import { formatBlogDate, wasUpdated } from "./format";
 import { blogPath } from "./paths";
 import { getBlogIndex, getPost } from "./queries";
 import { BLOG_SLUG } from "./types";
@@ -18,15 +18,15 @@ export async function blogPostMarkdown(slug: string, locale: string): Promise<st
   if (!page) return null;
   const { post } = page;
   const t = await getTranslations({ locale, namespace: "blog" });
-  const author = getBlogAuthor(post.author);
-  const byline = [
-    author ? t("post.by", { name: author.name }) : null,
+  const details = [
     t("post.published", { date: formatBlogDate(post.publishedAt, locale) }),
+    t("card.minutes", { count: readingMinutes(post.wordCount) }),
     t(`categories.${post.category}.label`),
-  ]
-    .filter(Boolean)
-    .join(" · ");
-  const parts = [`# ${post.title}`, byline];
+  ];
+  if (wasUpdated(post.publishedAt, post.updatedAt)) {
+    details.push(t("post.updated", { date: formatBlogDate(post.updatedAt, locale) }));
+  }
+  const parts = [`# ${post.title}`, details.join(" · ")];
   if (post.summary) parts.push(post.summary);
   if (post.correction) parts.push(`> **${t("post.correction")}:** ${post.correction}`);
   const body = blocksToMarkdown(post.blocks, { baseUrl: SITE.baseUrl });

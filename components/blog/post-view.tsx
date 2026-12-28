@@ -36,8 +36,8 @@ function absoluteImage(src: string): string {
 }
 
 /**
- * A post as a reader sees it: header with the cover, byline, the text, its
- * sources, the pages of the site it is about, its author and what to read
+ * A post as a reader sees it: header with the cover, the text, its
+ * sources, the pages of the site it is about and what to read
  * next. The post's page and the editor's preview of a draft both show this.
  */
 export async function PostView({
@@ -203,23 +203,11 @@ export async function PostView({
         }
       />
 
-      <p className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--color-fg-2)] md:mb-10">
-        {author ? (
-          <Link
-            href={blogPath.author(author.slug)}
-            rel="author"
-            className="nav-link font-medium text-[var(--color-fg-0)] underline decoration-[var(--color-fg-4)] underline-offset-[3px] hover:decoration-[var(--color-cyan)]"
-          >
-            {t("post.by", { name: author.name })}
-          </Link>
-        ) : null}
-        <span>{t("post.published", { date: published })}</span>
-        {updated ? (
-          <span>
-            <time dateTime={post.updatedAt}>{t("post.updated", { date: updated })}</time>
-          </span>
-        ) : null}
-      </p>
+      {updated ? (
+        <p className="mb-8 text-sm text-[var(--color-fg-1)] md:mb-10">
+          <time dateTime={post.updatedAt}>{t("post.updated", { date: updated })}</time>
+        </p>
+      ) : null}
 
       {post.correction ? (
         <Callout variant="note">
@@ -276,25 +264,6 @@ export async function PostView({
               </li>
             ))}
           </ul>
-        </section>
-      ) : null}
-
-      {author ? (
-        <section aria-labelledby="post-author" className={clsx(surface.card, "mb-14 p-5 md:mb-20 md:p-7")}>
-          <h2 id="post-author" className="ui-eyebrow text-xs text-[var(--color-fg-3)]">
-            {t("post.aboutAuthor")}
-          </h2>
-          <p className="mt-3 text-lg font-medium text-[var(--color-fg-0)]">{author.name}</p>
-          <p className="text-sm text-[var(--color-fg-2)]">{author.role[locale]}</p>
-          <p className="mt-3 max-w-[60ch] text-[var(--color-fg-1)]">{author.bio[locale]}</p>
-          <p className="mt-4">
-            <Link
-              href={blogPath.author(author.slug)}
-              className="nav-link text-sm font-medium text-[var(--color-cyan)] underline-offset-4 hover:underline"
-            >
-              {t("post.allBy", { name: author.name })}
-            </Link>
-          </p>
         </section>
       ) : null}
 

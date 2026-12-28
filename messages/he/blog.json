@@ -73,7 +73,6 @@
   },
   "previewNote": "תצוגה מקדימה של טיוטה. רק מי שקיבל את הקישור רואה אותה, והקישור מפסיק לפעול אחרי 30 דקות.",
   "post": {
-    "by": "מאת {name}",
     "published": "פורסם ב־{date}",
     "updated": "עודכן ב־{date}",
     "correction": "תיקון",
@@ -81,8 +80,6 @@
     "sourcesIntro": "המאמרים, הנתונים וההודעות שעליהם הפוסט מבוסס.",
     "related": "להמשך קריאה",
     "onTheSite": "באתר",
-    "aboutAuthor": "על הכותב",
-    "allBy": "כל הפוסטים מאת {name}",
     "inBranch": "עוד על {branch}",
     "playground": "מגרש משחקים",
     "breadcrumbHome": "דף הבית"
