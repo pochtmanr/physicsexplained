@@ -1,0 +1,14 @@
+{
+  "welcome-to-physics-explained": [
+    {"type":"paragraph","inlines":["Pull an empty swing back a little and let go. Two seconds later the seat comes back to your hand. You want time to count to four. A friend offers to double the length of the chains. Take the deal?"]},
+    {"type":"paragraph","inlines":["Before you decide, try a one-metre pendulum in the figure below. Give it a small swing. Now double the length and time one full round trip, from one peak to the next. If you’re still counting when the seat gets back, how much more chain should you ask for?"]}
+  ],
+  "webb-hebe-first-stars": [
+    {"type":"paragraph","inlines":["There’s a grey stripe at 5.06 micrometres on ",{"kind":"link","text":"Webb’s spectrum of Hebe","href":"https://science.nasa.gov/asset/webb/identifying-massive-pristine-stars-in-hebe-nirspec-ifu-spectrum/"},". You can work out where to put that stripe from the hydrogen peak alone. It marks where a particular oxygen line would fall if it were bright enough to see."]},
+    {"type":"paragraph","inlines":["Just to its left, hydrogen makes a peak. At the stripe, no oxygen peak rises clearly above the noise. Pair that limit with the strong helium signal on the other side of the graph and you have a clue to what lit this gas some 440 million years after the Big Bang. Could the stars have formed before earlier generations had scattered much oxygen here?"]}
+  ],
+  "alice-charm-quarks-elliptic-flow": [
+    {"type":"paragraph","inlines":["Draw two equal arrows pointing left and right on a sheet of paper. Their sum is zero. Redraw them pointing up and down. Still zero. How would you keep score if what mattered was whether the pair lay across the page or along it?"]},
+    {"type":"paragraph","inlines":["At CERN’s ALICE experiment, the collision itself supplies the reference direction. Picture two lead nuclei clipping each other, their overlap shaped like an upright almond when seen along the beam. Across many such collisions, particles tend to emerge along the almond’s short axis. Between 4 and 12 GeV/c of transverse momentum, that preference was stronger for charm baryons called ",{"kind":"formula","tex":"\\Lambda_c^+"}," than for neutral D mesons. Both carry a charm quark. What difference could its partners make?"]}
+  ]
+}

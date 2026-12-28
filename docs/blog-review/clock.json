@@ -1,0 +1,36 @@
+{
+  "slug": "one-clock-two-ticking-rates",
+  "title": "Inside a single atomic clock, the top ticked faster than the bottom",
+  "seoTitle": "How gravity changes the tick of a millimetre of atoms",
+  "seoDescription": "A single cloud of strontium atoms let physicists compare the rates of clocks at different heights inside a single millimetre.",
+  "summary": "A camera looking at a cloud of cold atoms gave physicists a way to ask a surprisingly practical question. Which part of a clock tells the time?",
+  "category": "explained",
+  "branch": "relativity",
+  "tags": ["atomic-clocks", "gravity", "redshift"],
+  "author": "roman-pochtman",
+  "cover": null,
+  "correction": null,
+  "related": {"topics":["relativity/gravitational-redshift","relativity/gps-as-relativity"],"physicists":[],"terms":[],"playgrounds":[]},
+  "sources": [
+    {"title":"Resolving the gravitational redshift across a millimetre-scale atomic sample","publisher":"Nature","url":"https://www.nature.com/articles/s41586-021-04349-7"},
+    {"title":"Frequency maps, Figure 3 and systematic shifts","publisher":"Tobias Bothwell and colleagues · arXiv","url":"https://arxiv.org/pdf/2109.12238"},
+    {"title":"JILA atomic clocks measure Einstein’s general relativity at millimeter scale","publisher":"NIST","url":"https://www.nist.gov/news-events/news/2022/02/jila-atomic-clocks-measure-einsteins-general-relativity-millimeter-scale"}
+  ],
+  "blocks": [
+    {"type":"paragraph","inlines":["Imagine filming a clock, then cropping the frames to see just the top half. Would you get a different answer for how fast it ticks?"]},
+    {"type":"paragraph","inlines":["Physicists at JILA in Boulder, Colorado, did something close to that. Their clock was a cloud of strontium atoms about a millimetre tall. They took a series of images and calculated a ticking rate for each strip of the cloud. The atoms at the top were running a little faster. Average the whole picture and the difference disappears into one perfectly respectable number."]},
+    {"type":"section","index":1,"title":"What a pixel can tell you","children":[
+      {"type":"paragraph","inlines":["In the experiment, published in 2022, light held about 100,000 cold atoms in thin layers. Another laser probed a transition between two energy levels of strontium. Tune the laser through a narrow range of frequencies and the fraction of atoms that change state rises and falls. The frequency at the centre of that response serves as the clock’s tick rate."]},
+      {"type":"paragraph","inlines":["One photo alone won’t give you that frequency. With a series of images, though, the team could follow the response at each position. Think of laying a ruler alongside the cloud and marking off the clock rate at every division. General relativity predicts a slight tilt to the resulting line. The higher atoms should run faster when compared with the lower ones."]},
+      {"type":"paragraph","inlines":["There’s a catch. Pack more atoms into one part of the cloud and their interactions can shift the frequency too. A magnetic field that varies with height can do the same. The team used the brightness recorded by the camera to estimate the local atom density and the splitting of atomic lines to track the field. They corrected the readings pixel by pixel."]},
+      {"type":"paragraph","inlines":["How big a difference should a millimetre make? Near Earth’s surface, double the height difference and you should double the fractional change in tick rate. For a millimetre the prediction is about one part in ten billion billion."]},
+      {"type":"equation","tex":"\\frac{\\Delta f}{f} \\approx \\frac{g\\,\\Delta h}{c^2} \\approx 1.09\\times10^{-19}"},
+      {"type":"paragraph","inlines":["Here f is the clock frequency, g is the acceleration of gravity and c is the speed of light. Put 0.001 metres in for the height difference. Across 14 runs in ten days the team found a fractional increase per millimetre of ",{"kind":"formula","tex":"(0.98\\pm0.23)\\times10^{-19}"},". That range includes the predicted value. It leaves some room on either side, too."]}
+    ]},
+    {"type":"section","index":2,"title":"How to move a line back into place","children":[
+      {"type":"paragraph","inlines":["There’s another way to spot such a tiny mismatch. In the older ",{"kind":"link","text":"Pound–Rebka experiment","href":"/relativity/gravitational-redshift"},", a gamma ray travelled between two heights in a tower. A small motion could offset the gravitational shift through the Doppler effect. Which way would you move the absorber to bring it back into tune with light falling towards it?"]},
+      {"type":"figure","content":{"kind":"simulation","component":"MossbauerResonanceScene"},"caption":"The red dip bottoms out at zero. Predict the sign of the blue dip’s offset, then slide the marker to its lowest point. About +0.75 micrometres per second on this scale compensates for a 22.5-metre drop. The drawing narrows the dips to make the separation visible."},
+      {"type":"paragraph","inlines":["The tower needed two floors. The strontium experiment needed different rows of pixels. That creates a small bookkeeping problem for anyone comparing clocks this precise. If one laboratory reports the height of its table and another reports the height of its atoms, they may already disagree about the time. Even within one cloud, the answer depends on which rows you count."]}
+    ]}
+  ]
+}
