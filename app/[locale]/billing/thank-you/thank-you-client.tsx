@@ -164,7 +164,13 @@ export function ThankYouClient({ orderId }: { orderId: string }) {
 
               {phase === "success" ? (
                 <p className="mt-4 text-sm text-[var(--color-fg-3)]">{t("receipt")}</p>
-              ) : null}
+              ) : (
+                <p className="mt-4">
+                  <Link href="/support?category=billing#contact" className="nav-link text-sm text-[var(--color-fg-2)] underline decoration-[color-mix(in_srgb,var(--color-fg-2)_40%,transparent)] underline-offset-4 transition-colors hover:text-[var(--color-cyan)]">
+                    {t("support")}
+                  </Link>
+                </p>
+              )}
             </div>
           )}
         </div>

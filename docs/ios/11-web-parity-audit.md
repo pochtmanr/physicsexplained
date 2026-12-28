@@ -287,6 +287,7 @@ the data exists only in the web repo. **Native** = pure app work.
 | Hebrew / RTL | Yes | English only | Content ready in `content_entries` per locale | L (app strings, RTL audit) |
 | Share / present / handout | Yes | No | Links to web pages are enough | S |
 | Highlights (five-colour marker, list across all articles) | No | **iOS only** (2026-12-20): topics, dictionary terms, physicists; side panel → Highlights, filter by colour | None: stored on the device (`highlights.json`); syncing would need a table + `/api/highlights` | — |
+| Support (FAQ and form, `/support`) | Yes | Form only (2026-12-28): Profile › Account › Contact support (`App/You/SupportView.swift`, `physicsexplained://profile/support`) sends to the website's `POST /api/support` with the app version, iOS version and device model. Signed out, a Profile row opens the website's page in the browser, because an anonymous message needs the captcha. No FAQ in the app | Ready (`/api/support`, `../support.md`) | Done |
 | Ask: one stream per user, charged interruptions | Yes | A second stream gets `429 RATE_LIMITED` (no `retry-after`), shown as the generic rate-limit wall | Ready; check the wording fits "an answer is already in progress" (e.g. a chat open on iPhone and iPad) | S |
 
 ---

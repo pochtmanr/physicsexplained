@@ -109,6 +109,11 @@ export function ProfileTab({ user, snapshot, survey, branches }: Props) {
           </SettingRow>
         </dl>
         <span role="status" className="sr-only">{copied ? t("copied") : ""}</span>
+        <p className="px-2 pt-3">
+          <Link href="/support?category=account#contact" className="nav-link text-sm text-[var(--color-fg-2)] underline decoration-[color-mix(in_srgb,var(--color-fg-2)_40%,transparent)] underline-offset-4 transition-colors hover:text-[var(--color-cyan)]">
+            {t("support")}
+          </Link>
+        </p>
       </DashSection>
 
       <AboutYou survey={survey} branches={branches} />

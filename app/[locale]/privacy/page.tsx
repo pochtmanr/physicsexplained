@@ -31,6 +31,7 @@ const DATA_ROWS = [
   "profile",
   "billing",
   "contact",
+  "support",
   "demand",
   "connector",
   "newsletter",

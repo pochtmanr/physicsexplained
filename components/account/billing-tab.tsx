@@ -2,6 +2,7 @@
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
 import { DashSection } from "@/components/dashboard/dash-page";
+import { Link } from "@/i18n/navigation";
 import type { BillingSnapshot } from "@/lib/billing/snapshot";
 import { Notice } from "./notice";
 import { OrderHistory } from "./order-history";
@@ -42,6 +43,11 @@ export function BillingTab({ snapshot, orders }: Props) {
           <p className="px-2 pt-3 pb-1 text-sm text-[var(--color-fg-3)]">{t("plansNote")}</p>
         </DashSection>
       )}
+      <p className="px-2 pt-4">
+        <Link href="/support?category=billing#contact" className="nav-link text-sm text-[var(--color-fg-2)] underline decoration-[color-mix(in_srgb,var(--color-fg-2)_40%,transparent)] underline-offset-4 transition-colors hover:text-[var(--color-cyan)]">
+          {t("support")}
+        </Link>
+      </p>
     </>
   );
 }

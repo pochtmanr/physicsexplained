@@ -206,7 +206,8 @@
       "data": "Your chats, saved items and training progress are deleted",
       "signIn": "Your sign-in to Physics.explained is removed"
     },
-    "plans": "Plans and payments"
+    "plans": "Plans and payments",
+    "support": "Need help with your account? Contact support"
   },
   "billing": {
     "subscription": "Subscription",
@@ -259,7 +260,8 @@
         "data": "Your chats, saved items and progress are kept"
       }
     },
-    "payments": "Payments"
+    "payments": "Payments",
+    "support": "A question about a payment? Contact support"
   },
   "signIn": {
     "heading": "Sign in to Physics.explained",
@@ -418,7 +420,8 @@
     "viewBilling": "View billing",
     "tryAgain": "Try again",
     "reload": "Reload",
-    "receipt": "Your receipt goes to your email. If it does not arrive, this payment is also listed on the billing page."
+    "receipt": "Your receipt goes to your email. If it does not arrive, this payment is also listed on the billing page.",
+    "support": "Something wrong with this payment? Contact support"
   },
   "survey": {
     "optional": "Every question is optional. You can change your answers any time on the Account page.",

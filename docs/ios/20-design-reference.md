@@ -258,7 +258,14 @@ The ad-hoc capsules (formula keys in
   chip, no email), then plain list rows Saved, Account and Plan (`PXPlanChip` `.small` as the value), About, Legal,
   then Sign out last (`SignOutSection`; its confirmation opens at the button).
 - **Account** (`AccountView.swift`): cards You, About you, Sign-in, Support, Delete account, Sign out. Each field is an
-  icon tile, label and value, with no line under them; User ID has a Copy button.
+  icon tile, label and value, with no line under them; User ID has a Copy button. Support starts with a "Contact support" row
+  (`SupportRow`: tile, title, one `cardLabel` line, chevron) that pushes the form.
+- **Contact support** (`App/You/SupportView.swift`, 2026-12-28): one sentence (`cardDetail`), then three fields under `groupTitle`
+  labels: the category as a menu in a card, the email and the message in the "Name" field's well; a `cardLabel` line naming the
+  technical details sent; Send `.glassProminent` in `accentFill` ("Try again" after a failure, the reason above it in red). Sent: one
+  card with a mint check tile, the request number and "Write another message" (bordered capsule). No new parts. Strings in English
+  and Hebrew in `PXModel/SupportStrings.swift`; the screen mirrors for Hebrew. Signed out there is no form: a plain Profile row opens
+  the website's page in the browser, as the Legal rows do.
 - **Edit profile** (`ProfileEditorSheet`): bar title, the live `ProfileCard` first, no picture header.
 - **Profile, continued.** Signed out: `ProfileSignedOutCard`, the default cover is the card, and one glass panel over it reads
   down the centre: the mark and "Physics.exp" on one line at one size (`figureTitle`), one sentence (`bodySmall`), the buttons, "Free, with 3 Ask

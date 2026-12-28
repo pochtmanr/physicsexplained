@@ -79,7 +79,8 @@
     "newsletterInvalid": "Please enter a valid email.",
     "newsletterRateLimited": "Too many attempts. Please try again later.",
     "newsletterError": "Something went wrong. Please try again.",
-    "connect": "Connect to Claude and ChatGPT"
+    "connect": "Connect to Claude and ChatGPT",
+    "support": "Support"
   },
   "cookieBanner": {
     "message": "This site uses localStorage for your theme preference. No tracking cookies.",
@@ -600,7 +601,8 @@
       },
       "support": {
         "title": "Help",
-        "p1": "If the tools do not appear, start a new chat after installing, or restart the app. To check, ask for the range of a projectile at 20 m/s and 45°: an answer from here says 40.79 m, uses g = 9.80665 m/s² and links to physics.it.com. If something still does not work, or an answer looks wrong, write to us and say what you asked."
+        "p1": "If the tools do not appear, start a new chat after installing, or restart the app. To check, ask for the range of a projectile at 20 m/s and 45°: an answer from here says 40.79 m, uses g = 9.80665 m/s² and links to physics.it.com. If something still does not work, or an answer looks wrong, write to us and say what you asked.",
+        "link": "Support page"
       },
       "basics": {
         "title": "New to connectors?",

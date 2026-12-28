@@ -368,7 +368,8 @@ copy — reviewers do cross-check all three. Expect roughly:
 ### 6.4 Version metadata
 
 - **Description**, **Keywords**, **Promotional text**, **What's New** (`1.0.0` → "Initial release").
-- **Support URL**: `https://physics.it.com/en/about` (has a `mailto:support@simnetiq.com`).
+- **Support URL**: `https://physics.it.com/en/support` (FAQ and the support form; `fastlane/metadata/*/support_url.txt`,
+  set 2026-12-28, live on the listing after the next `fastlane ios upload_metadata`). Until then the listing shows `/en/about`.
 - **Marketing URL**: `https://physics.it.com` (optional).
 - Include a plain sentence in the description that answers are AI-generated. The in-app
   disclosure is required by risk R15; saying it in the listing too costs nothing and

@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "title": "Support",
+    "description": "Help with Physics.explained: plans and payments, cancelling, your account, the iOS app and Physics.Ask. Read the common answers or write to us."
+  },
+  "breadcrumb": "Support",
+  "hero": {
+    "title": "Support",
+    "intro": "Answers to the questions we are asked most, and a form that reaches a person. We reply by email, usually within a few working days.",
+    "toForm": "Write to us"
+  },
+  "faq": {
+    "title": "Common questions",
+    "intro": "If your question is not here, use the form below.",
+    "items": {
+      "plans": {
+        "q": "What is free, and what does Pro add?",
+        "a": "Every article, simulation, playground and dictionary entry is free to read, and needs no account. Physics.Ask, the AI tutor, needs an account and includes 3 free questions a month. Pro is a monthly subscription that gives you a monthly allowance for Physics.Ask in place of the 3 questions. The price is shown before you pay."
+      },
+      "cancel": {
+        "q": "How do I cancel my subscription?",
+        "a": "If you subscribed on the website, open your space, go to Billing and choose Cancel subscription. You keep the plan until the end of the period you paid for and are not charged again. If you subscribed in the iOS app, Apple bills you: cancel on your iPhone or iPad in Settings, under your name, in Subscriptions."
+      },
+      "refunds": {
+        "q": "Can I get a refund?",
+        "a": "If you think you were charged in error, write to us with the form below and we will look into it. Plans bought in the iOS app are billed by Apple and follow Apple's terms, so a refund for one of them is requested from Apple. Nothing here affects your statutory rights."
+      },
+      "restore": {
+        "q": "I bought Pro in the iOS app, but the app does not show it. What do I do?",
+        "a": "Open Profile, then Plan, and tap Restore purchases. Just after a purchase the App Store may not have confirmed it yet; Pro turns on by itself once it does."
+      },
+      "charged": {
+        "q": "I paid, but I am still on the free plan.",
+        "a": "After a payment on the website the plan starts by itself once the payment processor confirms it, and the payment is listed on the Billing page of your space. For a purchase in the iOS app, use Restore purchases on the Plan screen. If the plan still does not show, write to us with the form below and give the email address of your account and the date of the payment."
+      },
+      "signIn": {
+        "q": "I cannot sign in.",
+        "a": "The website signs you in with Google or Apple; the iOS app also offers sign-in by email. Use the same method you used when you created the account. If sign-in still does not complete, write to us and give the email address of the account."
+      },
+      "deleteAccount": {
+        "q": "How do I delete my account?",
+        "a": "Open your space, go to Account and choose Delete account. This cancels a subscription bought on the website and erases your profile, chats, practice progress, saved items and playground ratings straight away. Sales records are kept as long as tax law requires. A subscription bought through Apple is not cancelled this way: cancel it in your Apple account settings."
+      },
+      "askLimits": {
+        "q": "How many questions can I ask Physics.Ask?",
+        "a": "On the free plan, 3 questions a month. On Pro there is a monthly allowance instead of a number of questions: longer and harder answers use more of it than short ones. It starts again at each renewal, and the Billing page shows how much you have used and the date."
+      },
+      "contentError": {
+        "q": "I found a mistake in an article or a figure. How do I report it?",
+        "a": "Please tell us with the form below: choose \"A mistake in an article or figure\", give the address of the page and say what is wrong. We check every report."
+      },
+      "requestTopic": {
+        "q": "Can I ask for a topic that is not written yet?",
+        "a": "Yes. A topic that is planned but not yet written has a \"Request this topic\" button, and so does the page you see when an address is not found. We write the most requested topics first. You can leave an email to be told when the topic is out; it is optional."
+      },
+      "languages": {
+        "q": "Which languages is the site in?",
+        "a": "English and Hebrew. Articles and dictionary entries are written in both, and a page that is not translated yet is shown in English. The equation reference and the practice problems are in English. The iOS app is in English."
+      },
+      "connector": {
+        "q": "How do I use Physics.explained in Claude or ChatGPT?",
+        "a": "Add the connector to your assistant: its address is https://physics.it.com/api/mcp, and it is free, read-only and needs no sign-in. The page \"Connect to Claude and ChatGPT\" has the steps for each. If the tools do not appear, start a new chat after adding it, or restart the app."
+      }
+    }
+  },
+  "contact": {
+    "title": "Write to us",
+    "intro": "Say what happened and where. A person reads every message and answers by email.",
+    "replyLabel": "How we answer",
+    "reply": "By email, to the address you give here. We usually reply within a few working days.",
+    "privacyLabel": "What we keep",
+    "privacy": "Your message, your email address and the technical details the form sends. The Privacy Policy says how they are used and for how long.",
+    "privacyLink": "Privacy Policy"
+  },
+  "form": {
+    "category": "What is it about?",
+    "categories": {
+      "billing": "Plans, payments and refunds",
+      "account": "My account or signing in",
+      "app_problem": "A problem with the site or the app",
+      "content_error": "A mistake in an article or figure",
+      "ask_tutor": "Physics.Ask, the AI tutor",
+      "other": "Something else"
+    },
+    "email": "Email",
+    "emailHint": "We answer to this address.",
+    "name": "Name (optional)",
+    "namePlaceholder": "Ada Lovelace",
+    "message": "Message",
+    "messagePlaceholder": "What happened, on which page or screen, and what you expected…",
+    "send": "Send message",
+    "sending": "Sending…",
+    "result": {
+      "sent": "Thank you, your message is with us. Your ticket number is {number}. We answer by email.",
+      "invalid": "Please check the email address, and write between 10 and 5,000 characters.",
+      "captcha": "We could not verify that you are a person. Please try again.",
+      "rateLimited": "Too many messages from your network. Try again later.",
+      "error": "The message was not sent. Please try again."
+    }
+  }
+}

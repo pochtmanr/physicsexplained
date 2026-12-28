@@ -211,3 +211,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     </main>
   );
 }
+              <p className="mt-2 text-xs text-[var(--color-fg-3)]">
+                {t.rich("contact.support", {
+                  link: (chunks) => (
+                    <Link href="/support" className="text-[var(--color-fg-1)] underline underline-offset-4 hover:text-[var(--color-cyan)]">
+                      {chunks}
+                    </Link>
+                  ),
+                })}
+              </p>

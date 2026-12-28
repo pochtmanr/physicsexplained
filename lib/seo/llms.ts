@@ -90,6 +90,7 @@ export function buildLlmsTxt(): string {
     "",
     `- [About ${SITE.name}](${SITE.buildUrl("/about")}): who makes the site and how to get in touch (${SITE.company.email})`,
     `- [${SITE.company.name}](${SITE.company.url}/): the independent software studio that builds and operates ${SITE.name}`,
+    `- [Support](${SITE.buildUrl("/support")}): answers about plans, payments, cancelling, accounts, the iOS app and Physics.Ask, and the form that reaches the team`,
     `- [${SITE.iosApp.name} for iPhone and iPad](${SITE.buildUrl("/app")}): the free native app, what it holds and which devices it runs on`,
     `- [${SITE.iosApp.name} on the App Store](${SITE.iosApp.url}): the download page`,
     "",

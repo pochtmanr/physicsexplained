@@ -130,6 +130,11 @@ export async function Footer() {
           </div>
         </div>
 
+                <li>
+                  <Link href="/support" className={TEXT_LINK}>
+                    {t("support")}
+                  </Link>
+                </li>
         {/* Legal row, on the sunken outer card. */}
         <div className="flex flex-col gap-3 px-4 pt-3 pb-3 md:flex-row md:items-center md:justify-between md:gap-6 md:px-9 md:pt-4 md:pb-3 xl:px-13">
           <nav className="flex flex-wrap gap-x-5" aria-label={t("legalLabel")}>

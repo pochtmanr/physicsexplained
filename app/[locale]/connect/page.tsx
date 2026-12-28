@@ -638,10 +638,16 @@ export default async function ConnectPage({ params }: { params: Promise<{ locale
       <SectionShell id="help" title={t("support.title")}>
         <div className={clsx(CARD, "flex flex-col gap-4 md:flex-row md:items-center md:justify-between")}>
           <p className={clsx(CARD_TEXT, "max-w-[60ch]")}>{t("support.p1")}</p>
-          <a href={`mailto:${SITE.company.email}`} dir="ltr" className={clsx(buttonVariants({ variant: "secondary", size: "cta-row" }), "min-w-0 shrink-0")}>
-            <Mail aria-hidden="true" size={14} />
-            {SITE.company.email}
-          </a>
+          <div className="flex min-w-0 shrink-0 flex-col gap-2 sm:flex-row md:flex-col lg:flex-row">
+            <Link href="/support" className={clsx(buttonVariants({ variant: "primary", size: "cta-row" }), "nav-link min-w-0")}>
+              {t("support.link")}
+              <ArrowRight aria-hidden="true" size={14} className="rtl:-scale-x-100" />
+            </Link>
+            <a href={`mailto:${SITE.company.email}`} dir="ltr" className={clsx(buttonVariants({ variant: "secondary", size: "cta-row" }), "min-w-0")}>
+              <Mail aria-hidden="true" size={14} />
+              {SITE.company.email}
+            </a>
+          </div>
         </div>
       </SectionShell>
     </main>

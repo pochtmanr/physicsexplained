@@ -1,6 +1,6 @@
 {
   "tag": "Legal",
-  "lastUpdated": "Last updated 26 December 2026",
+  "lastUpdated": "Last updated 28 December 2026",
   "readingTime": "{minutes} min read",
   "onThisPage": "On this page",
   "atAGlance": "At a glance",
@@ -91,6 +91,12 @@
           "basis": "Legitimate interests",
           "kept": "As long as needed to handle your message, or until you ask us to delete it"
         },
+        "support": {
+          "what": "Support requests: your email address, your name if you give it, the subject you chose and your message; the page, or the app version, system version and device model, the request was sent from; your browser type; your account, if you are signed in; and a one-way hash of your IP address (never the address itself)",
+          "why": "To answer you and fix what went wrong. Requests are handled in our internal support tool, where an AI model (Anthropic) prepares a summary and a draft reply; a person reads every draft and decides what is sent",
+          "basis": "Legitimate interests",
+          "kept": "24 months, then deleted, or sooner if you ask us to delete it"
+        },
         "demand": {
           "what": "Missing pages and topic requests: the address of a page that was not found or was shown in English in place of a translation, its language, the previous page on this site and a one-way hash of your IP address (never the address itself). If you request a topic, also your email address, only if you choose to give it",
           "why": "To see which pages readers look for that are missing or not yet translated, decide what to write next and, if you left an email, tell you when the topic is out",
@@ -139,7 +145,7 @@
         "supabase": {
           "name": "Supabase",
           "role": "Database and sign-in (hosted in the EU)",
-          "data": "Account, profile answers, chats, progress, saved items, playground ratings, billing records, contact messages, missing-page records and topic requests"
+          "data": "Account, profile answers, chats, progress, saved items, playground ratings, billing records, contact messages, support requests, missing-page records and topic requests"
         },
         "azure": {
           "name": "Microsoft Azure",
@@ -148,8 +154,8 @@
         },
         "anthropic": {
           "name": "Anthropic",
-          "role": "AI model for Physics.Ask, step checking and reading problem photos",
-          "data": "The question, chat or photo being processed"
+          "role": "AI model for Physics.Ask, step checking, reading problem photos and drafting replies to support requests",
+          "data": "The question, chat, photo or support request being processed"
         },
         "openai": {
           "name": "OpenAI",
@@ -185,7 +191,7 @@
     },
     "retention": {
       "title": "Deleting your account",
-      "body": "You can delete your account at any time from your space (Account → Delete account). This cancels any web subscription and immediately erases your profile and profile answers, chats, practice progress, saved items and playground ratings. Two things are kept: sales records, which tax law requires us to keep, and for up to one month a one-way hash of your email with the number of free questions used that month, so deleting and re-creating an account does not reset the free allowance. A subscription bought through Apple must be cancelled in your Apple account settings."
+      "body": "You can delete your account at any time from your space (Account → Delete account). This cancels any web subscription and immediately erases your profile and profile answers, chats, practice progress, saved items and playground ratings. Two things are kept: sales records, which tax law requires us to keep, and for up to one month a one-way hash of your email with the number of free questions used that month, so deleting and re-creating an account does not reset the free allowance. Requests you sent to support are also kept, for the period given in the table above, unless you ask us to delete them. A subscription bought through Apple must be cancelled in your Apple account settings."
     },
     "rights": {
       "title": "Your rights",

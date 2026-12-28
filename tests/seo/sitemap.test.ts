@@ -107,6 +107,13 @@ describe("sitemap", () => {
     expect(urls).toContain("https://physics.it.com/he/app");
   });
 
+  it("lists the Support page in every locale", async () => {
+    rows.value = [];
+    const urls = (await sitemap()).map((e) => e.url);
+    expect(urls).toContain("https://physics.it.com/support");
+    expect(urls).toContain("https://physics.it.com/he/support");
+  });
+
   it("includes problem pages", async () => {
     rows.value = [];
     const urls = (await sitemap()).map((e) => e.url);

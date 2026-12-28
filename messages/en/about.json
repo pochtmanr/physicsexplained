@@ -61,6 +61,7 @@
     "directLabel": "Email",
     "elsewhereLabel": "Elsewhere",
     "x": "@simnetiq on X",
-    "reply": "We usually reply within a few working days."
+    "reply": "We usually reply within a few working days.",
+    "support": "For help with your account, a payment or the app, use the <link>Support page</link>."
   }
 }
