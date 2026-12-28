@@ -19,7 +19,7 @@ How requests are authenticated, who may reach what, and where secrets live. Find
 
 The iOS app signs in natively with its bundle id (`com.physicsexplained.app`). The website uses the redirect flow (`signInWithProvider("apple")` in `app/actions/auth.ts`), which needs two more things in Supabase → Authentication → Providers → Apple:
 
-- **Client IDs**: the Services ID next to the bundle id, comma-separated (`com.physicsexplained.web,com.physicsexplained.app`). Removing the bundle id breaks sign-in in the app.
+- **Client IDs**: the Services ID next to the bundle id, comma-separated (`com.physicsexplained.web,com.physicsexplained.app`). The Services ID must come first: Supabase uses the first entry for the website. Removing the bundle id breaks sign-in in the app.
 - **Secret Key**: a token signed with the Sign in with Apple key (`.p8`). Apple caps its life at six months; when it expires, Apple sign-in on the website stops (the app is not affected) until a new one is pasted.
 
 Make the token with `node scripts/apple-client-secret.mjs --team <Team ID> --key-id <Key ID> --services-id <Services ID> --p8 <path to AuthKey.p8>`. It prints the token and its expiry date. Keep the `.p8` outside the repository. In the Apple Developer account the Services ID lists `cpcgkkedcfbnlfpzutrc.supabase.co` as its domain and `https://cpcgkkedcfbnlfpzutrc.supabase.co/auth/v1/callback` as its return URL, and is grouped under the app's App ID, so a reader gets the same account in the app and on the website.

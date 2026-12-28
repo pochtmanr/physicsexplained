@@ -27,8 +27,8 @@ Next.js 15 App Router site (physics.it.com) with an iOS app in `ios/`. `README.m
 | Problems and Train | `lib/problems/`, `lib/train/`, `app/api/problems/` | `docs/architecture.md` |
 | Sign-in, sessions | `lib/auth/`, `lib/supabase-server.ts`, `middleware.ts`, `app/auth/callback/` | `docs/security.md` |
 | Billing, plans, quota | `lib/billing/`, `app/api/billing/`, `supabase/functions/billing-renew/` | `docs/security.md`, `docs/ios/10-revenuecat-setup.md` |
-| Database schema | `supabase/migrations/` (next number in sequence, never edit an applied file) | `docs/architecture.md` |
 | The support page, its form and the ticket endpoints | `app/[locale]/support/`, `components/support-desk/`, `lib/support/`, `app/api/support/`, `app/api/internal/business-os/support/` | `docs/support.md` |
+| Database schema | `supabase/migrations/` (next number in sequence, never edit an applied file) | `docs/architecture.md` |
 | The iOS app | `ios/` (own repository, own `AGENTS.md`) | `docs/ios/README.md` |
 | An iOS screen, tab, card or chip | `ios/App/`, `ios/PhysicsPackages/Sources/PXDesign/` | `docs/ios/20-design-reference.md`, then the Gallery (`physicsexplained://gallery/section/reference`) |
 

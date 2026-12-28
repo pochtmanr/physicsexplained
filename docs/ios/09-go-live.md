@@ -106,8 +106,8 @@ Supabase side declares it will accept identity tokens minted for that bundle ID.
 
 Because the app uses the **native** flow (`ASAuthorizationController` →
 `signInWithIdToken`), this is much less work than the web flow. You do **not** need a
-Services ID, a `.p8` key, a Key ID, or a client secret — those are only required if you
-later add Apple sign-in to the *website*.
+Services ID, a `.p8` key, a Key ID, or a client secret for the app. The *website* also offers
+Apple sign-in and does need them: see "Sign in with Apple on the web" in `docs/security.md`.
 
 ### 2.1 `[YOU]` — Register the App ID and enable the capability
 
@@ -128,15 +128,13 @@ later add Apple sign-in to the *website*.
 
 1. <https://supabase.com/dashboard/project/cpcgkkedcfbnlfpzutrc/auth/providers>
 2. Expand **Apple** → toggle **Enable Sign in with Apple**.
-3. **Client IDs**: enter `com.physicsexplained.app`.
+3. **Client IDs**: enter `com.physicsexplained.web,com.physicsexplained.app` (Services ID first, for
+   the website; the bundle ID is the one the app needs).
    This field is a comma-separated allow-list of audiences Supabase will accept in the `aud`
    claim of an Apple identity token. The bundle ID goes here. This is the field that makes
    native sign-in work — get it wrong and every attempt fails with an audience mismatch.
-4. **Secret Key (for OAuth)** / Services ID: leave blank. Only the web flow needs them.
-   If the dashboard refuses to save without them, that means it wants the OAuth flow
-   configured too — in that case either generate a Services ID + `.p8` key (Apple portal →
-   Identifiers → Services IDs, and Keys → new key with Sign in with Apple enabled), or
-   confirm you can save with Client IDs alone. Client IDs alone is sufficient for this app.
+4. **Secret Key (for OAuth)**: only the website uses it, and it expires every six months. How to
+   make it is in `docs/security.md`. Do not clear it when changing the app's settings.
 5. Save.
 
 ### 2.3 Verify
