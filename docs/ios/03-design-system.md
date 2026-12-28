@@ -52,7 +52,7 @@ The website's home page nests three surfaces. In the app they are, since 2026-12
 | `PXColors.surfaceBorder` | `--color-fg-4` at 70 % | | | the hairline round a surface |
 | `PXColors.accentSoft` / `accentSoftStrong` | `--color-accent-soft` / `-hover` | cyan 7 % / 14 % | | soft accent fills; the tinted button |
 
-Radii: `PXRadius.shell` 28, `tray` 20, `surfaceTile` 14 (`--radius-shell/tray/tile`). Sentence-case text styles for these surfaces: `groupTitle`, `cardTitle`, `cardDetail`, `cardLabel`. Branch icons: `PXBranchIcon`, transcribed from `components/ui/branch-icons.tsx`.
+Radii: `PXRadius.shell` 28, `tray` 20, `surfaceTile` 14 (`--radius-shell/tray/tile`). Sentence-case text styles for these surfaces: `groupTitle`, `cardTitle`, `cardDetail`, `cardLabel`. Branch icons: `PXBranchIcon` (outline, and `filled: true`), the same drawings as `components/ui/branch-icons.tsx`; change both together.
 
 ### 1.2 Swift API
 

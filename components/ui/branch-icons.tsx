@@ -1,7 +1,8 @@
 /**
  * One drawn icon per branch of physics. Same contract as the icons in
  * `./icons` (`size`, `className`, `filled`, `swap`), on a 24-unit grid with
- * round 1.5 strokes so they sit beside the Phosphor set.
+ * round 1.8 strokes. The iOS app draws the same six (`PXBranchIcon`); change
+ * both together.
  *
  * The filled form fills each icon's key shape (the bob, the charge, the cone…)
  * and keeps the rest as lines.
@@ -13,61 +14,76 @@ type Draw = (filled: boolean) => ReactNode;
 
 const fillIf = (filled: boolean) => (filled ? "currentColor" : "none");
 
-/** Classical mechanics: a pendulum mid-swing. */
+/** Classical mechanics: a pendulum mid-swing, with the arc it travels. */
 const pendulum: Draw = (f) => (
   <>
-    <path d="M6 3.5h12" />
-    <path d="M12 3.5l4 11" />
-    <circle cx="17" cy="17.3" r="3" fill={fillIf(f)} />
+    <path d="M3.9 3.35H17.1M10.5 3.35l5.05 10.37" />
+    <circle cx="17.15" cy="17" r="3.65" fill={fillIf(f)} />
+    <path d="M3.25 14.45a15.3 15.3 0 0 0 7.65 4.08" strokeWidth={1.6} />
   </>
 );
 
-/** Electromagnetism: a point charge and the circular field rings around it. */
+/** Electromagnetism: a positive charge between two arcs of its field. */
 const charge: Draw = (f) => (
   <>
-    <circle cx="12" cy="12" r="3.6" fill={fillIf(f)} fillOpacity={0.3} />
-    <path d="M12 10.4v3.2M10.4 12h3.2" />
-    <circle cx="12" cy="12" r="6.6" opacity="0.8" />
-    <circle cx="12" cy="12" r="9.6" opacity="0.45" />
+    <path d="M5.2 5.2a9.62 9.62 0 0 0 0 13.6M18.8 5.2a9.62 9.62 0 0 1 0 13.6" />
+    {f ? (
+      <path
+        d="M5.1 12a6.9 6.9 0 1 1 13.8 0a6.9 6.9 0 1 1-13.8 0ZM11.1 11.1V9.3a.9.9 0 0 1 1.8 0v1.8h1.8a.9.9 0 0 1 0 1.8h-1.8v1.8a.9.9 0 0 1-1.8 0v-1.8H9.3a.9.9 0 0 1 0-1.8Z"
+        fill="currentColor"
+        stroke="none"
+        fillRule="evenodd"
+      />
+    ) : (
+      <>
+        <circle cx="12" cy="12" r="5.95" />
+        <path d="M12 9.25v5.5M9.25 12h5.5" />
+      </>
+    )}
   </>
 );
 
 /** Relativity: a light cone, the past and future of an event in spacetime. */
 const lightCone: Draw = (f) => (
   <>
-    <ellipse cx="12" cy="5" rx="6" ry="2" fill={fillIf(f)} />
-    <ellipse cx="12" cy="19" rx="6" ry="2" opacity="0.6" />
-    <path d="M6 5l12 14M18 5L6 19" />
+    <path d="M5 5.2a7 2.45 0 1 0 14 0a7 2.45 0 1 0-14 0Z" />
+    <path d="M5.2 5.8l13.6 12.4M18.8 5.8 5.2 18.2" />
+    <path d="M5 18.8a7 2.45 0 1 0 14 0a7 2.45 0 1 0-14 0Z" fill={fillIf(f)} />
+    {f ? <path d="M5 5.2Q12 12 19 5.2L12 12ZM5 18.8H19L12 12Z" fill="currentColor" /> : null}
   </>
 );
 
-/** Thermodynamics: a thermometer with its scale. */
+const THERMOMETER_BODY = "M7.3 13.35V5.45a3.15 3.15 0 0 1 6.3 0v7.9a4.75 4.75 0 1 1-6.3 0Z";
+const THERMOMETER_COLUMN = "M9.6 15.4V8.6a.85.85 0 0 1 1.7 0v6.8a1.95 1.95 0 1 1-1.7 0Z";
+
+/** Thermodynamics: a thermometer with its scale. Filled, the column is cut out of a solid body. */
 const thermometer: Draw = (f) => (
   <>
-    <path d="M10 14.3V5a2 2 0 1 1 4 0v9.3a4 4 0 1 1-4 0Z" />
-    <circle cx="12" cy="17.5" r="1.7" fill="currentColor" stroke="none" />
-    <path d="M12 16V9" strokeWidth={f ? 2.4 : 1.5} />
-    <path d="M16.5 6H18M16.5 9H18M16.5 12H18" />
+    <path d={THERMOMETER_BODY} />
+    <path
+      d={f ? `${THERMOMETER_BODY}${THERMOMETER_COLUMN}` : THERMOMETER_COLUMN}
+      fill="currentColor"
+      stroke="none"
+      fillRule="evenodd"
+    />
+    <path d="M17 5.25h2.5M17 8.75h1.55M17 12.25h2.5" />
   </>
 );
 
 /** Quantum: a wave packet. */
 const wavePacket: Draw = (f) => (
   <path
-    d="M2.5 12H5c.8 0 1 1 1.6 1S7.6 9.4 8.3 9.4s1 6.6 1.8 6.6S11.2 5 12 5s1.1 11 1.9 11 1.1-6.6 1.8-6.6 1 3.6 1.7 3.6.8-1 1.6-1h2.5"
-    strokeWidth={f ? 2 : 1.5}
+    d="M2 12h1.15C4.8 12 4.8 8.6 6 8.6S7.5 18 9 18 10.45 4.8 12 4.8 13.5 18 15 18 16.8 8.6 18 8.6 19.2 12 20.85 12H22"
+    strokeWidth={f ? 2.65 : 1.9}
   />
 );
 
-/** Modern physics: a nucleus of four nucleons and an electron on its orbit. */
+/** Modern physics: a nucleus and an electron on its orbit. */
 const nucleus: Draw = (f) => (
   <>
-    <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-25 12 12)" opacity="0.6" />
-    <circle cx="10.1" cy="10.1" r="1.9" fill={fillIf(f)} />
-    <circle cx="13.9" cy="10.1" r="1.9" />
-    <circle cx="10.1" cy="13.9" r="1.9" />
-    <circle cx="13.9" cy="13.9" r="1.9" fill={fillIf(f)} />
-    <circle cx="21.06" cy="7.77" r="1.1" fill="currentColor" stroke="none" />
+    <ellipse cx="12" cy="12" rx="10.65" ry="6.3" transform="rotate(-35 12 12)" />
+    <circle cx="12" cy="12" r={f ? 3.05 : 2.55} fill={fillIf(f)} />
+    <circle cx="20.72" cy="5.89" r="2.2" fill="currentColor" stroke="none" />
   </>
 );
 
@@ -80,7 +96,7 @@ function make(draw: Draw, name: string): AppIcon {
       height={size}
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.5}
+      strokeWidth={1.8}
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
