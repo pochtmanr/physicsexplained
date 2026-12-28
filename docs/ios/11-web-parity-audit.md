@@ -186,6 +186,8 @@ Grouped by product area, newest work last within each group.
   city lights, true scale by default, one tabbed panel (`19-spacecraft-playground.md`).
 - **Black hole:** light traced through curved spacetime (`components/playgrounds/black-hole/`).
   *Ported* 2026-12-24 with a realistic gas look beside the web's dots (`22-black-hole-playground.md`).
+- **Wormhole:** a story in eight chapters, then free exploring in three views (`components/playgrounds/wormhole/`).
+  *Ported* 2026-12-28 as it is on the web, landscape only on phones (`23-wormhole-playground.md`).
 - Shareable state in the URL (`encode-state.ts`), share buttons, an AI starter
   prompt per playground.
 
@@ -270,6 +272,7 @@ the data exists only in the web repo. **Native** = pure app work.
 | Converted figures (kinematics, conservation, Coulomb, field) | Updated | Older ports or snapshots | Native re-ports; snapshots may be stale | L |
 | Orbital playground collision rules | New rules | Old rules | Native port + regenerate goldens | S |
 | Spacecraft globe playground | Yes | Ported (`feat/spacecraft-playground`), native upgrades (doc 19) | Native Metal + SwiftUI; real Earth and sky layers; no URL sharing or Ask link | L |
+| Wormhole playground | Yes | Ported (`PXScenes/Wormhole/`, `play/wormhole`) | Metal: the web's eye shader word for word, the funnel, and the same city from the same seeds; goldens from the TS. Phones must be held sideways. No URL sharing or Ask link (`23-wormhole-playground.md`) | L |
 | Black hole playground | Yes | Ported (`PXScenes/BlackHole/`, `play/black-hole`) | Metal: light traced once per view, gas and dot looks, HDR glow, MetalFX; maths in `PXMath/Relativity` with goldens from the TS. No URL sharing or Ask link (`22-black-hole-playground.md`) | L |
 | Quantum Light Lab playground | Yes | Ported (`PXScenes/Playground/QuantumLightLab/`, `play/quantum-light-lab`) | Black body, Photocell, Spectra on Canvas; NIST lines verbatim; maths from `PXMath/Quantum`. Laid out as a figure full view on the kit (tray of stage, numbers and controls cards; guide cards): one scroll on a phone, drawing beside a side column on a phone on its side, guide column on iPad. Presets, metals and lamps are menus. Read more opens the quantum topics. No URL sharing or Ask link | M |
 | Matter Wave Lab playground | Yes | Ported (`PXScenes/Playground/MatterWaveLab/`, `play/matter-wave-lab`) | Slits and foil; the web's seeds and maths, so hits land in the same places. Same layout as the Quantum Light Lab. No URL sharing. Card picture is a stand-in | M |
