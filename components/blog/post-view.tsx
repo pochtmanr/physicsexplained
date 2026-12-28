@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { defaultLocale, type Locale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
 import { branchName, postCardLabels } from "@/components/blog/labels";
+import { BlogDiscussion } from "@/components/blog/discussion";
 import { PostBody } from "@/components/blog/post-body";
 import { PostCard } from "@/components/blog/post-card";
 import { SourceLinks } from "@/components/content/source-links";
@@ -265,6 +266,10 @@ export async function PostView({
             ))}
           </ul>
         </section>
+      ) : null}
+
+      {!preview && process.env.BLOG_COMMENTS_ENABLED === "1" ? (
+        <BlogDiscussion key={`${post.id}-${locale}`} post={post.id} slug={post.slug} locale={locale} />
       ) : null}
 
       {related.length > 0 ? (

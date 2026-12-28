@@ -25,7 +25,7 @@ type Row = Record<string, unknown>;
 
 /** Just enough of the Supabase client for the blog route, kept in memory. */
 function fakeDb() {
-  const tables: Record<string, Row[]> = { blog_posts: [], blog_redirects: [] };
+  const tables: Record<string, Row[]> = { blog_posts: [], blog_redirects: [], blog_comments: [] };
   const uploads: { path: string; size: number; contentType: string }[] = [];
   const nonces = new Set<string>();
   const from = (table: string) => {
@@ -42,6 +42,7 @@ function fakeDb() {
     const q = {
       select: () => q,
       order: () => q,
+      lte: (k: string, v: string) => { tests.push((r) => String(r[k]) <= v); return q; },
       limit: (n: number) => { cap = n; return q; },
       eq: (k: string, v: unknown) => { tests.push((r) => r[k] === v); return q; },
       neq: (k: string, v: unknown) => { tests.push((r) => r[k] !== v); return q; },
@@ -344,5 +345,24 @@ describe("POST /api/business-os/blog: pictures and previews", () => {
     const res = await call({ op: "options" });
     expect(res.body.categories).toContain("news");
     expect((res.body.figures as unknown[]).length).toBeGreaterThan(100);
+  });
+});
+
+describe("signed moderation", () => {
+  it("keeps decisions behind the feature flag, signature and confirmation, with a single winner", async () => {
+    const { tables } = fakeDb();
+    tables.blog_comments.push({ id: ID, status: "pending", "blog_posts.status": "published", "blog_posts.published_at": NOW.toISOString() });
+    const action = { op: "moderateComment", id: ID, decision: "approved" };
+    vi.stubEnv("BLOG_MODERATION_ENABLED", "");
+    expect((await call({ op: "commentQueue" })).status).toBe(404);
+    vi.stubEnv("BLOG_MODERATION_ENABLED", "1");
+    expect((await POST(signed(action, "wrong"))).status).toBe(401);
+    expect((await call(action)).body.error).toBe("NEEDS_CONFIRM");
+    expect((await call({ op: "commentQueue" })).body.comments).toHaveLength(1);
+    expect((await call({ ...action, decision: "other", confirmed: true })).status).toBe(400);
+    expect((await call({ ...action, confirmed: true })).status).toBe(200);
+    expect((await call({ ...action, decision: "rejected", confirmed: true })).status).toBe(404);
+    expect(tables.blog_comments[0].status).toBe("approved");
+    expect((await call({ op: "commentQueue" })).body.comments).toEqual([]);
   });
 });

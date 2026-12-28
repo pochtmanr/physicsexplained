@@ -10,7 +10,9 @@ Sign in as an owner or admin and open [Business OS → Projects → Physics.expl
 
 If the card is missing, check the project, role and deployed version. Older builds hide it when credentials are missing. Set both `BLOG_PHYSICS_KEY_ID` and `BLOG_PHYSICS_SECRET` in Business OS and a matching active key in `BOS_BLOG_KEYS` in Physics, with project ID `physics` and environment matching `BOS_ENVIRONMENT`. Restart each affected service after a server configuration change. A successful signed `list` verifies the connection and database read. Applying the table migration alone does not connect the editor.
 
-Likes, views and sharing, the Trending and For you rows, comments and moderation, and the "In the news" links from topic pages are not built yet.
+Comments and the moderation queue are local and disabled pending review. See [the proposed migration and moderation workflow](blog-review/comments.md). Likes, views and sharing, the Trending and For you rows and the "In the news" links from topic pages are not built yet.
+
+For reporting, use [the project journalism skill](../.agents/skills/physics-journalism/SKILL.md) and [the editorial research and review drafts](blog-review/editorial.md).
 
 ## Where things are
 

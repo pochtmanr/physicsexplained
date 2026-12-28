@@ -84,6 +84,24 @@
     "playground": "Playground",
     "breadcrumbHome": "Home"
   },
+  "comments": {
+    "title": "Comments",
+    "empty": "Be the first to comment",
+    "signIn": "Sign in to comment",
+    "reader": "Reader",
+    "loading": "Loading comments…",
+    "failed": "Something went wrong. Please try again.",
+    "retry": "Try again",
+    "more": "Show older comments",
+    "pending": "Your comment is awaiting review.",
+    "label": "Your comment",
+    "hint": "Up to {limit} characters. We review comments before posting them under a reader alias. Leave out personal details.",
+    "posting": "Submitting…",
+    "post": "Post comment",
+    "duplicate": "You already submitted this comment.",
+    "limited": "You’ve reached the limit of five comments in ten minutes. Try again later.",
+    "invalid": "Check the length and remove any control characters."
+  },
   "markdown": {
     "indexIntro": "Every post on the blog, newest first. Add .md to a post's address for its plain Markdown.",
     "source": "Source"

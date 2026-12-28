@@ -120,6 +120,8 @@ export async function handleBlogRequest(request: Request, deps: BlogDeps): Promi
 
 const OPS: Readonly<Record<string, (args: Args, deps: BlogDeps) => Promise<Outcome>>> = {
   options: async () => ok(options()),
+  commentQueue,
+  moderateComment,
   list,
   get,
   save,
@@ -434,4 +436,27 @@ async function preview(args: Args, deps: BlogDeps): Promise<Outcome> {
   const query = previewQuery(args.id, args.locale, deps.now().getTime());
   if (!query) return fail(503, "UNCONFIGURED");
   return ok({ url: `${SITE.localizedUrl(`/blog/preview/${args.id}`, args.locale)}?${query}` });
+}
+
+/** Only reached through the signed editor. Never send account data to the queue. */
+async function commentQueue(_args: Args, deps: BlogDeps): Promise<Outcome> {
+  if (process.env.BLOG_MODERATION_ENABLED !== "1") return fail(404, "NOT_FOUND");
+  const { data, error } = await deps.db.from("blog_comments")
+    .select("id,locale,body,created_at,blog_posts!inner(title,status,published_at)")
+    .eq("status", "pending").eq("blog_posts.status", "published")
+    .lte("blog_posts.published_at", deps.now().toISOString())
+    .order("created_at").order("id").limit(50);
+  check(error);
+  return ok({ comments: data ?? [] });
+}
+
+async function moderateComment(args: Args, deps: BlogDeps): Promise<Outcome> {
+  if (process.env.BLOG_MODERATION_ENABLED !== "1") return fail(404, "NOT_FOUND");
+  if (args.confirmed !== true) return fail(409, "NEEDS_CONFIRM");
+  if (!isId(args.id) || (args.decision !== "approved" && args.decision !== "rejected")) return fail(400, "BAD_REQUEST");
+  const { data, error } = await deps.db.from("blog_comments")
+    .update({ status: args.decision, reviewed_at: deps.now().toISOString() })
+    .eq("id", args.id).eq("status", "pending").select("id").maybeSingle();
+  check(error);
+  return data ? ok() : fail(404, "NOT_FOUND");
 }
