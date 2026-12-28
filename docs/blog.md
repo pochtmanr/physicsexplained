@@ -52,7 +52,7 @@ The first publish sets `published_at` and it never changes. Later saves move `up
 | `options` | | Categories, authors, live branches, locales, the figure list, where pictures are served from |
 | `list` | | Every row, drafts included |
 | `get` | `id` | Every language of one post, each with its checklist |
-| `save` | `id`, `locale`, `post` | Stores one language as it is. The editor makes the id. `INVALID_POST` with the failing paths, `SLUG_TAKEN`, `ENGLISH_FIRST`, `CHECKS_FAILED` for a published post |
+| `save` | `id`, `locale`, `post` | Stores one language as it is. The editor makes the id. `INVALID_POST` with the failing paths, `SLUG_TAKEN`, `ENGLISH_FIRST`, `CHECKS_FAILED` for a published post. A save that reaches a published row needs `confirmed: true`, which Business OS sets only after its Telegram confirmation; otherwise `NEEDS_CONFIRM` |
 | `publish` | `id`, `locale` | `CHECKS_FAILED` with the failing ids, or publishes |
 | `unpublish` | `id`, `locale` | Back to a draft |
 | `pin` | `id`, `pinned` | One lead story at a time, published posts only |

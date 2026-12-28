@@ -106,7 +106,8 @@ async function call(body: Row) {
   const res = await POST(signed(body));
   return { status: res.status, body: (await res.json()) as Row };
 }
-const save = (post: Row = validPost(), id = ID, locale = "en") => call({ op: "save", id, locale, post });
+const save = (post: Row = validPost(), id = ID, locale = "en", confirmed = true) =>
+  call({ op: "save", id, locale, post, confirmed });
 
 beforeEach(() => {
   vi.useFakeTimers({ now: NOW, toFake: ["Date"] });
@@ -228,6 +229,22 @@ describe("POST /api/business-os/blog: publishing", () => {
     expect(res.body.failed).toEqual(["sources", "internalLinks", "words"]);
     expect(tables.blog_posts[0].status).toBe("draft");
     expect(revalidatePath).not.toHaveBeenCalled();
+  });
+
+  it("changes a published post only with a confirmed save", async () => {
+    const { tables } = fakeDb();
+    await save(validPost(), ID, "en", false);
+    await call({ op: "publish", id: ID, locale: "en" });
+    vi.mocked(revalidatePath).mockClear();
+    const res = await save(validPost({ title: "Changed without confirming" }), ID, "en", false);
+    expect(res.status).toBe(409);
+    expect(res.body.error).toBe("NEEDS_CONFIRM");
+    // A draft translation shares fields with the published English row, so it needs it too.
+    expect((await save(validPost({ slug: "moved" }), ID, "he", false)).body.error).toBe("NEEDS_CONFIRM");
+    expect(tables.blog_posts).toHaveLength(1);
+    expect(tables.blog_posts[0]).toMatchObject({ title: validPost().title, slug: "light-bends-twice" });
+    expect(revalidatePath).not.toHaveBeenCalled();
+    expect((await save(validPost({ title: "Changed and confirmed" }))).status).toBe(200);
   });
 
   it("does not let a published post be saved into a failing state", async () => {

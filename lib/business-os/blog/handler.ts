@@ -256,6 +256,11 @@ async function save(args: Args, deps: BlogDeps): Promise<Outcome> {
   check(takenError);
   if ((taken ?? []).length > 0) return fail(409, "SLUG_TAKEN");
 
+  // A save that reaches a published row changes the public site at once (the
+  // shared fields go to every language). Business OS sets `confirmed` only
+  // after its confirmed-browser check; a caller without it may edit drafts only.
+  if (rows.some((r) => r.status === "published") && args.confirmed !== true) return fail(409, "NEEDS_CONFIRM");
+
   const checks = runPublishChecks(post);
   if (own?.status === "published" && failures(checks).length > 0) {
     return fail(422, "CHECKS_FAILED", { failed: failures(checks) });
@@ -307,7 +312,10 @@ async function save(args: Args, deps: BlogDeps): Promise<Outcome> {
   }
 
   const after = await rowsOf(deps.db, id);
-  if (live) await changed(deps, post.slug, after);
+  if (live) {
+    console.log(`[bos/blog] live save of ${id} (${locale})`);
+    await changed(deps, post.slug, after);
+  }
   const saved = after.find((r) => r.locale === locale);
   return ok({ version: saved ? editorPost(saved) : null });
 }
