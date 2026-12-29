@@ -71,9 +71,11 @@
     "newsletterSubmitting": "...",
     "cookieSettings": "Cookie settings",
     "navLabel": "Footer navigation",
+    "information": "Information",
+    "tools": "Tools",
     "about": "About",
     "blog": "Blog",
-    "app": "App for iPhone and iPad",
+    "app": "iPhone and iPad app",
     "teach": "For teachers",
     "legalLabel": "Legal",
     "emailLabel": "Email address",
@@ -81,7 +83,7 @@
     "newsletterInvalid": "Please enter a valid email.",
     "newsletterRateLimited": "Too many attempts. Please try again later.",
     "newsletterError": "Something went wrong. Please try again.",
-    "connect": "Connect to Claude and ChatGPT",
+    "connect": "Claude and ChatGPT",
     "support": "Support"
   },
   "cookieBanner": {

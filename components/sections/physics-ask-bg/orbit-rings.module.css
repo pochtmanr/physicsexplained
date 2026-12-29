@@ -1,19 +1,27 @@
 .root {
+  container-type: inline-size;
+  display: grid;
+  place-content: center;
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
 }
 
-/* Top end of the card, above the copy. */
+/* Keep the paths and their moving dots in the same coordinate system. */
 .stage {
-  position: absolute;
-  top: 0.5rem;
-  inset-inline-end: 0.5rem;
+  position: relative;
   color: var(--color-cyan-dim);
 }
 
-/* The drawing is not mirrored in RTL: only its corner moves. */
+@container (width < 280px) {
+  .stage { transform: scale(0.78); }
+}
+
+@container (width < 220px) {
+  .stage { transform: scale(0.6); }
+}
+
 .svg {
   position: absolute;
   inset: 0;
