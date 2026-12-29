@@ -54,25 +54,6 @@ export async function Footer() {
     getTranslations("home.hero"),
   ]);
 
-  const groups = [
-    {
-      title: t("information"),
-      links: [
-        { href: "/about", label: t("about") },
-        { href: "/blog", label: t("blog") },
-        { href: "/support", label: t("support") },
-      ],
-    },
-    {
-      title: t("tools"),
-      links: [
-        { href: "/app", label: t("app") },
-        { href: "/connect", label: t("connect") },
-        { href: "/teach", label: t("teach") },
-      ],
-    },
-  ];
-
   const legal = [
     { href: "/privacy", label: t("privacyPolicy") },
     { href: "/terms", label: t("termsOfService") },
@@ -89,7 +70,7 @@ export async function Footer() {
           {/* Only the top of the mark shows; the card's edge crops the rest. */}
           <Logo className="pointer-events-none absolute end-[-3rem] bottom-[-9rem] -z-10 h-[18rem] w-auto opacity-[0.08] md:end-[-2rem] md:bottom-[-14rem] md:h-[28rem] lg:end-8 lg:bottom-[-17rem] lg:h-[34rem]" />
 
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
+          <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between md:gap-16">
             <div>
               <Link
                 href="/"
@@ -122,30 +103,41 @@ export async function Footer() {
               </div>
             </div>
 
-            <nav
-              aria-label={t("navLabel")}
-              className="grid grid-cols-[auto_1fr] gap-x-5 sm:gap-x-16 lg:shrink-0 xl:gap-x-24"
-            >
-              {groups.map(({ title, links }) => (
-                <div key={title}>
-                  <h2 className="mb-2 text-sm font-semibold text-[var(--color-fg-0)]">{title}</h2>
-                  <ul>
-                    {links.map(({ href, label }) => (
-                      <li key={href}>
-                        <Link
-                          href={href}
-                          className={clsx(
-                            "nav-link inline-flex min-h-11 items-center py-1 text-sm leading-snug text-[var(--color-fg-1)] transition-colors hover:text-[var(--color-cyan)]",
-                            FOCUS,
-                          )}
-                        >
-                          {label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+            <nav aria-label={t("navLabel")} className="grid grid-cols-[auto_1fr] gap-x-5 sm:gap-x-10 lg:gap-x-16">
+              <ul>
+                <li>
+                  <Link href="/about" className={TEXT_LINK}>
+                    {t("about")}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog" className={TEXT_LINK}>
+                    {t("blog")}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/support" className={TEXT_LINK}>
+                    {t("support")}
+                  </Link>
+                </li>
+              </ul>
+              <ul>
+                <li>
+                  <Link href="/app" className={TEXT_LINK}>
+                    {t("app")}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/teach" className={TEXT_LINK}>
+                    {t("teach")}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/connect" className={TEXT_LINK}>
+                    {t("connect")}
+                  </Link>
+                </li>
+              </ul>
             </nav>
           </div>
         </div>

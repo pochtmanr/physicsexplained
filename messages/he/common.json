@@ -71,8 +71,6 @@
     "newsletterSubmitting": "...",
     "cookieSettings": "הגדרות עוגיות",
     "navLabel": "ניווט תחתון",
-    "information": "מידע",
-    "tools": "כלים",
     "about": "אודות",
     "blog": "בלוג",
     "app": "אפליקציה ל-iPhone ול-iPad",
@@ -83,7 +81,7 @@
     "newsletterInvalid": "נא להזין כתובת אימייל תקינה.",
     "newsletterRateLimited": "יותר מדי ניסיונות. נסו שוב מאוחר יותר.",
     "newsletterError": "משהו השתבש. נסו שוב.",
-    "connect": "Claude ו־ChatGPT",
+    "connect": "חיבור ל‑Claude ול‑ChatGPT",
     "support": "תמיכה"
   },
   "cookieBanner": {

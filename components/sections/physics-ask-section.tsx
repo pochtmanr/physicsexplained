@@ -1,13 +1,25 @@
-import Image from "next/image";
+import { Sparkles, Gamepad2, ListChecks, Plugs, Target } from "@/components/ui/icons";
 import { getTranslations } from "next-intl/server";
-import { Target } from "@/components/ui/icons";
-import { ChatGptMark, ClaudeMark } from "@/components/ui/assistant-marks";
+import { buttonVariants } from "@/components/ui/button";
 import { getTrainGroups } from "@/lib/train/catalogue";
 import { PhysicsAskCard } from "./physics-ask-card";
+import { EquationDrift } from "./physics-ask-bg/equation-drift";
 import { NodeGraph } from "./physics-ask-bg/node-graph";
+import { AsciiArtBg } from "./physics-ask-bg/ascii-art-bg";
 import { OrbitRings } from "./physics-ask-bg/orbit-rings";
-import { IconTitle, SectionShell } from "./section-shell";
+import { SectionShell } from "./section-shell";
 
+/** A button's look on a span: the card around it is the link. */
+function CardCta({ icon, label, primary }: { icon: React.ReactNode; label: string; primary?: boolean }) {
+  return (
+    <span className={buttonVariants({ variant: primary ? "primary" : "ghost", size: "cta-row" })}>
+      {icon}
+      <span>{label}</span>
+    </span>
+  );
+}
+
+/** Ask, the connector, the spacecraft playground, and practice problems: the site's ways in. */
 export async function PhysicsAskSection() {
   const t = await getTranslations("home.physicsAsk");
   const problems = getTrainGroups().reduce((n, g) => n + g.problems.length, 0);
@@ -15,38 +27,60 @@ export async function PhysicsAskSection() {
   return (
     <SectionShell
       id="physics-ask"
-      title={<IconTitle icon={Target}>{t("title")}</IconTitle>}
+      layout="split-start"
+      titleBeside
+      title={t.rich("title", {
+        train: (chunks) => (
+          <span className="inline-flex items-center gap-[0.25em] rounded-full border border-[color-mix(in_srgb,var(--color-amber)_50%,transparent)] bg-[color-mix(in_srgb,var(--color-amber)_12%,transparent)] px-[0.4em] py-[0.05em] align-[0.04em] text-[var(--color-amber)]">
+            <Target aria-hidden="true" size="0.8em" className="shrink-0" />
+            {chunks}
+          </span>
+        ),
+      })}
+      intro={t("subtitle")}
     >
-      <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-3">
-        <PhysicsAskCard href="/ask" title={t("cards.ask.title")} body={t("cards.ask.body")}>
-          <Image
-            src="/images/play/spacecraft.avif"
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 20vw, (min-width: 768px) 45vw, 100vw"
-            className="object-cover"
-          />
-        </PhysicsAskCard>
-        <PhysicsAskCard href="/connect" title={t("cards.connect.title")} body={t("cards.connect.body")}>
-          <div className="flex h-full items-center justify-center gap-[10%] text-[var(--color-fg-0)]">
-            <ClaudeMark className="w-1/4 max-w-14" />
-            <ChatGptMark className="w-1/4 max-w-14" />
-          </div>
-        </PhysicsAskCard>
+      <div className="grid grid-cols-1 gap-2 md:grid-cols-6 md:gap-3">
+        <PhysicsAskCard
+          href="/ask"
+          title={t("cards.ask.title")}
+          body={t("cards.ask.body")}
+          cta={<CardCta primary icon={<Sparkles aria-hidden="true" size={14} />} label={t("cards.ask.cta")} />}
+          background={
+            <AsciiArtBg
+              src="/images/play/spacecraft.avif"
+              align="right"
+              sizes="(min-width: 1024px) 40vw, (min-width: 768px) 60vw, 100vw"
+            />
+          }
+          imageBleed
+          className="md:col-span-4"
+        />
+        <PhysicsAskCard
+          href="/connect"
+          title={t("cards.connect.title")}
+          body={t("cards.connect.body")}
+          cta={<CardCta icon={<Plugs aria-hidden="true" size={14} />} label={t("cards.connect.cta")} />}
+          background={<EquationDrift />}
+          className="md:col-span-2"
+        />
         <PhysicsAskCard
           href="/play/spacecraft"
           title={t("cards.spacecraft.title")}
           body={t("cards.spacecraft.body")}
-        >
-          <OrbitRings />
-        </PhysicsAskCard>
+          cta={<CardCta icon={<Gamepad2 aria-hidden="true" size={14} />} label={t("cards.spacecraft.cta")} />}
+          background={<OrbitRings />}
+          tone="play"
+          className="md:col-span-3"
+        />
         <PhysicsAskCard
           href="/train"
           title={t("cards.train.title")}
           body={t("cards.train.body", { count: problems })}
-        >
-          <NodeGraph />
-        </PhysicsAskCard>
+          cta={<CardCta icon={<ListChecks aria-hidden="true" size={14} />} label={t("cards.train.cta")} />}
+          background={<NodeGraph />}
+          tone="train"
+          className="md:col-span-3"
+        />
       </div>
     </SectionShell>
   );
