@@ -83,15 +83,16 @@ Wave briefs and prompts: `.claude/thermo/` (local, not in git).
 
 | FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 21 | the-partition-function | — | — | — | — | — | — | — | — | old version |
-| 22 | free-energies-and-maxwells-demon | — | — | — | — | — | — | — | — | old version |
-| 23 | fluctuations-and-dissipation | — | — | — | — | — | — | — | — | old version |
-| 24 | bose-and-fermi-statistics | — | — | — | — | — | — | — | — | no, unwritten |
+| 21 | the-partition-function | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | 2026-12-30 | yes, new version |
+| 22 | free-energies-and-maxwells-demon | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | 2026-12-30 | yes, new version |
+| 23 | fluctuations-and-dissipation | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | 2026-12-30 | yes, new version |
+| 24 | bose-and-fermi-statistics | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | 2026-12-30 | yes, new page |
 
 | Also in the wave | State |
 |---|---|
-| Dictionary: 15 full articles | — |
-| Scientists: Szilárd, Landauer, Bennett, Johnson, Nyquist, Kubo, Bose | — |
+| Dictionary: 15 full articles, 23 new figures | ✅ English and Hebrew, web and iOS; read by the lead, no review agent; published 2026-12-30 |
+| Scientists: Szilárd, Landauer, Bennett, Johnson, Nyquist, Kubo, Bose | ✅ English and Hebrew; published 2026-12-30; Johnson has no free portrait (initials); the Nyquist and Kubo portraits are the owner's files, rights not confirmed |
+| Left the pages | `FourFreeEnergiesScene`, `MaxwellsDemonScene`: removed on web and iOS |
 
 ## Wave 7 · Phase Transitions
 
