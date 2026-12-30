@@ -52,8 +52,13 @@ async function main() {
 
   if (!dryRun) {
     const db = getServiceClient();
-    const { error } = await db.from("term_articles").upsert(rows);
-    if (error) throw error;
+    // In parts: one statement with every article (about 9 MB) runs into the
+    // database's statement timeout.
+    const CHUNK = 40;
+    for (let i = 0; i < rows.length; i += CHUNK) {
+      const { error } = await db.from("term_articles").upsert(rows.slice(i, i + CHUNK));
+      if (error) throw error;
+    }
 
     // A full run also removes articles that left the registry.
     if (!only && !localeFilter) {
