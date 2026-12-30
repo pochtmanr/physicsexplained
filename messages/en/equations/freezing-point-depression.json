@@ -1,0 +1,15 @@
+{
+  "name": "Freezing-Point Depression",
+  "whatItSolves": "Tells how far a dissolved substance lowers the freezing point of a liquid. The drop depends on how many particles are dissolved, not on what they are.",
+  "whenToUse": "Salt on roads, antifreeze, the freezing of sea water, finding the molar mass of a dissolved substance. For water the factor is about 103 K, so one dissolved particle in a hundred lowers the freezing point by about 1 K.",
+  "whenNotTo": "For strong solutions, where the particles act on each other. When the solid that forms takes up the dissolved substance as well.",
+  "commonMistakes": "Forgetting that a salt splits: each unit of table salt gives two particles. Using the share by mass in place of the share by number. Using the latent heat per kilogram with the gas constant per mole.",
+  "validity": "An approximation for dilute, ideal solutions from which the pure solvent freezes. It comes from setting the chemical potentials of solid and solution equal.",
+  "symbols": {
+    "T_m": "Freezing point of the pure liquid.",
+    "T_f": "Freezing point of the solution.",
+    "R": "Gas constant.",
+    "L": "Latent heat of melting per mole of the pure substance.",
+    "x": "Dissolved particles as a share of all particles."
+  }
+}

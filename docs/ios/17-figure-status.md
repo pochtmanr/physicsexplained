@@ -441,7 +441,7 @@ FIG.14 in `branches.ts`, module `entropy-and-time`. Hebrew article: yes.
 
 ### thermodynamics/the-arrow-of-time
 
-FIG.15 in `branches.ts`, module `entropy-and-time`. Hebrew article: yes. `MaxwellsDemonScene` left this page 2026-12-27; its port and registration stay until wave 6.
+FIG.15 in `branches.ts`, module `entropy-and-time`. Hebrew article: yes. `MaxwellsDemonScene` left this page 2026-12-27; its port was removed 2026-12-30.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -489,30 +489,44 @@ FIG.20 in `branches.ts`, module `kinetic-theory`. Hebrew article: yes.
 
 ### thermodynamics/the-partition-function
 
-FIG.21 in `branches.ts`, module `statistical-mechanics`. Hebrew article: no.
+FIG.21 in `branches.ts`, module `statistical-mechanics`. Hebrew article: yes.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 21a | `TwoLevelSystemScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
-| 21b | `PartitionToThermoScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 21a | `SumOverStatesScene` | current | done | yes | static | yes | web | `ThermodynamicsM6PartAGoldenTests` (golden) | no | new port 2026-12-30 |
+| 21b | `TwoLevelSystemScene` | current | done | yes | static | yes | web | `ThermodynamicsM6PartAGoldenTests` (golden) | no | rewritten 2026-12-30; cold, peak and hot are a menu |
+| 21c | `PartitionToThermoScene` | current | done | yes | static | yes | web | `ThermodynamicsM6PartAGoldenTests` (golden) | no | rewritten 2026-12-30; system is a menu |
 
 ### thermodynamics/free-energies-and-maxwells-demon
 
-FIG.22 in `branches.ts`, module `statistical-mechanics`. Hebrew article: no.
+FIG.22 in `branches.ts`, module `statistical-mechanics`. Hebrew article: yes.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 22a | `FourFreeEnergiesScene` | outdated | todo | no | after web step | no | none | to check | no | group A; web lacks: cards, hover link, strings, guide |
-| 22b | `SzilardEngineScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 3 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 22a | `GibbsCrossingScene` | current | done | yes | static | yes | web | `ThermodynamicsM6PartAGoldenTests` (golden) | no | new port 2026-12-30 |
+| 22b | `DemonLedgerScene` | current | done | yes | duration 24 at 1.5, scrub | yes | web | `ThermodynamicsM6PartAGoldenTests` (golden) | no | new port 2026-12-30; run made off the main thread |
+| 22c | `SzilardEngineScene` | current | done | yes | duration 9.2 s, scrub | yes | web | `ThermodynamicsM6PartAGoldenTests` (golden) | no | rewritten 2026-12-30; half is a menu; "Net" changes sides while positive |
 
 ### thermodynamics/fluctuations-and-dissipation
 
-FIG.23 in `branches.ts`, module `statistical-mechanics`. Hebrew article: no.
+FIG.23 in `branches.ts`, module `statistical-mechanics`. Hebrew article: yes.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 23a | `FluctuationScalingScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 23b | `JohnsonNyquistScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 7 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 23a | `FluctuationScalingScene` | current | done | yes | duration 20 s, scrub | yes | web | `ThermodynamicsM6PartBGoldenTests` (golden) | no | rewritten 2026-12-30; scale is a menu; probe left out |
+| 23b | `JohnsonNyquistScene` | current | done | yes | duration 8 s, scrub, note | yes | web | `ThermodynamicsM6PartBGoldenTests` (golden) | no | rewritten 2026-12-30; probe left out |
+| 23c | `BrownianEnsembleScene` | current | done | yes | duration 120 s, rate 10, scrub, note | yes | web | `ThermodynamicsM5PartBGoldenTests` (golden) | no | also 20b and in `einstein-relation`; web unchanged since the port |
+
+### thermodynamics/bose-and-fermi-statistics
+
+FIG.24 in `branches.ts`, module `statistical-mechanics`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 24a | `BoseCountingScene` | current | done | yes | static | yes | web | `ThermodynamicsM6PartBGoldenTests` (golden) | no | new port 2026-12-30; props `particles`, `states`; case is a menu |
+| 24b | `QuantumDistributionsScene` | current | done | yes | static | yes | web | `ThermodynamicsM6PartBGoldenTests` (golden) | no | new port 2026-12-30; axis is a menu; probe left out |
+| 24c | `FermiSeaScene` | current | done | yes | static | yes | web | `ThermodynamicsM6PartBGoldenTests` (golden) | no | new port 2026-12-30; metal is a menu |
+| 24d | `DegeneracyMapScene` | current | done | yes | static | yes | web | `ThermodynamicsM6PartBGoldenTests` (golden) | no | new port 2026-12-30; gas is a menu |
 
 ### No topic page
 
@@ -1253,3 +1267,33 @@ Registered in `SceneRegistry+ThermodynamicsM5.swift` and `…M5PartB.swift`; Swi
 | phonon | `PhononChainScene` | current | done | yes | duration 12 s, scrub, note | yes | web | `ThermodynamicsM5Sets34GoldenTests` (golden) | no | new port 2026-12-27 |
 | debye-temperature | `DebyeFitScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets34GoldenTests` (golden) | no | new port 2026-12-27; go to, solid and view are menus; probe left out |
 | debye-temperature, phonon | `DebyeModesScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets34GoldenTests` (golden) | no | new port 2026-12-27; solid and view are menus; probe left out; a very small number of phonons is written with a power of ten |
+
+### dictionary, Thermodynamics module 6
+
+Registered in `SceneRegistry+ThermodynamicsM6.swift`; Swift files in `Scenes/dictionary/`, maths in `PXMath/Thermodynamics/`. The first column is the term.
+
+| Term | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| partition-function | `StateProductScene` | current | done | yes | static | yes | web | `ThermodynamicsM6Set1GoldenTests` (golden) | no | new port 2026-12-30; probe left out |
+| canonical-ensemble | `BathContactScene` | current | done | yes | duration 25 s, scrub | yes | web | `ThermodynamicsM6Set1GoldenTests` (golden) | no | new port 2026-12-30; bath is a menu; probe left out |
+| canonical-ensemble | `EnergyPeakScene` | current | done | yes | static | yes | web | `ThermodynamicsM6Set1GoldenTests` (golden) | no | new port 2026-12-30; probe left out |
+| grand-canonical-ensemble | `OpenWindowScene` | current | done | yes | duration 30 s, scrub | yes | web | `ThermodynamicsM6Set1GoldenTests` (golden) | no | new port 2026-12-30; run made off the main thread; probe left out |
+| grand-canonical-ensemble | `OxygenSiteScene` | current | done | yes | static | yes | web | `ThermodynamicsM6Set1GoldenTests` (golden) | no | new port 2026-12-30; probe left out |
+| thermal-de-broglie-wavelength | `WaveOverlapScene` | current | done | yes | static | yes | web | `ThermodynamicsM6Set1GoldenTests` (golden) | no | new port 2026-12-30; gas is a menu; probe left out |
+| thermal-de-broglie-wavelength | `WavelengthRangeScene` | current | done | yes | static | yes | web | `ThermodynamicsM6Set1GoldenTests` (golden) | no | new port 2026-12-30; particle is a menu; probe left out |
+| chemical-potential | `MatterFlowScene` | current | done | yes | duration 20 s, scrub | yes | web | `ThermodynamicsM6Set1GoldenTests` (golden) | no | new port 2026-12-30; run made off the main thread; probe left out |
+| chemical-potential | `GasPotentialScene` | current | done | yes | static | yes | web | `ThermodynamicsM6Set1GoldenTests` (golden) | no | new port 2026-12-30; gas is a menu; probe left out |
+| `helmholtz-free-energy` | `WorkFromBathScene` | current | done | yes | static | yes | web | `ThermodynamicsM6Sets23GoldenTests` (golden) | no | new port 2026-12-30; probe left out |
+| `helmholtz-free-energy` | `SlidingWallScene` | current | done | yes | static | yes | web | `ThermodynamicsM6Sets23GoldenTests` (golden) | no | new port 2026-12-30; probe left out |
+| `gibbs-free-energy` | `ReactionValleyScene` | current | done | yes | static | yes | web | `ThermodynamicsM6Sets23GoldenTests` (golden) | no | new port 2026-12-30; probe left out |
+| `legendre-transform` | `TangentFootScene` | current | done | yes | static | yes | web | `ThermodynamicsM6Sets23GoldenTests` (golden) | no | new port 2026-12-30; `show` is a menu |
+| `legendre-transform` | `RectangleSplitScene` | current | done | yes | static | yes | web | `ThermodynamicsM6Sets23GoldenTests` (golden) | no | new port 2026-12-30; law is a menu |
+| `landauer-principle` | `ResetOrFlipScene` | current | done | yes | duration 6.2 s, scrub | yes | web | `ThermodynamicsM6Sets23GoldenTests` (golden) | no | new port 2026-12-30; action is a menu |
+| `landauer-principle` | `ErasureHasteScene` | current | done | yes | static | yes | web | `ThermodynamicsM6Sets23GoldenTests` (golden) | no | new port 2026-12-30; probe left out |
+| `szilard-engine` | `WrongNoteScene` | current | done | yes | static | yes | web | `ThermodynamicsM6Sets23GoldenTests` (golden) | no | new port 2026-12-30; probe left out |
+| `fluctuation` | `WestgrenCountsScene` | current | done | yes | duration 12 s, scrub, note | yes | web | `ThermodynamicsM6Sets23GoldenTests` (golden) | no | new port 2026-12-30; probe left out |
+| `fluctuation-dissipation-theorem` | `KicksAndDragScene` | current | done | yes | duration 8 s, scrub | yes | web | `ThermodynamicsM6Sets23GoldenTests` (golden) | no | new port 2026-12-30; probe left out |
+| `fluctuation-dissipation-theorem` | `RestAndReleaseScene` | current | done | yes | static | yes | web | `ThermodynamicsM6Sets23GoldenTests` (golden) | no | new port 2026-12-30; both experiments run off the main thread, noise made once; probe left out |
+| `johnson-noise` | `JohnsonReadingsScene` | current | done | yes | static | yes | web | `ThermodynamicsM6Sets23GoldenTests` (golden) | no | new port 2026-12-30; graph is a menu; probe left out |
+| `bose-einstein-distribution` | `PhotonsInAWaveScene` | current | done | yes | static | yes | web | `ThermodynamicsM6Sets23GoldenTests` (golden) | no | new port 2026-12-30; example is a menu; tiny numbers read "≈ 0"; probe left out |
+| `fermi-dirac-distribution` | `FermiStepScene` | current | done | yes | static | yes | web | `ThermodynamicsM6Sets23GoldenTests` (golden) | no | new port 2026-12-30; probe left out |

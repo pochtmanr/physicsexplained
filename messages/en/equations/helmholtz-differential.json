@@ -1,0 +1,15 @@
+{
+  "name": "Differential of the Helmholtz Free Energy",
+  "whatItSolves": "Gives a small change in the Helmholtz free energy from small changes in temperature and volume. The entropy and the pressure are the slopes of F.",
+  "whenToUse": "Getting the entropy and the pressure of a system once F is known, for example from the partition function. Following how F changes when a system is slowly warmed or compressed.",
+  "whenNotTo": "When the number of particles changes, unless a term with the chemical potential is added. At fixed pressure, where the Gibbs free energy is the handier function.",
+  "commonMistakes": "Losing one of the two minus signs. Taking the slope against temperature at fixed pressure; it must be at fixed volume.",
+  "validity": "Holds between neighbouring equilibrium states of a closed system whose only work is expansion work.",
+  "symbols": {
+    "dF": "Small change in the Helmholtz free energy.",
+    "S": "Entropy.",
+    "dT": "Small change in temperature.",
+    "P": "Pressure.",
+    "dV": "Small change in volume."
+  }
+}

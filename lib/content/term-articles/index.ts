@@ -116,6 +116,11 @@ import { ensemble } from "./ensemble";
 import { extensiveQuantity } from "./extensive-quantity";
 import { intensiveQuantity } from "./intensive-quantity";
 import { microcanonicalEnsemble } from "./microcanonical-ensemble";
+import { partitionFunction } from "./partition-function";
+import { canonicalEnsemble } from "./canonical-ensemble";
+import { grandCanonicalEnsemble } from "./grand-canonical-ensemble";
+import { thermalDeBroglieWavelength } from "./thermal-de-broglie-wavelength";
+import { chemicalPotential } from "./chemical-potential";
 import { freeExpansion } from "./free-expansion";
 import { irreversibleProcess } from "./irreversible-process";
 import { epicycle } from "./epicycle";
@@ -258,6 +263,11 @@ import { thermalEquilibrium } from "./thermal-equilibrium";
 import { thermalExpansion } from "./thermal-expansion";
 import { zerothLawOfThermodynamics } from "./zeroth-law-of-thermodynamics";
 import { enthalpy } from "./enthalpy";
+import { gibbsFreeEnergy } from "./gibbs-free-energy";
+import { helmholtzFreeEnergy } from "./helmholtz-free-energy";
+import { landauerPrinciple } from "./landauer-principle";
+import { legendreTransform } from "./legendre-transform";
+import { szilardEngine } from "./szilard-engine";
 import { thermodynamicSystem } from "./thermodynamic-system";
 import { firstLawOfThermodynamics } from "./first-law-of-thermodynamics";
 import { stateFunction } from "./state-function";
@@ -271,6 +281,11 @@ import { brownianMotion } from "./brownian-motion";
 import { randomWalk } from "./random-walk";
 import { diffusion } from "./diffusion";
 import { einsteinRelation } from "./einstein-relation";
+import { fluctuation } from "./fluctuation";
+import { fluctuationDissipationTheorem } from "./fluctuation-dissipation-theorem";
+import { johnsonNoise } from "./johnson-noise";
+import { boseEinsteinDistribution } from "./bose-einstein-distribution";
+import { fermiDiracDistribution } from "./fermi-dirac-distribution";
 import { degreesOfFreedom } from "./degrees-of-freedom";
 import { equipartitionTheorem } from "./equipartition-theorem";
 import { phonon } from "./phonon";
@@ -415,6 +430,11 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "extensive-quantity": extensiveQuantity,
   "intensive-quantity": intensiveQuantity,
   "microcanonical-ensemble": microcanonicalEnsemble,
+  "partition-function": partitionFunction,
+  "canonical-ensemble": canonicalEnsemble,
+  "grand-canonical-ensemble": grandCanonicalEnsemble,
+  "thermal-de-broglie-wavelength": thermalDeBroglieWavelength,
+  "chemical-potential": chemicalPotential,
   "free-expansion": freeExpansion,
   "irreversible-process": irreversibleProcess,
   epicycle,
@@ -532,6 +552,11 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "thermal-expansion": thermalExpansion,
   "zeroth-law-of-thermodynamics": zerothLawOfThermodynamics,
   enthalpy,
+  "gibbs-free-energy": gibbsFreeEnergy,
+  "helmholtz-free-energy": helmholtzFreeEnergy,
+  "landauer-principle": landauerPrinciple,
+  "legendre-transform": legendreTransform,
+  "szilard-engine": szilardEngine,
   "thermodynamic-system": thermodynamicSystem,
   "first-law-of-thermodynamics": firstLawOfThermodynamics,
   "state-function": stateFunction,
@@ -549,6 +574,11 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "random-walk": randomWalk,
   diffusion,
   "einstein-relation": einsteinRelation,
+  "fluctuation": fluctuation,
+  "fluctuation-dissipation-theorem": fluctuationDissipationTheorem,
+  "johnson-noise": johnsonNoise,
+  "bose-einstein-distribution": boseEinsteinDistribution,
+  "fermi-dirac-distribution": fermiDiracDistribution,
   "degrees-of-freedom": degreesOfFreedom,
   "equipartition-theorem": equipartitionTheorem,
   phonon,

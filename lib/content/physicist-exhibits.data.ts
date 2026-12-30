@@ -10752,4 +10752,632 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
     ],
     terms: ["debye-temperature", "molar-heat-capacity", "dulong-petit-law", "phonon", "electric-dipole", "dielectric-constant", "adiabatic-demagnetisation", "compton-shift", "specific-heat-capacity"],
   },
+  "harry-nyquist": {
+    figures: [
+      figure("harry-nyquist/thermal-agitation-1928.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The first page of the noise paper", he: "העמוד הראשון של מאמר הרעש" },
+        caption: {
+          en: "Nyquist's paper in the Physical Review, July 1928. Fig. 1 is the whole experiment, done in the head: two equal resistors, I and II, joined by wires. If one of them sent the other more power than it got back, heat would flow between bodies of the same temperature, and the second law forbids that.",
+          he: "המאמר של נייקוויסט ב־Physical Review, יולי 1928. איור 1 הוא הניסוי כולו, שנעשה במחשבה: שני נגדים שווים, I ו־II, מחוברים בחוטים. אילו שלח אחד מהם לשני יותר הספק משהוא מקבל בחזרה, היה חום זורם בין גופים באותה טמפרטורה, והחוק השני אוסר על כך.",
+        },
+        alt: {
+          en: "A printed journal page headed Thermal Agitation of Electric Charge in Conductors, by H. Nyquist, with a small drawing of two zigzag resistors joined in a loop.",
+          he: "עמוד מודפס של כתב עת, שכותרתו Thermal Agitation of Electric Charge in Conductors מאת H. Nyquist, ובו ציור קטן של שני נגדים בזיגזג המחוברים בלולאה.",
+        },
+        term: "johnson-noise",
+      }),
+      figure("harry-nyquist/two-resistors-line.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "Two resistors and a telephone line", he: "שני נגדים וקו טלפון" },
+        caption: {
+          en: "Fig. 3 of the same paper. A long line of length l without losses joins the resistors. Short-circuit both ends, and the energy on the line is trapped as standing waves. Nyquist counted them and gave each the energy kT, and the noise formula follows in a few lines.",
+          he: "איור 3 מאותו מאמר. קו ארוך באורך l, ללא הפסדים, מחבר את הנגדים. מקצרים את שני הקצוות, והאנרגיה שעל הקו נלכדת כגלים עומדים. נייקוויסט ספר אותם ונתן לכל אחד את האנרגיה kT, ונוסחת הרעש נובעת מכך בכמה שורות.",
+        },
+        alt: {
+          en: "A line drawing: two zigzag resistors, marked R I and R II, stand far apart, joined at top and bottom by long straight wires. An arrow below marks the length l.",
+          he: "שרטוט קו: שני נגדים בזיגזג, מסומנים R I ו־R II, עומדים רחוק זה מזה ומחוברים למעלה ולמטה בחוטים ישרים וארוכים. חץ מתחתם מסמן את האורך l.",
+        },
+        term: "transmission-line-term",
+      }),
+      figure("harry-nyquist/noise-thermometer-chip.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "Noise as a thermometer", he: "הרעש כמד־חום" },
+        caption: {
+          en: "A chip from the noise thermometer of the US National Institute of Standards and Technology, photographed in 2008. The voltage of the noise depends only on temperature, resistance and bandwidth, so measuring it gives the temperature. Superconducting elements on the chip supply an exactly known voltage to compare it with.",
+          he: "שבב ממד־החום של הרעש במכון התקנים והטכנולוגיה של ארצות הברית, בצילום מ־2008. מתח הרעש תלוי רק בטמפרטורה, בהתנגדות וברוחב הפס, ולכן מדידה שלו נותנת את הטמפרטורה. רכיבים על־מוליכים שעל השבב מספקים מתח ידוע בדיוק להשוואה.",
+        },
+        alt: {
+          en: "A square electronic chip seen from above: a broad stepped metal area with thin lines around it, contact pads at the edges and the letters NIST JNT in a corner.",
+          he: "שבב אלקטרוני מרובע במבט מלמעלה: משטח מתכת רחב ומדורג, קווים דקים סביבו, משטחי מגע בשוליים והאותיות NIST JNT בפינה.",
+        },
+        term: "johnson-noise",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\overline{V^2} = 4k_B T R\\,\\Delta f",
+        text: {
+          en: "The mean square of the noise voltage across a resistor R at temperature T, in a band of frequencies of width Δf. A resistor of 10 kΩ at 300 K, heard through a band of 10 kHz, gives 1.29 µV rms. The formula holds as long as hf is much smaller than k_BT.",
+          he: "ממוצע ריבוע מתח הרעש על נגד R בטמפרטורה T, בתחום תדרים ברוחב Δf. נגד של ⁦10 kΩ⁩ ב־⁦300 K⁩, בתחום של ⁦10 kHz⁩, נותן ⁦1.29 µV rms⁩. הנוסחה תקפה כל עוד hf קטן בהרבה מ־k_BT.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "fluctuations-and-dissipation" },
+      },
+      {
+        tex: "\\overline{V^2} = \\frac{4R\\,hf}{e^{hf/k_BT} - 1}\\,\\Delta f",
+        text: {
+          en: "The last formula of the 1928 paper: each wave on the line gets the mean energy Planck gave it instead of k_BT. At 300 K the two energies hf and k_BT are equal near 6 THz, far above any frequency he could test.",
+          he: "הנוסחה האחרונה במאמר מ־1928: כל גל על הקו מקבל את האנרגיה הממוצעת שפלאנק נתן לו, במקום k_BT. ב־⁦300 K⁩ האנרגיות hf ו־k_BT שוות ליד ⁦6 THz⁩, הרבה מעל כל תדר שהיה יכול לבדוק.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "black-body-radiation" },
+      },
+      {
+        tex: "f_p \\le 2W",
+        text: {
+          en: "The number f_p of separate signal elements a second that a line can carry, when it passes a band of frequencies of width W. Nyquist wrote it as a band equal to the speed of signalling, which he counted as half the number of elements a second. A telephone band of 4 kHz carries at most 8,000 a second.",
+          he: "מספר האותות הנפרדים בשנייה, f_p, שקו יכול לשאת כשהוא מעביר תחום תדרים ברוחב W. נייקוויסט ניסח זאת כתחום השווה למהירות האיתות, שאותה הגדיר כמחצית ממספר האותות בשנייה. תחום טלפון של ⁦4 kHz⁩ נושא לכל היותר 8,000 בשנייה.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "How loud is a resistor?", he: "כמה רועש נגד?" },
+      intro: {
+        en: "The rms noise voltage from Nyquist's formula, calculated here. It grows with the square root of each of the three quantities, so cooling from room temperature to liquid nitrogen only halves it.",
+        he: "מתח הרעש ב־rms לפי הנוסחה של נייקוויסט, בחישוב שלנו. הוא גדל עם השורש הריבועי של כל אחד משלושת הגדלים, ולכן קירור מטמפרטורת החדר לחנקן נוזלי רק מקטין אותו בחצי.",
+      },
+      header: [
+        { en: "Resistance", he: "התנגדות" },
+        { en: "Temperature", he: "טמפרטורה" },
+        { en: "Bandwidth", he: "רוחב הפס" },
+        { en: "Noise, rms", he: "רעש, rms" },
+      ],
+      rows: [
+        ["1 kΩ", "300 K", "10 kHz", "0.41 µV"],
+        ["10 kΩ", "300 K", "10 kHz", "1.29 µV"],
+        ["10 kΩ", "77 K", "10 kHz", "0.65 µV"],
+        ["1 MΩ", "300 K", "10 kHz", "12.9 µV"],
+        ["10 kΩ", "300 K", "1 MHz", "12.9 µV"],
+      ],
+    },
+    links: [
+      { url: "https://doi.org/10.1103/PhysRev.32.110", label: { en: "Thermal Agitation of Electric Charge in Conductors, 1928", he: "המאמר על הרעש התרמי, 1928, באנגלית" }, publisher: "Physical Review" },
+      { url: "https://monoskop.org/images/2/2e/Nyquist_Harry_1928_Certain_Topics_in_Telegraph_Transmission_Theory.pdf", label: { en: "Certain Topics in Telegraph Transmission Theory, 1928", he: "המאמר על תורת הטלגרף, 1928, באנגלית" }, publisher: "Monoskop" },
+      { url: "https://lup.lub.lu.se/search/files/49608448/TFRT_7512.pdf", label: { en: "Nyquist's contributions to control and communication, by Karl Johan Åström", he: "תרומתו של נייקוויסט לבקרה ולתקשורת, מאת קרל יוהאן אוסטרם, באנגלית ובשוודית" }, publisher: "Lund University" },
+      { url: "https://www.encyclopedia.com/computing/news-wires-white-papers-and-books/nyquist-harry", label: { en: "Harry Nyquist, a biography", he: "הארי נייקוויסט, ביוגרפיה באנגלית" }, publisher: "Encyclopedia.com" },
+    ],
+    terms: ["johnson-noise", "fluctuation-dissipation-theorem", "fluctuation", "resistor", "resistance", "transmission-line-term", "characteristic-impedance", "equipartition-theorem", "impedance"],
+  },
+  "ryogo-kubo": {
+    figures: [
+      figure("ryogo-kubo/brownian-tracks.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "Where Kubo starts his review", he: "המקום שבו פותח קובו את הסקירה" },
+        caption: {
+          en: "Three grains in water, drawn by Jean Perrin, their places marked every 30 seconds. Kubo's review of 1966 opens with such grains. The blows of the molecules keep a grain moving, and the same blows brake it when it is pushed. Jitter and friction therefore cannot be independent.",
+          he: "שלושה גרגירים במים, ציור של ז׳אן פרן, ומקומם מסומן כל 30 שניות. הסקירה של קובו מ־1966 פותחת בגרגירים כאלה. המכות של המולקולות מניעות את הגרגיר, ואותן מכות בולמות אותו כשדוחפים אותו. לכן הריצוד והחיכוך אינם יכולים להיות בלתי תלויים.",
+        },
+        alt: {
+          en: "Three broken lines wander over squared paper, made of straight pieces between dots, turning sharply and crossing themselves.",
+          he: "שלושה קווים שבורים נודדים על נייר משובץ, עשויים קטעים ישרים בין נקודות, פונים בחדות וחוצים את עצמם.",
+        },
+        term: "brownian-motion",
+      }),
+      figure("ryogo-kubo/order-of-culture.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "The Order of Culture", he: "מסדר התרבות" },
+        caption: {
+          en: "Both faces of Japan's Order of Culture, as drawn in the imperial decree that founded it in 1937. The badge is an orange blossom with five petals. Kubo received it in 1973 for his theory of irreversible processes.",
+          he: "שני הצדדים של מסדר התרבות היפני, כפי ששורטטו בצו הקיסרי שייסד אותו ב־1937. העיטור הוא פרח הדר בעל חמישה עלי כותרת. קובו קיבל אותו ב־1973 על התאוריה שלו לתהליכים בלתי הפיכים.",
+        },
+        alt: {
+          en: "A line drawing of a medal seen from both sides: a flower with five pointed petals hangs from a wreath of leaves and fruit.",
+          he: "שרטוט קו של עיטור משני צדדיו: פרח בעל חמישה עלי כותרת מחודדים תלוי מזר של עלים ופירות.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "D = \\mu k_B T",
+        text: {
+          en: "Einstein's relation of 1905, the example Kubo begins with. The mobility μ says how fast a grain drifts for each unit of force. The diffusion constant D says how fast it wanders with no force at all. Temperature is all that stands between them.",
+          he: "היחס של איינשטיין מ־1905, הדוגמה שבה קובו פותח. הניידות μ אומרת באיזו מהירות גרגיר נסחף על כל יחידת כוח. קבוע הדיפוזיה D אומר באיזה קצב הוא נודד בלי שום כוח. רק הטמפרטורה מפרידה ביניהם.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "fluctuations-and-dissipation" },
+      },
+      {
+        tex: "\\mu = \\frac{1}{k_B T}\\int_0^{\\infty} \\langle v(0)\\,v(t)\\rangle\\,dt",
+        text: {
+          en: "The same mobility from the motion in equilibrium. Multiply the velocity of the grain now by its velocity a time t later, and average over many grains. The longer a grain remembers its velocity, the larger the sum, and the more easily a force moves it.",
+          he: "אותה ניידות מתוך התנועה בשיווי משקל. מכפילים את מהירות הגרגיר עכשיו במהירותו כעבור זמן t, וממצעים על גרגירים רבים. ככל שהגרגיר זוכר את מהירותו זמן רב יותר, הסכום גדול יותר, וקל יותר לכוח להזיז אותו.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
+      },
+      {
+        tex: "\\sigma = \\frac{V}{k_B T}\\int_0^{\\infty} \\langle J_x(0)\\,J_x(t)\\rangle\\,dt",
+        text: {
+          en: "The Kubo formula for the electrical conductivity σ, in its classical form. J_x is the current density averaged over a sample of volume V, with no field applied. It is zero on average but never quite zero, and the way its chance values fade gives the conductivity.",
+          he: "נוסחת קובו למוליכות החשמלית σ, בצורתה הקלאסית. J_x היא צפיפות הזרם הממוצעת בדגימה בנפח V, בלי שדה מופעל. בממוצע היא אפס, אבל אף פעם לא בדיוק אפס, והדרך שבה הערכים המקריים שלה דועכים נותנת את המוליכות.",
+        },
+      },
+      {
+        tex: "\\delta = \\frac{4E_F}{3N}",
+        text: {
+          en: "The Kubo gap: the mean distance between the energy levels in a metal grain with N conduction electrons and Fermi energy E_F. In a copper grain 10 nm across, with about 44,000 electrons, it is 0.2 meV, the thermal energy k_BT at about 2.5 K.",
+          he: "פער קובו: המרחק הממוצע בין רמות האנרגיה בגרגיר מתכת שבו N אלקטרוני הולכה ואנרגיית פרמי E_F. בגרגיר נחושת בקוטר ⁦10 nm⁩, עם כ־44,000 אלקטרונים, הוא ⁦0.2 meV⁩, כמו האנרגיה התרמית k_BT בערך ב־⁦2.5 K⁩.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "What resists, and what jitters", he: "מה מתנגד ומה מרצד" },
+      intro: {
+        en: "Four cases of one theorem. In each row the friction met by a push and the fluctuation without a push fix each other.",
+        he: "ארבעה מקרים של משפט אחד. בכל שורה, החיכוך שפוגשת דחיפה והתנודה שיש בלי דחיפה קובעים זה את זה.",
+      },
+      header: [
+        { en: "Response to a push", he: "התגובה לדחיפה" },
+        { en: "Fluctuation at rest", he: "התנודה במנוחה" },
+        { en: "Published by", he: "פורסם על ידי" },
+      ],
+      rows: [
+        [{ en: "Mobility of a grain", he: "ניידות של גרגיר" }, { en: "Its Brownian motion", he: "התנועה הבראונית שלו" }, { en: "Einstein, 1905", he: "איינשטיין, 1905" }],
+        [{ en: "Resistance of a wire", he: "התנגדות של חוט" }, { en: "Noise voltage", he: "מתח הרעש" }, { en: "Nyquist, 1928", he: "נייקוויסט, 1928" }],
+        [{ en: "Conductivity, magnetisation", he: "מוליכות, מגנטיזציה" }, { en: "Chance currents and moments", he: "זרמים ומומנטים מקריים" }, { en: "Kubo, 1957", he: "קובו, 1957" }],
+        [{ en: "Heat conduction", he: "הולכת חום" }, { en: "Chance flows of heat", he: "זרימות חום מקריות" }, { en: "Kubo, Yokota and Nakajima, 1957", he: "קובו, יוקוטה ונקג׳ימה, 1957" }],
+      ],
+    },
+    links: [
+      { url: "https://www.jstage.jst.go.jp/article/jpsj1946/12/6/12_6_570/_article", label: { en: "Statistical-Mechanical Theory of Irreversible Processes. I, 1957", he: "המאמר על תהליכים בלתי הפיכים, חלק I, 1957, באנגלית" }, publisher: "J-STAGE" },
+      { url: "https://www.jstage.jst.go.jp/article/jpsj1946/17/6/17_6_975/_article", label: { en: "Electronic Properties of Metallic Fine Particles. I, 1962", he: "המאמר על גרגירי מתכת זעירים, 1962, באנגלית" }, publisher: "J-STAGE" },
+      { url: "https://www.c.u-tokyo.ac.jp/info/news/events/20211001163000.html", label: { en: "Centenary exhibition at the Komaba Museum, in Japanese", he: "תערוכה לציון מאה שנה להולדתו, מוזיאון קומאבה, ביפנית" }, publisher: "University of Tokyo" },
+      { url: "https://repository.dl.itc.u-tokyo.ac.jp/record/28283/files/rgn11_6_3.pdf", label: { en: "Masuo Suzuki on Kubo's retirement, 1980, in Japanese", he: "מסואו סוזוקי על פרישתו של קובו, 1980, ביפנית" }, publisher: "University of Tokyo" },
+    ],
+    terms: ["fluctuation-dissipation-theorem", "fluctuation", "johnson-noise", "einstein-relation", "brownian-motion", "diffusion", "thermal-equilibrium", "resistance"],
+  },
+  "satyendra-nath-bose": {
+    figures: [
+      figure("satyendra-nath-bose/curzon-hall.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "Curzon Hall, Dhaka", he: "אולם קרזון, דאקה" },
+        caption: {
+          en: "Curzon Hall, home of the Faculty of Science of the University of Dhaka, photographed in 2015. Bose taught at this university, then called Dacca, from 1921 to 1945. His letter to Einstein is headed Physics Department, Dacca University.",
+          he: "אולם קרזון, ביתה של הפקולטה למדעים באוניברסיטת דאקה, בצילום מ־2015. בוז לימד באוניברסיטה הזאת מ־1921 עד 1945. בראש המכתב שלו לאיינשטיין כתוב: המחלקה לפיזיקה, אוניברסיטת דאקה.",
+        },
+        alt: {
+          en: "A wide brick building with arches, small domed towers and a tall central block, behind a lawn with two palm trees.",
+          he: "בניין לבנים רחב עם קשתות, צריחים קטנים בעלי כיפות וגוש מרכזי גבוה, מאחורי מדשאה ושני עצי דקל.",
+        },
+      }),
+      figure("satyendra-nath-bose/calcutta-circle.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "Scientists of Calcutta", he: "המדענים של כלכותה" },
+        caption: {
+          en: "Bose stands in the back row between Snehamoy Dutt and Debendra Mohan Bose, before 1937. Seated in the middle is Jagadish Chandra Bose, the pioneer of radio waves, with Meghnad Saha on one side and Jnan Chandra Ghosh on the other. The two Boses are often confused.",
+          he: "בוז עומד בשורה האחורית בין סנהמוי דאט לדבנדרה מוהאן בוז, לפני 1937. במרכז יושב ג׳גדיש צ׳נדרה בוז, חלוץ גלי הרדיו, ומצדדיו מגנאד סאהא וגיאן צ׳נדרה גוש. את שני הבוזים מבלבלים לעיתים קרובות.",
+        },
+        alt: {
+          en: "An old group photograph of nine men in Bengali dress outside a house, three of them seated in front and six standing.",
+          he: "תצלום קבוצתי ישן של תשעה גברים בלבוש בנגלי מחוץ לבית, שלושה מהם יושבים מלפנים ושישה עומדים.",
+        },
+      }),
+      figure("satyendra-nath-bose/condensate-1995.avif", {
+        beside: "formulas",
+        at: 2,
+        title: { en: "The gas that Einstein foresaw", he: "הגז שאיינשטיין צפה" },
+        caption: {
+          en: "Rubidium atoms in Boulder, Colorado, in 1995, cooled below 170 billionths of a kelvin. Each surface shows how many atoms have which velocity. In the first the gas is still ordinary. Then a sharp peak grows at velocity zero: the atoms gather in one state, as Bose's counting requires.",
+          he: "אטומי רובידיום בבולדר, קולורדו, ב־1995, בקירור אל מתחת ל־170 מיליארדיות הקלווין. כל משטח מראה לכמה אטומים יש כל מהירות. בראשון הגז עדיין רגיל. אחר כך צומח שיא חד במהירות אפס: האטומים מתאספים במצב אחד, כמו שהספירה של בוז מחייבת.",
+        },
+        alt: {
+          en: "Three computer-drawn surfaces side by side. The first has a broad low hill, the second a narrow peak rising from a hill, the third almost only the narrow peak.",
+          he: "שלושה משטחים משורטטים במחשב זה ליד זה. בראשון גבעה רחבה ונמוכה, בשני שיא צר שעולה מתוך גבעה, ובשלישי כמעט רק השיא הצר.",
+        },
+        term: "bose-einstein-condensate",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\frac{8\\pi\\nu^2}{c^3}",
+        text: {
+          en: "The factor he names in the letter to Einstein, with ν for the frequency. It is the number of ways light can vibrate, per unit of volume and of frequency. Everyone before had taken it from the waves of classical electrodynamics. Bose got it by dividing the possible positions and momenta of light quanta into cells of size h³.",
+          he: "הגורם שהוא מזכיר במכתב לאיינשטיין, כש־ν היא התדירות. זהו מספר הדרכים שבהן אור יכול להתנודד, ליחידת נפח וליחידת תדירות. כל קודמיו לקחו אותו מהגלים של האלקטרודינמיקה הקלאסית. בוז קיבל אותו מחלוקת המקומות והתנעים האפשריים של קוונטי האור לתאים בגודל h³.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "black-body-radiation" },
+      },
+      {
+        tex: "\\bar n = \\frac{1}{e^{h\\nu/k_BT} - 1}",
+        text: {
+          en: "The mean number of light quanta in one state of frequency ν at temperature T, which follows from the counting. Multiply it by the energy hν and by the factor above, and it is Planck's law. When hν equals k_BT there are 0.58 quanta in the state on average.",
+          he: "המספר הממוצע של קוונטי אור במצב אחד בתדירות ν ובטמפרטורה T, שנובע מהספירה. כופלים אותו באנרגיה hν ובגורם שלמעלה, ומקבלים את חוק פלאנק. כש־hν שווה ל־k_BT יש במצב 0.58 קוונטים בממוצע.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "black-body-radiation" },
+      },
+      {
+        tex: "\\Omega = \\frac{(n + g - 1)!}{n!\\,(g - 1)!}",
+        text: {
+          en: "In how many ways n identical quanta can be spread over g states, in today's notation. Two quanta over two states give 3. For two objects that can be told apart it would be 4, because one here and one there then counts twice.",
+          he: "בכמה דרכים אפשר לפזר n קוונטים זהים על פני g מצבים, בסימון של היום. שני קוונטים בשני מצבים נותנים 3. לשני עצמים שאפשר להבחין ביניהם היו 4, כי אחד כאן ואחד שם נספר אז פעמיים.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "bose-and-fermi-statistics" },
+      },
+    ],
+    table: {
+      title: { en: "Two particles, two states", he: "שני חלקיקים, שני מצבים" },
+      intro: {
+        en: "The smallest case that shows what Bose changed, counted here. Every arrangement is taken as equally likely.",
+        he: "המקרה הקטן ביותר שמראה מה שינה בוז, בספירה שלנו. כל סידור נחשב סביר באותה מידה.",
+      },
+      header: [
+        { en: "Kind of particle", he: "סוג החלקיק" },
+        { en: "Arrangements", he: "סידורים" },
+        { en: "Chance to find both in one state", he: "הסיכוי למצוא את שניהם באותו מצב" },
+      ],
+      rows: [
+        [{ en: "Distinguishable, as Boltzmann counted", he: "ניתנים להבחנה, כמו שספר בולצמן" }, "4", "1/2"],
+        [{ en: "Bosons, such as light quanta", he: "בוזונים, למשל קוונטי אור" }, "3", "2/3"],
+        [{ en: "Fermions, such as electrons", he: "פרמיונים, למשל אלקטרונים" }, "1", "0"],
+      ],
+    },
+    links: [
+      { url: "https://physicstoday.aip.org/features/the-man-behind-bose-statistics", label: { en: "The man behind Bose statistics, by Kameshwar Wali, 2006, with the letters", he: "האיש שמאחורי הסטטיסטיקה של בוז, מאת קמשוואר ואלי, 2006, עם המכתבים, באנגלית" }, publisher: "Physics Today" },
+      { url: "https://insaindia.res.in/BM/BM7_8307.pdf", label: { en: "Biographical memoir, with the letter of 4 June 1924", he: "ביוגרפיה עם המכתב מ־4 ביוני 1924, באנגלית" }, publisher: "Indian National Science Academy" },
+      { url: "https://mathshistory.st-andrews.ac.uk/Biographies/Bose/", label: { en: "Satyendranath Bose, a biography", he: "סאטינדרה נאת בוז, ביוגרפיה באנגלית" }, publisher: "MacTutor, University of St Andrews" },
+      { url: "https://doi.org/10.1007/BF01327326", label: { en: "Plancks Gesetz und Lichtquantenhypothese, 1924, in German", he: "המאמר על חוק פלאנק וקוונטי האור, 1924, בגרמנית" }, publisher: "Zeitschrift für Physik" },
+    ],
+    terms: ["bose-einstein-distribution", "bose-einstein-condensate", "photon", "planck-radiation-law", "black-body", "microstate", "phase-space", "planck-constant", "superfluidity"],
+  },
+  "leo-szilard": {
+    figures: [
+      figure("leo-szilard/refrigerator-patent.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "A refrigerator with nothing that moves", he: "מקרר בלי שום חלק נע" },
+        caption: {
+          en: "The drawing of the refrigerator patent of Einstein and Szilard, filed in 1927 and granted in the United States in 1930. The cold is made in the vessel marked 1. The two places marked HEAT are the only drive: heat keeps the liquids going round, and there is no motor and no piston.",
+          he: "השרטוט מפטנט המקרר של איינשטיין וסילארד, שהוגש ב־1927 ואושר בארצות הברית ב־1930. הקור נוצר בכלי שמסומן 1. שני המקומות המסומנים HEAT הם ההנעה היחידה: החום מזרים את הנוזלים במעגל, ואין שם מנוע ואין בוכנה.",
+        },
+        alt: {
+          en: "Patent drawing number 1,781,541, dated Nov. 11, 1930, headed A. Einstein et al., Refrigeration: numbered vessels joined by a closed loop of pipes, with a spray inside one vessel and the signatures of the inventors below.",
+          he: "שרטוט פטנט מספר 1,781,541 מ־11 בנובמבר 1930, בכותרת ⁦A. Einstein et al., Refrigeration⁩: כלים ממוספרים שמחוברים במעגל סגור של צינורות, ריסוס בתוך אחד הכלים, וחתימות הממציאים למטה.",
+        },
+        term: "refrigerator",
+      }),
+      figure("leo-szilard/neutronic-reactor-patent.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "The reactor as a patent", he: "הכור כפטנט" },
+        caption: {
+          en: "One of the drawings of the reactor patent of Fermi and Szilard, filed in December 1944. It shows a reactor cooled by liquid, cut from top to bottom. The small circles are the ends of rods in a tank set in concrete. The patent was granted only in 1955.",
+          he: "אחד השרטוטים מפטנט הכור של פרמי וסילארד, שהוגש בדצמבר 1944. רואים בו כור שמקורר בנוזל, בחתך מלמעלה למטה. העיגולים הקטנים הם קצות מוטות בתוך מכל שמוקף בטון. הפטנט אושר רק ב־1955.",
+        },
+        alt: {
+          en: "Patent drawing number 2,708,656, figure 38: a tank of liquid with a round array of small circles above a funnel and a pipe, and a row of small wagons on rails underneath.",
+          he: "שרטוט פטנט מספר 2,708,656, איור 38: מכל נוזל ובו מערך עגול של עיגולים קטנים, מתחתיו משפך וצינור, ולמטה שורת קרוניות על מסילה.",
+        },
+      }),
+      figure("leo-szilard/petition-1945.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "The petition of 17 July 1945", he: "העצומה מ־17 ביולי 1945" },
+        caption: {
+          en: "One of the signed copies of the petition to President Truman. It asks him not to use atomic bombs against Japan unless the terms of surrender have been made public in detail and Japan has refused them. Szilard's signature is the last in the first column. Eugene Wigner signed two lines above him.",
+          he: "אחד העותקים החתומים של העצומה לנשיא טרומן. היא מבקשת ממנו לא להשתמש בפצצות אטום נגד יפן, אלא אם תנאי הכניעה פורסמו בפירוט ויפן סירבה להם. החתימה של סילארד היא האחרונה בטור הראשון. יוג׳ין ויגנר חתם שתי שורות מעליו.",
+        },
+        alt: {
+          en: "A typed page dated July 17, 1945, headed A Petition to the President of the United States, with a crossed-out stamp SECRET at the top and a dozen handwritten signatures at the bottom.",
+          he: "דף מודפס במכונת כתיבה מ־17 ביולי 1945, בכותרת ⁦A Petition to the President of the United States⁩, עם חותמת SECRET מחוקה בראשו וכתריסר חתימות בכתב יד בתחתיתו.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "W = k_B T \\ln 2",
+        text: {
+          en: "The most work one molecule can give in a cylinder when you know which half it is in. At 300 K it is 2.87 × 10⁻²¹ J. All of it comes from the heat of the surroundings.",
+          he: "העבודה הגדולה ביותר שמולקולה אחת בגליל יכולה לתת כשיודעים באיזה חצי היא נמצאת. ב־⁦300 K⁩ זה ⁦2.87 × 10⁻²¹ J⁩. כולה באה מהחום של הסביבה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "free-energies-and-maxwells-demon" },
+      },
+      {
+        tex: "\\Delta S \\ge k_B \\ln 2",
+        text: {
+          en: "The price Szilard found in 1929. If the second law is to hold, finding out which half the molecule is in must make at least this much entropy, on average, in each cycle. Later work kept the amount and moved it from the measurement to the erasing of the record.",
+          he: "המחיר שסילארד מצא ב־1929. כדי שהחוק השני יתקיים, הבירור באיזה חצי נמצאת המולקולה חייב ליצור לפחות כמות כזו של אנטרופיה, בממוצע, בכל מחזור. עבודות מאוחרות יותר השאירו את הכמות והעבירו אותה מהמדידה אל מחיקת הרישום.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "free-energies-and-maxwells-demon" },
+      },
+      {
+        tex: "N_n = N_0\\, k^{\\,n}",
+        text: {
+          en: "A chain reaction in one line. Each neutron leads on average to k new ones, so after n generations N₀ neutrons have become N₀kⁿ. Below k = 1 the reaction dies out, at k = 1 it runs steadily, and above it grows.",
+          he: "תגובת שרשרת בשורה אחת. כל נייטרון מוביל בממוצע ל־k נייטרונים חדשים, ולכן אחרי n דורות N₀ נייטרונים הופכים ל־N₀kⁿ. מתחת ל־⁦k = 1⁩ התגובה דועכת, ב־⁦k = 1⁩ היא נמשכת בקצב קבוע, ומעל לזה היא גדלה.",
+        },
+      },
+    ],
+    links: [
+      { url: "https://www.dannen.com/szilard.html", label: { en: "Leo Szilard Online, with a dated chronology", he: "אתר על לאו סילארד עם ציר זמן מתוארך, באנגלית" }, publisher: "Gene Dannen" },
+      { url: "https://www.nasonline.org/wp-content/uploads/2024/10/Szilard_Leo.pdf", label: { en: "Leo Szilard, a memoir by Eugene Wigner", he: "לאו סילארד, רשימה לזכרו מאת יוג׳ין ויגנר, באנגלית" }, publisher: "National Academy of Sciences" },
+      { url: "https://catalog.archives.gov/id/6250638", label: { en: "The petition of 17 July 1945", he: "העצומה מ־17 ביולי 1945, באנגלית" }, publisher: "US National Archives" },
+      { url: "https://doi.org/10.1007/BF01341281", label: { en: "The paper of 1929 on intelligent beings and entropy", he: "המאמר מ־1929 על יצורים תבוניים ואנטרופיה, בגרמנית" }, publisher: "Zeitschrift für Physik" },
+    ],
+    terms: ["szilard-engine", "maxwells-demon", "landauer-principle", "entropy", "second-law-of-thermodynamics", "isothermal-process", "fluctuation", "refrigerator", "boltzmann-constant"],
+  },
+  "rolf-landauer": {
+    figures: [
+      figure("rolf-landauer/one-bit-memory.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "One bit, built to be erased", he: "סיבית אחת, שנבנתה כדי להימחק" },
+        caption: {
+          en: "A memory of one bit from a laboratory in Lyon. A tiny beam bends up or down, and an electric force that depends on its position gives it two places to rest. The graph shows the energy measured along the way: two valleys, for 0 and 1, and a barrier of 5 k_BT between them. It is the kind of memory Landauer described in 1961.",
+          he: "זיכרון של סיבית אחת ממעבדה בליון. קורה זעירה מתכופפת למעלה או למטה, וכוח חשמלי שתלוי במקום שלה נותן לה שני מקומות מנוחה. הגרף מראה את האנרגיה שנמדדה לאורך הדרך: שני עמקים, ל־0 ול־1, וביניהם מחסום של ⁦5 k_BT⁩. זה סוג הזיכרון שלנדאואר תיאר ב־1961.",
+        },
+        alt: {
+          en: "A diagram of a thin beam above an electrode, read by a box marked Differential interferometer and driven by a box marked Digital Feedback loop, with an inset graph of a potential with two minima, measured and fitted.",
+          he: "תרשים של קורה דקה מעל אלקטרודה, שנקראת בידי תיבה שכתוב בה ⁦Differential interferometer⁩ ומופעלת בידי תיבה שכתוב בה ⁦Digital Feedback loop⁩, ולצדו גרף קטן של פוטנציאל עם שתי נקודות מינימום, מדידה והתאמה.",
+        },
+        term: "landauer-principle",
+      }),
+      figure("rolf-landauer/erasure-work.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "The limit, measured", he: "הגבול במדידה" },
+        caption: {
+          en: "The average work needed to erase one bit in the Lyon memory, against the speed of the erasure. The lower dashed line is Landauer's limit, ln 2 in units of k_BT. Slow erasures, at the start of the axis, come close to it. Fast ones cost more, and none falls below.",
+          he: "העבודה הממוצעת שדרושה כדי למחוק סיבית אחת בזיכרון מליון, לפי מהירות המחיקה. הקו המקווקו התחתון הוא הגבול של לנדאואר, ⁦ln 2⁩ ביחידות של ⁦k_BT⁩. מחיקות איטיות, בתחילת הציר, מתקרבות אליו. מחיקות מהירות עולות יותר, ואף אחת לא יורדת מתחתיו.",
+        },
+        alt: {
+          en: "A graph of average work in units of k_BT against a speed on a logarithmic axis from 0.01 to 1, with data points, model curves and two horizontal dashed lines at ln 2 and at 1.",
+          he: "גרף של העבודה הממוצעת ביחידות ⁦k_BT⁩ לפי מהירות, על ציר לוגריתמי מ־0.01 עד 1, עם נקודות מדידה, עקומות של מודל ושני קווים מקווקווים אופקיים, ב־⁦ln 2⁩ וב־1.",
+        },
+        term: "landauer-principle",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "Q \\ge k_B T \\ln 2",
+        text: {
+          en: "Landauer's limit: the least heat given off, on average, when one bit is erased at temperature T. At 300 K it is 2.87 × 10⁻²¹ J. It is a lower bound. A real erasure in a finite time gives off more.",
+          he: "הגבול של לנדאואר: החום הקטן ביותר שנפלט, בממוצע, כשמוחקים סיבית אחת בטמפרטורה T. ב־⁦300 K⁩ זה ⁦2.87 × 10⁻²¹ J⁩. זה חסם תחתון. מחיקה אמיתית, בזמן סופי, פולטת יותר.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "free-energies-and-maxwells-demon" },
+      },
+      {
+        tex: "\\Delta S = k_B \\ln 1 - k_B \\ln 2 = -k_B \\ln 2",
+        text: {
+          en: "Why erasing costs anything. Before the reset the memory may be in two states, after it only in one. Its entropy falls by k_B ln 2, so the entropy of the surroundings must rise by at least as much.",
+          he: "למה מחיקה בכלל עולה משהו. לפני האיפוס הזיכרון יכול להיות בשני מצבים, ואחריו רק באחד. האנטרופיה שלו יורדת ב־⁦k_B ln 2⁩, ולכן האנטרופיה של הסביבה חייבת לעלות לפחות באותה כמות.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-second-law" },
+      },
+      {
+        tex: "G = \\frac{2e^2}{h}\\,\\mathcal{T}",
+        text: {
+          en: "His other great idea, in its modern form. A very narrow wire conducts as well as electrons get through it: G is the conductance and 𝒯 the chance of passing. With 𝒯 = 1 one channel has a resistance of about 12.9 kΩ, whatever it is made of.",
+          he: "הרעיון הגדול השני שלו, בצורתו היום. תיל צר מאוד מוליך טוב כמידת היכולת של אלקטרונים לעבור דרכו: G היא המוליכות ו־𝒯 הסיכוי לעבור. כש־⁦𝒯 = 1⁩, לערוץ אחד יש התנגדות של בערך ⁦12.9 kΩ⁩, בלי קשר לחומר שממנו הוא עשוי.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "The least heat for erasing", he: "החום הקטן ביותר למחיקה" },
+      intro: {
+        en: "Landauer's limit at four temperatures, for one bit and for a gigabyte (8 × 10⁹ bits), calculated here from k_BT ln 2. Lifting a grain of sand of one milligram by one millimetre takes about 10⁻⁸ J, some four hundred times the last number in the table.",
+        he: "הגבול של לנדאואר בארבע טמפרטורות, לסיבית אחת ולג׳יגה־בייט (⁦8 × 10⁹⁩ סיביות), מחושב כאן מ־⁦k_BT ln 2⁩. כדי להרים גרגר חול של מיליגרם אחד במילימטר דרושים בערך ⁦10⁻⁸ J⁩, פי ארבע מאות בערך מהמספר האחרון בטבלה.",
+      },
+      header: [
+        { en: "Temperature", he: "טמפרטורה" },
+        { en: "One bit", he: "סיבית אחת" },
+        { en: "One gigabyte", he: "ג׳יגה־בייט אחד" },
+      ],
+      rows: [
+        [{ en: "2.7 K, empty space", he: "⁦2.7 K⁩, החלל הריק" }, "2.6 × 10⁻²³ J", "2.1 × 10⁻¹³ J"],
+        [{ en: "4.2 K, liquid helium", he: "⁦4.2 K⁩, הליום נוזלי" }, "4.0 × 10⁻²³ J", "3.2 × 10⁻¹³ J"],
+        [{ en: "77 K, liquid nitrogen", he: "⁦77 K⁩, חנקן נוזלי" }, "7.4 × 10⁻²² J", "5.9 × 10⁻¹² J"],
+        [{ en: "300 K, a warm room", he: "⁦300 K⁩, חדר חמים" }, "2.87 × 10⁻²¹ J", "2.3 × 10⁻¹¹ J"],
+      ],
+    },
+    links: [
+      { url: "https://www.nasonline.org/wp-content/uploads/2024/06/landauer-rolf.pdf", label: { en: "Rolf Landauer, a memoir by Charles Bennett and Alan Fowler", he: "רולף לנדאואר, רשימה לזכרו מאת צ׳ארלס בנט ואלן פאולר, באנגלית" }, publisher: "National Academy of Sciences" },
+      { url: "https://www.ibm.com/history/rolf-landauer", label: { en: "Rolf Landauer at IBM", he: "רולף לנדאואר ב־⁦IBM⁩, באנגלית" }, publisher: "IBM" },
+      { url: "https://doi.org/10.1147/rd.53.0183", label: { en: "The paper of 1961 on irreversibility and heat in computing", he: "המאמר מ־1961 על אי־הפיכות וחום בחישוב, באנגלית" }, publisher: "IBM Journal of Research and Development" },
+      { url: "https://doi.org/10.1038/nature10872", label: { en: "The first measurement of the limit, 2012", he: "המדידה הראשונה של הגבול, 2012, באנגלית" }, publisher: "Nature" },
+    ],
+    terms: ["landauer-principle", "maxwells-demon", "szilard-engine", "entropy", "irreversible-process", "second-law-of-thermodynamics", "resistance", "boltzmann-constant", "microstate"],
+  },
+  "charles-bennett": {
+    figures: [
+      figure("charles-bennett/rna-polymerase.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "A computer in every cell", he: "מחשב בכל תא" },
+        caption: {
+          en: "The enzyme RNA polymerase moves along a strand of DNA and builds a copy of it letter by letter. Bennett used it as a natural example of computing with little waste. It is jostled forwards and backwards by heat and gains only a little on each step, at a cost of about 20 k_BT.",
+          he: "האנזים ⁦RNA polymerase⁩ מתקדם לאורך גדיל של DNA ובונה לו עותק אות אחרי אות. בנט הביא אותו כדוגמה מהטבע לחישוב עם מעט בזבוז. החום מטלטל אותו קדימה ואחורה, והוא מתקדם רק מעט בכל צעד, במחיר של בערך ⁦20 k_BT⁩.",
+        },
+        alt: {
+          en: "A drawing of a DNA double helix opened into two strands of letters, with a blob labelled RNA polymerase on one strand and a growing chain labelled RNA Transcript.",
+          he: "ציור של סליל DNA כפול שנפתח לשני גדילים של אותיות, גוש שכתוב לידו ⁦RNA polymerase⁩ על אחד הגדילים, ושרשרת הולכת ונבנית שכתוב לידה ⁦RNA Transcript⁩.",
+        },
+        term: "reversible-process",
+      }),
+      figure("charles-bennett/teleportation.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "Sending a state without sending the photon", he: "להעביר מצב בלי להעביר את הפוטון" },
+        caption: {
+          en: "The scheme of 1993, with time running along the arrow. A and B share a pair of entangled particles. A measures the incoming photon together with one of the pair and sends the result, two ordinary bits. With them B turns the other particle into the state the photon had. The state at A is lost, so nothing has been copied.",
+          he: "התכנית מ־1993. הזמן מתקדם לאורך החץ. ל־A ול־B יש זוג משותף של חלקיקים שזורים. A מודד את הפוטון שהגיע יחד עם אחד מהזוג ושולח את התוצאה, שתי סיביות רגילות. בעזרתן B מביא את החלקיק השני למצב שהיה לפוטון. המצב אצל A אובד, ולכן שום דבר לא הועתק.",
+        },
+        alt: {
+          en: "A diagram with two circles, A and B. A wavy line marked Photon with quantum state enters A and another leaves B. A dashed line marked EPR pair and a double line marked Two bits join them.",
+          he: "תרשים עם שני עיגולים, A ו־B. קו גלי שכתוב לידו ⁦Photon with quantum state⁩ נכנס ל־A וקו גלי נוסף יוצא מ־B. קו מקווקו שכתוב לידו ⁦EPR pair⁩ וקו כפול שכתוב לידו ⁦Two bits⁩ מחברים ביניהם.",
+        },
+        term: "photon",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "W_{\\text{net}} = k_B T \\ln 2 - Q_{\\text{erase}} \\le 0",
+        text: {
+          en: "Bennett's account of the demon over a full cycle. The engine gains at most k_BT ln 2. Wiping the demon's record, so that it can start again, gives off at least that much heat. At best the two cancel.",
+          he: "החשבון של בנט לשד במחזור שלם. המנוע מרוויח לכל היותר ⁦k_BT ln 2⁩. מחיקת הרישום של השד, כדי שיוכל להתחיל מחדש, פולטת לפחות אותה כמות של חום. במקרה הטוב ביותר השניים מתקזזים.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "free-energies-and-maxwells-demon" },
+      },
+      {
+        tex: "x \\;\\to\\; (x, f(x))",
+        text: {
+          en: "How to compute without erasing. Keep the input x beside the answer f(x), and every step can be run backwards. Bennett showed in 1973 that the scratch work can be undone too, once the answer has been copied out.",
+          he: "איך לחשב בלי למחוק. שומרים את הקלט x לצד התשובה ⁦f(x)⁩, ואז אפשר להריץ כל צעד לאחור. בנט הראה ב־1973 שגם את חישובי הביניים אפשר לבטל, אחרי שהתשובה הועתקה החוצה.",
+        },
+      },
+      {
+        tex: "|\\phi\\rangle_A \\;\\xrightarrow{\\;1\\text{ pair}\\;+\\;2\\text{ bits}\\;}\\; |\\phi\\rangle_B",
+        text: {
+          en: "Teleportation of a quantum state from A to B. It uses up one shared entangled pair and needs two ordinary bits, which travel no faster than light.",
+          he: "טלפורטציה של מצב קוונטי מ־A אל B. היא צורכת זוג שזור אחד ודורשת שתי סיביות רגילות, שאינן נעות מהר יותר מהאור.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "What a step costs", he: "כמה עולה צעד" },
+      intro: {
+        en: "Energy turned into heat, in units of k_BT, as Bennett listed it in his review of 1982. The first row is Landauer's limit. One k_BT at 300 K is 4.1 × 10⁻²¹ J.",
+        he: "האנרגיה שהופכת לחום, ביחידות של ⁦k_BT⁩, כפי שבנט הביא אותה בסקירה שלו מ־1982. השורה הראשונה היא הגבול של לנדאואר. ⁦k_BT⁩ אחד ב־⁦300 K⁩ הוא ⁦4.1 × 10⁻²¹ J⁩.",
+      },
+      header: [
+        { en: "Process", he: "תהליך" },
+        { en: "Cost in k_BT", he: "מחיר ב־⁦k_BT⁩" },
+      ],
+      rows: [
+        [{ en: "Erasing one bit, at least", he: "מחיקת סיבית אחת, לפחות" }, "0.69"],
+        [{ en: "RNA polymerase, one letter", he: "⁦RNA polymerase⁩, אות אחת" }, { en: "about 20", he: "בערך 20" }],
+        [{ en: "Copying DNA and building proteins, one unit", he: "העתקת DNA ובניית חלבונים, יחידה אחת" }, { en: "20 to 100", he: "20 עד 100" }],
+        [{ en: "One discharge of a nerve cell", he: "פריקה אחת של תא עצב" }, { en: "about 10¹¹", he: "בערך ⁦10¹¹⁩" }],
+      ],
+    },
+    links: [
+      { url: "https://research.ibm.com/people/charles-bennett", label: { en: "Charles Bennett at IBM Research", he: "צ׳ארלס בנט ב־⁦IBM Research⁩, באנגלית" }, publisher: "IBM Research" },
+      { url: "https://research.ibm.com/blog/2025-turing-award", label: { en: "The Turing Award for 2025", he: "פרס טיורינג לשנת 2025, באנגלית" }, publisher: "IBM Research" },
+      { url: "https://arxiv.org/abs/physics/0210005", label: { en: "Notes on Landauer's principle, by Bennett", he: "הערות על עקרון לנדאואר, מאת בנט, באנגלית" }, publisher: "arXiv" },
+      { url: "https://doi.org/10.1103/PhysRevLett.70.1895", label: { en: "The teleportation paper of 1993", he: "המאמר על טלפורטציה מ־1993, באנגלית" }, publisher: "Physical Review Letters" },
+    ],
+    terms: ["maxwells-demon", "landauer-principle", "szilard-engine", "reversible-process", "irreversible-process", "entropy", "second-law-of-thermodynamics", "photon", "polarization"],
+  },
+  "john-b-johnson": {
+    figures: [
+      figure("john-b-johnson/oscillograph-tube.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "The oscillograph tube of 1922", he: "שפופרת האוסצילוגרף מ־1922" },
+        caption: {
+          en: "Johnson's cathode-ray tube, from his article of November 1922. The hot cathode sits near the narrow end and the screen is the wide one. A trace of gas inside pulls the beam together to a spot of about a millimetre. It ran on 300 to 400 volts, where older tubes needed 10,000 or more.",
+          he: "שפופרת הקרן הקתודית של ג׳ונסון, מתוך המאמר שלו מנובמבר 1922. הקתודה החמה נמצאת ליד הקצה הצר, והמסך הוא הקצה הרחב. מעט גז בפנים מכנס את האלומה לנקודה של בערך מילימטר. היא פעלה ב־300 עד 400 וולט, ושפופרות ישנות יותר נזקקו ל־10,000 ויותר.",
+        },
+        alt: {
+          en: "A photograph of a long glass tube that widens like a flask, with a dark plug and small electrodes at the narrow end.",
+          he: "תצלום של שפופרת זכוכית ארוכה שמתרחבת כמו בקבוק, עם תקע כהה ואלקטרודות קטנות בקצה הצר.",
+        },
+      }),
+      figure("john-b-johnson/noise-circuit.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "A resistor listened to", he: "מאזינים לנגד" },
+        caption: {
+          en: "The circuit as Johnson drew it for the magazine of Bell Laboratories in February 1927. R is a resistor with no battery. The amplifier multiplies its voltage about a million times, the thermocouple (T.C.) turns the result into heat, and the galvanometer (G.) shows it.",
+          he: "המעגל כפי שג׳ונסון צייר אותו לעיתון של מעבדות בל בפברואר 1927. R הוא נגד בלי סוללה. המגבר מכפיל את המתח שלו בערך פי מיליון, הצמד התרמי (⁦T.C.⁩) הופך את התוצאה לחום, והגלוונומטר (⁦G.⁩) מראה אותה.",
+        },
+        alt: {
+          en: "A line drawing of a circuit: a zigzag marked R joined by two wires to a box marked AMPL., then to a circle marked T.C. and a circle marked G.",
+          he: "שרטוט של מעגל: קו שבור שמסומן R מחובר בשני חוטים לתיבה שכתוב בה ⁦AMPL.⁩, ואחריה לעיגול שמסומן ⁦T.C.⁩ ולעיגול שמסומן ⁦G.⁩",
+        },
+        term: "johnson-noise",
+      }),
+      figure("john-b-johnson/voltage-squared-resistance.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "Six conductors, one line", he: "שישה מוליכים, קו אחד" },
+        caption: {
+          en: "Figure 4 of the paper of 1928. The mean squared voltage is plotted against the resistance. The marks stand for carbon, a metal alloy and four salt solutions, and they all fall on one line through zero. What carries the current makes no difference.",
+          he: "איור 4 מהמאמר של 1928. ריבוע המתח הממוצע מוצג לפי ההתנגדות. הסימנים מייצגים פחמן, סגסוגת מתכת וארבע תמיסות של מלחים, וכולם נופלים על קו אחד שעובר דרך האפס. אין הבדל לפי מה שנושא את הזרם.",
+        },
+        alt: {
+          en: "A printed graph of voltage squared against resistance, with a straight line from the origin and a legend listing carbon filament, advance wire, CuSO4, NaCl, K2CrO4 and Ca(NO3)2.",
+          he: "גרף מודפס של ריבוע המתח לפי ההתנגדות, עם קו ישר מהראשית ומקרא שמונה חוט פחמן, תיל Advance ואת המלחים ⁦CuSO4, NaCl, K2CrO4, Ca(NO3)2⁩.",
+        },
+        term: "resistance",
+      }),
+      figure("john-b-johnson/noise-temperature.avif", {
+        beside: "formulas",
+        at: 1,
+        title: { en: "Noise as a thermometer", he: "רעש בתור מדחום" },
+        caption: {
+          en: "Figure 6 of the same paper. The noise of three wire resistors, divided by their resistance, is plotted against the absolute temperature, from liquid air to boiling water. The line runs to zero at absolute zero.",
+          he: "איור 6 מאותו מאמר. הרעש של שלושה נגדי תיל, מחולק בהתנגדות שלהם, מוצג לפי הטמפרטורה המוחלטת, מאוויר נוזלי ועד מים רותחים. הקו מגיע לאפס באפס המוחלט.",
+        },
+        alt: {
+          en: "A printed graph with temperature from 0 to 400 degrees K on one axis and a power in watts on the other, with points at four temperatures along a straight line from the origin.",
+          he: "גרף מודפס עם טמפרטורה מ־0 עד 400 מעלות קלווין בציר אחד והספק בוואט בציר השני, ונקודות בארבע טמפרטורות לאורך קו ישר מהראשית.",
+        },
+        term: "absolute-zero",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\langle V^2\\rangle = 4 k_B T R\\, \\Delta f",
+        text: {
+          en: "The mean squared noise voltage across a resistor R at temperature T, in a band of frequencies Δf. For 10 kΩ, 10 kHz and 300 K the root mean square voltage is 1.29 µV. Johnson measured the law and Nyquist explained it.",
+          he: "ריבוע מתח הרעש הממוצע על נגד R בטמפרטורה T, בתחום תדרים Δf. ל־⁦10 kΩ⁩, ⁦10 kHz⁩ ו־⁦300 K⁩ המתח האפקטיבי (שורש ממוצע הריבועים) הוא ⁦1.29 µV⁩. ג׳ונסון מדד את החוק ונייקוויסט הסביר אותו.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "fluctuations-and-dissipation" },
+      },
+      {
+        tex: "P = k_B T\\, \\Delta f",
+        text: {
+          en: "The most noise power a resistor can hand to a matched circuit. The resistance has dropped out. At 300 K it is 4.1 × 10⁻²¹ W for every hertz.",
+          he: "הספק הרעש הגדול ביותר שנגד יכול למסור למעגל מתואם. ההתנגדות נעלמה מהנוסחה. ב־⁦300 K⁩ זה ⁦4.1 × 10⁻²¹ W⁩ לכל הרץ.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "fluctuations-and-dissipation" },
+      },
+      {
+        tex: "k_B = \\frac{\\langle V^2\\rangle}{4 T R\\, \\Delta f}",
+        text: {
+          en: "The same law read the other way. Measure the noise, the temperature, the resistance and the band, and Boltzmann's constant follows. Johnson did this in 1928 and came within 8 percent of today's value.",
+          he: "אותו חוק בכיוון ההפוך. מודדים את הרעש, הטמפרטורה, ההתנגדות ותחום התדרים, ומקבלים את קבוע בולצמן. ג׳ונסון עשה זאת ב־1928 והגיע עד כדי 8 אחוזים מהערך של היום.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "fluctuations-and-dissipation" },
+      },
+    ],
+    table: {
+      title: { en: "Boltzmann's constant from a hiss", he: "קבוע בולצמן מתוך רחש" },
+      intro: {
+        en: "Johnson's values from his paper of 1928, converted to joules per kelvin, beside the accepted value he quoted and the one fixed since 2019.",
+        he: "הערכים של ג׳ונסון מהמאמר של 1928, בג׳אול לקלווין, לצד הערך המקובל שהוא ציטט והערך שנקבע ב־2019.",
+      },
+      header: [
+        { en: "Source", he: "מקור" },
+        { en: "k_B in J/K", he: "k_B ב־⁦J/K⁩" },
+      ],
+      rows: [
+        [{ en: "Johnson, lowest single result", he: "ג׳ונסון, התוצאה הנמוכה ביותר" }, "0.95 × 10⁻²³"],
+        [{ en: "Johnson, highest single result", he: "ג׳ונסון, התוצאה הגבוהה ביותר" }, "1.70 × 10⁻²³"],
+        [{ en: "Johnson, average of 23 results", he: "ג׳ונסון, ממוצע של 23 תוצאות" }, "1.27 × 10⁻²³"],
+        [{ en: "Accepted in 1928", he: "הערך המקובל ב־1928" }, "1.372 × 10⁻²³"],
+        [{ en: "Fixed since 2019", he: "הערך הקבוע מאז 2019" }, "1.380649 × 10⁻²³"],
+      ],
+    },
+    links: [
+      { url: "https://doi.org/10.1103/PhysRev.32.97", label: { en: "The paper of 1928 on thermal agitation in conductors", he: "המאמר מ־1928 על התנועה התרמית במוליכים, באנגלית" }, publisher: "Physical Review" },
+      { url: "https://archive.org/details/sim_record-at-t-bell-laboratories_1927-02_3_6", label: { en: "Johnson's own short account, February 1927", he: "תיאור קצר של ג׳ונסון עצמו, פברואר 1927, באנגלית" }, publisher: "Bell Laboratories Record, Internet Archive" },
+      { url: "https://archive.org/details/bstj1-2-142", label: { en: "The article of 1922 on the oscillograph tube", he: "המאמר מ־1922 על שפופרת האוסצילוגרף, באנגלית" }, publisher: "Bell System Technical Journal, Internet Archive" },
+      { url: "https://aip.brightspotcdn.com/PTO.v24.i2.71_2.online.pdf", label: { en: "Obituary, February 1971", he: "דברים לזכרו, פברואר 1971, באנגלית" }, publisher: "Physics Today" },
+    ],
+    terms: ["johnson-noise", "fluctuation-dissipation-theorem", "fluctuation", "resistor", "resistance", "equipartition-theorem", "boltzmann-constant", "absolute-zero"],
+  },
 };

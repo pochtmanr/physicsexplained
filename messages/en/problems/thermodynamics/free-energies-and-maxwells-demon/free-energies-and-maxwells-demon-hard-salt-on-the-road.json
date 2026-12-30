@@ -1,0 +1,59 @@
+{
+  "statement": "One mole of table salt, 58 grams, is dissolved in one kilogram of water, which is 55.5 mol. The salt splits completely into sodium and chloride ions. The ions lower the Gibbs free energy of the water, per mole of water, by RT ln(1/(1 − x)), where x is the share of ions among all particles. The ice stays pure. Take ΔH = 6010 J/mol and T_m = 273.15 K for pure water, constant, and R = 8.314 J/(mol·K). Find x, the extra entropy per mole that this gives the water, the temperature at which ice and salt water are in equilibrium, and how far it lies below that of pure water.",
+  "steps": {
+    "approach": {
+      "prompt": "Why does the salt lower the freezing point?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The water has more ways to be arranged, so its Gibbs free energy falls, and that of the ice does not."
+        },
+        {
+          "id": "b",
+          "text": "The salt gives off heat as it dissolves and keeps the water warm.",
+          "why": "Table salt takes in a little heat when it dissolves. Besides, the freezing point stays lower however long you wait."
+        },
+        {
+          "id": "c",
+          "text": "The salt makes the ice weaker, so its Gibbs free energy rises.",
+          "why": "The salt does not enter the ice. The curve that moves is that of the water."
+        },
+        {
+          "id": "d",
+          "text": "Salt itself freezes at a lower temperature than water.",
+          "why": "Salt melts at about 800 °C. What counts is the number of dissolved particles, not what they are."
+        }
+      ]
+    },
+    "x": {
+      "prompt": "Find the share of ions among all particles.",
+      "hint": "One mole of salt gives two moles of ions. Count them in the total too.",
+      "commonMistakes": [
+        "counted the salt as one particle",
+        "left the ions out of the total"
+      ]
+    },
+    "sink": {
+      "prompt": "Find the extra entropy per mole of water, in J/(mol·K).",
+      "hint": "G falls by RT ln(1/(1 − x)). Divide by T.",
+      "commonMistakes": [
+        "used the logarithm to base 10",
+        "lost the minus sign of ln(1 − x)"
+      ]
+    },
+    "Tf": {
+      "prompt": "Find the temperature at which ice and salt water are in equilibrium, in K.",
+      "hint": "Now ΔS = 6010/273.15 plus the extra entropy. Equilibrium is at T = ΔH/ΔS.",
+      "commonMistakes": [
+        "subtracted the extra entropy"
+      ]
+    },
+    "drop": {
+      "prompt": "Find how far it lies below the freezing point of pure water, in K.",
+      "hint": "Subtract from 273.15 K.",
+      "commonMistakes": []
+    }
+  },
+  "finalAnswerProse": "The ions are 0.0348 of all particles and add 0.294 J/(mol·K). The equilibrium moves to 269.5 K, 3.61 K below that of pure water.",
+  "walkthrough": "One mole of salt gives 2 mol of ions, so x = 2/(2 + 55.5) = 0.0348.\n\nThe Gibbs free energy of the water falls by RT ln(1/0.9652). That is the same as giving each mole of water an extra entropy of 8.314 × 0.0354 = 0.294 J/(mol·K).\n\nThe entropy of melting into salt water is 22.003 + 0.294 = 22.297 J/(mol·K), and equilibrium is at 6010/22.297 = 269.5 K. The drop is 3.61 K. The quick formula RT_m²x/L gives 3.59 K.\n\nReal salt water of this strength freezes a little higher, at −3.38 °C by measurement, because ions attract each other and are not quite free. On a road the freezing point falls further as more salt is added."
+}

@@ -29005,5 +29005,1928 @@
       },
       "limits": "Calculated from the measured rotational constant of carbon monoxide, with the molecule treated as rigid. The stretching of a fast-spinning molecule is left out; its effect here is far too small to see."
     }
+  },
+  "sumOverStates": {
+    "aria": "A graph with energy from 0 to 500 millielectronvolts going up and a running sum along the bottom. Evenly spaced states are drawn as bars, each at its own energy and as long as its Boltzmann factor. Each bar begins where the one below it ends, so the bars form a staircase. The staircase ends at a dashed line marked Z.",
+    "sumAxis": "terms added, from the lowest state up",
+    "next": "second term",
+    "lowest": "share of lowest state",
+    "spacing": "Level spacing",
+    "temperature": "Temperature",
+    "guide": {
+      "items": {
+        "total": {
+          "label": "Z",
+          "text": "The partition function: where the staircase ends, and the length of the whole row of terms on the axis. It is calculated for all states, also those above the top of the graph."
+        },
+        "thermal": {
+          "label": "k_BT",
+          "text": "The thermal energy at this temperature, marked on the energy axis. A state at this height adds 0.37 to the sum. States far above it add almost nothing."
+        },
+        "next": {
+          "label": "Second term",
+          "text": "Boltzmann factor of the first state above the lowest. It is the length of the second bar, and each bar after it is shorter by this same factor."
+        },
+        "lowest": {
+          "label": "Share of lowest state",
+          "text": "Probability of finding the system in its lowest state, 1/Z. The first bar has length 1 at every temperature, because the energies are counted from this state."
+        },
+        "states": {
+          "label": "The staircase",
+          "text": "One bar for each state, at the height of its energy. Its length is the term it adds. Point at a bar to read its energy and its term."
+        },
+        "spacing": {
+          "label": "Level spacing",
+          "text": "Energy from each state to the next, from 10 to 200 meV. One meV is a thousandth of an electronvolt, 1.6 × 10⁻²² J."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "From 100 to 1200 K. It changes only the lengths of the bars. Their heights belong to the system."
+        }
+      },
+      "formulas": {
+        "sum": "The partition function: one term for each state.",
+        "ladder": "For evenly spaced states each term is the one before it times a fixed factor, and the endless sum has this simple value.",
+        "probability": "The probability of state i is its own bar divided by the whole length."
+      },
+      "try": {
+        "1": "At 300 K and 25 meV the spacing is close to k_BT = 25.9 meV. The terms are 1, 0.38, 0.14 and so on, and Z = 1.61.",
+        "2": "Raise the temperature to 1200 K. The bars stretch and Z grows to 4.66. The lowest state keeps 21 % of the probability.",
+        "3": "Go back to 300 K and set the spacing to 200 meV. Only the first bar is left, and Z = 1.00. The system is frozen in its lowest state.",
+        "4": "Set 10 meV and 1200 K. Z is 10.85, close to k_BT divided by the spacing, 10.3."
+      },
+      "limits": "The states are evenly spaced, as for a vibration, and each energy belongs to one state. The graph stops at 500 meV. The states above it are missing from the staircase and included in Z; they are less than 1 % of the sum at every setting. The sum axis changes its scale when Z grows."
+    }
+  },
+  "twoLevelSystem": {
+    "aria": "Two energy levels, 0 and ε, each with a bar showing the share of systems in that state. Beside them a graph against k T over ε from 0 to 3: the mean energy climbs towards one half of ε, and the heat capacity rises to a peak of 0.44 at 0.42 and falls again.",
+    "shares": "share in each state",
+    "ground": "in the lower state",
+    "upper": "in the upper state",
+    "temperature": "Temperature",
+    "goTo": "Go to",
+    "presets": {
+      "cold": "Cold",
+      "peak": "Peak",
+      "hot": "Hot"
+    },
+    "guide": {
+      "items": {
+        "total": {
+          "label": "Z",
+          "text": "Partition function, 1 plus the Boltzmann factor of the upper state. It runs from 1 when cold to 2 when hot."
+        },
+        "ground": {
+          "label": "In the lower state",
+          "text": "Share of systems with energy 0. It is 1/Z."
+        },
+        "upper": {
+          "label": "In the upper state",
+          "text": "Share of systems with energy ε. However hot it gets, it stays below one half."
+        },
+        "energy": {
+          "label": "⟨E⟩",
+          "text": "Mean energy of one system, in units of ε. It equals the share in the upper state, because each system there holds ε and the others hold nothing."
+        },
+        "capacity": {
+          "label": "C",
+          "text": "Heat capacity of one system, in units of the Boltzmann constant. It is the slope of the energy curve at the same temperature."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Given as k_BT in units of the gap ε, from 0.05 to 3. Only this ratio matters."
+        },
+        "presets": {
+          "label": "Go to",
+          "text": "Cold is 0.1, the peak 0.42 and hot 3."
+        }
+      },
+      "formulas": {
+        "sum": "Two states, two terms.",
+        "energy": "Mean energy: ε times the share in the upper state.",
+        "schottky": "Heat capacity of one system, the Schottky formula, with x = ε/k_BT."
+      },
+      "try": {
+        "1": "Press Cold. Fewer than one system in ten thousand is in the upper state, and the heat capacity is nearly zero.",
+        "2": "Press Peak. Now 8.5 % are in the upper state and the energy curve is at its steepest: C = 0.44 k_B.",
+        "3": "Press Hot. The shares are 58 % and 42 %. The system can hardly take up more energy, and C has dropped to 0.03 k_B.",
+        "4": "Move the slider through 0.42 and watch the upper bar. It grows fastest near the peak."
+      },
+      "limits": "One system with exactly two states. For a crystal with N such systems that do not affect one another, multiply the energy and the heat capacity by N. In a real solid the hump lies on top of the heat capacity of the vibrating lattice."
+    }
+  },
+  "partitionToThermo": {
+    "aria": "Five graphs against temperature. The first is the partition function Z. The other four, the free energy F, the mean energy, the entropy S and the heat capacity C at constant volume, are calculated from it. A dot in each graph marks the chosen temperature.",
+    "model": "System",
+    "models": {
+      "twoLevel": "Two levels",
+      "oscillator": "Oscillator",
+      "argon": "Argon gas"
+    },
+    "temperature": "Temperature",
+    "guide": {
+      "items": {
+        "Z": {
+          "label": "Z",
+          "text": "The partition function, the only input. For argon the graph shows the N-th root of Z, the share of one atom, in units of ten million, because Z itself is far too large to draw."
+        },
+        "F": {
+          "label": "F",
+          "text": "Free energy, −k_BT times ln Z. It never rises with temperature, because its slope is −S."
+        },
+        "E": {
+          "label": "⟨E⟩",
+          "text": "Mean energy, from the slope of ln Z. For argon it is a straight line, three halves of RT."
+        },
+        "S": {
+          "label": "S",
+          "text": "Entropy, the slope of F with the sign reversed. Point at it to see the tangent on the graph of F. For argon the axis starts at 130 J/(mol·K)."
+        },
+        "C": {
+          "label": "C_V",
+          "text": "Heat capacity at constant volume, the slope of the mean energy. Point at it to see the tangent on the graph of ⟨E⟩."
+        },
+        "model": {
+          "label": "System",
+          "text": "Two levels a distance ε apart, an oscillator with quanta ε, or one mole of argon gas in a closed vessel."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "For the two small systems k_BT in units of ε, from 0.05 to 3. For argon 100 to 600 K. Each system keeps its own setting."
+        }
+      },
+      "formulas": {
+        "F": "The free energy comes from the partition function without differentiating.",
+        "E": "The mean energy, from the slope of ln Z against β = 1/k_BT.",
+        "S": "The entropy, at constant volume.",
+        "C": "One more derivative gives the heat capacity.",
+        "gas": "The partition function of argon gas. λ is the thermal de Broglie wavelength."
+      },
+      "try": {
+        "1": "Start with two levels and move to the hot end. Z approaches 2, and S approaches ln 2 = 0.69 k_B, the entropy of two equally likely states.",
+        "2": "Choose the oscillator at k_BT = 1.00 ε. Z = 1.58 and C is already 0.92 k_B. At 3 it is 0.99, almost the classical value of 1.",
+        "3": "Move the oscillator to 0.20. Its heat capacity is 0.17 k_B: the vibration is nearly frozen.",
+        "4": "Choose argon at 298 K. The entropy is 154.8 J/(mol·K), the value in the tables. Its heat capacity is 12.47 J/(mol·K) at every temperature."
+      },
+      "limits": "The four graphs are calculated from Z by numerical differentiation, and no other formula is used. Values are for one system in the two small cases and for one mole of argon. The argon is an ideal gas in a fixed volume of 24.8 litres, the volume of a mole at 298.15 K and 1 bar. Real argon departs from this by less than 1 % at that density, and below 100 K it would soon freeze."
+    }
+  },
+  "fluctuationScaling": {
+    "aria": "The energy of a gas of {n} atoms in a heat bath, wandering about its mean inside a band one spread wide on each side, and a graph of the relative spread against the number of atoms on powers of ten",
+    "fixedTitle": "Energy off its mean",
+    "followTitle": "Energy, in spreads σ",
+    "timeAxis": "Time (relaxation times)",
+    "graphTitle": "Spread ÷ mean",
+    "atomsAxis": "Atoms N",
+    "spread": "Spread by the formula",
+    "measured": "Spread of this trace",
+    "joules": "Spread at 300 K",
+    "mean": "Mean energy",
+    "atoms": "Atoms (N)",
+    "fixed": "Fixed scale",
+    "follow": "Scale follows the spread",
+    "fresh": "Fresh run",
+    "guide": {
+      "items": {
+        "spread": {
+          "label": "Spread by the formula",
+          "text": "The standard deviation of the energy divided by its mean, √(2/3N). The shaded band is one such spread on each side of the mean."
+        },
+        "measured": {
+          "label": "Spread of this trace",
+          "text": "The root mean square deviation of the energy drawn so far. One run is only sixty relaxation times long, so it misses the formula by some 10%."
+        },
+        "joules": {
+          "label": "Spread at 300 K",
+          "text": "The same spread as an energy. It grows tenfold for a hundred times as many atoms."
+        },
+        "mean": {
+          "label": "Mean energy",
+          "text": "Three halves of kT for each atom. It grows a hundredfold for a hundred times as many atoms."
+        },
+        "atoms": {
+          "label": "Atoms (N)",
+          "text": "From 100 to 10²³, about a sixth of a mole. Each step has ten times as many. The dot moves along the graph."
+        },
+        "scale": {
+          "label": "Fixed scale, or one that follows",
+          "text": "The fixed scale reaches 35% to each side of the mean. The other stretches until the spread fills the same height for every N."
+        },
+        "fresh": {
+          "label": "Fresh run",
+          "text": "Draws a new trace with other random exchanges. The formula does not change."
+        },
+        "run": {
+          "label": "Time",
+          "text": "Moves through the run. One relaxation time is how long the gas takes to forget most of a deviation. How long that is depends on how well it touches the bath."
+        }
+      },
+      "formulas": {
+        "variance": "The mean square of the energy fluctuation, from the heat capacity of the whole body.",
+        "relative": "The spread as a share of the mean, for a monatomic gas."
+      },
+      "try": {
+        "1": "Start with 100 atoms. The spread is 8.2%, and the energy often leaves the band and comes back.",
+        "2": "Go to 10⁴ atoms. The spread falls to 0.82%, a tenth, for a hundred times as many atoms. The trace is almost a line.",
+        "3": "Let the scale follow the spread and slide to 10²³. The trace looks as restless as before, though it now strays by only 2.6 × 10⁻¹² of the energy.",
+        "4": "Watch the two energies while N grows from 100 to 10⁴. The mean becomes a hundred times larger, the spread in joules ten times."
+      },
+      "limits": "The trace is simulated, not measured. The random exchanges follow a bell curve and fade exponentially. For 100 atoms the real distribution is very slightly lopsided. When N changes, the same random numbers are used and only rescaled, so that the traces can be compared. In a real gas the relaxation time would change as well. The factor 2/3 holds for a monatomic gas. Another body has another factor and the same 1/√N."
+    }
+  },
+  "johnsonNyquist": {
+    "aria": "An oscilloscope screen with the random voltage across a resistor over two milliseconds, and a shaded band for its root mean square value",
+    "title": "Voltage across the resistor",
+    "timeAxis": "Time (ms)",
+    "formula": "Noise by the formula",
+    "measured": "Noise of this sweep",
+    "power": "Available power",
+    "temperature": "Temperature (T)",
+    "resistance": "Resistance (R)",
+    "bandwidth": "Bandwidth (Δf)",
+    "hold": "Hold the range",
+    "fresh": "Fresh sweep",
+    "speed": "{rate} times slower",
+    "guide": {
+      "items": {
+        "formula": {
+          "label": "Noise by the formula",
+          "text": "The root mean square voltage √(4kTRΔf). The shaded band reaches this far above and below zero."
+        },
+        "measured": {
+          "label": "Noise of this sweep",
+          "text": "The root mean square of the voltage drawn so far. A narrow band gives few independent wiggles in a sweep, so the value can miss by 20% or more. A wide band comes closer."
+        },
+        "power": {
+          "label": "Available power",
+          "text": "kTΔf, the most noise power the resistor can hand to another one. It does not depend on the resistance."
+        },
+        "temperature": {
+          "label": "Temperature (T)",
+          "text": "From 4 K, about the boiling point of helium, to 600 K."
+        },
+        "resistance": {
+          "label": "Resistance (R)",
+          "text": "From 100 Ω to 1 MΩ. What the resistor is made of has no control here, because it has no effect."
+        },
+        "bandwidth": {
+          "label": "Bandwidth (Δf)",
+          "text": "The instrument passes all frequencies from zero up to this one. A wider band adds faster waves to those already there."
+        },
+        "range": {
+          "label": "Range of the screen",
+          "text": "The numbers beside the screen show its range. It switches by itself in steps of 1, 2 and 5, as on an instrument. Hold it to compare heights directly. A trace that is too large then runs off the screen."
+        },
+        "fresh": {
+          "label": "Fresh sweep",
+          "text": "Another two milliseconds of noise from the same resistor."
+        },
+        "run": {
+          "label": "Time",
+          "text": "Moves through the sweep, which is shown much slower than it would be."
+        }
+      },
+      "formulas": {
+        "voltage": "The mean square voltage across an open resistor.",
+        "power": "The noise power a matched partner receives, whatever the resistance."
+      },
+      "try": {
+        "1": "Begin with 10 kΩ at 300 K and 10 kHz. The formula gives 1.29 µV. Press Fresh sweep a few times: every trace is different, and its spread is always near this value.",
+        "2": "Raise the resistance to 1 MΩ. The noise becomes 12.9 µV, ten times as much for a hundred times the resistance. The screen changes its range to 50 µV. The available power stays the same.",
+        "3": "Return to 10 kΩ and hold the range. Cool the resistor to 75 K, a quarter of 300 K. The trace becomes half as high and keeps its shape.",
+        "4": "Set 300 K again and narrow the band to 1 kHz. The voltage falls to 407 nV, and only slow waves are left."
+      },
+      "limits": "The voltage is simulated: a sum of waves with random strengths, equally strong on average at all frequencies in the band. A real filter does not cut off so sharply. The amplifier of the screen is taken to be free of noise, which no real one is. Quantum effects are left out. At 4 K they would matter only near 10¹¹ Hz, a million times beyond this band."
+    }
+  },
+  "boseCounting": {
+    "aria": "Every way to put {n} particles into {g} states: {a} with named particles, {b} for bosons, {c} for fermions. Arrangements with all particles in one state are marked",
+    "classical": "With names",
+    "bosons": "Bosons",
+    "fermions": "Fermions",
+    "together": "All in one state",
+    "case": "{n} in {g} states",
+    "guide": {
+      "items": {
+        "classical": {
+          "label": "With names",
+          "text": "The particles are told apart as A, B and C, so swapping two of them counts as a new arrangement. This is Boltzmann's counting."
+        },
+        "bosons": {
+          "label": "Bosons",
+          "text": "Only the number of particles in each state matters. Any number may share a state."
+        },
+        "fermions": {
+          "label": "Fermions",
+          "text": "The same without names, and no state may hold more than one."
+        },
+        "together": {
+          "label": "All in one state",
+          "text": "How many arrangements have every particle in the same state, out of all on that list. These are the marked ones. The three values stand in the order of the lists."
+        },
+        "case": {
+          "label": "Particles and states",
+          "text": "How many particles there are and how many states they can choose from."
+        }
+      },
+      "formulas": {
+        "classical": "Each of the N named particles chooses among g states.",
+        "bosons": "The number of ways to choose N states out of g when repeats are allowed and order does not count.",
+        "fermions": "The number of ways to choose N different states out of g."
+      },
+      "try": {
+        "1": "Start with 2 in 3 states. Named particles share a state in 3 of 9 arrangements, bosons in 3 of 6. Bosons are found together more often, though nothing attracts them.",
+        "2": "Choose 2 in 2 states, which is the same as tossing two coins. Named coins fall alike in 2 cases of 4. Bosonic coins would do so in 2 cases of 3.",
+        "3": "Choose 3 in 3 states. Fermions have one arrangement left, with every state filled. Bosons have 10, and all three share a state in 3 of them, against 3 of 27 for named particles."
+      },
+      "limits": "All the states here have the same energy, so every arrangement on a list is equally probable. When energies differ, each has its Boltzmann factor as well. Real gases have far more states than particles that are shown here."
+    }
+  },
+  "quantumDistributions": {
+    "aria": "The mean number of particles in a state against its energy above the chemical potential in units of kT: the Bose–Einstein curve rises without limit near zero, the Fermi–Dirac curve levels off at one, and the dashed Maxwell–Boltzmann curve lies between them",
+    "bosons": "Bosons",
+    "classical": "Classical",
+    "fermions": "Fermions",
+    "level": "Level above μ",
+    "linear": "Linear axis",
+    "log": "Logarithmic axis",
+    "guide": {
+      "items": {
+        "bosons": {
+          "label": "Bosons",
+          "text": "The Bose–Einstein law. It exists only for levels above the chemical potential, and a dash is shown elsewhere."
+        },
+        "classical": {
+          "label": "Classical",
+          "text": "The Maxwell–Boltzmann law, the dashed curve. It always lies between the other two."
+        },
+        "fermions": {
+          "label": "Fermions",
+          "text": "The Fermi–Dirac law. It never exceeds 1."
+        },
+        "level": {
+          "label": "Level above μ",
+          "text": "The energy of the state, measured from the chemical potential in units of kT. The dotted upright line marks it."
+        },
+        "axis": {
+          "label": "Axis",
+          "text": "The logarithmic axis turns the classical law into a straight line and shows small occupations."
+        }
+      },
+      "formulas": {
+        "bosons": "The mean number of bosons in one state.",
+        "fermions": "The same for fermions. Only the sign differs.",
+        "classical": "What both become when x is large."
+      },
+      "try": {
+        "1": "Set the level to 0.0. A fermion state there is half full. There is no value for bosons, because no level may lie as low as the chemical potential.",
+        "2": "Move to 0.1. Bosons average 9.5 in the state, fermions 0.48.",
+        "3": "Move to 5.0. The three values are 0.0068, 0.0067 and 0.0067. The state is nearly empty, and the kind of particle no longer matters.",
+        "4": "Choose the logarithmic axis. The curves for bosons and fermions bend away from the straight classical line on opposite sides, and join it at high energy."
+      },
+      "limits": "The laws hold for particles that do not act on each other. The figure shows one state; how many states there are at each energy, and where the chemical potential lies, depends on the gas."
+    }
+  },
+  "fermiSea": {
+    "aria": "Free electrons of {metal} at {T} kelvin: energy runs upwards, the curve gives the number of states at each energy, and the filled part shows the electrons, with the Fermi energy and the chemical potential marked",
+    "axisStates": "states (10²⁸ per eV per m³)",
+    "fermi": "Fermi energy E_F",
+    "mu": "Chemical potential μ",
+    "excited": "Electrons above E_F",
+    "heat": "Heat capacity per electron",
+    "temperature": "Temperature",
+    "sodium": "Sodium",
+    "copper": "Copper",
+    "aluminium": "Aluminium",
+    "guide": {
+      "items": {
+        "states": {
+          "label": "States and electrons",
+          "text": "The curve is the number of states at each energy, the same for every metal here. The filled part shows how many are occupied, so its area is the number of electrons per volume."
+        },
+        "fermi": {
+          "label": "Fermi energy",
+          "text": "The highest occupied energy at absolute zero, the dashed line. It depends on how many electrons there are per volume."
+        },
+        "mu": {
+          "label": "Chemical potential",
+          "text": "The energy at which a state is half full, the solid line. It sinks as the gas gets hotter."
+        },
+        "ratio": {
+          "label": "T/T_F",
+          "text": "The temperature as a fraction of the Fermi temperature, E_F divided by the Boltzmann constant."
+        },
+        "excited": {
+          "label": "Electrons above E_F",
+          "text": "The share of electrons that heat has lifted above the Fermi energy, the upper part of the filling."
+        },
+        "heat": {
+          "label": "Heat capacity per electron",
+          "text": "In units of the Boltzmann constant. A classical gas would have 1.5."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "From absolute zero to 30,000 K. Any metal would have boiled long before that. The density is kept fixed to show what the electrons do."
+        },
+        "metal": {
+          "label": "Metal",
+          "text": "Sodium gives one electron per atom, copper one, aluminium three. More electrons per volume make a deeper sea."
+        }
+      },
+      "formulas": {
+        "fermi": "The Fermi energy of n free electrons per volume.",
+        "states": "States per energy and volume, with two spin states for each state of motion.",
+        "heat": "The heat capacity while T is far below the Fermi temperature."
+      },
+      "try": {
+        "1": "Compare 0 K with 300 K for copper. The drawing hardly changes: at room temperature only 0.38 % of the electrons are above the Fermi energy.",
+        "2": "Raise copper to 10,000 K. Now 12.6 % are above it, and the heat capacity per electron is 0.57, still well below 1.5.",
+        "3": "At 300 K go from sodium to copper to aluminium. The sea deepens from 3.2 to 7.0 to 11.7 eV.",
+        "4": "Take sodium to 30,000 K, which is 0.8 of its Fermi temperature. The chemical potential has dropped to 1.1 eV and the heat capacity is 1.37, close to the classical value."
+      },
+      "limits": "The electrons are treated as free, with no forces from the atoms or from each other. Real metals differ: the measured heat capacity of copper's electrons is about 1.4 times the value shown."
+    }
+  },
+  "degeneracyMap": {
+    "aria": "A map of density and temperature with six gases: air, electrons in copper, liquid helium, a cloud of cold rubidium, electrons in a white dwarf and electrons in the Sun. A line marks one particle per cube of the thermal wavelength of {gas}",
+    "classical": "classical",
+    "quantum": "quantum",
+    "air": "air",
+    "copper": "copper",
+    "helium": "helium",
+    "rubidium": "rubidium",
+    "whiteDwarf": "white dwarf",
+    "sun": "Sun",
+    "wavelength": "Thermal wavelength λ",
+    "spacing": "Distance between particles",
+    "verdict": "Classical law",
+    "holds": "holds",
+    "strained": "begins to fail",
+    "fails": "fails",
+    "temperature": "Temperature",
+    "guide": {
+      "items": {
+        "wavelength": {
+          "label": "Thermal wavelength",
+          "text": "The size of the wave that goes with a particle at this temperature. It grows as the gas is cooled."
+        },
+        "spacing": {
+          "label": "Distance between particles",
+          "text": "The cube root of the volume per particle."
+        },
+        "degeneracy": {
+          "label": "nλ³",
+          "text": "The number of particles in a cube of one thermal wavelength. It is 1 on the line."
+        },
+        "verdict": {
+          "label": "Classical law",
+          "text": "It holds while nλ³ is below 0.01, begins to fail up to 1, and fails above. The first limit is a matter of taste: there the pressure of the gas is off by less than 0.2 %."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Heats or cools the chosen gas without changing its density. The ringed mark moves, and the original place stays on the map."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "Air at 1 atm and 300 K, treated as nitrogen; conduction electrons in copper at 300 K; liquid helium at its boiling point; the rubidium cloud of 1995 at 170 nK; electrons in a white dwarf and at the centre of the Sun. Round marks are bosons, square marks fermions. A new choice moves the line, which depends on the particle's mass."
+        }
+      },
+      "formulas": {
+        "wavelength": "The thermal wavelength of a particle of mass m.",
+        "degeneracy": "The degeneracy parameter."
+      },
+      "try": {
+        "1": "Choose air. Its wavelength is 19 pm and its molecules are 3.4 nm apart. Now cool it: only at about 9 mK would nλ³ reach 1. Real air is solid long before.",
+        "2": "Choose copper, whose map place is the electrons' at 300 K. Heat them until nλ³ falls to 1. That takes about 107,000 K.",
+        "3": "Choose helium. It boils at 4.2 K with nλ³ = 1.4. Cool it to 2.2 K and the value rises to almost 4.",
+        "4": "Choose rubidium and cool it below 170 nK. The value passes 1 at 66 nK if the density stays the same. In the experiment it did not, because the atoms gathered in the middle of the trap."
+      },
+      "limits": "The map treats every substance as an ideal gas with no forces between particles, which is poor for liquid helium, and the condensation of a trapped cloud is not that of a gas in a box. In the white dwarf the electrons are fast enough for relativity to matter, which the wavelength used here leaves out."
+    }
+  },
+  "gibbsCrossing": {
+    "aria": "Graph of the Gibbs free energy of ice and of liquid water against temperature, two falling curves that cross at the melting point, above a graph of their difference",
+    "curvesAxis": "G, zero at 0 °C (kJ/mol)",
+    "gapAxis": "ΔG of melting (J/mol)",
+    "tempAxis": "Temperature (K)",
+    "ice": "ice",
+    "water": "water",
+    "both": "both, in equilibrium",
+    "stays": "above zero: ice stays",
+    "melts": "below zero: ice melts",
+    "stable": "Stable",
+    "crossing": "Curves cross at",
+    "temperature": "Temperature",
+    "dissolved": "Dissolved particles",
+    "guide": {
+      "items": {
+        "ice": {
+          "label": "Ice",
+          "text": "The solid curve is the Gibbs free energy of one mole of ice. Its slope is minus the entropy of ice, about 41 J/(mol·K) at 0 °C."
+        },
+        "water": {
+          "label": "Water",
+          "text": "The dashed curve is the same for liquid water. It falls more steeply, because water has more entropy: about 63 J/(mol·K) at 0 °C."
+        },
+        "stable": {
+          "label": "Stable",
+          "text": "The phase with the lower curve at the chosen temperature. The filled point marks it, and the arrow shows which way a change would go."
+        },
+        "dH": {
+          "label": "ΔH",
+          "text": "The heat that one mole of ice takes in when it melts. It counts against melting."
+        },
+        "tdS": {
+          "label": "T ΔS",
+          "text": "The gain in entropy on melting, times the temperature. It counts in favour of melting."
+        },
+        "dG": {
+          "label": "ΔG",
+          "text": "ΔH minus T ΔS, the height of the water curve above the ice curve. While it is positive, ice does not melt."
+        },
+        "crossing": {
+          "label": "Curves cross at",
+          "text": "The temperature at which both phases have the same Gibbs free energy per mole, and so the same chemical potential. This is the melting point."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "From 25 °C below freezing to 25 °C above it."
+        },
+        "dissolved": {
+          "label": "Dissolved particles",
+          "text": "Their share among all the particles in the water, up to 10 %. Sea water has about 2 %. The ice stays pure."
+        }
+      },
+      "formulas": {
+        "change": "The change in Gibbs free energy when one mole of ice melts.",
+        "slope": "The slope of G against temperature is minus the entropy, so both curves fall and the one with more entropy falls faster.",
+        "dissolved": "What dissolved particles do to the water curve. x is their share of all particles."
+      },
+      "try": {
+        "1": "Start at −10 °C. Ice has the lower curve. Melting would raise G by about 213 J/mol, and so it does not happen.",
+        "2": "Go to 0 °C. ΔH and T ΔS are both 6010 J/mol, ΔG is zero, and ice and water can stand side by side.",
+        "3": "Go on to +10 °C. Now the entropy counts for more, and ΔG is about −227 J/mol. The ice melts.",
+        "4": "Return to −1 °C and set 2 % dissolved. The water curve sinks, the crossing moves to about 271 K, and at −1 °C the ice now melts."
+      },
+      "limits": "Only differences in G can be measured, so both curves are set to zero at 0 °C and one atmosphere for pure water. The heat capacities are taken as constant, which is a fair approximation over this range. The salt water is treated as an ideal solution, and real salt water departs a little from that when it is strong. The figure says which phase is stable, not how fast the change comes: pure water can be cooled well below 0 °C before it freezes."
+    }
+  },
+  "demonLedger": {
+    "aria": "Molecules in a box with a guarded door, the cells of the demon's memory below it, and a graph of the entropy of the gas, the memory, the surroundings and their sum",
+    "entropyAxis": "Entropy since the start (k)",
+    "timeAxis": "Time",
+    "memoryTitle": "Memory: {used} of {all} cells",
+    "gas": "Gas",
+    "memory": "To wipe the memory",
+    "surroundings": "Surroundings",
+    "total": "Sum",
+    "capacity": "Size of the memory",
+    "bits": "{count} cells",
+    "limit": "Counts as fast above",
+    "guide": {
+      "items": {
+        "gas": {
+          "label": "Gas",
+          "text": "The entropy of the gas compared with the start, in units of Boltzmann's constant k, worked out from the number of molecules and the temperature in each half. The demon makes it fall."
+        },
+        "memory": {
+          "label": "To wipe the memory",
+          "text": "The least entropy that wiping the filled cells will give to the surroundings: ln 2 for each cell. A full square stands for let through, a low mark for turned back."
+        },
+        "surroundings": {
+          "label": "Surroundings",
+          "text": "What the surroundings have already received. It rises in a step each time the memory is full and has to be wiped."
+        },
+        "total": {
+          "label": "Sum",
+          "text": "Gas, memory and surroundings together. It never falls below zero."
+        },
+        "capacity": {
+          "label": "Size of the memory",
+          "text": "How many decisions the demon can note before he has to wipe. The largest memory lasts for the whole run."
+        },
+        "limit": {
+          "label": "Counts as fast above",
+          "text": "The speed that separates fast from slow, as a multiple of the typical speed at the start. Filled discs are faster, open rings slower."
+        },
+        "scrub": {
+          "label": "Time",
+          "text": "One unit is about the time a molecule needs to cross one half."
+        }
+      },
+      "formulas": {
+        "gas": "Entropy of the gas compared with the start. Nᵢ and Tᵢ are the number and the temperature in each half, N and T those of the whole gas. This form is for a flat gas; in space the temperature term is one and a half times as large.",
+        "total": "The second law with the demon counted in. Every decision fills one cell."
+      },
+      "try": {
+        "1": "Play the run. Half B ends far hotter than half A, and the entropy of the gas is down by about 67 k.",
+        "2": "Compare that with the sum. The demon has filled 539 cells to get there, and they count for 374 k. The sum ends near +307 k.",
+        "3": "Set the memory to 640 cells. Now it is never wiped, and the surroundings receive nothing. The sum is the same: the bill is only put off.",
+        "4": "Set it to 64 cells. The demon has to wipe every few moments, and the surroundings fill up in small steps. The sum has not changed."
+      },
+      "limits": "A flat gas of 200 molecules in slow motion. Molecules close to each other collide now and then by lot. The demon notes one yes or no for each molecule that comes to the hole, and each filled cell is counted at the least that wiping it can cost. A cleverer demon could pack his notes more tightly, and a real one would pay far more. Where several molecules arrive at almost the same moment, those let through are written first."
+    }
+  },
+  "szilardEngine": {
+    "aria": "A box with one molecule, a partition that becomes a piston and lifts a weight, a memory of one cell, and bars for the work gained, the heat of wiping and the net",
+    "steps": {
+      "insert": "1. Slide in the partition",
+      "look": "2. Look: which half is it in?",
+      "push": "3. Let the molecule push",
+      "wipe": "4. Wipe the note"
+    },
+    "work": "Work gained",
+    "heat": "Heat of wiping",
+    "net": "Net",
+    "memory": "Memory",
+    "memoryName": "Memory",
+    "blank": "blank",
+    "half": "Molecule is found in",
+    "temperature": "Temperature",
+    "waste": "Heat of wiping / least",
+    "guide": {
+      "items": {
+        "work": {
+          "label": "Work gained",
+          "text": "What the molecule has done on the weight, in zeptojoules. 1 zJ is 10⁻²¹ J. The outline shows where the bar will end."
+        },
+        "heat": {
+          "label": "Heat of wiping",
+          "text": "The heat given to the surroundings while the note is wiped. The same amount of work has to be put in, so its bar points the other way."
+        },
+        "net": {
+          "label": "Net",
+          "text": "Work gained minus work spent on wiping. At the end of a cycle it is zero at best."
+        },
+        "memory": {
+          "label": "Memory",
+          "text": "One cell. It is blank at the start, holds A or B after the look, and has to be blank again before the next cycle."
+        },
+        "half": {
+          "label": "Molecule is found in",
+          "text": "Which half the molecule is in when the partition comes down. The demon cannot choose it, but he has to hang the weight on the correct side."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "The temperature of the walls. Work and heat both grow with it in proportion."
+        },
+        "waste": {
+          "label": "Heat of wiping / least",
+          "text": "How much heat the wiping gives off, as a multiple of the least possible amount. 1 is the ideal case, infinitely slow."
+        },
+        "scrub": {
+          "label": "Time",
+          "text": "Drag through the cycle."
+        }
+      },
+      "formulas": {
+        "work": "Work of one molecule whose room grows slowly from half the box to the whole.",
+        "heat": "The least heat given off when one cell of memory is wiped."
+      },
+      "try": {
+        "1": "Play the cycle at 300 K. The work reaches 2.87 zJ, and wiping takes exactly the same away. The net is zero.",
+        "2": "Stop after step 3. The net is positive, but there is still a letter in the memory. The cycle is not finished.",
+        "3": "Choose B. The piston moves the other way, and the weight hangs on the other side. Nothing in the account changes.",
+        "4": "Make the wiping wasteful, 1.5 times the least. Now the demon loses 1.44 zJ in each cycle. Raise the temperature, and he loses more."
+      },
+      "limits": "A thought experiment, slowed down. The molecule should cross the box a great many times while the piston moves; only a few crossings are shown. Its push is averaged, and the weight stands for a load that is made lighter as the push gets weaker. Moving the partition in and out is taken to be free of friction, and the look is taken to cost nothing, as Bennett argued it can. Szilard himself put the cost at the look."
+    }
+  },
+  "workFromBath": {
+    "aria": "A gas in a cylinder standing in a bath pushes a piston out against a load. The graph shows the most work it can do and the work it does, against its volume",
+    "bath": "bath, 300 K",
+    "workAxis": "work (kJ)",
+    "volumeAxis": "volume of the gas (L)",
+    "limit": "Fall of F",
+    "work": "Work done",
+    "heat": "Heat from the bath",
+    "wasted": "Work missed",
+    "volume": "Volume",
+    "resistance": "Push of the load / push of the gas",
+    "guide": {
+      "items": {
+        "limit": {
+          "label": "Fall of F",
+          "text": "How far the Helmholtz free energy has dropped since the gas had 10 litres. No way of getting from there to here gives more work than this."
+        },
+        "work": {
+          "label": "Work done",
+          "text": "The work the gas has done on the load."
+        },
+        "heat": {
+          "label": "Heat from the bath",
+          "text": "The energy of an ideal gas does not change at a fixed temperature, so every joule of work comes in from the bath as heat."
+        },
+        "wasted": {
+          "label": "Work missed",
+          "text": "The part of the limit that was not used. It equals the temperature times the entropy that was made on the way."
+        },
+        "volume": {
+          "label": "Volume",
+          "text": "How far the piston has moved. The gas starts with 10 litres."
+        },
+        "resistance": {
+          "label": "Push of the load / push of the gas",
+          "text": "How hard the load pushes back, compared with the gas. At 100 % the piston only creeps. At 0 % there is nothing to push against."
+        }
+      },
+      "formulas": {
+        "limit": "The work is at most the fall of the free energy, if the system starts and ends at the temperature of the bath.",
+        "gas": "The fall of F when n moles of an ideal gas grow from one volume to another at a fixed temperature."
+      },
+      "try": {
+        "1": "Let the gas out to 25 L with a load of 70 %. It does 1600 J of work. The limit is 2286 J.",
+        "2": "Raise the load to 100 %. The two curves meet, and nothing is missed. This is the slow, reversible way.",
+        "3": "Take the load away: 0 %. The gas rushes out, does no work and takes in no heat, and F has fallen just as far.",
+        "4": "Let it out to 40 L. The limit rises to 3458 J, but each further litre adds less, because the pressure is falling."
+      },
+      "limits": "One mole of an ideal gas at 300 K. The load is assumed to follow the falling pressure of the gas in a fixed proportion. The heat shown is the total at the end, when the gas is back at the temperature of the bath. The dots are a sign for the gas, not a count."
+    }
+  },
+  "slidingWall": {
+    "aria": "A vessel divided by a sliding wall between gas A and gas B, and a graph of the free energy of the whole vessel against the place of the wall",
+    "oneMole": "1.0 mol",
+    "energyAxis": "F above its lowest value (kJ)",
+    "shareAxis": "share of the vessel on side A",
+    "energy": "F above its lowest value",
+    "pressureA": "Pressure in A",
+    "pressureB": "Pressure in B",
+    "rest": "Wall at rest at",
+    "wall": "Place of the wall",
+    "moles": "Gas in B",
+    "guide": {
+      "items": {
+        "energy": {
+          "label": "F above its lowest value",
+          "text": "The free energy of both gases together. It is also the most work that the wall can still do on its way to rest."
+        },
+        "pressureA": {
+          "label": "Pressure in A",
+          "text": "One mole of gas in the share of the vessel that A has."
+        },
+        "pressureB": {
+          "label": "Pressure in B",
+          "text": "The gas in B, in the rest of the vessel."
+        },
+        "rest": {
+          "label": "Wall at rest at",
+          "text": "Where the curve is lowest. The pressures are equal there."
+        },
+        "wall": {
+          "label": "Place of the wall",
+          "text": "Holds the wall in place. The arrow shows which way it would be pushed if you let go."
+        },
+        "moles": {
+          "label": "Gas in B",
+          "text": "The amount of gas on side B. Side A always has one mole."
+        }
+      },
+      "formulas": {
+        "slope": "The steepness of F against volume is the pressure, with a minus sign. For the wall, the push from A and the push from B are the two steepnesses, and at the lowest point they cancel."
+      },
+      "try": {
+        "1": "Hold the wall at 0.20 with one mole on each side. A presses with 2.49 bar and B with 0.62. F is 1113 J above its lowest value.",
+        "2": "Move the wall to 0.50. The arrow is gone, the pressures are equal, and F is at its lowest.",
+        "3": "Put 3 moles in B. The lowest point moves to 0.25, so A keeps a quarter of the vessel for a quarter of the gas.",
+        "4": "Hold the wall near one end. F climbs steeply there, since squeezing a gas into a small space costs a lot of work."
+      },
+      "limits": "Two ideal gases in a closed vessel of 50 litres, held at 300 K by a bath. The wall conducts heat, slides without friction and lets nothing through. Ten dots stand for one mole."
+    }
+  },
+  "reactionValley": {
+    "aria": "A vessel with double and single molecules, and a graph of the Gibbs free energy of the gas against the share of the double molecules that has split",
+    "energyAxis": "G against unsplit gas (kJ)",
+    "shareAxis": "share that has split",
+    "energy": "G of the mixture",
+    "way": "Left alone, the gas",
+    "splits": "splits further",
+    "joins": "joins up again",
+    "still": "stays as it is",
+    "rest": "Split at equilibrium",
+    "progress": "Split",
+    "temperature": "Temperature",
+    "guide": {
+      "items": {
+        "energy": {
+          "label": "G of the mixture",
+          "text": "The Gibbs free energy of one mole of N₂O₄ of which this share has split, compared with none split."
+        },
+        "way": {
+          "label": "Left alone, the gas",
+          "text": "Which way the reaction runs by itself: always down the curve."
+        },
+        "rest": {
+          "label": "Split at equilibrium",
+          "text": "The share at the lowest point of the curve. The reaction comes to rest there from both sides."
+        },
+        "standard": {
+          "label": "Standard free energy",
+          "text": "The difference between the two ends, one mole of N₂O₄ against two moles of NO₂, each pure and at 1 bar. The dashed line joins them: it is G if the two gases were kept apart."
+        },
+        "constant": {
+          "label": "Equilibrium constant",
+          "text": "It follows from the standard free energy. Below 1 the balance lies nearer to N₂O₄, above 1 nearer to NO₂."
+        },
+        "progress": {
+          "label": "Split",
+          "text": "The share of the N₂O₄ that you let split. Pairs in the vessel are N₂O₄, single rings are NO₂."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "A higher temperature gives the entropy more weight and lowers the NO₂ end."
+        }
+      },
+      "formulas": {
+        "mix": "The straight line between the two ends, plus the gain from mixing the two gases. The last term is never positive.",
+        "constant": "The difference between the ends fixes the equilibrium constant, and with it the place of the lowest point."
+      },
+      "try": {
+        "1": "Start at 300 K with 60 % split. G is above its lowest value, and the gas joins up again until 20 % is split.",
+        "2": "Go to 0 %. Splitting costs energy, and ΔG° is +4.41 kJ/mol. The gas splits all the same, because the first bit of mixing brings G down.",
+        "3": "Raise the temperature to 325 K. The two ends are now level, and 45 % is split.",
+        "4": "At 350 K the NO₂ end is the lower one, and 73 % is split. It never reaches 100 %."
+      },
+      "limits": "Both gases are treated as ideal, at a total pressure of 1 bar, with heats of formation and entropies from the NIST tables at 25 °C taken as constant. The twenty-five molecules in the vessel only show the share. Below about 294 K at this pressure N₂O₄ is a liquid, so the slider stops there."
+    }
+  },
+  "tangentFoot": {
+    "aria": "Two graphs with one scale of energy: energy against entropy with a tangent line, and free energy against temperature. A dotted line joins the foot of the tangent to the second curve",
+    "entropy": "Entropy S",
+    "energy": "Energy U",
+    "slope": "Slope T",
+    "foot": "Foot F",
+    "temperature": "Slope of the tangent, T",
+    "show": "Show",
+    "one": "curve and tangent",
+    "many": "tangents only",
+    "guide": {
+      "items": {
+        "entropy": {
+          "label": "Entropy S",
+          "text": "Where the tangent touches the first curve, along the axis. It is also the steepness of the second curve, with a minus sign."
+        },
+        "energy": {
+          "label": "Energy U",
+          "text": "The first curve: the mean energy of the oscillator for each value of its entropy."
+        },
+        "slope": {
+          "label": "Slope T",
+          "text": "The steepness of the first curve at the point of contact. In thermodynamics this slope is the temperature."
+        },
+        "foot": {
+          "label": "Foot F",
+          "text": "Where the tangent meets the energy axis. Going down from U along a line of slope T over the distance S gives F = U − TS."
+        },
+        "transform": {
+          "label": "Second curve",
+          "text": "The heights of all the feet, each drawn above its own slope. This is the Legendre transform, up to a sign."
+        },
+        "temperature": {
+          "label": "Slope of the tangent, T",
+          "text": "Rolls the tangent along the curve."
+        },
+        "show": {
+          "label": "Show",
+          "text": "Tangents only: the first curve is taken away and eleven of its tangents are drawn."
+        }
+      },
+      "formulas": {
+        "foot": "The tangent has slope T and passes through the point S, U. It meets the axis at U minus T times S.",
+        "back": "The way back: the slope of the second curve gives S, and with it U."
+      },
+      "try": {
+        "1": "Set T to 1.5. The tangent touches at S = 1.42 and U = 1.06, and its foot is at −1.08. The same height appears in the second graph above T = 1.5.",
+        "2": "Lower T to 0.2. The tangent lies almost flat, and its foot is almost at zero.",
+        "3": "Show the tangents only. The curve is not drawn, but you can see it: the lines wrap round it. Slopes and feet hold all that the curve held.",
+        "4": "Raise T step by step and watch the foot. It sinks faster and faster, because the entropy, the steepness of the second curve, keeps growing."
+      },
+      "limits": "The example is one oscillator with evenly spaced energy levels, such as one vibration of a crystal. ε is the gap between two levels and k is Boltzmann's constant. The energy of the lowest level is counted as zero."
+    }
+  },
+  "rectangleSplit": {
+    "aria": "A graph of momentum against velocity. A rectangle under one point of the curve is divided by the curve into an area below it and an area beside it",
+    "momentumAxis": "momentum p (mc)",
+    "velocityAxis": "velocity v (c)",
+    "momentum": "Momentum p",
+    "rectangle": "Rectangle p·v",
+    "under": "Area under the curve, L",
+    "beside": "Area beside it, H",
+    "velocity": "Velocity",
+    "law": "Law of motion",
+    "newton": "Newton",
+    "einstein": "Einstein",
+    "guide": {
+      "items": {
+        "momentum": {
+          "label": "Momentum p",
+          "text": "The curve. In Newton's mechanics it is the straight line mv. In relativity it rises without limit towards the speed of light."
+        },
+        "rectangle": {
+          "label": "Rectangle p·v",
+          "text": "Momentum times velocity at the chosen point. The two areas always add up to it."
+        },
+        "under": {
+          "label": "Area under the curve, L",
+          "text": "Momentum added up over the velocity. For a free body this is the Lagrangian, a function of velocity, counted from its value at rest."
+        },
+        "beside": {
+          "label": "Area beside it, H",
+          "text": "Velocity added up over the momentum. This is the Hamiltonian, a function of momentum: here the kinetic energy. It is hatched."
+        },
+        "velocity": {
+          "label": "Velocity",
+          "text": "Moves the point along the curve."
+        },
+        "law": {
+          "label": "Law of motion",
+          "text": "Newton's straight line or Einstein's curve."
+        }
+      },
+      "formulas": {
+        "split": "The rectangle minus one area is the other. This is the Legendre transform, read either way.",
+        "slopes": "Each function gives the other variable as its slope."
+      },
+      "try": {
+        "1": "Choose Newton. The line cuts the rectangle into two equal triangles, so L and H have the same value, ½mv², whatever the velocity.",
+        "2": "Choose Einstein at 0.80 c. The areas are now different: L = 0.400 and H = 0.667 mc². Their sum is still the rectangle, 1.067.",
+        "3": "Go down to 0.20 c. The two areas are almost equal again: at low speed Newton's mechanics is recovered.",
+        "4": "Go up to 0.90 c. H grows to 1.294 mc², the kinetic energy of the body, while L stays below 1."
+      },
+      "limits": "A free body moving along a line, with no potential energy. With one, L loses it and H gains it, and the picture is the same."
+    }
+  },
+  "resetOrFlip": {
+    "aria": "Eight boxes, each with one molecule that stands for a bit. In a reset pistons press every molecule into the half that means 0. In a flip the boxes are turned round. A bar shows the heat given off",
+    "steps": {
+      "stored": "Eight bits are stored",
+      "reset": "All are pressed into half 0",
+      "flip": "Every box is turned round",
+      "done": "Done"
+    },
+    "heatBar": "heat given off, at least",
+    "before": "Stored at first",
+    "after": "Stored now",
+    "heat": "Heat given off",
+    "back": "Can it be undone?",
+    "yes": "yes",
+    "no": "no",
+    "action": "Do",
+    "reset": "reset to 0",
+    "flip": "flip",
+    "start": "Number stored",
+    "guide": {
+      "items": {
+        "before": {
+          "label": "Stored at first",
+          "text": "The number at the start, written with eight bits. A molecule in the first half of its box means 0, in the second half 1."
+        },
+        "after": {
+          "label": "Stored now",
+          "text": "What the boxes hold when it is over."
+        },
+        "heat": {
+          "label": "Heat given off",
+          "text": "The least heat that goes to the surroundings, in zeptojoules. 1 zJ is 10⁻²¹ J. The outline shows the total for a reset of eight bits."
+        },
+        "back": {
+          "label": "Can it be undone?",
+          "text": "Whether the number at the start can be worked out from what is left."
+        },
+        "action": {
+          "label": "Do",
+          "text": "A reset puts 0 in every box, whatever was there. A flip turns every 0 into 1 and every 1 into 0."
+        },
+        "start": {
+          "label": "Number stored",
+          "text": "Any whole number from 0 to 255."
+        },
+        "scrub": {
+          "label": "Time",
+          "text": "Drag through the run."
+        }
+      },
+      "formulas": {
+        "heat": "The least heat for resetting N bits that may hold anything.",
+        "states": "One box out of two halves: the number of possible states falls to one half, and the entropy with it."
+      },
+      "try": {
+        "1": "Reset the number 178. All eight boxes end at 0, and at least 22.97 zJ of heat goes out.",
+        "2": "Store another number and reset it. The result is the same row of zeros. From the end nobody can tell the start.",
+        "3": "Flip 178. The boxes now hold 01001101, which is 77, and no heat is needed. A second flip would bring 178 back.",
+        "4": "Reset 0. The boxes held zeros already, and the pistons give off the same heat, because the machine does not look at what is stored."
+      },
+      "limits": "Idealised and slowed down, at 300 K. The pistons should move infinitely slowly, and the molecules should cross their boxes a great many times on the way. Turning a box is taken to be free of friction. A machine that reads a bit first can do better with one it knows, but then the record of the reading is a memory too."
+    }
+  },
+  "erasureHaste": {
+    "aria": "A graph of the mean heat given off when one bit is erased, against the time taken. The curve comes down towards a floor at 0.69 kT",
+    "heatAxis": "mean heat per bit (kT)",
+    "timeAxis": "time taken (s)",
+    "floorName": "below Landauer's bound",
+    "heat": "Mean heat",
+    "floor": "Landauer's bound",
+    "extra": "Price of haste",
+    "time": "Time taken",
+    "drag": "Friction / friction in water",
+    "guide": {
+      "items": {
+        "heat": {
+          "label": "Mean heat",
+          "text": "Heat given off for one erased bit, averaged over many runs, in units of kT. At 300 K one kT is 4.14 × 10⁻²¹ J."
+        },
+        "floor": {
+          "label": "Landauer's bound",
+          "text": "ln 2, or 0.69 kT. The mean cannot go below it, however slowly you work."
+        },
+        "extra": {
+          "label": "Price of haste",
+          "text": "What friction adds. It is halved when the time is doubled."
+        },
+        "time": {
+          "label": "Time taken",
+          "text": "How long the bead is dragged over to the side that means 0."
+        },
+        "drag": {
+          "label": "Friction / friction in water",
+          "text": "1 is the real experiment. Other values show the same memory in a thinner or thicker liquid, and are calculated."
+        }
+      },
+      "formulas": {
+        "heat": "The bound, plus a part that falls as one over the time. The Lyon group fitted B = 8.15 s to their measurements."
+      },
+      "try": {
+        "1": "Take 5 s. The mean heat is 2.32 kT, more than three times the bound.",
+        "2": "Take 40 s, the longest time in the experiment. The heat is down to 0.90 kT.",
+        "3": "Take 60 s. It is 0.83 kT. The curve keeps falling and never crosses the floor.",
+        "4": "Go back to 10 s and cut the friction to a tenth. The heat falls from 1.51 to 0.77 kT, and the floor stays where it is."
+      },
+      "limits": "The curve is the formula that the authors fitted to their measurements in 2015, not the measured points. The pale band is their error, 0.15 kT either way. Beyond 40 s, and for any other friction, the curve is an extrapolation. It counts only the runs that ended on the right side. Single runs scatter widely, and some give off less than the bound."
+    }
+  },
+  "wrongNote": {
+    "aria": "Two boxes with a piston, one after a right note and one after a wrong note, and a graph of the mean work against how far the piston is let out",
+    "rightName": "note is right",
+    "wrongName": "note is wrong",
+    "workAxis": "mean work per cycle (zJ)",
+    "roomAxis": "room of the noted half (share)",
+    "mean": "Mean work",
+    "best": "Best possible",
+    "bits": "Learnt from the look",
+    "error": "Notes that are wrong",
+    "room": "Let the piston out to",
+    "right": "Right",
+    "wrong": "Wrong",
+    "guide": {
+      "items": {
+        "mean": {
+          "label": "Mean work",
+          "text": "The work per cycle, averaged over right and wrong notes, before the note is wiped. 1 zJ is 10⁻²¹ J."
+        },
+        "best": {
+          "label": "Best possible",
+          "text": "The top of the curve. It lies where the share of the box equals the share of right notes."
+        },
+        "bits": {
+          "label": "Learnt from the look",
+          "text": "How much the note says about the molecule. A sure note is worth 1 bit, a coin toss 0."
+        },
+        "right": {
+          "label": "Note is right",
+          "text": "How often this happens, and the work it gives. The molecule is in the part that grows and pushes the piston."
+        },
+        "wrong": {
+          "label": "Note is wrong",
+          "text": "How often this happens, and the work it costs. The molecule is in the part that shrinks and has to be squeezed."
+        },
+        "error": {
+          "label": "Notes that are wrong",
+          "text": "The share of looks that end with the wrong half in the notebook."
+        },
+        "room": {
+          "label": "Let the piston out to",
+          "text": "Where the piston stops. It starts in the middle, at 0.50."
+        }
+      },
+      "formulas": {
+        "mean": "Mean work when the noted half grows from one half to the share v and a share e of the notes is wrong.",
+        "best": "The most work there is, at v = 1 − e. The bracket is the information in the note, in bits."
+      },
+      "try": {
+        "1": "With 10 % wrong notes, let the piston out to 0.70. The mean work is 1.04 zJ.",
+        "2": "Go on to 0.90, the best place. A right note gives 2.43 zJ, a wrong one costs 6.67, and the mean is 1.52 zJ. The perfect engine gets 2.87.",
+        "3": "Go on to 0.99. The mean falls to 0.93 zJ, because the rare wrong note now costs a great deal.",
+        "4": "Make half of the notes wrong. The best the engine can do is to leave the piston in the middle and get nothing."
+      },
+      "limits": "One molecule at 300 K, every movement infinitely slow, no friction. The work shown is before the note is wiped. Wiping costs at least 2.87 zJ, whether the note is right or wrong, so the net of a full cycle is never above zero."
+    }
+  },
+  "stateProduct": {
+    "aria": "A rectangle divided into eight smaller ones. The terms of part A, two of them, are marked along its height and the terms of part B, four of them, along its width. Each small rectangle is one pair of states and its area is the term of that pair",
+    "axisA": "terms of A",
+    "axisB": "terms of B",
+    "zA": "Z of A",
+    "zB": "Z of B",
+    "product": "Z of A × Z of B",
+    "pairs": "All eight pairs added",
+    "temperature": "Temperature",
+    "gapA": "Spacing in A",
+    "gapB": "Spacing in B",
+    "guide": {
+      "items": {
+        "zA": {
+          "label": "Z of A",
+          "text": "The height of the filled rectangle: the two Boltzmann factors of part A, one above the other."
+        },
+        "zB": {
+          "label": "Z of B",
+          "text": "Its width: the four Boltzmann factors of part B, end to end."
+        },
+        "product": {
+          "label": "Z of A × Z of B",
+          "text": "The area of the filled rectangle, height times width."
+        },
+        "pairs": {
+          "label": "All eight pairs added",
+          "text": "Calculated the long way: the Boltzmann factor of the total energy for every pair of states, added up. Point at a small rectangle to see it stand out."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "From 50 to 2000 K, the same for both parts."
+        },
+        "gapA": {
+          "label": "Spacing in A",
+          "text": "Energy between the two states of part A."
+        },
+        "gapB": {
+          "label": "Spacing in B",
+          "text": "Energy from each state of part B to the next."
+        }
+      },
+      "formulas": {
+        "pair": "The energies of the parts add, so their Boltzmann factors multiply.",
+        "product": "Adding up all pairs of states gives the product of the two sums.",
+        "many": "For N equal parts that can be told apart."
+      },
+      "try": {
+        "1": "Start at 300 K with 25 and 40 meV. The rectangle is 1.380 high and 1.268 wide, and its area is 1.750. The eight pairs add up to the same number.",
+        "2": "Raise the temperature to 2000 K. The rectangle grows to 1.865 by 2.920 and nearly fills the dashed frame, which holds all eight states at full weight.",
+        "3": "Go down to 50 K. Only one square with side 1 is left: both parts are in their lowest state.",
+        "4": "Change the spacing in A. The height follows and the width does not, because the parts know nothing of each other."
+      },
+      "limits": "The product rule needs two parts that do not act on each other, so that the energy of a pair is the sum of two energies. Identical atoms in a gas need a further division by the number of ways to exchange them, which this figure does not show."
+    }
+  },
+  "bathContact": {
+    "aria": "Above, the energy of three oscillators against time, jumping up and down as quanta come and go. Below, bars with the share of the time spent at each energy, and a row of circles with the canonical law",
+    "energyAxis": "energy of the system (ε)",
+    "timeAxis": "time (s)",
+    "shareAxis": "share of the time (%)",
+    "quantaAxis": "energy of the system (ε)",
+    "law": "circles: canonical law",
+    "now": "Energy now",
+    "mean": "Mean so far",
+    "spread": "Spread so far",
+    "expected": "Spread, exact",
+    "bath": "Oscillators in the bath",
+    "guide": {
+      "items": {
+        "now": {
+          "label": "Energy now",
+          "text": "Quanta held by the three oscillators of the system at this moment. A quantum is one energy step, ε."
+        },
+        "mean": {
+          "label": "Mean so far",
+          "text": "Average energy since the start. The exact value is 3 ε for every bath, one quantum for each oscillator."
+        },
+        "spread": {
+          "label": "Spread so far",
+          "text": "Standard deviation of the energy since the start. The bars show the same record in full."
+        },
+        "expected": {
+          "label": "Spread, exact",
+          "text": "What the spread comes to after an endless time with this bath, from counting all the states."
+        },
+        "law": {
+          "label": "Canonical law",
+          "text": "The share at each energy if the bath had no end: the number of states of the system there, times the Boltzmann factor, divided by Z."
+        },
+        "run": {
+          "label": "Time",
+          "text": "Drag to go back and forth in the run."
+        },
+        "bath": {
+          "label": "Oscillators in the bath",
+          "text": "3, 30 or 300. Each has one quantum on average, so the temperature is the same."
+        }
+      },
+      "formulas": {
+        "law": "The chance of an energy E. Here Ω(E) is the number of states the system has at that energy.",
+        "temperature": "The temperature of an endless bath with one quantum for each oscillator."
+      },
+      "try": {
+        "1": "Let it run with 300 oscillators in the bath. The energy jumps between 0 and more than 10, and the bars settle near the circles.",
+        "2": "Look at the end of the run. The mean is about 3.2 ε and the spread about 2.5 ε, nearly as large as the mean. Three oscillators have no steady energy.",
+        "3": "Choose a bath of 3. There are only 6 quanta in all, so the energy can never pass 6, and the bars leave the circles.",
+        "4": "Choose 30. The bars come much closer to the circles, and the exact spread is 2.30 ε against 2.43 ε for the bath of 300."
+      },
+      "limits": "This is a simulated model, not a measurement. Quanta hop between two oscillators picked at random, which makes all states of the whole equally likely. The time scale is arbitrary. The run is short, so the bars keep some chance irregularity."
+    }
+  },
+  "energyPeak": {
+    "aria": "Two graphs over the energy per atom. The upper one has a rising curve, the number of states, and a falling dashed curve, the Boltzmann factor. The lower one shows their product, a peak with its mean and spread marked",
+    "states": "states",
+    "factor": "Boltzmann factor",
+    "peakAxis": "probability (highest = 1)",
+    "energyAxis": "energy per atom (meV)",
+    "mean": "Mean energy per atom",
+    "likeliest": "Most probable",
+    "spread": "Spread",
+    "atoms": "Atoms in the gas",
+    "temperature": "Temperature",
+    "guide": {
+      "items": {
+        "mean": {
+          "label": "Mean energy per atom",
+          "text": "Three halves of k_BT, whatever the number of atoms. The dashed upright line."
+        },
+        "likeliest": {
+          "label": "Most probable",
+          "text": "The energy at the top of the peak. It lies below the mean by k_BT/N."
+        },
+        "spread": {
+          "label": "Spread",
+          "text": "Standard deviation of the energy as a share of its mean. The tinted band reaches this far on each side of the mean."
+        },
+        "states": {
+          "label": "States",
+          "text": "How many states the gas has at this energy, against the number at the end of the axis. The solid curve."
+        },
+        "factor": {
+          "label": "Boltzmann factor",
+          "text": "How likely one single state of this energy is, against one of energy zero. The dashed curve."
+        },
+        "atoms": {
+          "label": "Atoms in the gas",
+          "text": "From 1 to 300. The whole gas exchanges energy with its surroundings."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "The temperature of the surroundings."
+        }
+      },
+      "formulas": {
+        "product": "The chance of an energy is the number of states there times the Boltzmann factor.",
+        "spread": "The relative spread for a gas of N atoms."
+      },
+      "try": {
+        "1": "Start with 10 atoms at 300 K. States rise, the factor falls, and their product is a broad peak: 38.8 meV per atom, give or take 26 %.",
+        "2": "Go to one atom. The spread is 82 %. A single atom has no typical energy.",
+        "3": "Go to 300 atoms. The mean is still 38.8 meV, but the spread is down to 4.7 %.",
+        "4": "Raise the temperature to 600 K. The mean doubles to 77.6 meV and the relative spread stays the same."
+      },
+      "limits": "An ideal gas of single atoms. Each upper curve is scaled to 1 at its own highest point, because the real numbers of states are far too large to draw. With 10²³ atoms the spread would be 2.6 parts in 10¹², much thinner than any line on a screen."
+    }
+  },
+  "openWindow": {
+    "aria": "Molecules fly about in a box with a dashed window in its middle. Below, a graph of the number inside the window against time, and beside it how often each number came up, with the curve of Poisson's law",
+    "countAxis": "number inside",
+    "timeAxis": "time (s)",
+    "shareAxis": "share",
+    "law": "Poisson",
+    "now": "Inside now",
+    "mean": "Mean so far",
+    "spread": "Spread so far",
+    "root": "√ of the mean",
+    "window": "Size of the window",
+    "molecules": "Molecules in the box",
+    "guide": {
+      "items": {
+        "now": {
+          "label": "Inside now",
+          "text": "Molecules inside the dashed window at this moment. They are drawn larger."
+        },
+        "mean": {
+          "label": "Mean so far",
+          "text": "Average number since the start. The dashed line is the exact mean: the share of the area times the number of molecules in the box."
+        },
+        "spread": {
+          "label": "Spread so far",
+          "text": "Standard deviation of the number since the start. The bars show how much of the time each number was present."
+        },
+        "root": {
+          "label": "√ of the mean",
+          "text": "The spread expected for an ideal gas with endless surroundings. The curve beside the bars is the full law for that case."
+        },
+        "run": {
+          "label": "Time",
+          "text": "Drag to go back and forth in the run."
+        },
+        "window": {
+          "label": "Size of the window",
+          "text": "Share of the area of the box, from 1 to 10 %."
+        },
+        "molecules": {
+          "label": "Molecules in the box",
+          "text": "The gas in the box is the reservoir for the window."
+        }
+      },
+      "formulas": {
+        "poisson": "The chance of finding n molecules when the mean is ⟨N⟩.",
+        "spread": "The spread of the number for an ideal gas."
+      },
+      "try": {
+        "1": "Let it run with 400 molecules and a window of 5 %. The mean is 20 and the spread about 5. The number has been as low as 9 and as high as 37.",
+        "2": "Set the window to 1 %. The mean is 4 and the spread about 2, half the mean. At times the window is empty.",
+        "3": "Set 10 %. The mean is 40 and the spread about 6. The spread has grown, but as a share of the mean it is down to 15 %."
+      },
+      "limits": "A simulated gas in two dimensions. The molecules do not hit each other, and the box is drawn wider than it is high while the calculation has it square. The box is not endless, which makes the true spread up to 5 % smaller than the square root. One run is short and strays from the exact values by chance."
+    }
+  },
+  "oxygenSite": {
+    "aria": "A strip divided between empty and with oxygen, above a graph of the share of sites with oxygen against the oxygen pressure. The curve rises steeply and then levels off below 100 percent",
+    "empty": "empty",
+    "full": "with oxygen",
+    "shareAxis": "sites with oxygen (%)",
+    "pressureAxis": "oxygen pressure (mmHg)",
+    "sum": "Grand sum Ξ",
+    "bound": "Mean number bound",
+    "spread": "Its spread",
+    "pressure": "Oxygen pressure",
+    "half": "Half-filling pressure",
+    "guide": {
+      "items": {
+        "sum": {
+          "label": "Grand sum Ξ",
+          "text": "Two terms: 1 for the empty site, and the pressure divided by the half-filling pressure for the site with one molecule."
+        },
+        "empty": {
+          "label": "Empty",
+          "text": "The share of the first term in the sum."
+        },
+        "bound": {
+          "label": "Mean number bound",
+          "text": "The share of the second term. It is the average number of molecules on one site, between 0 and 1."
+        },
+        "spread": {
+          "label": "Its spread",
+          "text": "Standard deviation of the number on one site. The upright bar on the graph. It is largest when the site is half filled."
+        },
+        "pressure": {
+          "label": "Oxygen pressure",
+          "text": "From 0 to 100 mmHg. A higher pressure means a higher chemical potential of the oxygen."
+        },
+        "half": {
+          "label": "Half-filling pressure",
+          "text": "The pressure at which half the sites are filled. A lower value means a stronger hold. The figure starts at 3.7 mmHg, the mean measured for the myoglobin of hoofed land animals."
+        }
+      },
+      "formulas": {
+        "sum": "The grand sum of one site. E is the energy of a bound molecule and μ the chemical potential of the oxygen.",
+        "bound": "The mean number bound."
+      },
+      "try": {
+        "1": "Start at 20 mmHg. Ξ = 6.41 and the site holds a molecule 84 % of the time.",
+        "2": "Go to 4 mmHg, close to the half-filling pressure. The two terms are nearly equal, and the spread is 0.50.",
+        "3": "Go to 100 mmHg. The site is filled 96 % of the time. More pressure can hardly add anything: a full site is full.",
+        "4": "Stay at 20 mmHg and raise the half-filling pressure to 20. The hold is weaker, and only half the sites are filled."
+      },
+      "limits": "One site that holds one molecule at most, and a gas that behaves as ideal. The starting value is a published mean of several species (Wright and Davis, 2015). Haemoglobin has four sites that help each other, and its curve is S-shaped, so this formula does not fit it."
+    }
+  },
+  "waveOverlap": {
+    "aria": "Atoms spread over the picture at their mean distance. Around each is a blurred disc as wide as its thermal wavelength. Two rulers below give the distance and the wavelength",
+    "apart": "waves far smaller than the gaps",
+    "close": "waves about as wide as the gaps",
+    "merged": "waves overlap: quantum gas",
+    "wavelength": "Thermal wavelength",
+    "spacing": "Mean distance",
+    "gas": "Gas",
+    "temperature": "Temperature",
+    "gases": {
+      "argon": "argon, 1 bar",
+      "helium": "liquid helium",
+      "copper": "electrons in copper",
+      "rubidium": "trapped rubidium"
+    },
+    "guide": {
+      "items": {
+        "wavelength": {
+          "label": "Thermal wavelength",
+          "text": "Diameter of each blurred disc, on the same scale as the distances."
+        },
+        "spacing": {
+          "label": "Mean distance",
+          "text": "Cube root of the volume for each particle. It is the ruler below the picture and has the same length on the screen for every gas."
+        },
+        "crowding": {
+          "label": "nλ³",
+          "text": "Particles in a cube one thermal wavelength wide. Far below 1 the gas behaves classically. Near 1 and above it does not."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "Argon at 298 K and 1 bar, liquid helium at 4.22 K, the free electrons in copper at 300 K, or the rubidium cloud of the first condensate at 170 nK. Each keeps its density."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "From 10 nK to 1000 K, in equal steps of the logarithm. The density does not change."
+        }
+      },
+      "formulas": {
+        "wavelength": "The thermal de Broglie wavelength of a particle of mass m.",
+        "spacing": "The mean distance at n particles per unit volume.",
+        "crowding": "How crowded the gas is, in quantum terms."
+      },
+      "try": {
+        "1": "Start with rubidium at 170 nK. The waves are 454 nm wide and the atoms 727 nm apart. They begin to touch.",
+        "2": "Warm it to 1 K. The discs shrink to points. The atoms are as far apart as before, and quantum effects are gone.",
+        "3": "Choose argon. At room temperature the wavelength is 16 pm and the distance 3.45 nm, 216 times as much.",
+        "4": "Choose the electrons in copper. Even at 300 K each wave covers 19 distances. An electron is so light that room temperature is cold for it."
+      },
+      "limits": "A flat picture of a crowd in three dimensions, with places picked at random. The discs show a size, not the shape of a real wave. Helium and copper are not ideal gases, so their nλ³ only tells that quantum effects matter. Cooled this far at a fixed density, argon and helium would long be solid or liquid."
+    }
+  },
+  "wavelengthRange": {
+    "aria": "Graph of thermal wavelength against temperature, both on logarithmic axes. Five particles give five parallel falling lines, and a dashed line marks a tenth of a nanometre",
+    "lengthAxis": "wavelength (m)",
+    "temperatureAxis": "temperature (K)",
+    "atom": "0.1 nm, about one atom",
+    "wavelength": "Thermal wavelength",
+    "atRms": "h/p at the rms speed",
+    "particle": "Particle",
+    "temperature": "Temperature",
+    "particles": {
+      "electron": "electron",
+      "hydrogen": "H₂",
+      "helium": "He",
+      "argon": "Ar",
+      "rubidium": "Rb"
+    },
+    "guide": {
+      "items": {
+        "wavelength": {
+          "label": "Thermal wavelength",
+          "text": "Its value for the chosen particle, at the dot on the strong line."
+        },
+        "atRms": {
+          "label": "h/p at the rms speed",
+          "text": "The ordinary de Broglie wavelength of a particle that moves at the rms speed. It is always 1.45 times the thermal wavelength."
+        },
+        "atom": {
+          "label": "0.1 nm",
+          "text": "The dashed line, roughly the width of an atom."
+        },
+        "particle": {
+          "label": "Particle",
+          "text": "An electron, or a molecule or atom of a gas. The other lines stay in the background."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "From 10 nK to 10,000 K, in equal steps of the logarithm."
+        }
+      },
+      "formulas": {
+        "wavelength": "The thermal wavelength falls as the square root of mass times temperature.",
+        "rms": "The two wavelengths differ by a fixed factor."
+      },
+      "try": {
+        "1": "Start with argon at 300 K: 15.9 pm, about a sixth of the dashed line.",
+        "2": "Choose helium, a tenth of the mass. At the same temperature its wavelength is 50.4 pm, about three times as long.",
+        "3": "Cool the helium. It reaches the dashed line at about 76 K.",
+        "4": "Choose the electron at 300 K. Its wavelength is 4.30 nm, longer than forty atoms side by side."
+      },
+      "limits": "The formula is for particles that move much slower than light. Each line is drawn as if the particle still belonged to a gas, also where the real substance would be solid. An electron at 10 nK is only a line on a graph."
+    }
+  },
+  "matterFlow": {
+    "aria": "Two vessels joined by a tube. Dots move from vessel A to vessel B, which may stand higher. Below, two curves of chemical potential against time: that of A falls slightly, that of B climbs from far below until they meet",
+    "muAxis": "chemical potential (k_BT)",
+    "timeAxis": "time (s)",
+    "inA": "Atoms in A",
+    "inB": "Atoms in B",
+    "step": "B lies higher by",
+    "volume": "Size of B against A",
+    "guide": {
+      "items": {
+        "inA": {
+          "label": "Atoms in A",
+          "text": "Vessel A begins with all 400 atoms."
+        },
+        "inB": {
+          "label": "Atoms in B",
+          "text": "Vessel B begins empty."
+        },
+        "muA": {
+          "label": "μ_A",
+          "text": "Chemical potential in vessel A, counted from its value at the start. The solid curve."
+        },
+        "muB": {
+          "label": "μ_B",
+          "text": "Chemical potential in vessel B, on the same scale. It has two parts: the density, and the energy an atom needs to get up there. In an empty vessel it is minus infinity. The dashed curve."
+        },
+        "run": {
+          "label": "Time",
+          "text": "Drag to go back and forth in the run."
+        },
+        "step": {
+          "label": "B lies higher by",
+          "text": "Extra energy of an atom in B, in units of k_BT. Gravity, or for ions a voltage, can provide it."
+        },
+        "volume": {
+          "label": "Size of B against A",
+          "text": "Volume of B divided by the volume of A."
+        }
+      },
+      "formulas": {
+        "mu": "Chemical potential of an ideal gas where each atom has the extra energy u.",
+        "end": "Equal potentials fix the numbers at the end."
+      },
+      "try": {
+        "1": "Let it run with B higher by 1 k_BT. The flow ends with about 108 atoms in B and 292 in A. The numbers differ and the two curves have met.",
+        "2": "Set the step to 0. Now the same density is reached in both vessels, 200 atoms in each.",
+        "3": "Keep the step at 0 and make B three times as large. B ends with about 300 atoms. The densities are equal again.",
+        "4": "Set the step to 3 with vessels of equal size. Only about 19 atoms stay up in B at a time. Their number wavers a great deal, and μ_B with it."
+      },
+      "limits": "A simulated ideal gas at one temperature. The atoms hop with fixed chances, and their places in the vessels are only drawn. The final numbers in the steps are the exact mean values; a run wavers around them by several atoms. The time scale is arbitrary."
+    }
+  },
+  "gasPotential": {
+    "aria": "Graph of the chemical potential of a gas of single atoms against temperature from 100 to 600 kelvin. The curve is negative everywhere and falls as the gas gets warmer. A dashed curve shows the same gas at 1 bar",
+    "muAxis": "μ (eV)",
+    "temperatureAxis": "temperature (K)",
+    "reference": "dashed: at 1 bar",
+    "gas": "Gas",
+    "temperature": "Temperature",
+    "pressure": "Pressure",
+    "gases": {
+      "helium": "helium",
+      "argon": "argon",
+      "xenon": "xenon"
+    },
+    "guide": {
+      "items": {
+        "mu": {
+          "label": "μ",
+          "text": "Chemical potential of one atom, in electronvolts. Zero is the energy of an atom at rest, far from all others."
+        },
+        "crowding": {
+          "label": "nλ³",
+          "text": "Atoms in a cube one thermal wavelength wide. While it is far below 1 its logarithm is negative, and so is μ."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "Helium, argon or xenon. The heavier the atom, the lower the curve."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "From 100 to 600 K, at a fixed pressure."
+        },
+        "pressure": {
+          "label": "Pressure",
+          "text": "From 0.001 to 10 bar, in equal steps of the logarithm."
+        }
+      },
+      "formulas": {
+        "mu": "Chemical potential of an ideal gas of atoms, n per unit volume.",
+        "pressure": "What a change of pressure does at a fixed temperature."
+      },
+      "try": {
+        "1": "Start with argon at 298 K and 1 bar: μ = −0.414 eV, about 16 times k_BT below zero.",
+        "2": "Raise the pressure to 10 bar. μ goes up by 0.059 eV, to −0.355 eV. Ten times the atoms, and only a small step.",
+        "3": "Go back to 1 bar and heat to 600 K. μ falls to −0.924 eV. The slope of the curve is minus the entropy of one atom.",
+        "4": "Choose helium at 298 K and 1 bar. μ = −0.325 eV, higher than for argon, because a light atom has a longer wavelength."
+      },
+      "limits": "An ideal gas of single atoms in their lowest state. Near 100 K argon at 1 bar is close to the temperature where it turns liquid, and xenon at 1 bar has long been solid there. For those the formula describes a gas that does not exist."
+    }
+  },
+  "westgrenCounts": {
+    "aria": "Above, the number of gold particles seen in a small volume of water at each of 73 looks, drawn as columns of dots. Below, how often each number came up in 1583 looks, with the Poisson law",
+    "countAxis": "Particles in view",
+    "timeAxis": "Time (s)",
+    "shareAxis": "Share of all looks",
+    "numberAxis": "Particles in view",
+    "plate": "{times} times, law {law}",
+    "speed": "{rate}× speed",
+    "now": "In view now",
+    "counts": "Mean of 1583 looks",
+    "deviation": "Mean square deviation",
+    "misplaced": "Off the law",
+    "mean": "Mean of the law (ν)",
+    "guide": {
+      "items": {
+        "now": {
+          "label": "In view now",
+          "text": "The number of particles at the look being drawn. There was one look every 1.39 seconds."
+        },
+        "counts": {
+          "label": "Mean of 1583 looks",
+          "text": "The average of all the counts in the series. The bars show how often each number came up."
+        },
+        "deviation": {
+          "label": "Mean square deviation",
+          "text": "The average of the squared distance from the mean. For independent particles it should be equal to the mean itself."
+        },
+        "misplaced": {
+          "label": "Off the law",
+          "text": "The share of the looks that would have to move to another bar to match the law exactly."
+        },
+        "mean": {
+          "label": "Mean of the law (ν)",
+          "text": "The one number the law needs. The hollow dots show what it predicts for each bar."
+        },
+        "run": {
+          "label": "Time",
+          "text": "Runs through 73 looks in a row, a hundred seconds of the experiment. They are a piece of the whole series."
+        }
+      },
+      "formulas": {
+        "poisson": "The chance of finding n particles when they come and go independently and ν is their mean number.",
+        "spread": "For such particles the mean square deviation equals the mean."
+      },
+      "try": {
+        "1": "Let it run. The volume is empty for six looks in a row, and a little later it holds five particles.",
+        "2": "Compare the mean, 1.43, with the mean square deviation, 1.51. The law wants them equal, and they differ by 6%.",
+        "3": "Set the mean of the law to 1.4. Only 2.4% of the looks are off the law.",
+        "4": "Now set it to 2.0. The law expects too few empty looks, and 19% are off."
+      },
+      "limits": "These are real counts, made by Arne Westgren with gold particles in water and printed in a review by Subrahmanyan Chandrasekhar in 1943. The place of the dots inside a column has no meaning, only their number. The review quotes a mean square deviation of 1.35 for this series, but the table it prints gives the 1.51 shown here."
+    }
+  },
+  "kicksAndDrag": {
+    "aria": "Above, the velocity of one grain against time. Below, the temperature of 400 such grains, with the exact law and the temperature of the liquid",
+    "speedAxis": "One grain: velocity ÷ thermal speed",
+    "heatAxis": "400 grains: temperature (K)",
+    "timeAxis": "Time (memory times)",
+    "now": "Grains now",
+    "settled": "They settle at",
+    "liquid": "Liquid",
+    "never": "never",
+    "drag": "Drag",
+    "kicks": "Kicks",
+    "guide": {
+      "items": {
+        "now": {
+          "label": "Grains now",
+          "text": "The temperature of the 400 simulated grains, from the mean square of their velocities."
+        },
+        "settled": {
+          "label": "They settle at",
+          "text": "The temperature at which kicks bring in as much energy as the drag takes out: 300 K times kicks divided by drag. The smooth curve is the exact approach to it."
+        },
+        "liquid": {
+          "label": "Liquid",
+          "text": "The dashed line, 300 K. At rest in a real liquid the grains must end here."
+        },
+        "one": {
+          "label": "One grain",
+          "text": "The velocity of a single grain, in units of the typical thermal speed. Every grain starts with a shove."
+        },
+        "drag": {
+          "label": "Drag",
+          "text": "How strongly the liquid brakes a moving grain, as a multiple of an ordinary drag."
+        },
+        "kicks": {
+          "label": "Kicks",
+          "text": "The mean square of the random force, as a multiple of what belongs to the ordinary drag at 300 K."
+        },
+        "run": {
+          "label": "Time",
+          "text": "Twelve memory times. In one memory time an ordinary drag slows a grain to 37% of its velocity."
+        }
+      },
+      "formulas": {
+        "balance": "The mean square force per hertz that a drag 1/μ calls for at the temperature T.",
+        "law": "The motion of one grain: the drag slows it, and the random force F keeps it going."
+      },
+      "try": {
+        "1": "Leave both at 1. The shove is forgotten within about two memory times, and the grains stay near 300 K.",
+        "2": "Set the kicks to 0. The drag alone brings every grain to a stop. The liquid would hold grains at absolute zero.",
+        "3": "Set the drag to 0 and the kicks to 1. The grains heat up without limit.",
+        "4": "Now set both to 2, then both to 3. The jitter gets faster, but the grains always settle at 300 K."
+      },
+      "limits": "A simulation with 400 grains, so their temperature scatters by several percent. The motion is along one line, and all grains have the same mass. In a real liquid the two controls cannot be moved apart. That is what the theorem says."
+    }
+  },
+  "restAndRelease": {
+    "aria": "Above, the jitter of a grain held in a light trap. Below, two sets of points that fall on one curve: the fading memory of the jitter, and the return of the grain after a push",
+    "placeAxis": "Grain left alone: position (nm)",
+    "clockAxis": "Time (ms)",
+    "curveAxis": "Two experiments (µm/pN)",
+    "lagAxis": "Time passed (ms)",
+    "jitter": "From the jitter",
+    "release": "From the release",
+    "law": "Law",
+    "fade": "Fading time",
+    "rms": "Typical distance",
+    "stiffness": "Trap stiffness",
+    "viscosity": "Viscosity",
+    "temperature": "Temperature",
+    "guide": {
+      "items": {
+        "jitter": {
+          "label": "From the jitter",
+          "text": "Rings. The mean product of the grain's position now and a time later, divided by kT. Only the undisturbed grain is used. The number is the starting value."
+        },
+        "release": {
+          "label": "From the release",
+          "text": "Squares. A steady push of 0.2 piconewtons is switched off, and the mean position of 400 releases is divided by the push. The number is the starting value."
+        },
+        "law": {
+          "label": "Law",
+          "text": "The curve both should follow. It starts at one over the stiffness of the trap."
+        },
+        "fade": {
+          "label": "Fading time",
+          "text": "The time in which the curve drops to 37%: the drag divided by the stiffness. The dashed upright line marks it."
+        },
+        "rms": {
+          "label": "Typical distance",
+          "text": "How far the grain strays from the middle of the trap, as a root mean square. The shaded band shows it."
+        },
+        "stiffness": {
+          "label": "Trap stiffness",
+          "text": "The force that pulls the grain back, for each micrometre it is away."
+        },
+        "viscosity": {
+          "label": "Viscosity",
+          "text": "Water at 20 °C has 1.0 mPa·s. It changes the drag on the grain."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "It changes the jitter. The viscosity stays as you set it."
+        }
+      },
+      "formulas": {
+        "theorem": "The theorem for this grain: the return after a push F equals the memory of the jitter, over kT.",
+        "spread": "The case t = 0, which is equipartition for the trap."
+      },
+      "try": {
+        "1": "Compare the first two numbers at the start. They come from different experiments and agree within a few percent.",
+        "2": "Raise the temperature to 370 K. The grain strays further, 51 nm in place of 45, and the curve does not move. The division by kT has taken care of it.",
+        "3": "Double the stiffness to 4 pN/µm. The curve starts half as high and fades twice as fast.",
+        "4": "Double the viscosity. The curve starts where it did, but the grain comes back more slowly. The jitter is just as wide and only lazier."
+      },
+      "limits": "Both experiments are simulated: 24 seconds of a resting grain of radius 0.5 µm, of which 0.2 seconds are drawn, and 400 releases. The random numbers are the same on every visit. When the fading time is long, the resting grain gives fewer independent readings and its points scatter more. The mass of the grain is left out, which is safe here: it forgets its velocity in less than a microsecond."
+    }
+  },
+  "johnsonReadings": {
+    "aria": "Readings of the noise of resistors taken by J. B. Johnson, with a straight line through the origin that the reader can tilt",
+    "resistanceY": "⟨V²⟩ (10⁻¹² V²)",
+    "resistanceX": "Resistance (MΩ)",
+    "temperatureY": "⟨V²⟩ ÷ R (10⁻¹⁸ V²/Ω)",
+    "temperatureX": "Temperature (K)",
+    "carbon": "carbon",
+    "wire": "metal wire",
+    "miss": "Your line misses by",
+    "least": "Best line misses by",
+    "slope": "Slope of the line",
+    "graph": "Noise against",
+    "resistance": "Resistance",
+    "temperature": "Temperature",
+    "guide": {
+      "items": {
+        "miss": {
+          "label": "Your line misses by",
+          "text": "The typical distance between a reading and your line, as a share of the line."
+        },
+        "least": {
+          "label": "Best line misses by",
+          "text": "The same for the best straight line through the origin. The rest is the error of the readings."
+        },
+        "slope": {
+          "label": "Slope of the line",
+          "text": "Tilt the line until the miss is smallest. It always passes through the origin."
+        },
+        "graph": {
+          "label": "Noise against",
+          "text": "The first graph has six conductors at room temperature: a carbon filament, a metal wire and four salts dissolved in water. The second has three metal resistors at four temperatures."
+        }
+      },
+      "formulas": {
+        "law": "Nyquist's formula. At one temperature it is a straight line in R, and for ⟨V²⟩/R a straight line in T."
+      },
+      "try": {
+        "1": "Lower the slope from 12 to 9.8. The typical miss falls from 19% to about 4%.",
+        "2": "Look at the marks near 0.45 megohm. Carbon and a potassium salt in water make the same noise.",
+        "3": "Change to temperature and bring the slope to 0.0350. The line runs from absolute zero to boiling water.",
+        "4": "Point at the readings at 88 K, the temperature of liquid air. The noise there is less than a third of that in a warm room."
+      },
+      "limits": "The points were read from figures 4 and 6 of Johnson's paper of 1928, to about 1% of the axis. He compared the noise with a known voltage at a single frequency, so the slope depends on his amplifier. To get Boltzmann's constant he measured the amplifier separately. The mean of those measurements came out 7.5% below the value accepted at the time."
+    }
+  },
+  "photonsInAWave": {
+    "aria": "The chances of finding 0, 1, 2 and more photons in one wave inside a hot box, with their mean and the chances for independent particles",
+    "shareAxis": "Chance",
+    "numberAxis": "Photons in the wave (n)",
+    "ratio": "Photon energy ÷ kT",
+    "mean": "Mean number",
+    "spread": "Typical spread",
+    "empty": "Chance of none",
+    "independent": "None, if independent",
+    "wavelength": "Wavelength",
+    "temperature": "Temperature",
+    "preset": "Example",
+    "presets": {
+      "sun": "Sunlight",
+      "oven": "Oven",
+      "sky": "Night sky"
+    },
+    "guide": {
+      "items": {
+        "ratio": {
+          "label": "Photon energy ÷ kT",
+          "text": "The one number that decides everything in this figure. Long waves and hot boxes make it small."
+        },
+        "mean": {
+          "label": "Mean number",
+          "text": "The Bose–Einstein distribution with μ = 0. The upright line marks it."
+        },
+        "spread": {
+          "label": "Typical spread",
+          "text": "The standard deviation of the number of photons. It is always larger than the mean."
+        },
+        "empty": {
+          "label": "Chance of none",
+          "text": "The first bar. No other number of photons is as likely as none, however large the mean."
+        },
+        "independent": {
+          "label": "None, if independent",
+          "text": "The same chance for particles that ignore one another. The dashed line shows their chances for every number."
+        },
+        "wavelength": {
+          "label": "Wavelength",
+          "text": "From 0.4 µm, violet light, to 3 mm, the shortest radio waves. The slider goes in equal factors."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Of the walls of the box, from 2.5 K to 6300 K, in equal factors."
+        },
+        "preset": {
+          "label": "Example",
+          "text": "Sunlight is a wave of 0.5 µm at the temperature of the Sun's surface, 5772 K. Oven is 10 µm at 500 K. Night sky is the cosmic background at 1.87 mm and 2.725 K."
+        }
+      },
+      "formulas": {
+        "mean": "The mean number of photons in a wave of frequency ν.",
+        "chance": "The chance of exactly n. Each further photon costs the same factor."
+      },
+      "try": {
+        "1": "Choose Sunlight. A wave of visible light at the Sun's surface holds 0.0069 photons on average, so it is empty 99.3% of the time.",
+        "2": "Go back to 10 µm and set the temperature near 1000 K. The mean is about 0.31, and each bar is about a quarter of the one before.",
+        "3": "Take the longest wave and the hottest box. The wave now holds over a thousand photons on average, and none is still the likeliest number.",
+        "4": "Compare with the dashed line there. Independent particles would gather around the mean. Photons spread out over everything from none to several times the mean."
+      },
+      "limits": "One wave means one way for light to vibrate in the box, with one direction of polarisation. The chances hold for light in balance with walls of a single temperature. A laser is not of that kind, and its photon numbers follow the dashed line much more closely. When there are many bars they are drawn without gaps."
+    }
+  },
+  "fermiStep": {
+    "aria": "States at energies above and below the chemical potential, some filled and some empty, beside the curve of the share that is filled",
+    "energyAxis": "Energy − μ (eV)",
+    "statesAxis": "States",
+    "shareAxis": "Share filled",
+    "share": "Filled at this energy",
+    "empty": "Empty",
+    "kT": "kT",
+    "width": "Width of the edge",
+    "temperature": "Temperature",
+    "energy": "Energy above μ",
+    "guide": {
+      "items": {
+        "share": {
+          "label": "Filled at this energy",
+          "text": "The chance that a state at the chosen energy holds an electron. The dashed lines lead to it."
+        },
+        "empty": {
+          "label": "Empty",
+          "text": "The chance that the state is empty. The two always add up to 1."
+        },
+        "kT": {
+          "label": "kT",
+          "text": "The energy scale of heat at the chosen temperature."
+        },
+        "width": {
+          "label": "Width of the edge",
+          "text": "The energy over which the filled share drops from 90% to 10%, 4.4 times kT. The shaded band shows it."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "From absolute zero to 2000 K. The chemical potential is kept in place."
+        },
+        "energy": {
+          "label": "Energy above μ",
+          "text": "The energy of the states you ask about. Negative values lie below the chemical potential."
+        }
+      },
+      "formulas": {
+        "law": "The Fermi–Dirac distribution.",
+        "mirror": "A state as far above μ as another is below it is empty as often as the other is filled."
+      },
+      "try": {
+        "1": "At 300 K a state 0.1 eV above μ is filled 2.05% of the time.",
+        "2": "Double the temperature to 600 K. The share rises to 12.6%, about six times as much.",
+        "3": "Set the energy to 0 and change the temperature. The share stays at one half at every temperature above zero.",
+        "4": "Go down to 0 K. The edge becomes sharp, with every state filled below μ and none above."
+      },
+      "limits": "The filled dots were drawn at random with the chances of the law, and the same random numbers serve every temperature, so that you can see single states fill and empty. In a real solid the states are not spaced evenly, and the chemical potential moves a little with the temperature. The electrons are taken not to act on one another. At 0 K the law leaves a state exactly at μ undecided, and the figure shows one half."
+    }
   }
 }

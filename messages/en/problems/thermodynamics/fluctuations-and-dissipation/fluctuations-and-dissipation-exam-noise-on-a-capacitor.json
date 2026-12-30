@@ -1,0 +1,55 @@
+{
+  "statement": "In a camera chip a capacitor of 1.0 pF is connected to a resistance of 10 kΩ, all at 300 K. The energy stored in the capacitor is C V²/2. Find the thermal noise on the capacitor. Use k_B = 1.381 × 10⁻²³ J/K and e = 1.602 × 10⁻¹⁹ C.",
+  "steps": {
+    "V": {
+      "prompt": "Find the root mean square noise voltage on the capacitor from equipartition, in microvolts.",
+      "hint": "The energy C V²/2 is one quadratic term, so its mean is k_B T/2. Hence ⟨V²⟩ = k_B T/C.",
+      "commonMistakes": [
+        "set C⟨V²⟩/2 equal to k_B T, which would need two quadratic terms",
+        "took a picofarad as 10⁻⁹ F"
+      ]
+    },
+    "n": {
+      "prompt": "By how many electrons does the charge on the capacitor fluctuate (root mean square)?",
+      "hint": "The charge is Q = C V. Divide its rms value by e.",
+      "commonMistakes": [
+        "took the square root of the number of electrons on the plates",
+        "divided by e² or forgot to multiply by C"
+      ]
+    },
+    "Df": {
+      "prompt": "Compare with ⟨V²⟩ = 4 k_B T R Δf. What bandwidth Δf gives the same noise voltage, in megahertz?",
+      "hint": "Set 4 k_B T R Δf equal to k_B T/C. The temperature cancels.",
+      "commonMistakes": [
+        "used 1/(2πRC), the frequency at which the response has fallen by half in power; the band that counts for noise is wider",
+        "left out the factor 4"
+      ]
+    },
+    "approach": {
+      "prompt": "The resistance is raised to 100 kΩ. What happens to the noise voltage on the capacitor?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It grows by a factor of √10, as √R does.",
+          "why": "That would hold at a fixed bandwidth. Here the band shrinks to a tenth at the same time."
+        },
+        {
+          "id": "b",
+          "text": "It stays the same."
+        },
+        {
+          "id": "c",
+          "text": "It falls by a factor of √10, since the band is narrower.",
+          "why": "The band is ten times narrower, but the noise per hertz is ten times larger. The two cancel."
+        },
+        {
+          "id": "d",
+          "text": "It disappears, since hardly any current flows.",
+          "why": "The noise is there with any finite resistance. A larger one only makes the voltage change more slowly."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The noise voltage is 64.4 µV, or about 402 electrons. It corresponds to a bandwidth of 25 MHz, and it does not depend on the resistance.",
+  "walkthrough": "⟨V²⟩ = k_B T/C = 4.143 × 10⁻²¹/(1.0 × 10⁻¹²) = 4.143 × 10⁻⁹ V², so V_rms = 6.44 × 10⁻⁵ V = 64.4 µV.\n\nThe charge fluctuates by C V_rms = 6.44 × 10⁻¹⁷ C, which is 402 electrons.\n\nFrom 4 k_B T R Δf = k_B T/C follows Δf = 1/(4RC) = 1/(4 × 10⁴ × 10⁻¹²) = 25 MHz.\n\nWith 100 kΩ the noise per hertz is ten times larger and the band ten times narrower. The voltage is the same. To reduce this noise one has to cool the circuit or use a larger capacitor."
+}

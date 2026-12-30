@@ -1,0 +1,55 @@
+{
+  "statement": "Give each atom of a gas a little less room and a little attraction to all the others. For one mole in a volume V the partition function then becomes Z = (1/N!) [(V − b)/λ³]^N × e^(N a/(V R T)), with N = N_A. Find the pressure and the mean energy it implies. For argon a = 135.5 kPa·L² and b = 0.0320 L. Take V = 1.00 L, T = 300 K and R = 8.314 J/(mol·K). One kPa·L is one joule.",
+  "steps": {
+    "approach": {
+      "prompt": "Which parts of ln Z matter for the pressure?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "All of them.",
+          "why": "The pressure is a slope with volume. Parts that do not contain V have no such slope."
+        },
+        {
+          "id": "b",
+          "text": "Those that contain V: N ln(V − b) and N a/(V R T)."
+        },
+        {
+          "id": "c",
+          "text": "Only N ln(V − b), because the attraction acts on the energy.",
+          "why": "The factor with a contains V too. Attraction does lower the pressure."
+        },
+        {
+          "id": "d",
+          "text": "Those that contain T, through λ.",
+          "why": "These give the energy and the entropy. The pressure is the slope with volume at constant temperature."
+        }
+      ]
+    },
+    "P_formula": {
+      "prompt": "Write the pressure in terms of R, T, V, a and b.",
+      "hint": "P = k_B T times the slope of ln Z with V. The first part gives N/(V − b), the second −N a/(V² R T). For a mole N k_B = R.",
+      "commonMistakes": [
+        "took the slope of Z and not of ln Z",
+        "gave the attraction a plus sign: the slope of 1/V is −1/V²"
+      ]
+    },
+    "P": {
+      "prompt": "Find the pressure, in kPa.",
+      "hint": "R T/(V − b) is 2576.7 kPa. Subtract a/V².",
+      "commonMistakes": [
+        "left b out, which gives 2359",
+        "added a/V²"
+      ]
+    },
+    "E": {
+      "prompt": "Find the mean energy of one mole, in joules, counted from atoms at rest and far apart.",
+      "hint": "E = −∂ ln Z/∂β. The wavelength gives (3/2) R T, as in an ideal gas. The new factor gives −a/V.",
+      "commonMistakes": [
+        "gave the ideal value 3741 J, which misses the attraction",
+        "forgot that λ depends on temperature"
+      ]
+    }
+  },
+  "finalAnswerProse": "The pressure is P = RT/(V − b) − a/V² = 2441 kPa, against 2494 for an ideal gas. The mean energy is 3606 J, which is 135.5 J less than for an ideal gas.",
+  "walkthrough": "ln Z = N ln(V − b) + N a/(V R T) + parts without V.\n\nThe free energy is F = −k_B T ln Z and the pressure P = −∂F/∂V = k_B T ∂ln Z/∂V. With N k_B = R for a mole, the first part gives R T/(V − b). The second gives −N k_B T a/(V² R T) = −a/V².\n\nThis is van der Waals's equation: P = R T/(V − b) − a/V².\n\nNumbers: 2494.2/0.968 = 2576.7 kPa, minus 135.5 kPa, is 2441 kPa. The ideal gas law gives 2494 kPa.\n\nFor the energy, the wavelength gives (3/2) R T = 3741 J as before, and the attraction −a/V = −135.5 J. Together 3606 J. The b does not enter: lack of room changes how many places there are, not the energy."
+}

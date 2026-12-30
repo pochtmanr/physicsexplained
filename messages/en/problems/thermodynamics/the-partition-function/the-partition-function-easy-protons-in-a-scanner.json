@@ -1,0 +1,47 @@
+{
+  "statement": "In the 3-tesla magnet of a hospital scanner a proton has two states, along the field and against it. They differ in energy by ε = 8.46 × 10⁻²⁶ J. The body is at 310 K. Of a million protons, how many more are in the lower state than in the upper one? Use k_B = 1.381 × 10⁻²³ J/K.",
+  "steps": {
+    "x": {
+      "prompt": "Find the gap in units of the thermal energy, ε/(k_B T), in units of 10⁻⁵.",
+      "hint": "k_B T = 1.381 × 10⁻²³ × 310 = 4.28 × 10⁻²¹ J. Divide the gap by it.",
+      "commonMistakes": [
+        "used 37, the temperature in degrees Celsius",
+        "divided the thermal energy by the gap"
+      ]
+    },
+    "approach": {
+      "prompt": "How are the probabilities of the two states found from this number x?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "p = 1/2 for each, because x is so small.",
+          "why": "That is a good approximation, but it leaves no difference at all, and the difference is what the scanner measures."
+        },
+        {
+          "id": "b",
+          "text": "Give the lower state the weight 1 and the upper one e^(−x), and divide each by their sum."
+        },
+        {
+          "id": "c",
+          "text": "The upper state has the probability e^(−x), and the lower one the rest.",
+          "why": "e^(−x) is the ratio of the two probabilities. Taken as a probability it would put almost every proton in the upper state."
+        },
+        {
+          "id": "d",
+          "text": "The upper state has the probability x, and the lower one 1 − x.",
+          "why": "This would nearly empty the upper state. With so small a gap the two are almost equally full."
+        }
+      ]
+    },
+    "excess": {
+      "prompt": "Find how many more protons of a million are in the lower state.",
+      "hint": "The difference is (1 − e^(−x))/(1 + e^(−x)). For a small x this is close to x/2.",
+      "commonMistakes": [
+        "left out the division by Z, which is almost 2",
+        "rounded e^(−x) to 1 on the calculator and got zero"
+      ]
+    }
+  },
+  "finalAnswerProse": "ε/(k_B T) is 1.98 × 10⁻⁵, and about 10 protons in a million more are in the lower state.",
+  "walkthrough": "The thermal energy is k_B T = 1.381 × 10⁻²³ × 310 = 4.28 × 10⁻²¹ J, so x = 8.46 × 10⁻²⁶/4.28 × 10⁻²¹ = 1.98 × 10⁻⁵.\n\nThe two terms of the partition function are 1 and e^(−x), and Z is almost exactly 2.\n\nThe difference of the two probabilities is (1 − e^(−x))/(1 + e^(−x)). For a small x the top is x and the bottom 2, which gives x/2 = 9.9 × 10⁻⁶.\n\nOf a million protons that is about 10. The signal of the scanner comes from this small surplus. It can be used because a cubic millimetre of water holds more than 10¹⁹ protons."
+}

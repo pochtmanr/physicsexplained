@@ -1,0 +1,14 @@
+{
+  "name": "Available Noise Power",
+  "whatItSolves": "Gives the greatest thermal noise power that a resistor at temperature T can deliver to another circuit, within a bandwidth Δf. It is k_B T for each hertz and does not depend on the resistance.",
+  "whenToUse": "Finding the noise floor of a receiver whose input is matched to its source. Quoting the noise of an antenna or an amplifier as a temperature.",
+  "whenNotTo": "When the load is not matched to the source: it then receives less. At frequencies so high or temperatures so low that hf is comparable with k_B T.",
+  "commonMistakes": "Multiplying by the resistance. Taking the result as the power the resistor loses: a load at the same temperature sends the same power back. Using the frequency of the signal in place of the bandwidth.",
+  "validity": "Holds for a resistor in thermal equilibrium that feeds a matched load, at frequencies well below k_B T/h.",
+  "symbols": {
+    "P": "Noise power delivered to a matched load.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature of the resistor.",
+    "Df": "Bandwidth over which the power is received."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "statement": "Copper has one conduction electron per atom and a Fermi energy of 7.0 eV. For one mole at 300 K, find the Fermi temperature and the heat capacity of the electrons. How many times smaller is it than for a classical gas of electrons, and what percentage is it of the 3R that the vibrating atoms contribute? Use k_B = 8.617 × 10⁻⁵ eV/K and R = 8.314 J/(mol·K).",
+  "steps": {
+    "approach": {
+      "prompt": "Why do the electrons take up so little heat?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "They are too light to carry much energy.",
+          "why": "In a classical gas the heat capacity per particle does not depend on its mass. The electrons' mean energy is in fact 4.2 eV, more than a hundred times that of a gas atom at 300 K."
+        },
+        {
+          "id": "b",
+          "text": "They are bound to their atoms and cannot move.",
+          "why": "Conduction electrons move through the whole metal. That is why copper conducts."
+        },
+        {
+          "id": "c",
+          "text": "Most of them find the states just above them already occupied."
+        },
+        {
+          "id": "d",
+          "text": "They repel each other, which uses up the heat.",
+          "why": "The calculation leaves out all forces between electrons, and the heat capacity is small nevertheless."
+        }
+      ]
+    },
+    "T_F": {
+      "prompt": "Find the Fermi temperature.",
+      "hint": "Divide the Fermi energy by k_B, both with electronvolts.",
+      "commonMistakes": [
+        "multiplied by k_B",
+        "used k_B in J/K with an energy in eV"
+      ]
+    },
+    "C_el": {
+      "prompt": "Find the heat capacity of the electrons in one mole.",
+      "hint": "C = (π²/2) R T/T_F, since N k_B = R for one mole.",
+      "commonMistakes": [
+        "used 3/2 instead of π²/2",
+        "turned the ratio T/T_F upside down"
+      ]
+    },
+    "suppression": {
+      "prompt": "How many times smaller is this than the classical value?",
+      "hint": "The classical value is 3R/2.",
+      "commonMistakes": [
+        "compared with 3R",
+        "gave the inverse"
+      ]
+    },
+    "share": {
+      "prompt": "What percentage is it of 3R?",
+      "hint": "Divide by 3 × 8.314 = 24.9 J/(mol·K), then multiply by 100.",
+      "commonMistakes": [
+        "gave the fraction instead of the percentage",
+        "compared with 3R/2"
+      ]
+    }
+  },
+  "finalAnswerProse": "T_F ≈ 81,200 K and C_el = 0.152 J/(mol·K). This is 82 times less than the classical 12.5 J/(mol·K), and 0.61 % of 3R.",
+  "walkthrough": "T_F = 7.0/(8.617 × 10⁻⁵) = 81,200 K, so T/T_F = 0.00369 at 300 K.\n\nC_el = (π²/2) × 8.314 × 0.00369 = 0.152 J/(mol·K). A classical gas of electrons would have 3R/2 = 12.5 J/(mol·K), which is 82 times more. The atoms contribute about 3R = 24.9 J/(mol·K), and the electrons' share is 0.61 % of that, easily missed in a measurement at room temperature.\n\nOnly electrons within about k_B T of the surface of the Fermi sea have empty states within reach. Their fraction is of the order of T/T_F, and that is the factor in the formula.\n\nThe measured value for copper is about 1.4 times larger, because the electrons are not quite free."
+}

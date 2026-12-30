@@ -1,5 +1,5 @@
 /**
- * FIG.21 FLUCTUATIONS AND DISSIPATION — the size of equilibrium fluctuations,
+ * FIG.23 FLUCTUATIONS AND DISSIPATION — the size of equilibrium fluctuations,
  * their 1/√N scaling, and Johnson–Nyquist thermal noise. Pure TS, SI units, no
  * React.
  *
@@ -13,7 +13,7 @@
  * dominant for a nanostructure. The same thermal randomness appears as a voltage
  * across any resistor (Johnson 1927, Nyquist 1928): V²_noise = 4 k_B T R Δf. It
  * is the first and simplest case of the fluctuation–dissipation theorem — the
- * very jiggling that also drove Brown's pollen.
+ * very jiggling that also drove the particles Brown saw.
  *
  * Reuses K_B from distributions.ts.
  */

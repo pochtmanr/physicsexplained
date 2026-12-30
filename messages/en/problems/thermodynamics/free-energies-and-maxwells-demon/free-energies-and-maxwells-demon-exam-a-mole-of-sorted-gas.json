@@ -1,0 +1,61 @@
+{
+  "statement": "A demon sorts one mole of a monatomic ideal gas that begins at 300 K. At the end half of the atoms are in portion A at 200 K and half in portion B at 400 K, each filling half of the vessel. The heat capacity of each half mole is 6.236 J/K, and k_B = 1.380649 × 10⁻²³ J/K. Find the change in the entropy of the gas, the least number of bits the demon must have recorded, the least heat given off when they are wiped at 300 K, and the most work an engine can get by letting B warm A until both have the same temperature.",
+  "steps": {
+    "approach": {
+      "prompt": "What limits the work that the engine can get from B and A?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The energy of the gas: 6.236 J/K × 400 K for B.",
+          "why": "The engine can only use the difference between the two. It ends with both at one temperature, and that energy stays in the gas."
+        },
+        {
+          "id": "b",
+          "text": "The entropy of A and B together must not fall while the engine runs."
+        },
+        {
+          "id": "c",
+          "text": "The number of bits, times k_B ln 2, times 200 K.",
+          "why": "The engine knows nothing of the demon's notes. It works between two bodies like any other heat engine."
+        },
+        {
+          "id": "d",
+          "text": "The Carnot efficiency 1 − 200/400 for all the heat that leaves B.",
+          "why": "That holds only for the first joule. As the engine runs, B cools and A warms, and the efficiency falls to zero."
+        }
+      ]
+    },
+    "dS": {
+      "prompt": "Find the change in the entropy of the gas, in J/K.",
+      "hint": "Each half changes by C ln(T_end/300). Add the two.",
+      "commonMistakes": [
+        "added the temperatures in place of the logarithms",
+        "used the heat capacity of the whole mole for each half"
+      ]
+    },
+    "bits": {
+      "prompt": "Find the least number of bits that must have been recorded.",
+      "hint": "Each bit can lower the entropy by at most k_B ln 2.",
+      "commonMistakes": [
+        "used log to base 10",
+        "gave a negative number"
+      ]
+    },
+    "Q": {
+      "prompt": "Find the least heat given off when the notes are wiped at 300 K, in J.",
+      "hint": "It is k_B T ln 2 for each bit, or 300 K times the entropy lost.",
+      "commonMistakes": [
+        "used the temperature of A or B"
+      ]
+    },
+    "W": {
+      "prompt": "Find the most work the engine can get, in J.",
+      "hint": "The best engine keeps the entropy constant, so the common final temperature is √(T_A T_B). The work is the energy that is missing at the end.",
+      "commonMistakes": [
+        "took 300 K as the final temperature, which gives no work"
+      ]
+    }
+  },
+  "finalAnswerProse": "The gas loses 0.734 J/K. That takes at least 7.68 × 10²² bits, and wiping them gives off at least 220 J. The engine gets at most 214 J.",
+  "walkthrough": "The entropy changes by 6.236 × [ln(200/300) + ln(400/300)] = 6.236 × ln(8/9) = −0.734 J/K.\n\nEach bit is worth at most k_B ln 2 = 9.57 × 10⁻²⁴ J/K, so at least 7.68 × 10²² bits are needed, about one for every eight atoms.\n\nWiping them at 300 K gives off at least 300 × 0.734 = 220 J.\n\nThe best engine between B and A keeps their total entropy constant, so both end at √(200 × 400) = 282.8 K. The energy that has left the gas is 6.236 × (600 − 565.7) = 214 J, and that is the work.\n\nThe demon pays at least 220 J and gains at most 214 J. The missing 6 J have a reason: the gas ends at 282.8 K and not at 300 K, and with the room as a heat bath a second engine could earn exactly that much from the difference. Then the account comes out at zero, and never above it."
+}

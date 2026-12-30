@@ -1,0 +1,14 @@
+{
+  "name": "Partition Function of an Ideal Gas",
+  "whatItSolves": "Gives the partition function of N identical atoms that fly freely in a volume V. Each atom contributes V/λ³, the number of cells the size of its thermal wavelength, and N! removes the exchanges of identical atoms.",
+  "whenToUse": "Deriving the ideal gas law, the energy, the free energy and the Sackur–Tetrode entropy of a gas of single atoms.",
+  "whenNotTo": "When V/(Nλ³) is not much larger than 1: atoms then compete for the same states, and quantum statistics is needed. When forces between the atoms matter. For molecules that also turn or vibrate, which bring further factors.",
+  "commonMistakes": "Leaving out the N!, which makes the entropy grow faster than the amount of gas. Forgetting that the wavelength depends on temperature when differentiating. Using the molar mass in the wavelength.",
+  "validity": "Holds for a dilute gas of identical atoms without forces between them, in a box much larger than the thermal wavelength. Atoms whose lowest level holds several states bring that number as a further factor for each atom.",
+  "symbols": {
+    "Z": "Partition function of the whole gas.",
+    "N": "Number of atoms.",
+    "V": "Volume.",
+    "lambda": "Thermal de Broglie wavelength of the atoms."
+  }
+}

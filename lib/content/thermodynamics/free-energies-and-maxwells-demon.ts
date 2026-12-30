@@ -1,10 +1,18 @@
-// Thermodynamics · free-energies-and-maxwells-demon — structure only: equations.
-// Wording lives in messages/<locale>/equations/<slug>.json.
+// Thermodynamics § 22 · free-energies-and-maxwells-demon — structure only: figure guides, equations, problems.
+// Wording lives in messages/<locale>/scenes.json, messages/<locale>/equations/<slug>.json
+// and messages/<locale>/problems/thermodynamics/free-energies-and-maxwells-demon/<id>.json. Standards: docs/thermodynamics/charter.md.
 import type { Equation, Problem } from "../types";
 import type { FigureGuide } from "../figure-guides";
-import { K_B } from "./constants";
+import { K_B, R } from "./constants";
 
 const TOPIC = "free-energies-and-maxwells-demon";
+const SOLVERS = `lib/problems/thermodynamics/${TOPIC}`;
+
+const P_EASY = `${TOPIC}-easy-wiping-a-gigabyte`;
+const P_MEDIUM = `${TOPIC}-medium-ice-in-the-freezer`;
+const P_HARD = `${TOPIC}-hard-salt-on-the-road`;
+const P_CHALLENGE = `${TOPIC}-challenge-a-demon-with-poor-eyes`;
+const P_EXAM = `${TOPIC}-exam-a-mole-of-sorted-gas`;
 
 export const equations: readonly Equation[] = [
   {
@@ -124,8 +132,324 @@ export const equations: readonly Equation[] = [
     relatedEquations: ["szilard-engine-work", "entropy-never-decreases", "boltzmann-entropy"],
     terms: ["landauer-principle", "maxwells-demon", "szilard-engine", "entropy"],
   },
+  {
+    slug: "maximum-work-from-free-energy",
+    latex: "W \\le -\\Delta F",
+    relatedTopicSlugs: [TOPIC],
+    kind: "law",
+    symbols: [
+      { key: "W", tex: "W", unit: "J" },
+      { key: "DF", tex: "\\Delta F", unit: "J" },
+    ],
+    forms: [],
+    relatedEquations: ["helmholtz-free-energy", "entropy-never-decreases", "isothermal-work-ideal-gas", "szilard-engine-work"],
+    terms: ["helmholtz-free-energy", "second-law-of-thermodynamics", "reversible-process"],
+  },
+  {
+    slug: "enthalpy-differential",
+    latex: "dH = T\\,dS + V\\,dP",
+    relatedTopicSlugs: [TOPIC],
+    kind: "derived",
+    symbols: [
+      { key: "dH", tex: "dH", unit: "J" },
+      { key: "T", tex: "T", unit: "K" },
+      { key: "dS", tex: "dS", unit: "J/K" },
+      { key: "V", tex: "V", unit: "m³" },
+      { key: "dP", tex: "dP", unit: "Pa" },
+    ],
+    forms: [],
+    relatedEquations: ["fundamental-thermodynamic-relation", "enthalpy-definition", "helmholtz-differential", "gibbs-differential"],
+    terms: ["enthalpy", "legendre-transform", "entropy"],
+  },
+  {
+    slug: "helmholtz-differential",
+    latex: "dF = -S\\,dT - P\\,dV",
+    relatedTopicSlugs: [TOPIC, "the-partition-function"],
+    kind: "derived",
+    symbols: [
+      { key: "dF", tex: "dF", unit: "J" },
+      { key: "S", tex: "S", unit: "J/K" },
+      { key: "dT", tex: "dT", unit: "K" },
+      { key: "P", tex: "P", unit: "Pa" },
+      { key: "dV", tex: "dV", unit: "m³" },
+    ],
+    forms: [
+      { solvesFor: "S", tex: "S = -\\left(\\frac{\\partial F}{\\partial T}\\right)_{V}" },
+      { solvesFor: "P", tex: "P = -\\left(\\frac{\\partial F}{\\partial V}\\right)_{T}" },
+    ],
+    relatedEquations: ["fundamental-thermodynamic-relation", "helmholtz-free-energy", "helmholtz-from-partition-function", "gibbs-differential"],
+    terms: ["helmholtz-free-energy", "legendre-transform", "entropy"],
+  },
+  {
+    slug: "gibbs-differential",
+    latex: "dG = -S\\,dT + V\\,dP + \\mu\\,dN",
+    relatedTopicSlugs: [TOPIC, "the-clausius-clapeyron-relation"],
+    kind: "derived",
+    symbols: [
+      { key: "dG", tex: "dG", unit: "J" },
+      { key: "S", tex: "S", unit: "J/K" },
+      { key: "dT", tex: "dT", unit: "K" },
+      { key: "V", tex: "V", unit: "m³" },
+      { key: "dP", tex: "dP", unit: "Pa" },
+      { key: "mu", tex: "\\mu", unit: "J" },
+      { key: "dN", tex: "dN", unit: "1" },
+    ],
+    forms: [
+      { solvesFor: "S", tex: "S = -\\left(\\frac{\\partial G}{\\partial T}\\right)_{P,N}" },
+      { solvesFor: "V", tex: "V = \\left(\\frac{\\partial G}{\\partial P}\\right)_{T,N}" },
+    ],
+    relatedEquations: ["gibbs-free-energy", "fundamental-thermodynamic-relation", "chemical-potential-definition", "helmholtz-differential", "clausius-clapeyron-relation"],
+    terms: ["gibbs-free-energy", "legendre-transform", "chemical-potential", "entropy"],
+  },
+  {
+    slug: "chemical-potential-definition",
+    latex: "\\mu = \\left(\\frac{\\partial G}{\\partial N}\\right)_{T,P}",
+    relatedTopicSlugs: [TOPIC],
+    kind: "definition",
+    symbols: [
+      { key: "mu", tex: "\\mu", unit: "J" },
+      { key: "G", tex: "G", unit: "J" },
+      { key: "N", tex: "N", unit: "1" },
+      { key: "T", tex: "T", unit: "K" },
+      { key: "P", tex: "P", unit: "Pa" },
+    ],
+    forms: [{ solvesFor: "G", tex: "G = \\mu N" }],
+    relatedEquations: ["gibbs-differential", "gibbs-free-energy", "chemical-potential-ideal-gas", "freezing-point-depression"],
+    terms: ["chemical-potential", "gibbs-free-energy", "grand-canonical-ensemble"],
+  },
+  {
+    slug: "chemical-potential-ideal-gas",
+    latex: "\\mu = k_B T\\,\\ln\\!\\left(n\\lambda^3\\right)",
+    relatedTopicSlugs: [TOPIC, "the-partition-function"],
+    kind: "derived",
+    symbols: [
+      { key: "mu", tex: "\\mu", unit: "J" },
+      K_B,
+      { key: "T", tex: "T", unit: "K" },
+      { key: "n", tex: "n", unit: "1/m³" },
+      { key: "lambda", tex: "\\lambda", unit: "m" },
+    ],
+    forms: [{ solvesFor: "n", tex: "n = \\frac{e^{\\mu/k_B T}}{\\lambda^3}" }],
+    relatedEquations: ["chemical-potential-definition", "thermal-de-broglie-wavelength", "helmholtz-from-partition-function", "ideal-gas-law"],
+    terms: ["chemical-potential", "thermal-de-broglie-wavelength", "partition-function"],
+  },
+  {
+    slug: "freezing-point-depression",
+    latex: "T_m - T_f \\approx \\frac{R\\,T_m^2}{L}\\,x",
+    relatedTopicSlugs: [TOPIC],
+    kind: "approximation",
+    symbols: [
+      { key: "T_m", tex: "T_m", unit: "K" },
+      { key: "T_f", tex: "T_f", unit: "K" },
+      R,
+      { key: "L", tex: "L", unit: "J/mol" },
+      { key: "x", tex: "x", unit: "1" },
+    ],
+    forms: [
+      { solvesFor: "x", tex: "x \\approx \\frac{L\\,(T_m - T_f)}{R\\,T_m^2}" },
+    ],
+    relatedEquations: ["chemical-potential-definition", "gibbs-free-energy-change", "latent-heat-from-entropy-change"],
+    terms: ["chemical-potential", "latent-heat", "gibbs-free-energy"],
+  },
 ];
 
-export const problems: readonly Problem[] = [];
+export const guides: Readonly<Record<string, FigureGuide>> = {
+  GibbsCrossingScene: {
+    namespace: "gibbsCrossing",
+    prose: { before: 1, after: 2 },
+    readouts: [
+      { key: "ice", color: "var(--color-blue)" },
+      { key: "water", color: "var(--color-amber)" },
+      { key: "stable" },
+      { key: "dH" },
+      { key: "tdS" },
+      { key: "dG", color: "var(--color-magenta)" },
+      { key: "crossing", color: "var(--color-mint)" },
+    ],
+    controls: [{ key: "temperature" }, { key: "dissolved" }],
+    formulas: [
+      { key: "change", tex: "\\Delta G = \\Delta H - T\\,\\Delta S" },
+      { key: "slope", tex: "\\left(\\dfrac{\\partial G}{\\partial T}\\right)_{P} = -S" },
+      { key: "dissolved", tex: "G_{\\text{water}} \\to G_{\\text{water}} + RT\\ln(1 - x)" },
+    ],
+    trySteps: 4,
+    terms: ["gibbs-free-energy", "chemical-potential", "latent-heat", "entropy"],
+    physicists: ["josiah-willard-gibbs"],
+    equations: ["gibbs-free-energy-change", "gibbs-differential", "chemical-potential-definition", "freezing-point-depression"],
+    problems: [P_MEDIUM, P_HARD],
+  },
+  DemonLedgerScene: {
+    namespace: "demonLedger",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "gas", color: "var(--color-magenta)" },
+      { key: "memory", color: "var(--color-cyan)" },
+      { key: "surroundings", color: "var(--color-orange)" },
+      { key: "total" },
+    ],
+    controls: [{ key: "capacity" }, { key: "limit" }, { key: "scrub" }],
+    formulas: [
+      { key: "gas", tex: "\\Delta S_{\\text{gas}} = k\\sum_{i=A,B} N_i\\left[\\ln\\frac{N}{2N_i} + \\ln\\frac{T_i}{T}\\right]" },
+      { key: "total", tex: "\\Delta S_{\\text{gas}} + (\\text{cells filled})\\,k\\ln 2 \\ge 0" },
+    ],
+    trySteps: 4,
+    terms: ["maxwells-demon", "landauer-principle", "entropy", "second-law-of-thermodynamics"],
+    physicists: ["james-clerk-maxwell", "charles-bennett", "rolf-landauer"],
+    equations: ["landauer-limit", "entropy-never-decreases"],
+    problems: [P_EASY, P_EXAM],
+  },
+  SzilardEngineScene: {
+    namespace: "szilardEngine",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "work", color: "var(--color-amber)" },
+      { key: "heat", color: "var(--color-orange)" },
+      { key: "net" },
+      { key: "memory", color: "var(--color-cyan)" },
+    ],
+    controls: [{ key: "half" }, { key: "temperature" }, { key: "waste" }, { key: "scrub" }],
+    formulas: [
+      { key: "work", tex: "W = k_B T\\ln 2" },
+      { key: "heat", tex: "Q_{\\text{erase}} \\ge k_B T\\ln 2" },
+    ],
+    trySteps: 4,
+    terms: ["szilard-engine", "landauer-principle", "maxwells-demon"],
+    physicists: ["leo-szilard", "rolf-landauer", "charles-bennett"],
+    equations: ["szilard-engine-work", "landauer-limit"],
+    problems: [P_CHALLENGE, P_EASY],
+  },
+};
 
-export const guides: Readonly<Record<string, FigureGuide>> = {};
+const CHOICE = (correct: "a" | "b" | "c" | "d") =>
+  ({ id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+    answer: { kind: "choice", correct } }) as const;
+
+// Measured freezing point of the salt water in P_HARD (1 mol NaCl per kg of water): −3.3815 °C,
+// Clarke and Glew, J. Phys. Chem. Ref. Data 14, 489 (1985), table 16 A.
+export const problems: readonly Problem[] = [
+  {
+    // Energies per bit in zeptojoules (10⁻²¹ J).
+    id: P_EASY,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["boltzmanns-entropy-formula"],
+    difficulty: "easy",
+    equationSlugs: ["landauer-limit"],
+    inputs: {
+      N: { value: 8e9, units: "bits" },
+      T: { value: 300, units: "K" },
+      k: { value: 0.01380649, units: "zJ/K" },
+    },
+    steps: [
+      CHOICE("b"),
+      { id: "q", varName: "Q_1", canonicalExpr: "k * T * log(2)", units: "zJ",
+        inputDomain: { T: [250, 350], k: [0.01, 0.02] }, toleranceRel: 1e-6 },
+      { id: "Q", varName: "Q", canonicalExpr: "N * k * T * log(2) / 10^9", units: "pJ",
+        inputDomain: { N: [1000000000, 9000000000], T: [250, 350], k: [0.01, 0.02] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "Q",
+    solverPath: `${SOLVERS}/${P_EASY}.ts`,
+  },
+  {
+    id: P_MEDIUM,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["phase-changes-and-latent-heat"],
+    difficulty: "medium",
+    equationSlugs: ["gibbs-free-energy-change"],
+    inputs: {
+      L: { value: 6010, units: "J/mol" },
+      Tm: { value: 273.15, units: "K" },
+      T: { value: 255.15, units: "K" },
+    },
+    steps: [
+      CHOICE("d"),
+      { id: "dS", varName: "ΔS", canonicalExpr: "L / Tm", units: "J/(mol·K)",
+        inputDomain: { L: [5000, 7000], Tm: [260, 280] }, toleranceRel: 1e-6 },
+      { id: "tdS", varName: "TΔS", canonicalExpr: "T * L / Tm", units: "J/mol",
+        inputDomain: { L: [5000, 7000], Tm: [270, 280], T: [240, 265] }, toleranceRel: 1e-6 },
+      { id: "dG", varName: "ΔG", canonicalExpr: "L * (1 - T / Tm)", units: "J/mol",
+        inputDomain: { L: [5000, 7000], Tm: [270, 280], T: [240, 265] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "dG",
+    solverPath: `${SOLVERS}/${P_MEDIUM}.ts`,
+  },
+  {
+    id: P_HARD,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["phase-changes-and-latent-heat"],
+    difficulty: "hard",
+    equationSlugs: ["chemical-potential-definition", "freezing-point-depression", "gibbs-free-energy-change"],
+    inputs: {
+      b: { value: 1, units: "mol" },
+      w: { value: 55.5, units: "mol" },
+      R: { value: 8.314, units: "J/(mol·K)" },
+      L: { value: 6010, units: "J/mol" },
+      Tm: { value: 273.15, units: "K" },
+    },
+    steps: [
+      CHOICE("a"),
+      { id: "x", varName: "x", canonicalExpr: "2 * b / (2 * b + w)", units: "",
+        inputDomain: { b: [0.5, 2], w: [50, 60] }, toleranceRel: 1e-6 },
+      { id: "sink", varName: "s", canonicalExpr: "-R * log(1 - 2 * b / (2 * b + w))", units: "J/(mol·K)",
+        inputDomain: { b: [0.5, 2], w: [50, 60], R: [8, 8.6] }, toleranceRel: 1e-6 },
+      { id: "Tf", varName: "T_f", canonicalExpr: "L / (L / Tm - R * log(1 - 2 * b / (2 * b + w)))", units: "K",
+        inputDomain: { b: [0.5, 2], w: [50, 60], R: [8, 8.6], L: [5500, 6500], Tm: [270, 280] }, toleranceRel: 1e-6 },
+      { id: "drop", varName: "ΔT", canonicalExpr: "Tm - L / (L / Tm - R * log(1 - 2 * b / (2 * b + w)))", units: "K",
+        inputDomain: { b: [0.5, 2], w: [50, 60], R: [8, 8.6], L: [5500, 6500], Tm: [270, 280] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "drop",
+    solverPath: `${SOLVERS}/${P_HARD}.ts`,
+  },
+  {
+    // Energies in zeptojoules.
+    id: P_CHALLENGE,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["isothermal-and-adiabatic-processes"],
+    difficulty: "challenge",
+    equationSlugs: ["szilard-engine-work", "isothermal-work-ideal-gas", "landauer-limit"],
+    inputs: {
+      e: { value: 0.1, units: "" },
+      T: { value: 300, units: "K" },
+      k: { value: 0.01380649, units: "zJ/K" },
+    },
+    steps: [
+      CHOICE("c"),
+      { id: "right", varName: "W_r", canonicalExpr: "k * T * log(2 * (1 - e))", units: "zJ",
+        inputDomain: { e: [0.05, 0.3], T: [250, 350], k: [0.01, 0.02] }, toleranceRel: 1e-6 },
+      { id: "wrong", varName: "W_w", canonicalExpr: "k * T * log(2 * e)", units: "zJ",
+        inputDomain: { e: [0.05, 0.3], T: [250, 350], k: [0.01, 0.02] }, toleranceRel: 1e-6 },
+      { id: "mean", varName: "W", canonicalExpr: "k * T * ((1 - e) * log(2 * (1 - e)) + e * log(2 * e))", units: "zJ",
+        inputDomain: { e: [0.05, 0.3], T: [250, 350], k: [0.01, 0.02] }, toleranceRel: 1e-6 },
+      { id: "net", varName: "W_net", canonicalExpr: "k * T * ((1 - e) * log(1 - e) + e * log(e))", units: "zJ",
+        inputDomain: { e: [0.05, 0.3], T: [250, 350], k: [0.01, 0.02] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "net",
+    solverPath: `${SOLVERS}/${P_CHALLENGE}.ts`,
+  },
+  {
+    id: P_EXAM,
+    primaryTopicSlug: TOPIC,
+    relatedTopicSlugs: ["entropy-and-the-clausius-inequality", "heat-engines-and-carnot"],
+    difficulty: "exam",
+    equationSlugs: ["landauer-limit", "entropy-never-decreases"],
+    inputs: {
+      C: { value: 6.236, units: "J/K" },
+      Ta: { value: 200, units: "K" },
+      Tb: { value: 400, units: "K" },
+      T: { value: 300, units: "K" },
+      k: { value: 1.380649e-23, units: "J/K" },
+    },
+    steps: [
+      CHOICE("b"),
+      { id: "dS", varName: "ΔS", canonicalExpr: "C * log(Ta * Tb / T^2)", units: "J/K",
+        inputDomain: { C: [5, 7], Ta: [180, 240], Tb: [380, 420], T: [320, 350] }, toleranceRel: 1e-6 },
+      { id: "bits", varName: "N", canonicalExpr: "-C * log(Ta * Tb / T^2) / (k * log(2))", units: "",
+        inputDomain: { C: [5, 7], Ta: [180, 240], Tb: [380, 420], T: [320, 350], k: [1.2e-23, 1.5e-23] }, toleranceRel: 1e-6 },
+      { id: "Q", varName: "Q", canonicalExpr: "-T * C * log(Ta * Tb / T^2)", units: "J",
+        inputDomain: { C: [5, 7], Ta: [180, 240], Tb: [380, 420], T: [320, 350] }, toleranceRel: 1e-6 },
+      { id: "W", varName: "W", canonicalExpr: "C * (Ta + Tb - 2 * sqrt(Ta * Tb))", units: "J",
+        inputDomain: { C: [5, 7], Ta: [180, 240], Tb: [380, 420] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "W",
+    solverPath: `${SOLVERS}/${P_EXAM}.ts`,
+  },
+];

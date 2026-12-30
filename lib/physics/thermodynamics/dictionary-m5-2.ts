@@ -220,6 +220,8 @@ export const tenPower = (n: number): string =>
 
 /** "7.1 × 10⁹", plain below 1000. */
 export function scientific(value: number): string {
+  // Too small to represent: log10(0) would print "NaN × 10⁻".
+  if (value === 0) return "0";
   if (value >= 0.01 && value < 1000) return String(Number(value.toPrecision(2)));
   let e = Math.floor(Math.log10(value));
   let m = value / 10 ** e;

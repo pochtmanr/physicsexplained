@@ -1,0 +1,15 @@
+{
+  "name": "Chemical Potential",
+  "whatItSolves": "Defines the chemical potential: the change in Gibbs free energy when one particle is added at fixed temperature and pressure. Particles pass from high chemical potential to low, until it is the same everywhere.",
+  "whenToUse": "Equilibrium between phases, between solutions, in chemical reactions and between regions that exchange particles. For a pure substance it is the Gibbs free energy per particle.",
+  "whenNotTo": "As the energy of one particle: it contains the entropy too, and for a thin gas it is negative.",
+  "commonMistakes": "Holding the volume fixed in place of the pressure; at fixed volume it is F that must be differentiated. Mixing joules per particle with joules per mole. Expecting particles to go where they are fewer; they go where the chemical potential is lower.",
+  "validity": "Holds for any system in equilibrium with many particles. In a mixture each kind of particle has its own chemical potential, and the form G = μN holds only for a pure substance.",
+  "symbols": {
+    "mu": "Chemical potential, per particle.",
+    "G": "Gibbs free energy.",
+    "N": "Number of particles.",
+    "T": "Absolute temperature, held fixed.",
+    "P": "Pressure, held fixed."
+  }
+}

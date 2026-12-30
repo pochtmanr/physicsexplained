@@ -2050,5 +2050,176 @@
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pulveraufnahmen.jpg",
     "modified": null
+  },
+  "leo-szilard/refrigerator-patent.avif": {
+    "width": 1115,
+    "height": 1600,
+    "credit": "A. Einstein and L. Szilard, Refrigeration, US patent 1,781,541, 11 November 1930, via Google Patents",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://patents.google.com/patent/US1781541A/en",
+    "modified": "Cropped"
+  },
+  "leo-szilard/petition-1945.avif": {
+    "width": 1051,
+    "height": 1600,
+    "credit": "US National Archives, identifier 6250638, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Petition_from_Leo_Szilard_and_Other_Scientists_to_President_Harry_S._Truman_01.jpg",
+    "modified": null
+  },
+  "leo-szilard/neutronic-reactor-patent.avif": {
+    "width": 1016,
+    "height": 1600,
+    "credit": "E. Fermi and L. Szilard, Neutronic Reactor, US patent 2,708,656, 17 May 1955, figure 38, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fermi-Szilard_Neutronic_Reactor_-_Figure_38.png",
+    "modified": null
+  },
+  "rolf-landauer/one-bit-memory.avif": {
+    "width": 1600,
+    "height": 1331,
+    "credit": "Salambô Dago, Sergio Ciliberto and Ludovic Bellon, arXiv 2306.15573, 2024, figure 1",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://arxiv.org/abs/2306.15573",
+    "modified": "Cropped"
+  },
+  "rolf-landauer/erasure-work.avif": {
+    "width": 1360,
+    "height": 1320,
+    "credit": "Salambô Dago, Sergio Ciliberto and Ludovic Bellon, arXiv 2302.09957, 2024, figure 1(d)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://arxiv.org/abs/2302.09957",
+    "modified": "Cropped"
+  },
+  "charles-bennett/rna-polymerase.avif": {
+    "width": 1400,
+    "height": 849,
+    "credit": "Sulai, after the National Human Genome Research Institute, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:DNA_transcription.svg",
+    "modified": null
+  },
+  "charles-bennett/teleportation.avif": {
+    "width": 1400,
+    "height": 1400,
+    "credit": "MikeRun, 2021, via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quantum-teleportation-diagram.svg",
+    "modified": null
+  },
+  "john-b-johnson/oscillograph-tube.avif": {
+    "width": 1408,
+    "height": 462,
+    "credit": "J. B. Johnson, Bell System Technical Journal, volume 1, November 1922, page 143, via the Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/bstj1-2-142",
+    "modified": "Cropped"
+  },
+  "john-b-johnson/noise-circuit.avif": {
+    "width": 816,
+    "height": 353,
+    "credit": "J. B. Johnson, Bell Laboratories Record, volume 3, February 1927, page 186, via the Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/sim_record-at-t-bell-laboratories_1927-02_3_6",
+    "modified": "Cropped"
+  },
+  "john-b-johnson/voltage-squared-resistance.avif": {
+    "width": 937,
+    "height": 701,
+    "credit": "J. B. Johnson, Physical Review, volume 32, July 1928, page 102, via the Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/sim_physical-review_1928-07_32_1",
+    "modified": "Cropped"
+  },
+  "john-b-johnson/noise-temperature.avif": {
+    "width": 958,
+    "height": 677,
+    "credit": "J. B. Johnson, Physical Review, volume 32, July 1928, page 103, via the Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/sim_physical-review_1928-07_32_1",
+    "modified": "Cropped"
+  },
+  "harry-nyquist/thermal-agitation-1928.avif": {
+    "width": 1382,
+    "height": 1600,
+    "credit": "Harry Nyquist, Physical Review, volume 32, 1928, page 110",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://doi.org/10.1103/PhysRev.32.110",
+    "modified": "Cropped"
+  },
+  "harry-nyquist/two-resistors-line.avif": {
+    "width": 1400,
+    "height": 580,
+    "credit": "Harry Nyquist, Physical Review, volume 32, 1928, page 111",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://doi.org/10.1103/PhysRev.32.110",
+    "modified": "Cropped"
+  },
+  "harry-nyquist/noise-thermometer-chip.avif": {
+    "width": 952,
+    "height": 877,
+    "credit": "National Institute of Standards and Technology, 2008, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johnson_noise_thermometry_(5884301319).jpg",
+    "modified": null
+  },
+  "ryogo-kubo/brownian-tracks.avif": {
+    "width": 1376,
+    "height": 1059,
+    "credit": "Jean Perrin, Mouvement brownien et molécules, Journal de physique, 1910, scan by F0x1, via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mouvement_brownien_et_mol%C3%A9cules-f2.png",
+    "modified": null
+  },
+  "ryogo-kubo/order-of-culture.avif": {
+    "width": 1130,
+    "height": 868,
+    "credit": "Government of Japan, decree of 11 February 1937, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cabinet_Order_of_Order_of_Culture.jpg",
+    "modified": null
+  },
+  "satyendra-nath-bose/curzon-hall.avif": {
+    "width": 1600,
+    "height": 1064,
+    "credit": "Biswarup Ganguly, 2015, via Wikimedia Commons",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Curzon_Hall_-_Northern_Facade_-_University_of_Dhaka_-_Dhaka_2015-05-31_1992.JPG",
+    "modified": null
+  },
+  "satyendra-nath-bose/calcutta-circle.avif": {
+    "width": 1140,
+    "height": 786,
+    "credit": "Unknown photographer, before 1937, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:M_N_Saha,_J_C_Bose,_J_C_Ghosh,_Snehamoy_Dutt,_S_N_Bose,_D_M_Bose,_N_R_Sen,_J_N_Mukherjee,_N_C_Nag.jpg",
+    "modified": null
+  },
+  "satyendra-nath-bose/condensate-1995.avif": {
+    "width": 651,
+    "height": 428,
+    "credit": "NIST/JILA/CU-Boulder, 1995, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bose_Einstein_condensate.png",
+    "modified": null
   }
 }

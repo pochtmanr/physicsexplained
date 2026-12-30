@@ -1570,5 +1570,53 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Debye,_Peter_(1884-1966)-Portr_00836.tif",
     "modified": "Cropped"
+  },
+  "charles-bennett": {
+    "width": 520,
+    "height": 671,
+    "focusX": 46,
+    "focusY": 27,
+    "note": null,
+    "credit": "IBM Research, 2018, via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dr._Charles_Bennett_IBM_Fellow.jpg",
+    "modified": "Cropped"
+  },
+  "harry-nyquist": {
+    "width": 540,
+    "height": 622,
+    "focusX": 50,
+    "focusY": 34,
+    "note": null,
+    "credit": null,
+    "license": null,
+    "licenseUrl": null,
+    "sourceUrl": null,
+    "modified": "Cropped"
+  },
+  "ryogo-kubo": {
+    "width": 300,
+    "height": 338,
+    "focusX": 52,
+    "focusY": 42,
+    "note": null,
+    "credit": null,
+    "license": null,
+    "licenseUrl": null,
+    "sourceUrl": null,
+    "modified": null
+  },
+  "satyendra-nath-bose": {
+    "width": 590,
+    "height": 780,
+    "focusX": 49,
+    "focusY": 27,
+    "note": null,
+    "credit": "Unknown photographer, 1915, courtesy of Falguni Sarkar, The S. N. Bose Project, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Satyendra-nath-bose.jpg",
+    "modified": "Cropped"
   }
 }

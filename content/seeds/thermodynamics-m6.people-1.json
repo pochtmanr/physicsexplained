@@ -1,0 +1,73 @@
+{
+  "glossary": [],
+  "physicists": [
+    {
+      "slug": "satyendra-nath-bose",
+      "name": "Satyendra Nath Bose",
+      "subtitle": "The lecturer from Dacca who counted light quanta in a new way, sent the four pages to Einstein, and gave his name to one of the two families of particles.",
+      "born": "1894",
+      "died": "1974",
+      "nationality": "Indian",
+      "bio": [
+        "Satyendra Nath Bose was born in Calcutta on 1 January 1894, the eldest of seven children and the only son. His father was an accountant with the East Indian Railway who later helped to found a chemical works. Bose entered Presidency College in 1909. He came first in mathematics in the bachelor's examination of 1913 and again in the master's of 1915, both times ahead of his friend Meghnad Saha. In 1914 he married Ushabati Ghosh. The match was his mother's choice, but he refused to accept a dowry.",
+        "In 1916 the vice-chancellor of Calcutta University, Asutosh Mookerjee, asked the young graduates what they could teach. He gave Saha quantum theory and Bose relativity to learn within a year. The war had cut off the German journals, so they borrowed books from a German teacher in the city. Bose and Saha published a new equation of state in 1918, and in 1920 a book of the relativity papers of Einstein and Minkowski in their own English translation.",
+        "In 1921 Bose moved to the new university at Dacca, now Dhaka. There he taught Planck's law of radiation and was not satisfied with any proof of it. Every one mixed the new light quanta with the old electrodynamics. In 1924 he found a way without it. He divided the possible states of the quanta into cells and counted in how many ways the quanta can be spread over them. What he counted was how many cells hold none, one, two or more quanta, and not which quantum is where. Planck's law came out.",
+        "On 4 June 1924 he sent the paper to Einstein in Berlin. Respected Sir, the letter began, I have ventured to send you the accompanying article for your perusal and opinion. He asked Einstein to have it published in German if he found it worth it, and explained why a complete stranger dared to: because we are all your pupils though profiting only by your teachings through your writings. The paper had gone to the Philosophical Magazine in England before. Accounts differ on whether it was refused or simply not answered.",
+        "Einstein translated it himself. The Zeitschrift für Physik received it on 2 July and printed it that summer, with his note that the derivation was an important step forward. On 10 July he told the Prussian Academy what follows when atoms are counted in the same way, and in the papers he published in 1925 he found that a cold gas must gather in its lowest state. Bose sent a second paper on 15 June. Einstein translated that one too, and added a note that he disagreed with it.",
+        "Bose later said that he had no idea he had done anything really new; he thought he was using Boltzmann's statistics. Einstein's postcard helped him to two years of paid leave. He spent about a year in Paris, where he learned to work with X-rays in the laboratory of Maurice de Broglie, and went to Berlin in October 1925. He met Einstein there, but Einstein had moved on to other questions, and they wrote nothing together.",
+        "He came back to Dacca in 1926. He had no doctorate, and the post of professor was first offered to another man, in spite of a letter from Einstein; when that man declined, Bose was appointed, in 1927. He built X-ray cameras, worked on chemistry and statistics, and taught. In 1945, as violence between communities grew in Dacca, he returned to Calcutta. In 1948 he founded a society for science in Bengali, because he held that a foreign language kept science from the people. He became a Fellow of the Royal Society in 1958, and was National Professor from then on.",
+        "He played the esraj, a bowed string instrument, and was known for closing his eyes in lectures and then asking the best question. In January 1974 physicists from many countries came to Calcutta for fifty years of Bose statistics. If a man finds that his work has been appreciated, he told them, he feels that he does not need to live long. He died there on 4 February. Paul Dirac had given his name to the particles that are counted in his way: photons, helium-4 atoms and all others of whole-number spin are bosons."
+      ],
+      "contributions": [
+        "Derived Planck's law from light quanta alone, by counting how many quanta each cell of phase space holds (1924)",
+        "Started the statistics of particles that cannot be told apart, which Einstein extended to atoms",
+        "Translated the relativity papers of Einstein and Minkowski into English with Meghnad Saha (1920)",
+        "Wrote an equation of state for gases with Saha (1918)",
+        "Built X-ray cameras and led studies of crystals at Dacca",
+        "Founded a society to teach science in Bengali (1948)"
+      ],
+      "majorWorks": [
+        {
+          "title": "On the influence of the finite volume of molecules on the equation of state",
+          "year": "1918",
+          "description": "With Meghnad Saha, in the Philosophical Magazine: a gas law that allows for the size of the molecules."
+        },
+        {
+          "title": "The Principle of Relativity",
+          "year": "1920",
+          "description": "Original papers by Einstein and Minkowski, translated with Saha and published by the University of Calcutta."
+        },
+        {
+          "title": "Plancks Gesetz und Lichtquantenhypothese",
+          "year": "1924",
+          "description": "Planck's law and the hypothesis of light quanta, Zeitschrift für Physik 26, 178, in Einstein's translation."
+        },
+        {
+          "title": "Wärmegleichgewicht im Strahlungsfeld bei Anwesenheit von Materie",
+          "year": "1924",
+          "description": "Thermal equilibrium in the radiation field in the presence of matter, Zeitschrift für Physik 27, 384. Einstein added his objections."
+        },
+        {
+          "title": "Studies in Lorentz group",
+          "year": "1939",
+          "description": "The transformations of relativity split into two simpler factors, in the Bulletin of the Calcutta Mathematical Society."
+        },
+        {
+          "title": "The affine connection in Einstein's new unitary field theory",
+          "year": "1954",
+          "description": "In the Annals of Mathematics: an exact solution of equations from Einstein's last theory."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "bose-and-fermi-statistics"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "bose-einstein-condensation"
+        }
+      ]
+    }
+  ]
+}

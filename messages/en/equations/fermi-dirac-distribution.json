@@ -1,0 +1,15 @@
+{
+  "name": "Fermi–Dirac Distribution",
+  "whatItSolves": "Gives the average number of fermions in one single-particle state of a given energy, in equilibrium at temperature T and chemical potential μ. The number lies between 0 and 1.",
+  "whenToUse": "Electrons in metals and semiconductors, helium-3, the electrons in a white dwarf and the neutrons in a neutron star, as long as the forces between the particles can be neglected or absorbed into the energies.",
+  "whenNotTo": "For bosons, whose formula has a minus sign. For the number of particles at an energy, which also needs the number of states there. When every state is nearly empty the simpler Boltzmann law is enough.",
+  "commonMistakes": "Reading it as the share of particles that have the energy ε. Taking the chemical potential to be equal to the Fermi energy at every temperature; they agree only at absolute zero. Counting a level with two spin states as one state.",
+  "validity": "Exact for non-interacting fermions in equilibrium. At absolute zero it is 1 below the chemical potential and 0 above. It is exactly one half at ε = μ at any temperature above zero.",
+  "symbols": {
+    "n": "Mean number of fermions in the state.",
+    "eps": "Energy of the state.",
+    "mu": "Chemical potential of the particles.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature."
+  }
+}

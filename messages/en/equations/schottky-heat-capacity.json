@@ -1,0 +1,14 @@
+{
+  "name": "Schottky Heat Capacity",
+  "whatItSolves": "Gives the heat capacity of a system with two states a distance ε apart in energy. It is close to zero when cold, has a single hump with its top at k_B T = 0.42 ε and a height of 0.44 k_B, and falls towards zero again when hot.",
+  "whenToUse": "Magnetic ions and nuclei in a crystal at low temperature, molecules with two low-lying electronic states, defects with two positions. The temperature of the peak gives the energy gap.",
+  "whenNotTo": "When a third state is within reach at the temperature in question. When the two levels hold different numbers of states, which moves the peak and changes its height. When neighbouring systems affect one another strongly.",
+  "commonMistakes": "Placing the peak at k_B T = ε; it is at 0.42 ε. Writing minus 1 in the denominator, which gives the oscillator. Forgetting to multiply by the number of systems.",
+  "validity": "Exact for one system with two states, or two levels with equal numbers of states, in equilibrium at temperature T with a gap ε that does not depend on T. For one mole replace k_B by the gas constant R.",
+  "symbols": {
+    "C": "Heat capacity of one system.",
+    "k_B": "Boltzmann constant.",
+    "eps": "Energy of the upper state above the lower one.",
+    "T": "Absolute temperature."
+  }
+}

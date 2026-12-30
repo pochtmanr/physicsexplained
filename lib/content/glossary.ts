@@ -4532,6 +4532,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-partition-function" },
     ],
+    visualization: "BathContactScene",
   },
   {
     slug: "microcanonical-ensemble",
@@ -4585,11 +4586,12 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
       { branchSlug: "thermodynamics", topicSlug: "the-partition-function" },
       { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
     ],
+    visualization: "OpenWindowScene",
   },
   {
     slug: "enthalpy",
     category: "concept",
-    visualization: "FourFreeEnergiesScene",
+    visualization: "VaporisationHeatScene",
     relatedPhysicists: ["josiah-willard-gibbs"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "free-energies-and-maxwells-demon" },
@@ -4599,7 +4601,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "helmholtz-free-energy",
     category: "concept",
-    visualization: "FourFreeEnergiesScene",
+    visualization: "WorkFromBathScene",
     relatedPhysicists: ["hermann-von-helmholtz", "josiah-willard-gibbs"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "free-energies-and-maxwells-demon" },
@@ -4609,7 +4611,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "gibbs-free-energy",
     category: "concept",
-    visualization: "FourFreeEnergiesScene",
+    visualization: "GibbsCrossingScene",
     relatedPhysicists: ["josiah-willard-gibbs"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "free-energies-and-maxwells-demon" },
@@ -4619,7 +4621,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "legendre-transform",
     category: "concept",
-    visualization: "FourFreeEnergiesScene",
+    visualization: "TangentFootScene",
     relatedPhysicists: ["adrien-marie-legendre", "josiah-willard-gibbs"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "free-energies-and-maxwells-demon" },
@@ -4638,7 +4640,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "landauer-principle",
     category: "concept",
-    visualization: "SzilardEngineScene",
+    visualization: "ResetOrFlipScene",
     relatedPhysicists: ["rolf-landauer", "charles-bennett"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "free-energies-and-maxwells-demon" },
@@ -4662,6 +4664,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
       { branchSlug: "thermodynamics", topicSlug: "fluctuations-and-dissipation" },
       { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
     ],
+    visualization: "KicksAndDragScene",
   },
   {
     slug: "johnson-noise",
@@ -5543,6 +5546,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
       { branchSlug: "thermodynamics", topicSlug: "free-energies-and-maxwells-demon" },
       { branchSlug: "thermodynamics", topicSlug: "bose-and-fermi-statistics" },
     ],
+    visualization: "MatterFlowScene",
   },
   {
     slug: "bose-einstein-distribution",
@@ -5552,6 +5556,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
       { branchSlug: "thermodynamics", topicSlug: "bose-and-fermi-statistics" },
       { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
     ],
+    visualization: "PhotonsInAWaveScene",
   },
   {
     slug: "fermi-dirac-distribution",
@@ -5560,6 +5565,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "bose-and-fermi-statistics" },
     ],
+    visualization: "FermiStepScene",
   },
   {
     slug: "thermal-de-broglie-wavelength",
@@ -5568,6 +5574,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
       { branchSlug: "thermodynamics", topicSlug: "the-partition-function" },
       { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
     ],
+    visualization: "WaveOverlapScene",
   },
   {
     slug: "vapour-pressure",

@@ -1,0 +1,63 @@
+{
+  "statement": "Liquid helium-4 boils at 4.22 K, where its density is 125 kg/m³. One atom has a mass of 6.646 × 10⁻²⁷ kg. Find nλ³ at the boiling point. An ideal gas of bosons condenses when nλ³ reaches 2.612. At what temperature would that happen at this density? Use h = 6.626 × 10⁻³⁴ J·s and k_B = 1.381 × 10⁻²³ J/K.",
+  "steps": {
+    "approach": {
+      "prompt": "How does nλ³ change when the helium is cooled at fixed density?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It falls in proportion to T, because the atoms slow down.",
+          "why": "Slower atoms have longer waves. The wavelength grows on cooling, and nλ³ with it."
+        },
+        {
+          "id": "b",
+          "text": "It grows as T to the power −3/2, because λ grows as T to the power −1/2."
+        },
+        {
+          "id": "c",
+          "text": "It stays the same, because the density does not change.",
+          "why": "The density is only one factor. The thermal wavelength depends on temperature."
+        },
+        {
+          "id": "d",
+          "text": "It grows as T to the power −1/2, just as λ does.",
+          "why": "The wavelength enters as its cube, so the power is three times as large."
+        }
+      ]
+    },
+    "n": {
+      "prompt": "How many atoms are there per cubic metre? Give the answer in units of 10²⁸.",
+      "hint": "Divide the density by the mass of one atom.",
+      "commonMistakes": [
+        "used the molar mass with the density in kg/m³",
+        "forgot the factor 10²⁸ in the units asked for"
+      ]
+    },
+    "lambda": {
+      "prompt": "Find the thermal wavelength at 4.22 K, in nanometres.",
+      "hint": "λ = h/√(2πm k_B T).",
+      "commonMistakes": [
+        "left out the 2π under the root",
+        "gave the answer in metres"
+      ]
+    },
+    "D": {
+      "prompt": "Find nλ³ at the boiling point.",
+      "hint": "Both quantities in SI units: metres and 1/m³.",
+      "commonMistakes": [
+        "mixed nanometres with 1/m³",
+        "used λ instead of its cube"
+      ]
+    },
+    "T_c": {
+      "prompt": "At what temperature would nλ³ be 2.612 at the same density?",
+      "hint": "nλ³ is proportional to T to the power −3/2, so T = 4.22 K × (nλ³ at 4.22 K / 2.612)^(2/3).",
+      "commonMistakes": [
+        "used the power 3/2 instead of 2/3",
+        "took the temperature to be inversely proportional to nλ³"
+      ]
+    }
+  },
+  "finalAnswerProse": "nλ³ = 1.44 at 4.22 K. It would reach 2.612 at about 2.84 K.",
+  "walkthrough": "The number density is 125/(6.646 × 10⁻²⁷) = 1.88 × 10²⁸ per cubic metre. The thermal wavelength at 4.22 K is 0.425 nm, a little more than the distance between the atoms, 0.376 nm. So nλ³ = 1.44: quantum statistics already matters when helium boils.\n\nSince nλ³ grows as T to the power −3/2, it reaches 2.612 at T = 4.22 × (1.441/2.612)^(2/3) = 2.84 K.\n\nReal helium becomes superfluid at 2.17 K. That the estimate comes so close suggests that condensation has a part in it. It cannot be exact, because the atoms of a liquid act on each other all the time, and because helium grows denser as it cools."
+}

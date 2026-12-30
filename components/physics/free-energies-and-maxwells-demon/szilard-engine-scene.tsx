@@ -1,350 +1,209 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
-  FONT_HUD,
-  FONT_HUD_SMALL,
-  SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  drawArrow,
+  drawFocusRing,
+  drawLabel,
   hexToRgba,
-  drawSectionTitle,
+  syncCanvas,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
-import { szilardWork } from "@/lib/physics/thermodynamics/free-energy";
+} from "@/components/physics/_shared";
+import { signed, strokeLine } from "@/components/physics/dictionary-thermodynamics/heat-kit";
+import { ChoiceRow } from "@/components/physics/dictionary-thermodynamics/m14-choice-row";
+import { SceneShell } from "@/components/physics/dictionary-thermodynamics/m33-kit";
+import { SZILARD, moleculePath, szilardState, type Half } from "@/lib/physics/thermodynamics/szilard-cycle";
+
+const PATH = moleculePath();
+/** Scale of the account, in zJ (10⁻²¹ J): widest at 500 K and twice the least heat. */
+const SCALE = [-10, 5] as const;
+const SCALE_TICKS = [-10, -5, 0, 5];
+const zJ = (joules: number) => joules * 1e21;
 
 /**
- * FIG.20b — the Szilard engine, one full cycle on a loop. (1) MEASURE: the demon
- * sees which half the lone molecule is in and drops a partition. (2) EXTRACT: the
- * partition becomes a piston the molecule pushes outward; the isothermal
- * expansion from half-box to full-box yields W = k_BT ln 2 of work. (3) ERASE:
- * resetting the demon's one-bit memory dissipates k_BT ln 2 — Landauer's price.
- * The ledger keeps score: work out, erase cost, net zero. The demon breaks even
- * and the second law walks away intact.
+ * FIG.22c: Szilárd's engine, one cycle. The partition goes in first, then the
+ * demon looks, the molecule pushes the partition away and lifts a weight, and
+ * the note is wiped. The account below never ends above zero.
  */
-
-type Phase = "measure" | "extract" | "erase" | "settle";
-const DURATION: Record<Phase, number> = {
-  measure: 1.8,
-  extract: 2.6,
-  erase: 1.8,
-  settle: 1.2,
-};
-const ORDER: Phase[] = ["measure", "extract", "erase", "settle"];
-
-const W300 = szilardWork(300); // ≈ 2.87e-21 J, for the magnitude label
-
-interface SimState {
-  phaseIdx: number;
-  clock: number;
-  molX: number; // fraction 0..1 within box
-  molY: number; // fraction 0..1
-  vx: number;
-  vy: number;
-  side: "L" | "R";
-  memorySet: boolean;
-}
-
-function freshState(): SimState {
-  return {
-    phaseIdx: 0,
-    clock: 0,
-    molX: 0.5,
-    molY: 0.5,
-    vx: 0.9,
-    vy: 0.5,
-    side: "L",
-    memorySet: false,
-  };
-}
-
 export function SzilardEngineScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const t = useTranslations("scenes.szilardEngine");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const [running, setRunning] = useState(true);
-  const runningRef = useRef(running);
-  runningRef.current = running;
-  const simRef = useRef<SimState>(freshState());
-
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.5,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 280,
+    ratio: 0.58, maxHeight: 410, minHeight: 350, initialWidth: 640, fullView: "fill",
+  });
+  const [half, setHalf] = useState<Half>("A");
+  const [T, setT] = useState(300);
+  const [waste, setWaste] = useState(1);
+  const end = useMemo(() => szilardState(PATH, SZILARD.end, half, T, waste), [half, T, waste]);
+
+  // ---- Layout: the box with a weight at each end, the memory, the account ----
+  const u = (n: number) => n * tokens.scale;
+  const side = u(44);
+  const boxH = Math.min((width - 2 * side) * 0.42, height - u(236));
+  const boxW = Math.min(width - 2 * side, boxH * 3.2);
+  const box = { x: (width - boxW) / 2, y: u(56) };
+  const memory = { size: u(26), x: width / 2, y: box.y + boxH + u(12) };
+  const rowsTop = memory.y + memory.size + u(12);
+  const rowsBottom = height - u(30);
+  const rowH = (rowsBottom - rowsTop) / 3;
+  const barLeft = u(16);
+  const barRight = width - u(16);
+  const barX = (value: number) => barLeft + ((value - SCALE[0]) / (SCALE[1] - SCALE[0])) * (barRight - barLeft);
+  const ROWS = ["work", "heat", "net"] as const;
+
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    if (y >= rowsTop && y < rowsBottom) return ROWS[Math.min(2, Math.floor((y - rowsTop) / rowH))];
+    if (Math.abs(x - memory.x) < memory.size && y >= memory.y && y <= memory.y + memory.size) return "memory";
+    if (y >= box.y - u(18) && y <= box.y + boxH) return x < box.x || x > box.x + boxW ? "work" : "half";
+    return null;
   });
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
-    if (!ctx) return;
+  const playback = useScenePlayback({
+    elementRef: containerRef,
+    duration: SZILARD.end,
+    draw: (time) => {
+      const canvas = canvasRef.current;
+      const ctx = canvas && syncCanvas(canvas, width, height);
+      if (!ctx) return;
+      const bounds = { width, height };
+      // The slider for the waste marks the bar it changes.
+      const on = (key: string) => activeKey === key || (key === "heat" && activeKey === "waste");
+      const s = szilardState(PATH, time, half, T, waste);
+      const word = { bounds, font: tokens.fontLabel, direction: "inherit" } as const;
+      drawLabel(ctx, t(`steps.${s.step}`), width / 2, u(14), { ...word, font: tokens.fontHudLarge, color: tokens.textBright, align: "center" });
 
-    let raf = 0;
-    let last = 0;
-    const loop = (t: number) => {
-      if (last === 0) last = t;
-      const dt = Math.min(0.05, (t - last) / 1000);
-      last = t;
-      if (runningRef.current) advance(simRef.current, dt);
-      draw(ctx, tokens, simRef.current, width, height);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [tokens, width, height]);
+      // ---- The box, its two halves and the room the molecule has ----
+      const px = (share: number) => box.x + share * boxW;
+      const wall = px(s.partition);
+      if (s.inserted === 1 && s.memory) {
+        ctx.fillStyle = hexToRgba(tokens.cyan, 0.12);
+        ctx.fillRect(half === "A" ? box.x : wall, box.y, half === "A" ? wall - box.x : box.x + boxW - wall, boxH);
+      }
+      ctx.strokeStyle = tokens.textDim;
+      ctx.lineWidth = u(on("half") ? 3 : 2);
+      ctx.strokeRect(box.x, box.y, boxW, boxH);
+      const corner = { bounds, font: tokens.fontHudSmall, color: tokens.textLabel } as const;
+      drawLabel(ctx, "A", box.x + u(7), box.y + boxH - u(10), corner);
+      drawLabel(ctx, "B", box.x + boxW - u(7), box.y + boxH - u(10), { ...corner, align: "right" });
 
+      // ---- The partition, and the string that runs back over the pulley to the weight ----
+      const cord = box.y - u(9);
+      for (const end of ["A", "B"] as const) {
+        const dir = end === "A" ? -1 : 1;
+        const wheel = end === "A" ? box.x - u(14) : box.x + boxW + u(14);
+        const used = end === half && s.memory !== null && s.inserted > 0 && time < SZILARD.out;
+        const alpha = used ? 1 : 0.3;
+        ctx.strokeStyle = hexToRgba(tokens.amber, alpha);
+        ctx.lineWidth = u(1.5);
+        ctx.beginPath();
+        ctx.arc(wheel, cord + u(5), u(5), 0, 2 * Math.PI);
+        ctx.stroke();
+        const lifted = end === half ? 2 * Math.abs(s.partition - 0.5) : 0;
+        const weight = box.y + boxH - u(16) - lifted * (boxH - u(42));
+        const rope = wheel + dir * u(5);
+        strokeLine(ctx, rope, cord + u(5), rope, weight);
+        if (used) {
+          strokeLine(ctx, wheel, cord, wall, cord);
+          strokeLine(ctx, wall, cord, wall, box.y);
+        }
+        ctx.fillStyle = hexToRgba(tokens.amber, alpha);
+        ctx.fillRect(rope - u(8), weight, u(16), u(14));
+        if (on("work") && end === half) drawFocusRing(ctx, rope, weight + u(7), u(12), tokens.amber, tokens.scale);
+      }
+      if (s.inserted > 0) {
+        ctx.fillStyle = tokens.textBright;
+        ctx.fillRect(wall - u(2), box.y, u(4), boxH * s.inserted);
+      }
+      if (time > SZILARD.push && time < SZILARD.stop) {
+        const dir = half === "A" ? 1 : -1;
+        // The arrow goes ahead of the piston and shortens when it nears the end wall.
+        const room = (half === "A" ? box.x + boxW - wall : wall - box.x) - u(8);
+        if (room > u(14)) drawArrow(ctx, wall + dir * u(5), box.y + boxH / 2, wall + dir * (u(5) + Math.min(u(34), room)), box.y + boxH / 2, tokens.amber, u(2.5), u(8));
+      }
+      ctx.fillStyle = tokens.cyan;
+      ctx.beginPath();
+      ctx.arc(px(s.molecule), box.y + boxH * (0.5 + 0.3 * Math.sin(2.1 * time)), Math.min(u(6), SZILARD.radius * boxW), 0, 2 * Math.PI);
+      ctx.fill();
+
+      // ---- The memory: one cell ----
+      const cellX = memory.x - memory.size / 2;
+      ctx.strokeStyle = on("memory") ? tokens.cyan : tokens.axes;
+      ctx.lineWidth = u(on("memory") ? 2.5 : 1.5);
+      ctx.strokeRect(cellX, memory.y, memory.size, memory.size);
+      drawLabel(ctx, t("memoryName"), cellX - u(8), memory.y + memory.size / 2, { ...word, color: tokens.textDim, align: "right" });
+      if (s.memory) {
+        ctx.globalAlpha = 1 - 0.8 * s.faded;
+        drawLabel(ctx, s.memory, memory.x, memory.y + memory.size / 2, { bounds, font: tokens.fontHudLarge, color: tokens.cyan, align: "center" });
+        ctx.globalAlpha = 1;
+      } else {
+        drawLabel(ctx, t("blank"), cellX + memory.size + u(8), memory.y + memory.size / 2, { ...word, font: tokens.fontHudSmall, color: tokens.textLabel });
+      }
+
+      // ---- The account in zJ: work gained forward of zero, heat paid behind it ----
+      ctx.lineWidth = 1;
+      for (const tick of SCALE_TICKS) {
+        ctx.strokeStyle = tick === 0 ? tokens.axes : tokens.grid;
+        strokeLine(ctx, barX(tick), rowsTop, barX(tick), rowsBottom);
+        drawLabel(ctx, `${String(tick).replace("-", "−")}${tick === 5 ? " zJ" : ""}`, barX(tick), rowsBottom + u(12), { ...corner, align: "center" });
+      }
+      const values = { work: zJ(s.work), heat: -zJ(s.heat), net: zJ(s.net) };
+      const goals = { work: zJ(end.work), heat: -zJ(end.heat), net: zJ(end.net) };
+      const colors = { work: tokens.amber, heat: tokens.orange, net: tokens.textBright };
+      ROWS.forEach((key, i) => {
+        const y = rowsTop + i * rowH;
+        const barH = Math.max(u(5), Math.min(u(12), rowH - u(18)));
+        const barY = y + rowH - barH - u(2);
+        // The name stands on the free side of zero.
+        drawLabel(ctx, t(key), key === "work" ? barX(0) - u(8) : barX(0) + u(8), barY + barH / 2, {
+          ...word, font: tokens.fontHudSmall, color: on(key) ? tokens.textBright : tokens.textDim, align: key === "work" ? "right" : "left",
+        });
+        if (key !== "net") {
+          ctx.strokeStyle = hexToRgba(colors[key], 0.5);
+          ctx.lineWidth = 1;
+          ctx.strokeRect(Math.min(barX(0), barX(goals[key])), barY, Math.abs(barX(goals[key]) - barX(0)), barH);
+        }
+        ctx.fillStyle = colors[key];
+        ctx.fillRect(Math.min(barX(0), barX(values[key])), barY, Math.max(Math.abs(barX(values[key]) - barX(0)), key === "net" ? u(2) : 0), barH);
+        if (on(key)) {
+          ctx.strokeStyle = tokens.textBright;
+          ctx.lineWidth = u(1.5);
+          ctx.strokeRect(Math.min(barX(0), barX(goals[key])) - u(2), barY - u(2), Math.abs(barX(goals[key]) - barX(0)) + u(4), barH + u(4));
+        }
+      });
+    },
+  });
+
+  const s = szilardState(PATH, playback.time, half, T, waste);
+  const energy = (joules: number) => `${signed(Math.abs(zJ(joules)) < 0.005 ? 0 : zJ(joules), 2)} zJ`;
   return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="A single molecule in a box. The demon measures its side and drops a partition; the molecule pushes the partition out, doing k_BT ln 2 of work; erasing the memory costs the same; the ledger shows the net work is zero."
-      />
-      <div className="mt-3 flex items-center gap-3 font-mono text-xs text-[var(--color-fg-2)]">
-        <button
-          type="button"
-          onClick={() => setRunning((r) => !r)}
-          className="cursor-pointer rounded-sm border px-2 py-0.5"
-          style={{ borderColor: "var(--color-cyan)", color: "var(--color-cyan)" }}
-        >
-          {running ? "pause" : "play"}
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            simRef.current = freshState();
-          }}
-          className="cursor-pointer rounded-sm border px-2 py-0.5"
-          style={{ borderColor: "var(--color-fg-4)", color: "var(--color-fg-3)" }}
-        >
-          restart cycle
-        </button>
-        <span className="text-[var(--color-fg-3)]">W = k_BT ln 2 ≈ {(W300 * 1e21).toFixed(2)}×10⁻²¹ J at 300 K</span>
-      </div>
-    </div>
+    <SceneShell {...{ containerRef, canvasRef, width, height }} aria={t("aria")}>
+      <ScenePanel>
+        <SceneControls playback={playback} scrub scrubKey="scrub" />
+        <SceneReadout
+          items={[
+            { label: t("work"), value: energy(s.work), color: "var(--color-amber)", guideKey: "work" },
+            { label: t("heat"), value: energy(s.heat), color: "var(--color-orange)", guideKey: "heat" },
+            { label: t("net"), value: energy(s.net), guideKey: "net" },
+            { label: t("memory"), value: s.memory ?? t("blank"), color: s.memory ? "var(--color-cyan)" : undefined, guideKey: "memory" },
+          ]}
+        />
+      </ScenePanel>
+      <SceneControlGroup>
+        <ChoiceRow guideKey="half" label={t("half")} value={half} onChange={setHalf} options={[{ key: "A", label: "A" }, { key: "B", label: "B" }]} />
+        <SceneSlider label={t("temperature")} guideKey="temperature" value={T} min={100} max={500} step={10} onChange={setT} display={`${T} K`} />
+        <SceneSlider label={t("waste")} guideKey="waste" value={waste} min={1} max={2} step={0.1} onChange={setWaste} display={`${waste.toFixed(1)} ×`} />
+      </SceneControlGroup>
+    </SceneShell>
   );
-}
-
-function advance(s: SimState, dt: number) {
-  const phase = ORDER[s.phaseIdx];
-  s.clock += dt;
-
-  // molecule motion, confined to the currently accessible region
-  const { lo, hi } = accessibleRange(s);
-  s.molX += s.vx * dt;
-  s.molY += s.vy * dt;
-  if (s.molX < lo + 0.02) {
-    s.molX = lo + 0.02;
-    s.vx = Math.abs(s.vx);
-  }
-  if (s.molX > hi - 0.02) {
-    s.molX = hi - 0.02;
-    s.vx = -Math.abs(s.vx);
-  }
-  if (s.molY < 0.05) {
-    s.molY = 0.05;
-    s.vy = Math.abs(s.vy);
-  }
-  if (s.molY > 0.95) {
-    s.molY = 0.95;
-    s.vy = -Math.abs(s.vy);
-  }
-
-  // phase transitions
-  if (s.clock >= DURATION[phase]) {
-    s.clock = 0;
-    if (phase === "measure") {
-      // record which side the molecule ended up on
-      s.side = s.molX < 0.5 ? "L" : "R";
-      s.memorySet = true;
-    }
-    if (phase === "settle") {
-      // begin a new cycle: pick a fresh random side by re-bouncing
-      s.memorySet = false;
-      s.vx = (Math.random() > 0.5 ? 1 : -1) * (0.7 + Math.random() * 0.5);
-      s.vy = (Math.random() > 0.5 ? 1 : -1) * (0.3 + Math.random() * 0.4);
-    }
-    if (phase === "erase") {
-      s.memorySet = false;
-    }
-    s.phaseIdx = (s.phaseIdx + 1) % ORDER.length;
-  }
-}
-
-/** The fraction-range [lo, hi] the molecule may occupy in the current phase. */
-function accessibleRange(s: SimState): { lo: number; hi: number } {
-  const phase = ORDER[s.phaseIdx];
-  if (phase === "measure") return { lo: 0, hi: 1 };
-  if (phase === "extract") {
-    const f = s.clock / DURATION.extract; // piston travels outward
-    // molecule trapped on its side; the wall facing the empty half recedes
-    return s.side === "L" ? { lo: 0, hi: 0.5 + 0.5 * f } : { lo: 0.5 - 0.5 * f, hi: 1 };
-  }
-  // erase / settle: box is full again
-  return { lo: 0, hi: 1 };
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  s: SimState,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-
-  const phase = ORDER[s.phaseIdx];
-  const boxW = W * 0.56;
-  const padL = 16;
-  const padT = 34;
-  const padB = 22;
-  const bx0 = padL;
-  const bx1 = padL + boxW;
-  const by0 = padT;
-  const by1 = H - padB;
-
-  drawSectionTitle(ctx, bx0, 10, `SZILARD ENGINE · ${phase.toUpperCase()}`, tokens.textMute);
-
-  // box
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(bx0, by0, boxW, by1 - by0);
-
-  const xOf = (f: number) => bx0 + f * boxW;
-
-  // accessible region shading
-  const { lo, hi } = accessibleRange(s);
-  ctx.fillStyle = hexToRgba(tokens.cyan, 0.07);
-  ctx.fillRect(xOf(lo), by0, (hi - lo) * boxW, by1 - by0);
-
-  // partition / piston (present from end of measure through extract)
-  let pistonF: number | null = null;
-  if (phase === "extract") {
-    pistonF = s.side === "L" ? hi : lo; // the moving wall
-  } else if (phase === "measure" && s.clock > DURATION.measure * 0.8) {
-    pistonF = 0.5; // dropping the partition
-  }
-  if (pistonF !== null) {
-    ctx.strokeStyle = tokens.amber;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(xOf(pistonF), by0 + 2);
-    ctx.lineTo(xOf(pistonF), by1 - 2);
-    ctx.stroke();
-  }
-
-  // molecule
-  const mx = xOf(s.molX);
-  const my = by0 + s.molY * (by1 - by0);
-  ctx.fillStyle = tokens.magenta;
-  ctx.beginPath();
-  ctx.arc(mx, my, 5, 0, Math.PI * 2);
-  ctx.fill();
-
-  // work arrow during extraction
-  if (phase === "extract") {
-    const dir = s.side === "L" ? 1 : -1;
-    const ay = by0 - 0; // along top inside
-    ctx.fillStyle = hexToRgba(tokens.green, 0.9);
-    ctx.font = FONT_HUD_SMALL;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "bottom";
-    ctx.fillText("→ work out →", (bx0 + bx1) / 2 + dir * 0, by1 - 6);
-  }
-
-  // ── ledger panel ──
-  const px0 = bx1 + 22;
-  const pw = W - px0 - 14;
-  drawLedger(ctx, tokens, s, px0, by0, pw, by1 - by0);
-
-  // memory bit
-  drawMemory(ctx, tokens, s, bx0, by1 + 4);
-}
-
-function drawLedger(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  s: SimState,
-  x0: number,
-  y0: number,
-  w: number,
-  h: number,
-) {
-  const phase = ORDER[s.phaseIdx];
-  // cumulative fractions of k_BT ln 2
-  const workOut =
-    phase === "measure" ? 0 : phase === "extract" ? s.clock / DURATION.extract : 1;
-  const eraseCost = phase === "erase" ? s.clock / DURATION.erase : phase === "settle" ? 1 : 0;
-  const net = workOut - eraseCost;
-
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "top";
-  ctx.fillStyle = tokens.textMute;
-  ctx.fillText("LEDGER  (units of k_BT ln 2)", x0, y0);
-
-  const barX = x0;
-  const barW = w;
-  const barH = 16;
-  const rows: { label: string; value: number; color: string }[] = [
-    { label: "work extracted", value: workOut, color: tokens.green },
-    { label: "erasure cost", value: -eraseCost, color: tokens.red },
-  ];
-  let yy = y0 + 26;
-  for (const r of rows) {
-    ctx.fillStyle = tokens.textDim;
-    ctx.fillText(r.label, barX, yy);
-    yy += 16;
-    ctx.strokeStyle = tokens.panelBorder;
-    ctx.lineWidth = 1;
-    ctx.strokeRect(barX, yy, barW, barH);
-    ctx.fillStyle = hexToRgba(r.color, 0.8);
-    ctx.fillRect(barX, yy, Math.abs(r.value) * barW, barH);
-    ctx.fillStyle = r.color;
-    ctx.textAlign = "right";
-    ctx.fillText(`${r.value >= 0 ? "+" : "−"}${Math.abs(r.value).toFixed(2)}`, barX + barW, yy + 2);
-    ctx.textAlign = "left";
-    yy += barH + 14;
-  }
-
-  // net
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.beginPath();
-  ctx.moveTo(barX, yy);
-  ctx.lineTo(barX + barW, yy);
-  ctx.stroke();
-  yy += 8;
-  ctx.font = FONT_HUD;
-  ctx.fillStyle = Math.abs(net) < 0.02 ? tokens.green : tokens.textBright;
-  ctx.fillText(`net work = ${net >= 0 ? "+" : "−"}${Math.abs(net).toFixed(2)}`, barX, yy);
-  if (phase === "settle") {
-    ctx.fillStyle = tokens.green;
-    ctx.font = FONT_HUD_SMALL;
-    ctx.fillText("second law intact", barX, yy + 18);
-  }
-}
-
-function drawMemory(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  s: SimState,
-  x0: number,
-  y: number,
-) {
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "top";
-  ctx.fillStyle = tokens.textMute;
-  ctx.fillText("demon memory:", x0, y);
-  const bx = x0 + 92;
-  ctx.strokeStyle = s.memorySet ? tokens.cyan : tokens.panelBorder;
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(bx, y - 2, 22, 16);
-  ctx.fillStyle = s.memorySet ? tokens.cyan : tokens.textFaint;
-  ctx.textAlign = "center";
-  ctx.fillText(s.memorySet ? s.side : "—", bx + 11, y);
 }

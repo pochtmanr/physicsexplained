@@ -1,0 +1,14 @@
+{
+  "name": "Thermal Force Noise",
+  "whatItSolves": "Gives the strength of the random force that the molecules of a fluid exert on a particle, as a mean square force per hertz of bandwidth. It is fixed by the temperature and by the drag, which is one over the mobility.",
+  "whenToUse": "Finding the smallest steady force that can be seen on a trapped bead or a cantilever in a given time. Setting the size of the random kicks in a simulation of Brownian motion.",
+  "whenNotTo": "Outside thermal equilibrium, as for a swimming bacterium. At frequencies so high that the drag itself depends on frequency; the drag at that frequency has to be used there.",
+  "commonMistakes": "Mixing two conventions: this is the strength for positive frequencies only. Counting negative frequencies as well gives 2 k_B T/μ. Using an electrical mobility, which is speed per field and not per force.",
+  "validity": "Holds along one axis for a particle in thermal equilibrium with the fluid, when the drag is proportional to the speed.",
+  "symbols": {
+    "S_F": "Mean square random force along one axis per hertz of bandwidth.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature of the fluid.",
+    "mu": "Mobility: steady speed divided by the applied force."
+  }
+}

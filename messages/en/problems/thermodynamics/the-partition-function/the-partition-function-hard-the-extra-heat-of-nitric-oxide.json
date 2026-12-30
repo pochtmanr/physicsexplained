@@ -1,0 +1,79 @@
+{
+  "statement": "A molecule of nitric oxide, NO, has two low electronic levels with the same number of states in each. The gap between them, divided by k_B, is 172.3 K. Apart from this the gas would have, at 200 K, the molar heat capacity of nitrogen, 29.11 J/(mol·K) at constant pressure. Predict its heat capacity at 200 K. Use R = 8.314 J/(mol·K).",
+  "steps": {
+    "approach": {
+      "prompt": "Each of the two levels contains two states. How does that change the heat capacity of the pair of levels?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It doubles it.",
+          "why": "It doubles Z. The heat capacity depends on how ln Z changes with temperature, and a constant factor only adds a constant to ln Z."
+        },
+        {
+          "id": "b",
+          "text": "It halves it.",
+          "why": "The probability of each single state is halved, but the energy depends on the share of each level, and that is unchanged."
+        },
+        {
+          "id": "c",
+          "text": "Not at all, because the factor 2 is common to both terms of Z."
+        },
+        {
+          "id": "d",
+          "text": "It moves the peak to twice the temperature.",
+          "why": "The peak is set by the gap, and the gap is the same. Unequal numbers of states would move it."
+        }
+      ]
+    },
+    "x": {
+      "prompt": "Find x, the gap divided by k_B T.",
+      "hint": "Both are given as temperatures: 172.3/200.",
+      "commonMistakes": [
+        "turned the fraction over",
+        "divided by k_B once more"
+      ]
+    },
+    "C": {
+      "prompt": "Find the molar heat capacity of the two levels at 200 K.",
+      "hint": "C = R x² eˣ/(eˣ + 1)². With x = 0.8615, eˣ is 2.367.",
+      "commonMistakes": [
+        "used eˣ − 1 in the denominator, which is the formula of a vibration",
+        "forgot to square the bracket"
+      ]
+    },
+    "C_P": {
+      "prompt": "Find the molar heat capacity of the gas at constant pressure, to four figures.",
+      "hint": "The energies add, so the heat capacities do too.",
+      "commonMistakes": [
+        "added R once more: the 29.11 is already at constant pressure",
+        "multiplied the two"
+      ]
+    },
+    "peak": {
+      "prompt": "Why has nobody seen the peak of this hump in the gas?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It lies near 72 K, and there nitric oxide has long since frozen."
+        },
+        {
+          "id": "b",
+          "text": "It lies near 172 K, where the gas condenses.",
+          "why": "The peak is not at x = 1. It lies at k_B T = 0.42 of the gap. Nitric oxide is also still a gas at 172 K."
+        },
+        {
+          "id": "c",
+          "text": "A peak appears only in solids.",
+          "why": "The formula knows nothing of solids. Any system with two levels has the hump."
+        },
+        {
+          "id": "d",
+          "text": "The two levels are equally full at every temperature.",
+          "why": "They become equally full only when the gas is hot compared with 172 K. At 200 K the upper one holds 30 %."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The two levels add 1.29 J/(mol·K), which makes 30.40 J/(mol·K). Published tables give 30.42.",
+  "walkthrough": "The factor 2 is common to both terms: Z = 2(1 + e^(−x)). It adds ln 2 to ln Z and disappears from the energy and the heat capacity.\n\nAt 200 K, x = 172.3/200 = 0.8615 and eˣ = 2.367. The heat capacity is 8.314 × 0.7422 × 2.367/(3.367)² = 1.29 J/(mol·K).\n\nAdded to 29.11 this gives 30.40 J/(mol·K). The JANAF tables give 30.42 for nitric oxide at 200 K.\n\nThe peak lies at 0.42 × 172.3 K = 72 K. Nitric oxide freezes at about 110 K, so in the gas only the falling side of the hump is seen."
+}

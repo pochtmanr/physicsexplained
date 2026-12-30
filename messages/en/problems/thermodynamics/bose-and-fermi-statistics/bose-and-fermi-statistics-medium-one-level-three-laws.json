@@ -1,0 +1,63 @@
+{
+  "statement": "A single-particle state lies 0.050 eV above the chemical potential of a gas at 300 K. Find the average number of particles in it if they are fermions and if they are bosons, and compare the two. Use k_B = 8.617 × 10⁻⁵ eV/K.",
+  "steps": {
+    "approach": {
+      "prompt": "Which quantity decides how full the state is?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The energy above the chemical potential, divided by k_B T."
+        },
+        {
+          "id": "b",
+          "text": "The energy of the state, whatever the chemical potential is.",
+          "why": "Adding the same amount to all energies and to the chemical potential changes nothing. Only the difference can matter."
+        },
+        {
+          "id": "c",
+          "text": "The total number of particles in the gas.",
+          "why": "That number enters only through the chemical potential, which is given here."
+        },
+        {
+          "id": "d",
+          "text": "The temperature alone, since both kinds of particle have the same average energy.",
+          "why": "The occupation of one state depends on its energy. A state higher up is emptier at the same temperature."
+        }
+      ]
+    },
+    "x": {
+      "prompt": "Find x, the energy above the chemical potential in units of k_B T.",
+      "hint": "At 300 K, k_B T is 0.02585 eV.",
+      "commonMistakes": [
+        "used joules for one energy and electronvolts for the other",
+        "divided k_B T by the energy"
+      ]
+    },
+    "fd": {
+      "prompt": "What is the average number if the particles are fermions?",
+      "hint": "1/(eˣ + 1).",
+      "commonMistakes": [
+        "used the minus sign",
+        "left out the 1, which gives the classical value 0.145"
+      ]
+    },
+    "be": {
+      "prompt": "What is the average number if they are bosons?",
+      "hint": "1/(eˣ − 1).",
+      "commonMistakes": [
+        "used the plus sign",
+        "took e to the power −x and subtracted 1"
+      ]
+    },
+    "ratio": {
+      "prompt": "How many times fuller is the state with bosons than with fermions?",
+      "hint": "Divide the two results.",
+      "commonMistakes": [
+        "divided the wrong way round",
+        "rounded both numbers to one figure before dividing"
+      ]
+    }
+  },
+  "finalAnswerProse": "With x = 1.93 the state holds 0.126 fermions or 0.169 bosons on average. With bosons it is 1.34 times as full.",
+  "walkthrough": "At 300 K, k_B T = 8.617 × 10⁻⁵ × 300 = 0.02585 eV, so x = 0.050/0.02585 = 1.934 and eˣ = 6.918.\n\nFermions: 1/(6.918 + 1) = 0.126. Bosons: 1/(6.918 − 1) = 0.169. The classical law gives 1/6.918 = 0.145, between the two, as it always does.\n\nThe ratio is 7.918/5.918 = 1.34. At 0.20 eV above the chemical potential x would be 7.7 and the two would differ by less than 0.1 %: a nearly empty state does not show what kind of particle visits it."
+}

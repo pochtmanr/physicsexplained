@@ -78,6 +78,8 @@ export const THERMODYNAMICS_MORE_EXPRS: Readonly<Record<string, Readonly<Record<
     Df: "V2/(4*k_B*T*R)",
   },
   "einstein-mobility-relation": { D: "mu*k_B*T", mu: "D/(k_B*T)", T: "D/(mu*k_B)" },
+  "available-noise-power": { P: "k_B*T*Df", T: "P/(k_B*Df)", Df: "P/(k_B*T)" },
+  "thermal-force-noise": { S_F: "4*k_B*T/mu", mu: "4*k_B*T/S_F", T: "mu*S_F/(4*k_B)" },
 
   // ── Free energies and Maxwell's demon ───────────────────────────────────
   "enthalpy-definition": { H: "U + P*V", U: "H - P*V", P: "(H - U)/V", V: "(H - U)/P" },
@@ -92,6 +94,16 @@ export const THERMODYNAMICS_MORE_EXPRS: Readonly<Record<string, Readonly<Record<
   },
   "gibbs-free-energy-change": { DG: "DH - T*DS", T: "(DH - DG)/DS", DH: "DG + T*DS", DS: "(DH - DG)/T" },
   "szilard-engine-work": { W: "k_B*T*log(2)", T: "W/(k_B*log(2))" },
+  "chemical-potential-ideal-gas": {
+    mu: "k_B*T*log(n*lambda^3)",
+    n: "exp(mu/(k_B*T))/lambda^3",
+    lambda: "cbrt(exp(mu/(k_B*T))/n)",
+  },
+  "freezing-point-depression": {
+    T_f: "T_m - R*T_m^2*x/L",
+    x: "L*(T_m - T_f)/(R*T_m^2)",
+    L: "R*T_m^2*x/(T_m - T_f)",
+  },
 
   // ── Heat engines and Carnot ─────────────────────────────────────────────
   "heat-engine-work": { W: "Q_h - Q_c", Q_h: "Q_c + W", Q_c: "Q_h - W" },
@@ -289,6 +301,36 @@ export const THERMODYNAMICS_MORE_EXPRS: Readonly<Record<string, Readonly<Record<
     V: "N*lambda^3*exp(S/(N*k_B) - 5/2)",
     lambda: "cbrt(V/N)*exp(5/6 - S/(3*N*k_B))",
   },
+  "entropy-from-partition-function": { S: "k_B*log(Z) + E/T", E: "T*(S - k_B*log(Z))", Z: "exp((S - E/T)/k_B)", T: "E/(S - k_B*log(Z))" },
+  // Has a hump, so one value of C belongs to two temperatures: not inverted.
+  "schottky-heat-capacity": { C: "k_B*(eps/(k_B*T))^2*exp(eps/(k_B*T))/(exp(eps/(k_B*T)) + 1)^2" },
+  "ideal-gas-partition-function": { Z: "(V/lambda^3)^N/gamma(N + 1)", V: "lambda^3*(gamma(N + 1)*Z)^(1/N)", lambda: "cbrt(V/(gamma(N + 1)*Z)^(1/N))" },
+
+  // ── Bose and Fermi statistics ───────────────────────────────────────────
+  // identical-particle-counting and degeneracy-parameter are in THERMODYNAMICS_MORE_RELATIONS below.
+  "fermi-dirac-distribution": {
+    n: "1/(exp((eps - mu)/(k_B*T)) + 1)",
+    eps: "mu + k_B*T*log(1/n - 1)",
+    mu: "eps - k_B*T*log(1/n - 1)",
+    T: "(eps - mu)/(k_B*log(1/n - 1))",
+  },
+  "bose-einstein-distribution": {
+    n: "1/(exp((eps - mu)/(k_B*T)) - 1)",
+    eps: "mu + k_B*T*log(1/n + 1)",
+    mu: "eps - k_B*T*log(1/n + 1)",
+    T: "(eps - mu)/(k_B*log(1/n + 1))",
+  },
+  "fermi-energy": {
+    E_F: "hbar^2/(2*m)*(3*pi^2*n)^(2/3)",
+    n: "(2*m*E_F/hbar^2)^(3/2)/(3*pi^2)",
+    m: "hbar^2/(2*E_F)*(3*pi^2*n)^(2/3)",
+  },
+  "free-electron-heat-capacity": {
+    C_el: "pi^2/2*N*k_B*T/T_F",
+    T_F: "pi^2/2*N*k_B*T/C_el",
+    T: "2/pi^2*C_el*T_F/(N*k_B)",
+    N: "2/pi^2*C_el*T_F/(k_B*T)",
+  },
 
   // ── The third law ───────────────────────────────────────────────────────
   "cooling-step-sequence": { T_n: "T0*r^n", n: "log(T_n/T0)/log(r)", r: "(T_n/T0)^(1/n)", T0: "T_n/r^n" },
@@ -316,6 +358,25 @@ export const THERMODYNAMICS_MORE_RELATIONS: Readonly<Record<string, readonly Equ
       exprs: { eta: "1 - Q_c/Q_h", Q_c: "(1 - eta)*Q_h", Q_h: "Q_c/(1 - eta)" },
     },
     { label: "work and heats", exprs: { W: "Q_h - Q_c", Q_h: "W + Q_c", Q_c: "Q_h - W" } },
+  ],
+
+  // ── Bose and Fermi statistics ───────────────────────────────────────────
+  // Binomials written with the gamma function, as for binomial-multiplicity.
+  "identical-particle-counting": [
+    { label: "bosons", exprs: { Omega_B: "gamma(N + g)/(gamma(N + 1)*gamma(g))" } },
+    { label: "fermions", exprs: { Omega_F: "gamma(g + 1)/(gamma(N + 1)*gamma(g - N + 1))" } },
+  ],
+  "degeneracy-parameter": [
+    {
+      label: "from the temperature",
+      exprs: {
+        D: "n*h^3/(2*pi*m*k_B*T)^(3/2)",
+        n: "D*(2*pi*m*k_B*T)^(3/2)/h^3",
+        T: "h^2/(2*pi*m*k_B)*(n/D)^(2/3)",
+        m: "h^2/(2*pi*k_B*T)*(n/D)^(2/3)",
+      },
+    },
+    { label: "from the wavelength", exprs: { D: "n*lambda^3", n: "D/lambda^3", lambda: "cbrt(D/n)" } },
   ],
 
   // ── The approach to absolute zero ───────────────────────────────────────

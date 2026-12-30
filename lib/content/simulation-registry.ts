@@ -2000,6 +2000,18 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   MaxwellBoltzmannScene: lazyScene(() =>
     import("@/components/physics/the-maxwell-boltzmann-distribution/maxwell-boltzmann-scene").then((m) => ({ default: m.MaxwellBoltzmannScene })),
   ),
+  BoseCountingScene: lazyScene(() =>
+    import("@/components/physics/bose-and-fermi-statistics/bose-counting-scene").then((m) => ({ default: m.BoseCountingScene })),
+  ),
+  QuantumDistributionsScene: lazyScene(() =>
+    import("@/components/physics/bose-and-fermi-statistics/quantum-distributions-scene").then((m) => ({ default: m.QuantumDistributionsScene })),
+  ),
+  FermiSeaScene: lazyScene(() =>
+    import("@/components/physics/bose-and-fermi-statistics/fermi-sea-scene").then((m) => ({ default: m.FermiSeaScene })),
+  ),
+  DegeneracyMapScene: lazyScene(() =>
+    import("@/components/physics/bose-and-fermi-statistics/degeneracy-map-scene").then((m) => ({ default: m.DegeneracyMapScene })),
+  ),
   BoltzmannFactorScene: lazyScene(() =>
     import("@/components/physics/the-maxwell-boltzmann-distribution/boltzmann-factor-scene").then((m) => ({ default: m.BoltzmannFactorScene })),
   ),
@@ -2132,6 +2144,30 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   PeakBalanceScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/peak-balance-scene").then((m) => ({ default: m.PeakBalanceScene })),
   ),
+  WorkFromBathScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/work-from-bath-scene").then((m) => ({ default: m.WorkFromBathScene })),
+  ),
+  SlidingWallScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/sliding-wall-scene").then((m) => ({ default: m.SlidingWallScene })),
+  ),
+  ReactionValleyScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/reaction-valley-scene").then((m) => ({ default: m.ReactionValleyScene })),
+  ),
+  TangentFootScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/tangent-foot-scene").then((m) => ({ default: m.TangentFootScene })),
+  ),
+  RectangleSplitScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/rectangle-split-scene").then((m) => ({ default: m.RectangleSplitScene })),
+  ),
+  ResetOrFlipScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/reset-or-flip-scene").then((m) => ({ default: m.ResetOrFlipScene })),
+  ),
+  ErasureHasteScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/erasure-haste-scene").then((m) => ({ default: m.ErasureHasteScene })),
+  ),
+  WrongNoteScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/wrong-note-scene").then((m) => ({ default: m.WrongNoteScene })),
+  ),
   SpeedCensusScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/speed-census-scene").then((m) => ({ default: m.SpeedCensusScene })),
   ),
@@ -2162,19 +2198,50 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   LoschmidtReversalScene: lazyScene(() =>
     import("@/components/physics/the-arrow-of-time/loschmidt-reversal-scene").then((m) => ({ default: m.LoschmidtReversalScene })),
   ),
-  MaxwellsDemonScene: lazyScene(() =>
-    import("@/components/physics/the-arrow-of-time/maxwells-demon-scene").then((m) => ({ default: m.MaxwellsDemonScene })),
-  ),
 
   // ─── Module 6 statistical-mechanics (thermo sprint 2026-06-20) ───
+  // Dictionary, wave 6, set 1
+  StateProductScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/state-product-scene").then((m) => ({ default: m.StateProductScene })),
+  ),
+  BathContactScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/bath-contact-scene").then((m) => ({ default: m.BathContactScene })),
+  ),
+  EnergyPeakScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/energy-peak-scene").then((m) => ({ default: m.EnergyPeakScene })),
+  ),
+  OpenWindowScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/open-window-scene").then((m) => ({ default: m.OpenWindowScene })),
+  ),
+  OxygenSiteScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/oxygen-site-scene").then((m) => ({ default: m.OxygenSiteScene })),
+  ),
+  WaveOverlapScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/wave-overlap-scene").then((m) => ({ default: m.WaveOverlapScene })),
+  ),
+  WavelengthRangeScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/wavelength-range-scene").then((m) => ({ default: m.WavelengthRangeScene })),
+  ),
+  MatterFlowScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/matter-flow-scene").then((m) => ({ default: m.MatterFlowScene })),
+  ),
+  GasPotentialScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/gas-potential-scene").then((m) => ({ default: m.GasPotentialScene })),
+  ),
+  SumOverStatesScene: lazyScene(() =>
+    import("@/components/physics/the-partition-function/sum-over-states-scene").then((m) => ({ default: m.SumOverStatesScene })),
+  ),
   TwoLevelSystemScene: lazyScene(() =>
     import("@/components/physics/the-partition-function/two-level-system-scene").then((m) => ({ default: m.TwoLevelSystemScene })),
   ),
   PartitionToThermoScene: lazyScene(() =>
     import("@/components/physics/the-partition-function/partition-to-thermo-scene").then((m) => ({ default: m.PartitionToThermoScene })),
   ),
-  FourFreeEnergiesScene: lazyScene(() =>
-    import("@/components/physics/free-energies-and-maxwells-demon/four-free-energies-scene").then((m) => ({ default: m.FourFreeEnergiesScene })),
+  GibbsCrossingScene: lazyScene(() =>
+    import("@/components/physics/free-energies-and-maxwells-demon/gibbs-crossing-scene").then((m) => ({ default: m.GibbsCrossingScene })),
+  ),
+  DemonLedgerScene: lazyScene(() =>
+    import("@/components/physics/free-energies-and-maxwells-demon/demon-ledger-scene").then((m) => ({ default: m.DemonLedgerScene })),
   ),
   SzilardEngineScene: lazyScene(() =>
     import("@/components/physics/free-energies-and-maxwells-demon/szilard-engine-scene").then((m) => ({ default: m.SzilardEngineScene })),
@@ -3034,6 +3101,24 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   PushedCloudScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/pushed-cloud-scene").then((m) => ({ default: m.PushedCloudScene })),
+  ),
+  WestgrenCountsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/westgren-counts-scene").then((m) => ({ default: m.WestgrenCountsScene })),
+  ),
+  KicksAndDragScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/kicks-and-drag-scene").then((m) => ({ default: m.KicksAndDragScene })),
+  ),
+  RestAndReleaseScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/rest-and-release-scene").then((m) => ({ default: m.RestAndReleaseScene })),
+  ),
+  JohnsonReadingsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/johnson-readings-scene").then((m) => ({ default: m.JohnsonReadingsScene })),
+  ),
+  PhotonsInAWaveScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/photons-in-a-wave-scene").then((m) => ({ default: m.PhotonsInAWaveScene })),
+  ),
+  FermiStepScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/fermi-step-scene").then((m) => ({ default: m.FermiStepScene })),
   ),
 };
 

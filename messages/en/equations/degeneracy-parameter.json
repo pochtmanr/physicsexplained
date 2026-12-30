@@ -1,0 +1,17 @@
+{
+  "name": "Degeneracy Parameter",
+  "whatItSolves": "Gives the number of particles in a cube whose side is one thermal wavelength. It says whether a gas may be treated classically: if it is far below 1, states are nearly empty and it makes no difference whether the particles are bosons or fermions.",
+  "whenToUse": "Checking whether the Maxwell–Boltzmann law may be used for a gas of given density, temperature and particle mass, and estimating the temperature at which quantum statistics takes over.",
+  "whenNotTo": "For photons and other particles without mass, or for particles moving near the speed of light, whose thermal wavelength has another form. As a precise criterion in liquids and solids, where the forces between particles matter as well.",
+  "commonMistakes": "Using the mass of an atom for the electrons in a metal. Using moles per volume for the density. Confusing the density n with the mean number of particles in a state.",
+  "validity": "The value 1 marks a gradual change, not a sharp border. An ideal gas of bosons without spin condenses when it reaches 2.612. Particles with several spin states share the number among them.",
+  "symbols": {
+    "D": "Degeneracy parameter, a pure number.",
+    "n": "Number of particles per volume.",
+    "lambda": "Thermal de Broglie wavelength.",
+    "h": "Planck constant.",
+    "m": "Mass of one particle.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature."
+  }
+}

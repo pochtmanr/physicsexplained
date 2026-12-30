@@ -1,0 +1,15 @@
+{
+  "name": "Chemical Potential of an Ideal Gas",
+  "whatItSolves": "Gives the chemical potential of an ideal gas of single atoms from its density and temperature. It rises with density and is negative for any gas thin enough to be ideal.",
+  "whenToUse": "Gases in equilibrium across a membrane, on a surface or at different heights. Checking how far a gas is from the point where quantum statistics matters.",
+  "whenNotTo": "For dense or very cold gases, where the product of density and wavelength cubed is no longer small. For molecules, which need another term for their rotation and vibration.",
+  "commonMistakes": "Taking n for the number of moles; it is the number of atoms per cubic metre. Worrying about the minus sign, which is normal. Forgetting that the wavelength itself depends on temperature.",
+  "validity": "Holds for an ideal gas of atoms in a single internal state when nλ³ is much smaller than 1. The energy is counted from that of an atom at rest.",
+  "symbols": {
+    "mu": "Chemical potential, per atom.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature.",
+    "n": "Number of atoms per unit volume.",
+    "lambda": "Thermal wavelength of the atom."
+  }
+}

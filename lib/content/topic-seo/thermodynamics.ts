@@ -139,4 +139,10 @@ export const thermodynamicsSeo: BranchTopicSeo = {
       en: "The random jiggling of a system and the friction it feels have one cause. The fluctuation–dissipation theorem, Johnson noise and Einstein's relation.",
     },
   },
+  "bose-and-fermi-statistics": {
+    title: { en: "Bose–Einstein and Fermi–Dirac Statistics Explained" },
+    description: {
+      en: "Quantum statistics counts identical particles: bosons share states, fermions do not. See why, derive both distributions, and explain metals and cold gases.",
+    },
+  },
 };

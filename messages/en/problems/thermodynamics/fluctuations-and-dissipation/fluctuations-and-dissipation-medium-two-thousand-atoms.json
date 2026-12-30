@@ -1,0 +1,55 @@
+{
+  "statement": "2000 argon atoms fill a tiny pore whose walls are at 300 K. Treat them as a monatomic ideal gas. How far does their total energy stray from its mean? Use k_B = 1.381 × 10⁻²³ J/K.",
+  "steps": {
+    "E": {
+      "prompt": "Find the mean energy of the gas, in units of 10⁻¹⁸ J.",
+      "hint": "Each atom has (3/2) k_B T on average.",
+      "commonMistakes": [
+        "used the energy of a single atom",
+        "used (1/2) k_B T, which belongs to one direction of motion"
+      ]
+    },
+    "sigma": {
+      "prompt": "Find the spread (standard deviation) of the energy, in units of 10⁻¹⁹ J.",
+      "hint": "⟨(ΔE)²⟩ = k_B T² C, where C = (3/2) N k_B is the heat capacity of the whole gas. Take the root.",
+      "commonMistakes": [
+        "gave the mean square without taking the root",
+        "used the heat capacity of one atom or of one mole"
+      ]
+    },
+    "ratio": {
+      "prompt": "Express the spread as a percentage of the mean energy.",
+      "hint": "Divide the two results. As a check, the ratio must equal √(2/(3N)).",
+      "commonMistakes": [
+        "used 1/√N, which leaves out the factor √(2/3)",
+        "divided by N in place of its root"
+      ]
+    },
+    "approach": {
+      "prompt": "The pore is replaced by one with 100 times as many atoms at the same temperature. What happens to the spread in joules and to the spread as a share of the mean?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Both become ten times smaller.",
+          "why": "Only the share falls. Each atom added brings its own fluctuations, so the spread in joules grows."
+        },
+        {
+          "id": "b",
+          "text": "Both become ten times larger.",
+          "why": "The spread in joules does grow tenfold. The mean grows a hundredfold, so the share falls."
+        },
+        {
+          "id": "c",
+          "text": "The spread in joules becomes 100 times larger and the share does not change.",
+          "why": "That would be so if all atoms gained and lost energy together. They do so independently, and their deviations partly cancel."
+        },
+        {
+          "id": "d",
+          "text": "The spread in joules becomes ten times larger and the share ten times smaller."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The mean energy is 1.24 × 10⁻¹⁷ J and the spread 2.27 × 10⁻¹⁹ J, which is 1.83% of the mean.",
+  "walkthrough": "k_B T = 4.143 × 10⁻²¹ J, so the mean is 1.5 × 2000 × 4.143 × 10⁻²¹ = 1.243 × 10⁻¹⁷ J.\n\nThe heat capacity is 1.5 × 2000 k_B = 3000 k_B. Then ⟨(ΔE)²⟩ = 3000 (k_B T)², and the spread is √3000 × k_B T = 54.77 × 4.143 × 10⁻²¹ = 2.27 × 10⁻¹⁹ J.\n\nThe ratio is 1.83%. The formula √(2/6000) gives the same.\n\nWith 100 times as many atoms the mean grows by 100 and the spread by √100 = 10, so the ratio falls to 0.18%."
+}

@@ -57,9 +57,26 @@ export function boltzmannFactor(E: number, T: number): number {
 }
 
 // ───────────────────────────────────────────────────────────────────────────
-// Bose–Einstein / Fermi–Dirac — added by sessions 8–9.
+// Bose–Einstein / Fermi–Dirac (FIG.24).
 //
-// The quantum occupation numbers ⟨n⟩ = 1 / (exp((E−μ)/kT) ∓ 1) belong here,
-// reusing K_B above. Left as a documented extension point so the kinetic-theory
-// and quantum-statistics topics share one distributions module.
+// Mean number of particles in ONE single-particle state, as a function of the
+// reduced energy x = (ε − μ)/k_BT. The three laws agree for x ≫ 1.
 // ───────────────────────────────────────────────────────────────────────────
+
+/** Fermi–Dirac occupation 1/(eˣ + 1): between 0 and 1, exactly ½ at x = 0. */
+export function fermiDiracOccupation(x: number): number {
+  return 1 / (Math.exp(x) + 1);
+}
+
+/**
+ * Bose–Einstein occupation 1/(eˣ − 1). Defined only for x > 0 (the chemical
+ * potential of bosons lies below every level); returns NaN otherwise.
+ */
+export function boseEinsteinOccupation(x: number): number {
+  return x > 0 ? 1 / Math.expm1(x) : Number.NaN;
+}
+
+/** Maxwell–Boltzmann occupation e⁻ˣ, the common limit of the other two. */
+export function maxwellBoltzmannOccupation(x: number): number {
+  return Math.exp(-x);
+}

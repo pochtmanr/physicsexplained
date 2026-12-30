@@ -1,0 +1,15 @@
+{
+  "name": "Bose–Einstein Distribution",
+  "whatItSolves": "Gives the average number of bosons in one single-particle state of a given energy, in equilibrium at temperature T and chemical potential μ. There is no upper limit to it.",
+  "whenToUse": "Photons in a cavity and phonons in a crystal, both with zero chemical potential, and gases of bosonic atoms near or above the temperature of condensation.",
+  "whenNotTo": "For fermions, whose formula has a plus sign. For states at or below the chemical potential, where the formula gives no sensible answer. For the lowest state of a condensed gas one must count its atoms separately from an integral over the others.",
+  "commonMistakes": "Letting the chemical potential rise above the lowest level. Setting it to zero for atoms at any temperature, which is right only for particles whose number is not fixed. Forgetting that the number of particles at an energy also needs the number of states there.",
+  "validity": "Exact for non-interacting bosons in equilibrium, for ε greater than μ. For ε far above μ it becomes the Boltzmann law. For ε close to μ it approaches the temperature times the Boltzmann constant, divided by ε − μ.",
+  "symbols": {
+    "n": "Mean number of bosons in the state.",
+    "eps": "Energy of the state.",
+    "mu": "Chemical potential of the particles, below the lowest level.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature."
+  }
+}

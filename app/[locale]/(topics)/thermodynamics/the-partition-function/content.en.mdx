@@ -4,18 +4,21 @@ import { SceneCard } from "@/components/layout/scene-card";
 import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { SumOverStatesScene } from "@/components/physics/the-partition-function/sum-over-states-scene";
 import { TwoLevelSystemScene } from "@/components/physics/the-partition-function/two-level-system-scene";
 import { PartitionToThermoScene } from "@/components/physics/the-partition-function/partition-to-thermo-scene";
 
 <TopicPageLayout aside={[
-  { type: "physicist", label: "J. Willard Gibbs", href: "/physicists/josiah-willard-gibbs" },
+  { type: "physicist", label: "Josiah Willard Gibbs", href: "/physicists/josiah-willard-gibbs" },
   { type: "physicist", label: "Ludwig Boltzmann", href: "/physicists/ludwig-boltzmann" },
   { type: "term", label: "Partition function", href: "/dictionary/partition-function" },
   { type: "term", label: "Boltzmann distribution", href: "/dictionary/boltzmann-distribution" },
+  { type: "term", label: "Boltzmann factor", href: "/dictionary/boltzmann-factor" },
   { type: "term", label: "Canonical ensemble", href: "/dictionary/canonical-ensemble" },
   { type: "term", label: "Microcanonical ensemble", href: "/dictionary/microcanonical-ensemble" },
   { type: "term", label: "Grand canonical ensemble", href: "/dictionary/grand-canonical-ensemble" },
-  { type: "term", label: "Ensemble", href: "/dictionary/ensemble" },
+  { type: "term", label: "Helmholtz free energy", href: "/dictionary/helmholtz-free-energy" },
+  { type: "term", label: "Thermal de Broglie wavelength", href: "/dictionary/thermal-de-broglie-wavelength" },
 ]}>
 
 <TopicHeader
@@ -24,93 +27,159 @@ import { PartitionToThermoScene } from "@/components/physics/the-partition-funct
   subtitle="One sum from which all of thermodynamics falls out by differentiation."
 />
 
-<Section index={1} title="Gibbs names a science">
+<Section index={1} title="A book from New Haven">
 
-In 1902, a sixty-three-year-old professor at Yale published a thin, forbidding book titled *Elementary Principles in Statistical Mechanics*. The adjective "elementary" was a courtesy; almost no one could read it. But the title carried a phrase that had never appeared on a book before: **statistical mechanics**. <PhysicistLink slug="josiah-willard-gibbs" /> had coined the name for the discipline he was, in the same volume, bringing to completion.
+In December 1901 <PhysicistLink slug="josiah-willard-gibbs">Josiah Willard Gibbs</PhysicistLink> signed the preface of a book in New Haven, Connecticut. He was 62 and had been a professor at Yale for thirty years. The book, *Elementary Principles in Statistical Mechanics*, came out in 1902, and he died the year after. The name in its title was his own. He had used it in 1884, for a talk in Philadelphia of which only a short abstract is left.
 
-Gibbs was an unlikely revolutionary. He spent nearly his entire life in New Haven, taught for a decade without salary, published in the obscure *Transactions of the Connecticut Academy*, and was better known in Europe than at home. Yet where <PhysicistLink slug="ludwig-boltzmann" /> and <PhysicistLink slug="james-clerk-maxwell" /> had reasoned about gases as swarms of colliding molecules, Gibbs abstracted away the molecules entirely. He asked instead: given a system in contact with a heat bath at temperature $T$, what is the probability of finding it in each of its possible microscopic states? The answer reorganized all of thermodynamics around a single mathematical object — a sum over states he wrote as $Z$, the **partition function**. Every thermodynamic quantity you have met — energy, entropy, pressure, free energy, heat capacity — turns out to be a derivative of $\ln Z$.
+The preface is unusually frank. Theory gave a gas of paired atoms six ways of holding energy, Gibbs wrote, and experiments on its heat could account for no more than five. That is the [puzzle of the frozen vibration](/thermodynamics/equipartition-and-degrees-of-freedom), and in 1901 nobody could solve it. "Certainly, one is building on an insecure foundation," he went on, "who rests his work on hypotheses concerning the constitution of matter." So he made none. He asked a question about any system whatever: if it is in contact with surroundings at a fixed temperature, how likely is each of its states?
+
+This page derives the answer. It then shows that one number, a sum over all the states, contains the energy, the entropy, the pressure and the heat capacity of the system. Because Gibbs assumed so little about matter, his method outlived the mechanics it was written for. It works unchanged with the energy levels of quantum physics, and solves the puzzle that made him cautious.
 
 </Section>
 
-<Section index={2} title="The canonical ensemble">
+<Section index={2} title="A small system in large surroundings">
 
-Gibbs's central picture is the <Term slug="canonical-ensemble" />: a system of fixed volume and fixed particle number, held in thermal contact with a vast reservoir at temperature $T$. Energy flows freely back and forth across the contact, so the system's energy is *not* fixed — it fluctuates. What is fixed is the temperature.
+Take a small system, such as one molecule or one crystal, in contact with much larger surroundings. The two exchange energy, and together they are isolated, with the total energy $E_{\text{tot}}$. Every <Term slug="microstate">microstate</Term> of the whole is equally likely: this is the one assumption, the same as in [counting microstates](/thermodynamics/microstates-and-macrostates).
 
-The question is then statistical. If the combined system-plus-reservoir is isolated and every joint microstate is equally likely, what is the probability $p_i$ that the small system sits in its particular microstate $i$ with energy $E_i$? Counting the reservoir's states and expanding its entropy to first order in the small system's energy gives a result of startling simplicity — the **Boltzmann distribution**:
+Ask for the probability $p_i$ that the small system is in one particular state $i$, with the energy $E_i$. The surroundings then have the energy $E_{\text{tot}} - E_i$, and can be in any of $\Omega_R(E_{\text{tot}} - E_i)$ microstates. Each of these is equally likely, so $p_i$ is proportional to their number. A state of high energy is rare because it leaves the surroundings with less energy, and so with fewer ways to be arranged.
 
-<EquationBlock id="EQ.01">$$p_i = \frac{e^{-\beta E_i}}{Z}, \qquad \beta \equiv \frac{1}{k_B T}$$</EquationBlock>
+How many fewer? The logarithm of $\Omega_R$ is the entropy of the surroundings divided by $k_B$, and the slope of the entropy with energy is $1/T$. Taking away a small amount $E_i$ therefore gives
 
-In words: the probability of a microstate falls off exponentially with its energy, measured in units of the thermal energy $k_B T$. A state costing one $k_B T$ more than another is $e \approx 2.7$ times less likely; a state ten $k_B T$ higher is rarer by a factor of twenty-two thousand. The quantity $\beta = 1/k_B T$ — "coldness" — is the natural variable: large when cold, small when hot.
+$$\ln\Omega_R(E_{\text{tot}} - E_i) = \ln\Omega_R(E_{\text{tot}}) - \frac{E_i}{k_BT}$$
+
+The next term in this expansion is $-E_i^2/2k_BT^2C_R$, where $C_R$ is the heat capacity of the surroundings. The larger they are, the smaller it is, and for a true reservoir it vanishes. The first term on the right is the same for every state $i$. What is left is the <Term slug="boltzmann-factor">Boltzmann factor</Term> $e^{-E_i/k_BT}$. The probabilities must add up to 1, so we divide by the sum of all the factors, which is called $Z$:
+
+<EquationBlock id="EQ.01">
+$$p_i = \frac{e^{-E_i/k_BT}}{Z}$$
+</EquationBlock>
+
+This is the <Term slug="boltzmann-distribution">Boltzmann distribution</Term>. On the [page about molecular speeds](/thermodynamics/the-maxwell-boltzmann-distribution) we read the factor off two examples. Now it is proved for a system of any kind. Gibbs called this distribution *canonical*, "on account of its unique importance", and a system described by it is still said to be in the <Term slug="canonical-ensemble">canonical ensemble</Term>.
 
 <Callout variant="intuition">
-The reservoir is so much larger than the system that handing over a quantum of energy barely changes its temperature. All it can do is make some of the system's states a little less probable than others — exponentially so, with energy as the exchange rate.
+Nothing pushes the system towards low energy. Energy in the small system is energy missing from the large one, and the large one has far more use for it. The Boltzmann factor counts what the surroundings give up.
 </Callout>
 
 </Section>
 
-<Section index={3} title="Z — the sum over states">
+<Section index={3} title="The sum over states">
 
-The denominator $Z$ is fixed by the demand that the probabilities add to one. Summing EQ.01 over all microstates gives $\sum_i p_i = 1$ only if
+The divisor in EQ.01 looks like a mere correction to make the probabilities add up. It is the most useful quantity on this page, the <Term slug="partition-function">partition function</Term>:
 
-<EquationBlock id="EQ.02">$$Z = \sum_i e^{-\beta E_i}$$</EquationBlock>
+<EquationBlock id="EQ.02">
+$$Z = \sum_i e^{-E_i/k_BT}$$
+</EquationBlock>
 
-This is the <Term slug="partition-function" /> — from the German *Zustandssumme*, literally "sum over states," which is why it is universally called $Z$. At first glance it is a mere normalizing constant. Its true role is grander: $Z$ is a **generating function**. It packages the entire energy spectrum of the system into one quantity, and because each term carries the temperature inside its exponent, differentiating $Z$ with respect to $\beta$ or $T$ pulls the physical observables back out one by one.
+The letter comes from the German *Zustandssumme*, "sum over states". The English name comes from Charles Galton Darwin, a grandson of the naturalist, and Ralph Fowler, who wrote in 1922 on how energy is partitioned among systems. Gibbs had no special letter for it. He wrote the probability as $e^{(\psi - \epsilon)/\Theta}$, where $\Theta$ is $k_BT$ in our notation, and so his $e^{-\psi/\Theta}$ is our $Z$.
 
-The name *partition* is apt. $Z$ measures how the system's probability is partitioned among its accessible states. When $T \to 0$, every exponential but the ground state's collapses to zero and $Z \to 1$: the system is frozen into its lowest level. When $T \to \infty$, every exponential approaches one and $Z$ counts the available states outright: thermal energy is so abundant that the system explores everything equally.
+$Z$ is a pure number, and it measures roughly how many states are within reach. Count the energies from the lowest state. That state adds 1 to the sum. A state far below $k_BT$ adds nearly 1, and a state far above it nearly nothing. So $Z$ is a count of states in which each one is given less weight the more energy it costs.
 
-</Section>
-
-<Section index={4} title="Everything by differentiation">
-
-Here is the payoff that made Gibbs's formulation the permanent language of the subject. Once you know $Z(T, V, N)$, you do not need to return to the microscopic model for anything. The bridge to thermodynamics is a single equation — the **Helmholtz free energy**:
-
-<EquationBlock id="EQ.03">$$F = -k_B T \ln Z, \qquad \langle E\rangle = -\frac{\partial \ln Z}{\partial \beta}, \qquad S = -\frac{\partial F}{\partial T}, \qquad P = -\frac{\partial F}{\partial V}$$</EquationBlock>
-
-Read left to right: the free energy is minus $k_B T$ times the logarithm of the partition function; the mean energy is the derivative of $\ln Z$ with respect to coldness; the entropy and the pressure are the temperature- and volume-slopes of $F$; and the heat capacity $C_v = \partial \langle E\rangle/\partial T$ is one more derivative. The whole apparatus of thermodynamics becomes calculus applied to one sum.
-
-<SceneCard caption="FIG.21b — Z as the generator. Choose a model and one partition function Z(T) drives all four panels at once: the free energy F = −k_BT ln Z, the mean energy ⟨E⟩, the entropy S, and the heat capacity C_v are each a derivative of the same sum. Slide the temperature and watch one curve in Z move four observables together — each panel auto-scaled, because the lesson is the shape, not the units.">
-  <PartitionToThermoScene />
+<SceneCard caption="FIG.21a — each state adds a term, and the terms end at Z. Every bar is a state at the height of its energy, and its length is its Boltzmann factor. Each bar begins where the one below it ends. Heat the system and the bars stretch; move the levels apart and only the first is left. The share of a state is its own bar divided by the whole length.">
+  <SumOverStatesScene />
 </SceneCard>
 
-This is why physicists, handed a new system, reach first for $Z$. Compute the sum over states — often the only hard step — and thermodynamics is downhill all the way.
+With levels 25 meV apart at 300 K, where $k_BT$ is 25.9 meV, the terms are 1, 0.38, 0.14 and so on, and they add up to $Z = 1.61$. The lowest state has the probability $1/1.61 = 62\ \%$. In the cold only its term survives, and $Z$ falls to 1. If several states share the lowest energy, $Z$ falls to their number instead. In the heat $Z$ grows without limit when there are endless levels. A system with only a few states, such as a magnetic atom in a field, can do no better than count them all.
+
+Two things are easily got wrong. The sum runs over states, not over energies: a level that contains three states adds three equal terms. And the value of $Z$ depends on where the energy is counted from. Raising every energy by the same amount multiplies all terms by the same factor. The probabilities do not notice, and neither does the entropy.
 
 </Section>
 
-<Section index={5} title="Three worked examples">
+<Section index={4} title="Energy, entropy and pressure from Z">
 
-The power of the method shows in how different the systems can be while the recipe stays identical.
+The mean energy is each energy times its probability, added up. With the short form $\beta = 1/k_BT$ the terms of $Z$ are $e^{-\beta E_i}$, and the slope of such a term with $\beta$ is $-E_i\,e^{-\beta E_i}$. So the sum we need is already there, as the slope of $Z$:
 
-**The two-level system.** Take a single degree of freedom with just two energies, $0$ and $\varepsilon$ — a spin in a magnetic field, an impurity with two configurations. Then $Z = 1 + e^{-\beta\varepsilon}$, and the heat capacity that drops out has a distinctive shape: it rises from zero, peaks near $k_B T \approx 0.42\,\varepsilon$, and falls back to zero. This hump is the **Schottky anomaly**. Its logic is universal: a system can only soak up heat where it has somewhere to put it. When it is too cold, no state above the ground level is reachable; when it is too hot, both levels are already equally full and adding energy changes nothing.
+<EquationBlock id="EQ.03">
+$$\langle E\rangle = \frac{1}{Z}\sum_i E_i\,e^{-\beta E_i} = -\frac{\partial \ln Z}{\partial \beta}$$
+</EquationBlock>
 
-<SceneCard caption="FIG.21a — the two-level system. Slide the reduced temperature k_BT/ε: the Boltzmann factors set the populations of the ground (0) and excited (ε) rungs, drawn as bars that begin all-ground when cold and saturate toward 50/50 when hot. Below, the heat capacity C_v(T) traces the Schottky anomaly — the hump that appears for any system with a finite energy gap.">
+The <Term slug="entropy">entropy</Term> follows from <PhysicistLink slug="rudolf-clausius">Clausius's</PhysicistLink> definition. Warm the system slowly at a fixed volume. No work is done, so the heat is $d\langle E\rangle$, and $dS = d\langle E\rangle/T$. Now compare this with the change of $\langle E\rangle/T$, which has two parts, $d\langle E\rangle/T$ and $\langle E\rangle\,d(1/T)$. By EQ.03 the second part is $-k_B\,d\ln Z$. Therefore $dS = d(\langle E\rangle/T + k_B\ln Z)$, and
+
+<EquationBlock id="EQ.04">
+$$S = \frac{\langle E\rangle}{T} + k_B\ln Z$$
+</EquationBlock>
+
+A constant could still be added, but none is needed. Near absolute zero the system sits in its $\Omega_0$ lowest states, $Z$ is $\Omega_0$, and the formula gives $S = k_B\ln\Omega_0$, which is [Boltzmann's entropy](/thermodynamics/boltzmanns-entropy-formula).
+
+Multiply EQ.04 by $T$ and rearrange: $\langle E\rangle - TS = -k_BT\ln Z$. The left side is the <Term slug="helmholtz-free-energy">Helmholtz free energy</Term> $F$. Its slopes give the rest:
+
+<EquationBlock id="EQ.05">
+$$F = -k_BT\ln Z, \qquad S = -\left(\frac{\partial F}{\partial T}\right)_{V}, \qquad P = -\left(\frac{\partial F}{\partial V}\right)_{T}$$
+</EquationBlock>
+
+The pressure enters because squeezing a system raises its energy levels, and the work done is the average rise. The heat capacity is one more slope, $C_V = \partial\langle E\rangle/\partial T$. This is why a physicist who meets a new system tries to find $Z$ first. The sum is usually the hard step. After it there is only differentiation.
+
+</Section>
+
+<Section index={5} title="Two levels, and a hump">
+
+The smallest system with any thermodynamics has two states, with energies $0$ and $\varepsilon$: a nucleus that lies along a magnetic field or against it, or an atom in a crystal with two places to sit. The sum has two terms, $Z = 1 + e^{-\varepsilon/k_BT}$. EQ.03 gives the mean energy
+
+$$\langle E\rangle = \frac{\varepsilon}{e^{\varepsilon/k_BT} + 1}$$
+
+and its slope with temperature is the heat capacity:
+
+<EquationBlock id="EQ.06">
+$$C = k_B\left(\frac{\varepsilon}{k_BT}\right)^{2}\frac{e^{\varepsilon/k_BT}}{\left(e^{\varepsilon/k_BT}+1\right)^{2}}$$
+</EquationBlock>
+
+In the cold the upper state is out of reach, and a little heat cannot be taken up. In the heat both states are almost equally full, and there is nowhere further to go. Between them is a single hump, 0.44 $k_B$ high, at $k_BT = 0.42\,\varepsilon$. Walter Schottky calculated it in 1922, and it is called the Schottky anomaly.
+
+<SceneCard caption="FIG.21b — two states, and a heat capacity that comes and goes. The bars show the share of systems in each state. The graph shows the mean energy and its slope, which is the heat capacity. Go from cold to hot: the upper bar grows fastest near the peak, and it never passes one half.">
   <TwoLevelSystemScene />
 </SceneCard>
 
-**The harmonic oscillator.** Equally spaced levels $E_n = n\hbar\omega$ give a geometric series, $Z = 1/(1 - e^{-\beta\hbar\omega})$, and a heat capacity that freezes out exponentially when $k_B T \ll \hbar\omega$ and recovers the classical value $k_B$ when $k_B T \gg \hbar\omega$. That single result, applied to the vibrations of a crystal lattice, resolves why solids violate the classical Dulong–Petit law at low temperature — the thread we pick up at [heat capacity and the third law](/thermodynamics/the-third-law).
+The hump turns a thermometer and a heater into a spectroscope: where it peaks tells the size of the gap. It can also be met at everyday temperatures. The molecule of nitric oxide has two low electronic levels with equal numbers of states, and spectroscopists find them 14.8 meV apart, or $\varepsilon/k_B = 172\ \text{K}$. At 200 K the published heat capacity of nitric oxide gas is 1.31 J/(mol·K) larger than that of nitrogen, a molecule of nearly the same shape. EQ.06 gives 1.29.
 
-**The ideal gas.** Summing over the translational states of $N$ free particles in a box, dividing by $N!$ to count identical particles correctly, yields the first *absolute* entropy ever written for a gas — the **Sackur–Tetrode equation**:
+An oscillator has endless levels, evenly spaced by $\varepsilon = \hbar\omega$. Each term of $Z$ is the one before it times $e^{-\varepsilon/k_BT}$, and the sum of such a series is
 
-<EquationBlock id="EQ.04">$$S = N k_B\!\left[\ln\!\left(\frac{V}{N\lambda^3}\right) + \frac{5}{2}\right], \qquad \lambda = \frac{h}{\sqrt{2\pi m k_B T}}$$</EquationBlock>
+$$Z = \frac{1}{1 - e^{-\hbar\omega/k_BT}}$$
 
-The thermal de Broglie wavelength $\lambda$ is the only length scale, and $V/N\lambda^3$ counts how many quantum cells each molecule has to roam in. When that number drops toward one, the gas is no longer classical — the doorway to [Bose–Einstein condensation](/thermodynamics/bose-einstein-condensation).
-
-</Section>
-
-<Section index={6} title="Three ensembles, one idea">
-
-Gibbs did not stop at the canonical ensemble. He recognized three standard ways to hold a system, each suited to what is fixed and what is free.
-
-The <Term slug="microcanonical-ensemble" /> describes an isolated system: energy, volume, and particle number all fixed. Every accessible microstate is equally likely, and the entropy is Boltzmann's $S = k_B \ln \Omega$ — a count of microstates. The <Term slug="canonical-ensemble" /> lets energy flow by fixing temperature instead, and its weight is the Boltzmann factor we have been using. The <Term slug="grand-canonical-ensemble" /> opens one more door, letting particles flow too: it fixes temperature and chemical potential, and is the natural setting for quantum gases, chemical equilibrium, and surfaces in contact with a vapor.
-
-The deep result, which Gibbs proved and which underwrites the whole edifice, is that for a macroscopic system **the three ensembles agree**. Because energy and particle-number fluctuations scale away as $1/\sqrt{N}$, it makes no measurable difference whether you hold the energy fixed or merely its average. Which <Term slug="ensemble" /> you choose is a matter of convenience, not physics — you pick whichever makes $Z$ easiest to sum.
+Its heat capacity has no hump. It rises from zero and settles at $k_B$, the share that classical physics gives to a vibration at every temperature. When $k_BT$ is far below $\hbar\omega$ the vibration is frozen. That is the answer to the puzzle in Gibbs's preface.
 
 </Section>
 
-<Section index={7} title="Why the keystone">
+<Section index={6} title="An atom in a box, and a mole of them">
 
-The partition function is the hinge on which the rest of statistical mechanics turns. Every later topic in this branch is, at bottom, a statement about $Z$. The [free energies and Maxwell's demon](/thermodynamics/free-energies-and-maxwells-demon) are the Legendre transforms of $F = -k_B T \ln Z$, each tuned to a different set of held-fixed variables. The [fluctuations](/thermodynamics/fluctuations-and-dissipation) that we just dismissed as negligible — the $1/\sqrt{N}$ wobble in the energy — are themselves a *second* derivative of $\ln Z$, and far from negligible in a nanostructure or near a critical point.
+An atom flying in a box of length $L$ also has energy levels. Its matter wave must fit into the box, so along one direction the energies are $h^2n^2/8mL^2$ with $n = 1, 2, 3, \ldots$ For an argon atom in a box of one centimetre the first of these steps is a few times $10^{-18}$ of $k_BT$ at room temperature. The levels are so dense that the sum may be replaced by an integral:
 
-Gibbs died in 1903, the year after the book appeared, never knowing that quantum mechanics would arrive two decades later and make his abstraction not just convenient but mandatory: real systems have discrete spectra, and the sum over states is the only way to handle them. The molecules he had so deliberately abstracted away turned out to be exactly the discrete levels his formalism was built to count. One sum, and all of thermodynamics falls out by differentiation.
+$$\sum_{n} e^{-h^2n^2/8mL^2k_BT} \approx \int_0^\infty e^{-h^2n^2/8mL^2k_BT}\,dn = \frac{L\sqrt{2\pi mk_BT}}{h} = \frac{L}{\lambda}$$
+
+The length $\lambda$ is the <Term slug="thermal-de-broglie-wavelength">thermal de Broglie wavelength</Term>, about the wavelength of an atom flying at a typical thermal speed. Three directions give $V/\lambda^3$. For $N$ atoms the factors multiply, and since argon atoms are identical we divide by the $N!$ [ways of exchanging them](/thermodynamics/boltzmanns-entropy-formula):
+
+<EquationBlock id="EQ.07">
+$$Z = \frac{1}{N!}\left(\frac{V}{\lambda^3}\right)^{N}, \qquad \lambda = \frac{h}{\sqrt{2\pi mk_BT}}$$
+</EquationBlock>
+
+Now turn the handle. For large $N$, $\ln N!$ is close to $N\ln N - N$, so $F = -Nk_BT\,[\ln(V/N\lambda^3) + 1]$. Its slope with volume gives $P = Nk_BT/V$, the [ideal gas law](/thermodynamics/the-ideal-gas-law). In $\ln Z$ the temperature appears as $\tfrac32 N\ln T$, which gives $\langle E\rangle = \tfrac32 Nk_BT$. And the slope of $F$ with temperature gives the entropy:
+
+<EquationBlock id="EQ.08">
+$$S = Nk_B\left[\ln\!\left(\frac{V}{N\lambda^3}\right) + \frac52\right]$$
+</EquationBlock>
+
+This is the Sackur–Tetrode equation. For argon at 298.15 K and 1 bar, $\lambda$ is 16.0 pm, far less than the size of the atom. Each atom has $4.12\times10^{-26}\ \text{m}^3$ of room, or $1.0\times10^{7}$ cells of volume $\lambda^3$. So $S = 8.314 \times (16.12 + 2.5) = 154.8\ \text{J/(mol·K)}$, which is the value in the tables. It can be checked with a heater and a thermometer. Add up the heat over temperature that it takes to warm solid argon from near absolute zero, melt it and boil it. The entropy found in this way agrees with the equation to within 1.5 %, and nothing in the equation was adjusted to fit.
+
+<SceneCard caption="FIG.21c — one function, and four graphs taken from it. Choose a system. The free energy, mean energy, entropy and heat capacity are all calculated from Z by taking slopes, and nothing else is put in. For argon the graph shows the share of one atom in Z. Move the temperature and follow the five dots.">
+  <PartitionToThermoScene />
+</SceneCard>
+
+Two small systems and a mole of gas go through the same steps, and very different curves come out. All the difference lies in the energy levels. EQ.08 has its limit as well. In a gas so cold and dense that $V/N\lambda^3$ comes near 1, atoms compete for the same states, and dividing by $N!$ no longer counts correctly. [Quantum statistics](/thermodynamics/bose-and-fermi-statistics) takes over there.
+
+</Section>
+
+<Section index={7} title="What is held fixed">
+
+EQ.01 describes a system whose temperature is fixed and whose energy is free to vary. Gibbs also described the others. A system cut off from everything has a fixed energy, and all its states are equally likely; he called this the <Term slug="microcanonical-ensemble">microcanonical</Term> case. A system that exchanges particles as well as energy with its surroundings, such as a drop in its vapour, belongs to the <Term slug="grand-canonical-ensemble">grand canonical</Term> one. Its sum runs over the number of particles too.
+
+Which one should be used for a litre of gas? It hardly matters. In contact with surroundings its energy does fluctuate, but by a [fraction that shrinks](/thermodynamics/fluctuations-and-dissipation) as $1/\sqrt N$. For $10^{23}$ atoms that is a few parts in $10^{12}$. The gas behaves as if its energy were fixed, and all three descriptions give the same pressure and the same heat capacity. One picks the sum that is easiest to do.
+
+This agreement has conditions. It needs many particles, and forces that reach only near neighbours. For a cluster of stars, where every star pulls on every other, it fails. Where ice and water exist together at one temperature, the energy is not settled by the temperature at all, since it depends on how much has melted.
+
+There is also a practical limit. For independent atoms, spins and vibrations $Z$ can be written on one line. When the particles act on one another the energy belongs to the whole arrangement, and the number of arrangements is hopeless: a hundred two-state magnets have $2^{100}$, about $10^{30}$. Exact answers are then rare, and much of statistical physics is the art of doing this sum approximately.
+
+</Section>
+
+<Section index={8} title="What's next">
+
+The free energy appeared here as a step in a calculation. It is more than that. At a fixed temperature it is the free energy, and not the energy, that tells which way a change will go and how much work can be had from it. It also settles an old dispute about a creature that sorts molecules by hand: [free energies and Maxwell's demon](/thermodynamics/free-energies-and-maxwells-demon).
 
 </Section>
 

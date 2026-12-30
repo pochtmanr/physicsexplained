@@ -1,5 +1,5 @@
 /**
- * FIG.19 THE PARTITION FUNCTION — the canonical partition function Z and the
+ * FIG.21 THE PARTITION FUNCTION — the canonical partition function Z and the
  * thermodynamics that falls out of it by differentiation. Pure TS, SI units,
  * no React.
  *

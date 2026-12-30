@@ -1,0 +1,55 @@
+{
+  "statement": "Two identical particles are placed in five states of equal energy. Count the arrangements if the particles are bosons and if they are fermions, and find the probability that the two bosons are in the same state.",
+  "steps": {
+    "approach": {
+      "prompt": "Named particles would have 5 × 5 = 25 arrangements. How do you get the number for bosons?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Divide by 2, because every arrangement has been counted twice.",
+          "why": "The arrangements with both particles in one state were counted only once. Dividing them by 2 as well gives 12.5, which cannot be a number of arrangements."
+        },
+        {
+          "id": "b",
+          "text": "Keep 25, because there are still two particles.",
+          "why": "Swapping identical particles gives nothing new, so arrangements that differ only by a swap must be counted once."
+        },
+        {
+          "id": "c",
+          "text": "Keep the 5 arrangements with both in one state, and count the other 20 as 10 pairs."
+        },
+        {
+          "id": "d",
+          "text": "Remove the 5 arrangements with both in one state, and divide the rest by 2.",
+          "why": "That is the count for fermions. Bosons may share a state."
+        }
+      ]
+    },
+    "bosons": {
+      "prompt": "How many arrangements are there for bosons?",
+      "hint": "5 arrangements with both in one state, plus the number of ways to choose two different states.",
+      "commonMistakes": [
+        "counted only the pairs of different states",
+        "divided 25 by 2"
+      ]
+    },
+    "fermions": {
+      "prompt": "How many arrangements are there for fermions?",
+      "hint": "Choose two different states out of five.",
+      "commonMistakes": [
+        "counted the order of the two states",
+        "let two fermions share a state"
+      ]
+    },
+    "share": {
+      "prompt": "What is the probability that two bosons are found in the same state?",
+      "hint": "All arrangements are equally probable. Divide the number with both in one state by the number of all.",
+      "commonMistakes": [
+        "used 25 as the total",
+        "divided by the number for fermions"
+      ]
+    }
+  },
+  "finalAnswerProse": "There are 15 arrangements for bosons and 10 for fermions. The bosons are together with probability 5/15 = 1/3.",
+  "walkthrough": "List the arrangements by the number of particles in each state. Both particles in one state: 5 ways. One each in two different states: 5 × 4 / 2 = 10 ways, because the order does not count.\n\nBosons may do either, so they have 15 arrangements. The formula gives the same, the number of ways to choose 2 out of 2 + 5 − 1 = 6, which is 15. Fermions may only be apart, so they have 10.\n\nIn equilibrium all 15 arrangements are equally probable, so the bosons share a state with probability 5/15 = 1/3. Named particles would do so in 5 cases of 25, one in five. The difference has nothing to do with an attraction. It comes from what counts as a different arrangement."
+}

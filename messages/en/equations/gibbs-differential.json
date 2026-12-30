@@ -1,0 +1,17 @@
+{
+  "name": "Differential of the Gibbs Free Energy",
+  "whatItSolves": "Gives a small change in the Gibbs free energy from small changes in temperature, pressure and number of particles. Its slopes are the entropy, the volume and the chemical potential.",
+  "whenToUse": "Comparing two phases as temperature or pressure changes: the phase with the larger entropy gains on warming, the one with the smaller volume gains under pressure. It leads to the Clausius–Clapeyron relation.",
+  "whenNotTo": "When work other than expansion is done, such as electrical work, unless its term is added. For states far from equilibrium, which have no single temperature or pressure.",
+  "commonMistakes": "Mixing up the signs: G falls with temperature and rises with pressure. Forgetting that S and V are those of the whole system and not per mole.",
+  "validity": "Holds between neighbouring equilibrium states of a substance of one kind whose only work is expansion work. For a fixed amount of matter the last term is zero; for a mixture there is one such term for each kind of particle.",
+  "symbols": {
+    "dG": "Small change in the Gibbs free energy.",
+    "S": "Entropy.",
+    "dT": "Small change in temperature.",
+    "V": "Volume.",
+    "dP": "Small change in pressure.",
+    "mu": "Chemical potential, per particle.",
+    "dN": "Small change in the number of particles."
+  }
+}

@@ -1,0 +1,126 @@
+{
+ "glossary": [
+  {
+   "slug": "fluctuation",
+   "title": "Fluctuation",
+   "subtitle": "A random departure of a quantity from its average, present even in a body at rest and in balance.",
+   "definition": [
+    "A fluctuation is a random departure of a quantity from its average. The number of air molecules in a small box, the energy of a cup of tea and the voltage of a resistor all wander a little, although nothing outside disturbs them. The cause is the motion of the molecules.",
+    "For N independent particles the typical deviation is the square root of N, and its share of the total is one over the square root of N. A cube of air 50 nm wide holds about 3000 molecules and varies by 1.8%. For half a litre of air the share is about 10⁻¹¹, which nobody can measure.",
+    "The size of a fluctuation is tied to how easily the quantity is changed from outside. A body with a large heat capacity has a restless energy, and a fluid that is easy to squeeze has a restless density. This makes the sky blue and turns a fluid milky at its critical point."
+   ],
+   "history": "Willard Gibbs had the formula for the energy in 1902 and thought such deviations could not be observed. Albert Einstein looked for a case where they are large from 1904 on, and Marian Smoluchowski explained the cloudiness of fluids at the critical point by them in 1908. Counts of small particles in water confirmed the theory.",
+   "category": "phenomenon",
+   "relatedPhysicists": [
+    "albert-einstein",
+    "marian-smoluchowski"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "fluctuations-and-dissipation"
+    },
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "brownian-motion"
+    }
+   ]
+  },
+  {
+   "slug": "fluctuation-dissipation-theorem",
+   "title": "Fluctuation–dissipation theorem",
+   "subtitle": "Whatever resists a push also jitters by itself, by an amount that only the temperature sets.",
+   "definition": [
+    "The fluctuation–dissipation theorem links the friction of a system with its noise. How strongly it resists a push and turns the work into heat also decides how much it jitters when it is left alone. In thermal equilibrium only the temperature stands between the two.",
+    "A grain in water is an example. The molecules that brake it when it moves are the ones that shake it when it rests. If they only braked, it would stop, and if they only shook it, it would heat up without end. It stays at the temperature of the water because the two match exactly.",
+    "The Einstein relation for spreading grains, the Johnson noise of a resistor and the glow of a hot black body are cases of the theorem. It needs a weak push and thermal equilibrium. Things that burn fuel, such as living cells, violate it, and this can be used to detect that they are active."
+   ],
+   "history": "Albert Einstein found the first case in 1905 and Harry Nyquist the electrical one in 1928. Herbert Callen and Theodore Welton proved the general theorem in 1951, and Ryogo Kubo gave it the form used today in 1957.",
+   "category": "concept",
+   "relatedPhysicists": [
+    "ryogo-kubo",
+    "albert-einstein",
+    "harry-nyquist"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "fluctuations-and-dissipation"
+    },
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "brownian-motion"
+    }
+   ]
+  },
+  {
+   "slug": "johnson-noise",
+   "title": "Johnson noise",
+   "subtitle": "The small random voltage across every resistor, caused by the heat motion of its charges.",
+   "definition": [
+    "Johnson noise is a random voltage that appears across any electrical resistor, even with nothing connected to it. The charges inside move about with the heat, and at each moment there are a few more of them near one end than near the other.",
+    "Its mean square is 4k_BTRΔf, with the temperature T, the resistance R and the bandwidth Δf of the instrument. A resistor of 10 kΩ at 300 K gives 1.29 µV over 10 kHz. The material and the size of the resistor do not matter.",
+    "No better manufacture removes it, because an ideal resistor has it too. A smaller resistance, a narrower band or a lower temperature makes it weaker. Measured carefully, it is also a thermometer."
+   ],
+   "history": "John B. Johnson of Bell Telephone Laboratories reported it in a letter to Nature dated 17 November 1926 and printed in January 1927. His measurements and Harry Nyquist's derivation from the second law appeared side by side in July 1928.",
+   "category": "phenomenon",
+   "relatedPhysicists": [
+    "john-b-johnson",
+    "harry-nyquist"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "fluctuations-and-dissipation"
+    }
+   ]
+  },
+  {
+   "slug": "bose-einstein-distribution",
+   "title": "Bose–Einstein distribution",
+   "subtitle": "The average number of bosons, such as photons, in one quantum state at a given temperature.",
+   "definition": [
+    "The Bose–Einstein distribution gives the average number of particles in one state when any number of them may share it. Such particles are called bosons. Photons are bosons, and so are atoms of helium-4.",
+    "For a state of energy ε it reads 1/(e^((ε−μ)/k_BT) − 1), with the temperature T and the chemical potential μ. For photons μ is zero. A wave of green light at the surface of the Sun holds 0.007 photons on average, and a microwave of 12 cm in a warm room about 2500.",
+    "When a gas of atoms is cooled, μ rises to just below the lowest state, and the number of atoms there grows without limit. The gas forms a Bose–Einstein condensate. When all states are nearly empty, the distribution becomes the ordinary Boltzmann rule."
+   ],
+   "history": "Satyendra Nath Bose derived Planck's radiation law in 1924 by counting photons as identical particles, and sent the paper to Albert Einstein. Einstein had it printed and extended the count to atoms in the same year. Paul Dirac later coined the word boson.",
+   "category": "concept",
+   "relatedPhysicists": [
+    "satyendra-nath-bose",
+    "albert-einstein"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "bose-and-fermi-statistics"
+    },
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "bose-einstein-condensation"
+    }
+   ]
+  },
+  {
+   "slug": "fermi-dirac-distribution",
+   "title": "Fermi–Dirac distribution",
+   "subtitle": "The chance that a quantum state holds an electron, or any other particle that never shares a state.",
+   "definition": [
+    "The Fermi–Dirac distribution gives the chance that a state is occupied when no two particles may share one. Such particles are called fermions. Electrons, protons and neutrons are fermions.",
+    "For a state of energy ε it reads 1/(e^((ε−μ)/k_BT) + 1). At the chemical potential μ the chance is one half. States well below are almost always full, and states well above almost always empty. At 300 K a state 0.1 eV above μ is filled 2% of the time.",
+    "The electrons of a metal fill its states up to the Fermi energy, 7.0 eV in copper. Only those near the top can take up heat, which is why they add so little to the heat capacity of a metal. The same law governs transistors and the pressure inside white dwarfs."
+   ],
+   "history": "Enrico Fermi presented it in Rome in February 1926, and Paul Dirac derived it from quantum mechanics in a paper received that August. Arnold Sommerfeld applied it to the electrons of metals in 1927.",
+   "category": "concept",
+   "relatedPhysicists": [
+    "paul-dirac"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "bose-and-fermi-statistics"
+    }
+   ]
+  }
+ ]
+}

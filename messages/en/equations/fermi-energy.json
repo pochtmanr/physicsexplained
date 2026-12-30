@@ -1,0 +1,14 @@
+{
+  "name": "Fermi Energy",
+  "whatItSolves": "Gives the energy of the highest occupied state in a gas of free particles with spin one half at absolute zero, from the number of particles per volume.",
+  "whenToUse": "Conduction electrons in simple metals, neutrons in a neutron star and electrons in a white dwarf of moderate density. Divided by the Boltzmann constant it gives the Fermi temperature, below which the gas is degenerate.",
+  "whenNotTo": "For bosons, which have no such limit. For particles whose energy at the top is comparable to their rest energy, as in dense white dwarfs. For the band structure of transition metals and semiconductors.",
+  "commonMistakes": "Using the density of atoms when each atom gives more than one electron. Taking the Fermi energy for the mean energy, which is three fifths of it. Believing that the Fermi temperature is the temperature of the metal.",
+  "validity": "Exact for free, non-relativistic particles with two spin states at absolute zero in three dimensions.",
+  "symbols": {
+    "E_F": "Fermi energy, measured from the lowest level.",
+    "hbar": "Reduced Planck constant.",
+    "m": "Mass of one particle.",
+    "n": "Number of particles per volume."
+  }
+}

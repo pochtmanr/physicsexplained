@@ -1,0 +1,15 @@
+{
+  "name": "Heat Capacity of Free Electrons",
+  "whatItSolves": "Gives the heat capacity that the conduction electrons add to a metal. It is proportional to the temperature and much smaller than the classical value of three halves of the Boltzmann constant per electron.",
+  "whenToUse": "Metals at ordinary and low temperature. Below a few kelvin the electrons' share exceeds that of the vibrating atoms and can be measured.",
+  "whenNotTo": "When the temperature is comparable to the Fermi temperature. For insulators, which have no free electrons, and for superconductors below their transition.",
+  "commonMistakes": "Adding three halves of the Boltzmann constant per electron as for a gas of atoms. Using the Fermi energy where the Fermi temperature belongs. Forgetting to count the electrons per atom.",
+  "validity": "The first term of a series in T divided by T_F, valid when that ratio is small. Forces between the electrons and the crystal change the coefficient: for copper the measured value is about 1.4 times larger.",
+  "symbols": {
+    "C_el": "Heat capacity of the electrons at constant volume.",
+    "N": "Number of free electrons.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature.",
+    "T_F": "Fermi temperature, the Fermi energy divided by the Boltzmann constant."
+  }
+}

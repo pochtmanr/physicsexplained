@@ -1,0 +1,53 @@
+{
+  "statement": "A freezer is at 255.15 K, which is −18 °C. Melting one mole of ice takes in 6010 J at 273.15 K, where ice and water are in equilibrium. Treat the enthalpy and the entropy of melting as constant. Find the entropy of melting, the product TΔS at the temperature of the freezer, and the change in Gibbs free energy if one mole of ice were to melt there.",
+  "steps": {
+    "approach": {
+      "prompt": "How do you get the entropy of melting?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Divide 6010 J by 255.15 K, the temperature of the freezer.",
+          "why": "Melting is not reversible there, so the heat over the temperature is not the change in entropy. Use the temperature at which both phases are in equilibrium."
+        },
+        {
+          "id": "b",
+          "text": "Take it as zero, since the temperature does not change while ice melts.",
+          "why": "Heat goes in at a fixed temperature, so the entropy rises although the temperature does not."
+        },
+        {
+          "id": "c",
+          "text": "Multiply 6010 J by 273.15 K.",
+          "why": "Entropy is heat divided by temperature, in joules per kelvin."
+        },
+        {
+          "id": "d",
+          "text": "Divide 6010 J by 273.15 K, because ΔG is zero at that temperature."
+        }
+      ]
+    },
+    "dS": {
+      "prompt": "Find the entropy of melting, in J/(mol·K).",
+      "hint": "At the melting point ΔG = 0, so ΔS = ΔH/T_m.",
+      "commonMistakes": [
+        "divided by the temperature in degrees Celsius"
+      ]
+    },
+    "tdS": {
+      "prompt": "Find TΔS at the temperature of the freezer, in J/mol.",
+      "hint": "Use T = 255.15 K.",
+      "commonMistakes": [
+        "used 273.15 K again"
+      ]
+    },
+    "dG": {
+      "prompt": "Find ΔG of melting in the freezer, in J/mol.",
+      "hint": "ΔG = ΔH − TΔS.",
+      "commonMistakes": [
+        "subtracted the other way round",
+        "mixed joules and kilojoules"
+      ]
+    }
+  },
+  "finalAnswerProse": "The entropy of melting is 22.0 J/(mol·K). In the freezer TΔS is 5614 J/mol, so ΔG = +396 J/mol and the ice stays ice.",
+  "walkthrough": "At 273.15 K ice and water are in equilibrium, ΔG = 0, and ΔS = 6010/273.15 = 22.0 J/(mol·K).\n\nAt 255.15 K the entropy term is 255.15 × 22.0 = 5614 J/mol. It no longer covers the 6010 J that melting takes in. ΔG = 6010 − 5614 = +396 J/mol, so ice does not melt here.\n\nTurned round, the same number says that water which has been cooled to −18 °C without freezing can lower its Gibbs free energy by 396 J per mole when it does freeze. In truth ΔH and ΔS fall a little as it gets colder. The figure on this page takes that into account and gives about 373 J/mol."
+}

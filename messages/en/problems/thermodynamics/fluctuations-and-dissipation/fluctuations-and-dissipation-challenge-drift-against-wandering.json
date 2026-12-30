@@ -1,0 +1,55 @@
+{
+  "statement": "A steady force F of 2.0 fN is applied to a particle of unknown shape in water at 298 K, and it drifts at the speed v = 0.15 µm/s on average. While it drifts it also wanders. After what time has the drift carried it as far as the root mean square wandering along the same axis? Use k_B = 1.381 × 10⁻²³ J/K.",
+  "steps": {
+    "D_formula": {
+      "prompt": "Express the diffusion coefficient D through v, k, T and F, where k is the Boltzmann constant.",
+      "hint": "The mobility is the drift speed per unit of force. Then use the Einstein relation.",
+      "commonMistakes": [
+        "took the mobility as F/v, which is the drag coefficient",
+        "assumed a ball and used Stokes's law, although the shape is unknown"
+      ]
+    },
+    "D": {
+      "prompt": "Find D, in units of 10⁻¹³ m²/s.",
+      "hint": "Use v = 0.15 × 10⁻⁶ m/s and F = 2.0 × 10⁻¹⁵ N.",
+      "commonMistakes": [
+        "took a femtonewton as 10⁻¹² N",
+        "took the micrometres of the speed without the factor 10⁻⁶"
+      ]
+    },
+    "t": {
+      "prompt": "Find the time at which v t equals √(2 D t), in seconds.",
+      "hint": "Square both sides and divide by t: t = 2D/v².",
+      "commonMistakes": [
+        "used 4Dt, which belongs to the distance in a plane",
+        "set v t equal to 2 D t, without the root"
+      ]
+    },
+    "approach": {
+      "prompt": "How much work has the force done on average by that time?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "2 k_B T, whatever the particle and the force."
+        },
+        {
+          "id": "b",
+          "text": "k_B T/2, the thermal energy along one axis.",
+          "why": "That is the mean kinetic energy of the motion along an axis. The work is F v t = 2 F D/v, which is four times as much."
+        },
+        {
+          "id": "c",
+          "text": "It depends on the size of the particle.",
+          "why": "A larger particle drifts and wanders more slowly, in the same proportion. The mobility cancels in F v t = 2 F D/v."
+        },
+        {
+          "id": "d",
+          "text": "None, since the particle moves at a steady speed.",
+          "why": "The speed is steady because the drag balances the force. The force still does work, and it becomes heat in the water."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "D = v k_B T/F = 3.09 × 10⁻¹³ m²/s. Drift and wandering are equal after 27.4 s, when each amounts to 4.1 µm.",
+  "walkthrough": "The mobility is μ = v/F = 0.15 × 10⁻⁶/(2.0 × 10⁻¹⁵) = 7.5 × 10⁷ m/(N·s). The Einstein relation needs nothing else: D = μ k_B T = 7.5 × 10⁷ × 4.115 × 10⁻²¹ = 3.09 × 10⁻¹³ m²/s.\n\nv t = √(2 D t) gives t = 2D/v² = 6.17 × 10⁻¹³/(2.25 × 10⁻¹⁴) = 27.4 s. By then the particle has drifted 4.1 µm.\n\nBefore that time the wandering hides the drift, and after it the drift wins.\n\nThe work is F v t = 2 F D/v = 2 F μ k_B T/v = 2 k_B T. A force becomes visible against heat when its work reaches a few k_B T."
+}

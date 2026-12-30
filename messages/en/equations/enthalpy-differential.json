@@ -1,0 +1,15 @@
+{
+  "name": "Differential of the Enthalpy",
+  "whatItSolves": "Gives a small change in enthalpy from small changes in entropy and pressure. It follows from H = U + PV and shows that H is naturally a function of S and P.",
+  "whenToUse": "Heat at constant pressure, where V dP vanishes and dH = T dS is the heat taken in. The work of a steady pump or turbine, where the entropy stays the same and dH = V dP.",
+  "whenNotTo": "When the number of particles changes, unless a term with the chemical potential is added. When work other than expansion is done.",
+  "commonMistakes": "Writing −P dV instead of +V dP. Using T dS for the heat in an irreversible process.",
+  "validity": "Holds between neighbouring equilibrium states of a closed system whose only work is expansion work.",
+  "symbols": {
+    "dH": "Small change in enthalpy.",
+    "T": "Absolute temperature.",
+    "dS": "Small change in entropy.",
+    "V": "Volume.",
+    "dP": "Small change in pressure."
+  }
+}

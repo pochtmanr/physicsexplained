@@ -1,5 +1,5 @@
 /**
- * FIG.20 FREE ENERGIES AND MAXWELL'S DEMON — the four thermodynamic potentials,
+ * FIG.22 FREE ENERGIES AND MAXWELL'S DEMON — the four thermodynamic potentials,
  * their Legendre relations, and the Szilard-engine / Landauer bookkeeping that
  * rescues the second law from the demon. Pure TS, SI units, no React.
  *
@@ -147,16 +147,15 @@ export function szilardWork(T: number): number {
 /**
  * Landauer limit: the minimum energy dissipated to erase one bit of information,
  * k_BT ln 2  [J] (Landauer, 1961). Resetting the demon's one-bit memory to a
- * standard state costs at least this much — exactly what the engine extracted.
+ * standard state costs at least this much, which is all the engine can extract.
  */
 export function landauerLimit(T: number): number {
   return K_B * T * LN2;
 }
 
 /**
- * Net work per full Szilard cycle once the measurement is erased:
- * W_extracted − W_erase = k_BT ln 2 − k_BT ln 2 = 0. The demon breaks even; the
- * second law survives. Returns ~0 (to floating-point) for any T.
+ * Net work per full Szilard cycle at best, when the erasure costs only the least possible:
+ * W_extracted − W_erase = k_BT ln 2 − k_BT ln 2 = 0. A real cycle ends below zero. Returns ~0 (to floating-point) for any T.
  */
 export function szilardNetWork(T: number): number {
   return szilardWork(T) - landauerLimit(T);

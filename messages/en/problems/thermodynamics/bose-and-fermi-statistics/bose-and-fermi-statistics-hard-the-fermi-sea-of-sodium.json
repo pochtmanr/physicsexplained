@@ -1,0 +1,55 @@
+{
+  "statement": "Sodium has a density of 968 kg/m³ and a molar mass of 22.99 g/mol, and each atom gives one conduction electron. Find the Fermi energy and the Fermi temperature of these electrons. Use N_A = 6.022 × 10²³ /mol, ħ = 1.0546 × 10⁻³⁴ J·s, mₑ = 9.109 × 10⁻³¹ kg, k_B = 1.381 × 10⁻²³ J/K and 1 eV = 1.602 × 10⁻¹⁹ J.",
+  "steps": {
+    "approach": {
+      "prompt": "What sets the Fermi energy of a metal?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Its temperature: hotter electrons fill higher states.",
+          "why": "The Fermi energy is the highest occupied energy at absolute zero. It does not depend on temperature."
+        },
+        {
+          "id": "b",
+          "text": "The size of the piece: a larger one has more electrons to stack up.",
+          "why": "A larger piece also has more states, in the same proportion. Only the number of electrons per volume counts."
+        },
+        {
+          "id": "c",
+          "text": "The mass of its atoms, which enters as m in the formula.",
+          "why": "The mass in the formula is that of the electron. The atoms enter only through the number of electrons they give per volume."
+        },
+        {
+          "id": "d",
+          "text": "The number of conduction electrons per volume."
+        }
+      ]
+    },
+    "n": {
+      "prompt": "How many conduction electrons are there per cubic metre? Give the answer in units of 10²⁸.",
+      "hint": "Density divided by molar mass gives moles per volume. The molar mass must be in kg/mol.",
+      "commonMistakes": [
+        "left the molar mass in grams",
+        "forgot the factor 10²⁸ in the units asked for"
+      ]
+    },
+    "E_F": {
+      "prompt": "Find the Fermi energy in electronvolts.",
+      "hint": "E_F = ħ²/(2mₑ) × (3π²n)^(2/3), then divide by 1.602 × 10⁻¹⁹.",
+      "commonMistakes": [
+        "used the power 3/2 or 1/3 instead of 2/3",
+        "used h in place of ħ"
+      ]
+    },
+    "T_F": {
+      "prompt": "Find the Fermi temperature.",
+      "hint": "Divide the Fermi energy in joules by k_B.",
+      "commonMistakes": [
+        "divided the energy in electronvolts by k_B in J/K",
+        "multiplied by 3/2 as for a classical gas"
+      ]
+    }
+  },
+  "finalAnswerProse": "n = 2.54 × 10²⁸ /m³, E_F = 3.15 eV and T_F ≈ 36,500 K.",
+  "walkthrough": "One cubic metre holds 968/0.02299 = 42,100 mol, so n = 42,100 × 6.022 × 10²³ = 2.536 × 10²⁸ electrons per cubic metre.\n\nThen 3π²n = 7.51 × 10²⁹, and its power 2/3 is 8.26 × 10¹⁹ m⁻². Multiplying by ħ²/(2mₑ) = 6.105 × 10⁻³⁹ J·m² gives 5.04 × 10⁻¹⁹ J, which is 3.15 eV.\n\nDividing by k_B gives 36,500 K, about thirty times the temperature at which sodium boils. As far as its electrons are concerned, sodium is cold at any temperature at which it is a metal. The figure shows 3.24 eV, because it uses the density of cold sodium, which is a little higher."
+}

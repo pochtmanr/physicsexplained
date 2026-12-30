@@ -1,0 +1,47 @@
+{
+  "statement": "A memory of one gigabyte holds 8 × 10⁹ bits. Every bit is reset to 0, whatever it was before, in a room at 300 K. Find the least heat that the laws of physics demand for one bit, in zeptojoules (1 zJ is 10⁻²¹ J, k_B = 0.01380649 zJ/K), and for the whole memory, in picojoules (1 pJ is 10⁻¹² J).",
+  "steps": {
+    "approach": {
+      "prompt": "Why must a reset give off heat at all?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Because reading a bit always costs energy.",
+          "why": "A reset need not read the bit. And a measurement written into a blank memory can in principle be free."
+        },
+        {
+          "id": "b",
+          "text": "Because two possible states of the memory become one, so the entropy of the surroundings has to rise."
+        },
+        {
+          "id": "c",
+          "text": "Because the bits hold energy, and it is set free when they are wiped.",
+          "why": "A 0 and a 1 can have the same energy. The bound does not depend on how much energy a bit holds."
+        },
+        {
+          "id": "d",
+          "text": "Because every electronic part has a resistance.",
+          "why": "Resistance adds heat in real devices. The bound holds for any memory, even one without a current."
+        }
+      ]
+    },
+    "q": {
+      "prompt": "Find the least heat for one bit, in zJ.",
+      "hint": "Q₁ = k_B T ln 2, with the natural logarithm.",
+      "commonMistakes": [
+        "used the logarithm to base 2, which gives 1",
+        "used 27 °C in place of 300 K"
+      ]
+    },
+    "Q": {
+      "prompt": "Find the least heat for the whole memory, in pJ.",
+      "hint": "Multiply by the number of bits. 1 pJ is 10⁹ zJ.",
+      "commonMistakes": [
+        "counted bytes in place of bits",
+        "slipped in the powers of ten"
+      ]
+    }
+  },
+  "finalAnswerProse": "The least heat is 2.87 zJ for one bit and 23.0 pJ for the whole gigabyte.",
+  "walkthrough": "k_B T at 300 K is 0.01380649 × 300 = 4.14 zJ. Times ln 2 = 0.693 this is 2.87 zJ for each bit.\n\nFor 8 × 10⁹ bits it is 2.30 × 10¹⁰ zJ, or 23.0 pJ.\n\nThat is very little: lifting a grain of sand of one milligram by a thousandth of a millimetre takes about 10 pJ. A real memory gives off far more. The bound says only that no memory, however cleverly built, can do with less."
+}

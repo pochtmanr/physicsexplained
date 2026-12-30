@@ -1,0 +1,124 @@
+{
+  "glossary": [
+    {
+      "slug": "helmholtz-free-energy",
+      "title": "Helmholtz free energy",
+      "subtitle": "F = U − TS: the most work a system can give while it stays at the temperature of its surroundings.",
+      "definition": [
+        "The Helmholtz free energy tells you how much work a system can give while it stands in surroundings of one fixed temperature. It is F = U − TS, with the internal energy U, the temperature T and the entropy S. When F falls by 100 J, the system can do up to 100 J of work and not more.",
+        "Free means available, not stored inside. One mole of an ideal gas at 300 K that grows slowly from 10 to 25 litres keeps its energy and still does 2286 J of work. The energy comes out of the surroundings as heat, and the gas pays with a rise in its entropy.",
+        "In a closed rigid vessel at a fixed temperature F can only fall, and the system is in equilibrium where F is lowest. The slopes of F give the entropy and the pressure, and from the molecules it follows as F = −k_BT ln Z, with the partition function Z."
+      ],
+      "history": "Hermann von Helmholtz named it on 2 February 1882, in a paper read in Berlin that divided the energy of a chemical process into a free and a bound part. Willard Gibbs had used the same quantity in the 1870s under the letter ψ. Chemists often write A for it, from the German Arbeit, work.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "hermann-von-helmholtz",
+        "josiah-willard-gibbs"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "free-energies-and-maxwells-demon"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-partition-function"
+        }
+      ]
+    },
+    {
+      "slug": "gibbs-free-energy",
+      "title": "Gibbs free energy",
+      "subtitle": "G = H − TS: at a fixed temperature and pressure a change goes forward by itself only if G falls.",
+      "definition": [
+        "The Gibbs free energy tells you which way a change can go by itself at a fixed temperature and pressure, as for anything standing in the open air. A change goes forward only if it lowers G. For a change at a fixed temperature, ΔG = ΔH − TΔS: giving off heat helps, and gaining entropy helps, the more so the hotter it is.",
+        "To melt a mole of ice takes 6010 J and raises the entropy by 22.0 J/K. The two sides balance at 273 K. Below that the ice stays, above it melts. A reaction in a mixture usually stops part of the way, at the lowest point of G, and that is chemical equilibrium.",
+        "The size of ΔG is the most work a change can give besides pushing the air aside. Hydrogen and oxygen at 25 °C give 286 kJ of heat per mole of water when they burn, and at most 237 kJ of electrical work in a fuel cell. The sign says nothing about speed: diamond has a higher G than graphite in an ordinary room and stays diamond."
+      ],
+      "history": "Willard Gibbs of Yale asked in 1873 how much work a body can give in given surroundings, and defined the function in his paper of 1875 to 1878, with the letter ζ. A textbook by Gilbert Lewis and Merle Randall made free energy the common word among chemists in 1923. Since 1988 the recommended name is Gibbs energy.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "josiah-willard-gibbs"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "free-energies-and-maxwells-demon"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-clausius-clapeyron-relation"
+        }
+      ]
+    },
+    {
+      "slug": "legendre-transform",
+      "title": "Legendre transform",
+      "subtitle": "A way to describe a curve by its slopes instead of its points, without losing anything.",
+      "definition": [
+        "A Legendre transform rewrites a function so that its slope becomes the variable. For each slope it gives the height at which the straight line with that slope that touches the curve meets the vertical axis. The new function holds the same information as the old one, and the same step leads back.",
+        "It is useful because the slope is often what you can control. The slope of the energy against the entropy is the temperature. Exchanging one for the other turns the internal energy U into the Helmholtz free energy F = U − TS. Exchanging volume for pressure gives the enthalpy H = U + PV, and both together give the Gibbs free energy.",
+        "The same step leads from the Lagrangian of mechanics, a function of velocity, to the Hamiltonian, a function of momentum: H = pv − L. The curve has to bend the same way everywhere, so that each slope belongs to one point."
+      ],
+      "history": "Adrien-Marie Legendre used it in a memoir in the Paris academy's volume for 1787, printed in 1789, on equations that include the one for surfaces of least area. François Massieu used functions of this kind in thermodynamics in 1869, and Willard Gibbs built his theory of equilibrium on them.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "adrien-marie-legendre",
+        "josiah-willard-gibbs"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "free-energies-and-maxwells-demon"
+        }
+      ]
+    },
+    {
+      "slug": "landauer-principle",
+      "title": "Landauer's principle",
+      "subtitle": "Erasing one bit of information gives off at least k_BT ln 2 of heat, 2.9 × 10⁻²¹ J at room temperature.",
+      "definition": [
+        "Landauer's principle says that erasing information gives off heat. For each bit that is set to 0 whatever it was before, the surroundings receive at least k_BT ln 2, which is 2.87 × 10⁻²¹ J at 300 K. It does not matter what the memory is made of.",
+        "The reason is the second law. A memory that may hold 0 or 1 has twice as many possible states as one that surely holds 0. Erasing takes entropy k_B ln 2 out of it, and the surroundings must gain at least as much. A step that can be undone, such as turning 0 into 1 and 1 into 0, has no such price.",
+        "It is a lower bound. Today's chips give off far more heat for each step. In the laboratory the heat has been seen to come down to the bound when the erasing is done slowly, and not to go below it on average."
+      ],
+      "history": "Rolf Landauer of IBM published it in 1961. Charles Bennett showed in 1973 that a computation can be done without erasing, and in 1982 he used the principle to explain why Maxwell's demon cannot win. A group in Lyon first measured the heat of erasing one bit in 2012. Some philosophers object that the principle assumes the second law.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "rolf-landauer",
+        "charles-bennett"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "free-energies-and-maxwells-demon"
+        }
+      ]
+    },
+    {
+      "slug": "szilard-engine",
+      "title": "Szilard engine",
+      "subtitle": "A thought experiment with one molecule: knowing which half of a box it is in lets you turn heat into work.",
+      "definition": [
+        "The Szilard engine is a thought experiment, an engine whose working gas is one molecule. A partition is slid into the middle of a box. Someone looks which half the molecule is in, notes it, and lets the molecule push the partition away like a piston. Up to k_BT ln 2 of heat from the walls becomes work, 2.87 × 10⁻²¹ J at 300 K.",
+        "It seems to live on the warmth of its surroundings alone, which the second law forbids. The way out is the note. Before the next cycle it has to be wiped, and wiping one bit gives off at least k_BT ln 2 of heat. The net work of a full cycle is at most zero.",
+        "A note that can be wrong is worth less. With one wrong note in ten the engine gains at most 1.52 × 10⁻²¹ J per cycle at 300 K. In general work can be bought with information at a rate of at most k_BT ln 2 per bit."
+      ],
+      "history": "Leo Szilard published the idea in 1929 and placed the cost in the measurement. Rolf Landauer in 1961 and Charles Bennett in 1982 moved it to the wiping of the memory. In 2014 a group in Finland ran such an engine with a single electron and gained on average 75 % of k_BT ln 2 per cycle.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "leo-szilard"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "free-energies-and-maxwells-demon"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-arrow-of-time"
+        }
+      ]
+    }
+  ]
+}

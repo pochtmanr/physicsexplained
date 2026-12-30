@@ -1,0 +1,63 @@
+{
+  "statement": "The partition function of a gas of single atoms is Z = (1/N!) (V/λ³)^N with λ = h/√(2π m k_B T). For large N, ln N! may be replaced by N ln N − N. Find the free energy and the entropy of one mole of argon at 300 K and 100 kPa. Use m = 6.634 × 10⁻²⁶ kg, h = 6.626 × 10⁻³⁴ J·s, k_B = 1.381 × 10⁻²³ J/K and R = 8.314 J/(mol·K).",
+  "steps": {
+    "lam": {
+      "prompt": "Find the thermal wavelength λ, in picometres.",
+      "hint": "2π m k_B T = 1.727 × 10⁻⁴⁵ kg²·m²/s². Take its root and divide h by it.",
+      "commonMistakes": [
+        "used the mass of a mole",
+        "forgot the square root"
+      ]
+    },
+    "cells": {
+      "prompt": "Find V/(Nλ³), the number of cells for each atom, in units of 10⁷.",
+      "hint": "The volume for each atom is k_B T/P = 4.14 × 10⁻²⁶ m³.",
+      "commonMistakes": [
+        "did not cube the wavelength",
+        "used 100 in place of 100 000 Pa"
+      ]
+    },
+    "F": {
+      "prompt": "Find the free energy of one mole, in kJ/mol.",
+      "hint": "F = −k_B T ln Z, and ln Z = N [ln(V/(Nλ³)) + 1].",
+      "commonMistakes": [
+        "left out the 1 that comes from N!",
+        "lost the minus sign"
+      ]
+    },
+    "S": {
+      "prompt": "Find the entropy of one mole, in J/(mol·K).",
+      "hint": "S = (E − F)/T with E = (3/2) R T. The 1 becomes 5/2.",
+      "commonMistakes": [
+        "left out the energy term, which gives 142.5",
+        "used the logarithm to base 10"
+      ]
+    },
+    "approach": {
+      "prompt": "Krypton atoms have 2.1 times the mass of argon atoms. How does the entropy of krypton at the same temperature and pressure compare?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It is the same, because both are ideal gases of single atoms.",
+          "why": "Energy and pressure are the same. The entropy also depends on the size of the cells, which is set by the mass."
+        },
+        {
+          "id": "b",
+          "text": "It is smaller, because heavy atoms move more slowly.",
+          "why": "They are slower, but their momentum is larger, and the cells are cells of position and momentum. The wavelength is shorter, and there are more cells."
+        },
+        {
+          "id": "c",
+          "text": "It is 2.1 times as large.",
+          "why": "The mass stands inside a logarithm. A factor in the mass adds a fixed amount."
+        },
+        {
+          "id": "d",
+          "text": "It is larger by (3/2) R ln 2.1, about 9 J/(mol·K)."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "λ is 15.9 pm, there are 1.02 × 10⁷ cells for each atom, the free energy is −42.8 kJ/mol and the entropy 155.0 J/(mol·K).",
+  "walkthrough": "2π m k_B T = 6.283 × 6.634 × 10⁻²⁶ × 1.381 × 10⁻²³ × 300 = 1.727 × 10⁻⁴⁵. Its root is 4.156 × 10⁻²³ kg·m/s, and λ = 1.594 × 10⁻¹¹ m = 15.9 pm.\n\nEach atom has k_B T/P = 4.143 × 10⁻²⁶ m³. Divided by λ³ = 4.054 × 10⁻³³ m³ this is 1.02 × 10⁷ cells.\n\nln Z = N ln(V/λ³) − N ln N + N = N [ln(V/(Nλ³)) + 1] = N × 17.14. The free energy of a mole is −8.314 × 300 × 17.14 = −42.8 kJ.\n\nThe energy is (3/2) R T = 3.74 kJ. The entropy is (3741 + 42 750)/300 = 155.0 J/(mol·K). At 298.15 K and 1 bar the same calculation gives 154.8, the value in the tables.\n\nThe mass enters through λ³, as the power 3/2 inside the logarithm. Krypton gains (3/2) R ln 2.1 = 9.3 J/(mol·K)."
+}

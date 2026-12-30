@@ -1,0 +1,127 @@
+{
+  "glossary": [
+    {
+      "slug": "partition-function",
+      "title": "Partition function",
+      "subtitle": "The number of states a system can reach at a given temperature, with costly states counted for less than one. Energy, entropy and pressure all follow from it.",
+      "definition": [
+        "The partition function tells how many states a system can reach at a given temperature. Every state is counted, but a state that costs a lot of energy counts for less than one. The symbol is Z.",
+        "The weight of a state is its Boltzmann factor, e^(−E/k_BT). The lowest state counts as 1, a state k_BT higher as 0.37. The sum of the weights is Z. In the cold Z goes to 1, because only the lowest state is within reach. In the heat it grows.",
+        "Dividing a weight by Z gives the probability of that state. The logarithm of Z gives the free energy, F = −k_BT ln Z, and from it follow the entropy, the pressure and the heat capacity."
+      ],
+      "history": "Josiah Willard Gibbs had the quantity in his book of 1902 without naming it. Max Planck built on the sum over quantum states in 1916. The letter Z comes from the German Zustandssumme, sum over states. The English name goes back to Charles Galton Darwin and Ralph Fowler, who wrote on the partition of energy in 1922.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "josiah-willard-gibbs"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-partition-function"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "free-energies-and-maxwells-demon"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "boltzmanns-entropy-formula"
+        }
+      ]
+    },
+    {
+      "slug": "canonical-ensemble",
+      "title": "Canonical ensemble",
+      "subtitle": "All the states of a system whose surroundings hold it at a fixed temperature, each with its probability. The energy wavers; the number of particles does not.",
+      "definition": [
+        "The canonical ensemble is the collection of all the states a system can be in when its surroundings hold it at a fixed temperature, each with its probability. The number of particles and the volume are fixed too, so it is also called the NVT ensemble.",
+        "The energy is not fixed, because it can pass to and from the surroundings. A state of energy E turns up with a probability proportional to e^(−E/k_BT). High energy is rare because it leaves the surroundings with fewer states of their own.",
+        "The energy of a single atom wavers by 82% of its mean. For 10²³ atoms the spread is only 2.6 parts in a million million. Such a gas might just as well have a fixed energy, and the microcanonical ensemble gives the same results."
+      ],
+      "history": "Ludwig Boltzmann described the ensemble in 1884 and called it a holode. Josiah Willard Gibbs gave it its present name in his book of 1902, \"on account of its unique importance in the theory of statistical equilibrium\".",
+      "category": "concept",
+      "relatedPhysicists": [
+        "josiah-willard-gibbs"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-partition-function"
+        }
+      ]
+    },
+    {
+      "slug": "grand-canonical-ensemble",
+      "title": "Grand canonical ensemble",
+      "subtitle": "All the states of a system that exchanges both energy and particles with its surroundings. The temperature and the chemical potential are fixed; the number of particles wavers.",
+      "definition": [
+        "The grand canonical ensemble is the collection of all the states a system can be in when it exchanges energy and particles with its surroundings. The volume, the temperature and the chemical potential are fixed, so it is also called the µVT ensemble.",
+        "The simplest case is a part of a gas with no wall around it. Molecules come and go, and their number stays close to a mean. For an ideal gas the spread is the square root of the mean: about 5 for 24 molecules, and 0.02% for the 24 million in a cubic micrometre of air.",
+        "A state with N particles and energy E has the weight e^(−(E − µN)/k_BT). The sum of all these weights is the grand partition function. The ensemble is widely used for gases of electrons and other quantum particles, where each state can be treated as a small open system."
+      ],
+      "history": "Josiah Willard Gibbs introduced it in the last chapter of his book of 1902. He called an ensemble grand if its systems differ in the number of particles, and petit if they do not. Wolfgang Pauli brought it into quantum statistics in 1926.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "josiah-willard-gibbs"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-partition-function"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "bose-einstein-condensation"
+        }
+      ]
+    },
+    {
+      "slug": "thermal-de-broglie-wavelength",
+      "title": "Thermal de Broglie wavelength",
+      "subtitle": "The typical quantum wavelength of the particles in a gas at a given temperature. When it reaches the distance between the particles, the gas turns quantum.",
+      "definition": [
+        "The thermal de Broglie wavelength is the typical quantum wavelength of the particles in a gas at a given temperature. It says how far each particle is smeared out. For a particle of mass m it is λ = h/√(2πmk_BT).",
+        "The lighter and colder the particle, the longer the wave. Argon at 298 K has 16.0 pm, far less than the 3.45 nm between its atoms at 1 bar. The electrons in copper have 4.3 nm at room temperature, about 19 times the distance between them.",
+        "A gas behaves classically as long as the wavelength is much shorter than the distance between its particles. When the waves overlap, it matters which kind of particle they are, and effects such as Bose–Einstein condensation appear."
+      ],
+      "history": "Otto Sackur and Hugo Tetrode needed Planck's constant for the size of a state in a gas in 1912, and this length is hidden in their formula. Louis de Broglie proposed the wavelength of matter in 1924. In 1995 a rubidium gas at 170 nK was the first in which overlapping atoms formed a condensate.",
+      "category": "concept",
+      "relatedPhysicists": [],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-partition-function"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "bose-einstein-condensation"
+        }
+      ]
+    },
+    {
+      "slug": "chemical-potential",
+      "title": "Chemical potential",
+      "subtitle": "What decides which way particles move: from high chemical potential to low, until it is the same everywhere. It does for matter what temperature does for heat.",
+      "definition": [
+        "The chemical potential decides which way particles move. They go from where it is high to where it is low, and stop when it is the same everywhere. It does for matter what temperature does for heat. The symbol is µ.",
+        "As a number it is the change in the Gibbs free energy when one particle is added at a fixed temperature and pressure. Crowding raises it, and so does energy. That is why water and its vapour can be in balance although their densities are very different.",
+        "For a thin gas it is negative: −0.41 eV for argon at 298 K and 1 bar, counted from an atom at rest. Each added atom raises the entropy so much that the free energy falls. For the electrons in a solid the chemical potential is called the Fermi level."
+      ],
+      "history": "Josiah Willard Gibbs introduced it as \"the potential\" in his paper on the equilibrium of substances, published from 1875 to 1878. The word chemical seems to come from the chemist Wilder Bancroft, who used it in a letter to Gibbs in 1899.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "josiah-willard-gibbs"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "free-energies-and-maxwells-demon"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "bose-and-fermi-statistics"
+        }
+      ]
+    }
+  ]
+}

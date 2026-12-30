@@ -1,0 +1,187 @@
+import { TopicHeader } from "@/components/layout/topic-header";
+import { Section } from "@/components/layout/section";
+import { SceneCard } from "@/components/layout/scene-card";
+import { EquationBlock } from "@/components/math/equation-block";
+import { Callout } from "@/components/layout/callout";
+import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { BoseCountingScene } from "@/components/physics/bose-and-fermi-statistics/bose-counting-scene";
+import { QuantumDistributionsScene } from "@/components/physics/bose-and-fermi-statistics/quantum-distributions-scene";
+import { FermiSeaScene } from "@/components/physics/bose-and-fermi-statistics/fermi-sea-scene";
+import { DegeneracyMapScene } from "@/components/physics/bose-and-fermi-statistics/degeneracy-map-scene";
+
+<TopicPageLayout aside={[
+  { type: "physicist", label: "Satyendra Nath Bose", href: "/physicists/satyendra-nath-bose" },
+  { type: "physicist", label: "Albert Einstein", href: "/physicists/albert-einstein" },
+  { type: "physicist", label: "Paul Dirac", href: "/physicists/paul-dirac" },
+  { type: "term", label: "Bose–Einstein distribution", href: "/dictionary/bose-einstein-distribution" },
+  { type: "term", label: "Fermi–Dirac distribution", href: "/dictionary/fermi-dirac-distribution" },
+  { type: "term", label: "Spin", href: "/dictionary/spin" },
+  { type: "term", label: "Chemical potential", href: "/dictionary/chemical-potential" },
+  { type: "term", label: "Grand canonical ensemble", href: "/dictionary/grand-canonical-ensemble" },
+  { type: "term", label: "Thermal de Broglie wavelength", href: "/dictionary/thermal-de-broglie-wavelength" },
+]}>
+
+
+<TopicHeader
+  eyebrow="FIG.24 · STATISTICAL MECHANICS"
+  title="BOSE AND FERMI STATISTICS"
+  subtitle="How identical particles are counted, and why cold matter depends on it."
+/>
+
+<Section index={1} title="A letter from Dacca">
+
+On 4 June 1924 <PhysicistLink slug="satyendra-nath-bose">Satyendra Nath Bose</PhysicistLink>, a thirty-year-old reader in physics at the University of Dacca, wrote to <PhysicistLink slug="albert-einstein">Albert Einstein</PhysicistLink>, whom he had never met. "Respected Sir, I have ventured to send you the accompanying article for your perusal and opinion." He had sent it to the *Philosophical Magazine* first, and it had not been printed there. Bose now asked Einstein whether he would arrange for it to appear in German.
+
+The article was short and its subject was old. It derived Planck's law, the formula for the light inside a hot oven. Physicists had known the formula since 1900, but the derivations all borrowed something from the classical theory of waves. Bose used light quanta and nothing else. He treated the light as a gas of particles and counted in how many ways they can be spread over the states open to them.
+
+Einstein answered with a postcard on 2 July. He had translated the paper himself and sent it to the *Zeitschrift für Physik*. In print he added a note calling the derivation "an important step forward". Eight days later he presented a paper of his own to the Prussian Academy, in which the same counting was applied to a gas of atoms.
+
+What Bose had changed was easy to miss. Ordinary counting treats two particles as two individuals, this one and that one. His did not.
+
+</Section>
+
+<Section index={2} title="Two particles, three states">
+
+Take two particles and three states, and list all the possibilities. If the particles carry names, A can be in any of three states and B in any of three, which makes $3 \times 3 = 9$ arrangements. This is how [Boltzmann counted](/thermodynamics/boltzmanns-entropy-formula).
+
+Now take away the names. "A in the first state, B in the second" and "B in the first, A in the second" become one arrangement, for there is nothing in nature to tell them apart. Six remain. In three of them the particles share a state, in three they are apart. If sharing is forbidden as well, only the last three are left.
+
+<SceneCard caption="FIG.24a — all the ways to put a few particles into a few states. Every row of boxes is one arrangement. Particles with names give the most, bosons fewer, fermions fewest. The marked rows have all the particles in one state. All arrangements on one list are equally probable, so the lists predict different behaviour.">
+  <BoseCountingScene />
+</SceneCard>
+
+Each list is a claim about the world, because in equilibrium all the <Term slug="microstate">microstates</Term> on it are equally probable. Particles with names are found together in 3 cases of 9, one time in three. By the second list it is 3 of 6, one time in two. By the third it never happens. Particles of the second kind are called bosons, after Bose, and those of the third kind fermions, after Enrico Fermi.
+
+In general, $N$ identical particles can be placed in $g$ states in
+
+<EquationBlock id="EQ.01">
+$$\Omega_{\text{bosons}} = \binom{N+g-1}{N}, \qquad \Omega_{\text{fermions}} = \binom{g}{N}$$
+</EquationBlock>
+
+ways. Boltzmann's $g^N$ can be repaired by dividing it by $N!$, the number of ways to deal out the names. For our nine arrangements that gives 4.5, which is not even a whole number: the repair fails whenever particles share a state. With many empty states it works well. For two particles in 1000 states it gives 500,000, against 500,500 for bosons and 499,500 for fermions.
+
+</Section>
+
+<Section index={3} title="Spin decides">
+
+Which list does a given particle follow? In quantum mechanics two particles share one wavefunction $\psi(1,2)$, and measurable quantities depend on its squared size. Exchanging identical particles must leave that size unchanged. In three dimensions this allows two cases:
+
+$$\psi(2,1) = +\,\psi(1,2) \qquad \text{or} \qquad \psi(2,1) = -\,\psi(1,2)$$
+
+The plus sign belongs to bosons, the minus sign to fermions. Put two fermions into the same state and the exchange changes nothing, so $\psi = -\psi$, which only $\psi = 0$ satisfies. Such an arrangement does not exist. This is Pauli's exclusion principle.
+
+Nature assigns the signs by <Term slug="spin">spin</Term>. Particles with whole-number spin, such as the <Term slug="photon">photon</Term>, are bosons. Particles with half-odd spin, such as the electron, the proton and the neutron, all with spin ½, are fermions. No exception has been found. Ordinary quantum mechanics takes the rule from experiment. The proof, given by Markus Fierz in 1939 and more systematically by Wolfgang Pauli in 1940, needs relativistic quantum theory.
+
+An atom counts as one particle with its total spin, as long as nothing excites its interior. Helium-4 has two protons, two neutrons and two electrons, an even number of spin-½ particles, so it is a boson. Helium-3 has one neutron fewer and is a fermion. Chemically they are the same gas. As liquids, helium-4 becomes a <Term slug="superfluidity">superfluid</Term> at 2.17 K and helium-3 only at about 2.5 mK, after its atoms have formed pairs.
+
+<Callout variant="note">
+Exclusion is not a force. Fermions do not push each other out of a state, and no energy is stored in a repulsion between them. Arrangements with two of them in one state simply are not among the possibilities.
+</Callout>
+
+</Section>
+
+<Section index={4} title="How full is one state?">
+
+Listing arrangements is hopeless for $10^{23}$ particles. It is easier to look at one single-particle state, of energy $\varepsilon$, and to treat everything else as its surroundings. The state exchanges both energy and particles with them. The weight for finding $n$ particles in it is a <Term slug="boltzmann-factor">Boltzmann factor</Term> in which each particle counts for $\varepsilon - \mu$:
+
+$$w_n = e^{-n\beta(\varepsilon-\mu)}, \qquad \beta = \frac{1}{k_BT}$$
+
+Here $\mu$ is the <Term slug="chemical-potential">chemical potential</Term>, the free energy that the surroundings give up with each particle. This bookkeeping is the <Term slug="grand-canonical-ensemble">grand canonical ensemble</Term>. Write $x = e^{-\beta(\varepsilon-\mu)}$ for short.
+
+For fermions there are two possibilities, empty with weight 1 and occupied with weight $x$. The mean number is $x/(1+x)$, or
+
+<EquationBlock id="EQ.02">
+$$\langle n\rangle_{\text{FD}} = \frac{1}{e^{(\varepsilon-\mu)/k_BT} + 1}$$
+</EquationBlock>
+
+For bosons every $n$ is allowed. The weights $1 + x + x^2 + \dots$ add up to $1/(1-x)$, and the mean number, worked out from the same series, is $x/(1-x)$:
+
+<EquationBlock id="EQ.03">
+$$\langle n\rangle_{\text{BE}} = \frac{1}{e^{(\varepsilon-\mu)/k_BT} - 1}$$
+</EquationBlock>
+
+These are the <Term slug="fermi-dirac-distribution">Fermi–Dirac</Term> and <Term slug="bose-einstein-distribution">Bose–Einstein</Term> distributions. They differ in one sign. The series adds up only if $x < 1$, so for bosons $\mu$ must lie below the lowest level. Fermions have no such limit: a state far below $\mu$ holds one particle, a state far above holds none, and a state exactly at $\mu$ is occupied half the time.
+
+<SceneCard caption="FIG.24b — how many particles a state holds on average. The horizontal axis is the energy of the state above the chemical potential, in units of kT. Fermions never pass 1. The curve for bosons climbs without limit as the state approaches the chemical potential, and does not exist below it. High above it, all three laws agree.">
+  <QuantumDistributionsScene />
+</SceneCard>
+
+Fermi's paper was presented to the Accademia dei Lincei in Rome on 7 February 1926. <PhysicistLink slug="paul-dirac">Paul Dirac</PhysicistLink> found the same law independently from the symmetry of the wavefunction. His paper reached the Royal Society on 26 August.
+
+</Section>
+
+<Section index={5} title="When the names do not matter">
+
+High above $\mu$ the exponential is large and the 1 beside it is not worth keeping. Both laws then become $\langle n\rangle = e^{-(\varepsilon-\mu)/k_BT}$, the law of Maxwell and Boltzmann. This happens when every state is nearly empty. Two particles then hardly ever meet in one state, and it does not matter whether they are allowed to.
+
+When is a gas that empty? Add up the classical law over all the states of a box. By the result of the [partition function](/thermodynamics/the-partition-function) page, $N = e^{\mu/k_BT}\, V/\lambda^3$, where $\lambda = h/\sqrt{2\pi m k_BT}$ is the <Term slug="thermal-de-broglie-wavelength">thermal wavelength</Term>. The lowest state, at $\varepsilon = 0$, therefore holds about
+
+<EquationBlock id="EQ.04">
+$$e^{\mu/k_BT} = n\lambda^3 = \frac{n h^3}{(2\pi m k_BT)^{3/2}}$$
+</EquationBlock>
+
+particles, with $n = N/V$ from here on. (Particles with spin share this among their spin states.) The number $n\lambda^3$ is the degeneracy parameter. It says how many particles there are in a cube one wavelength across. If it is far below 1, the classical law is safe.
+
+Take air at 300 K and 1 atm, and treat all of it as nitrogen. Then $\lambda$ is 19 pm and the molecules are 3.4 nm apart, so $n\lambda^3 = 1.7 \times 10^{-7}$. Quantum counting changes nothing that anyone could measure. The conduction electrons in copper are another matter. There are 3500 times as many of them per volume as there are molecules in air, and because the electron is so light, its wavelength at 300 K is 4.3 nm, against a spacing of 0.23 nm. That makes $n\lambda^3$ about 6750. For these electrons a warm room is deep cold.
+
+</Section>
+
+<Section index={6} title="The Fermi sea">
+
+Cool a gas of electrons towards absolute zero. They cannot all drop into the lowest state. They fill the states from the bottom up, one electron in each, until all have a place. The energy of the last one is the Fermi energy $E_F$, and it follows from counting. One state of motion takes up a volume $h^3$ in the space of positions and momenta, as Bose had assumed for light, and the electron's spin allows two electrons in it. Filling every momentum up to $p_F$ gives $N = 2V \cdot \tfrac43\pi p_F^3/h^3$. Solve for $p_F$ and put it into $E_F = p_F^2/2m$:
+
+<EquationBlock id="EQ.05">
+$$E_F = \frac{\hbar^2}{2m}\left(3\pi^2 n\right)^{2/3}$$
+</EquationBlock>
+
+Copper gives up one electron per atom, $8.5 \times 10^{28}$ per cubic metre. The result is $E_F = 7.0$ eV. Dividing by $k_B$ turns this into a temperature, $T_F = 8.2 \times 10^4$ K, far beyond the point where copper boils. Classical electrons would have an average energy of 0.039 eV at 300 K. These have $\tfrac35E_F$, about 4.2 eV, and would keep it at absolute zero.
+
+<SceneCard caption="FIG.24c — free electrons fill the states of a metal from the bottom up. Energy runs upwards, and the curve shows how many states there are at each energy. The filled part is the electrons. Heat only stirs the surface: some electrons just below the Fermi energy move to states just above it. Choose a metal and raise the temperature.">
+  <FermiSeaScene />
+</SceneCard>
+
+This solved an old puzzle. If the electrons in a metal behaved like a gas, [equipartition](/thermodynamics/equipartition-and-degrees-of-freedom) would give each of them a heat capacity of $\tfrac32 k_B$, and copper should store half as much heat again as an insulator. It does not. Its heat capacity is close to the $3R$ per mole of the <Term slug="dulong-petit-law">Dulong–Petit law</Term>, which the vibrating atoms account for alone.
+
+The Fermi sea explains why. An electron can take up an energy of about $k_BT$ only if there is an empty state that much higher, and for all but those near the surface the states above are taken. Only a fraction of about $T/T_F$ can respond. Each gains about $k_BT$, so the extra energy grows as $T^2$ and the heat capacity as $T$. The exact calculation, part of the theory of metals that Arnold Sommerfeld began in 1927, supplies the number in front:
+
+<EquationBlock id="EQ.06">
+$$C_{\text{el}} = \frac{\pi^2}{2}\, N k_B\, \frac{T}{T_F}$$
+</EquationBlock>
+
+For copper at 300 K this is $0.018\,k_B$ per electron, 83 times less than the classical value, and 0.6 % of what the atoms store. Near absolute zero it can be measured, because there the atoms' share dies away faster, as $T^3$. The measured coefficient for copper is 0.695 mJ/(mol·K²), and the formula gives 0.505. The law is right, and the difference comes from the forces on the electrons that a free gas leaves out.
+
+A sea of fermions also presses outwards, however cold it is. In 1926 Ralph Fowler applied the new statistics to white dwarfs, stars of about the Sun's mass and the Earth's size. What holds them up against their own weight is the pressure of their electrons.
+
+</Section>
+
+<Section index={7} title="Bosons crowd together">
+
+Bosons have a preference of the opposite kind. Two in three states share one state more often than named particles would, and the lower the temperature, the more it matters.
+
+For light the law becomes especially simple. The walls of an oven absorb and emit photons freely, so their number is not fixed, and in equilibrium adding one costs no free energy. For photons in an oven $\mu = 0$. A wave of frequency $\nu$ then holds on average
+
+$$\langle n\rangle = \frac{1}{e^{h\nu/k_BT} - 1}$$
+
+photons. Multiply this by the energy $h\nu$ of each and by the number of waves per volume and frequency, $8\pi\nu^2/c^3$, and the result is Planck's law. The coefficient $8\pi\nu^2/c^3$ is what Bose told Einstein he had found without the wave theory: it is the number of $h^3$ cells for photons of momentum $h\nu/c$, counted twice for the two polarisations. How the formula was first found, and what it cost Planck, is told under [black-body radiation](/quantum/black-body-radiation).
+
+Atoms are different, because their number is fixed. As a gas of bosonic atoms is cooled, $\mu$ has to rise to keep $N$ the same, but it can never pass the lowest level. In the limit, all the higher states together can hold only so many atoms. When $n\lambda^3$ reaches 2.6, that room is used up, and the rest must go into the single lowest state. This is Bose–Einstein condensation, and Einstein drew the conclusion within months of Bose's letter. Below that temperature the lowest state has to be counted separately, for its occupation is no longer a small number but a large share of all the atoms.
+
+<SceneCard caption="FIG.24d — six gases on a map of density and temperature. On the line there is one particle in a cube of one thermal wavelength. Well above it the classical law holds, below it the statistics of identical particles decide. The line depends on the particle's mass, so it moves when you choose another gas. Round marks are bosons, square marks fermions.">
+  <DegeneracyMapScene />
+</SceneCard>
+
+The map shows how rare the quantum side is among gases of atoms, and how ordinary it is among electrons. Liquid helium at its boiling point lies on the edge, with $n\lambda^3 = 1.4$, although its atoms are too close together to be called an ideal gas. The electrons at the centre of the Sun are not far above the line. Those in a white dwarf are far below it at ten million kelvin.
+
+<Callout variant="note">
+The first condensate, made from rubidium atoms in 1995, sits slightly on the classical side of the line. Its discoverers reported 170 nK and $2.6 \times 10^{12}$ atoms per cubic centimetre, which they gave as $n\lambda^3 = 0.3$ instead of the expected 2.6. They remarked that this number depends on the sixth power of the measured size of the cloud, so a modest error in the size could explain much of the gap.
+</Callout>
+
+</Section>
+
+<Section index={8} title="What's next">
+
+Whether two particles may share a state decides how a metal stores heat, what holds up a white dwarf and how light fills an oven. Two stories continue from here. One is condensation itself: how a gas was finally made cold enough, and what a crowd of atoms in one state can do. The other begins with matter in which the forces between particles can no longer be ignored. Then a substance changes its whole character at a sharp temperature, as when ice melts and water boils. Those are the phase transitions, the subject of the next module.
+
+</Section>
+
+</TopicPageLayout>

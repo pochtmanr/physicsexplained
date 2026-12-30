@@ -1,0 +1,55 @@
+{
+  "statement": "High in the atmosphere oxygen is found as single atoms. The three lowest energy levels of the atom contain 5, 3 and 1 states. Measured from the lowest, and divided by k_B, their energies are 0, 227.7 K and 326.6 K. Find the share of the atoms in the lowest level at 300 K, and what it would become if it were very hot. Take only these three levels into account.",
+  "steps": {
+    "approach": {
+      "prompt": "How does the lowest level enter the partition function?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It does not, because its energy is zero.",
+          "why": "A state of zero energy has the Boltzmann factor e⁰ = 1. It is the largest term of all."
+        },
+        {
+          "id": "b",
+          "text": "With 1, since e⁰ = 1.",
+          "why": "This counts the level once. It contains five states, and each has its own term."
+        },
+        {
+          "id": "c",
+          "text": "With 5 × 0 = 0.",
+          "why": "The number of states multiplies the Boltzmann factor, which is 1, and not the energy."
+        },
+        {
+          "id": "d",
+          "text": "With 5, one for each of its states."
+        }
+      ]
+    },
+    "Z": {
+      "prompt": "Find the partition function at 300 K.",
+      "hint": "Z = 5 + 3 e^(−227.7/300) + e^(−326.6/300).",
+      "commonMistakes": [
+        "left out the numbers of states 5 and 3",
+        "left out the minus signs, which makes the higher levels the most important ones"
+      ]
+    },
+    "p": {
+      "prompt": "Find the share of the atoms in the lowest level, in per cent.",
+      "hint": "Five states of weight 1 each, divided by Z.",
+      "commonMistakes": [
+        "found the probability of a single state, 1/Z",
+        "added up only the two upper levels"
+      ]
+    },
+    "hot": {
+      "prompt": "Find the limit of this share at very high temperature, in per cent.",
+      "hint": "Every Boltzmann factor goes to 1, so all states become equally likely. Count them.",
+      "commonMistakes": [
+        "gave each level one third: it is the states that become equally likely, not the levels",
+        "let the share go to zero"
+      ]
+    }
+  },
+  "finalAnswerProse": "Z is 6.74 and 74.2 % of the atoms are in the lowest level at 300 K. When very hot, with only these levels, it would be 5/9, or 55.6 %.",
+  "walkthrough": "The sum runs over states. The lowest level gives 5 × 1 = 5. The second gives 3 × e^(−0.759) = 1.404, and the third e^(−1.089) = 0.337. Together Z = 6.74.\n\nThe share of the lowest level is 5/6.74 = 74.2 %.\n\nWhen k_B T is much larger than the gaps, every one of the nine states has the weight 1. The lowest level has five of them, so its share goes to 5/9 = 55.6 %.\n\nThe next level of the atom lies near 22 800 K, so leaving it out is safe at any ordinary temperature."
+}

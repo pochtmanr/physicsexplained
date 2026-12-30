@@ -1,0 +1,12 @@
+{
+  "name": "Maximum Work at Fixed Temperature",
+  "whatItSolves": "Sets the most work that a system can do while it starts and ends at the temperature of its surroundings: the drop in its Helmholtz free energy.",
+  "whenToUse": "Finding the limit for an expanding gas, a stretched rubber band or a molecule in a box, all in contact with a heat bath. Seeing why a gas can do work although its internal energy stays the same.",
+  "whenNotTo": "At fixed pressure, when the work of pushing the air aside is not wanted: then the drop in the Gibbs free energy limits the remaining work. For a system without a heat bath, where the internal energy pays for the work.",
+  "commonMistakes": "Taking the limit for the work that is really done; it is reached only by a slow, reversible change. Thinking that the work must come out of the internal energy. Losing the minus sign: F falls when the system does work.",
+  "validity": "Follows from the second law. Holds for a closed system whose surroundings have one temperature T and which has that temperature at the start and at the end. W is the work done by the system.",
+  "symbols": {
+    "W": "Work done by the system, expansion included.",
+    "DF": "Change in the Helmholtz free energy of the system."
+  }
+}

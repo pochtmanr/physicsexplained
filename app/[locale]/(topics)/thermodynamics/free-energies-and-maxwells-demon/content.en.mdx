@@ -4,17 +4,21 @@ import { SceneCard } from "@/components/layout/scene-card";
 import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
-import { FourFreeEnergiesScene } from "@/components/physics/free-energies-and-maxwells-demon/four-free-energies-scene";
+import { GibbsCrossingScene } from "@/components/physics/free-energies-and-maxwells-demon/gibbs-crossing-scene";
+import { DemonLedgerScene } from "@/components/physics/free-energies-and-maxwells-demon/demon-ledger-scene";
 import { SzilardEngineScene } from "@/components/physics/free-energies-and-maxwells-demon/szilard-engine-scene";
 
 <TopicPageLayout aside={[
+  { type: "physicist", label: "Josiah Willard Gibbs", href: "/physicists/josiah-willard-gibbs" },
   { type: "physicist", label: "James Clerk Maxwell", href: "/physicists/james-clerk-maxwell" },
-  { type: "physicist", label: "Leó Szilárd", href: "/physicists/leo-szilard" },
+  { type: "physicist", label: "Leo Szilard", href: "/physicists/leo-szilard" },
   { type: "physicist", label: "Rolf Landauer", href: "/physicists/rolf-landauer" },
-  { type: "term", label: "Maxwell's demon", href: "/dictionary/maxwells-demon" },
-  { type: "term", label: "Gibbs free energy", href: "/dictionary/gibbs-free-energy" },
+  { type: "physicist", label: "Charles Bennett", href: "/physicists/charles-bennett" },
   { type: "term", label: "Helmholtz free energy", href: "/dictionary/helmholtz-free-energy" },
+  { type: "term", label: "Gibbs free energy", href: "/dictionary/gibbs-free-energy" },
   { type: "term", label: "Legendre transform", href: "/dictionary/legendre-transform" },
+  { type: "term", label: "Chemical potential", href: "/dictionary/chemical-potential" },
+  { type: "term", label: "Maxwell's demon", href: "/dictionary/maxwells-demon" },
   { type: "term", label: "Szilard engine", href: "/dictionary/szilard-engine" },
   { type: "term", label: "Landauer's principle", href: "/dictionary/landauer-principle" },
 ]}>
@@ -25,87 +29,153 @@ import { SzilardEngineScene } from "@/components/physics/free-energies-and-maxwe
   subtitle="The demon was never free: erasing a memory costs entropy."
 />
 
-<Section index={1} title="A demon at the door">
+<Section index={1} title="A plaster cast for New Haven">
 
-In 1867, in a letter to his friend Peter Guthrie Tait, <PhysicistLink slug="james-clerk-maxwell" /> imagined a creature that would haunt physics for a century. Picture a gas-filled box divided in two by a wall with a tiny trapdoor. A "very observant and neat-fingered being" sits at the door. When a fast molecule approaches from the right, it opens the door and lets it through to the left; when a slow one approaches from the left, it lets it through to the right. Doing no work — the door is frictionless, the molecules do the moving — the being sorts fast from slow, hot from cold. One side warms, the other cools. A temperature difference appears from nothing, and the second law of thermodynamics, which forbids exactly this, seems to fail.
+In Cambridge, in the winter of 1874–75, <PhysicistLink slug="james-clerk-maxwell">James Clerk Maxwell</PhysicistLink> was modelling in clay. The shape was a hilly surface, and its three directions were volume, entropy and energy. Every state of a substance was one point on it. He had plaster casts made and sent one to the man whose idea it was, a professor at Yale College in New Haven called <PhysicistLink slug="josiah-willard-gibbs">Josiah Willard Gibbs</PhysicistLink>. Gibbs had described such a surface in 1873, in the *Transactions of the Connecticut Academy of Arts and Sciences*, a journal little known in Europe.
 
-This is <Term slug="maxwells-demon" /> (the name is William Thomson's; Maxwell only ever called it "a finite being"). Maxwell's own point was modest — he meant to show that the second law is statistical, true for bulk matter but not enforced molecule by molecule. But the demon refused to die. For sixty years it stood as an unanswered challenge: if information about individual molecules could be had for free, the second law was in trouble. The resolution, when it came, did not patch a leak in the box. It revealed that **information itself has a thermodynamic cost** — and to see why, we first need the bookkeeping of free energy.
+The slopes of the surface have a meaning. For small reversible steps, the [first law](/thermodynamics/internal-energy-and-the-first-law) says $dU = \delta Q - P\,dV$, and the definition of <Term slug="entropy">entropy</Term> says $\delta Q = T\,dS$. Together:
+
+<EquationBlock id="EQ.01">
+$$dU = T\,dS - P\,dV$$
+</EquationBlock>
+
+Walk towards more entropy at a fixed volume, and the ground rises by $T$ for each unit. Walk towards more volume at a fixed entropy, and it falls by $P$.
+
+The surface has one drawback. In a laboratory you can fix a volume, but no instrument has a dial for entropy. What you can fix is the temperature, by standing the vessel in a large bath, and the pressure, by leaving it open to the air. What takes the place of energy then? The answer decides whether ice melts and how much work a fuel can give. It is also needed for a puzzle that Maxwell himself had set in 1867, about a small being that seems to get work for nothing.
 
 </Section>
 
-<Section index={2} title="Four potentials, one shape">
+<Section index={2} title="What is free about free energy">
 
-Energy alone does not tell you which way a process will go. What governs spontaneity is *free* energy — the portion of a system's energy actually available to do work once the unavoidable entropy tax is paid. There are four such bookkeeping quantities, and they are not four separate ideas but one idea wearing four hats, each cut for a different pair of held-fixed variables:
+Put a system in a bath at temperature $T$ and let it change in any way you like. It takes in heat $Q$ and does work $W$. The bath loses the entropy $Q/T$, the system changes by $\Delta S$, and the [second law](/thermodynamics/the-second-law) allows only $\Delta S - Q/T \ge 0$. So the heat is limited: $Q \le T\,\Delta S$. The work is $W = Q - \Delta U$, and therefore
 
-<EquationBlock id="EQ.01">$$H = U + PV, \qquad F = U - TS, \qquad G = U - TS + PV$$</EquationBlock>
+$$W \le T\,\Delta S - \Delta U$$
 
-Internal energy $U$ is the raw total. Enthalpy $H$ adds the work $PV$ needed to make room for the system — the right ledger when pressure is fixed. The <Term slug="helmholtz-free-energy" /> $F$ subtracts the heat $TS$ the environment supplies for free — the right ledger at fixed temperature and volume. The <Term slug="gibbs-free-energy" /> $G$ does both, and rules the world of constant temperature and pressure where chemistry happens.
+If the system starts and ends at the temperature of the bath, the limit is the drop in a single quantity, the <Term slug="helmholtz-free-energy">Helmholtz free energy</Term>:
 
-<SceneCard caption="FIG.22a — the four potentials, one square. U sits at the origin; each Legendre transform trades an awkward natural variable for its easy conjugate — add PV to swap volume for pressure (U→H, F→G), subtract TS to swap entropy for temperature (U→F, H→G). Click any corner to read its definition, its natural variables, and when it is the right potential to minimize. The square closes on G.">
-  <FourFreeEnergiesScene />
+<EquationBlock id="EQ.02">
+$$F = U - TS, \qquad W \le -\Delta F$$
+</EquationBlock>
+
+The word "free" means available. It does not mean that the energy was stored inside. Let one mole of an ideal gas at 300 K expand slowly from 10 to 25 litres. Its energy $U$ does not change at all, yet it can do 2286 J of work. Every joule comes out of the bath as heat. What the gas contributes is its rise in entropy, and $F$ keeps that account.
+
+When no work is done, the inequality says $\Delta F \le 0$. A system held at fixed temperature and volume changes only in the direction that lowers $F$, and it is in equilibrium where $F$ is lowest.
+
+Differentiate $F$ and put in the first equation. The term $T\,dS$ cancels, and what is left is $dF = -S\,dT - P\,dV$. The entropy has moved from the list of things you must fix to the list of slopes, and $T$ has taken its place. This exchange of a variable for a slope is called a <Term slug="legendre-transform">Legendre transform</Term>. Adding $PV$ does the same for volume and pressure. Applied to $U$, the two exchanges give three more energies: the <Term slug="enthalpy">enthalpy</Term> $H = U + PV$, the energy $F$, and, when both are made, the <Term slug="gibbs-free-energy">Gibbs free energy</Term> $G = U + PV - TS$.
+
+<EquationBlock id="EQ.03">
+$$\begin{aligned} dH &= T\,dS + V\,dP \\ dF &= -S\,dT - P\,dV \\ dG &= -S\,dT + V\,dP \end{aligned}$$
+</EquationBlock>
+
+All four contain the same information. Which one to use depends on what your apparatus holds fixed.
+
+</Section>
+
+<Section index={3} title="Ice against water">
+
+Most of the world sits in the open air, at fixed temperature and pressure. There the energy to watch is $G$. Part of the work now goes into pushing the air aside, and that part is of no use. The argument of the last section, repeated with it, says that any *other* work, such as the electrical work of a battery, is at most $-\Delta G$. If there is no such work, a change can go forward only when
+
+<EquationBlock id="EQ.04">
+$$\Delta G = \Delta H - T\,\Delta S < 0$$
+</EquationBlock>
+
+Take one mole of ice, 18 grams. To melt, it must take in $\Delta H = 6010$ J, the <Term slug="latent-heat">latent heat</Term>. That counts against melting. In return its entropy rises by $\Delta S = 22.0$ J/K, and that counts in favour, more heavily the warmer it is. The two are equal at $T = \Delta H/\Delta S = 273.15$ K. Below this temperature the energy wins and the water is ice. Above it the entropy wins.
+
+<SceneCard caption="FIG.22a — ice and water: the lower Gibbs energy wins. The Gibbs free energy of one mole of ice and one mole of liquid water, at one atmosphere, against temperature. The lower curve is the stable phase, and the curves cross at 273.15 K. The lower graph shows their difference. Dissolve something in the water, and the crossing moves to a lower temperature." className="w-full">
+  <GibbsCrossingScene />
 </SceneCard>
 
-<Callout variant="intuition">
-Each potential is minimized at equilibrium precisely when *its* natural variables are the ones you hold fixed. Hold $T$ and $P$ constant and the system slides downhill in $G$; hold $T$ and $V$ and it slides downhill in $F$. Pick the potential that matches your laboratory, and equilibrium is wherever it bottoms out.
-</Callout>
+Both curves in the figure fall, because the slope of $G$ against temperature is $-S$. Water has the larger entropy, so its curve falls more steeply, and sooner or later it must pass below the curve of ice. What happens to the crossing under pressure is a question about the other slope, $V$.
+
+The sign of $\Delta G$ gives a direction and not a speed. Water can be kept liquid many degrees below 0 °C, although its $G$ is higher than that of ice, because the first crystal has to form somehow. The size of $\Delta G$ gives the work. When hydrogen burns at 25 °C, each mole of water formed releases 286 kJ of heat, but a fuel cell can turn at most 237 kJ of it into electrical work. The other 49 kJ must go to the surroundings as heat, to pay for the entropy lost when gases become a liquid.
 
 </Section>
 
-<Section index={3} title="Gibbs free energy and the direction of chemistry">
+<Section index={4} title="Chemical potential: the price of one more particle">
 
-The Gibbs free energy earns its central place because almost everything — a reaction in a beaker, water freezing, a protein folding — happens at the fixed temperature and pressure of the open air. For such a process, the second law reduces to a single inequality:
+In his next paper, published in parts between 1875 and 1878, Gibbs let matter itself come and go. If the number of particles $N$ can change, each of the four equations gets one more term, the same for all: $\mu\,dN$. At fixed temperature and pressure it is the only term left, so the <Term slug="chemical-potential">chemical potential</Term> $\mu$ is the change in $G$ when one particle is added:
 
-<EquationBlock id="EQ.02">$$\Delta G = \Delta H - T\,\Delta S < 0 \quad \text{(spontaneous at fixed } T, P)$$</EquationBlock>
+<EquationBlock id="EQ.05">
+$$\mu = \left(\frac{\partial G}{\partial N}\right)_{T,P}$$
+</EquationBlock>
 
-Read it as a contest. $\Delta H$ is the heat released or absorbed; $\Delta S$ is the change in disorder; $T$ is the referee that decides how much the entropy term matters. A reaction proceeds if it lowers $G$ — either by releasing energy ($\Delta H < 0$) or by increasing entropy ($\Delta S > 0$), or both. When the two compete, temperature breaks the tie: ice melts above $0\,^\circ$C because there the entropy gain $T\Delta S$ finally outweighs the energy cost $\Delta H$ of breaking the crystal. The crossover temperature is exactly $T = \Delta H / \Delta S$.
+It does for particles what temperature does for heat. Let one particle pass from a place where the chemical potential is $\mu_1$ to one where it is $\mu_2$. The total $G$ changes by $\mu_2 - \mu_1$. Particles therefore go from high $\mu$ to low, and they stop when it is the same everywhere. For a pure substance $\mu$ is just $G/N$, so the crossing in the figure is the temperature at which a molecule has the same chemical potential in ice and in water.
 
-This is the quantity a chemist actually tabulates. A negative $\Delta G$ means "go"; the magnitude sets how much work the reaction could in principle deliver. Free energy is the currency in which thermodynamics pays out.
+For an ideal gas of single atoms it can be calculated. The [partition function](/thermodynamics/the-partition-function) gives $F$, and the change of $F$ per added atom at a fixed volume is the same $\mu$:
+
+<EquationBlock id="EQ.06">
+$$\mu = k_B T\,\ln\!\left(n\lambda^3\right)$$
+</EquationBlock>
+
+Here $n$ is the number of atoms per unit volume and $\lambda$ is the <Term slug="thermal-de-broglie-wavelength">thermal wavelength</Term>, a length set by temperature and mass. Argon at 25 °C and one bar has $n\lambda^3 \approx 10^{-7}$, so its $\mu$ is about $-0.41$ eV. The minus sign is normal for a thin gas: one more atom adds a great deal of entropy. The formula also says that $\mu$ rises with density, so a gas spreads from where it is dense to where it is thin.
+
+Salt on a winter road is the same physics. Dissolved particles can be spread among the water molecules in many ways. That raises the entropy and lowers the chemical potential of the water by about $k_B T x$, where $x$ is their small share of all the particles. The ice stays pure, and its $\mu$ does not change. So the water curve in the figure sinks, and the crossing moves to colder temperatures. In sea water about two particles in a hundred are dissolved ions. The formula puts its freezing point about 2 K below that of fresh water, which is where it is.
 
 </Section>
 
-<Section index={4} title="The operation behind the four: Legendre transforms">
+<Section index={5} title="The being at the small hole">
 
-Why exactly these four combinations, and not some other? The answer is a single mathematical operation, the <Term slug="legendre-transform" />. It is the same trick that turns the Lagrangian into the Hamiltonian in mechanics: a controlled way to swap a variable for its conjugate slope without losing any information.
+Now for Maxwell's puzzle. He first set it in a letter to his friend Peter Guthrie Tait in December 1867 and printed it in *Theory of Heat* in 1871. A vessel of air at one temperature is divided into two portions, A and B, by a wall with a small hole. A being who can see the single molecules opens and closes this hole, "so as to allow only the swifter molecules to pass from A to B, and only the slower ones to pass from B to A". Without doing work, he will "raise the temperature of B and lower that of A, in contradiction to the second law of thermodynamics".
 
-The fundamental relation for internal energy is $dU = T\,dS - P\,dV$, which says $U$ is most naturally a function of entropy $S$ and volume $V$. But $S$ is hard to control in a lab — you cannot dial an entropy. Temperature $T$, its conjugate, you can. The Legendre transform $F = U - TS$ performs the swap: differentiating gives $dF = -S\,dT - P\,dV$, so $F$ is now a function of the *controllable* $T$ and $V$. Add $PV$ instead and you swap volume for pressure ($U \to H$); do both and you reach $G(T, P)$. The four potentials are simply $U$ and its three Legendre transforms — one geometric operation, applied to whichever variables your apparatus holds fixed.
+Maxwell did not think that the law was wrong. He wanted to show that it is a law about large numbers of molecules, which we cannot handle one by one. William Thomson gave the being its name, <Term slug="maxwells-demon">Maxwell's demon</Term>.
+
+When the gas is sorted, its entropy falls while its energy stays the same, so its free energy rises, and an engine running between B and A could turn that into work. If the gas were all there is, the second law would be broken. But the being has to decide about each molecule, and it cannot decide without some record of what it saw. The figure adds that record to the account.
+
+<SceneCard caption="FIG.22b — the demon's gain, and what it writes down. Fast molecules may pass only from A to B, slow ones only from B to A. The entropy of the gas falls. Each decision fills one cell of the demon's memory: a full square for let through, a low mark for turned back. When the memory is full it is wiped, and each cell gives the surroundings at least k ln 2 of entropy." className="w-full">
+  <DemonLedgerScene />
+</SceneCard>
+
+In the run shown at first, 200 molecules lose about 67 $k_B$ of entropy. To achieve this the demon makes 539 decisions, and wiping that many cells costs at least $539\,k_B\ln 2$, or 374 $k_B$. The total rises. This demon is clumsy, since three times in four it only turns a molecule back. Why the price of a cell should be $k_B\ln 2$ is best seen with a gas of one molecule.
 
 </Section>
 
-<Section index={5} title="Szilard's engine — information enters the ledger">
+<Section index={6} title="Szilard's engine: one molecule, one bit">
 
-In 1929, the Hungarian physicist <PhysicistLink slug="leo-szilard" /> stripped Maxwell's demon to its bones. Forget thousands of molecules; use just **one**. A single molecule rattles around a box at temperature $T$. The demon measures which half it is in, then slides a partition into the middle. Now it knows the gas is on, say, the left — so it lets the molecule push the partition rightward as a piston, an isothermal expansion from half the box to the whole box. The work delivered is exactly
+<PhysicistLink slug="leo-szilard">Leo Szilard</PhysicistLink> took up the demon in Berlin as a student of Max von Laue; his thesis on thermal fluctuations dates from 1922. In 1929 he published "On the decrease of entropy in a thermodynamic system by the intervention of intelligent beings". Its central idea is an engine with a single molecule.
 
-<EquationBlock id="EQ.03">$$W = k_B T \ln 2 \approx 2.9 \times 10^{-21}\ \text{J at }300\,\text{K}$$</EquationBlock>
+The molecule flies about in a box whose walls are at temperature $T$. Slide a thin partition into the middle. The molecule is now in one half, but you do not know which. Look, and write down A or B. Then let the partition move like a piston, with a weight hung so that the molecule lifts it. One molecule in a volume $V'$ presses on average with $k_B T/V'$, and the walls keep giving back the energy it spends. As its room grows from half the box to the whole,
 
-a tidy packet of energy drawn from the thermal bath, one molecule at a time. Repeat the cycle and you appear to convert heat into work indefinitely — a perpetual-motion machine of the second kind. Szilard's decisive move was to notice *where the entropy went*. The engine works only because the demon **measured** which side the molecule was on, and that one bit of information — left or right — is the loose end the whole paradox hangs on.
+<EquationBlock id="EQ.07">
+$$W = \int_{V/2}^{V} \frac{k_B T}{V'}\,dV' = k_B T \ln 2$$
+</EquationBlock>
 
-<SceneCard caption="FIG.22b — the Szilard engine on a loop. MEASURE: the demon sees the molecule's side and drops a partition. EXTRACT: the partition becomes a piston the molecule pushes out, yielding W = k_BT ln 2. ERASE: resetting the demon's one-bit memory dissipates k_BT ln 2 — Landauer's price. The ledger keeps score; the net work is zero, and the second law walks away intact.">
+At 300 K that is $2.87 \times 10^{-21}$ J. The partition can now be pulled out, and the box is as it was at the start. Heat from one bath has become work, and nothing seems to have changed, except for one thing: there is a letter in the notebook.
+
+<SceneCard caption="FIG.22c — Szilard's engine, one cycle with its account. The partition goes in first. Then the demon looks which half the molecule is in and notes it, and the molecule pushes the partition away and lifts a weight. Last, the note is wiped, which gives off at least as much heat as the work gained. Choose the half, the temperature and how wasteful the wiping is." className="w-full">
   <SzilardEngineScene />
 </SceneCard>
 
+Without the letter in the notebook you would not know on which side to hang the weight. Szilard saw this and concluded that finding out which half it is must itself make entropy, at least $k_B \ln 2$ on average. He was right about the size of the price. Where it is paid took another half century to work out.
+
 </Section>
 
-<Section index={6} title="Landauer's principle closes the loop">
+<Section index={7} title="The price of forgetting">
 
-For decades the cost was wrongly pinned on the act of *measurement*. The true answer came in 1961 from <PhysicistLink slug="rolf-landauer" /> at IBM, who asked a sharper question: which logical operations are physically irreversible? His answer — **Landauer's principle** — is that computation can in principle be done for free, with one exception. **Erasing** a bit is irreversible: it maps two distinct states (0 and 1) onto one, and that loss of one bit of information *must* dump at least
+In 1961 <PhysicistLink slug="rolf-landauer">Rolf Landauer</PhysicistLink>, at IBM, asked which steps of a computation must give off heat. His answer was: those that cannot be undone. Turning 0 into 1 and 1 into 0 can be undone. Resetting a cell to 0, whatever it held before, cannot, because two different pasts lead to the same present.
 
+A memory made of one molecule shows what that costs. In half A it means 0, in half B it means 1. To reset it without looking, take out the partition and press the molecule into half A. This is Szilard's expansion run backwards. It takes work of at least $k_B T\ln 2$, and all of it goes to the surroundings as heat. For any other memory the argument is about states. The reset halves the number of states the memory may be in, so its entropy falls by $k_B\ln 2$, and the surroundings must gain at least as much:
+
+<EquationBlock id="EQ.08">
 $$Q_{\text{erase}} \ge k_B T \ln 2$$
+</EquationBlock>
 
-of heat into the environment. The merging of two possibilities into one is the merging of two phase-space cells into one, and entropy must rise somewhere to compensate.
+This is <Term slug="landauer-principle">Landauer's principle</Term>. In 1982 <PhysicistLink slug="charles-bennett">Charles Bennett</PhysicistLink>, also at IBM, used it to settle the demon's account, as Oliver Penrose had done in much the same way in 1970. Bennett described a measurement that copies the side of the molecule into a blank memory and need not, in principle, give off any heat. The bill comes when the memory has to be blank again.
 
-In 1982 <PhysicistLink slug="charles-bennett" /> drove the point home for the demon. A demon running many cycles must store each measurement somewhere; its memory is finite; to keep going it must eventually **erase** old records — and *that* erasure pays back, exactly, the $k_B T \ln 2$ the engine extracted. The demon's memory is the cold reservoir in disguise. The <Term slug="landauer-principle" /> turns the demon from a threat into a bookkeeping lesson: the work you gain by knowing is repaid in full when you forget.
-
-<Callout variant="math">
-The symmetry is exact. The engine extracts $k_B T \ln 2$ per cycle; erasing the one-bit record costs $k_B T \ln 2$; the net work is identically zero. There is no leak in the box and never was — the missing entropy was hiding in the demon's notebook all along.
+<Callout variant="intuition">
+A demon with a blank notebook can break nothing. It can sort for a while and pass the entropy of the gas on to its pages. The trick is complete only when the notebook is blank again as well, and at that point the profit is gone.
 </Callout>
 
+So the net work of a full cycle is at most zero. It is exactly zero only if every step is infinitely slow, and a real demon always loses. The bound has been tested. In 2012 a group in Lyon used a glass bead held in a double trap of light as a memory of one bit. The slower they erased it, the less heat it gave off, and the average came down to the bound and not below. The chips in your phone give off far more for each step.
+
+The argument has its critics. Some philosophers of physics object that the principle assumes the second law and so cannot be used to defend it. What the demon does teach is that information is kept in physical things, and that the entropy of those things belongs in the sum.
+
 </Section>
 
-<Section index={7} title="Forward — the thermodynamics of computation">
+<Section index={8} title="What's next">
 
-Landauer's resolution did more than save the second law; it founded a field. If erasing a bit costs $k_B T \ln 2$, then every irreversible logic gate in every processor pays a thermodynamic toll, and the $k_B T \ln 2$ floor — about $3 \times 10^{-21}$ joules at room temperature — is the ultimate limit on the energy efficiency of computing. Real transistors today dissipate millions of times more, but the limit is real and has been measured directly in single-particle experiments since 2012. It also opened the door to **reversible computing**, which sidesteps the cost by never erasing, and underlies the energetics of quantum information.
+At the minimum of $F$ not everything stops. A small system keeps wandering around it, and Szilard's molecule is the extreme case. How large the swings are, and why the same jostling that causes them also causes friction and the hiss of an amplifier, is the subject of [fluctuations and dissipation](/thermodynamics/fluctuations-and-dissipation).
 
-The demon also closes a loop back through this module. Its appetite was for [the partition function](/thermodynamics/the-partition-function)'s free energy $F = -k_B T \ln Z$; its defeat rests on the same entropy accounting that governs [the arrow of time](/thermodynamics/the-arrow-of-time). And the $k_B T \ln 2$ packets it traded are themselves thermal fluctuations — the irreducible jitter we turn to next, in [fluctuations and dissipation](/thermodynamics/fluctuations-and-dissipation), where that randomness stops being a nuisance and becomes a signal.
+In the [Gas Lab](/play/gas-lab) you can watch a gas that has no demon at its door.
 
 </Section>
 

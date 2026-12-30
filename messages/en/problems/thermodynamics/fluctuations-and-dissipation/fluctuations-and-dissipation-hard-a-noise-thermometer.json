@@ -1,0 +1,55 @@
+{
+  "statement": "A resistor of 100 Ω serves as a thermometer. An amplifier with a bandwidth of 1.00 MHz shows 1.75 µV rms at its input when the resistor is connected, and 1.20 µV rms when the input is shorted, which is the amplifier's own noise. Find the temperature of the resistor. Use k_B = 1.381 × 10⁻²³ J/K.",
+  "steps": {
+    "approach": {
+      "prompt": "How is the noise of the resistor separated from that of the amplifier?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Subtract the two rms voltages.",
+          "why": "Independent noises do not add as voltages. They are as often opposite in sign as alike, so 1.75 µV is less than the sum of the two rms values."
+        },
+        {
+          "id": "b",
+          "text": "Subtract the mean squares of the two voltages."
+        },
+        {
+          "id": "c",
+          "text": "Take the average of the two rms voltages.",
+          "why": "An average mixes the two sources. It separates nothing."
+        },
+        {
+          "id": "d",
+          "text": "Nothing has to be done, since the resistor hisses louder.",
+          "why": "The amplifier contributes almost half of the mean square here. Leaving it in would give a temperature far too high."
+        }
+      ]
+    },
+    "V2": {
+      "prompt": "Find the mean square noise voltage of the resistor alone, in units of 10⁻¹² V².",
+      "hint": "Square both readings and subtract.",
+      "commonMistakes": [
+        "squared the difference of the readings",
+        "forgot to square the reading of the amplifier"
+      ]
+    },
+    "T": {
+      "prompt": "Find the temperature of the resistor, in kelvin.",
+      "hint": "Solve ⟨V²⟩ = 4 k_B T R Δf for T.",
+      "commonMistakes": [
+        "left out the factor 4",
+        "used the total mean square, noise of the amplifier included"
+      ]
+    },
+    "P": {
+      "prompt": "Find the noise power the resistor would deliver to a matched load in this band, in femtowatts (10⁻¹⁵ W).",
+      "hint": "The available power is k_B T Δf, which is the same as ⟨V²⟩/(4R).",
+      "commonMistakes": [
+        "used V²/R, as if the whole voltage stood across the load",
+        "multiplied by the resistance"
+      ]
+    }
+  },
+  "finalAnswerProse": "The resistor alone has a mean square of 1.62 × 10⁻¹² V². Its temperature is 294 K, and it can deliver 4.06 fW.",
+  "walkthrough": "Independent noises add in their mean squares: 1.75² − 1.20² = 3.0625 − 1.4400 = 1.6225, in units of 10⁻¹² V².\n\nT = 1.6225 × 10⁻¹²/(4 × 1.381 × 10⁻²³ × 100 × 1.00 × 10⁶) = 1.6225 × 10⁻¹²/(5.524 × 10⁻¹⁵) = 294 K, about 21 °C.\n\nThe available power is 1.6225 × 10⁻¹²/400 = 4.06 × 10⁻¹⁵ W, which equals k_B T Δf.\n\nWithout the correction for the amplifier the result would have been 554 K."
+}

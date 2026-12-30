@@ -6,16 +6,18 @@ import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import { FluctuationScalingScene } from "@/components/physics/fluctuations-and-dissipation/fluctuation-scaling-scene";
 import { JohnsonNyquistScene } from "@/components/physics/fluctuations-and-dissipation/johnson-nyquist-scene";
+import { BrownianEnsembleScene } from "@/components/physics/brownian-motion/brownian-ensemble-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "John B. Johnson", href: "/physicists/john-b-johnson" },
   { type: "physicist", label: "Harry Nyquist", href: "/physicists/harry-nyquist" },
+  { type: "physicist", label: "Albert Einstein", href: "/physicists/albert-einstein" },
   { type: "physicist", label: "Ryogo Kubo", href: "/physicists/ryogo-kubo" },
-  { type: "term", label: "Johnson noise", href: "/dictionary/johnson-noise" },
   { type: "term", label: "Fluctuation", href: "/dictionary/fluctuation" },
+  { type: "term", label: "Johnson noise", href: "/dictionary/johnson-noise" },
+  { type: "term", label: "Einstein relation", href: "/dictionary/einstein-relation" },
   { type: "term", label: "Fluctuation–dissipation theorem", href: "/dictionary/fluctuation-dissipation-theorem" },
-  { type: "term", label: "Critical opalescence", href: "/dictionary/critical-opalescence" },
-  { type: "term", label: "Critical exponent", href: "/dictionary/critical-exponent" },
+  { type: "term", label: "Canonical ensemble", href: "/dictionary/canonical-ensemble" },
 ]}>
 
 <TopicHeader
@@ -24,81 +26,151 @@ import { JohnsonNyquistScene } from "@/components/physics/fluctuations-and-dissi
   subtitle="The hiss in every amplifier is the second law made audible."
 />
 
-<Section index={1} title="An unsilenceable hiss">
+<Section index={1} title="A hundred tubes and one straight line">
 
-At Bell Telephone Laboratories in 1927, <PhysicistLink slug="john-b-johnson" /> was chasing a problem that would not go away. Every amplifier he built, every circuit he measured, carried a faint random voltage he could not eliminate. He cooled the components, used the purest materials, removed every external source of interference — and still the hiss remained. Worse, it got louder when he warmed the resistor and louder still when he raised its resistance, in a way that had nothing to do with the current flowing through it. This was not a flaw in his apparatus. It was the thermal motion of the electrons themselves, jostling at temperature $T$, made audible.
+In the middle of the 1920s, in New York, <PhysicistLink slug="john-b-johnson">John B. Johnson</PhysicistLink> of Bell Telephone Laboratories took about a hundred vacuum tubes at random and tested them one after another. Across the input of each he put the same resistor, $500\ \text{k}\Omega$. Then he plotted the noise that came out against the amplification of the tube. Most points were scattered, because tubes make noise of their own. But on one side the scatter stopped short, along a straight line. No tube was quieter than that line. It looked as if every one of them received the same small noise at its input and simply amplified it.
 
-Johnson took the puzzle to his theorist colleague <PhysicistLink slug="harry-nyquist" />, and within a year, in 1928, Nyquist had explained it — not with a model of electrons, but from pure thermodynamics. The noise, he showed, was the electrical signature of the same molecular agitation that <PhysicistLink slug="albert-einstein" /> had used to explain Brownian motion two decades earlier. The jiggle that moved Brown's pollen grains and the hiss in Johnson's resistor are *the same randomness*, seen in two different instruments. This topic is about that randomness: how big it is, why it is usually invisible, and the deep theorem that ties it to friction.
+The only thing they had in common was the resistor. Johnson changed its resistance, its temperature, its size and its material. The first two mattered and the other two did not. The noise was there with no battery connected. A letter he sent to *Nature* in November 1926, printed on 8 January 1927, says that ordinary conductors "are sources of spontaneous fluctuations of voltage", which appear to come from the thermal motion of the charges in them. Walter Schottky had predicted such an effect in 1918, and had thought it too weak to matter.
+
+Johnson told his colleague <PhysicistLink slug="harry-nyquist">Harry Nyquist</PhysicistLink>, who found the formula, as Johnson remembered it, "in a matter of a month or so". The formula says that how much a resistor hisses is settled by how much it resists. This page is about why that must be so, and why the same is true of a grain in water and of anything else that has friction.
 
 </Section>
 
-<Section index={2} title="Fluctuations are real, and they have a size">
+<Section index={2} title="How far the energy strays">
 
-In the canonical ensemble, a system in contact with a heat bath does not hold a fixed energy — energy flows back and forth, and the system's energy fluctuates around its mean. Far from being a vague qualitative idea, the size of that fluctuation is fixed exactly by a derivative we already know, the heat capacity:
+Begin with the simplest <Term slug="fluctuation">fluctuation</Term>. A body in contact with a large heat bath does not have a fixed energy. It takes a little from the bath, gives a little back, and only the average stays put. [The partition function](/thermodynamics/the-partition-function) tells us how likely each state is. With $\beta = 1/k_BT$, a state of energy $E_i$ has the probability $e^{-\beta E_i}/Z$, so
 
-<EquationBlock id="EQ.01">$$\langle (\Delta E)^2 \rangle = k_B T^2 C_v$$</EquationBlock>
+$$\langle E\rangle = \frac{\sum_i E_i\,e^{-\beta E_i}}{\sum_i e^{-\beta E_i}}$$
 
-The mean-square energy fluctuation equals $k_B T^2$ times the heat capacity. This is a startling statement on its own: the *spontaneous* wobble of a system at equilibrium (the left side) is set by how strongly it *responds* to being heated (the right side). A system that soaks up a lot of heat for a small temperature rise is also one that fluctuates wildly on its own. That linkage — fluctuation tied to response — is the seed of everything that follows.
+Now change the temperature slightly and see how the average responds. The derivative of the numerator brings down one more factor $E_i$, and that of the denominator gives back the average:
 
-<SceneCard caption="FIG.23a — fluctuations and the law of large numbers. A canonical system of N molecules trades energy with a bath; its instantaneous E(t) jitters around the mean ⟨E⟩, with a shaded ±σ band. Slide N: the relative wobble σ/⟨E⟩ = √(2/3N) shrinks as 1/√N. At N = 100 the trace is wild; crank N toward Avogadro and it flattens onto its mean — why bulk thermodynamics can pretend the energy is fixed.">
+$$-\frac{d\langle E\rangle}{d\beta} = \langle E^2\rangle - \langle E\rangle^2$$
+
+On one side stands the answer to a question about heating. On the other stands the mean square of $\Delta E = E - \langle E\rangle$, the spread of the energy when nobody heats anything. Since $d\beta = -dT/k_BT^2$, and $d\langle E\rangle/dT$ is the heat capacity $C_V$ of the whole body,
+
+<EquationBlock id="EQ.01">
+$$\langle (\Delta E)^2 \rangle = k_BT^2\,C_V$$
+</EquationBlock>
+
+So a table of heat capacities is also a table of restlessness. A body that takes in much heat for a small rise in temperature also strays far by itself. Take a cube of water with an edge of $10\ \text{nm}$. Its heat capacity is $4.2\times10^{-18}\ \text{J/K}$, and at 300 K its energy has a spread of $2.3\times10^{-18}\ \text{J}$. That is the heat which would warm it by half a degree.
+
+</Section>
+
+<Section index={3} title="Why nobody notices">
+
+A glass of water does nothing of the kind, as far as anyone can see. The reason is in the size. For $N$ atoms of a monatomic gas the energy is $\langle E\rangle = \tfrac32 Nk_BT$ and the heat capacity is $\tfrac32 Nk_B$. Put both into EQ.01, write $\sigma_E$ for the root of the mean square, and divide:
+
+<EquationBlock id="EQ.02">
+$$\frac{\sigma_E}{\langle E\rangle} = \sqrt{\frac{2}{3N}}$$
+</EquationBlock>
+
+The factor $\tfrac23$ belongs to this gas. The $1/\sqrt N$ is general, for the reason that a [count of molecules](/thermodynamics/microstates-and-macrostates) has it too: the mean grows as $N$, and the spread only as $\sqrt N$. For a hundred atoms the energy strays by 8 %. For $10^{23}$ atoms it strays by $2.6\times10^{-12}$ of itself, far beyond any calorimeter.
+
+<SceneCard caption="FIG.23a — the energy of a gas in a heat bath, from 100 atoms to 10²³. The trace is a simulated run: the energy wanders, forgets, and wanders again, mostly within one spread σ of its mean. Add atoms and on the fixed scale the trace sinks into the line. Let the scale follow the spread, and the same restless trace is back for any number of atoms. The graph shows the law behind it, a straight line on powers of ten.">
   <FluctuationScalingScene />
 </SceneCard>
 
-</Section>
-
-<Section index={3} title="Why you never notice — the 1/√N law">
-
-If fluctuations are always present, why does thermodynamics get away with treating energy, pressure and volume as sharp, definite numbers? The answer is the most important number in statistical mechanics. The *relative* size of a fluctuation — its standard deviation divided by the mean — scales as
-
-<EquationBlock id="EQ.02">$$\frac{\sigma_E}{\langle E\rangle} = \sqrt{\frac{2}{3N}} \;\propto\; \frac{1}{\sqrt{N}}$$</EquationBlock>
-
-the inverse square root of the number of particles. For a macroscopic sample with $N \approx 10^{23}$, this is about one part in $10^{12}$ — a wobble so small that no instrument could ever resolve it, which is exactly why the gas laws look exact. But the law cuts both ways. Shrink the system and the fluctuations grow: for a protein, a quantum dot, or a hundred-atom nanostructure, $N$ is small enough that the relative fluctuations reach percent levels and dominate the behavior. The same $1/\sqrt{N}$ that makes a litre of gas perfectly predictable makes a nanomachine fundamentally noisy.
+The spread in joules does *not* shrink. It grows with every atom added, only more slowly than the energy does. And the wandering never stops. Thermodynamics treats energy as a sharp number because for large bodies the error is absurdly small. For a molecular motor it is not.
 
 <Callout variant="intuition">
-A fluctuation is not a measurement error — it is the system genuinely being different from one instant to the next. Thermodynamics is the physics of the limit $N \to \infty$, where the differences average away. Step back from that limit and the averages start to shimmer.
+A fluctuation is not an error of measurement. The body really has a different energy from one moment to the next. A perfect instrument would not remove the spread. It would show it.
 </Callout>
 
 </Section>
 
-<Section index={4} title="Johnson–Nyquist noise">
+<Section index={4} title="Nyquist's telephone line">
 
-Nyquist's 1928 result put a precise number on Johnson's hiss. The mean-square open-circuit voltage across a resistor $R$ at temperature $T$, measured over a frequency bandwidth $\Delta f$, is
+The voltage across a resistor is a fluctuation of the same family. How large is it? Nyquist, who worked for a telephone company, answered without a word about electrons.
 
-<EquationBlock id="EQ.03">$$\langle V^2 \rangle = 4 k_B T R \, \Delta f$$</EquationBlock>
+Join two equal resistors $R$ into a loop, both at temperature $T$. The noise of the first drives a current and warms the second. The noise of the second warms the first. If one of them gave more than it got, heat would pass between bodies of the same temperature by itself, which [the second law](/thermodynamics/the-second-law) forbids. So the exchange is even. That must hold in every band of frequencies separately, since a filter placed between them could otherwise let the uneven part through. One resistor may be silver and the other salt water. The noise can therefore depend on resistance, temperature and frequency, and on nothing else.
 
-Read it term by term: the noise power rises linearly with temperature (hotter electrons jiggle harder), linearly with resistance, and linearly with the bandwidth you listen over. What is *absent* is as telling as what is present — there is no dependence on the resistor's material, shape, or how it was made. Carbon, metal film, a column of salt water: at the same $R$ and $T$ they hiss identically. That universality is the fingerprint of a thermodynamic result, and it is why Nyquist could derive it without ever modelling an electron.
+To find the amount, put a long, loss-free telephone line of length $L$ between the two, matched so that it swallows every wave without reflection. Waves run along it at a speed $c$. Now cut the resistors off with a short circuit at each end. The waves are trapped, and the line vibrates like a string, at the frequencies $c/2L,\ 2c/2L,\ 3c/2L$ and so on. A band of width $\Delta f$ contains $2L\,\Delta f/c$ of these vibrations, and [equipartition](/thermodynamics/equipartition-and-degrees-of-freedom) gives each of them $k_BT$, half electric and half magnetic. All that energy, $2L\,\Delta f\,k_BT/c$, came out of the two resistors during one passage of the line, a time $L/c$. Each of them therefore delivers the power
 
-<SceneCard caption="FIG.23b — Johnson–Nyquist noise on an oscilloscope. The trace is the random voltage across a resistor; its RMS amplitude is V = √(4k_BTRΔf). Slide T and R: the trace and its shaded ±V_rms band grow as √T and √R. The full-scale is fixed, so cooling the resistor or lowering its resistance visibly flattens the hiss toward silence — the noise floor of every amplifier ever built.">
+<EquationBlock id="EQ.03">
+$$P = k_BT\,\Delta f$$
+</EquationBlock>
+
+The length and the speed have dropped out, and so has the resistance. Every resistor offers a matched partner the same noise power, $4.1\times10^{-21}\ \text{W}$ for each hertz at 300 K. The voltage follows from Ohm's law. A noise voltage $V$ drives the current $V/2R$ through the pair, so the partner receives $V^2/4R$ on average. Set this equal to EQ.03:
+
+<EquationBlock id="EQ.04">
+$$\langle V^2\rangle = 4k_BT\,R\,\Delta f$$
+</EquationBlock>
+
+For $10\ \text{k}\Omega$ at 300 K, heard through a band of $10\ \text{kHz}$, the root mean square voltage is $1.29\ \mu\text{V}$. For $1\ \text{M}\Omega$ it is ten times as much. This is <Term slug="johnson-noise">Johnson noise</Term>.
+
+<SceneCard caption="FIG.23b — the noise of a resistor on an oscilloscope. The trace is a simulated voltage with nothing connected but the screen. The shaded band is the root mean square value that the formula gives. Warm the resistor, raise its resistance or widen the band of frequencies, and the noise grows with the square root of each. A wider band also brings faster wiggles. The screen changes its range by itself, so watch the numbers beside it, or hold the range.">
   <JohnsonNyquistScene />
 </SceneCard>
 
-This noise sets a hard floor on every measurement. No amplifier can be quieter than the thermal hiss of its own input resistor, which is why sensitive detectors — radio telescopes, gravitational-wave interferometers, the front end of an MRI — are cooled to cryogenic temperatures: lowering $T$ is the only way to lower the floor.
+EQ.04 has a limit, and Nyquist wrote it down in the same paper. If a resistor gave $k_BT$ to every hertz without end, its total noise power would be infinite. It is the same disaster as in the classical theory of [black-body radiation](/quantum/black-body-radiation), and the cure is the same. A vibration whose quantum $hf$ is much larger than $k_BT$ stays quiet. At 300 K the two are equal at $6\times10^{12}\ \text{Hz}$, far above ordinary electronics. In a very cold circuit the limit comes much earlier.
 
 </Section>
 
-<Section index={5} title="The fluctuation–dissipation theorem">
+<Section index={5} title="The same law in a drop of water">
 
-By 1951, Herbert Callen and Theodore Welton had recognized that Einstein's relation and Nyquist's formula were two instances of one law, and in 1957 <PhysicistLink slug="ryogo-kubo" /> gave it its general and final form: the **fluctuation–dissipation theorem**. Its content is that the two things engineers usually keep in separate columns — the random fluctuations a system shows on its own, and the dissipation (friction, resistance, drag) it exhibits when you push on it — are not independent. They are rigidly proportional, with $k_B T$ as the constant of proportionality.
+A resistor resists a current. Water resists a grain that is pushed through it, and the grain, too, is never at rest. The particles that <PhysicistLink slug="robert-brown">Robert Brown</PhysicistLink> watched in 1827 had come from inside pollen grains, and their wandering is the subject of [Brownian motion](/thermodynamics/brownian-motion). Here we ask only how the wandering is tied to the drag.
 
-It could not be otherwise. The very same molecular collisions that knock a particle around at random are the ones that resist its motion when it is dragged through the medium. The kicks (fluctuation) and the drag (dissipation) come from one mechanism, so their magnitudes are locked together. A resistor that dissipates electrical energy *must* generate Johnson noise; a viscous fluid that damps a particle *must* also jiggle it. You cannot have dissipation without fluctuation, or fluctuation without dissipation — they are two readings of a single underlying agitation.
+Say how easily the grain moves by its mobility $\mu$, the steady speed it reaches per unit of force. A grain of mass $m$ that is moving and then left alone slows down, and its velocity fades as $e^{-t/\tau}$ with $\tau = m\mu$. In heat it does not stay at rest, because equipartition demands $\langle v^2\rangle = k_BT/m$ along each axis. The kicks keep renewing what the drag destroys. On average, then, the velocity now and the velocity a time $t$ later are related by
+
+$$\langle v(0)\,v(t)\rangle = \frac{k_BT}{m}\,e^{-t/m\mu}$$
+
+A displacement is a sum of velocities, and its mean square grows as $2Dt$, where the diffusion coefficient $D$ is the area under this curve. The area of an exponential is its height times its decay time:
+
+$$D = \int_0^\infty \langle v(0)\,v(t)\rangle\,dt = \frac{k_BT}{m}\cdot m\mu$$
+
+The mass cancels, and what is left is the <Term slug="einstein-relation">Einstein relation</Term>:
+
+<EquationBlock id="EQ.05">
+$$D = \mu\,k_BT$$
+</EquationBlock>
+
+Nothing in it says that the grain is a ball or that the liquid is water. <PhysicistLink slug="albert-einstein">Einstein</PhysicistLink> obtained it in 1905 for grains in a liquid, by another route. A grain of radius $0.5\ \mu\text{m}$ in water at 20 °C drifts at $0.11\ \mu\text{m/s}$ when it is pushed with a femtonewton, $10^{-15}\ \text{N}$. That fixes $\mu = 1.06\times10^8\ \text{m/(N·s)}$, and EQ.05 gives $D = 4.3\times10^{-13}\ \text{m}^2/\text{s}$ without anyone having watched it wander.
+
+<SceneCard caption="FIG.23c — change the drag, and the wandering changes with it. Many simulated grains start from one point. Make them larger or the liquid thicker, and their mobility falls. The cloud then spreads more slowly by exactly the same factor. Divide the measured D by the mobility and by the temperature, and the result is Boltzmann's constant every time, within the error that the number of grains allows.">
+  <BrownianEnsembleScene />
+</SceneCard>
 
 </Section>
 
-<Section index={6} title="Einstein got there first">
+<Section index={6} title="One cause, two effects">
 
-The theorem's first instance was already complete in 1905. In his Brownian-motion paper, <PhysicistLink slug="albert-einstein" /> connected the **diffusion** of a suspended particle — a pure fluctuation — to its **mobility** under an applied force — a pure dissipation — through the relation
+Put the two results side by side. A resistor turns the energy of a current into heat, and its noise is proportional to its resistance. A liquid turns the energy of a moving grain into heat, and the kicks it gives are fixed by its drag. For the grain this can be said directly. Let $S_F$ be the mean square of the random force per hertz of bandwidth. Then
 
-<EquationBlock id="EQ.04">$$D = \mu \, k_B T$$</EquationBlock>
+<EquationBlock id="EQ.06">
+$$S_F = \frac{4k_BT}{\mu}$$
+</EquationBlock>
 
-where $D$ is the diffusion constant and $\mu$ the mobility (velocity per unit force). The left side measures how vigorously the particle wanders on its own; the right side measures how easily a force pushes it through the fluid's friction. That a single $k_B T$ joins them is the fluctuation–dissipation theorem half a century before it had a name. Around the same time <PhysicistLink slug="marian-smoluchowski" /> reached the same result by a different route, and the two together turned Brownian motion from a curiosity into the most direct evidence that atoms are real — the thread we followed in [Brownian motion](/thermodynamics/brownian-motion).
+This is EQ.04 again, with a force in the place of the voltage and the drag $1/\mu$ in the place of the resistance.
+
+It is no coincidence. The molecules that push the grain about at random are the same ones that hold it back when it is dragged. "The frictional force and the random force must be related," wrote <PhysicistLink slug="ryogo-kubo">Ryogo Kubo</PhysicistLink>, "because both come from the same origin." If a liquid had drag but no kicks, every grain in it would come to rest and hand its heat to the water for good. If it had kicks but no drag, the grain would gain speed without limit. Only one ratio of the two keeps the grain at the temperature of the water, and that ratio is $4k_BT$.
+
+In 1951 Herbert Callen and Theodore Welton showed that such a relation holds for any system that dissipates energy in proportion to the square of a weak push. In 1957 Kubo gave it the general form in use today. This is the <Term slug="fluctuation-dissipation-theorem">fluctuation–dissipation theorem</Term>: how a system responds to a small push is already written in how it fluctuates when it is left alone. It can be read both ways. From the resistance follows the noise. From the noise, often in a computer simulation, follow the resistance, the viscosity or the heat conduction.
+
+The theorem has conditions. The system must be in equilibrium, and the push must be so weak that the response is proportional to it. A resistor that carries a current can make additional noise, which does depend on what it is made of. A swimming bacterium wanders far more than its drag allows, because it burns fuel.
+
+<Callout variant="note">
+An ideal capacitor has no resistance and makes no noise. Connect it to a resistor, and it takes part. Its energy $\tfrac12 CV^2$ is one quadratic term, so equipartition gives $\langle V^2\rangle = k_BT/C$, and the resistance does not appear. EQ.04 agrees: a larger $R$ hisses more per hertz, but with the capacitor across it only a narrower band gets through.
+</Callout>
 
 </Section>
 
-<Section index={7} title="Forward — when fluctuations take over">
+<Section index={7} title="Living with the hiss">
 
-Usually fluctuations are the small print of thermodynamics, suppressed by $1/\sqrt{N}$. But there is a place where they escape that suppression and seize control: a **critical point**. As a fluid approaches the critical temperature where the distinction between liquid and gas vanishes, its compressibility — its response to pressure — diverges, and by EQ.01's logic the density fluctuations diverge with it. Smoluchowski and Einstein showed that these runaway fluctuations grow until they reach the wavelength of light and scatter it, turning a clear fluid milky-white. This is **critical opalescence**, and it is fluctuation made directly visible to the eye.
+An amplifier cannot tell the noise of its source from a signal. What can be done is written in EQ.04, which has three factors besides $k_B$.
 
-Critical opalescence is the doorway to [critical phenomena and universality](/thermodynamics/critical-phenomena-and-universality), where the way these fluctuations diverge is captured by a handful of <Term slug="critical-exponent" /> numbers that, astonishingly, are the same for fluids, magnets, and alloys alike. The randomness that began as Johnson's unwanted hiss becomes, at the critical point, the entire story — and connects back to [the partition function](/thermodynamics/the-partition-function), whose second derivative it was all along.
+One can listen to fewer frequencies. A band a hundred times narrower brings the noise voltage down by ten, at the price of slower news. One can choose a smaller resistance where the circuit allows it. And one can cool. The first amplifiers of radio telescopes are kept at about 15 K.
+
+The theorem adds a fourth way: reduce the dissipation itself. The mirrors of the LIGO gravitational-wave detectors hang at room temperature. They are made of fused silica, a glass with so little internal friction that it rings for a very long time after a tap. Little friction means little thermal jitter in the band where the waves are sought. The Japanese detector KAGRA uses both ways. Its sapphire mirrors are designed to work at 22 K.
+
+The noise can also be the thing one wants. EQ.04 turns a resistor into a thermometer that needs no calibration, because it contains nothing but a resistance, a bandwidth and a constant of nature. And it can be turned round. Hold the resistor at the triple point of water, compare its hiss with a voltage known from quantum standards, and $k_B$ follows. In 2017 such a measurement reached an uncertainty of 2.7 parts in a million. It supported the decision to fix the value of $k_B$, on which the kelvin has rested since 2019. What Johnson had found at the edge of a scatter of points became one of the ways to pin down the kelvin.
+
+</Section>
+
+<Section index={8} title="What's next">
+
+There is one place where fluctuations do not hide behind $1/\sqrt N$. Close to the critical point of a fluid its density varies together over distances as long as a wave of light, and the clear fluid turns milky, which is called critical opalescence.
+
+Before that comes a gap in everything so far. We have counted the states of atoms as if each atom could be told from the next, and corrected the count at the end. For electrons in a metal, for light, and for very cold gases that is not good enough. How many particles may share a state, and how that changes heat and pressure, is the subject of [Bose and Fermi statistics](/thermodynamics/bose-and-fermi-statistics).
 
 </Section>
 

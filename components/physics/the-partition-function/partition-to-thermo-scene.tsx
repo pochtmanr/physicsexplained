@@ -1,314 +1,273 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_TALL,
-  applyDpr,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawLabel,
+  formatTick,
   hexToRgba,
-  drawSectionTitle,
+  niceTicks,
+  syncCanvas,
+  useSceneHover,
   useSceneSize,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
-import { ATOMIC_MASS_UNIT } from "@/lib/physics/constants";
-import { K_B } from "@/lib/physics/thermodynamics/distributions";
-import {
-  H_BAR,
-  zTwoLevel,
-  meanEnergyTwoLevel,
-  cvTwoLevel,
-  zHarmonic,
-  meanEnergyHarmonic,
-  cvHarmonic,
-  sackurTetrode,
-  freeEnergyFromZ,
-} from "@/lib/physics/thermodynamics/partition-function";
+} from "@/components/physics/_shared";
+import { ChoiceRow } from "@/components/physics/dictionary-thermodynamics/m14-choice-row";
+import { hollowDot, signed, strokeLine } from "@/components/physics/dictionary-thermodynamics/heat-kit";
+import { thermoFromZ, type ThermoKey, type ThermoModelId } from "@/lib/physics/thermodynamics/partition-figures";
+
+interface PanelSpec {
+  key: ThermoKey;
+  color: "mint" | "cyan" | "amber" | "magenta" | "blue";
+}
+const PANELS: readonly PanelSpec[] = [
+  { key: "Z", color: "mint" },
+  { key: "F", color: "cyan" },
+  { key: "E", color: "amber" },
+  { key: "S", color: "blue" },
+  { key: "C", color: "magenta" },
+];
+const NAMES: Record<ThermoKey, string> = { Z: "Z", F: "F", E: "⟨E⟩", S: "S", C: "C_V" };
+
+interface ModelSpec {
+  /** Ends and step of the temperature axis and slider. */
+  x: { min: number; max: number; step: number; start: number };
+  axis: string;
+  show: (x: number) => string;
+  /** Ends of the five vertical axes. */
+  y: Record<ThermoKey, readonly [number, number]>;
+  units: Record<ThermoKey, string>;
+  digits: Record<ThermoKey, number>;
+}
+const REDUCED = {
+  units: { Z: "", F: "ε", E: "ε", S: "k_B", C: "k_B" },
+  digits: { Z: 2, F: 2, E: 2, S: 2, C: 2 },
+  axis: "k_BT/ε",
+  show: (x: number) => `k_BT = ${x.toFixed(2)} ε`,
+} as const;
+const MODELS: Record<ThermoModelId, ModelSpec> = {
+  twoLevel: {
+    ...REDUCED,
+    x: { min: 0.05, max: 3, step: 0.01, start: 0.42 },
+    y: { Z: [1, 2], F: [-1.8, 0], E: [0, 0.5], S: [0, 0.8], C: [0, 0.5] },
+  },
+  oscillator: {
+    ...REDUCED,
+    x: { min: 0.05, max: 3, step: 0.01, start: 1 },
+    y: { Z: [1, 4], F: [-4, 0], E: [0, 3], S: [0, 2.5], C: [0, 1.2] },
+  },
+  argon: {
+    x: { min: 100, max: 600, step: 1, start: 298 },
+    axis: "T (K)",
+    show: (x) => `${x.toFixed(0)} K`,
+    y: { Z: [0, 8], F: [-100, 0], E: [0, 8], S: [130, 170], C: [0, 20] },
+    units: { Z: "10⁷", F: "kJ/mol", E: "kJ/mol", S: "J/(mol·K)", C: "J/(mol·K)" },
+    digits: { Z: 2, F: 1, E: 2, S: 1, C: 2 },
+  },
+};
+const MODEL_IDS = ["twoLevel", "oscillator", "argon"] as const;
+const STEPS = 120;
+
+interface Box {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  axis: boolean;
+}
 
 /**
- * FIG.19b — Z as the generator. Pick a model (two-level system, harmonic
- * oscillator, or monatomic ideal gas) and one partition function Z(T) feeds all
- * four panels at once: the free energy F = −k_BT ln Z, the mean energy ⟨E⟩, the
- * entropy S and the heat capacity C_v are each a derivative of the same sum.
- * Slide the temperature; one curve in Z moves four observables together. Each
- * panel is auto-scaled — the lesson is the shape, not the units.
+ * FIG.21c: the partition function on top, and four graphs taken from it by
+ * differentiating ln Z numerically. Nothing else goes in. Three systems.
  */
-
-const EPS = 1e-21; // gap / quantum scale for the discrete models
-const T0_GAS = 300; // reference temperature for the ideal-gas axis
-const TAU_MIN = 0.1;
-const TAU_MAX = 5;
-const SAMPLES = 200;
-
-interface Observables {
-  F: number;
-  E: number;
-  S: number;
-  Cv: number;
-}
-
-type ModelId = "two-level" | "oscillator" | "ideal-gas";
-
-const MODELS: { id: ModelId; label: string; xLabel: string }[] = [
-  { id: "two-level", label: "2-level", xLabel: "k_BT/ε" },
-  { id: "oscillator", label: "harmonic osc.", xLabel: "k_BT/ħω" },
-  { id: "ideal-gas", label: "ideal gas", xLabel: "T/T₀" },
-];
-
-/** All four observables for a model at reduced temperature τ. */
-function observablesAt(model: ModelId, tau: number): Observables {
-  if (model === "two-level") {
-    const T = (tau * EPS) / K_B;
-    const Z = zTwoLevel(T, EPS);
-    const E = meanEnergyTwoLevel(T, EPS);
-    const F = freeEnergyFromZ(Z, T);
-    return { F, E, S: (E - F) / T, Cv: cvTwoLevel(T, EPS) };
-  }
-  if (model === "oscillator") {
-    const omega = EPS / H_BAR; // so ħω = EPS, and τ = k_BT/ħω
-    const T = (tau * EPS) / K_B;
-    const Z = zHarmonic(T, omega);
-    const E = meanEnergyHarmonic(T, omega);
-    const F = freeEnergyFromZ(Z, T);
-    return { F, E, S: (E - F) / T, Cv: cvHarmonic(T, omega) };
-  }
-  // monatomic ideal gas, per fixed N in a fixed box
-  const m = 28.01 * ATOMIC_MASS_UNIT;
-  const V = 1;
-  const N = 2.5e25;
-  const T = tau * T0_GAS;
-  const E = 1.5 * N * K_B * T;
-  const Cv = 1.5 * N * K_B;
-  const S = sackurTetrode(T, m, V, N);
-  return { F: E - T * S, E, S, Cv };
-}
-
 export function PartitionToThermoScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const t = useTranslations("scenes.partitionToThermo");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const [model, setModel] = useState<ModelId>("two-level");
-  const [tau, setTau] = useState(1.5);
-
-  const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.7,
-    maxHeight: SCENE_HEIGHT_TALL,
-    minHeight: 340,
+  const { width, height } = useSceneSize(containerRef, { ratio: 0.62, maxHeight: 460, minHeight: 450, fullView: "fill" });
+  const [model, setModel] = useState<ThermoModelId>("twoLevel");
+  const [xs, setXs] = useState<Record<ThermoModelId, number>>({
+    twoLevel: MODELS.twoLevel.x.start,
+    oscillator: MODELS.oscillator.x.start,
+    argon: MODELS.argon.x.start,
   });
+  const spec = MODELS[model];
+  const x = xs[model];
+  const now = thermoFromZ(model, x);
+  const zName = model === "argon" ? "Z^(1/N)" : "Z";
+
+  // ---- Layout: Z first, then two rows of two ----
+  const u = (n: number) => n * tokens.scale;
+  const wide = width >= u(620);
+  const zWidth = wide ? width * 0.36 : width;
+  const zHeight = wide ? height : height * 0.31;
+  const gridX = wide ? zWidth : 0;
+  const gridY = wide ? 0 : zHeight;
+  const cellW = (width - gridX) / 2;
+  // The lower row also carries the name of the axis.
+  const cellH = (height - gridY - u(16)) / 2;
+  const boxes: Record<ThermoKey, Box> = {
+    Z: { x: 0, y: 0, w: zWidth, h: zHeight, axis: true },
+    F: { x: gridX, y: gridY, w: cellW, h: cellH, axis: false },
+    E: { x: gridX + cellW, y: gridY, w: cellW, h: cellH, axis: false },
+    S: { x: gridX, y: gridY + cellH, w: cellW, h: cellH + u(16), axis: true },
+    C: { x: gridX + cellW, y: gridY + cellH, w: cellW, h: cellH + u(16), axis: true },
+  };
+  const frame = (key: ThermoKey) => {
+    const b = boxes[key];
+    const plot = { left: b.x + u(40), right: b.x + b.w - u(10), top: b.y + u(26), bottom: b.y + b.h - u(b.axis ? 38 : 22) };
+    const [lo, hi] = spec.y[key];
+    return {
+      ...plot,
+      toX: (v: number) => plot.left + ((v - spec.x.min) / (spec.x.max - spec.x.min)) * (plot.right - plot.left),
+      toY: (v: number) => plot.bottom - ((v - lo) / (hi - lo)) * (plot.bottom - plot.top),
+    };
+  };
+  const panelAt = (px: number, py: number) =>
+    PANELS.find(({ key }) => {
+      const b = boxes[key];
+      return px >= b.x && px < b.x + b.w && py >= b.y && py < b.y + b.h;
+    })?.key ?? null;
+
+  const { activeKey, pointer } = useSceneHover(canvasRef, panelAt);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
+    const ctx = syncCanvas(canvas, width, height);
     if (!ctx) return;
-    draw(ctx, tokens, model, tau, width, height);
-  }, [tokens, model, tau, width, height]);
+    const small = { bounds: { width, height }, color: tokens.textLabel, font: tokens.fontHudSmall, scale: tokens.scale } as const;
+    const samples = Array.from({ length: STEPS + 1 }, (_, i) => {
+      const at = spec.x.min + (i / STEPS) * (spec.x.max - spec.x.min);
+      return { at, v: thermoFromZ(model, at) };
+    });
+    const xTicks = model === "argon" ? [100, 300, 500] : [1, 2, 3];
+    const hovered = pointer ? panelAt(pointer.x, pointer.y) : null;
+
+    for (const { key, color } of PANELS) {
+      const p = frame(key);
+      const [lo, hi] = spec.y[key];
+      const active = activeKey === key;
+      const c = tokens[color];
+
+      // ---- Axes ----
+      ctx.lineWidth = 1;
+      const y = niceTicks(lo, hi, Math.max(2, (p.bottom - p.top) / u(40)));
+      for (const v of y.ticks) {
+        ctx.strokeStyle = tokens.grid;
+        strokeLine(ctx, p.left, p.toY(v), p.right, p.toY(v));
+        drawLabel(ctx, formatTick(v, y.step).replace("-", "−"), p.left - u(4), p.toY(v), { ...small, align: "right", margin: 1 });
+      }
+      ctx.strokeStyle = tokens.axes;
+      strokeLine(ctx, p.left, p.top, p.left, p.bottom);
+      strokeLine(ctx, p.left, p.bottom, p.right, p.bottom);
+      for (const v of xTicks) {
+        strokeLine(ctx, p.toX(v), p.bottom, p.toX(v), p.bottom + u(3));
+        drawLabel(ctx, String(v), p.toX(v), p.bottom + u(12), { ...small, align: "center" });
+      }
+      if (boxes[key].axis) drawLabel(ctx, spec.axis, p.right, p.bottom + u(27), { ...small, align: "right" });
+      const unit = spec.units[key];
+      const name = key === "Z" ? zName : NAMES[key];
+      drawLabel(ctx, unit ? `${name} (${unit})` : name, boxes[key].x + u(6), boxes[key].y + u(11), { ...small, color: c });
+
+      // ---- The curve ----
+      ctx.strokeStyle = hexToRgba(c, activeKey && PANELS.some((q) => q.key === activeKey) && !active && key !== "Z" ? 0.45 : 1);
+      ctx.lineWidth = u(active ? 3 : 2);
+      ctx.beginPath();
+      samples.forEach((s, i) => (i === 0 ? ctx.moveTo(p.toX(s.at), p.toY(s.v[key])) : ctx.lineTo(p.toX(s.at), p.toY(s.v[key]))));
+      ctx.stroke();
+
+      // ---- The chosen temperature ----
+      const marked = activeKey === "temperature";
+      ctx.strokeStyle = marked ? tokens.textBright : tokens.textDim;
+      ctx.lineWidth = u(marked ? 1.5 : 1);
+      ctx.setLineDash([u(3), u(3)]);
+      strokeLine(ctx, p.toX(x), p.top, p.toX(x), p.bottom);
+      ctx.setLineDash([]);
+
+      // S is the falling slope of F, and C_V the slope of ⟨E⟩: show the tangent.
+      if ((key === "F" && activeKey === "S") || (key === "E" && activeKey === "C")) {
+        const d = (spec.x.max - spec.x.min) * 1e-3;
+        const slope = (thermoFromZ(model, x + d)[key] - thermoFromZ(model, x - d)[key]) / (2 * d);
+        const reach = (spec.x.max - spec.x.min) * 0.2;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(p.left, p.top, p.right - p.left, p.bottom - p.top);
+        ctx.clip();
+        ctx.strokeStyle = tokens.textBright;
+        ctx.lineWidth = u(2);
+        strokeLine(ctx, p.toX(x - reach), p.toY(now[key] - reach * slope), p.toX(x + reach), p.toY(now[key] + reach * slope));
+        ctx.restore();
+      }
+      hollowDot(ctx, p.toX(x), p.toY(now[key]), u(active ? 5.5 : 4), c, c, u(1));
+
+      // ---- Measurement at the pointer ----
+      if (hovered === key && pointer && pointer.x >= p.left && pointer.x <= p.right && pointer.y >= p.top && pointer.y <= p.bottom) {
+        const at = spec.x.min + ((pointer.x - p.left) / (p.right - p.left)) * (spec.x.max - spec.x.min);
+        const v = thermoFromZ(model, at)[key];
+        ctx.strokeStyle = tokens.textBright;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([u(4), u(3)]);
+        strokeLine(ctx, p.left, p.toY(v), pointer.x, p.toY(v));
+        strokeLine(ctx, pointer.x, p.toY(v), pointer.x, p.bottom);
+        ctx.setLineDash([]);
+        hollowDot(ctx, pointer.x, p.toY(v), u(4), tokens.textBright, tokens.bg1, u(2));
+        const plate = { ...small, color: tokens.textBright, plate: tokens.bg1 } as const;
+        drawLabel(ctx, signed(v, spec.digits[key]), p.left - u(2), p.toY(v), { ...plate, align: "right", margin: 1 });
+        drawLabel(ctx, at.toFixed(model === "argon" ? 0 : 2), pointer.x, p.bottom + u(12), { ...plate, align: "center" });
+      }
+    }
+  });
+
+  const value = (key: ThermoKey) => {
+    const text = signed(now[key], spec.digits[key]);
+    const unit = spec.units[key];
+    return unit ? `${text}${unit === "10⁷" ? " × " : " "}${unit}` : text;
+  };
 
   return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="Four panels — free energy, mean energy, entropy, and heat capacity — all generated from one partition function as the temperature slider moves, for the selected model."
-      />
-      <div className="mt-3 flex items-center gap-3 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="w-32 shrink-0">τ = {tau.toFixed(2)}</span>
-        <input
-          type="range"
-          min={TAU_MIN}
-          max={TAU_MAX}
-          step={0.01}
-          value={tau}
-          onChange={(e) => setTau(parseFloat(e.target.value))}
-          className="flex-1"
-          style={{ accentColor: "var(--color-cyan)" }}
-        />
-      </div>
-      <div className="mt-2 flex flex-wrap gap-2 font-mono text-xs">
-        {MODELS.map((mdl) => {
-          const active = mdl.id === model;
-          return (
-            <button
-              key={mdl.id}
-              type="button"
-              onClick={() => setModel(mdl.id)}
-              className="cursor-pointer rounded-sm border px-2 py-0.5"
-              style={{
-                borderColor: active ? "var(--color-cyan)" : "var(--color-fg-4)",
-                color: active ? "var(--color-cyan)" : "var(--color-fg-3)",
-              }}
-            >
-              {mdl.label}
-            </button>
-          );
-        })}
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas ref={canvasRef} role="img" aria-label={t("aria")} className={SCENE_CANVAS_CLASS} style={{ width, height }} />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={PANELS.map(({ key, color }) => ({
+              label: key === "Z" ? zName : NAMES[key],
+              value: value(key),
+              color: `var(--color-${color})`,
+              guideKey: key,
+            }))}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <ChoiceRow
+            guideKey="model"
+            label={t("model")}
+            value={model}
+            onChange={setModel}
+            options={MODEL_IDS.map((key) => ({ key, label: t(`models.${key}`) }))}
+          />
+          <SceneSlider
+            label={t("temperature")}
+            guideKey="temperature"
+            value={x}
+            min={spec.x.min}
+            max={spec.x.max}
+            step={spec.x.step}
+            onChange={(v) => setXs((all) => ({ ...all, [model]: v }))}
+            display={spec.show(x)}
+          />
+        </SceneControlGroup>
       </div>
     </div>
   );
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  model: ModelId,
-  tau: number,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-
-  drawSectionTitle(
-    ctx,
-    14,
-    6,
-    "Z(T) = Σ e^(−E/kT)  →  F, ⟨E⟩, S, C_v",
-    tokens.textMute,
-  );
-
-  const xLabel = MODELS.find((m) => m.id === model)?.xLabel ?? "T";
-
-  // sample every observable across the τ-range once
-  const taus: number[] = [];
-  const series: Record<keyof Observables, number[]> = { F: [], E: [], S: [], Cv: [] };
-  for (let i = 0; i <= SAMPLES; i++) {
-    const t = TAU_MIN + (i / SAMPLES) * (TAU_MAX - TAU_MIN);
-    taus.push(t);
-    const o = observablesAt(model, t);
-    series.F.push(o.F);
-    series.E.push(o.E);
-    series.S.push(o.S);
-    series.Cv.push(o.Cv);
-  }
-
-  const panels: { key: keyof Observables; label: string; color: string }[] = [
-    { key: "E", label: "⟨E⟩", color: tokens.amber },
-    { key: "F", label: "F = −kT ln Z", color: tokens.cyan },
-    { key: "S", label: "S", color: tokens.mint },
-    { key: "Cv", label: "C_v", color: tokens.magenta },
-  ];
-
-  const topPad = 22;
-  const cellW = W / 2;
-  const cellH = (H - topPad) / 2;
-  panels.forEach((p, idx) => {
-    const col = idx % 2;
-    const row = Math.floor(idx / 2);
-    drawPanel(
-      ctx,
-      tokens,
-      taus,
-      series[p.key],
-      tau,
-      p.label,
-      p.color,
-      xLabel,
-      col * cellW,
-      topPad + row * cellH,
-      cellW,
-      cellH,
-    );
-  });
-}
-
-function drawPanel(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  taus: number[],
-  values: number[],
-  tauNow: number,
-  label: string,
-  color: string,
-  xLabel: string,
-  ox: number,
-  oy: number,
-  cw: number,
-  ch: number,
-) {
-  const padL = 14;
-  const padR = 14;
-  const padT = 18;
-  const padB = 18;
-  const gx0 = ox + padL;
-  const gx1 = ox + cw - padR;
-  const gy0 = oy + padT;
-  const gy1 = oy + ch - padB;
-
-  let vMin = Infinity;
-  let vMax = -Infinity;
-  for (const v of values) {
-    if (v < vMin) vMin = v;
-    if (v > vMax) vMax = v;
-  }
-  if (vMax - vMin < 1e-30) {
-    vMax += 1;
-    vMin -= 1;
-  }
-  const pad = (vMax - vMin) * 0.08;
-  vMin -= pad;
-  vMax += pad;
-
-  const xOf = (t: number) =>
-    gx0 + ((t - TAU_MIN) / (TAU_MAX - TAU_MIN)) * (gx1 - gx0);
-  const yOf = (v: number) => gy1 - ((v - vMin) / (vMax - vMin)) * (gy1 - gy0);
-
-  // baseline at v = 0 if the range crosses it
-  if (vMin < 0 && vMax > 0) {
-    ctx.strokeStyle = hexToRgba(tokens.gridHeavy, 0.4);
-    ctx.lineWidth = 1;
-    ctx.setLineDash([2, 3]);
-    ctx.beginPath();
-    ctx.moveTo(gx0, yOf(0));
-    ctx.lineTo(gx1, yOf(0));
-    ctx.stroke();
-    ctx.setLineDash([]);
-  }
-
-  // frame baseline
-  ctx.strokeStyle = tokens.axes;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(gx0, gy1);
-  ctx.lineTo(gx1, gy1);
-  ctx.stroke();
-
-  // curve
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  taus.forEach((t, i) => {
-    const x = xOf(t);
-    const y = yOf(values[i]);
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  });
-  ctx.stroke();
-
-  // marker at current τ
-  const idxNow = Math.round(((tauNow - TAU_MIN) / (TAU_MAX - TAU_MIN)) * SAMPLES);
-  const clamped = Math.max(0, Math.min(SAMPLES, idxNow));
-  ctx.strokeStyle = hexToRgba(tokens.textFaint, 0.6);
-  ctx.setLineDash([3, 3]);
-  ctx.beginPath();
-  ctx.moveTo(xOf(tauNow), gy0);
-  ctx.lineTo(xOf(tauNow), gy1);
-  ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.arc(xOf(tauNow), yOf(values[clamped]), 3.5, 0, Math.PI * 2);
-  ctx.fill();
-
-  // label
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillStyle = color;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "top";
-  ctx.fillText(label, gx0 + 2, gy0 - 2);
-  ctx.fillStyle = tokens.textFaint;
-  ctx.textAlign = "right";
-  ctx.textBaseline = "bottom";
-  ctx.fillText(`${xLabel} →`, gx1, gy1 + 16);
 }

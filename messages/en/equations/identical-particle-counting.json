@@ -1,0 +1,14 @@
+{
+  "name": "Counting Identical Particles",
+  "whatItSolves": "Gives the number of different ways to place N identical particles in g states. Bosons may share a state, fermions may not. The number of ways is the number of microstates, and its logarithm times the Boltzmann constant is the entropy.",
+  "whenToUse": "Small systems that can be counted by hand, groups of levels with the same energy, and deriving the Bose–Einstein and Fermi–Dirac distributions.",
+  "whenNotTo": "For particles that can be told apart, such as different kinds of atoms or atoms fixed at separate places in a crystal; there g to the power N applies. For states of different energy, where the arrangements are not equally probable.",
+  "commonMistakes": "Counting an exchange of two identical particles as a new arrangement. Forgetting that a spin of one half gives two states for each state of motion. Dividing g to the power N by N factorial when states are shared, which gives numbers that are too small for bosons and too large for fermions.",
+  "validity": "Exact for whole numbers N and g. The count for fermions is zero when N is larger than g. When g is much larger than N, both approach g to the power N divided by N factorial.",
+  "symbols": {
+    "Omega_B": "Number of arrangements of bosons.",
+    "Omega_F": "Number of arrangements of fermions.",
+    "N": "Number of particles.",
+    "g": "Number of single-particle states."
+  }
+}

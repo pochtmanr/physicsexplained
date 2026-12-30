@@ -1,0 +1,60 @@
+{
+  "statement": "In a Szilard engine at 300 K the demon notes the wrong half one time in ten. He knows this, so he does not let the piston run to the end: the half he believes the molecule to be in grows from 1/2 to 9/10 of the box, the other shrinks to 1/10. Then the partition is pulled out. All changes are slow and at constant temperature, and k_B = 0.01380649 zJ/K (1 zJ is 10⁻²¹ J). Find the work done by the molecule when the note is right, when it is wrong, on average, and the average net work after the note has been wiped at the least possible cost.",
+  "steps": {
+    "approach": {
+      "prompt": "Why is it wise to stop the piston at 9/10?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The molecule loses energy as it pushes and cannot reach the end.",
+          "why": "The walls give back all the energy it spends. In a box at fixed temperature its average energy does not change."
+        },
+        {
+          "id": "b",
+          "text": "Beyond 9/10 the pressure of one molecule is zero.",
+          "why": "The average pressure is k_B T divided by the volume, which is above zero at any volume."
+        },
+        {
+          "id": "c",
+          "text": "If the note is wrong, the molecule is in the part that shrinks, and squeezing it to nothing would take work without limit."
+        },
+        {
+          "id": "d",
+          "text": "The memory costs less to wipe if the piston stops early.",
+          "why": "The cost of wiping one cell depends only on the temperature, not on the piston."
+        }
+      ]
+    },
+    "right": {
+      "prompt": "Find the work done by the molecule when the note is right, in zJ.",
+      "hint": "The volume grows from 1/2 to 9/10, so W = k_B T ln(1.8).",
+      "commonMistakes": [
+        "used the ratio 0.9 in place of 1.8"
+      ]
+    },
+    "wrong": {
+      "prompt": "Find the work done by the molecule when the note is wrong, in zJ.",
+      "hint": "The volume shrinks from 1/2 to 1/10. The work is negative.",
+      "commonMistakes": [
+        "lost the minus sign",
+        "used the ratio 5 in place of 1/5"
+      ]
+    },
+    "mean": {
+      "prompt": "Find the average work per cycle, in zJ.",
+      "hint": "Weigh the two with 0.9 and 0.1.",
+      "commonMistakes": [
+        "took the plain average of the two"
+      ]
+    },
+    "net": {
+      "prompt": "Find the average net work per cycle after the note is wiped, in zJ.",
+      "hint": "Wiping costs at least k_B T ln 2.",
+      "commonMistakes": [
+        "forgot the cost of wiping"
+      ]
+    }
+  },
+  "finalAnswerProse": "The molecule does 2.43 zJ when the note is right and −6.67 zJ when it is wrong, 1.52 zJ on average. After the note is wiped the net work is −1.35 zJ.",
+  "walkthrough": "k_B T at 300 K is 4.142 zJ.\n\nWith a right note the molecule does 4.142 × ln 1.8 = 2.43 zJ. With a wrong one it is squeezed: 4.142 × ln 0.2 = −6.67 zJ. On average, 0.9 × 2.43 − 0.1 × 6.67 = 1.52 zJ.\n\nA demon who never errs would get 2.87 zJ. One wrong note in ten takes away almost half.\n\nWiping the note costs at least 2.87 zJ, so the net is 1.52 − 2.87 = −1.35 zJ. With eyes like these the demon loses even if every step is perfect. With an error of one half the average work is zero: a note that says nothing is worth nothing."
+}
