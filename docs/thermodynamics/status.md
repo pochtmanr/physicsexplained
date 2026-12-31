@@ -98,15 +98,15 @@ Wave briefs and prompts: `.claude/thermo/` (local, not in git).
 
 | FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 25 | the-clausius-clapeyron-relation | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | — | no, written |
-| 26 | critical-phenomena-and-universality | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | — | no, written |
-| 27 | the-ising-model | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | — | no, written |
+| 25 | the-clausius-clapeyron-relation | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | 2026-12-31 | yes, new page |
+| 26 | critical-phenomena-and-universality | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | 2026-12-31 | yes, new page |
+| 27 | the-ising-model | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | 2026-12-31 | yes, new page |
 
 | Also in the wave | State |
 |---|---|
-| Dictionary: 16 full articles, 25 new figures | ✅ English and Hebrew, web and iOS; read by the lead, no review agent |
-| Scientists: Andrews, Wilson, Landau, Onsager, Lenz, Ising | ✅ English and Hebrew; the Wilson, Lenz and Ising portraits are the owner's files, rights not confirmed; Onsager's portrait is small (280 px) |
-| Phase Lab, `/play/phase-lab`, web and iOS | ✅ Water and Magnet modes, English and Hebrew; physics reviewed; migration `0039` adds its rating slug |
+| Dictionary: 16 full articles, 25 new figures | ✅ English and Hebrew, web and iOS; read by the lead, no review agent; published 2026-12-31 |
+| Scientists: Andrews, Wilson, Landau, Onsager, Lenz, Ising | ✅ English and Hebrew; published 2026-12-31; the Wilson, Lenz and Ising portraits are the owner's files, rights not confirmed; Onsager's portrait is small (280 px) |
+| Phase Lab, `/play/phase-lab`, web and iOS | ✅ Water and Magnet modes, English and Hebrew; physics reviewed; migration `0039` applied 2026-12-31; live on the web, the native lab waits for an app release |
 
 ## Wave 8a · Applications and the Third Law: cold
 
