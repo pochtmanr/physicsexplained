@@ -1,0 +1,54 @@
+{
+  "statement": "A person of 70 kg at rest gives off 83 W of heat to a room at 293 K. The state of the body stays the same from day to day. How much entropy does the room gain each second, and in 24 hours? How much ice at 273 K would have to melt to take up the same entropy, if melting takes 334 kJ/kg?",
+  "steps": {
+    "flow": {
+      "prompt": "How much entropy does the room gain each second?",
+      "hint": "The room takes up the heat at its own temperature, so the gain is P/T.",
+      "commonMistakes": [
+        "used the temperature of the body, 310 K, in place of the room",
+        "used 20, the temperature in degrees Celsius"
+      ]
+    },
+    "day": {
+      "prompt": "How much is that in 24 hours, in kJ/K?",
+      "hint": "A day has 86,400 s. Divide by 1000 for kilojoules.",
+      "commonMistakes": [
+        "took the day as 3600 s",
+        "gave the answer in J/K"
+      ]
+    },
+    "ice": {
+      "prompt": "What mass of ice at 273 K gains the same entropy when it melts?",
+      "hint": "Each kilogram gains L/T, which is 334/273 kJ/K.",
+      "commonMistakes": [
+        "divided the entropy by 334 and forgot the temperature"
+      ]
+    },
+    "approach": {
+      "prompt": "The entropy of the body itself hardly changes over the day. Where does the entropy given to the room come from?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It was stored in the body and is used up.",
+          "why": "Then the entropy of the body would fall day after day. It stays the same."
+        },
+        {
+          "id": "b",
+          "text": "It is made in the body by the reactions that turn food and oxygen into waste, and leaves with the heat and the waste."
+        },
+        {
+          "id": "c",
+          "text": "It flows into the body from the room.",
+          "why": "Heat flows from the body to the room and takes entropy with it. The flow goes the other way."
+        },
+        {
+          "id": "d",
+          "text": "Living things make no entropy, so the figure must be wrong.",
+          "why": "Every real process makes entropy, and life consists of such processes."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The room gains 0.283 W/K, which is 24.5 kJ/K in a day. That is the entropy 20 kg of ice gains when it melts.",
+  "walkthrough": "The room receives 83 J each second at 293 K, so its entropy grows by 83/293 = 0.283 W/K.\n\nIn 86,400 s this makes 24.5 kJ/K.\n\nA kilogram of melting ice gains 334/273 = 1.22 kJ/K, so 24.5 kJ/K corresponds to 20.0 kg.\n\nThe body is in a nearly steady state. What it sends out must be what it makes, apart from the smaller amounts that come and go with food, air and waste."
+}

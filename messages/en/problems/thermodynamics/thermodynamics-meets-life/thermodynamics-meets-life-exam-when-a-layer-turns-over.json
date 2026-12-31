@@ -1,0 +1,61 @@
+{
+  "statement": "A layer of water 4.0 mm deep lies between two rigid plates and is heated from below. It starts to turn over when its Rayleigh number reaches 1708. For water at 293 K take β = 2.07 × 10⁻⁴ 1/K, ν = 1.00 × 10⁻⁶ m²/s, α = 1.43 × 10⁻⁷ m²/s and a thermal conductivity of 0.598 W/(m·K), with g = 9.81 m/s². Find the temperature difference at which the motion starts. How much heat crosses each square metre just before, and how much entropy is made there each second?",
+  "steps": {
+    "formula": {
+      "prompt": "Write the temperature difference at the threshold in terms of Ra, ν, α, g, β and d.",
+      "hint": "Set Ra = gβΔT d³/(να) and solve for ΔT.",
+      "commonMistakes": [
+        "used d or d² in place of d³",
+        "left ν on the wrong side"
+      ]
+    },
+    "threshold": {
+      "prompt": "What is it for this layer, in K?",
+      "hint": "d³ is 6.4 × 10⁻⁸ m³.",
+      "commonMistakes": [
+        "put the depth in millimetres"
+      ]
+    },
+    "flux": {
+      "prompt": "How much heat crosses one square metre each second just before the motion starts?",
+      "hint": "The water is still, so conduction carries it: q = kΔT/d.",
+      "commonMistakes": [
+        "multiplied by the depth"
+      ]
+    },
+    "entropy": {
+      "prompt": "How much entropy is made under one square metre each second, in mW/(m²·K)?",
+      "hint": "The heat q enters at T + ΔT/2 and leaves at T − ΔT/2. For a small difference the entropy made is qΔT/T².",
+      "commonMistakes": [
+        "divided by T only once",
+        "used the temperature in degrees Celsius"
+      ]
+    },
+    "approach": {
+      "prompt": "Just above the threshold regular rolls appear. What happens to the entropy made each second?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It falls, because the rolls are more orderly than still water.",
+          "why": "The order is in the water. The entropy is made by the heat that passes through, and the rolls carry more heat."
+        },
+        {
+          "id": "b",
+          "text": "It is larger than still water would make at the same difference, because the rolls carry more heat."
+        },
+        {
+          "id": "c",
+          "text": "It drops to zero, because the pattern is steady.",
+          "why": "A steady state still makes entropy as long as heat flows from warm to cool."
+        },
+        {
+          "id": "d",
+          "text": "It becomes negative, which is why order can form.",
+          "why": "The entropy made is never negative. Order forms because more entropy leaves the layer than enters it."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The motion starts at a difference of 1.88 K. Just before, 281 W/m² crosses the layer and makes 6.15 mW/(m²·K) of entropy.",
+  "walkthrough": "Solving the Rayleigh number for the temperature difference gives ΔT = Ra να/(gβd³).\n\nWith the numbers, ΔT = 1708 × 1.00 × 10⁻⁶ × 1.43 × 10⁻⁷/(9.81 × 2.07 × 10⁻⁴ × 6.4 × 10⁻⁸) = 1.88 K.\n\nStill water conducts q = 0.598 × 1.88/0.0040 = 281 W/m².\n\nThe entropy made is q(1/T_c − 1/T_h), close to qΔT/T² = 281 × 1.88/293² = 6.15 × 10⁻³ W/(m²·K).\n\nOnce the rolls appear they carry more heat at the same difference, so more entropy is made. The pattern is paid for by what leaves the layer."
+}

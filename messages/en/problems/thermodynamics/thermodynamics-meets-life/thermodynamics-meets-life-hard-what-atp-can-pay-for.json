@@ -1,0 +1,55 @@
+{
+  "statement": "In a cell at 310 K the concentrations are 3.0 mmol/L of ATP, 0.60 mmol/L of ADP and 4.0 mmol/L of free phosphate. The standard free energy of ATP → ADP + phosphate is −30.5 kJ/mol. How much free energy does one mole of ATP give in this cell? A pump in the cell wall uses one ATP to carry one uncharged molecule from a lower to a higher concentration. What is the highest ratio of concentrations it could ever reach? Use R = 8.314 J/(mol·K).",
+  "steps": {
+    "quotient": {
+      "prompt": "What is Q for this reaction, in mol/L?",
+      "hint": "Q = [ADP][phosphate]/[ATP], with every concentration in mol/L.",
+      "commonMistakes": [
+        "left the concentrations in mmol/L",
+        "put ATP on top"
+      ]
+    },
+    "gibbs": {
+      "prompt": "What is ΔG for one mole of ATP here, in kJ/mol?",
+      "hint": "ΔG = ΔG° + RT ln Q. RT is 2.58 kJ/mol.",
+      "commonMistakes": [
+        "added RT ln Q in joules to a value in kilojoules",
+        "used the logarithm to base 10"
+      ]
+    },
+    "ratio": {
+      "prompt": "What is the highest concentration ratio the pump can reach?",
+      "hint": "Carrying a mole up a ratio r costs RT ln r. At the limit this equals what ATP gives.",
+      "commonMistakes": [
+        "divided ΔG by RT and forgot the exponential",
+        "used the standard value, −30.5 kJ/mol"
+      ]
+    },
+    "approach": {
+      "prompt": "Why does ATP give more here than its standard value?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The cell keeps ATP plentiful and ADP and phosphate scarce, compared with equilibrium."
+        },
+        {
+          "id": "b",
+          "text": "The bond in ATP is stronger in a cell than in a test tube.",
+          "why": "The bond is the same. What differs is the concentrations."
+        },
+        {
+          "id": "c",
+          "text": "Body temperature is higher than 25 °C.",
+          "why": "At these concentrations temperature changes the result by a few per cent. The large part comes from ln Q."
+        },
+        {
+          "id": "d",
+          "text": "The enzyme adds energy of its own.",
+          "why": "An enzyme speeds a reaction up and is unchanged at the end. It adds no energy."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "One mole of ATP gives 48.9 kJ here. The pump could reach a concentration ratio of about 1.7 × 10⁸ at most.",
+  "walkthrough": "In mol/L, Q = 0.60 × 10⁻³ × 4.0 × 10⁻³/(3.0 × 10⁻³) = 8.0 × 10⁻⁴.\n\nRT = 8.314 × 310 = 2.577 kJ/mol, and ln Q = −7.13. So ΔG = −30.5 − 18.4 = −48.9 kJ/mol.\n\nCarrying a mole of uncharged molecules from one concentration to one r times higher costs RT ln r. The pump stops when this reaches 48.9 kJ/mol: ln r = 18.97 and r = 1.7 × 10⁸.\n\nReal pumps stay well below the limit. At the limit they would run infinitely slowly."
+}

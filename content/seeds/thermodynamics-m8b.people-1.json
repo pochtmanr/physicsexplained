@@ -1,0 +1,71 @@
+{
+  "glossary": [],
+  "physicists": [
+    {
+      "slug": "eric-cornell",
+      "name": "Eric Cornell",
+      "subtitle": "The physicist who came to Boulder for two years, stayed, and in 1995 made with Carl Wieman the first Bose–Einstein condensate in a gas.",
+      "born": "1961",
+      "died": "—",
+      "nationality": "American",
+      "bio": [
+        "Eric Allin Cornell was born in Palo Alto, California, in 1961, while his parents were finishing their degrees at Stanford. He grew up in Cambridge, Massachusetts, where his father taught civil engineering at MIT and his mother taught English at a high school. At school he kept his desk slightly open and read a book inside it. When he could not sleep, his father gave him a problem to think about: if all the bees in a van fly up at once, is the van light enough to cross the bridge?",
+        "He studied at Stanford and took a job looking through stored pictures of particle collisions. He gave it up after three afternoons. Halfway through he left for nine months, taught English in Taiwan and travelled in China, and found that he could not learn thousands of characters. He came back to physics with more purpose. For his doctorate he went to MIT, to David Pritchard, and weighed single ions by how fast they circle in a trap. He finished in 1990.",
+        "That year he gave a talk in Boulder, Colorado, and got no job. A woman in the audience, Sarah Gilbert, sent him to her husband, Carl Wieman, a kilometre away. Wieman's laser cooling would have fitted on a card table. Cornell took the post for two years. At MIT he had seen a large experiment that tried to condense hydrogen, and he thought that a small one, with laser cooling first and evaporation after it, might get there. In 1992 he turned down other offers and stayed in Boulder, at JILA, which NIST and the University of Colorado run together.",
+        "Evaporation works as in a cup of coffee: the hottest atoms leave, and the rest get colder. But the magnetic trap had a hole. In the middle the field is zero, and there the coldest atoms flipped over and fell out. Cornell's answer was to move the hole. A small rotating field drives it round in a circle, faster than the atoms can follow. The trap was called TOP, for time-averaged orbiting potential, and also, he said, because it was a really great trap. He wrote the program that ran the experiment in Basic, the language he had taught himself at school.",
+        "At 10:54 on the morning of 5 June 1995 it worked. In a glass cell the size of a carrot about 2,000 rubidium atoms shared one quantum state, at about 170 nK. The signs came with the picture: the new peak was oval, as the wave had to be, while an ordinary gas always spreads out round. Michael Anderson, Jason Ensher and Michael Matthews had built it with him and Wieman. Two weeks later Cornell reported it in Capri, on his delayed honeymoon, and the audience stood up and cheered.",
+        "He, Wieman and Wolfgang Ketterle shared the Nobel Prize in 2001. By then his group had stirred the first vortex into a condensate. In October 2004 an infection of the tissue nearly killed him, and the surgeons had to take his left arm and shoulder. The recovery was hard, but by 2006 he was back at work full-time.",
+        "Since then he has also asked how round the electron is. If its charge is shifted even slightly to one side, there are particles that nobody has seen. With Jun Ye he holds charged molecules in a rotating electric field and watches the electrons turn. Their result of 2023 found no shift, to within 4.1 × 10⁻³⁰ of an electron charge times a centimetre. It was the sharpest test at that time, made on a table and not in an accelerator."
+      ],
+      "contributions": [
+        "Made with Carl Wieman and three co-workers the first Bose–Einstein condensate in a gas (1995)",
+        "Invented the TOP trap, which closes the hole in a magnetic trap with a rotating field",
+        "Joined laser cooling and evaporation in one small apparatus",
+        "Made the first vortex in a condensate with his colleagues at JILA (1999)",
+        "Measured with Jun Ye that the electron is round to within 4.1 × 10⁻³⁰ e cm (2023)"
+      ],
+      "majorWorks": [
+        {
+          "title": "Stable, Tightly Confining Magnetic Trap for Evaporative Cooling of Neutral Atoms",
+          "year": "1995",
+          "description": "With Petrich, Anderson and Ensher, Physical Review Letters 74, 3352: the TOP trap."
+        },
+        {
+          "title": "Observation of Bose-Einstein Condensation in a Dilute Atomic Vapor",
+          "year": "1995",
+          "description": "With Anderson, Ensher, Matthews and Wieman, Science 269, 198: the first condensate."
+        },
+        {
+          "title": "Very Cold Indeed: The Nanokelvin Physics of Bose-Einstein Condensation",
+          "year": "1996",
+          "description": "A talk to his colleagues at NIST, printed in their journal: the whole experiment in plain words."
+        },
+        {
+          "title": "Vortices in a Bose-Einstein Condensate",
+          "year": "1999",
+          "description": "With Matthews, Anderson, Haljan, Hall and Wieman, Physical Review Letters 83, 2498."
+        },
+        {
+          "title": "Bose-Einstein Condensation in a Dilute Gas: The First 70 Years and Some Recent Experiments",
+          "year": "2001",
+          "description": "The Nobel Lecture, given together with Carl Wieman."
+        },
+        {
+          "title": "An improved bound on the electron's electric dipole moment",
+          "year": "2023",
+          "description": "With Roussy, Ye and others, Science 381, 46: the electron tested for roundness."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "bose-einstein-condensation"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-approach-to-absolute-zero"
+        }
+      ]
+    }
+  ]
+}

@@ -79,8 +79,8 @@ export const phaseDiagram: TermArticle = {
           he: "בפחמן דו־חמצני, כמו כמעט בכל חומר, עקומת ההתכה נוטה אל טמפרטורה גבוהה יותר: דחסו את הנוזל והוא קופא. במים היא נוטה לכיוון ההפוך. ליד ⁦0 °C⁩ דרושים ⁦13.5 MPa⁩ כדי להוריד את נקודת ההתכה בקלווין אחד, ותחת ⁦200 MPa⁩ קרח ניתך ב־⁦−21 °C⁩.",
         },
         {
-          en: "The slope of any line on the map is fixed by the [[term:clausius-clapeyron-relation|Clausius–Clapeyron relation]], $dP/dT = L/(T\\,\\Delta V)$. Here $L$ is the latent heat and $\\Delta V$ the change of volume in crossing the line. Ice is less dense than water, so melting makes the volume smaller, $\\Delta V$ is negative, and so is the slope.",
-          he: "את השיפוע של כל קו במפה קובעת [[term:clausius-clapeyron-relation|משוואת קלאוזיוס–קלפרון]], $dP/dT = L/(T\\,\\Delta V)$. כאן $L$ הוא החום הכמוס ו־$\\Delta V$ הוא שינוי הנפח בחציית הקו. קרח צפוף פחות ממים, ולכן ההתכה מקטינה את הנפח, $\\Delta V$ שלילי, וכך גם השיפוע.",
+          en: "The slope of any line on the map is fixed by the [[term:clausius-clapeyron-relation|Clausius–Clapeyron relation]], $dP/dT = L/(T\\,\\Delta V)$. Here $L$ is the latent heat and $\\Delta V$ the change of volume in crossing the line. Ice is less dense than water, so melting makes the volume smaller, $\\Delta V$ is negative, and so is the slope. Our [[/thermodynamics/the-clausius-clapeyron-relation|topic on the relation]] derives it.",
+          he: "את השיפוע של כל קו במפה קובעת [[term:clausius-clapeyron-relation|משוואת קלאוזיוס–קלפרון]], $dP/dT = L/(T\\,\\Delta V)$. כאן $L$ הוא החום הכמוס ו־$\\Delta V$ הוא שינוי הנפח בחציית הקו. קרח צפוף פחות ממים, ולכן ההתכה מקטינה את הנפח, $\\Delta V$ שלילי, וכך גם השיפוע. [[/thermodynamics/the-clausius-clapeyron-relation|העמוד על המשוואה]] גוזר אותה.",
         },
         {
           en: "This lean is often given as the reason ice is slippery. It is not. Ice is slippery because its surface carries a thin liquid-like layer well below 0 °C, an effect called [[term:premelting|premelting]], and because friction warms it. How much each contributes is still being studied.",
@@ -105,8 +105,8 @@ export const phaseDiagram: TermArticle = {
       title: { en: "Beyond the simple map", he: "מעבר למפה הפשוטה" },
       blocks: [
         {
-          en: "The diagram in the figure stops at 200 MPa because above that water has other kinds of ice. Ordinary ice, ice III and liquid water meet at a triple point of their own, at 209.9 MPa and 251 K. More than twenty crystal forms of ice have been reported, and at 2500 MPa water is a solid, ice VII, at room temperature.",
-          he: "הדיאגרמה שבאיור נעצרת ב־⁦200 MPa⁩, כי מעל הלחץ הזה יש למים סוגים אחרים של קרח. קרח רגיל, קרח III ומים נוזליים נפגשים בנקודה משולשת משלהם, ב־⁦209.9 MPa⁩ ו־⁦251 K⁩. דווח על יותר מעשרים צורות גביש של קרח, וב־⁦2500 MPa⁩ מים הם מוצק, קרח VII, בטמפרטורת החדר.",
+          en: "The diagram in the figure stops at 200 MPa because above that water has other kinds of ice. Ordinary ice, ice III and liquid water meet at a triple point of their own, at 209 MPa and 251 K. More than twenty crystal forms of ice have been reported, and at 2500 MPa water is a solid, ice VII, at room temperature.",
+          he: "הדיאגרמה שבאיור נעצרת ב־⁦200 MPa⁩, כי מעל הלחץ הזה יש למים סוגים אחרים של קרח. קרח רגיל, קרח III ומים נוזליים נפגשים בנקודה משולשת משלהם, ב־⁦209 MPa⁩ ו־⁦251 K⁩. דווח על יותר מעשרים צורות גביש של קרח, וב־⁦2500 MPa⁩ מים הם מוצק, קרח VII, בטמפרטורת החדר.",
         },
         {
           en: "Helium has a map with no ordinary triple point. Its liquid never freezes at atmospheric pressure, however cold; it has to be squeezed with about 25 atmospheres. So the solid and the gas never share a line.",

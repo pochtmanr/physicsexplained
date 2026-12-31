@@ -1,0 +1,15 @@
+{
+  "name": "Condensation Temperature in a Harmonic Trap",
+  "whatItSolves": "Gives the critical temperature of an ideal Bose gas held in a harmonic trap, from the number of atoms and the trap frequency.",
+  "whenToUse": "Planning or describing experiments with cold atoms, which are held in traps whose force grows in proportion to the distance from the middle.",
+  "whenNotTo": "For a gas in a box, where the density decides. When the thermal energy is not much larger than the step between the levels, as with only a few atoms.",
+  "commonMistakes": "Using the frequency in hertz for the angular frequency. Taking the ordinary mean of three unequal trap frequencies in place of the geometric mean. Looking for the mass of the atom: it enters only through the frequency.",
+  "validity": "An ideal gas of many atoms. With tens of thousands of atoms the finite number lowers the result by about 2 percent, and repulsion between the atoms by a few percent more.",
+  "symbols": {
+    "k_B": "Boltzmann constant.",
+    "T_c": "Critical temperature, below which a condensate exists.",
+    "hbar": "Reduced Planck constant.",
+    "omega": "Angular frequency of the trap, the geometric mean of the three directions.",
+    "N": "Number of atoms in the trap."
+  }
+}

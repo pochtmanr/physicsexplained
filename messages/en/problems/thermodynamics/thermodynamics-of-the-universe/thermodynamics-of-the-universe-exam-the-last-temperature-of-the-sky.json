@@ -1,0 +1,60 @@
+{
+  "statement": "If the acceleration of the expansion comes from a cosmological constant, the expansion rate settles at H = 1.81 × 10⁻¹⁸ per second, and the horizon of the universe has a temperature of its own. Find it. By what factor must the universe grow before the background light, now at 2.725 K, is as cold? How long does that take if lengths grow as e^(Ht)? Use ħ = 1.0546 × 10⁻³⁴ J·s, k_B = 1.381 × 10⁻²³ J/K and 10⁹ years = 3.156 × 10¹⁶ s.",
+  "steps": {
+    "formula": {
+      "prompt": "Write the temperature of the horizon in terms of hbar, H and k_B.",
+      "hint": "It is the formula for a black hole with the surface gravity of the horizon, cH.",
+      "commonMistakes": [
+        "left out the 2π"
+      ]
+    },
+    "floor": {
+      "prompt": "What is this temperature, in units of 10⁻³⁰ K?",
+      "hint": "Put the numbers in, and mind the powers of ten.",
+      "commonMistakes": [
+        "used the present size of the universe in place of the rate"
+      ]
+    },
+    "growth": {
+      "prompt": "By what factor must lengths grow for the light to be this cold?",
+      "hint": "The temperature of the light falls as one over the size.",
+      "commonMistakes": [
+        "took the square root, as for a gas of atoms"
+      ]
+    },
+    "time": {
+      "prompt": "How long does that take, in units of 10⁹ years?",
+      "hint": "Solve e^(Ht) = a for t. It is a natural logarithm.",
+      "commonMistakes": [
+        "used the logarithm to base 10",
+        "forgot to change seconds into years"
+      ]
+    },
+    "approach": {
+      "prompt": "The heaviest black holes known are at about 6 × 10⁻¹⁹ K. What follows for them?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "They will stay in balance with the horizon for ever.",
+          "why": "For that they would have to be as cold as the horizon. They are more than 10¹¹ times warmer."
+        },
+        {
+          "id": "b",
+          "text": "They will lose mass once the light has cooled below them, and nothing stops this later."
+        },
+        {
+          "id": "c",
+          "text": "They will grow for ever, because they are the coldest things there are.",
+          "why": "The sky becomes colder than they are, and from then on they give off more than they take in."
+        },
+        {
+          "id": "d",
+          "text": "They already lose mass today.",
+          "why": "The sky is at 2.725 K today, far warmer than they are, so today they gain."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The horizon is at 2.2 × 10⁻³⁰ K. The universe must grow 1.2 × 10³⁰ times, which takes about 1200 billion years.",
+  "walkthrough": "The temperature is T = ħH/(2πk_B) = 1.0546 × 10⁻³⁴ × 1.81 × 10⁻¹⁸/(6.283 × 1.381 × 10⁻²³) = 2.2 × 10⁻³⁰ K.\n\nThe light cools as one over the size, so lengths must grow by 2.725/(2.2 × 10⁻³⁰) = 1.24 × 10³⁰.\n\nFrom e^(Ht) = 1.24 × 10³⁰ we get Ht = 69.3 and t = 69.3/(1.81 × 10⁻¹⁸) = 3.8 × 10¹⁹ s, about 1200 billion years.\n\nThat is long beside the present age of 13.8 billion years, and nothing beside the 10¹⁰⁰ years a very heavy black hole lasts. For almost all of the future the sky is as cold as it can get. All this assumes that the cosmological constant is constant."
+}

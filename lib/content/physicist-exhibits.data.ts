@@ -8430,6 +8430,7 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
           en: "The Clausius–Clapeyron relation in its modern form: the slope of the vapour pressure, from the latent heat L and the change of volume Δv, both for a kilogram. Clapeyron had an unknown function C of the temperature where the T stands now. For water at 100 °C, L = 2.26 MJ/kg and Δv = 1.67 m³/kg give 3.6 kPa for each degree, or 1/28 of an atmosphere. The measured value in his table is 1/29.1.",
           he: "משוואת קלאוזיוס–קלפרון בצורתה המודרנית: השיפוע של לחץ האדים, מתוך החום הכמוס L והשינוי בנפח Δv, שניהם לקילוגרם. אצל קלפרון עמדה במקום של T פונקציה לא ידועה C של הטמפרטורה. במים ב־⁦100 °C⁩, הערכים ⁦L = 2.26 MJ/kg⁩ ו־⁦Δv = 1.67 m³/kg⁩ נותנים ⁦3.6 kPa⁩ לכל מעלה, כלומר ⁦1/28⁩ אטמוספרה. הערך המדוד בטבלה שלו הוא ⁦1/29.1⁩.",
         },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-clausius-clapeyron-relation" },
       },
       {
         tex: "\\frac{1}{C} = \\frac{J}{T}",
@@ -8758,6 +8759,7 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
           en: "The Clausius–Clapeyron relation: how steeply the boiling pressure rises with temperature. Clapeyron had an unknown function in 1834 where the T stands. Clausius put it on the new theory of heat. L is the latent heat and Δv the change of volume, both for a kilogram.",
           he: "משוואת קלאוזיוס–קלפרון: כמה תלולה העלייה של לחץ הרתיחה עם הטמפרטורה. אצל קלפרון עמדה ב־1834 פונקציה לא ידועה במקום T. קלאוזיוס ביסס אותה על תורת החום החדשה. L הוא החום הכמוס ו־Δv השינוי בנפח, שניהם לקילוגרם.",
         },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-clausius-clapeyron-relation" },
       },
     ],
     table: {
@@ -12630,5 +12632,678 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
       { url: "https://physicstoday.aip.org/features/the-discovery-of-superconductivity", label: { en: "What the notebooks say about 1911", he: "מה מספרות המחברות על 1911, באנגלית" }, publisher: "Physics Today" },
     ],
     terms: ["cryogenics", "joule-thomson-effect", "dewar-flask", "absolute-zero", "critical-temperature", "resistance", "equation-of-state", "superfluidity", "meissner-effect"],
+  },
+  "steven-chu": {
+    figures: [
+      figure("steven-chu/fountain-clock-patent.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "A clock that throws its atoms", he: "שעון שזורק את האטומים שלו" },
+        caption: {
+          en: "The first drawing of a patent by Chu, Carl Wieman and William Swann, granted in 1994. Laser beams cool caesium atoms where the tubes cross and toss them upwards. They pass the microwave cavity, number 2, once going up and once coming down. The longer they are in flight, the more exactly the clock can be set to them.",
+          he: "השרטוט הראשון מפטנט של צ׳ו, קרל וימן וויליאם סוואן, שאושר ב־1994. אלומות לייזר מקררות אטומי צסיום במקום שבו הצינורות נפגשים, וזורקות אותם למעלה. הם עוברים דרך מהוד המיקרוגל, מספר 2, פעם אחת בעלייה ופעם אחת בירידה. ככל שהם במעוף זמן רב יותר, אפשר לכוון לפיהם את השעון בדיוק רב יותר.",
+        },
+        alt: {
+          en: "Patent drawing number 5,338,930, dated Aug. 16, 1994: a cross of tubes with mirrors at the ends of its arms, a box around the upper arm, and numbered parts.",
+          he: "שרטוט פטנט מספר 5,338,930 מ־16 באוגוסט 1994: צלב של צינורות שבקצות זרועותיו מראות, תיבה סביב הזרוע העליונה, וחלקים ממוספרים.",
+        },
+        term: "laser-cooling",
+      }),
+      figure("steven-chu/stanford-fountain-lab.avif", {
+        beside: "formulas",
+        at: 3,
+        title: { en: "Stanford, 2010", he: "סטנפורד, 2010" },
+        caption: {
+          en: "A laboratory at Stanford in 2010, about twenty years after Chu's first fountain. Lasers and coils prepare a cloud of cold rubidium, which is to be shot up a fountain about nine metres tall. Two kinds of rubidium fall side by side, to test whether gravity treats them alike. The thick pipes carry cooling water for the coils.",
+          he: "מעבדה בסטנפורד ב־2010, כעשרים שנה אחרי המזרקה הראשונה של צ׳ו. לייזרים וסלילים מכינים ענן של רובידיום קר, שאמור להיזרק במעלה מזרקה בגובה של כתשעה מטרים. שני סוגי רובידיום נופלים זה לצד זה, כדי לבדוק אם הכבידה פועלת על שניהם באותה מידה. הצינורות העבים מובילים מי קירור לסלילים.",
+        },
+        alt: {
+          en: "An optical table crowded with small mirrors and lenses, beside a frame with rows of hoses, cables and coils.",
+          he: "שולחן אופטי עמוס מראות ועדשות קטנות, ולידו מסגרת עם שורות של צינורות, כבלים וסלילים.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "F = -\\alpha v",
+        text: {
+          en: "The force of the optical molasses on a slow atom: against its velocity v, and larger the faster it goes. It is the law of a ball in honey, and here the honey is light. α depends on how strong the light is and how far it is tuned below the line.",
+          he: "הכוח שהמולסה האופטית מפעילה על אטום איטי: נגד המהירות v שלו, וגדול יותר ככל שהוא מהיר יותר. זה החוק של כדור בתוך דבש, וכאן הדבש הוא אור. α תלוי בעוצמת האור ובמרחק שבו הוא מכוונן מתחת לקו.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      },
+      {
+        tex: "k_B T_D = \\frac{\\hbar\\,\\Gamma}{2}",
+        text: {
+          en: "The Doppler limit: the lowest temperature this friction can reach for an atom with two energy levels, because every photon also gives a random kick. Γ is the width of the spectral line. For sodium it is about 240 µK. Chu's first reading was 185 µK.",
+          he: "גבול דופלר: הטמפרטורה הנמוכה ביותר שהחיכוך הזה יכול להגיע אליה באטום עם שתי רמות אנרגיה, כי כל פוטון נותן גם בעיטה אקראית. Γ הוא רוחב הקו הספקטרלי. לנתרן זה בערך 240 µK. הקריאה הראשונה של צ׳ו הייתה 185 µK.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      },
+      {
+        tex: "\\Delta\\nu = \\frac{1}{2T}",
+        text: {
+          en: "How sharply a clock frequency can be read when two microwave pulses hit the atom a time T apart. In the fountain of 1989 T was 0.25 s, so the line was 2 Hz wide. In a beam that flies past, T is a few milliseconds.",
+          he: "באיזו חדות אפשר לקרוא תדירות של שעון כששני דופקי מיקרוגל פוגעים באטום בהפרש זמן T. במזרקה של 1989 היה T שווה ל־0.25 s, ולכן רוחב הקו היה 2 Hz. באלומה שטסה הלאה T הוא כמה אלפיות השנייה.",
+        },
+      },
+      {
+        tex: "\\Delta\\phi = k_{\\mathrm{eff}}\\, g\\, T^2",
+        text: {
+          en: "The atom interferometer. Light pulses split the wave of one falling atom, turn the parts round and join them, with a time T between pulses. The phase between the parts gives g. k_eff is the sum of the wave numbers of the two laser beams. T is squared, so slow atoms, which allow a long T, are worth so much.",
+          he: "אינטרפרומטר האטומים. דופקי אור מפצלים את הגל של אטום נופל אחד, מחזירים את החלקים ומאחדים אותם, עם זמן T בין הדפקים. הפרש המופע בין החלקים נותן את g. הגודל k_eff הוא סכום מספרי הגל של שתי אלומות הלייזר. T מופיע בריבוע, ולכן אטומים איטיים, שמאפשרים T ארוך, שווים כל כך הרבה.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
+      },
+    ],
+    table: {
+      title: { en: "What one photon does", he: "מה עושה פוטון אחד" },
+      intro: {
+        en: "Modern values, calculated here. The atoms are light enough to feel a single photon, but it takes tens of thousands of them to stop one.",
+        he: "ערכים מודרניים, בחישוב שלנו. האטומים קלים מספיק כדי להרגיש פוטון יחיד, אבל דרושים עשרות אלפים כדי לעצור אטום אחד.",
+      },
+      header: [
+        { en: "Atom", he: "אטום" },
+        { en: "Laser light", he: "אור הלייזר" },
+        { en: "Change of speed per photon", he: "שינוי המהירות לכל פוטון" },
+        { en: "Doppler limit", he: "גבול דופלר" },
+      ],
+      rows: [
+        [{ en: "Sodium", he: "נתרן" }, "589 nm", "29 mm/s", "about 240 µK"],
+        [{ en: "Rubidium-87", he: "רובידיום־87" }, "780 nm", "5.9 mm/s", "146 µK"],
+        [{ en: "Caesium", he: "צסיום" }, "852 nm", "3.5 mm/s", "126 µK"],
+      ],
+    },
+    links: [
+      { url: "https://www.nobelprize.org/prizes/physics/1997/chu/biographical/", label: { en: "Steven Chu, in his own words", he: "סטיבן צ׳ו על עצמו, באנגלית" }, publisher: "The Nobel Prize" },
+      { url: "https://www.nobelprize.org/uploads/2018/06/chu-lecture.pdf", label: { en: "The Manipulation of Neutral Particles, Nobel Lecture", he: "הרצאת הנובל, 1997, באנגלית" }, publisher: "The Nobel Prize" },
+      { url: "https://doi.org/10.1103/PhysRevLett.55.48", label: { en: "The paper on optical molasses, 1985", he: "המאמר על המולסה האופטית, 1985, באנגלית" }, publisher: "Physical Review Letters" },
+      { url: "https://patents.google.com/patent/US5338930A/en", label: { en: "The patent on the atomic fountain clock, 1994", he: "הפטנט על שעון מזרקת האטומים, 1994, באנגלית" }, publisher: "Google Patents" },
+    ],
+    terms: ["laser-cooling", "doppler-effect", "photon-momentum", "matter-wave-interferometry", "anomalous-dispersion", "spectral-line", "random-walk", "absolute-zero", "bose-einstein-condensate"],
+  },
+  "claude-cohen-tannoudji": {
+    figures: [
+      figure("claude-cohen-tannoudji/ens-laboratories-1940.avif", {
+        beside: "biography",
+        at: 1,
+        title: { en: "Rue Lhomond, December 1940", he: "רחוב לומון, דצמבר 1940" },
+        caption: {
+          en: "The laboratories of the École Normale Supérieure in the rue Lhomond in Paris, in the first winter of the occupation. Cohen-Tannoudji joined the physicists of the school in 1955, and number 24 in this street was still the address of his laboratory in 1997. The round stamp is that of the Sorbonne library.",
+          he: "המעבדות של אקול נורמל סופרייר ברחוב לומון בפריז, בחורף הראשון של הכיבוש. כהן־טנוג׳י הצטרף לפיזיקאים של המוסד ב־1955, ומספר 24 ברחוב הזה עדיין היה הכתובת של המעבדה שלו ב־1997. החותמת העגולה היא של ספריית הסורבון.",
+        },
+        alt: {
+          en: "A long building of three storeys with the name of the school above the ground floor, and snow on the street in front.",
+          he: "בניין ארוך בן שלוש קומות, שם המוסד כתוב מעל קומת הקרקע, ושלג ברחוב שלפניו.",
+        },
+      }),
+      figure("claude-cohen-tannoudji/sisyphus-cooling.avif", {
+        beside: "formulas",
+        at: 1,
+        title: { en: "Always uphill", he: "תמיד בעלייה" },
+        caption: {
+          en: "Sisyphus cooling. The two waves are the energies of an atom's two lowest states along the laser beams (Energie is German for energy). A moving atom climbs one of them. Near the top the light lifts it for a moment to the upper level, and it drops back into a valley of the other state. Each round costs it some energy.",
+          he: "קירור סיזיפוס. שני הגלים הם האנרגיות של שני המצבים הנמוכים ביותר של אטום לאורך אלומות הלייזר (Energie היא אנרגיה בגרמנית). אטום נע מטפס על אחד מהם. קרוב לפסגה מרים אותו האור לרגע לרמה העליונה, והוא צונח לעמק של המצב האחר. כל סיבוב עולה לו באנרגיה.",
+        },
+        alt: {
+          en: "A graph of energy against position z: two crossing waves labelled m = -1/2 and m = +1/2 below a striped band labelled J = 3/2, with dots on the waves and arrows going up to the band and down again.",
+          he: "גרף של אנרגיה לפי המקום z: שני גלים מצטלבים שמסומנים ⁦m = -1/2⁩ ו־⁦m = +1/2⁩, ומעליהם פס מפוספס שמסומן ⁦J = 3/2⁩. על הגלים נקודות, וחצים עולים אל הפס ויורדים ממנו.",
+        },
+        term: "laser-cooling",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\Delta E \\approx \\frac{\\hbar\\,\\Omega^2}{4\\,\\delta}",
+        text: {
+          en: "The light shift he first saw in 1960, for weak light far from the line. Ω measures how strongly the light drives the atom, and Ω² is proportional to its intensity. δ is how far it is tuned above the line, in radians per second. Below the line δ is negative and the ground state sinks, so a bright spot can hold an atom.",
+          he: "היסט האור שראה לראשונה ב־1960, לאור חלש שרחוק מהקו. Ω מודד באיזו עוצמה האור מניע את האטום, ו־Ω² פרופורציונלי לעוצמת האור. δ הוא המרחק מעל הקו שבו האור מכוונן, ברדיאנים לשנייה. מתחת לקו δ שלילי ומצב היסוד יורד, ולכן נקודה בהירה יכולה להחזיק אטום.",
+        },
+      },
+      {
+        tex: "k_B T \\sim U_0",
+        text: {
+          en: "How cold Sisyphus cooling gets: about the depth U₀ of the hills that the light makes. Dimmer light means lower hills and colder atoms. It stops working when the hills are so low that one climb takes less energy than the recoil of a photon gives back.",
+          he: "עד כמה קירור סיזיפוס מקרר: בערך עד העומק U₀ של הגבעות שהאור יוצר. אור חלש יותר נותן גבעות נמוכות יותר ואטומים קרים יותר. הוא מפסיק לעבוד כשהגבעות נמוכות כל כך, שטיפוס אחד לוקח פחות אנרגיה מזו שהרתע של פוטון מחזיר.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      },
+      {
+        tex: "k_B T_R = \\frac{\\hbar^2 k^2}{M}",
+        text: {
+          en: "The recoil limit: the temperature of atoms that move with the momentum ħk of a single photon. M is the mass of the atom. For helium, the lightest atom he cooled, it is 4 µK, for caesium 0.2 µK.",
+          he: "גבול הרתע: הטמפרטורה של אטומים שנעים עם התנע ħk של פוטון יחיד. M היא מסת האטום. להליום, האטום הקל ביותר שקירר, זה 4 µK, ולצסיום 0.2 µK.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "the-momentum-of-light" },
+      },
+    ],
+    table: {
+      title: { en: "Helium below the recoil limit", he: "הליום מתחת לגבול הרתע" },
+      intro: {
+        en: "Temperatures his group reached with atoms that stop absorbing light when they are at rest. The recoil limit of helium is 4 µK.",
+        he: "טמפרטורות שהקבוצה שלו הגיעה אליהן עם אטומים שמפסיקים לבלוע אור כשהם במנוחה. גבול הרתע של הליום הוא 4 µK.",
+      },
+      header: [
+        { en: "Directions cooled", he: "כיוונים שקוררו" },
+        { en: "Temperature", he: "טמפרטורה" },
+        { en: "Below the recoil limit", he: "מתחת לגבול הרתע" },
+      ],
+      rows: [
+        [{ en: "One, 1988", he: "אחד, 1988" }, "2 µK", { en: "2 times", he: "פי 2" }],
+        [{ en: "Two", he: "שניים" }, "0.25 µK", { en: "16 times", he: "פי 16" }],
+        [{ en: "Three, 1995", he: "שלושה, 1995" }, "0.18 µK", { en: "22 times", he: "פי 22" }],
+        [{ en: "One, by 1997", he: "אחד, עד 1997" }, "0.005 µK", { en: "about 800 times", he: "בערך פי 800" }],
+      ],
+    },
+    links: [
+      { url: "https://www.nobelprize.org/prizes/physics/1997/cohen-tannoudji/biographical/", label: { en: "Claude Cohen-Tannoudji, in his own words", he: "קלוד כהן־טנוג׳י על עצמו, באנגלית" }, publisher: "The Nobel Prize" },
+      { url: "https://www.nobelprize.org/uploads/2018/06/cohen-tannoudji-lecture.pdf", label: { en: "Manipulating Atoms with Photons, Nobel Lecture", he: "הרצאת הנובל, 1997, באנגלית" }, publisher: "The Nobel Prize" },
+      { url: "https://www.college-de-france.fr/fr/chaire/claude-cohen-tannoudji-physique-atomique-et-moleculaire-chaire-statutaire/biography", label: { en: "His chair at the Collège de France, in French", he: "הקתדרה שלו בקולז׳ דה פראנס, בצרפתית" }, publisher: "Collège de France" },
+      { url: "https://sciences.sorbonne-universite.fr/actualites/disparition-de-claude-cohen-tannoudji", label: { en: "An obituary by his laboratory, 2026, in French", he: "דברים לזכרו מאת המעבדה שלו, 2026, בצרפתית" }, publisher: "Sorbonne Université" },
+      { url: "https://doi.org/10.1364/JOSAB.6.002023", label: { en: "The theory of Sisyphus cooling, 1989", he: "התאוריה של קירור סיזיפוס, 1989, באנגלית" }, publisher: "Journal of the Optical Society of America B" },
+    ],
+    terms: ["laser-cooling", "photon", "photon-momentum", "energy-level", "ground-state", "excited-state", "superposition-principle", "circular-polarization", "absolute-zero"],
+  },
+  "william-phillips": {
+    figures: [
+      figure("william-phillips/zeeman-slower.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "A coil that stops atoms", he: "סליל שעוצר אטומים" },
+        caption: {
+          en: "A Zeeman slower for sodium in Hanover, 2012, thirty years after the first. Atoms from an oven fly in at the thick end, where the coil has the most windings and the strongest field, and a laser beam meets them head-on. As they slow down, the weakening field keeps them in tune with the light. Water in the hoses cools the coil.",
+          he: "מאט זימן לנתרן בהנובר, 2012, שלושים שנה אחרי הראשון. אטומים מתנור טסים פנימה דרך הקצה העבה, שבו לסליל יש הכי הרבה כריכות והשדה הכי חזק, ואלומת לייזר פוגשת אותם חזיתית. כשהם מאטים, השדה ההולך ונחלש משאיר אותם מכווננים עם האור. מים בצינורות מקררים את הסליל.",
+        },
+        alt: {
+          en: "A long copper coil on a metal frame, thicker at the far end than at the near end, where a round brass opening is seen, with hoses and wires attached.",
+          he: "סליל נחושת ארוך על מסגרת מתכת, עבה יותר בקצה הרחוק מאשר בקצה הקרוב, שבו נראה פתח פליז עגול, ומחוברים אליו צינורות וחוטים.",
+        },
+        term: "laser-cooling",
+      }),
+      figure("william-phillips/liquid-nitrogen-lecture.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "A balloon in the cold", he: "בלון בקור" },
+        caption: {
+          en: "Phillips throws a balloon chilled in liquid nitrogen during a lecture at the Office of Naval Research in May 2009. The office had paid for some of his first work on laser cooling. Nitrogen boils at 77 K. The sodium atoms he measured in 1988 were nearly two million times colder.",
+          he: "פיליפס זורק בלון שקורר בחנקן נוזלי, בהרצאה במשרד המחקר של הצי האמריקני במאי 2009. המשרד מימן חלק מעבודתו הראשונה בקירור בלייזר. חנקן רותח ב־77 K. אטומי הנתרן שמדד ב־1988 היו קרים כמעט פי שני מיליון.",
+        },
+        alt: {
+          en: "A bearded man in a jacket stands beside a table with steaming containers and throws a balloon trailing mist over a seated, smiling audience.",
+          he: "גבר מזוקן בז׳קט עומד ליד שולחן עם מכלים מהבילים וזורק בלון שמשאיר שובל אדים מעל קהל יושב ומחייך.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "B(z) = B_0\\sqrt{1 - \\frac{z}{L}} + B_b",
+        text: {
+          en: "The field along the Zeeman slower. Atoms that brake evenly lose speed like this square root, and the field follows them, so that its shift of the spectral line always makes up for the Doppler shift. L is the distance in which they would stop, and B_b a constant part of the field.",
+          he: "השדה לאורך מאט זימן. אטומים שבולמים באופן אחיד מאבדים מהירות לפי השורש הזה, והשדה עוקב אחריהם, כך שההזזה שלו לקו הספקטרלי תמיד מפצה על הסחת דופלר. L הוא המרחק שבו היו נעצרים, ו־B_b חלק קבוע של השדה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      },
+      {
+        tex: "k_B T_{\\max} \\approx \\mu_B B",
+        text: {
+          en: "How warm an atom may be and still stay in a magnetic trap. μ_B is the Bohr magneton, the strength of the atom as a magnet. The trap of 1985 was 25 mT deep, and that is only 17 mK. So the atoms had to be stopped first.",
+          he: "עד כמה אטום יכול להיות חם ועדיין להישאר במלכודת מגנטית. μ_B הוא המגנטון של בוהר, חוזק האטום כמגנט. עומק המלכודת של 1985 היה 25 mT, וזה רק 17 mK. לכן היה צריך קודם לעצור את האטומים.",
+        },
+      },
+      {
+        tex: "h = \\frac{v^2}{2g}",
+        text: {
+          en: "How high a released atom flies: the thermometer of 1988. At 240 µK a typical sodium atom goes up at 30 cm/s and climbs 4 mm, and the fastest go much higher. At 40 µK it climbs less than 1 mm. The light beam a centimetre up saw nothing.",
+          he: "לאיזה גובה טס אטום משוחרר: המדחום של 1988. ב־240 µK אטום נתרן טיפוסי עולה במהירות 30 cm/s ומטפס 4 mm, והמהירים ביותר מגיעים הרבה יותר גבוה. ב־40 µK הוא מטפס פחות מ־1 mm. אלומת האור שהייתה סנטימטר מעל לא ראתה כלום.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-maxwell-boltzmann-distribution" },
+      },
+    ],
+    table: {
+      title: { en: "The way down", he: "הדרך למטה" },
+      intro: {
+        en: "Temperatures from his Nobel Lecture, and the typical speed of an atom along one direction at each, calculated here.",
+        he: "טמפרטורות מהרצאת הנובל שלו, והמהירות הטיפוסית של אטום לאורך כיוון אחד בכל אחת מהן, בחישוב שלנו.",
+      },
+      header: [
+        { en: "Stage", he: "שלב" },
+        { en: "Temperature", he: "טמפרטורה" },
+        { en: "Typical speed", he: "מהירות טיפוסית" },
+      ],
+      rows: [
+        [{ en: "Sodium at room temperature", he: "נתרן בטמפרטורת החדר" }, "300 K", "330 m/s"],
+        [{ en: "Sodium brought to rest, 1985", he: "נתרן שהובא למנוחה, 1985" }, { en: "below 100 mK", he: "פחות מ־⁦100 mK⁩" }, { en: "below 6 m/s", he: "פחות מ־⁦6 m/s⁩" }],
+        [{ en: "The Doppler limit of sodium", he: "גבול דופלר של נתרן" }, "240 µK", "30 cm/s"],
+        [{ en: "Sodium, measured in 1988", he: "נתרן, מדידה מ־1988" }, "40 µK", "12 cm/s"],
+        [{ en: "Caesium, in Paris, 1990", he: "צסיום, בפריז, 1990" }, "2.5 µK", "1.3 cm/s"],
+      ],
+    },
+    links: [
+      { url: "https://www.nobelprize.org/prizes/physics/1997/phillips/biographical/", label: { en: "William Phillips, in his own words", he: "ויליאם פיליפס על עצמו, באנגלית" }, publisher: "The Nobel Prize" },
+      { url: "https://www.nobelprize.org/uploads/2018/06/phillips-lecture.pdf", label: { en: "Laser Cooling and Trapping of Neutral Atoms, Nobel Lecture", he: "הרצאת הנובל, 1997, באנגלית" }, publisher: "The Nobel Prize" },
+      { url: "https://www.nist.gov/nist-and-nobel/bill-phillips", label: { en: "Bill Phillips and his prize, by his own laboratory", he: "ביל פיליפס והפרס, מאת המעבדה שלו, באנגלית" }, publisher: "NIST" },
+      { url: "https://doi.org/10.1103/PhysRevLett.61.169", label: { en: "Atoms below the Doppler limit, 1988", he: "אטומים מתחת לגבול דופלר, 1988, באנגלית" }, publisher: "Physical Review Letters" },
+    ],
+    terms: ["laser-cooling", "doppler-effect", "photon-momentum", "temperature", "maxwell-boltzmann-distribution", "spectral-line", "spin", "bose-einstein-condensate", "absolute-zero"],
+  },
+  "eric-cornell": {
+    figures: [
+      figure("eric-cornell/jila-team.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "Five people and a printout", he: "חמישה אנשים ותדפיס" },
+        caption: {
+          en: "The group that made the first condensate, as printed in the journal of NIST in 1996. In the order of the original caption: Carl Wieman, Michael Matthews, Michael Anderson, Jason Ensher and Eric Cornell, who stands at the back in a dark shirt. They are looking at a picture of the peak.",
+          he: "הקבוצה שיצרה את העיבוי הראשון, כפי שנדפסה בכתב העת של ⁦NIST⁩ ב־1996. לפי הסדר בכיתוב המקורי: קרל וימן, מייקל מתיוז, מייקל אנדרסון, ג׳ייסון אנשר ואריק קורנל, שעומד מאחור בחולצה כהה. הם מביטים בתמונה של השיא.",
+        },
+        alt: {
+          en: "Five men gathered round a desk in a laboratory, two of them seated and three standing, one pointing at a printed sheet.",
+          he: "חמישה גברים סביב שולחן במעבדה, שניים יושבים ושלושה עומדים, ואחד מהם מצביע על דף מודפס.",
+        },
+      }),
+      figure("eric-cornell/jila-apparatus.avif", {
+        beside: "formulas",
+        at: 1,
+        title: { en: "Where are the vapours?", he: "איפה האדים?" },
+        caption: {
+          en: "The apparatus at JILA, printed in 1996. Visitors were disappointed, Cornell said: they looked for liquid helium and boiling vapours. Everything here is at room temperature except the atoms. They float in the glass cell in the middle, two and a half centimetres across, at about 300 nK. The lens beside it takes their picture.",
+          he: "המערכת ב־⁦JILA⁩, כפי שנדפסה ב־1996. המבקרים התאכזבו, סיפר קורנל: הם חיפשו הליום נוזלי ואדים. כל מה שרואים כאן נמצא בטמפרטורת החדר, חוץ מהאטומים. הם מרחפים בתא הזכוכית שבאמצע, שרוחבו שניים וחצי סנטימטרים, בטמפרטורה של כ־⁦300 nK⁩. העדשה שלידו מצלמת אותם.",
+        },
+        alt: {
+          en: "A close view of a small glass cell hanging under a shiny metal cylinder, with a video camera, rods, lenses and crumpled foil around it.",
+          he: "מבט מקרוב על תא זכוכית קטן שתלוי מתחת לגליל מתכת מבריק, וסביבו מצלמת וידאו, מוטות, עדשות ונייר כסף מקומט.",
+        },
+        term: "bose-einstein-condensate",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "n\\lambda^3 = 2.612",
+        text: {
+          en: "When an ideal gas condenses: n is the number of atoms per volume, and λ the length of their waves, which grows as the gas gets colder. There must be nearly three atoms in a cube one wave long. In Boulder the gas was thin, so it had to be very cold.",
+          he: "מתי גז אידאלי מתעבה: n הוא מספר האטומים ליחידת נפח, ו־λ אורך הגל שלהם, שגדל ככל שהגז קר יותר. בקובייה שצלעה גל אחד צריכים להיות כמעט שלושה אטומים. בבולדר הגז היה דליל, ולכן היה צריך להיות קר מאוד.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
+      },
+      {
+        tex: "U = \\mu\\,|\\vec B|",
+        text: {
+          en: "Why a magnetic trap holds an atom, and why it leaked. An atom whose magnet μ points against the field is pulled to where the field is weakest. Where B is zero it loses its direction and can turn over, and then it is pushed out. The TOP trap keeps that point circling around the cloud.",
+          he: "למה מלכודת מגנטית מחזיקה אטום, ולמה היא דלפה. אטום שהמגנט μ שלו מכוון נגד השדה נמשך למקום שבו השדה הכי חלש. במקום שבו B הוא אפס הוא מאבד את הכיוון ויכול להתהפך, ואז הוא נדחף החוצה. מלכודת ה־⁦TOP⁩ משאירה את הנקודה הזאת במעגל סביב הענן.",
+        },
+      },
+      {
+        tex: "\\frac{N_0}{N} = 1 - \\left(\\frac{T}{T_c}\\right)^3",
+        text: {
+          en: "The part of the atoms in the condensate, for an ideal gas in a bowl-shaped trap like his. At half the critical temperature T_c it is already seven eighths.",
+          he: "החלק של האטומים שנמצא בעיבוי, בגז אידאלי במלכודת בצורת קערה כמו שלו. בחצי מהטמפרטורה הקריטית T_c הוא כבר שבע שמיניות.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
+      },
+    ],
+    table: {
+      title: { en: "How long the waves become", he: "כמה ארוכים הגלים נעשים" },
+      intro: {
+        en: "The stages of the experiment of 1995, and the thermal wavelength of rubidium-87 at each temperature, calculated here.",
+        he: "שלבי הניסוי של 1995, ואורך הגל התרמי של רובידיום־87 בכל טמפרטורה, בחישוב שלנו.",
+      },
+      header: [
+        { en: "Stage", he: "שלב" },
+        { en: "Temperature", he: "טמפרטורה" },
+        { en: "Wavelength of an atom", he: "אורך הגל של אטום" },
+      ],
+      rows: [
+        [{ en: "Vapour in the cell", he: "אדים בתא" }, "300 K", "11 pm"],
+        [{ en: "After laser cooling", he: "אחרי קירור בלייזר" }, { en: "about 10 µK", he: "בערך ⁦10 µK⁩" }, "59 nm"],
+        [{ en: "The peak appears", he: "השיא מופיע" }, { en: "about 170 nK", he: "בערך ⁦170 nK⁩" }, "454 nm"],
+        [{ en: "Almost only condensate", he: "כמעט רק עיבוי" }, { en: "about 20 nK", he: "בערך ⁦20 nK⁩" }, "1.3 µm"],
+      ],
+    },
+    links: [
+      { url: "https://www.nobelprize.org/prizes/physics/2001/cornell/biographical/", label: { en: "Eric Cornell, in his own words", he: "אריק קורנל על עצמו, באנגלית" }, publisher: "The Nobel Prize" },
+      { url: "https://www.nobelprize.org/uploads/2018/06/cornellwieman-lecture.pdf", label: { en: "The Nobel Lecture with Carl Wieman, 2001", he: "הרצאת הנובל עם קרל וימן, 2001, באנגלית" }, publisher: "The Nobel Prize" },
+      { url: "https://archive.org/details/jresv101n4p419", label: { en: "Very Cold Indeed, his talk of 1996", he: "ההרצאה שלו מ־1996, Very Cold Indeed, באנגלית" }, publisher: "Internet Archive" },
+      { url: "https://doi.org/10.1126/science.269.5221.198", label: { en: "The first condensate, 1995", he: "העיבוי הראשון, 1995, באנגלית" }, publisher: "Science" },
+      { url: "https://www.nist.gov/nist-and-nobel/eric-cornell/prizes-legacy-eric-cornell", label: { en: "What came after the prize", he: "מה בא אחרי הפרס, באנגלית" }, publisher: "NIST" },
+    ],
+    terms: ["bose-einstein-condensate", "evaporative-cooling", "laser-cooling", "thermal-de-broglie-wavelength", "superfluidity", "vortex", "absolute-zero", "electric-dipole", "bose-einstein-distribution"],
+  },
+  "carl-wieman": {
+    figures: [
+      figure("carl-wieman/condensate-1995.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The peak of June 1995", he: "השיא מיוני 1995" },
+        caption: {
+          en: "The speeds of the rubidium atoms in Boulder at three temperatures, each lower than the one before. A point far from the middle of a surface stands for fast atoms, and the height says how many there are. The camera gave a flat shadow picture; the relief and the colours were added by computer.",
+          he: "המהירויות של אטומי הרובידיום בבולדר בשלוש טמפרטורות, כל אחת נמוכה מקודמתה. נקודה הרחק ממרכז המשטח מייצגת אטומים מהירים, והגובה אומר כמה כאלה יש. המצלמה נתנה תמונת צל שטוחה; את התבליט ואת הצבעים הוסיף מחשב.",
+        },
+        alt: {
+          en: "Three computer-drawn surfaces: a broad hill, a hill with a sharp peak in it, and a sharp peak that stands almost alone.",
+          he: "שלושה משטחים משורטטים במחשב: גבעה רחבה, גבעה ובתוכה שיא חד, ושיא חד שעומד כמעט לבדו.",
+        },
+        term: "bose-einstein-condensate",
+      }),
+      figure("carl-wieman/phet-diffusion.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "A simulation from PhET", he: "הדמיה של PhET" },
+        caption: {
+          en: "The diffusion simulation of the project Wieman founded in 2002. Two gases, one three times as hot as the other, wait on the two sides of a divider. The student chooses the numbers, removes the divider and watches what happens.",
+          he: "הדמיית הדיפוזיה של המיזם שווימן ייסד ב־2002. שני גזים, האחד חם פי שלושה מהשני, ממתינים משני עברי מחיצה. התלמיד בוחר את המספרים, מסיר את המחיצה ורואה מה קורה.",
+        },
+        alt: {
+          en: "A screen with a box divided in two, with small balls of one kind in each half, and controls for the number, mass, radius and starting temperature of the particles.",
+          he: "מסך ובו תיבה שמחולקת לשתיים, בכל חצי כדורים קטנים מסוג אחד, ולצידה פקדים למספר החלקיקים, למסה, לרדיוס ולטמפרטורה ההתחלתית.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\frac{N_0}{N} = 1 - \\left(\\frac{T}{T_c}\\right)^{3}",
+        text: {
+          en: "The share of the atoms that have gathered in the lowest state, for an ideal gas in a magnetic trap like the one in Boulder. It is zero at the critical temperature T_c. At half that temperature it is already 87.5 per cent. In a box with flat walls the power would be 3/2 instead of 3.",
+          he: "חלקם של האטומים שהתאספו במצב הנמוך ביותר, בגז אידאלי במלכודת מגנטית כמו זו שבבולדר. בטמפרטורה הקריטית T_c הוא אפס. בחצי הטמפרטורה הזאת הוא כבר 87.5 אחוז. בתיבה עם דפנות ישרות החזקה הייתה 3/2 במקום 3.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
+      },
+      {
+        tex: "\\lambda = \\frac{h}{\\sqrt{2\\pi m k_B T}}",
+        text: {
+          en: "The thermal wavelength: how far an atom of mass m spreads as a wave at temperature T. Condensation begins when it reaches about the distance between neighbours. That is why the gas has to be so cold, and why it helps to keep it dense.",
+          he: "אורך הגל התרמי: על פני איזה מרחק נמרח אטום בעל מסה m כגל, בטמפרטורה T. העיבוי מתחיל כשהוא מגיע בערך למרחק בין השכנים. לכן הגז חייב להיות כל כך קר, ולכן עוזר לשמור עליו צפוף.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
+      },
+      {
+        tex: "k_B T_D = \\frac{\\hbar\\Gamma}{2}",
+        text: {
+          en: "The limit of the simplest laser cooling, where Γ is the rate at which an excited atom gives off its light. For rubidium it is 146 millionths of a kelvin, and cleverer laser methods reach about ten. Light alone was not enough, so the atoms were moved to a magnetic trap and cooled by evaporation.",
+          he: "הגבול של קירור הלייזר הפשוט ביותר, כש־Γ הוא הקצב שבו אטום מעורר פולט את האור שלו. ברובידיום זה 146 מיליוניות הקלווין, ושיטות לייזר מתוחכמות יותר מגיעות לכעשר. האור לבדו לא הספיק, ולכן הועברו האטומים למלכודת מגנטית וקוררו באידוי.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      },
+    ],
+    table: {
+      title: { en: "Rubidium on the way down", he: "רובידיום בדרך למטה" },
+      intro: {
+        en: "Temperatures from the Boulder experiments. The speeds and wavelengths are computed here for a gas of rubidium that is not condensed.",
+        he: "הטמפרטורות הן מהניסויים בבולדר. המהירויות ואורכי הגל חושבו כאן לגז רובידיום שלא התעבה.",
+      },
+      header: [
+        { en: "Stage", he: "שלב" },
+        { en: "Temperature", he: "טמפרטורה" },
+        { en: "Typical speed (rms)", he: "מהירות אופיינית (rms)" },
+        { en: "Thermal wavelength", he: "אורך הגל התרמי" },
+      ],
+      rows: [
+        [{ en: "Vapour at room temperature", he: "אדים בטמפרטורת החדר" }, "300 K", "293 m/s", "0.011 nm"],
+        [{ en: "After laser cooling", he: "אחרי קירור בלייזר" }, "10 µK", "5.4 cm/s", "59 nm"],
+        [{ en: "Condensate appears, 1995", he: "העיבוי מופיע, 1995" }, "170 nK", "7.0 mm/s", "0.45 µm"],
+        [{ en: "Rubidium-85 experiment of 2000", he: "הניסוי ברובידיום־85, 2000" }, "3 nK", "0.94 mm/s", "3.5 µm"],
+      ],
+    },
+    links: [
+      { url: "https://www.nobelprize.org/prizes/physics/2001/wieman/biographical/", label: { en: "His own account of his life, 2002", he: "סיפור חייו במילותיו, באנגלית" }, publisher: "The Nobel Foundation" },
+      { url: "https://www.nobelprize.org/uploads/2018/06/cornellwieman-lecture.pdf", label: { en: "Nobel lecture with Eric Cornell, 2001", he: "הרצאת הנובל עם אריק קורנל, 2001, באנגלית" }, publisher: "The Nobel Foundation" },
+      { url: "https://doi.org/10.1126/science.269.5221.198", label: { en: "The paper on the first condensate, 1995", he: "המאמר על העיבוי הראשון, 1995, באנגלית" }, publisher: "Science" },
+      { url: "https://phet.colorado.edu/", label: { en: "The PhET simulations", he: "ההדמיות של PhET" }, publisher: "University of Colorado Boulder" },
+    ],
+    terms: ["bose-einstein-condensate", "laser-cooling", "evaporative-cooling", "absolute-zero", "thermal-de-broglie-wavelength", "bose-einstein-distribution", "superfluidity"],
+  },
+  "wolfgang-ketterle": {
+    figures: [
+      figure("wolfgang-ketterle/bec-1-apparatus.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "BEC 1 at MIT", he: "BEC 1 ב־MIT" },
+        caption: {
+          en: "The apparatus that Ketterle's group calls BEC 1, in Building 26 of MIT, photographed in 2020. The work that led to the Nobel Prize was done on it. Most of what is visible is optics and cables; the condensate itself would be smaller than a grain of sand.",
+          he: "המתקן שקבוצתו של קטרלה קוראת לו BEC 1, בבניין 26 של MIT, בצילום מ־2020. עליו נעשתה העבודה שהובילה לפרס נובל. רוב מה שרואים הוא אופטיקה וכבלים; העיבוי עצמו קטן מגרגיר חול.",
+        },
+        alt: {
+          en: "A laboratory crowded with cables, metal frames, lenses and black boxes on a large table, under a low ceiling.",
+          he: "מעבדה עמוסה בכבלים, במסגרות מתכת, בעדשות ובקופסאות שחורות על שולחן גדול, מתחת לתקרה נמוכה.",
+        },
+        term: "bose-einstein-condensate",
+      }),
+      figure("wolfgang-ketterle/vortex-lattice.avif", {
+        beside: "formulas",
+        at: 1,
+        title: { en: "A pattern of whirlpools", he: "תבנית של מערבולות" },
+        caption: {
+          en: "A turning condensate, photographed in Boulder. Every dark spot is the empty core of one vortex, and the vortices arrange themselves in triangles. Ketterle's group published pictures of this kind in 2001, with more than a hundred vortices in one cloud.",
+          he: "עיבוי מסתובב, בצילום מבולדר. כל כתם כהה הוא הליבה הריקה של מערבולת אחת, והמערבולות מסתדרות במשולשים. קבוצתו של קטרלה פרסמה ב־2001 תמונות מהסוג הזה, עם יותר ממאה מערבולות בענן אחד.",
+        },
+        alt: {
+          en: "A round, bright, grainy cloud on a dark ground, covered with small dark spots at equal distances from one another.",
+          he: "ענן עגול, בהיר וגרגירי על רקע כהה, מכוסה כתמים כהים קטנים במרחקים שווים זה מזה.",
+        },
+        term: "superfluidity",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\lambda = \\frac{h\\,t}{m\\,d}",
+        text: {
+          en: "The distance between the stripes when two condensates that were a distance d apart have spread into each other for a time t. It is de Broglie's wavelength for the speed d/t at which they meet. With sodium, 40 micrometres and 40 milliseconds it gives 17 micrometres. The group measured about 15.",
+          he: "המרחק בין הפסים כששני עיבויים שהיו במרחק d זה מזה התפשטו זה אל תוך זה במשך זמן t. זהו אורך הגל של דה ברויי למהירות d/t שבה הם נפגשים. בנתרן, עם 40 מיקרומטר ו־40 אלפיות השנייה, מתקבלים 17 מיקרומטר. הקבוצה מדדה בערך 15.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
+      },
+      {
+        tex: "\\oint \\vec v \\cdot d\\vec\\ell = n\\,\\frac{h}{m}",
+        text: {
+          en: "Go once around a vortex and add up the speed along the way: the result is a whole number n of portions h/m. For sodium one portion is 1.7 × 10⁻⁸ m²/s. A condensate cannot turn as a solid wheel does. It turns by filling with vortices of one portion each.",
+          he: "מקיפים מערבולת פעם אחת ומסכמים את המהירות לאורך הדרך: התוצאה היא מספר שלם n של מנות h/m. בנתרן מנה אחת היא ⁦1.7 × 10⁻⁸ m²/s⁩. עיבוי אינו יכול להסתובב כמו גלגל מוצק. הוא מסתובב בכך שהוא מתמלא במערבולות, כל אחת של מנה אחת.",
+        },
+      },
+      {
+        tex: "\\frac{N_0}{N} = 1 - \\left(\\frac{T}{T_c}\\right)^{3}",
+        text: {
+          en: "The condensed share of an ideal gas in a trap, at a temperature T below the critical T_c. In his first sodium experiment T_c was about 2 millionths of a kelvin, more than ten times as high as in Boulder, because the gas was much denser.",
+          he: "החלק המעובה של גז אידאלי במלכודת, בטמפרטורה T שמתחת לטמפרטורה הקריטית T_c. בניסוי הנתרן הראשון שלו הייתה T_c כ־2 מיליוניות הקלווין, יותר מפי עשרה מאשר בבולדר, כי הגז היה צפוף בהרבה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
+      },
+    ],
+    table: {
+      title: { en: "Two first condensates of 1995", he: "שני העיבויים הראשונים של 1995" },
+      intro: {
+        en: "As reported in the two papers and in the Nobel lectures. The density for rubidium is that at which the condensate first appeared; the one for sodium is inside the condensate.",
+        he: "לפי שני המאמרים והרצאות הנובל. הצפיפות של הרובידיום היא זו שבה הופיע העיבוי לראשונה; זו של הנתרן היא בתוך העיבוי.",
+      },
+      header: [
+        { en: "Quantity", he: "גודל" },
+        { en: "Boulder, rubidium-87", he: "בולדר, רובידיום־87" },
+        { en: "MIT, sodium", he: "MIT, נתרן" },
+      ],
+      rows: [
+        [{ en: "Date", he: "תאריך" }, { en: "5 June 1995", he: "5 ביוני 1995" }, { en: "29 September 1995", he: "29 בספטמבר 1995" }],
+        [{ en: "Temperature of condensation", he: "טמפרטורת העיבוי" }, "170 nK", "2 µK"],
+        [{ en: "Atoms in the condensate", he: "אטומים בעיבוי" }, "2,000", "500,000"],
+        [{ en: "Atoms per cubic centimetre", he: "אטומים לסנטימטר מעוקב" }, "2.6 × 10¹²", { en: "more than 10¹⁴", he: "יותר מ־10¹⁴" }],
+      ],
+    },
+    links: [
+      { url: "https://www.nobelprize.org/prizes/physics/2001/ketterle/biographical/", label: { en: "His own account of his life, 2002", he: "סיפור חייו במילותיו, באנגלית" }, publisher: "The Nobel Foundation" },
+      { url: "https://www.nobelprize.org/uploads/2018/06/ketterle-lecture.pdf", label: { en: "Nobel lecture, with a page of the laboratory notebook, 2001", he: "הרצאת הנובל, ובה עמוד ממחברת המעבדה, 2001, באנגלית" }, publisher: "The Nobel Foundation" },
+      { url: "https://doi.org/10.1103/PhysRevLett.75.3969", label: { en: "The paper on the sodium condensate, 1995", he: "המאמר על העיבוי בנתרן, 1995, באנגלית" }, publisher: "Physical Review Letters" },
+      { url: "https://www.rle.mit.edu/people/wolfgang-ketterle/", label: { en: "His page at MIT", he: "הדף שלו ב־MIT, באנגלית" }, publisher: "MIT Research Laboratory of Electronics" },
+    ],
+    terms: ["bose-einstein-condensate", "matter-wave-interferometry", "superfluidity", "evaporative-cooling", "laser-cooling", "de-broglie-wavelength", "fermi-dirac-distribution", "absolute-zero"],
+  },
+  "erwin-schrodinger": {
+    figures: [
+      figure("erwin-schrodinger/lorentz-letter.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "Lorentz writes to Schrödinger, 1926", he: "לורנץ כותב לשרדינגר, 1926" },
+        caption: {
+          en: "A page of the letter Hendrik Lorentz sent on 19 June 1926. The sign ψ, on nearly every line, is Schrödinger's wave. In the margin the older man has written that it is not necessary to read all this closely; only equations (29) and (30) matter.",
+          he: "עמוד מהמכתב ששלח הנדריק לורנץ ב־19 ביוני 1926. הסימן ψ, שמופיע כמעט בכל שורה, הוא הגל של שרדינגר. בשוליים כתב לורנץ, המבוגר מביניהם, שאין צורך לקרוא את כל זה בעיון; רק המשוואות (29) ו־(30) חשובות.",
+        },
+        alt: {
+          en: "A handwritten page in German with many equations with the letter psi and partial derivatives, numbered 27 and 28, and a line of writing up the margin.",
+          he: "עמוד בכתב יד בגרמנית ובו משוואות רבות עם האות פסי ונגזרות חלקיות, ממוספרות 27 ו־28, ושורת כתב לאורך השוליים.",
+        },
+        term: "wave-packet",
+      }),
+      figure("erwin-schrodinger/dublin-1942.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "On the steps in Dublin, 1942", he: "על המדרגות בדבלין, 1942" },
+        caption: {
+          en: "Scientists at the Dublin Institute for Advanced Studies in 1942. Schrödinger is in the front row with his legs crossed, beside Arthur Eddington. In the same row sit Paul Dirac, with whom he shared the Nobel Prize, Éamon de Valera, the head of government, and the mathematician Sheila Tinney.",
+          he: "מדענים במכון ללימודים מתקדמים בדבלין, 1942. שרדינגר יושב בשורה הראשונה ברגליים משולבות, ליד ארתור אדינגטון. באותה שורה יושבים פול דיראק, שותפו לפרס נובל, ראש הממשלה איימון דה ואלירה והמתמטיקאית שילה טיני.",
+        },
+        alt: {
+          en: "An old group photograph on the steps of a house: eight people seated in front, a young woman first among them, and several rows of men standing behind.",
+          he: "תצלום קבוצתי ישן על מדרגות בית: שמונה אנשים יושבים מלפנים, ובהם אישה צעירה, ומאחוריהם כמה שורות של גברים עומדים.",
+        },
+      }),
+      figure("erwin-schrodinger/what-is-life-notice.avif", {
+        beside: "formulas",
+        at: 2,
+        title: { en: "Three Fridays in February", he: "שלושה ימי שישי בפברואר" },
+        caption: {
+          en: "The notice in The Irish Times for the lectures What Is Life?, given for the Dublin institute in the physics theatre of Trinity College on 5, 12 and 19 February 1943, at half past four. The book appeared in the following year.",
+          he: "המודעה בעיתון ״אייריש טיימס״ על ההרצאות ״מה הם החיים?״, שנשא מטעם המכון בדבלין באולם הפיזיקה של טריניטי קולג׳ ב־5, ב־12 וב־19 בפברואר 1943, בארבע וחצי. הספר יצא לאור בשנה שאחריה.",
+        },
+        alt: {
+          en: "A small printed newspaper notice headed Dublin Institute for Advanced Studies, announcing three public lectures by Professor Erwin Schrodinger on What Is Life?",
+          he: "מודעת עיתון קטנה בכותרת ⁦Dublin Institute for Advanced Studies⁩, שמכריזה על שלוש הרצאות פומביות של פרופסור ארווין שרדינגר בנושא ⁦What Is Life?⁩",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "i\\hbar\\,\\frac{\\partial \\psi}{\\partial t} = -\\frac{\\hbar^2}{2m}\\nabla^2\\psi + V\\psi",
+        text: {
+          en: "The Schrödinger equation for one particle of mass m in a potential V. It says how the wave ψ changes from one moment to the next. For a free particle it makes a wave packet move at the speed of the particle and slowly spread.",
+          he: "משוואת שרדינגר לחלקיק אחד בעל מסה m בפוטנציאל V. היא אומרת איך הגל ψ משתנה מרגע לרגע. בחלקיק חופשי היא גורמת לחבילת גלים לנוע במהירות החלקיק ולהתרחב לאט.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "wave-packets-and-group-velocity" },
+      },
+      {
+        tex: "E_n = -\\frac{13.6\\ \\mathrm{eV}}{n^2}",
+        text: {
+          en: "The energies of hydrogen, for n = 1, 2, 3 and so on. Bohr had found them in 1913 by allowing only certain orbits. In Schrödinger's paper nothing is forbidden by hand: other energies give waves that grow without limit far from the nucleus.",
+          he: "האנרגיות של המימן, עבור n = 1, 2, 3 וכן הלאה. בוהר מצא אותן ב־1913 כשהתיר רק מסלולים מסוימים. במאמר של שרדינגר שום דבר אינו נאסר ביד: אנרגיות אחרות נותנות גלים שגדלים בלי גבול הרחק מהגרעין.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
+      },
+      {
+        tex: "-S = k\\,\\ln\\frac{1}{D}",
+        text: {
+          en: "The formula behind negative entropy in What Is Life?. D is Boltzmann's number of arrangements, taken as a measure of disorder, so 1/D measures order. What an organism really needs from its food is free energy, as Schrödinger granted in a note: it takes in matter of low entropy and gives off heat.",
+          he: "הנוסחה שמאחורי האנטרופיה השלילית בספר ״מה הם החיים?״. D הוא מספר הסידורים של בולצמן, שנחשב כאן למידה של אי־סדר, ולכן 1/D מודד סדר. מה שיצור חי צריך באמת מהמזון הוא אנרגיה חופשית, כפי שהודה שרדינגר בהערה: הוא קולט חומר בעל אנטרופיה נמוכה ופולט חום.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "thermodynamics-meets-life" },
+      },
+    ],
+    table: {
+      title: { en: "The hydrogen atom from the equation", he: "אטום המימן מתוך המשוואה" },
+      intro: {
+        en: "The lowest energies, computed here, and how many independent waves share each one (without the spin of the electron). The energies are Bohr's. The count of the waves is new.",
+        he: "האנרגיות הנמוכות ביותר, בחישוב שלנו, וכמה גלים בלתי תלויים חולקים כל אחת מהן (בלי הספין של האלקטרון). האנרגיות הן אלה של בוהר. מספר הגלים הוא החידוש.",
+      },
+      header: [{ en: "n", he: "n" }, { en: "Energy", he: "אנרגיה" }, { en: "Independent waves", he: "גלים בלתי תלויים" }],
+      rows: [
+        ["1", "−13.6 eV", "1"],
+        ["2", "−3.40 eV", "4"],
+        ["3", "−1.51 eV", "9"],
+        ["4", "−0.85 eV", "16"],
+      ],
+    },
+    links: [
+      { url: "https://www.nobelprize.org/prizes/physics/1933/schrodinger/biographical/", label: { en: "Biography at the Nobel site", he: "ביוגרפיה באתר פרס נובל, באנגלית" }, publisher: "The Nobel Foundation" },
+      { url: "https://schroedinger100.univie.ac.at/treasures-from-the-archive", label: { en: "Treasures from his archive in Vienna", he: "אוצרות מהארכיון שלו בווינה, באנגלית" }, publisher: "University of Vienna" },
+      { url: "https://doi.org/10.1002/andp.19263840404", label: { en: "The first of the four papers of 1926, in German", he: "הראשון מארבעת המאמרים של 1926, בגרמנית" }, publisher: "Annalen der Physik" },
+      { url: "https://www.nobelprize.org/prizes/medicine/1962/perspectives/", label: { en: "What Is Life? and the discovery of the double helix", he: "״מה הם החיים?״ וגילוי הסליל הכפול, באנגלית" }, publisher: "The Nobel Foundation" },
+      { url: "https://doi.org/10.1002/bewi.70017", label: { en: "Gronau and Gronau, 2026, on the accusations and their sources, in German", he: "גרונאו וגרונאו, 2026, על ההאשמות ועל מקורותיהן, בגרמנית" }, publisher: "Berichte zur Wissenschaftsgeschichte" },
+    ],
+    terms: ["wave-packet", "matter-wave", "de-broglie-wavelength", "entropy", "gibbs-free-energy", "standing-wave", "ground-state", "superposition-principle", "dissipative-structure"],
+  },
+  "ilya-prigogine": {
+    figures: [
+      figure("ilya-prigogine/benard-cells.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "Cells in a heated layer", he: "תאים בשכבה מחוממת" },
+        caption: {
+          en: "Bénard cells seen from the side, in a computer calculation for a thin layer of air between a warm floor and a cool ceiling. The arrows show how the air moves: up in narrow streams, down between them, in neighbouring rolls that turn opposite ways. Below a threshold the air would lie still and only conduct the heat.",
+          he: "תאי בנאר במבט מהצד, בחישוב מחשב לשכבה דקה של אוויר בין רצפה חמה לתקרה קרירה. החצים מראים איך האוויר נע: למעלה בזרמים צרים, למטה ביניהם, בגלילים שכנים שמסתובבים בכיוונים מנוגדים. מתחת לסף היה האוויר עומד במקומו ורק מוליך את החום.",
+        },
+        alt: {
+          en: "A wide, low strip filled with small arrows that form a row of rolls, with strong streams rising between some of them.",
+          he: "רצועה רחבה ונמוכה מלאה חצים קטנים שיוצרים שורה של גלילים, וביניהם זרמים חזקים שעולים.",
+        },
+        term: "dissipative-structure",
+      }),
+      figure("ilya-prigogine/belousov-zhabotinsky.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "A chemical clock in a dish", he: "שעון כימי בצלחת" },
+        caption: {
+          en: "The reaction of Belousov and Zhabotinsky in a dish, photographed in Toronto in 2004. Rings spread from a few points through a liquid that began the same everywhere. The pattern lasts only until the starting chemicals are used up, because nothing new flows in.",
+          he: "התגובה של בלוסוב וז׳בוטינסקי בצלחת, בצילום מטורונטו, 2004. טבעות מתפשטות מכמה נקודות בנוזל שהיה בהתחלה אחיד בכל מקום. התבנית מתקיימת רק עד שחומרי המוצא נגמרים, כי שום דבר חדש אינו זורם פנימה.",
+        },
+        alt: {
+          en: "A round glass dish seen from above, with many thin wavy rings, one inside another, around several centres.",
+          he: "צלחת זכוכית עגולה במבט מלמעלה, ובה טבעות דקות וגליות רבות, זו בתוך זו, סביב כמה מרכזים.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "dS = d_eS + d_iS, \\qquad d_iS \\ge 0",
+        text: {
+          en: "The second law for a system that exchanges energy and matter. The entropy S changes by what crosses the border, d_eS, and by what is produced inside, d_iS. The part produced inside is never negative. The part that crosses the border can be, so a system can keep or gain order while its surroundings pay for it.",
+          he: "החוק השני למערכת שמחליפה אנרגיה וחומר עם הסביבה. האנטרופיה S משתנה במה שעובר את הגבול, d_eS, ובמה שנוצר בפנים, d_iS. החלק שנוצר בפנים לעולם אינו שלילי. החלק שעובר את הגבול יכול להיות שלילי, ולכן מערכת יכולה לשמור על סדר ואף להגביר אותו, והסביבה משלמת את המחיר.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "thermodynamics-meets-life" },
+      },
+      {
+        tex: "\\frac{d_iS}{dt} = \\sum_k J_k X_k",
+        text: {
+          en: "How fast entropy is produced: each flow J_k, for example of heat, times the force X_k that drives it. Close to equilibrium the flows are proportional to the forces, and then the steady state is the one in which this sum is as small as the conditions allow. Far from equilibrium the theorem does not hold.",
+          he: "באיזה קצב נוצרת אנטרופיה: כל זרם J_k, למשל של חום, כפול הכוח X_k שמניע אותו. קרוב לשיווי משקל הזרמים פרופורציוניים לכוחות, ואז המצב העמיד הוא זה שבו הסכום קטן ככל שהתנאים מאפשרים. רחוק משיווי משקל המשפט אינו תקף.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "thermodynamics-meets-life" },
+      },
+      {
+        tex: "\\frac{dx}{dt} = a - (b+1)\\,x + x^2 y, \\qquad \\frac{dy}{dt} = b\\,x - x^2 y",
+        text: {
+          en: "The Brusselator, with all its reaction rates set to 1. The amounts a and b are supplied from outside and kept constant; x and y are what the reaction makes. The term x²y is the step in which x helps to make more x. The steady state x = a, y = b/a loses its stability when b is larger than 1 + a².",
+          he: "הבריסלטור, כשכל קצבי התגובה שלו שווים ל־1. הכמויות a ו־b מסופקות מבחוץ ונשמרות קבועות; x ו־y הן מה שהתגובה מייצרת. האיבר x²y הוא השלב שבו x עוזר לייצר עוד x. המצב העמיד x = a, y = b/a מאבד את יציבותו כש־b גדול מ־1 + a².",
+        },
+      },
+    ],
+    table: {
+      title: { en: "A clock that starts at a threshold", he: "שעון שמתחיל לפעול בסף" },
+      intro: {
+        en: "The Brusselator with a = 1, solved numerically here. The threshold is at b = 2. The time is in units of the reaction rate.",
+        he: "הבריסלטור עם a = 1, בפתרון מספרי שלנו. הסף הוא ב־b = 2. הזמן נמדד ביחידות של קצב התגובה.",
+      },
+      header: [
+        { en: "Supply b", he: "ההספקה b" },
+        { en: "What x does in the end", he: "מה עושה x בסוף" },
+        { en: "Time of one swing", he: "זמן של תנודה אחת" },
+      ],
+      rows: [
+        ["1.5", { en: "settles at 1", he: "מתייצב על 1" }, "–"],
+        ["2.2", { en: "swings between 0.62 and 1.75", he: "מתנודד בין 0.62 ל־1.75" }, "6.4"],
+        ["2.5", { en: "swings between 0.49 and 2.51", he: "מתנודד בין 0.49 ל־2.51" }, "6.6"],
+        ["3", { en: "swings between 0.37 and 3.75", he: "מתנודד בין 0.37 ל־3.75" }, "7.2"],
+      ],
+    },
+    links: [
+      { url: "https://www.nobelprize.org/prizes/chemistry/1977/prigogine/biographical/", label: { en: "His own account of his work, 1977", he: "סיפור עבודתו במילותיו, 1977, באנגלית" }, publisher: "The Nobel Foundation" },
+      { url: "https://www.nobelprize.org/uploads/2018/06/prigogine-lecture.pdf", label: { en: "Nobel lecture: Time, structure and fluctuations, 1977", he: "הרצאת הנובל: זמן, מבנה ותנודות, 1977, באנגלית" }, publisher: "The Nobel Foundation" },
+      { url: "https://physicstoday.aip.org/obituaries/ilya-prigogine", label: { en: "Obituary, with what was disputed", he: "הספד, ובו גם מה שהיה שנוי במחלוקת, באנגלית" }, publisher: "Physics Today" },
+      { url: "https://doi.org/10.1073/pnas.71.1.192", label: { en: "Keizer and Fox, 1974, on the limits of his stability test", he: "קייזר ופוקס, 1974, על גבולות מבחן היציבות שלו, באנגלית" }, publisher: "PNAS" },
+    ],
+    terms: ["dissipative-structure", "entropy", "irreversible-process", "arrow-of-time", "second-law-of-thermodynamics", "fluctuation-dissipation-theorem", "chaos", "thermal-equilibrium"],
   },
 };

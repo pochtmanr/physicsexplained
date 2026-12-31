@@ -34604,5 +34604,1404 @@
       },
       "limits": "A wall at 300 K facing one at 77 K. The two known limits, dense and thin air, are joined by a simple rule. Currents in the air at high pressure are left out; in a wide gap they would raise that end of the curve."
     }
+  },
+  "deBroglieOverlap": {
+    "aria": "A row of rubidium atoms, each drawn as a wave packet {wavelength} wide, with {spacing} between neighbours. A second band shows the one wave of the lowest state, which holds {share} percent of the atoms",
+    "own": "each atom with its own wave",
+    "shared": "lowest state: one wave for all",
+    "wavelength": "Thermal wavelength λ",
+    "critical": "Condenses below",
+    "condensed": "In the lowest state",
+    "temperature": "Temperature",
+    "spacing": "Distance between atoms",
+    "guide": {
+      "items": {
+        "wavelength": {
+          "label": "Thermal wavelength",
+          "text": "The size of the wave packet of each atom at this temperature. The first ruler shows it on the scale of the picture. Four times colder makes it twice as long."
+        },
+        "degeneracy": {
+          "label": "nλ³",
+          "text": "The number of atoms in a cube one wavelength across, with n = 1/d³. In a box the gas condenses when it reaches 2.612."
+        },
+        "critical": {
+          "label": "Condenses below",
+          "text": "The critical temperature of an ideal gas of rubidium with this distance between its atoms."
+        },
+        "condensed": {
+          "label": "In the lowest state",
+          "text": "The share of the atoms in the state of lowest energy. In the picture that part of the packets has gone, their dots remain, and the wave in the second band has grown."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "From 10 µK, which laser cooling can reach, down to 20 nK."
+        },
+        "spacing": {
+          "label": "Distance between atoms",
+          "text": "The mean distance d, the cube root of the volume for each atom. The second ruler shows it."
+        }
+      },
+      "formulas": {
+        "wavelength": "The thermal wavelength of an atom of mass m.",
+        "criterion": "An ideal gas in a box condenses at this value."
+      },
+      "try": {
+        "1": "Start at 400 nK with the atoms 400 nm apart. A packet is 296 nm wide, and neighbours only just meet.",
+        "2": "Cool slowly. At 120 nK the waves cover one another completely, and the lowest state is still as good as empty. Below 116 nK it fills.",
+        "3": "Go down to 58 nK, half that temperature. The lowest state holds 65 % of the atoms.",
+        "4": "Move the atoms to 800 nm apart at 58 nK. The condensate is gone. A gas twice as wide in every direction has to be four times colder."
+      },
+      "limits": "The row is a slice 4 µm long through a gas in a box, and it stands for all three directions. A real atom has no fixed packet: the drawing gives each one a width of one thermal wavelength and a ripple of the same length to make the size visible. Forces between the atoms are left out. Which atoms join the shared wave has no meaning, since identical atoms cannot be told apart."
+    }
+  },
+  "condensateFraction": {
+    "aria": "Share of a gas of rubidium atoms in its lowest state against temperature. At {T} nanokelvin a gas in a box has {box} there and a gas in a trap {trap}",
+    "yAxis": "Share in the lowest state",
+    "xAxis": "T, nK",
+    "boxName": "in a box",
+    "trapName": "in a trap",
+    "box": "Lowest state, box",
+    "trap": "Lowest state, trap",
+    "boxTc": "Critical, box",
+    "trapTc": "Critical, trap",
+    "temperature": "Temperature",
+    "density": "Density in the box",
+    "atoms": "Atoms in the trap",
+    "frequency": "Trap frequency",
+    "guide": {
+      "items": {
+        "box": {
+          "label": "Lowest state, box",
+          "text": "The share of the atoms in the lowest state of a box with hard walls, the dashed curve."
+        },
+        "trap": {
+          "label": "Lowest state, trap",
+          "text": "The same for a harmonic trap, in which the force grows in proportion to the distance from the middle. This is the unbroken curve."
+        },
+        "boxTc": {
+          "label": "Critical temperature, box",
+          "text": "Where the dashed curve reaches zero, marked by a dot on the axis. It follows from the density alone."
+        },
+        "trapTc": {
+          "label": "Critical temperature, trap",
+          "text": "Where the unbroken curve reaches zero. It follows from the number of atoms and the trap frequency. No density appears."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Moves the dashed upright line."
+        },
+        "density": {
+          "label": "Density in the box",
+          "text": "Atoms per cubic centimetre. Air at room temperature has 2.4 × 10¹⁹ molecules in the same volume."
+        },
+        "atoms": {
+          "label": "Atoms in the trap",
+          "text": "All of them, in every state. Eight times as many atoms double the critical temperature."
+        },
+        "frequency": {
+          "label": "Trap frequency",
+          "text": "How many times a second an atom swings through the trap. For a trap that is stiffer in one direction it is the geometric mean of the three frequencies."
+        }
+      },
+      "formulas": {
+        "box": "The lowest state of a box.",
+        "trap": "The lowest state of a harmonic trap.",
+        "boxTc": "Critical temperature at density n.",
+        "trapTc": "Critical temperature of N atoms at trap frequency f."
+      },
+      "try": {
+        "1": "At the start both gases have a critical temperature of nearly 290 nK, and the temperature is half of it. The box has 65 % in its lowest state, the trap 87 %.",
+        "2": "Raise the temperature to 285 nK. Little is left in either, and at 290 nK nothing is. The condensate does not fade out over a range. It ends at a definite temperature.",
+        "3": "Set the density to 2.6 × 10¹² cm⁻³. The box now condenses only below 35 nK. The trap does not change.",
+        "4": "Bring the atoms in the trap down to 5,000, an eighth. The critical temperature halves, to 144 nK."
+      },
+      "limits": "Both curves are for an ideal gas of very many atoms. With 40,000 atoms in a trap, the finite number lowers the critical temperature by about 2 % and rounds the corner a little. Repulsion between the atoms lowers it by a few percent more. The start values of the trap are those of an experiment at JILA in 1996: 40,000 atoms and levels about 9 nK apart."
+    }
+  },
+  "becTimeOfFlight": {
+    "aria": "Picture of a cloud of rubidium atoms at {T} nanokelvin, {time} milliseconds after its trap was switched off, and a graph of the density along a line through it. The condensate holds {share} of the atoms",
+    "yAxis": "Atoms along the line, peak = 1",
+    "xAxis": "Position, µm",
+    "all": "all",
+    "thermalName": "thermal",
+    "share": "In the condensate",
+    "thermal": "Thermal cloud, half-width",
+    "condensate": "Condensate, half-width",
+    "temperature": "Temperature",
+    "flight": "Time of flight",
+    "guide": {
+      "items": {
+        "share": {
+          "label": "In the condensate",
+          "text": "The share of the atoms in the lowest state of the trap. In the graph it is the filled part between the two curves."
+        },
+        "thermal": {
+          "label": "Thermal cloud, half-width",
+          "text": "The rms distance from the middle, along one direction, of a gas with Maxwell's speeds at this temperature, as the camera shows it. The dashed curve is the thermal part of the cloud. Near and below the critical temperature it is a little narrower than this in the middle, because bosons crowd into the slow states."
+        },
+        "condensate": {
+          "label": "Condensate, half-width",
+          "text": "The same for the atoms of the lowest state. They spread as well, because a wave held in a small trap has a spread of speeds, but much more slowly."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "The temperature in the trap before it is switched off. The critical temperature of this trap is 289 nK."
+        },
+        "flight": {
+          "label": "Time of flight",
+          "text": "How long the atoms have flown freely when the picture is taken. The frame grows with the cloud, so read the size from the numbers on the axis."
+        }
+      },
+      "formulas": {
+        "width": "Mean square width of the thermal cloud after a time t.",
+        "ground": "The same for the lowest state of the trap."
+      },
+      "try": {
+        "1": "Set the time of flight to 0. About a quarter of the atoms are in the condensate, but the cloud is only a few micrometres wide and the camera shows one round blur.",
+        "2": "Let the atoms fly for 20 ms. The thermal cloud has grown to 100 µm, the condensate to 14 µm, and it stands out as a sharp peak.",
+        "3": "Raise the temperature to 290 nK. The peak is gone and one smooth hump is left. Lower it to 280 nK and the peak is back.",
+        "4": "Cool to 100 nK. The condensate holds 96 % of the atoms, and hardly any thermal cloud is left around it."
+      },
+      "limits": "The picture is calculated, not measured: 40,000 rubidium atoms without forces between them, in a trap of 187 Hz that is equally stiff in every direction, and a camera with an assumed blur of 5 µm rms. Real atoms repel one another, which makes a real condensate expand faster than this one. The real trap of 1995 was stiffer in one direction, and its condensate came out oval. The brightness of the picture is the square root of the density, so that the thin outer part can be seen."
+    }
+  },
+  "sunEarthEntropy": {
+    "aria": "Bands of sunlight coming in to a planet and infrared going out. The energy bands are equal. The planet sends out {ratio} times the entropy it receives, and as many times more photons",
+    "sunlight": "sunlight",
+    "planet": "planet",
+    "infrared": "infrared",
+    "energyRow": "energy",
+    "entropyRow": "entropy",
+    "photonRow": "photons",
+    "power": "Energy in, and out",
+    "temperature": "Planet radiates at",
+    "entropyIn": "Entropy in",
+    "entropyOut": "Entropy out",
+    "ratio": "Out for each one in",
+    "albedo": "Sunlight reflected",
+    "distance": "Distance from the Sun",
+    "times": "{n} × Earth's",
+    "guide": {
+      "items": {
+        "power": {
+          "label": "Energy in, and out",
+          "text": "Sunlight the whole planet absorbs each second. The same amount leaves as infrared, so the two bands of energy are equally wide."
+        },
+        "temperature": {
+          "label": "Planet radiates at",
+          "text": "The temperature at which a black sphere of the Earth's size gives off exactly what it absorbs. It belongs to the infrared that reaches space. The ground is warmer, because of the greenhouse effect."
+        },
+        "entropyIn": {
+          "label": "Entropy in",
+          "text": "Entropy carried by the absorbed sunlight each second. Radiation that left a surface at 5772 K carries little of it for each joule."
+        },
+        "entropyOut": {
+          "label": "Entropy out",
+          "text": "Entropy carried away by the infrared. The energy is the same, but the temperature is far lower."
+        },
+        "ratio": {
+          "label": "Out for each one in",
+          "text": "Entropy sent out divided by entropy received, which is the temperature of the Sun divided by that of the planet. It is also the number of infrared photons sent out for each photon of sunlight absorbed."
+        },
+        "albedo": {
+          "label": "Sunlight reflected",
+          "text": "The share of sunlight that clouds, ice and ground send straight back. About 30 % for the Earth."
+        },
+        "distance": {
+          "label": "Distance from the Sun",
+          "text": "Compared with the Earth's. Sunlight weakens with the square of the distance. Mars is at 1.5, Jupiter at a little over 5."
+        }
+      },
+      "formulas": {
+        "flow": "Entropy carried each second by radiation of power P from a black body at temperature T.",
+        "ratio": "The powers are equal, so only the two temperatures are left."
+      },
+      "try": {
+        "1": "Leave the Earth as it is. It takes in 1.21 × 10¹⁷ W of sunlight and sends out 22.7 times the entropy it receives.",
+        "2": "Raise the reflected share to 60 %, as for a planet covered with bright cloud. Less energy flows, the planet is colder, and the ratio rises to 26.1.",
+        "3": "Move the planet to 1.5 times the Earth's distance. Each photon of sunlight now becomes about 28 of infrared."
+      },
+      "limits": "The planet is taken as a black body at one temperature, with the Earth's size at every distance. The reflected sunlight is left out: it brings no energy, though scattering it makes some entropy too. In each row the wider flow fills the row, so bands of different rows cannot be compared. The number of photons shown is rounded."
+    }
+  },
+  "metabolicScaling": {
+    "aria": "Resting power against body mass for 422 mammals from 2 grams to 3.7 tonnes, both axes by powers of ten. The points lie along a line that rises less steeply than mass",
+    "massAxis": "body mass, kg",
+    "powerAxis": "resting power, W",
+    "mouse": "house mouse",
+    "human": "human",
+    "elephant": "Asian elephant",
+    "power": "Power on the line",
+    "perKilogram": "For each kilogram",
+    "scatter": "Typical spread",
+    "exponent": "Exponent",
+    "surface": "2/3",
+    "fit": "0.71 (best fit)",
+    "kleiber": "3/4",
+    "proportional": "1",
+    "mass": "Mass",
+    "guide": {
+      "items": {
+        "power": {
+          "label": "Power on the line",
+          "text": "Resting power that the line gives for the chosen mass. A single species can lie well above or below it."
+        },
+        "perKilogram": {
+          "label": "For each kilogram",
+          "text": "The same power divided by the mass. For every exponent below one it falls as animals get bigger."
+        },
+        "scatter": {
+          "label": "Typical spread",
+          "text": "The factor by which a species typically lies above or below the line. The smaller it is, the better the line fits."
+        },
+        "exponent": {
+          "label": "Exponent",
+          "text": "The slope of the line on these axes. Two thirds is what the surface area of the body would suggest, three quarters is Kleiber's rule, one would mean that every kilogram of every animal needs the same. Each line is the best one with that slope."
+        },
+        "mass": {
+          "label": "Mass",
+          "text": "Moves the marked point along the line, from 2 grams to 5 tonnes."
+        }
+      },
+      "formulas": {
+        "law": "Power P of an animal of mass M, compared with that of an animal of mass M₀. The exponent b is the slope of the line.",
+        "specific": "Power for each kilogram. With b = 3/4 it falls as the fourth root of the mass."
+      },
+      "try": {
+        "1": "Switch between 2/3 and 3/4 and watch the spread. It is × 1.56 for both. These data cannot tell which is right.",
+        "2": "Choose the exponent 1. The line misses the mice at one end and the elephant at the other, and the spread grows to × 2.42.",
+        "3": "With the best fit, move the mass from 20 g to 3.5 tonnes. The power for each kilogram falls from about 9 W to about 0.3 W."
+      },
+      "limits": "The points are all 422 mammals for which the AnAge database gives both a basal metabolic rate and the mass of the animals measured, one point for each species. The database collected them from many studies, and not every animal was measured under the same conditions. Related species resemble one another, which a simple fit like this one ignores. The power is that of an animal awake and at rest. An active one needs several times more."
+    }
+  },
+  "atpCoupling": {
+    "aria": "Free energy changes of an uphill reaction, of ATP splitting, and of the two together, drawn as three arrows. A graph shows how much free energy ATP gives against the ratio of ATP to ADP",
+    "energyAxis": "ΔG, kJ/mol",
+    "atpAxis": "ΔG of ATP → ADP, kJ/mol",
+    "ratioAxis": "[ATP]/[ADP]",
+    "uphillShort": "uphill",
+    "atpShort": "ATP",
+    "totalShort": "both",
+    "equilibriumShort": "equilibrium",
+    "uphill": "Glucose → its phosphate",
+    "atp": "ATP → ADP",
+    "total": "Both together",
+    "direction": "The pair runs",
+    "forward": "forward",
+    "backward": "backward",
+    "balance": "not at all",
+    "equilibrium": "ATP is spent at",
+    "highest": "Highest phosphate/glucose",
+    "atpRatio": "[ATP]/[ADP]",
+    "productRatio": "Phosphate/glucose",
+    "guide": {
+      "items": {
+        "uphill": {
+          "label": "Glucose → its phosphate",
+          "text": "Free energy change when free phosphate is fixed to glucose, for each mole. Where it is positive the reaction does not happen by itself. The dashed line in the graph is what ATP must give to pay for it."
+        },
+        "atp": {
+          "label": "ATP → ADP",
+          "text": "Free energy change when ATP is split into ADP and phosphate. It is negative over most of the range. The graph shows it against the ratio of the two concentrations."
+        },
+        "total": {
+          "label": "Both together",
+          "text": "The sum. An enzyme passes the phosphate directly from ATP to glucose, so the two steps can happen only as one."
+        },
+        "direction": {
+          "label": "The pair runs",
+          "text": "Forward when the sum is negative, backward when it is positive."
+        },
+        "equilibrium": {
+          "label": "ATP is spent at",
+          "text": "The ratio of ATP to ADP at which splitting ATP gives nothing. The open circle in the graph marks it. A living cell is more than a billion times away from it."
+        },
+        "highest": {
+          "label": "Highest phosphate/glucose",
+          "text": "The ratio of product to glucose at which the coupled reaction stops, for the chosen ratio of ATP to ADP. Without ATP it would stop at 4.7 × 10⁻⁶."
+        },
+        "atpRatio": {
+          "label": "[ATP]/[ADP]",
+          "text": "How well charged the cell is. In a red blood cell the ratio is about 13."
+        },
+        "productRatio": {
+          "label": "Phosphate/glucose",
+          "text": "Concentration of glucose 6-phosphate divided by that of glucose. The more product there is, the steeper the climb. In a red blood cell it is about 0.017."
+        }
+      },
+      "formulas": {
+        "reaction": "Free energy change of a reaction. Q is the ratio of product to reactant concentrations at the moment.",
+        "sum": "Two reactions that can happen only together add their changes, and only the sum decides."
+      },
+      "try": {
+        "1": "Start with the values of a red blood cell. The uphill step needs about 21 kJ/mol, ATP gives about 55, and the pair runs forward with some 34 to spare.",
+        "2": "Raise phosphate/glucose to 1000. The climb is now 49 kJ/mol, and ATP can still pay for it.",
+        "3": "Go back to 0.0158 and lower [ATP]/[ADP] step by step. Near 2.4 × 10⁻⁵ the sum passes zero and the pair turns round. The molecules are the same as before. What is gone is their distance from equilibrium."
+      },
+      "limits": "At 37 °C, with 1.0 mmol of free phosphate in a litre and with standard values for pH 7 (−30.5 and +13.8 kJ/mol), measured near 25 °C. The small change of these values with temperature and with magnesium is left out. The concentrations are those of a human red blood cell. A negative sum says that the reaction can run, and nothing about how fast. For that the cell needs the enzyme."
+    }
+  },
+  "benardCells": {
+    "aria": "A shallow layer of water heated from below with a difference of {dT} kelvin, seen from above, and a graph of the entropy it makes each second. Above a threshold of about 1 kelvin rolls appear and the layer makes more entropy than still water",
+    "fromAbove": "the layer from above",
+    "entropyAxis": "Entropy made, mW/(m²·K)",
+    "deltaAxis": "bottom warmer by, K",
+    "actual": "as it is",
+    "still": "if it stayed still",
+    "note": "a model, not to time",
+    "rayleigh": "Rayleigh number",
+    "threshold": "Threshold",
+    "pattern": "Pattern",
+    "rolls": "rolls",
+    "none": "none yet",
+    "gain": "Heat carried",
+    "entropy": "Entropy made",
+    "difference": "Bottom warmer by",
+    "guide": {
+      "items": {
+        "rayleigh": {
+          "label": "Rayleigh number",
+          "text": "Compares the lift of the warm water with the friction and the heat conduction that oppose it. At 1708 a layer between two plates begins to turn over."
+        },
+        "threshold": {
+          "label": "Threshold",
+          "text": "The temperature difference at which that happens for 5 mm of water at 20 °C. The upright dotted line in the graph marks it."
+        },
+        "pattern": {
+          "label": "Pattern",
+          "text": "The layer from above. One tint marks water that rises, the other water that sinks, and the strength of the tint shows how fast."
+        },
+        "gain": {
+          "label": "Heat carried",
+          "text": "Heat that crosses the layer, compared with what conduction alone would carry."
+        },
+        "entropy": {
+          "label": "Entropy made",
+          "text": "Entropy made each second under one square metre of the layer, because heat passes from the warm plate to the cool one. The dashed curve is what still water would make."
+        },
+        "difference": {
+          "label": "Bottom warmer by",
+          "text": "Temperature difference between the two plates. You can change it while the pattern grows."
+        }
+      },
+      "formulas": {
+        "rayleigh": "Buoyancy against viscosity and heat conduction, for a layer of depth d.",
+        "entropy": "Entropy made each second by a flow of heat from T_h to T_c."
+      },
+      "try": {
+        "1": "Let it run at 1.50 K. Within a few seconds rolls grow out of disturbances too small to see. The heat flow is 1.51 times that of still water.",
+        "2": "While the rolls are there, lower the difference to 0.70 K. The pattern fades: it lasts only as long as the flow that feeds it.",
+        "3": "Press Replay a few times at 1.50 K. Every run starts from other disturbances and ends in another arrangement of rolls. The threshold is certain, the arrangement is chance.",
+        "4": "Go to 2.00 K. The layer now makes 9.73 mW/(m²·K) of entropy, against 5.57 if it stayed still. The more orderly state makes more."
+      },
+      "limits": "The threshold is computed for water between two rigid plates. The pattern comes from the Swift–Hohenberg equation, a simplified model that has the right threshold and the right width of the rolls. It does not follow the water itself, and its time is not that of a real layer. The heat carried by the rolls is a theoretical estimate for a layer not far beyond its threshold. Bénard's own layer was open to the air, where surface tension takes part and the pattern is one of hexagons."
+    }
+  },
+  "trapLevels": {
+    "aria": "Bar chart of the number of atoms on each energy level of a trap. Below the critical temperature most of the 2,000 atoms are on the lowest level, although the thermal energy reaches several levels up. If the atoms could be told apart, the lowest level would hold only a few.",
+    "atomsAxis": "atoms on the level",
+    "levelAxis": "level, counted from the lowest",
+    "lowest": "On the lowest level",
+    "kT": "thermal energy kT",
+    "fullest": "On the fullest other level",
+    "thermal": "Thermal energy",
+    "levels": "{n} levels",
+    "critical": "Critical temperature",
+    "temperature": "Temperature",
+    "rule": "Atoms counted as",
+    "bosons": "identical bosons",
+    "named": "atoms with names",
+    "guide": {
+      "items": {
+        "lowest": {
+          "label": "On the lowest level",
+          "text": "Mean number of atoms in the single state of lowest energy, and their share of all 2,000. This is the condensate."
+        },
+        "fullest": {
+          "label": "On the fullest other level",
+          "text": "The other levels hold several states each, so some of them have many atoms. None ever has more than a few dozen when the atoms are bosons."
+        },
+        "thermal": {
+          "label": "Thermal energy",
+          "text": "The energy kT, measured in steps of the ladder. The dashed line stands at that height."
+        },
+        "critical": {
+          "label": "Critical temperature",
+          "text": "Where the pile begins, by the formula for a large number of atoms. With 2,000 the start is a little lower and not quite sharp."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "In billionths of a kelvin. The number of atoms does not change."
+        },
+        "rule": {
+          "label": "Atoms counted as",
+          "text": "Identical bosons, as rubidium-87 atoms are, or imagined atoms that could be told apart."
+        }
+      },
+      "formulas": {
+        "bosons": "Mean number of identical bosons on level k, which has g states. The chemical potential μ is set so that all the levels together hold 2,000.",
+        "critical": "Critical temperature of N atoms in a trap whose levels are hf apart."
+      },
+      "try": {
+        "1": "Start at 30 nK. The lowest level holds 1,600 atoms, 80% of all, although kT reaches 6.3 levels up.",
+        "2": "Switch to atoms with names. The lowest level keeps 6 or 7. The cold alone does not make the pile.",
+        "3": "Go back to bosons and warm slowly. At 50 nK 358 are left on the lowest level, at 57 nK only 7.",
+        "4": "Cool to 10 nK. The other levels are nearly empty, and 99% share one state."
+      },
+      "limits": "The trap is a model: equally strong in all directions, with 100 oscillations a second for rubidium-87. The atoms do not push on one another, which in a real condensate they do. Each step of the vertical scale is a factor of ten. Bars below half an atom are left out, and so are levels above 60."
+    }
+  },
+  "condensateFringes": {
+    "aria": "Two clouds of sodium atoms spread and overlap. Two condensates form evenly spaced dark and bright stripes. Two warm clouds only add up to a smooth hump. Below the picture is the density along a line.",
+    "densityAxis": "density (one cloud's peak = 1)",
+    "placeAxis": "place (µm)",
+    "spacing": "Stripe spacing",
+    "none": "no stripes",
+    "contrast": "Between the stripes",
+    "dark": "no atoms",
+    "smooth": "smooth, clouds add up",
+    "speed": "Relative speed",
+    "apart": "Distance at the start",
+    "time": "Time since release",
+    "source": "Clouds are",
+    "condensates": "two condensates",
+    "warm": "two warm clouds",
+    "run": "Repeat the experiment",
+    "guide": {
+      "items": {
+        "spacing": {
+          "label": "Stripe spacing",
+          "text": "From one bright stripe to the next. It is the de Broglie wavelength that belongs to the relative speed of the two clouds."
+        },
+        "contrast": {
+          "label": "Between the stripes",
+          "text": "Where the two waves are out of step they cancel, and no atoms are found there. In the middle of a bright stripe there are four times as many as from one cloud, not twice."
+        },
+        "speed": {
+          "label": "Relative speed",
+          "text": "Atoms from the two clouds that meet at one place have come different distances in the same time. Their speeds differ by this much, everywhere in the picture."
+        },
+        "apart": {
+          "label": "Distance at the start",
+          "text": "From the middle of one cloud to the middle of the other when the trap is switched off."
+        },
+        "time": {
+          "label": "Time since release",
+          "text": "The clouds fall, spread and run into each other during this time."
+        },
+        "source": {
+          "label": "Clouds are",
+          "text": "Two condensates, or two clouds of the same size above the critical temperature."
+        },
+        "run": {
+          "label": "Repeat the experiment",
+          "text": "The whole pattern lands at another place each time. The spacing does not change."
+        }
+      },
+      "formulas": {
+        "spacing": "Stripe spacing Λ after the time t, for atoms of mass m whose clouds were a distance d apart. h is Planck's constant.",
+        "density": "Density where two clouds of density n₁ and n₂ overlap. φ is the phase between them, different in every run."
+      },
+      "try": {
+        "1": "At 46 µm and 40 ms the stripes are 15.1 µm apart, as wide as in the first experiment, in 1997.",
+        "2": "Put the clouds closer, at 30 µm. The stripes get wider, 23.1 µm.",
+        "3": "Choose two warm clouds. The stripes are gone, though the atoms and the distance are the same.",
+        "4": "Go back to condensates and repeat the experiment a few times. The stripes move, but keep their spacing."
+      },
+      "limits": "The atoms are sodium-23. The clouds are drawn as simple humps that spread at 1.8 mm/s. Real condensates push themselves apart, so the shape differs and the spacing near the middle follows the formula only approximately. A real camera also blurs the dark stripes. In a warm cloud each atom still makes its own wave, but with its own phase, and the sum is smooth."
+    }
+  },
+  "filmFlow": {
+    "aria": "A beaker of liquid helium hangs above a bath of the same liquid. Below 2.17 kelvin a thin film carries the liquid up the inner wall, over the rim and down outside, until both levels are equal. The graph shows the level falling along a straight line.",
+    "levelAxis": "level above the bath (cm)",
+    "timeAxis": "time (hours)",
+    "ordinary": "siphon",
+    "noFilm": "no flow",
+    "pace": "half an hour each second",
+    "none": "none",
+    "level": "Level falls by",
+    "film": "Speed of the film",
+    "empty": "Levels equal after",
+    "never": "never",
+    "share": "Superfluid share",
+    "temperature": "Temperature",
+    "radius": "Radius of the beaker",
+    "guide": {
+      "items": {
+        "level": {
+          "label": "Level falls by",
+          "text": "How fast the liquid in the beaker sinks. It is the same at the start and just before the end, so the graph is a straight line."
+        },
+        "film": {
+          "label": "Speed of the film",
+          "text": "Mean speed of the liquid in a film 30 millionths of a millimetre thick."
+        },
+        "empty": {
+          "label": "Levels equal after",
+          "text": "Time until the liquid inside stands as high as the bath. Then the flow stops."
+        },
+        "share": {
+          "label": "Superfluid share",
+          "text": "Part of the liquid's density that flows without friction. Only this part moves in the film."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "The film flows only below 2.17 K. It is at its fastest below about 1.5 K."
+        },
+        "radius": {
+          "label": "Radius of the beaker",
+          "text": "A wider beaker has a longer rim, but holds much more liquid, so its level falls more slowly."
+        },
+        "pace": {
+          "label": "Half an hour each second",
+          "text": "The real thing takes hours."
+        }
+      },
+      "formulas": {
+        "rate": "Speed at which the level falls in a beaker of radius r. σ is the volume that crosses each metre of the rim in a second.",
+        "speed": "Speed of the liquid in a film of thickness d."
+      },
+      "try": {
+        "1": "At 1.4 K the level falls 1.08 cm each hour, and the beaker is level with the bath after 2.8 hours.",
+        "2": "Compare the straight line with the dashed curve, an ordinary liquid in a siphon. It slows down as the height that drives it shrinks.",
+        "3": "Warm to 2.0 K. The film still flows, but only half as fast.",
+        "4": "Warm above 2.17 K. The flow stops."
+      },
+      "limits": "The film is drawn enormously too thick and its marks move at a pace chosen for the eye. The rate, 7.5 × 10⁻⁵ cm³ a second for each centimetre of rim, was measured on clean glass below 1.5 K. How it falls towards 2.17 K is a model: in step with the superfluid share. Other walls and heights have given other rates, some of them much higher. Evaporation is left out."
+    }
+  },
+  "criticalSpeed": {
+    "aria": "Graph of the least energy of an excitation against its wavenumber. For liquid helium the curve rises, falls to a minimum and rises again. A straight line for a moving body crosses it only above 58 metres a second. For free atoms any speed is enough.",
+    "energyAxis": "energy (K)",
+    "waveAxis": "wavenumber (1/Å)",
+    "sound": "sound",
+    "roton": "roton minimum",
+    "free": "free atoms",
+    "body": "body at {v} m/s",
+    "verdict": "The body",
+    "drag": "can be slowed",
+    "noDrag": "feels no friction",
+    "limit": "Critical speed",
+    "speed": "Speed of the body",
+    "fluid": "Liquid",
+    "helium": "superfluid helium",
+    "freeAtoms": "atoms that ignore each other",
+    "guide": {
+      "items": {
+        "range": {
+          "label": "The body",
+          "text": "If the line rises above the curve anywhere, the body can hand over energy and is slowed. The shaded area shows where. Otherwise it has no way to lose energy."
+        },
+        "limit": {
+          "label": "Critical speed",
+          "text": "Slope of the steepest line from the corner that still stays under the curve, as a speed."
+        },
+        "speed": {
+          "label": "Speed of the body",
+          "text": "It sets the slope of the straight line, the energy that the body gives up when it hands over a certain momentum."
+        },
+        "fluid": {
+          "label": "Liquid",
+          "text": "The curve is the least energy that the liquid must take up along with that momentum. For helium it was measured with neutrons."
+        }
+      },
+      "formulas": {
+        "landau": "Landau's critical speed: the smallest ratio of energy E to momentum p among all the ways the liquid can be disturbed.",
+        "line": "Energy a heavy body gives up with the momentum p at speed v."
+      },
+      "try": {
+        "1": "At 40 m/s the line stays below the curve. Nothing can be stirred up in the helium.",
+        "2": "Raise the speed. At 58 m/s the line touches the dip, and above that the body feels friction.",
+        "3": "Choose atoms that ignore each other. Now the slowest body is slowed as well, since the curve starts out flat.",
+        "4": "So a condensate of such atoms would not be a superfluid. The push between the atoms is needed."
+      },
+      "limits": "The curve holds for liquid at the pressure of its own vapour, close to absolute zero. Energies are given as temperatures and momenta as wavenumbers, p = ħQ. The body is taken as heavy. In most experiments friction begins at much lower speeds, because the liquid forms small whirls, and these are not on the graph."
+    }
+  },
+  "evaporationCuts": {
+    "aria": "Atoms in a bowl-shaped trap, each at the height of its energy, beside a curve of their energies. The atoms above a dashed line are removed and the rest settle to a lower temperature. After ten cuts few atoms are left and they are far colder.",
+    "trap": "the trap",
+    "numberAxis": "atoms per unit of energy",
+    "energyAxis": "energy (kT at the start)",
+    "cut": "cut",
+    "before": "at the start",
+    "atoms": "Atoms left",
+    "temperature": "Temperature",
+    "ofStart": "{p} of the start",
+    "crowding": "Phase-space density",
+    "lost": "Next cut removes",
+    "cuts": "Cuts made",
+    "edge": "Height of the cut",
+    "guide": {
+      "items": {
+        "atoms": {
+          "label": "Atoms left",
+          "text": "Share of the atoms still in the trap."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Mean energy of the atoms that are left, after they have shared it out among themselves in collisions."
+        },
+        "crowding": {
+          "label": "Phase-space density",
+          "text": "How many atoms there are for each quantum state within reach, compared with the start. A condensate needs about one. It grows although atoms are lost."
+        },
+        "lost": {
+          "label": "Next cut removes",
+          "text": "Share of the atoms that stand above the dashed line now, in the shaded end of the curve."
+        },
+        "cuts": {
+          "label": "Cuts made",
+          "text": "Each cut takes away all atoms above the line. Then the rest collide until their energies are spread in the usual way again."
+        },
+        "edge": {
+          "label": "Height of the cut",
+          "text": "In units of kT at the current temperature, so the line comes down as the cloud cools."
+        }
+      },
+      "formulas": {
+        "share": "How the energies of atoms in such a trap are spread, with x = E/kT.",
+        "crowding": "Phase-space density D of N atoms at temperature T in this trap. It gains more from the cold than it loses with the atoms."
+      },
+      "try": {
+        "1": "Start with one cut at 4 kT. It takes 24% of the atoms and lowers the temperature by 26%.",
+        "2": "Make ten cuts. Of the atoms 6.6% are left, at 5.2% of the temperature. The phase-space density is 480 times as high.",
+        "3": "Cut at 8 kT instead. Ten cuts now cost only 13% of the atoms, but cool by just a quarter.",
+        "4": "Cut at 2 kT. The first cut already throws away two thirds."
+      },
+      "limits": "The trap is a bowl of the same shape at every depth (a harmonic trap), and the atoms behave as an ordinary gas. A real experiment lowers the cut smoothly. The fastest atoms leave as soon as collisions make them, and the higher the cut, the longer one waits. That waiting, and the atoms lost meanwhile, are in the next figure of this article."
+    }
+  },
+  "evaporationRace": {
+    "aria": "Graph of temperature against number of atoms, both on scales of powers of ten. A cloud of a billion atoms at 500 microkelvin cools as it loses atoms. With enough collisions its path reaches the region where it condenses. With too few it flattens out and the atoms are lost.",
+    "temperatureAxis": "temperature (µK)",
+    "atomsAxis": "atoms left",
+    "start": "start",
+    "condensate": "condensate",
+    "stalled": "too few collisions",
+    "outcome": "The cloud",
+    "condensed": "becomes a condensate",
+    "lost": "is lost",
+    "atoms": "Atoms left then",
+    "millions": "{n} million",
+    "none": "none",
+    "temperature": "Temperature then",
+    "time": "Time needed",
+    "lifetimes": "{n} lifetimes",
+    "edge": "Height of the cut",
+    "collisions": "Collisions per lifetime",
+    "guide": {
+      "items": {
+        "outcome": {
+          "label": "The cloud",
+          "text": "In the shaded region the atoms begin to condense. A cloud wins if its path gets there before the atoms run out."
+        },
+        "atoms": {
+          "label": "Atoms left then",
+          "text": "Number of atoms when the path reaches the shaded region."
+        },
+        "temperature": {
+          "label": "Temperature then",
+          "text": "Where the path enters the region. Fewer atoms have to be colder to condense."
+        },
+        "time": {
+          "label": "Time needed",
+          "text": "In lifetimes. After one lifetime, without any cooling, 37% of the atoms would still be in the trap."
+        },
+        "edge": {
+          "label": "Height of the cut",
+          "text": "Energy at which atoms leave, in kT at the current temperature. Higher means that each one takes away more, and that fewer collisions make such an atom."
+        },
+        "collisions": {
+          "label": "Collisions per lifetime",
+          "text": "How often an atom collides, at the start, before a stray molecule of the imperfect vacuum knocks it out of the trap."
+        }
+      },
+      "formulas": {
+        "slope": "How strongly the temperature T follows the number N if no atom is lost for nothing. κ is a little less than 1.",
+        "share": "Share of the collisions that throw an atom over the edge."
+      },
+      "try": {
+        "1": "Start with a cut at 7 kT and 1,000 collisions. The cloud condenses with 6.5 million atoms at 800 nK.",
+        "2": "Raise the cut to 10 kT. Too few atoms get that much energy, and the cloud dies out first.",
+        "3": "Keep 10 kT and raise the collisions to 20,000. Now the patient way is the best: 110 million atoms.",
+        "4": "Go down to 300 collisions. No height of the cut saves the cloud."
+      },
+      "limits": "A calculation for sodium, a billion atoms at 500 µK, in a trap with 17, 230 and 230 oscillations a second, like one used at MIT. The start is typical, not a particular run. The cut stays at the same number of kT. The dashed path has no losses. Losses are only those from stray molecules. Real clouds also lose atoms when three of them meet, and the last stretch needs Bose statistics, which the model leaves out."
+    }
+  },
+  "molassesCloud": {
+    "aria": "A cloud of rubidium atoms where crossed laser beams meet, beside a graph of its temperature. With light tuned half a linewidth below the line the cloud cools from 10 millikelvin to about 150 microkelvin in a few milliseconds.",
+    "cloudTitle": "8 mm across",
+    "temperatureAxis": "temperature",
+    "timeAxis": "time (ms)",
+    "floorLine": "floor at this tuning",
+    "pace": "1 s here = 0.8 ms",
+    "temperature": "temperature",
+    "floor": "floor",
+    "speed": "typical speed",
+    "photons": "photons per atom",
+    "none": "none",
+    "tuning": "Tuning",
+    "linewidths": "{value} linewidths",
+    "beams": "Beams",
+    "on": "on",
+    "off": "off",
+    "guide": {
+      "items": {
+        "temperature": {
+          "label": "Temperature",
+          "text": "Found from the spread of the speeds of the 200 atoms, averaged over the last 0.3 ms. The scale of the graph goes up by factors of ten."
+        },
+        "floor": {
+          "label": "Floor",
+          "text": "Where the friction of the light and the random kicks of the photons balance. It is lowest, 146 µK, half a linewidth below the line. Above the line there is none."
+        },
+        "speed": {
+          "label": "Typical speed",
+          "text": "The rms speed in the plane of the drawing. The stroke behind each atom shows how far it goes in 0.4 ms."
+        },
+        "photons": {
+          "label": "Photons per atom",
+          "text": "How many each atom has absorbed and sent out again. Every one leaves two small kicks of 5.9 mm/s."
+        },
+        "tuning": {
+          "label": "Tuning",
+          "text": "How far the frequency of the laser lies from the line of an atom at rest, in natural widths of the line (6.07 MHz). Below zero is below the line."
+        },
+        "beams": {
+          "label": "Beams",
+          "text": "Without light the atoms fly straight on and the temperature stays as it is."
+        },
+        "pace": {
+          "label": "Pace",
+          "text": "The experiment is shown about 1200 times slower than it happens."
+        }
+      },
+      "formulas": {
+        "floor": "Temperature of the balance for weak beams, with the tuning δ in linewidths.",
+        "limit": "Its lowest value, the Doppler limit, at half a linewidth below the line."
+      },
+      "try": {
+        "1": "Let it run at −0.5. The cloud falls from 10 mK to about 150 µK within some 4 ms, and then stays there.",
+        "2": "Tune to −1.5. The light takes hold more weakly, so the cooling is slower, and the floor is higher.",
+        "3": "Tune to +0.5. The same beams now drive the atoms apart and heat them.",
+        "4": "Cool the cloud first, then switch the beams off. The atoms drift apart, but slowly."
+      },
+      "limits": "The drawing has two dimensions and four beams, a real molasses three and six. The atoms are taken to have two energy levels, so the cooling below the Doppler limit that real rubidium shows is missing. The beams are weak, at a fiftieth of the saturation intensity. The kicks of single photons are drawn from a random generator with the right average size, and the 200 atoms do not meet each other."
+    }
+  },
+  "beamStop": {
+    "aria": "Two atoms fly against laser beams, above a graph of speed against distance. The atom whose light follows its line stops after 80 centimetres. The atom in light of a fixed colour loses only a little speed.",
+    "speedAxis": "speed (m/s)",
+    "distanceAxis": "distance flown (m)",
+    "follows": "light kept on the line",
+    "fixedLane": "light of one fixed colour",
+    "pace": "1 s here = {value} ms",
+    "distance": "stops after",
+    "time": "takes",
+    "photons": "photons",
+    "deceleration": "braking",
+    "fixed": "fixed light leaves",
+    "atom": "Atom",
+    "atoms": {
+      "Rb": "rubidium",
+      "Na": "sodium",
+      "Cs": "caesium"
+    },
+    "speed": "First speed",
+    "intensity": "Intensity",
+    "times": "{value} × saturation",
+    "guide": {
+      "items": {
+        "distance": {
+          "label": "Stops after",
+          "text": "Length of the flight to rest when the light is kept on the atom’s line all the way. The solid curve."
+        },
+        "time": {
+          "label": "Takes",
+          "text": "Time from the first photon to rest."
+        },
+        "photons": {
+          "label": "Photons",
+          "text": "The first speed divided by the speed one photon takes away. It does not depend on the intensity. Rounded to hundreds."
+        },
+        "deceleration": {
+          "label": "Braking",
+          "text": "Compared with the acceleration of free fall, g. Rounded to hundreds."
+        },
+        "fixed": {
+          "label": "Fixed light leaves",
+          "text": "Speed that is left after 1.5 m in light whose colour never changes. The dashed curve."
+        },
+        "atom": {
+          "label": "Atom",
+          "text": "Sets the mass, the wavelength and the width of the line."
+        },
+        "speed": {
+          "label": "First speed",
+          "text": "Speed with which the atom comes in. The fixed light is tuned for exactly this speed."
+        },
+        "intensity": {
+          "label": "Intensity",
+          "text": "In units of the saturation intensity. Above a few units more light hardly helps, since the atom needs time to let go of each photon."
+        },
+        "run": {
+          "label": "Pace",
+          "text": "Drag to move the two atoms along their paths. The flight is shown about a thousand times slower than it happens."
+        }
+      },
+      "formulas": {
+        "braking": "Deceleration by light on the line. The speed of one photon’s kick, times the photons scattered per second at the intensity s.",
+        "distance": "Way to rest with this steady deceleration."
+      },
+      "try": {
+        "1": "Watch rubidium at 300 m/s. Light that follows stops it in 80 cm. Fixed light lets go at once and leaves it at 279 m/s.",
+        "2": "Raise the intensity to 5. The atom stops in 48 cm, still with about 51,000 photons.",
+        "3": "Choose sodium. It is lighter and its line is broader, and 10 cm are enough.",
+        "4": "Choose caesium at 300 m/s with intensity 1. It would need 1.55 m, a little more than the bench."
+      },
+      "limits": "The light is taken to follow the atom perfectly, by a changing colour or by a magnetic field. A real apparatus keeps some reserve and is longer. Only the average push is computed. The atom also spreads sideways a little from the photons it sends out, which is not shown. The atom is treated as having two levels."
+    }
+  },
+  "lastDifferences": {
+    "aria": "Six bodies in an isolated box exchange heat with their neighbours. Beside them a graph shows that their energy stays the same, the work that could be drawn from them falls to zero, and their entropy rises to its highest value.",
+    "boxTitle": "isolated box",
+    "shareAxis": "share of the most possible",
+    "timeAxis": "time (minutes)",
+    "energyCurve": "energy",
+    "workCurve": "work left",
+    "entropyCurve": "entropy gained",
+    "pace": "1 s here = 9 minutes",
+    "range": "temperatures",
+    "energy": "energy",
+    "unchanged": "unchanged",
+    "work": "work left",
+    "entropy": "entropy gained",
+    "pattern": "At the start",
+    "patterns": {
+      "one": "one hot",
+      "half": "hot half",
+      "alternate": "alternating"
+    },
+    "hot": "Hot bodies",
+    "guide": {
+      "items": {
+        "range": {
+          "label": "Temperatures",
+          "text": "The coldest and the hottest body. Heat flows only along the bars between them."
+        },
+        "energy": {
+          "label": "Energy",
+          "text": "Nothing passes the wall, so the sum never changes. The dotted line at 100%."
+        },
+        "work": {
+          "label": "Work left",
+          "text": "The most that perfect engines could still draw from the six bodies, by running between them until all have one temperature. The solid curve."
+        },
+        "entropy": {
+          "label": "Entropy gained",
+          "text": "Growth of the total entropy since the start. The dashed curve ends where no more is possible."
+        },
+        "pattern": {
+          "label": "At the start",
+          "text": "Which bodies are hot. The others begin at 300 K."
+        },
+        "hot": {
+          "label": "Hot bodies",
+          "text": "Their temperature at the start."
+        },
+        "run": {
+          "label": "Pace",
+          "text": "Drag to move through the 90 minutes."
+        }
+      },
+      "formulas": {
+        "work": "Most work from N bodies of heat capacity C: what they hold above the common temperature that keeps the entropy as it is.",
+        "entropy": "Entropy still to be gained by plain evening out to the mean temperature."
+      },
+      "try": {
+        "1": "Let it run. All bodies end at 450 K. At the start 154.4 kJ of work could be drawn from them, at the end none.",
+        "2": "Choose alternating. The work at the start is the same 154.4 kJ, but it is gone within minutes, because every hot body touches two cold ones.",
+        "3": "Choose one hot body at 900 K. All end at 400 K, and the entropy has grown by 627 J/K.",
+        "4": "Set the hot bodies to 350 K. A small difference holds very little work."
+      },
+      "limits": "Each body has a heat capacity of 1000 J/K, about that of 2.6 kg of copper, and passes 1 W per kelvin of difference to each neighbour. The box stands for the picture of the nineteenth century, a closed world that settles down. It has no gravity and does not expand, and the real universe has both."
+    }
+  },
+  "coolingSky": {
+    "aria": "Graph of the temperature of the cosmic background radiation over the next two thousand billion years. With constant dark energy it falls by a factor of ten every forty billion years, until the sky is as cold as its horizon. Without dark energy it hardly falls.",
+    "temperatureAxis": "background temperature (K)",
+    "timeAxis": "billions of years from now",
+    "without": "without dark energy",
+    "with": "dark energy",
+    "horizonLine": "horizon",
+    "background": "background",
+    "horizon": "horizon",
+    "sky": "coldest sky",
+    "growth": "distances grown",
+    "none": "none",
+    "time": "Time from now",
+    "years": "{value} billion years",
+    "dark": "Dark energy",
+    "constant": "constant",
+    "noDark": "none",
+    "guide": {
+      "items": {
+        "background": {
+          "label": "Background",
+          "text": "Temperature of the radiation left over from the hot early universe. It is 2.725 K today and falls as distances grow."
+        },
+        "horizon": {
+          "label": "Horizon",
+          "text": "Temperature that theory gives the horizon of a universe with constant dark energy, about 2 × 10⁻³⁰ K. Nobody has measured it."
+        },
+        "sky": {
+          "label": "Coldest sky",
+          "text": "The higher of the two. Once the background is colder than the horizon, only the horizon counts."
+        },
+        "growth": {
+          "label": "Distances grown",
+          "text": "Factor by which distances between unbound groups of galaxies have grown since today."
+        },
+        "time": {
+          "label": "Time from now",
+          "text": "The present age of the universe is 13.8 billion years, so nearly the whole graph is future."
+        },
+        "dark": {
+          "label": "Dark energy",
+          "text": "Constant is what present measurements suggest. None shows a flat universe with matter only, starting with today’s rate of expansion."
+        }
+      },
+      "formulas": {
+        "cooling": "The background cools as distances a grow.",
+        "horizon": "Temperature of the horizon, with the expansion rate H that dark energy keeps up for ever."
+      },
+      "try": {
+        "1": "Move to 100 billion years. Distances have grown more than three hundred times, and the background is at 0.0085 K.",
+        "2": "Go on to about 1210 billion years. The background meets the line of the horizon.",
+        "3": "Choose no dark energy at 1000 billion years. The background is still at 0.12 K, and there is no lowest temperature."
+      },
+      "limits": "Computed for a flat universe with a Hubble constant of 67.4 km/s per megaparsec and 31.5% matter. It assumes that dark energy stays exactly constant for a time many times longer than the universe has existed, which nobody can check. Stars, black holes and their radiation are left out."
+    }
+  },
+  "dishPattern": {
+    "aria": "A dish of a model chemical reaction seen from above, beside a graph of how uneven it is. With enough supply the even mixture breaks up into a regular pattern of spots or stripes. When the supply is cut the pattern fades away.",
+    "dishTitle": "amount of X in the dish",
+    "contrastAxis": "unevenness",
+    "timeAxis": "time (model units)",
+    "pace": "1 s here = 2.4 units",
+    "state": "the dish is",
+    "states": {
+      "even": "even",
+      "growing": "beginning to divide",
+      "pattern": "patterned",
+      "fading": "fading",
+      "dead": "even again"
+    },
+    "contrast": "unevenness",
+    "threshold": "threshold",
+    "spacing": "spacing",
+    "supply": "Supply of B",
+    "feed": "Supply",
+    "feedOn": "on",
+    "feedCut": "cut off",
+    "guide": {
+      "items": {
+        "state": {
+          "label": "The dish is",
+          "text": "Whether the two substances are spread evenly or have parted into a pattern."
+        },
+        "contrast": {
+          "label": "Unevenness",
+          "text": "How far the amount of X differs from place to place, as a share of its value in the even mixture."
+        },
+        "threshold": {
+          "label": "Threshold",
+          "text": "Supply above which the even mixture is unstable. Below it every small difference dies out."
+        },
+        "spacing": {
+          "label": "Spacing",
+          "text": "Distance from one spot to the next near the threshold. It follows from the reaction and from how fast the two substances spread, not from the size of the dish, which is 48 by 30 units."
+        },
+        "supply": {
+          "label": "Supply of B",
+          "text": "Amount of the raw material B that is kept up everywhere in the dish. A stays at 4.5."
+        },
+        "feed": {
+          "label": "Supply",
+          "text": "Cutting it off stops both raw materials, A and B."
+        },
+        "pace": {
+          "label": "Pace",
+          "text": "Time and length are pure numbers in this model."
+        }
+      },
+      "formulas": {
+        "x": "X is fed in, used up, made from itself with the help of Y, and spreads.",
+        "y": "Y is made from X, used up, and spreads eight times faster.",
+        "threshold": "Supply at which the pattern begins."
+      },
+      "try": {
+        "1": "Watch the start at 8. For a while nothing seems to happen, then differences of one percent grow into a pattern.",
+        "2": "When the pattern stands, cut the supply. It is gone within a few units of time.",
+        "3": "Set the supply to 6 and press Replay. The dish stays even, however long you wait.",
+        "4": "Set the supply to 10. The pattern comes sooner and is stronger."
+      },
+      "limits": "This is the Brusselator, a model with two substances that was made to be simple. No real reaction follows it exactly. The dish has no walls, since its opposite edges are joined. The small differences at the start come from a random generator."
+    }
+  },
+  "flaskClock": {
+    "aria": "Amounts of two substances in a stirred flask against time, and against each other. Above a supply of two they swing for ever in the same loop.",
+    "loopTitle": "Y against X",
+    "amountAxis": "amounts",
+    "timeAxis": "time (model units)",
+    "pace": "1 s here = 3 units",
+    "state": "the flask",
+    "states": {
+      "settles": "settles down",
+      "swings": "keeps swinging"
+    },
+    "threshold": "threshold",
+    "peak": "peak of X",
+    "period": "period",
+    "none": "none",
+    "supply": "Supply of B",
+    "kick": "Add some X",
+    "guide": {
+      "items": {
+        "state": {
+          "label": "The flask",
+          "text": "Whether the swings die out or go on. In the picture of Y against X a lasting swing is a closed loop."
+        },
+        "threshold": {
+          "label": "Threshold",
+          "text": "Supply above which the steady mixture, the small ring, is unstable."
+        },
+        "peak": {
+          "label": "Peak of X",
+          "text": "Highest amount of X in a lasting swing. The solid curve against time."
+        },
+        "period": {
+          "label": "Period",
+          "text": "Time from one peak to the next, in the units of the model."
+        },
+        "supply": {
+          "label": "Supply of B",
+          "text": "Amount of the raw material B, kept constant. A stays at 1."
+        },
+        "kick": {
+          "label": "Add some X",
+          "text": "Puts 1.5 units of X into the flask at once."
+        },
+        "pace": {
+          "label": "Pace",
+          "text": "Time and amounts are pure numbers in this model."
+        }
+      },
+      "formulas": {
+        "x": "Change of X: supply, use, and growth from itself.",
+        "y": "Change of Y.",
+        "threshold": "Supply at which the swinging begins."
+      },
+      "try": {
+        "1": "Watch the start at 2.6. After a few swings every one is like the last.",
+        "2": "Press “Add some X” at any moment. The path leaves the loop and comes back to the same one.",
+        "3": "Lower the supply to 1.5. The swings die out and the flask comes to rest at the ring.",
+        "4": "Raise it to 3.4. The swings become sharp peaks with long pauses."
+      },
+      "limits": "This is the Brusselator, a model and not a real mixture. The supply is taken to be endless. In a closed flask the raw materials run out, and even the best chemical clock stops."
+    }
+  },
+  "cosmicEntropyBudget": {
+    "aria": "Chart of the parts of the entropy of the universe on a logarithmic axis. Very heavy black holes are far ahead, followed by black holes of stars, then light and neutrinos, dark matter and gravitational waves, and at the end gas and stars",
+    "axis": "Entropy, in units of k",
+    "part": "Part",
+    "entropy": "Entropy",
+    "share": "Share of the total",
+    "ratio": "Against the old light",
+    "choose": "Part",
+    "observable": "all we can see",
+    "withHorizon": "inside the cosmic horizon",
+    "parts": {
+      "horizon": "Cosmic horizon",
+      "supermassive": "Heaviest holes",
+      "stellar": "Holes of stars",
+      "photons": "Old light",
+      "neutrinos": "Neutrinos",
+      "darkMatter": "Dark matter",
+      "gravitons": "Gravity waves",
+      "gas": "Gas",
+      "stars": "Stars"
+    },
+    "guide": {
+      "items": {
+        "holes": {
+          "label": "Black holes",
+          "text": "Round marks. The heaviest holes sit in the centres of galaxies and have millions to billions of solar masses. The entropy of a hole grows with the square of its mass, so these few count for more than the many small ones."
+        },
+        "radiation": {
+          "label": "Radiation",
+          "text": "Square marks. The light and the neutrinos left from the hot beginning, and the gravitational waves that should have been left with them."
+        },
+        "matter": {
+          "label": "Matter",
+          "text": "Diamond marks. Gas, stars and dark matter. For dark matter it is a guess at a kind of particle nobody has found."
+        },
+        "horizon": {
+          "label": "Cosmic horizon",
+          "text": "The triangle, shown for the second boundary. The entropy a horizon of this size has by the formula for black holes."
+        },
+        "entropy": {
+          "label": "Entropy",
+          "text": "In units of the Boltzmann constant, here written k. Multiply by 1.38 × 10⁻²³ for J/K."
+        },
+        "share": {
+          "label": "Share of the total",
+          "text": "The entropy of this part divided by the sum of all parts shown. A share of 1 means that everything else is too small to change the first figures."
+        },
+        "ratio": {
+          "label": "Against the old light",
+          "text": "How many times the entropy of the cosmic microwave background in the same region."
+        },
+        "choose": {
+          "label": "Part",
+          "text": "Goes through the parts from the largest down. You can also tap a line."
+        },
+        "region": {
+          "label": "Boundary",
+          "text": "Everything we can see today, or the region from which light sent today will still reach us, together with its horizon. The second region is smaller, so its parts have less entropy."
+        }
+      },
+      "formulas": {
+        "light": "Entropy per volume of black-body radiation. It gives the line of the old light.",
+        "holes": "Entropy of a black hole from the area of its horizon."
+      },
+      "try": {
+        "1": "Read the share of the heaviest holes. It is 1 to every figure shown: all the rest together does not change it.",
+        "2": "Go down to the stars. They have about two ten-billionths of the entropy of the old light, although they are what we see of the universe.",
+        "3": "Compare the old light with the neutrinos. The two are nearly equal, because both come from the same hot beginning.",
+        "4": "Draw the boundary at the cosmic horizon. The horizon alone is some 10¹⁹ times ahead of the heaviest holes, and the share of everything else drops to almost nothing."
+      },
+      "limits": "The values are estimates by Egan and Lineweaver from 2010. The value for the stars is worked out from the density in their paper, because the total printed there is ten times too high for it. The marks at the ends of a line are the errors. For the holes of stars, dark matter and gravitational waves these reach over powers of ten. The length of a line starts from a value chosen for the drawing, so only the steps between the ends mean something. Black holes of middle weight in the outskirts of galaxies are left out: if they exist, they could hold more than all the rest."
+    }
+  },
+  "gravityClumping": {
+    "aria": "A square box with 160 particles seen from the front, and a graph of the change of entropy with time, split into a part for the places and a part for the speeds, with their sum",
+    "axis": "Entropy change per particle, k",
+    "time": "time",
+    "placesShort": "places",
+    "speedsShort": "speeds",
+    "totalShort": "sum",
+    "temperature": "Temperature",
+    "separation": "Mean distance",
+    "places": "Places",
+    "speeds": "Speeds",
+    "total": "Sum",
+    "gravity": "Gravity",
+    "off": "off",
+    "even": "start evenly spread",
+    "lump": "start in the middle",
+    "guide": {
+      "items": {
+        "temperature": {
+          "label": "Temperature",
+          "text": "The mean energy of motion compared with the start. Without gravity it cannot change, because the box lets no energy in or out."
+        },
+        "separation": {
+          "label": "Mean distance",
+          "text": "The average distance between two particles, with the side of the box as 1. In an evenly filled box it is 0.66."
+        },
+        "places": {
+          "label": "Places",
+          "text": "The box is divided into 64 cells. This part of the entropy is largest when all cells are equally full, and falls when the particles gather in a few."
+        },
+        "speeds": {
+          "label": "Speeds",
+          "text": "Faster particles are spread over a wider range of velocities, and that is entropy too. This part grows with the logarithm of the temperature."
+        },
+        "total": {
+          "label": "Sum",
+          "text": "Both parts together, counted from the start."
+        },
+        "gravity": {
+          "label": "Gravity",
+          "text": "The strength of the pull between the particles, from none to strong. A change acts at once on the particles where they are."
+        },
+        "start": {
+          "label": "Start",
+          "text": "All particles start with random velocities of the same average size, spread over the whole box or over a cube in the middle with half its side. Choosing starts the run again."
+        }
+      },
+      "formulas": {
+        "places": "The share of the particles in cell i is written pᵢ.",
+        "speeds": "The change for a gas of single particles whose temperature goes from T₀ to T."
+      },
+      "try": {
+        "1": "Watch the run with gravity at 0.6 from an even start. The places lose entropy, the speeds gain more, and the sum ends higher than it began.",
+        "2": "Set gravity to off and run again from an even start. All three lines stay near zero: this gas is already in equilibrium.",
+        "3": "Keep gravity off and start in the middle. The particles fill the box, and all of the gain belongs to the places.",
+        "4": "Let a clump form with strong gravity, then switch gravity off before the end. The clump flies apart, and the particles keep the speed they had gained."
+      },
+      "limits": "This is a simulation of 160 particles in three dimensions, drawn from the front, in a box with walls and in no particular units. The pull is made a little weaker at very short distances to keep the calculation stable. With so few particles the cells are filled unevenly by chance, and one temperature is used for all, so the entropies are estimates and the lines waver. The real universe has no walls: it expands, and its clouds lose energy by radiation."
+    }
+  },
+  "hawkingVersusCmb": {
+    "aria": "Two graphs. In the first, a sloping line divides masses of black holes that grow under a sky of a given temperature from those that shrink, with a ring at the chosen case. The second shows the entropy made by the hole, by the radiation and in all, against the ratio of the two temperatures. The sum touches zero only where the ratio is one",
+    "massAxis": "Mass, in Suns",
+    "skyAxis": "sky, K",
+    "today": "today",
+    "growsArea": "grows",
+    "shrinksArea": "shrinks",
+    "madeAxis": "Entropy made",
+    "ratioAxis": "sky / hole",
+    "holePart": "hole",
+    "skyPart": "radiation",
+    "totalPart": "sum",
+    "holeTemperature": "Hole",
+    "in": "Takes in",
+    "out": "Gives off",
+    "state": "The hole",
+    "grows": "grows",
+    "shrinks": "shrinks",
+    "balanced": "is in balance",
+    "balance": "In balance at",
+    "made": "Entropy made each second",
+    "age": "Age of the universe",
+    "years": "{n} years",
+    "mass": "Mass",
+    "sky": "Sky",
+    "skyToday": "Sky of today",
+    "makeBalance": "Balance",
+    "guide": {
+      "items": {
+        "holeTemperature": {
+          "label": "Temperature of the hole",
+          "text": "The Hawking temperature. It depends on the mass alone, and a heavier hole is colder."
+        },
+        "in": {
+          "label": "Takes in",
+          "text": "The power of the light that falls on a black surface as large as the horizon, from a sky at the chosen temperature."
+        },
+        "out": {
+          "label": "Gives off",
+          "text": "The power the same surface radiates at the temperature of the hole."
+        },
+        "state": {
+          "label": "Grows or shrinks",
+          "text": "Above the sloping line of the first graph the hole is colder than the sky and gains mass. Below it the hole is warmer and loses mass."
+        },
+        "balance": {
+          "label": "Mass in balance",
+          "text": "The mass of a hole that is just as warm as the sky. This is the sloping line. The balance does not hold itself: a hole slightly off it moves further away."
+        },
+        "made": {
+          "label": "Entropy made each second",
+          "text": "For the hole and the radiation together. In the second graph the hole's part and the radiation's part have opposite signs, and their sum, the full line, is never negative."
+        },
+        "age": {
+          "label": "Age of the universe",
+          "text": "When the background light has this temperature, if matter and a cosmological constant drive the expansion. Today it is 13.8 billion years."
+        },
+        "mass": {
+          "label": "Mass",
+          "text": "From 10⁻²⁰ solar masses, the mass of a small mountain, up to 10¹¹, about the heaviest known."
+        },
+        "sky": {
+          "label": "Sky",
+          "text": "The temperature of the light all around. Time runs towards the cold end."
+        },
+        "preset": {
+          "label": "Two special cases",
+          "text": "Sets the sky to today's 2.725 K, or makes it exactly as warm as the hole."
+        }
+      },
+      "formulas": {
+        "temperature": "The Hawking temperature of a hole of mass M.",
+        "made": "The sum in the second graph is the bracket, with x the temperature of the sky divided by that of the hole."
+      },
+      "try": {
+        "1": "Leave the mass at one Sun under the sky of today. It takes in 340 W and gives off 9 × 10⁻²⁹ W.",
+        "2": "Cool the sky until the hole begins to shrink. The universe is then about 320 billion years old.",
+        "3": "Press Balance. The entropy made drops to zero. Then move the sky a little to either side: the sum rises both ways.",
+        "4": "Go back to the sky of today and lower the mass to 10⁻¹⁰ Suns. This hole shrinks already. The line is crossed near 2 × 10⁻⁸ Suns, a little over half the mass of the Moon."
+      },
+      "limits": "The hole does not spin and is treated as a black surface of the size of its horizon. A real hole catches light from an area several times larger, and gives off its own radiation somewhat less evenly, so the powers are right only in size. Gas that falls in is left out, and near a real hole it matters far more than light. Radiation is left out of the expansion, which is safe for all ages shown. Hawking radiation has not been observed."
+    }
+  },
+  "farFutureTimeline": {
+    "aria": "Time line from 10 to the 8 up to 10 to the 110 years on a logarithmic axis. Three bars show how long stars, their remnants and black holes last, filled where tested physics is enough and as outlines beyond. A graph below shows the temperature of the sky, which falls steeply and then stays level",
+    "timeAxis": "years since the beginning",
+    "skyAxis": "Temperature of the sky, K",
+    "stars": "Stars",
+    "remnants": "Remnants of stars",
+    "holes": "Black holes",
+    "era": "Time of",
+    "eras": {
+      "stars": "stars",
+      "remnants": "remnants",
+      "holes": "black holes",
+      "dark": "thin radiation",
+      "coldRemnants": "cold remnants"
+    },
+    "sky": "Sky",
+    "gone": "Holes gone up to",
+    "floor": "Coldest the sky can get",
+    "time": "Time",
+    "years": "{n} years",
+    "decay": "protons decay in 10³⁷ years",
+    "stable": "protons never decay",
+    "guide": {
+      "items": {
+        "era": {
+          "label": "Time of",
+          "text": "What there mostly is at the chosen time. The borders are rough, and each era runs into the next."
+        },
+        "stars": {
+          "label": "Stars",
+          "text": "Until about 10¹⁴ years. By then the gas is used up and the smallest stars, which burn slowest, have gone out."
+        },
+        "remnants": {
+          "label": "Remnants of stars",
+          "text": "White dwarfs and neutron stars. Beyond about 10¹⁹ years their fate depends on whether protons decay, so the bar becomes an outline."
+        },
+        "holes": {
+          "label": "Black holes",
+          "text": "They last until Hawking radiation has carried them off. That radiation has never been observed, so the bar becomes an outline."
+        },
+        "sky": {
+          "label": "Sky",
+          "text": "The temperature of the background light, drawn below. It falls steeply once the expansion has become exponential, and then stays at the temperature of the cosmic horizon."
+        },
+        "gone": {
+          "label": "Holes gone up to",
+          "text": "The heaviest hole that would have evaporated by now, in solar masses, if it had been left alone from the start."
+        },
+        "floor": {
+          "label": "Coldest the sky can get",
+          "text": "The temperature of the horizon of a universe with a cosmological constant."
+        },
+        "time": {
+          "label": "Time",
+          "text": "Each step multiplies the time. The dashed upright line is today, 1.4 × 10¹⁰ years."
+        },
+        "protons": {
+          "label": "Protons",
+          "text": "The decay of the proton is predicted by some theories and has never been seen. The lifetime of 10³⁷ years is the choice of Adams and Laughlin. Or let protons last for ever."
+        }
+      },
+      "formulas": {
+        "lifetime": "The time a hole of mass M needs to evaporate when it takes in nothing.",
+        "floor": "The temperature of the cosmic horizon, with H the final expansion rate."
+      },
+      "try": {
+        "1": "Start at today and see how little of the axis lies behind you. All of the past fits in at the very beginning.",
+        "2": "Move to 10¹³ years. The sky has reached its lowest temperature, and stars are still shining.",
+        "3": "Go to 2 × 10⁶⁷ years. Holes of up to one solar mass are now gone.",
+        "4": "Go to 10⁵⁰ years and switch between the two cases for the proton. The remnants vanish or stay, and the black holes do not change."
+      },
+      "limits": "This is a calculation carried very far, and not a forecast to rely on. It assumes that the laws of physics stay as they are, that the cosmological constant is constant, that Hawking radiation exists, and in one case that protons decay. The borders between the eras follow Adams and Laughlin, 1997. Other possible events, such as a change of the vacuum itself, are left out. On the logarithmic axis the early eras look long: the time of stars is a vanishing part of the whole."
+    }
   }
 }

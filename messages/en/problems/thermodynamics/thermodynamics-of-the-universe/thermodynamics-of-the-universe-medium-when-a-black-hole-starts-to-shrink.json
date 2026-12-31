@@ -1,0 +1,53 @@
+{
+  "statement": "A black hole of one solar mass, 1.989 × 10³⁰ kg, is surrounded by nothing but the background light at 2.725 K. By what factor must the universe still grow before the hole starts to lose mass? Use ħ = 1.0546 × 10⁻³⁴ J·s, c = 2.998 × 10⁸ m/s, G = 6.674 × 10⁻¹¹ m³/(kg·s²) and k_B = 1.381 × 10⁻²³ J/K.",
+  "steps": {
+    "temperature": {
+      "prompt": "What is the temperature of the hole, in billionths of a kelvin (nK)?",
+      "hint": "T_H = ħc³/(8πGMk_B).",
+      "commonMistakes": [
+        "left out the 8π",
+        "used c² in place of c³"
+      ]
+    },
+    "growth": {
+      "prompt": "By what factor must lengths grow for the background light to be as cold as the hole?",
+      "hint": "The temperature of the light falls as one over the size of the universe.",
+      "commonMistakes": [
+        "let the temperature fall as the square of the size, as for a gas of atoms"
+      ]
+    },
+    "today": {
+      "prompt": "What mass would a hole need to be in balance with the light today?",
+      "hint": "Solve T_H = 2.725 K for M.",
+      "commonMistakes": [
+        "scaled the mass up from the solar mass, although a warmer hole is a lighter one"
+      ]
+    },
+    "approach": {
+      "prompt": "While the sky is warmer than the hole, the hole takes in light. What does this do to its temperature?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It rises, until hole and sky are equally warm.",
+          "why": "This is what ordinary bodies do. The mass is in the denominator of T_H, so a hole that gains energy gets colder."
+        },
+        {
+          "id": "b",
+          "text": "It stays the same, because nothing can leave the hole.",
+          "why": "The temperature depends on the mass, and the mass grows with what falls in."
+        },
+        {
+          "id": "c",
+          "text": "It rises at first and then falls.",
+          "why": "T_H is one over the mass times a constant. A growing mass can only lower it."
+        },
+        {
+          "id": "d",
+          "text": "It falls, so the hole moves further from balance."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The hole is at 6.17 × 10⁻⁸ K. The universe must grow about 4.4 × 10⁷ times before the sky is colder than that.",
+  "walkthrough": "The temperature is T_H = ħc³/(8πGMk_B) = 6.17 × 10⁻⁸ K.\n\nThe background light cools as one over the size of the universe. To bring it from 2.725 K to 6.17 × 10⁻⁸ K, lengths must grow by 2.725/(6.17 × 10⁻⁸) = 4.4 × 10⁷. With a constant that speeds up the expansion as today, that takes about 300 billion years.\n\nA hole in balance today would have ħc³/(8πGk_B × 2.725 K) = 4.5 × 10²² kg, about 0.6 of the mass of the Moon.\n\nThe balance does not hold itself. A hole a little too heavy takes in more than it gives off, gets colder, and takes in still more on balance. One a little too light goes the other way."
+}

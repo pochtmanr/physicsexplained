@@ -1,0 +1,180 @@
+import { TopicHeader } from "@/components/layout/topic-header";
+import { Section } from "@/components/layout/section";
+import { SceneCard } from "@/components/layout/scene-card";
+import { EquationBlock } from "@/components/math/equation-block";
+import { Callout } from "@/components/layout/callout";
+import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { DeBroglieOverlapScene } from "@/components/physics/bose-einstein-condensation/de-broglie-overlap-scene";
+import { BoseCountingScene } from "@/components/physics/bose-and-fermi-statistics/bose-counting-scene";
+import { CondensateFractionScene } from "@/components/physics/bose-einstein-condensation/condensate-fraction-scene";
+import { BecTimeOfFlightScene } from "@/components/physics/bose-einstein-condensation/bec-time-of-flight-scene";
+
+<TopicPageLayout aside={[
+  { type: "physicist", label: "Albert Einstein", href: "/physicists/albert-einstein" },
+  { type: "physicist", label: "Satyendra Nath Bose", href: "/physicists/satyendra-nath-bose" },
+  { type: "physicist", label: "Eric Cornell", href: "/physicists/eric-cornell" },
+  { type: "physicist", label: "Carl Wieman", href: "/physicists/carl-wieman" },
+  { type: "physicist", label: "Wolfgang Ketterle", href: "/physicists/wolfgang-ketterle" },
+  { type: "term", label: "Bose–Einstein condensate", href: "/dictionary/bose-einstein-condensate" },
+  { type: "term", label: "Thermal de Broglie wavelength", href: "/dictionary/thermal-de-broglie-wavelength" },
+  { type: "term", label: "Bose–Einstein distribution", href: "/dictionary/bose-einstein-distribution" },
+  { type: "term", label: "Laser cooling", href: "/dictionary/laser-cooling" },
+  { type: "term", label: "Evaporative cooling", href: "/dictionary/evaporative-cooling" },
+  { type: "term", label: "Superfluidity", href: "/dictionary/superfluidity" },
+]}>
+
+<TopicHeader
+  eyebrow="FIG.31 · APPLICATIONS AND THE THIRD LAW"
+  title="BOSE-EINSTEIN CONDENSATION"
+  subtitle="Cool atoms far enough and a large share of them settles into one quantum state."
+/>
+
+<Section index={1} title="Boulder, 10:54 in the morning">
+
+On 5 June 1995, at 10:54 in the morning, a new state of matter appeared in a glass cell the size of a carrot in Boulder, Colorado. It was a speck about 20 micrometres across and held about 2,000 atoms of rubidium. <PhysicistLink slug="eric-cornell">Eric Cornell</PhysicistLink>, <PhysicistLink slug="carl-wieman">Carl Wieman</PhysicistLink> and their group had cooled a gas to below 170 nK, less than a millionth of a degree above <Term slug="absolute-zero">absolute zero</Term>. A large part of its atoms had stopped behaving as separate particles. They were all in the same quantum state, the lowest one there is.
+
+The idea was seventy years old. On 29 November 1924 <PhysicistLink slug="albert-einstein">Albert Einstein</PhysicistLink> had written to his friend Paul Ehrenfest that below a certain temperature the molecules of a gas "condense" without attractive forces: "they pile up at the velocity zero. The theory is beautiful but does it also have some truth?" His paper on it was presented to the Prussian Academy on 8 January 1925.
+
+The word is easily misunderstood. When steam condenses, molecules pull each other together and a drop forms at some place. Einstein's atoms do not attract each other, and they do not gather at a place. They gather in a state of motion, the one with the least energy. This is a <Term slug="bose-einstein-condensate">Bose–Einstein condensate</Term>.
+
+</Section>
+
+<Section index={2} title="Atoms that grow">
+
+Every particle has a wavelength, $h$ divided by its momentum. In a gas the momenta are spread out, and one typical value stands for them all, the <Term slug="thermal-de-broglie-wavelength">thermal wavelength</Term>:
+
+<EquationBlock id="EQ.01">
+$$\lambda = \frac{h}{\sqrt{2\pi m k_BT}}$$
+</EquationBlock>
+
+Cooling makes it longer. For a rubidium atom at 300 K it is 11 pm, far less than the size of the atom, and such an atom may be treated as a small ball. At 170 nK it is 454 nm, as long as a wave of blue light and about a thousand times wider than the atom.
+
+A gas has a second length, the distance $d$ between neighbours, given by the density $n$ as $d = n^{-1/3}$. While $\lambda$ is much smaller than $d$, each atom has its own region and its own history. When $\lambda$ grows to the size of $d$ the waves run into one another, and nobody can say any longer which atom is which. The number that measures this is $n\lambda^3$, the number of atoms in a cube one wavelength across.
+
+<SceneCard caption="FIG.31a — cold makes every atom's wave longer, until the waves overlap. Each atom of this slice of gas has a wave packet as wide as its thermal wavelength. Cool the gas and the packets run into each other. Below a definite temperature a share of the atoms leaves the packets for one wave that fills the whole box, drawn in the second band.">
+  <DeBroglieOverlapScene />
+</SceneCard>
+
+Overlap explains why something must happen. It does not explain why it happens so suddenly, or why the atoms choose one single state. For that they have to be counted.
+
+</Section>
+
+<Section index={3} title="Counting without names">
+
+In June 1924 <PhysicistLink slug="satyendra-nath-bose">Satyendra Nath Bose</PhysicistLink> had sent Einstein a new way to count light quanta, and Einstein applied it to atoms. Its rule is that identical particles have no names. Two atoms in two different states make one arrangement and not two. As a result, arrangements in which particles share a state weigh more than they would for particles with names. The rule holds for bosons, particles with whole-number <Term slug="spin">spin</Term>. Rubidium-87 [counts as one](/thermodynamics/bose-and-fermi-statistics) because its protons, neutrons and electrons add up to an even number, 37 + 50 + 37 = 124.
+
+<SceneCard caption="FIG.31b — for a condensate, watch the marked rows, where all the particles share one state. Compare what part of each list they make up. With two particles in three states it is 3 of 9 for particles with names and 3 of 6 for bosons. Choose three particles and the gap widens, to 3 of 27 against 3 of 10.">
+  <BoseCountingScene />
+</SceneCard>
+
+The counting and the laws that follow from it are the subject of [Bose and Fermi statistics](/thermodynamics/bose-and-fermi-statistics). Here we need one result. A state of energy $\varepsilon$ holds on average
+
+<EquationBlock id="EQ.02">
+$$\langle n\rangle = \frac{1}{e^{(\varepsilon-\mu)/k_BT} - 1}$$
+</EquationBlock>
+
+bosons. The <Term slug="chemical-potential">chemical potential</Term> $\mu$ takes the value that makes the total come out right. It must stay below the lowest energy, for otherwise the lowest state would hold a negative number of atoms.
+
+</Section>
+
+<Section index={4} title="The excited states fill up">
+
+Put the lowest energy at zero. How many atoms can all the other states hold at a given temperature? They hold most when $\mu$ is as high as it can be, $\mu = 0$. Then each state holds $1/(e^x - 1)$ atoms, with $x = \varepsilon/k_BT$. This can be written as a series:
+
+$$\frac{1}{e^{x} - 1} = e^{-x} + e^{-2x} + e^{-3x} + \dots$$
+
+The first term is the ordinary <Term slug="boltzmann-factor">Boltzmann factor</Term>. Added up over all the states of a box of volume $V$ it gives $V/\lambda^3$, a result of [the partition function](/thermodynamics/the-partition-function). The second term, $e^{-2x}$, is the Boltzmann factor of a gas at half the temperature. Its wavelength is $\sqrt2$ times longer, so it adds $V/(2^{3/2}\lambda^3)$. The third adds $V/(3^{3/2}\lambda^3)$, and so on. The numbers $1 + 1/2^{3/2} + 1/3^{3/2} + \dots$ add up to 2.612, and
+
+<EquationBlock id="EQ.03">
+$$N_{\text{exc}}^{\max} = 2.612\,\frac{V}{\lambda^3}$$
+</EquationBlock>
+
+This was Einstein's discovery. All the infinitely many states above the lowest have room for a limited number of atoms, and the room shrinks as the gas is cooled. When there are more atoms than that, the rest have only one place to go. The lowest state is the exception, because it takes any number: $\mu$ only has to come close enough to zero.
+
+The critical temperature $T_c$ is where the room is just used up, $n\lambda^3 = 2.612$. Solved for the temperature,
+
+<EquationBlock id="EQ.04">
+$$T_c = \frac{h^2}{2\pi m k_B}\left(\frac{n}{2.612}\right)^{2/3}$$
+</EquationBlock>
+
+Below $T_c$ the excited states stay full, and their capacity falls as $T^{3/2}$. The others are the condensate:
+
+<EquationBlock id="EQ.05">
+$$\frac{N_0}{N} = 1 - \left(\frac{T}{T_c}\right)^{3/2}$$
+</EquationBlock>
+
+At half the critical temperature 65 % of the atoms are in one state. This is a <Term slug="phase-transition">phase transition</Term>, and it needs no force between the particles, only a way of counting. It does need the third dimension. In a flat box the same sum would be $1 + \tfrac12 + \tfrac13 + \dots$, which grows without limit. There is always room above, and a uniform gas in two dimensions does not condense at any temperature above zero.
+
+</Section>
+
+<Section index={5} title="A trap is not a box">
+
+The gas of 1995 was not in a box: on a wall the atoms would have stuck. They floated in a vacuum, in a magnetic field that pushed them back to the middle with a force proportional to the distance. In such a harmonic trap an atom oscillates with an angular frequency $\omega$, and its energy levels are evenly spaced, $\hbar\omega$ apart. If the trap is stiffer in one direction, $\omega$ is the geometric mean of the three frequencies.
+
+The argument is the same with other numbers. Added over the levels of the trap, the Boltzmann factor gives $(k_BT/\hbar\omega)^3$ in place of $V/\lambda^3$, as long as $k_BT$ is much larger than $\hbar\omega$. The series is now $1 + 1/2^3 + 1/3^3 + \dots = 1.202$. The room above the lowest state is $1.202\,(k_BT/\hbar\omega)^3$, and it is used up at
+
+<EquationBlock id="EQ.06">
+$$k_BT_c = \hbar\omega\left(\frac{N}{1.202}\right)^{1/3} \approx 0.94\,\hbar\omega\,N^{1/3}$$
+</EquationBlock>
+
+Because the room shrinks faster, as $T^3$, the condensate grows faster:
+
+<EquationBlock id="EQ.07">
+$$\frac{N_0}{N} = 1 - \left(\frac{T}{T_c}\right)^{3}$$
+</EquationBlock>
+
+In a trap that the Boulder group used a year later the levels were about 9 nK apart. With 40,000 atoms EQ.06 gives a critical temperature of 289 nK. Compare the two numbers. At 289 nK the thermal energy is 32 times the step to the next level. By Boltzmann's law about one atom out of the 40,000 would be in the lowest state. Cool the gas by a third, to 193 nK, and there are 28,000.
+
+<SceneCard caption="FIG.31c — below the critical temperature the lowest state fills quickly. The curves show which share of the atoms is in it, for a gas in a box and a gas in a trap. Each has a critical temperature of its own. In the box it depends on the density, in the trap on the number of atoms and the frequency of the trap.">
+  <CondensateFractionScene />
+</SceneCard>
+
+The group measured the transition at $0.94 \pm 0.05$ of the ideal value. (That this is also the number in EQ.06 is chance.) A small shift is expected, since the atoms repel each other slightly and their number is finite.
+
+</Section>
+
+<Section index={6} title="Making it and seeing it">
+
+At 170 nK rubidium should be a solid. To form even a molecule, though, three atoms have to meet, two to join and one to carry off the energy. In a very thin gas that is rare, and the gas lives long enough to condense: the first condensates lasted 15 to 20 seconds. A thin gas has to be very cold. That is the price.
+
+It was paid in two steps. [Laser light](/thermodynamics/the-approach-to-absolute-zero) brought the atoms to about 20 µK. That is as far as <Term slug="laser-cooling">laser cooling</Term> took them. The lasers were switched off, and in the magnetic trap <Term slug="evaporative-cooling">evaporation</Term> did the rest. The atoms with the most energy were let out, and those left behind settled to a lower temperature. Most of the atoms are lost on the way. Those that stay gather closer to the middle of the trap and have longer waves, so $n\lambda^3$ rises all the same.
+
+The condensate was too small to photograph in the trap. The clouds had shrunk to the limit of what the camera could resolve. So the trap was switched off, and the atoms flew apart for some hundredths of a second before a flash of laser light took their shadow. A thermal cloud that starts with Maxwell's speeds has a width $\sigma$ after a time $t$ that grows as
+
+<EquationBlock id="EQ.08">
+$$\sigma^2 = \frac{k_BT}{m}\left(\frac{1}{\omega^2} + t^2\right)$$
+</EquationBlock>
+
+The picture shows speeds rather than places, and it is also a thermometer. Atoms of the condensate have hardly any speed, so they stay together in the middle.
+
+<SceneCard caption="FIG.31d — let the cloud fly, and the slow atoms stay behind as a peak. The picture is the calculated shadow of a cloud after its trap was switched off, and the graph shows the density along a line through it. In the trap the camera sees one small blur. After some milliseconds the thermal atoms have spread, and the condensate stands out.">
+  <BecTimeOfFlightScene />
+</SceneCard>
+
+Cornell and Wieman worried that the result was too good to be true. The shape convinced them. Their trap was stiffer in one direction, and a thermal gas forgets this when it flies: it becomes round. The peak was oval. A wave squeezed more tightly in one direction flies apart faster in that direction, because a narrow wave has a wide <Term slug="wave-packet-spreading">spread of speeds</Term>. They were looking at the shape of one <Term slug="wave-packet">wave</Term>, made of thousands of atoms.
+
+On 29 September 1995 <PhysicistLink slug="wolfgang-ketterle">Wolfgang Ketterle</PhysicistLink>'s group at MIT condensed sodium, with some 500,000 atoms. In November 1996 they let two condensates run into each other and photographed stripes 15 µm apart where the two waves met. Cornell, Wieman and Ketterle shared the Nobel Prize in 2001.
+
+</Section>
+
+<Section index={7} title="Helium, and what a condensate is not">
+
+Had it been seen before? In January 1938 *Nature* printed two letters side by side, one by Pyotr Kapitza in Moscow and one by John Allen and Donald Misener in Cambridge. Below 2.17 K liquid helium flows through the finest gaps with no measurable friction. This is <Term slug="superfluidity">superfluidity</Term>. Within months Fritz London, in Paris, recalled Einstein's half-forgotten paper. Put the mass and density of liquid helium into EQ.04 and the answer is 3.13 K, which is close.
+
+It is not equal, and it should not be. EQ.04 is for a gas whose atoms ignore each other, and in a liquid they are packed together. London was right that a condensate is involved, but it is a small one. The forces keep knocking atoms out of the lowest state, and even near absolute zero only about 7 % of them are in it. Yet at that temperature the whole liquid flows without friction. So the superfluid and the condensate are not the same thing. An ideal gas shows the difference from the other side: it condenses completely, but without any forces it would not be a superfluid.
+
+<Callout variant="note">
+The first report from Boulder gave 170 nK and a density of 2.6 × 10¹² atoms per cubic centimetre. For a box of that density EQ.04 gives only 35 nK. The trap does not explain the difference. A trapped gas begins to condense where it is densest, in the middle, and there too $n\lambda^3$ has to reach 2.612. At 170 nK that takes 2.8 × 10¹³ atoms per cubic centimetre, about ten times more than was reported. Most likely the reported density was too low. The authors pointed out that their value of $n\lambda^3$ went as the sixth power of the measured size of the cloud, so that a modest error in the size could explain much of the gap.
+</Callout>
+
+A condensate also answers the question the [third law](/thermodynamics/the-third-law) left for a gas: how can atoms that fly about freely run out of ways to be? The atoms in the lowest state have one arrangement and so no <Term slug="entropy">entropy</Term>. All the entropy of the gas is in the atoms above it, and at absolute zero none are left there.
+
+</Section>
+
+<Section index={8} title="What's next">
+
+We have followed heat down to where it all but vanishes. The coldest place known is a laboratory, for the emptiest space between the galaxies is at 2.725 K, millions of times warmer than a condensate. The next topic goes to the largest scale there is. It asks [what the laws of thermodynamics say about the universe](/thermodynamics/thermodynamics-of-the-universe): where its entropy is, what gravity does to the rules, and what happens when the stars have burnt out.
+
+</Section>
+
+</TopicPageLayout>

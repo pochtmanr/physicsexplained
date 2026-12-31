@@ -1,6 +1,6 @@
 {
   "name": "Cooling Rate and Time Constant",
-  "whatItSolves": "States Newton's law of cooling as a rate: a body's temperature approaches that of its surroundings at a rate proportional to the remaining difference. The time constant τ = mc/(hA) is the time in which the difference falls by a factor e.",
+  "whatItSolves": "States Newton's law of cooling as a rate: a body's temperature approaches that of its surroundings at a rate proportional to the remaining difference. The time constant τ = mc/(hA) is the time in which the difference falls by a factor e. This is the rate form of the law that the entry Exponential Approach to Thermal Equilibrium gives in solved form.",
   "whenToUse": "Estimating how long a drink, a thermometer bulb or a machine part takes to cool or warm; comparing a small object with a large one (τ grows with size); finding the heat-transfer coefficient h from a measured cooling curve.",
   "whenNotTo": "Large temperature differences, where radiation (T⁴) and natural convection do not stay proportional to the difference. A body that is hotter inside than at its surface. Across melting, freezing or boiling, where heat flows without a change of temperature.",
   "commonMistakes": "Using the temperature itself instead of its excess over the surroundings. Treating h as a property of the material; it describes the surface and the air flow. Expecting twice the mass to cool in twice the time for the same shape: the area grows too. Mixing minutes and seconds.",

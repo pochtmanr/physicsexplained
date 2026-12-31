@@ -1,0 +1,14 @@
+{
+  "name": "Energy of a Gas Held by Its Own Gravity",
+  "whatItSolves": "Gives the total energy, motion and gravity together, of a ball of gas that is held together only by its own gravity.",
+  "whenToUse": "Showing that a star or a cloud that loses energy gets hotter. Estimating the heat given off by a cloud that shrinks.",
+  "whenNotTo": "For a gas held by walls or by an outside pressure. For matter so dense that its pressure no longer depends on temperature, as in a white dwarf. During a fast collapse, when the body is not in balance.",
+  "commonMistakes": "Dropping the minus sign, and with it the whole point. Adding the energy of gravity a second time: it is already included.",
+  "validity": "Holds for single atoms or stars moving much slower than light, in balance under gravity alone. The energy of gravity is then minus twice the energy of motion. The heat capacity is −(3/2)Nk_B, a negative number.",
+  "symbols": {
+    "E": "Total energy, zero when the particles are far apart and at rest.",
+    "N": "Number of particles.",
+    "k_B": "Boltzmann constant.",
+    "T": "Mean temperature of the gas."
+  }
+}

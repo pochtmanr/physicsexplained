@@ -1,0 +1,46 @@
+{
+  "statement": "The cosmic microwave background fills all of space with black-body radiation at 2.725 K. How much entropy is there in one cubic metre of it, in J/K and in units of k_B? Use σ = 5.67 × 10⁻⁸ W/(m²·K⁴), c = 2.998 × 10⁸ m/s and k_B = 1.381 × 10⁻²³ J/K.",
+  "steps": {
+    "density": {
+      "prompt": "What is the entropy per cubic metre, in units of 10⁻¹⁴ J/(K·m³)?",
+      "hint": "Black-body radiation has s = 16σT³/(3c).",
+      "commonMistakes": [
+        "used T⁴, which belongs to the energy",
+        "left out the speed of light"
+      ]
+    },
+    "number": {
+      "prompt": "How many units of k_B is that?",
+      "hint": "Divide by k_B.",
+      "commonMistakes": [
+        "multiplied by k_B"
+      ]
+    },
+    "approach": {
+      "prompt": "Every length in the universe doubles, and the light cools to half its temperature. What happens to the entropy of the light in a region that has grown with the rest?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It falls to an eighth, because the density does.",
+          "why": "The density does fall to an eighth, but the region is eight times larger. The two changes cancel."
+        },
+        {
+          "id": "b",
+          "text": "It stays the same."
+        },
+        {
+          "id": "c",
+          "text": "It doubles, because the entropy of a gas grows with its volume.",
+          "why": "A gas that expands freely gains entropy. Here the light cools while it expands, and the loss from cooling cancels the gain from volume."
+        },
+        {
+          "id": "d",
+          "text": "It grows eight times, because the volume does.",
+          "why": "That would be right if the light kept its temperature. It cools to half, and the density falls to an eighth."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "One cubic metre of space holds 2.04 × 10⁻¹⁴ J/K of entropy in old light, or 1.48 × 10⁹ units of k_B.",
+  "walkthrough": "The entropy density of black-body radiation is s = 16σT³/(3c). With T³ = 20.2 K³ this is 16 × 5.67 × 10⁻⁸ × 20.2/(3 × 2.998 × 10⁸) = 2.04 × 10⁻¹⁴ J/(K·m³).\n\nDivided by k_B it is 1.48 × 10⁹ for each cubic metre.\n\nThe amount in J/K is tiny. But space is large: in the volume we can see, 3.65 × 10⁸⁰ m³, it adds up to 5.4 × 10⁸⁹ k_B, far more than all the stars hold."
+}

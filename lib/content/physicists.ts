@@ -2030,10 +2030,11 @@ export const PHYSICISTS: readonly Physicist[] = [
   {
     slug: "claude-cohen-tannoudji",
     born: "1933",
-    died: "—",
+    died: "2026",
     nationality: "French",
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
     ],
   },
   {
@@ -2140,6 +2141,7 @@ export const PHYSICISTS: readonly Physicist[] = [
     nationality: "American",
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
     ],
   },
   {
@@ -2198,6 +2200,7 @@ export const PHYSICISTS: readonly Physicist[] = [
     nationality: "American",
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
     ],
   },
   {
@@ -2336,6 +2339,8 @@ export const PHYSICISTS: readonly Physicist[] = [
     nationality: "American",
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      { branchSlug: "thermodynamics", topicSlug: "bose-and-fermi-statistics" },
     ],
   },
   {
@@ -2345,6 +2350,9 @@ export const PHYSICISTS: readonly Physicist[] = [
     nationality: "German",
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      { branchSlug: "thermodynamics", topicSlug: "bose-and-fermi-statistics" },
+      { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
     ],
   },
   {
@@ -2354,6 +2362,9 @@ export const PHYSICISTS: readonly Physicist[] = [
     nationality: "Austrian",
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "thermodynamics-meets-life" },
+      { branchSlug: "quantum", topicSlug: "wave-packets-and-group-velocity" },
+      { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
+      { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
     ],
   },
   {
@@ -2363,6 +2374,9 @@ export const PHYSICISTS: readonly Physicist[] = [
     nationality: "Belgian",
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "thermodynamics-meets-life" },
+      { branchSlug: "thermodynamics", topicSlug: "the-arrow-of-time" },
+      { branchSlug: "thermodynamics", topicSlug: "fluctuations-and-dissipation" },
+      { branchSlug: "thermodynamics", topicSlug: "how-heat-travels" },
     ],
   },
 ];

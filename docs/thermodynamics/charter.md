@@ -56,7 +56,7 @@ The same case has the same numbers on every page. Code reads them from `lib/phys
 | Brownian grain | radius 0.5 µm, water 20 °C: $D$ = 4.3 × 10⁻¹³ m²/s, 5.1 µm rms per axis in 30 s |
 | Johnson noise | 10 kΩ, 10 kHz, 300 K: 1.29 µV rms |
 | Two levels | Schottky peak at $k_BT$ = 0.42 ε, $C$ = 0.44 $k_B$ |
-| Critical exponents β | 0.326 (3D Ising), 1/8 (2D Ising), 1/2 (mean field), about 0.37 (Heisenberg: iron, nickel). $k_BT_c/J$: 2.269 (2D), 4.511 (3D) |
+| Critical exponents β | 0.326 (3D Ising), 1/8 (2D Ising), 1/2 (mean field), about 0.37 (Heisenberg: iron, nickel). $k_BT_c/J$: 2.269 (2D), 4.512 (3D) |
 | Cold | helium boils 4.22 K, lambda point 2.17 K, cosmic background 2.725 K, first condensate about 170 nK, record 9.7 pK (as in the `absolute-zero` article) |
 | Ice at 0 K | 3.37 J/(mol·K) calculated, 3.4 ± 0.2 measured |
 | Fridge example | 255 K and 298 K, ideal COP 5.9 |

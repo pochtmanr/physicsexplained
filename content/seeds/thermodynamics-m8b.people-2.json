@@ -1,0 +1,329 @@
+{
+  "glossary": [],
+  "physicists": [
+    {
+      "slug": "carl-wieman",
+      "name": "Carl Wieman",
+      "subtitle": "The physicist from the forests of Oregon who went after Bose–Einstein condensation with cheap diode lasers and a small glass cell, and then turned to the question of how people learn physics.",
+      "born": "1951",
+      "died": "—",
+      "nationality": "American",
+      "bio": [
+        "Carl Wieman was born on 26 March 1951 in Corvallis, Oregon, the fourth of five children. His father worked as a sawyer, and the family lived deep in the forest, far from the nearest shop. There was no television. Every Saturday they drove to town, and the librarians let him take more books than the rules allowed. When he was about thirteen the family moved to Corvallis itself, for the schools. He played tournament chess until he was sixteen, and then tennis.",
+        "At the Massachusetts Institute of Technology he took as few courses as he could and spent his time in the laboratory of Daniel Kleppner, where as an undergraduate he had an experiment of his own: a tunable dye laser, then a new device, aimed at atoms. For about half a year he lived in the laboratory to save the rent. He graduated in 1973 and went to Stanford, where Theodor Hänsch was measuring hydrogen with lasers. His doctorate, on the finest details of the hydrogen spectrum, came in 1977.",
+        "For the next twenty years his main experiment looked for a tiny lopsidedness in atoms. The weak nuclear force tells left from right, and theory said that it should leave a trace in the light that caesium atoms absorb. After seven hard years at the University of Michigan he moved to Boulder, Colorado, in 1984, with the laboratory in the back of a rented truck. He travelled with his student Sarah Gilbert, whom he married that summer. The first result came within a year. The third version of the experiment, published in 1997, measured the effect to 0.35 per cent and found that the caesium nucleus has an anapole moment, a kind of magnetism that had been predicted but never seen.",
+        "The caesium work needed diode lasers, the kind made for compact disc players. Around 1984 he and Richard Watts used them to slow atoms, with lasers that cost about a hundredth of those in earlier experiments. In 1990 his group trapped atoms straight from the thin vapour in a small glass cell, with no beam machine to feed the trap. They then switched off the light and held the atoms with magnets alone. The atoms were about a hundred times colder than any trapped before.",
+        "That success made him think of a larger goal: the state of matter that Einstein had predicted from Bose's counting in 1925. Eric Cornell joined him in 1990, first as a postdoc. Their plan was laser cooling first, then a magnetic trap from which the fastest atoms escape. On the morning of 5 June 1995 the picture of their rubidium gas showed a sharp peak inside the broad hill of ordinary atoms. They worried that it was a fault of the camera. What convinced them was its shape: the peak spread faster in one direction than in the other, as a wave released from a flattened trap must, and as an ordinary gas does not.",
+        "The condensate held about 2,000 atoms and appeared near 170 billionths of a kelvin. Wolfgang Ketterle made a much larger one, of sodium, less than four months later, and in 2001 the three shared the Nobel Prize in Physics. That year Wieman and Cornell also reported a condensate of another rubidium isotope that could be made to collapse on itself. It shrank and then threw out a burst of atoms. They called it a Bosenova.",
+        "While he worked on atoms, Wieman ran a second group that studied how students learn, with controls and measurements as in any other experiment. In 2002 he set up PhET at Colorado, a free collection of interactive simulations that is now used all over the world. In 2007 he moved to the University of British Columbia to lead a large trial of new ways to teach science, and he later served as associate director for science in the White House science office under President Obama. He joined Stanford in 2013, in both physics and education, and is now professor emeritus. In 2020 he received the Yidan Prize for education research."
+      ],
+      "contributions": [
+        "Produced the first Bose–Einstein condensate in a dilute gas, with Eric Cornell (1995)",
+        "Showed that atoms can be laser-cooled and trapped from the vapour in a small glass cell, with inexpensive diode lasers (1990)",
+        "Measured the trace of the weak nuclear force in caesium atoms, and with it the first nuclear anapole moment (1985 to 1997)",
+        "Made a condensate whose atoms can be switched from repelling to attracting, and watched it collapse (2001)",
+        "Founded PhET, a free library of interactive simulations for science and mathematics (2002)",
+        "Tested ways of teaching physics with controlled experiments"
+      ],
+      "majorWorks": [
+        {
+          "title": "Measurement of parity nonconservation in atomic cesium",
+          "year": "1985",
+          "description": "With Gilbert, Noecker and Watts, Physical Review Letters 55, 2680: the weak force seen in caesium with lasers."
+        },
+        {
+          "title": "Very cold trapped atoms in a vapor cell",
+          "year": "1990",
+          "description": "With Monroe, Swann and Robinson, Physical Review Letters 65, 1571: the simple trap that made the condensate look possible."
+        },
+        {
+          "title": "Observation of Bose-Einstein condensation in a dilute atomic vapor",
+          "year": "1995",
+          "description": "With Anderson, Ensher, Matthews and Cornell, Science 269, 198."
+        },
+        {
+          "title": "Measurement of parity nonconservation and an anapole moment in cesium",
+          "year": "1997",
+          "description": "With Wood and others, Science 275, 1759."
+        },
+        {
+          "title": "PhET Interactive Simulations",
+          "year": "2002",
+          "description": "The project he founded at the University of Colorado Boulder."
+        },
+        {
+          "title": "Improved learning in a large-enrollment physics class",
+          "year": "2011",
+          "description": "With Deslauriers and Schelew, Science 332, 862: an experiment on teaching itself."
+        },
+        {
+          "title": "Improving How Universities Teach Science",
+          "year": "2017",
+          "description": "A book on what the trials at Colorado and British Columbia taught him."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "bose-einstein-condensation"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-approach-to-absolute-zero"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "bose-and-fermi-statistics"
+        }
+      ]
+    },
+    {
+      "slug": "wolfgang-ketterle",
+      "name": "Wolfgang Ketterle",
+      "subtitle": "The physicist from Heidelberg who changed fields at thirty-two, made a condensate of half a million sodium atoms, and showed that two such clouds interfere like two waves.",
+      "born": "1957",
+      "died": "—",
+      "nationality": "German",
+      "bio": [
+        "Wolfgang Ketterle was born in Heidelberg on 21 October 1957 and grew up in the village of Eppelheim nearby. His father worked for a company that sold oil and coal, starting as an apprentice and retiring as a director. As a boy Ketterle built moving machines from Lego, repaired household appliances, and mixed explosives in the cellar with his parents' permission. He also ran long distances, and at about thirty he finished several marathons in under three hours.",
+        "He studied physics in Heidelberg from 1976 and then at the Technical University of Munich, where he wrote a theoretical thesis on spins in disordered materials. For his doctorate he went over to experiments, with Herbert Walther at the Max Planck Institute for Quantum Optics in Garching. There, in 1985, he recorded the first spectra of helium hydride, a molecule of one helium and one hydrogen atom. Nobody had observed its spectrum before. He took his doctorate in 1986.",
+        "He then chose something useful. At the University of Heidelberg he measured temperatures inside flames with lasers, and once took a truckload of equipment to Volkswagen to look into a running engine, where soot covered the windows and oil dripped on the optics. He was good at it, but missed questions with no known answer. In 1990, at thirty-two and with a family, he gave up a long-term post for a short one with David Pritchard at the Massachusetts Institute of Technology, in a field he had never worked in: cold atoms.",
+        "With Pritchard's group he invented a trap with a dark centre. The cold atoms collect where no light disturbs them, and so many more fit in. In 1993, when Ketterle was about to look for a post, Pritchard did something unusual. He handed over the running laboratory and two grants, and withdrew from a subject he had pioneered so that the credit would go to the younger man. Ketterle joined the faculty and set out to cool sodium until it condensed.",
+        "The last obstacle was a hole. At the centre of his magnetic trap the field is zero, and there the coldest atoms are lost. Cornell in Boulder moved the hole around faster than the atoms could follow. Ketterle plugged it with a laser beam that pushes atoms away. Boulder was first, on 5 June 1995. In the night of 29 September his group saw dark spots in their pictures. At four in the morning they rebuilt part of the optics, and by half past five they had a clear condensate. A few days later they had 500,000 atoms in one, about two hundred times as many as in Boulder, and a new one could be made every nine seconds.",
+        "With so many atoms he could ask what a condensate is. If all its atoms share one wave, two condensates that overlap should show stripes, as two beams of laser light do. On 21 November 1996 the stripes appeared, 15 micrometres apart. To make sure, his group destroyed one of the two clouds, and the stripes vanished. In the same week of January 1997 two papers came out: one with the stripes, and one on letting pulses of atoms fall out of a condensate. Together they are regarded as the first atom laser.",
+        "In 2001 the group set a condensate turning and saw it fill with more than a hundred whirlpools in a regular triangular pattern, because such a gas can turn only in fixed portions. In the autumn of that year he shared the Nobel Prize in Physics with Cornell and Wieman. In 2003 his group cooled a small condensate to 450 trillionths of a kelvin.",
+        "In 2005 the same whirlpools gave the proof that a gas of lithium atoms was a superfluid, although lithium-6 atoms are fermions, which cannot share a state until they form pairs. In 2017 his group reported a condensate that flows without friction and yet has a regular pattern of stripes, a property called supersolid. He has been John D. MacArthur Professor of Physics at MIT since 1998, and directed the Center for Ultracold Atoms there for many years."
+      ],
+      "contributions": [
+        "Produced a Bose–Einstein condensate of sodium with far more atoms than the first one (1995)",
+        "Showed that two condensates interfere, so that their atoms behave as one wave (1997)",
+        "Released pulses of coherent atoms from a condensate, the first atom laser (1997)",
+        "Invented, with David Pritchard's group, the dark-centre trap that collects far more cold atoms",
+        "Photographed large regular patterns of vortices in a rotating condensate (2001)",
+        "Showed through vortices that a gas of paired lithium atoms is a superfluid (2005)",
+        "Recorded the first spectra of the helium hydride molecule (1985)"
+      ],
+      "majorWorks": [
+        {
+          "title": "Emission spectra of bound helium hydride",
+          "year": "1985",
+          "description": "With Figger and Walther, Physical Review Letters 55, 2941: the work of his doctorate."
+        },
+        {
+          "title": "Bose-Einstein condensation in a gas of sodium atoms",
+          "year": "1995",
+          "description": "With Davis, Mewes, Andrews, van Druten, Durfee and Kurn, Physical Review Letters 75, 3969."
+        },
+        {
+          "title": "Observation of interference between two Bose condensates",
+          "year": "1997",
+          "description": "With Andrews, Townsend, Miesner, Durfee and Kurn, Science 275, 637."
+        },
+        {
+          "title": "Output coupler for Bose-Einstein condensed atoms",
+          "year": "1997",
+          "description": "With Mewes and others, Physical Review Letters 78, 582: the atom laser."
+        },
+        {
+          "title": "Observation of vortex lattices in Bose-Einstein condensates",
+          "year": "2001",
+          "description": "With Abo-Shaeer, Raman and Vogels, Science 292, 476."
+        },
+        {
+          "title": "Cooling Bose-Einstein condensates below 500 picokelvin",
+          "year": "2003",
+          "description": "With Leanhardt and others, Science 301, 1513."
+        },
+        {
+          "title": "Vortices and superfluidity in a strongly interacting Fermi gas",
+          "year": "2005",
+          "description": "With Zwierlein and others, Nature 435, 1047."
+        },
+        {
+          "title": "A stripe phase with supersolid properties in spin–orbit-coupled Bose–Einstein condensates",
+          "year": "2017",
+          "description": "With Li and others, Nature 543, 91."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "bose-einstein-condensation"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-approach-to-absolute-zero"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "bose-and-fermi-statistics"
+        },
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "de-broglie-matter-waves"
+        }
+      ]
+    },
+    {
+      "slug": "erwin-schrodinger",
+      "name": "Erwin Schrödinger",
+      "subtitle": "The Viennese physicist who found the equation for matter waves in 1926, and in Dublin asked how a living thing keeps out of equilibrium.",
+      "born": "1887",
+      "died": "1961",
+      "nationality": "Austrian",
+      "bio": [
+        "Erwin Schrödinger was born in Vienna on 12 August 1887, the only child of Rudolf Schrödinger, who owned a small linoleum factory and studied plants. His mother was half English, and he grew up with both languages. He was taught at home until he was ten. At the University of Vienna he heard the lectures of Fritz Hasenöhrl, who held Ludwig Boltzmann's chair, and there he learned the mathematics of vibrating bodies that he would need later. He took his doctorate in 1910 and then worked as an assistant in experimental physics.",
+        "In the First World War he served as an artillery officer, mostly on the Italian front, and went on writing papers. Afterwards he worked on radioactivity, on the heat of solids and on how we see colour. In 1920 he married Annemarie Bertel. Within eighteen months he held posts in Jena, Stuttgart and Breslau, and in 1921 he came to the University of Zürich.",
+        "In the autumn of 1925 he read the thesis of Louis de Broglie, which says that matter has a wavelength. He gave a talk on it, and someone in the audience remarked that a wave needs a wave equation. He found one within weeks, most of it, it seems, over Christmas in the mountain resort of Arosa. On 27 January 1926 the Annalen der Physik received the first of four papers under one title, Quantisation as an eigenvalue problem. The energies of the hydrogen atom came out as the pitches of a string do: only certain waves fit.",
+        "Heisenberg, Born and Jordan had already built a quantum theory out of tables of numbers. That same spring Schrödinger showed that the two theories are mathematically the same. He hoped that the waves were the electrons themselves. Hendrik Lorentz wrote to him that a small bundle of waves cannot stay together, and Max Born read the wave as a measure of probability. Born's reading won. Schrödinger never accepted it as the last word.",
+        "In 1927 he succeeded Max Planck in Berlin. He left Germany in 1933, when the Nazis came to power, and soon after he reached Oxford he learned that he would share the Nobel Prize with Paul Dirac. In 1935 he described a cat shut in a box with a radioactive substance that may or may not kill it. If the equation applied to everything, the cat would be neither alive nor dead until somebody looked. He meant it as an objection. In 1936 he took a chair in Graz, in Austria. After the German annexation of 1938 he published a letter of submission that he later regretted. He was dismissed all the same, and fled to Rome.",
+        "Éamon de Valera, the Irish head of government, brought him to Dublin in 1939 for a new Institute for Advanced Studies. In February 1943 he gave three public lectures at Trinity College to about four hundred people, and in 1944 they became a small book, What Is Life?. It says that a gene must be an aperiodic crystal, a solid whose pattern never repeats and can therefore carry a code. And it asks how an organism avoids the decay that the second law demands. His answer was that it feeds on negative entropy.",
+        "Francis Crick and James Watson both said that the book had drawn them to the gene, and in August 1953 Crick wrote to tell him so. Physicists objected to the negative entropy, and in a later note Schrödinger agreed that for them he should have spoken of free energy. In 1987 Linus Pauling called his thermodynamics vague and superficial. Max Perutz judged that what was true in the book was not original, and that most of what was original was already known to be wrong. Its influence is not in doubt.",
+        "He returned to Vienna in 1956 and died there on 4 January 1961. He had lived openly with more than one woman and had three daughters outside his marriage. In December 2021 The Irish Times wrote that he had groomed and sexually abused girls, and the school of physics at Trinity College Dublin said it would take his name off a lecture theatre. In 2026 two researchers, who had read his diaries, letters from the women concerned and the notes of his biographer Walter Moore, concluded that these sources do not support the charge of sexual abuse."
+      ],
+      "contributions": [
+        "Found the wave equation of quantum mechanics and derived the hydrogen energies from it (1926)",
+        "Showed that wave mechanics and the matrix mechanics of Heisenberg, Born and Jordan are equivalent (1926)",
+        "Built a wave packet that keeps its shape on a spring, the ancestor of the coherent states of today (1926)",
+        "Set out the problem of quantum measurement with a cat in a box (1935)",
+        "Asked how living things stay out of equilibrium, and described the gene as an aperiodic crystal (1944)",
+        "Worked on the theory of colour vision"
+      ],
+      "majorWorks": [
+        {
+          "title": "Quantisierung als Eigenwertproblem",
+          "year": "1926",
+          "description": "Quantisation as an eigenvalue problem: four papers in the Annalen der Physik, volumes 79 to 81."
+        },
+        {
+          "title": "Über das Verhältnis der Heisenberg-Born-Jordanschen Quantenmechanik zu der meinen",
+          "year": "1926",
+          "description": "On the relation of the quantum mechanics of Heisenberg, Born and Jordan to mine, Annalen der Physik 79, 734."
+        },
+        {
+          "title": "Die gegenwärtige Situation in der Quantenmechanik",
+          "year": "1935",
+          "description": "The present situation in quantum mechanics, in three parts in Die Naturwissenschaften 23. The cat is in it."
+        },
+        {
+          "title": "What Is Life? The Physical Aspect of the Living Cell",
+          "year": "1944",
+          "description": "The Dublin lectures of February 1943."
+        },
+        {
+          "title": "Statistical Thermodynamics",
+          "year": "1946",
+          "description": "A short course of lectures from the Dublin institute."
+        },
+        {
+          "title": "Nature and the Greeks",
+          "year": "1954",
+          "description": "On what modern science owes to Greek thought."
+        },
+        {
+          "title": "Meine Weltansicht",
+          "year": "1961",
+          "description": "My View of the World: his philosophy, published in the year he died."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "thermodynamics-meets-life"
+        },
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "wave-packets-and-group-velocity"
+        },
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "de-broglie-matter-waves"
+        },
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "the-bohr-atom"
+        }
+      ]
+    },
+    {
+      "slug": "ilya-prigogine",
+      "name": "Ilya Prigogine",
+      "subtitle": "The Brussels chemist, born in Moscow, who studied matter kept away from equilibrium and showed that patterns can form there, paid for by a flow of energy.",
+      "born": "1917",
+      "died": "2003",
+      "nationality": "Belgian",
+      "bio": [
+        "Ilya Prigogine was born in Moscow on 25 January 1917, a few months before the revolution. His father was a chemical engineer who ran a factory. The family left Russia in 1921, lived in Germany, and settled in Belgium in 1929. At school in Brussels he took Greek and Latin and cared most for history, archaeology and the piano. His mother said that he read music before he read words. He became a Belgian citizen in 1949.",
+        "He chose chemistry at the Free University of Brussels and took his doctorate in 1941. One of his teachers, Théophile De Donder, had done something few others cared for. He had written down how fast entropy is produced while a chemical reaction runs. Most scientists looked only at the end of a process, when equilibrium is reached. Prigogine recalled a well-known expert who told him in 1946 that he was surprised to see so much attention given to irreversible changes, since they are only passing.",
+        "In 1945 he proved a theorem about systems that are held slightly out of equilibrium, for example a bar with one end warm and the other cool. Among all the states that fit those conditions, the steady state is the one that produces the least entropy. The theorem has strict limits, and he knew it from the start. It holds only close to equilibrium, where flows are proportional to the forces that drive them, as Lars Onsager had described. In his Nobel lecture he said that far from equilibrium the behaviour can be the very opposite.",
+        "What happens there took him and Paul Glansdorff some twenty years. A steady state that is pushed far enough can become unstable. A small chance disturbance then grows instead of dying away, and the system settles into a new, ordered pattern. A layer of oil heated from below does this when it breaks up into cells of rising and sinking liquid. In 1967 he named such patterns dissipative structures. They last only while energy or matter flows through them. In the heated layer the pattern produces more entropy than the still liquid did, the opposite of what the minimum theorem might suggest.",
+        "With René Lefever and Grégoire Nicolis he then studied a chemical reaction that exists only on paper. It has four steps, one of which makes more of its own product. Beyond a threshold its concentrations swing up and down like a clock, or form patterns in space. It became known as the Brusselator. Alan Turing had found the same kind of instability in 1952. Prigogine had met him a few years earlier, and wrote later that he had not been receptive enough to the idea. Real chemical clocks, such as the reaction of Belousov and Zhabotinsky, soon made the subject popular.",
+        "From 1959 he directed the Solvay Institutes in Brussels, and from 1967 he spent part of each year in Austin, Texas, where he founded a centre for statistical mechanics. The Nobel Prize in Chemistry came in 1977, for his work on thermodynamics away from equilibrium and in particular on dissipative structures. In 1989 the king of Belgium made him a viscount.",
+        "Not all of it was accepted. In 1974 Joel Keizer and Ronald Fox showed with worked examples that the test for stability he had proposed with Glansdorff can give the wrong answer far from equilibrium. No general law is known that says which pattern will appear there, and living cells are not explained by the name dissipative structure. In his last twenty years he tried to rewrite the equations of motion themselves, so that the direction of time would be built into them. That work remained controversial.",
+        "His books, several of them written with the philosopher Isabelle Stengers, carried these questions to a wide public, from biologists to planners of cities and traffic. He died in Brussels on 28 May 2003. The question he put to thermodynamics stayed: what can matter do while energy is flowing through it?"
+      ],
+      "contributions": [
+        "Proved the theorem of minimum entropy production for steady states close to equilibrium (1945)",
+        "Described how a steady state driven far from equilibrium can become unstable and form a pattern",
+        "Named and studied dissipative structures, order that lasts only while energy or matter flows through (1967)",
+        "Developed the Brusselator, a simple model of a chemical clock, with Lefever and Nicolis (1968)",
+        "Led the Brussels school of statistical mechanics, on how irreversible behaviour arises from the motion of molecules"
+      ],
+      "majorWorks": [
+        {
+          "title": "Étude thermodynamique des phénomènes irréversibles",
+          "year": "1945",
+          "description": "Thermodynamic study of irreversible phenomena, his thesis for the right to teach at Brussels, with the minimum theorem."
+        },
+        {
+          "title": "Introduction to Thermodynamics of Irreversible Processes",
+          "year": "1955",
+          "description": "The short textbook that made the subject known."
+        },
+        {
+          "title": "Non-Equilibrium Statistical Mechanics",
+          "year": "1962",
+          "description": "The same questions, asked about molecules."
+        },
+        {
+          "title": "Symmetry breaking instabilities in dissipative systems. II",
+          "year": "1968",
+          "description": "With René Lefever, Journal of Chemical Physics 48, 1695: the model later called the Brusselator."
+        },
+        {
+          "title": "Thermodynamic Theory of Structure, Stability and Fluctuations",
+          "year": "1971",
+          "description": "With Paul Glansdorff."
+        },
+        {
+          "title": "La Nouvelle Alliance",
+          "year": "1979",
+          "description": "The New Alliance, with Isabelle Stengers; the English version is Order out of Chaos."
+        },
+        {
+          "title": "La Fin des certitudes",
+          "year": "1996",
+          "description": "The End of Certainty: his case for putting the direction of time into the laws of physics."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "thermodynamics-meets-life"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-arrow-of-time"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "fluctuations-and-dissipation"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "how-heat-travels"
+        }
+      ]
+    }
+  ]
+}

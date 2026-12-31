@@ -1,0 +1,14 @@
+{
+  "name": "Condensate Fraction in a Box",
+  "whatItSolves": "Gives the share of the atoms of an ideal Bose gas that are in the lowest state of a box at a temperature below the critical one.",
+  "whenToUse": "Finding how large the condensate is in a uniform gas at a given temperature, or how far to cool to reach a wanted share.",
+  "whenNotTo": "Above the critical temperature, where the share is practically zero and the formula would give a negative number. For a gas in a harmonic trap, where the power is 3. For liquid helium.",
+  "commonMistakes": "Using temperatures in degrees Celsius. Taking the power 3/2 for a trapped gas. Mistaking the ratio of temperatures to the power 3/2 for the condensed share: it is the share outside.",
+  "validity": "An ideal gas of very many atoms at constant density, at temperatures from zero up to the critical temperature.",
+  "symbols": {
+    "N0": "Number of atoms in the lowest state.",
+    "N": "Number of all the atoms.",
+    "T": "Absolute temperature.",
+    "T_c": "Critical temperature, below which a condensate exists."
+  }
+}

@@ -1,0 +1,174 @@
+import { TopicHeader } from "@/components/layout/topic-header";
+import { Section } from "@/components/layout/section";
+import { SceneCard } from "@/components/layout/scene-card";
+import { EquationBlock } from "@/components/math/equation-block";
+import { Callout } from "@/components/layout/callout";
+import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { SunEarthEntropyScene } from "@/components/physics/thermodynamics-meets-life/sun-earth-entropy-scene";
+import { MetabolicScalingScene } from "@/components/physics/thermodynamics-meets-life/metabolic-scaling-scene";
+import { AtpCouplingScene } from "@/components/physics/thermodynamics-meets-life/atp-coupling-scene";
+import { BenardCellsScene } from "@/components/physics/thermodynamics-meets-life/benard-cells-scene";
+
+<TopicPageLayout aside={[
+  { type: "physicist", label: "Erwin Schrödinger", href: "/physicists/erwin-schrodinger" },
+  { type: "physicist", label: "Ilya Prigogine", href: "/physicists/ilya-prigogine" },
+  { type: "physicist", label: "Ludwig Boltzmann", href: "/physicists/ludwig-boltzmann" },
+  { type: "physicist", label: "Rolf Landauer", href: "/physicists/rolf-landauer" },
+  { type: "physicist", label: "Lord Rayleigh", href: "/physicists/john-william-strutt-rayleigh" },
+  { type: "term", label: "Dissipative structure", href: "/dictionary/dissipative-structure" },
+  { type: "term", label: "Gibbs free energy", href: "/dictionary/gibbs-free-energy" },
+  { type: "term", label: "Entropy", href: "/dictionary/entropy" },
+  { type: "term", label: "Second law of thermodynamics", href: "/dictionary/second-law-of-thermodynamics" },
+  { type: "term", label: "Landauer's principle", href: "/dictionary/landauer-principle" },
+  { type: "term", label: "Convection", href: "/dictionary/convection" },
+]}>
+
+<TopicHeader
+  eyebrow="FIG.33 · APPLICATIONS AND THE THIRD LAW"
+  title="THERMODYNAMICS MEETS LIFE"
+  subtitle="How a living thing drinks orderliness and pays it back as heat."
+/>
+
+<Section index={1} title="Three Fridays in Dublin">
+
+On Friday 5 February 1943 <PhysicistLink slug="erwin-schrodinger">Erwin Schrödinger</PhysicistLink> gave the first of three public lectures at Trinity College in Dublin, where he had found a home during the war. He spoke again on the next two Fridays. By his own estimate about four hundred people came, and most of them kept coming. His subject was not quantum mechanics. It was how physics and chemistry could account for what goes on inside a living organism. The lectures became a small book in 1944, *What Is Life?*
+
+One of his questions belongs to this branch. Leave a warm cup, a swinging pendulum or a drop of ink in water alone, and before long nothing more happens in them. They have reached equilibrium, the state of greatest <Term slug="entropy">entropy</Term>. A mouse sits in the same room for two years and does not reach it. How does it avoid the decay? Schrödinger's answer became famous: "What an organism feeds upon is negative entropy."
+
+</Section>
+
+<Section index={2} title="Order inside, entropy outside">
+
+The <Term slug="second-law-of-thermodynamics">second law</Term> says that entropy cannot fall in an isolated system. A mouse is not isolated. It is an *open system*: food, air and water cross its boundary, and so does heat. Each of these flows carries entropy. So the entropy of the mouse changes for two reasons, by what crosses the boundary and by what is made inside:
+
+<EquationBlock id="EQ.01">
+$$\frac{dS}{dt} = \dot S_{\text{in}} - \dot S_{\text{out}} + \sigma, \qquad \sigma \ge 0$$
+</EquationBlock>
+
+A dot means "each second", and $\sigma$ is the entropy made. The second law speaks only about $\sigma$: every reaction, every breath and every heartbeat makes some, and none can make less than zero. It does not say that $S$ must grow. If enough entropy leaves, $S$ can stay the same or even fall, as it does when a seed builds a tree out of air and water.
+
+A grown animal is close to a steady state, so $dS/dt = 0$. It must send out all that it receives and all that it makes. Take a person of 70 kg at rest, who gives off about 83 W of heat. In a room at 293 K the surroundings gain $83/293 = 0.28$ W/K. In a day this comes to 24 kJ/K, the entropy that 20 kg of ice gains when it melts. This is the rent for staying the same.
+
+<Callout variant="warning">
+Life is sometimes said to be an exception to the second law. It is not. The order in an organism is paid for by a larger increase of entropy around it, and nobody has ever found a cell in which the sum came out the other way.
+</Callout>
+
+</Section>
+
+<Section index={3} title="Sunlight in, infrared out">
+
+The mouse eats seeds, and the seeds were made with sunlight. So the account has to be drawn up for the whole planet. The Earth absorbs $1.2 \times 10^{17}$ W of sunlight and sends the same power back into space as infrared. Had it kept even a small part, it would have boiled long ago. We do not live on energy that stays here. <PhysicistLink slug="ludwig-boltzmann">Ludwig Boltzmann</PhysicistLink> had seen this long before Schrödinger: the struggle for existence, he said, is not one for energy but for entropy, "which becomes available through the transition of energy from the hot sun to the cold earth".
+
+How much is it? A box filled with <Term slug="thermal-radiation">thermal radiation</Term> holds the energy $aVT^4$, where $a$ is a constant. Warm the box a little, at fixed volume. The entropy grows by $dS = dU/T = 4aVT^2\,dT$, and adding up from absolute zero gives $S = \tfrac43 aVT^3 = \tfrac43\,U/T$. Radiation that streams away from a <Term slug="black-body">black body</Term> into empty space has the same proportion. So a power $P$ carries with it
+
+<EquationBlock id="EQ.02">
+$$\dot S = \frac{4}{3}\,\frac{P}{T}$$
+</EquationBlock>
+
+For sunlight $T$ is 5772 K, the temperature of the Sun's surface. For the infrared it is 255 K (more exactly 254.6), the temperature at which the Earth [balances its energy](/thermodynamics/how-heat-travels). The powers are equal and cancel:
+
+<EquationBlock id="EQ.03">
+$$\frac{\dot S_{\text{out}}}{\dot S_{\text{in}}} = \frac{T_{\text{Sun}}}{T_{\text{Earth}}} = \frac{5772}{254.6} \approx 22.7$$
+</EquationBlock>
+
+<SceneCard caption="FIG.33a — equal energy in and out, but far more entropy out than in. The upper bands show the energy a planet absorbs as sunlight and sends out as infrared. The middle bands show the entropy each carries, and the dots count photons. Change how much light the planet reflects and how far it is from the Sun.">
+  <SunEarthEntropyScene />
+</SceneCard>
+
+The same ratio counts photons. The mean energy of a photon of thermal radiation is proportional to the temperature, so each photon of sunlight leaves as more than twenty of infrared, in random directions. The energy is all there, broken into small change.
+
+The difference, about $6 \times 10^{14}$ W/K, is the entropy that everything on Earth together makes each second. Most of it arises where sunlight is simply absorbed by ground, sea and air and turns into heat. Winds, rain and rivers make some more. Life is a small item in the account, but it is this account that it lives on. Plants catch a little of the sunlight before it becomes heat.
+
+</Section>
+
+<Section index={4} title="The rent of a mouse and of an elephant">
+
+An animal in a steady state turns all the free energy of its food into heat in the end. Its power at rest, the *metabolic rate*, therefore measures how fast it makes entropy. How does it depend on size? If every kilogram of flesh needed the same, power would be proportional to mass $M$. In the 1880s Max Rubner argued that heat leaves through the skin, and that surface grows only as $M^{2/3}$. In 1932 Max Kleiber compared animals from ring doves to steers and found a steeper rule, close to $M^{3/4}$. Written with an open exponent,
+
+<EquationBlock id="EQ.04">
+$$P = P_0\left(\frac{M}{M_0}\right)^{b}$$
+</EquationBlock>
+
+Kleiber had eight species. The figure shows 422.
+
+<SceneCard caption="FIG.33b — a kilogram of mouse needs far more power than one of elephant. Each point is a species of mammal, with its measured mass and its power at rest. Both axes go by powers of ten, so a rule with a fixed exponent is a straight line. Choose the exponent and see how well the line fits.">
+  <MetabolicScalingScene />
+</SceneCard>
+
+The best exponent for these points is 0.71, between the two rules, and the points fit both equally well. An analysis of 619 species in 2003, which also took account of kinship and body temperature, came out for 2/3. Others defend 3/4, and explain it by the branching network that carries the blood. The question is open. What is certain is that the exponent is below one. A mouse makes about 15 W for each kilogram, a person a little over 1 W, an elephant 0.6 W.
+
+Even the elephant outdoes the Sun. The Sun gives off $3.8 \times 10^{26}$ W, but it has $2 \times 10^{30}$ kg, which is 0.0002 W for each kilogram. A resting person makes about six thousand times as much. The Sun is bright because it is big. Life is intense.
+
+</Section>
+
+<Section index={5} title="Free energy, and the molecule that carries it">
+
+"Negative entropy" met with doubt from Schrödinger's physicist colleagues, and he answered in a note to his chapter. Francis Simon had pointed out to him that food must bring energy as well: we could not live on just any well-ordered matter. Schrödinger agreed, and added that for physicists alone he would have let the discussion turn on *free energy*. Linus Pauling was harsher in 1987 and called the treatment vague and superficial. The better word is indeed [Gibbs free energy](/thermodynamics/free-energies-and-maxwells-demon). At constant temperature and pressure, $\Delta G = \Delta H - T\Delta S$ keeps the account of the body and its surroundings in one number. What runs by itself lowers $G$, and a drop in $G$ is work that can be had.
+
+A cell needs that work in chemical form. It cannot be a heat engine, for an engine needs two temperatures and a cell has one. Even between a body at 310 K and a room at 293 K, [Carnot's limit](/thermodynamics/heat-engines-and-carnot) would be 5.5 %. The heat an animal gives off is not its fuel but its exhaust. What the cell uses instead is a small molecule, adenosine triphosphate or *ATP*. Splitting one phosphate from it leaves ADP and gives free energy. How much depends on the concentrations:
+
+<EquationBlock id="EQ.05">
+$$\Delta G = \Delta G^{\circ} + RT\,\ln Q, \qquad Q = \frac{[\text{ADP}]\,[\text{phosphate}]}{[\text{ATP}]}$$
+</EquationBlock>
+
+$\Delta G^{\circ}$ is the value when every concentration in $Q$ is 1 mol/L, here −30.5 kJ/mol in water that is neither acid nor alkaline. In a red blood cell there are 13 molecules of ATP for each of ADP, and only a thousandth of a mole of free phosphate in a litre. Then $RT\ln Q$ adds −24.5, and ATP gives 55 kJ/mol. At equilibrium there would be one ATP for more than a hundred million ADP. So the energy is not stored "in a bond". It lies in the distance from equilibrium, which the cell renews all the time by burning food. The body uses up roughly its own weight of ATP in a day, by recycling a stock of 50 to 100 g.
+
+To spend it, two reactions are tied together. The first step in the use of sugar fixes a phosphate to glucose, and by itself it runs uphill, by 21 kJ/mol in the red cell. An enzyme passes the phosphate straight from ATP to glucose, so that neither can happen without the other. Then only the sum counts:
+
+<EquationBlock id="EQ.06">
+$$\Delta G_{\text{total}} = \Delta G_1 + \Delta G_2 = 21 - 55 = -34\ \text{kJ/mol} < 0$$
+</EquationBlock>
+
+<SceneCard caption="FIG.33c — a downhill reaction pulls an uphill one along. The first arrow is the free energy that fixing a phosphate to glucose costs, the second what splitting ATP gives, the third their sum. The graph shows how much ATP gives at each ratio of ATP to ADP. Let the ratio fall, and the engine of the cell stops.">
+  <AtpCouplingScene />
+</SceneCard>
+
+The same trade drives muscles, nerves and the copying of genes. It is no more mysterious than a falling weight that lifts a lighter one over a pulley, and it obeys the same rule: something must go down further than the other goes up.
+
+</Section>
+
+<Section index={6} title="Patterns that need a flow">
+
+A crystal is orderly too. But it is in equilibrium, and it can be kept in a drawer. A flame, a whirlpool or a cell can not: stop the flow through it and it is gone. <PhysicistLink slug="ilya-prigogine">Ilya Prigogine</PhysicistLink> in Brussels gave the second kind a name in 1967, <Term slug="dissipative-structure">dissipative structures</Term>, and received the Nobel Prize in Chemistry for 1977.
+
+His standard example is a thin layer of liquid heated from below. In 1900 Henri Bénard saw such a layer divide into regular cells. What decides is one number, which compares the lift of the warm liquid with the viscosity and heat conduction that oppose it:
+
+<EquationBlock id="EQ.07">
+$$\mathrm{Ra} = \frac{g\,\beta\,\Delta T\,d^{3}}{\nu\,\alpha}$$
+</EquationBlock>
+
+<SceneCard caption="FIG.33d — above a threshold, still water arranges itself into rolls. The layer is seen from above while its bottom is warmer than its top. The graph shows the entropy it makes each second, beside what still water would make. Lower the difference while the rolls are there, and they fade.">
+  <BenardCellsScene />
+</SceneCard>
+
+Between two plates the layer lies still up to $\mathrm{Ra} = 1708$, which for 5 mm of water is [a difference of 1 K](/thermodynamics/how-heat-travels). Beyond it, <Term slug="convection">convection</Term> sets in and rolls appear, all of one width. No plan tells the water where to go. And the layer now makes *more* entropy than before, because the rolls carry more heat from warm to cool. At 2 K it is 1.75 times as much. The pattern is no step back from the second law. It speeds the flow up.
+
+There is no simple law behind this that says how much entropy a system will make. Prigogine did prove in 1945 that a steady state makes the least entropy possible, but only close to equilibrium, where flows are proportional to the forces that drive them. He knew the limit well, and the rolls lie beyond it, as cells do. A living cell also differs from a convection roll in one respect that matters: it builds itself from written instructions, and copies them.
+
+</Section>
+
+<Section index={7} title="What it costs to be exact">
+
+Instructions are information, and information has a price in heat. By <Term slug="landauer-principle">Landauer's principle</Term>, which [settled the case of Maxwell's demon](/thermodynamics/free-energies-and-maxwells-demon), wiping one bit gives off at least $k_BT\ln 2$. The same count applies when one possibility has to be fixed out of many. A ribosome, the machine that builds proteins, picks each amino acid from 20 kinds. If all are equally likely, that costs at least
+
+<EquationBlock id="EQ.08">
+$$k_BT\ln 20 \approx 3.0\,k_BT = 1.2 \times 10^{-20}\ \text{J} \quad \text{at 300 K}$$
+</EquationBlock>
+
+It spends the worth of about four ATP on each. Christopher Kempes and his colleagues worked out the comparison in 2017. They took 48 kJ/mol for ATP, which makes $3.2 \times 10^{-19}$ J, some 26 times the least cost. They also noted that computers are worse by many powers of ten. The figure belongs to this one operation, and it changes if the possibilities are counted in another way. It does not mean that a whole cell comes within such a factor of any limit. Most of what a cell spends goes elsewhere, and nobody has a complete account of what it would have to spend.
+
+This is also where thermodynamics stops. It says what a living thing must pay, and that no trick avoids the payment. It does not say that life had to begin, or how. A stream of sunlight falls on the Moon as well, and there it only warms the dust.
+
+</Section>
+
+<Section index={8} title="What's next">
+
+This is the last page of the branch. It began with [a question that sounds simple](/thermodynamics/what-is-temperature), what a thermometer measures, and went on to steam engines, because people wanted to know how much work can be had from a fire. Four statements came out of it. There is such a thing as temperature. Energy is conserved. Entropy does not decrease. At absolute zero its changes vanish. Then [counting](/thermodynamics/boltzmanns-entropy-formula) showed where the statement about entropy comes from: there are more ways to be mixed than sorted, and that is nearly all.
+
+With this alone one can say why ice melts, why no engine beats Carnot's, why a gas of cold atoms falls into step, and why a mouse must eat. No later theory has had to repair these laws. Quantum mechanics grew out of them, when the entropy of [light in a hot oven](/quantum/black-body-radiation) would not come out right. Relativity met them again, when it turned out that [a black hole has an entropy](/relativity/black-hole-thermodynamics) and a temperature.
+
+One question goes through all of it and has not been answered. Sunlight can feed a planet because the Sun is a hot spot in a cold sky, and it is one because [the universe began](/thermodynamics/thermodynamics-of-the-universe) in a state of very low entropy. [The arrow of time](/thermodynamics/the-arrow-of-time) points away from that beginning. Why it was so, thermodynamics cannot tell. Every living thing is spending what was left over.
+
+</Section>
+
+</TopicPageLayout>

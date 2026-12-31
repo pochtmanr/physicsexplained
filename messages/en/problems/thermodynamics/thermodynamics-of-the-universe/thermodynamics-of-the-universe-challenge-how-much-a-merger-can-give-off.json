@@ -1,0 +1,60 @@
+{
+  "statement": "Two black holes that do not spin, of 30 and 40 solar masses, fall together and merge into one. A hole of one solar mass has an entropy of 1.05 × 10⁷⁷ k_B, and the entropy grows with the square of the mass. What is the largest fraction of the mass that the second law lets the pair give off as gravitational waves? How much entropy is made if the final hole has 67 solar masses? Take the final hole as not spinning either.",
+  "steps": {
+    "before": {
+      "prompt": "What is the entropy of the two holes before they merge, in units of k_B?",
+      "hint": "Add the squares of the masses and multiply by the entropy of one solar mass.",
+      "commonMistakes": [
+        "squared the sum of the masses",
+        "added the masses without squaring them"
+      ]
+    },
+    "least": {
+      "prompt": "What is the smallest final mass that does not lower the entropy, in solar masses?",
+      "hint": "The square of the final mass must be at least the sum of the two squares.",
+      "commonMistakes": [
+        "took the final mass as the sum of the masses"
+      ]
+    },
+    "fraction": {
+      "prompt": "What fraction of the first 70 solar masses could be given off at most?",
+      "hint": "Compare the smallest final mass with 70.",
+      "commonMistakes": [
+        "divided by the final mass"
+      ]
+    },
+    "made": {
+      "prompt": "By how much does the entropy grow if the final hole has 67 solar masses, in units of k_B?",
+      "hint": "Use the difference of the squares, 67² − 30² − 40².",
+      "commonMistakes": [
+        "used the difference of the masses"
+      ]
+    },
+    "approach": {
+      "prompt": "Real mergers give off only a few per cent of the mass, far below the limit. What does that say?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The second law is broken in real mergers.",
+          "why": "The entropy grows by much more than the law asks for. That is allowed."
+        },
+        {
+          "id": "b",
+          "text": "The holes must give off the rest as Hawking radiation.",
+          "why": "Holes this heavy are far too cold for that. The rest of the mass stays in the final hole."
+        },
+        {
+          "id": "c",
+          "text": "The merger is far from reversible, and most of what could have been sent out ends in the horizon."
+        },
+        {
+          "id": "d",
+          "text": "The entropy must have stayed the same.",
+          "why": "It would stay the same only at the limit. With 67 solar masses it almost doubles."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "At most 29% of the mass can be given off. If the final hole has 67 solar masses, only 4.3% was, and the entropy rose by 2.1 × 10⁸⁰ k_B.",
+  "walkthrough": "Before the merger the entropy is 1.05 × 10⁷⁷ × (30² + 40²) = 1.05 × 10⁷⁷ × 2500 = 2.6 × 10⁸⁰ k_B.\n\nThe final entropy must not be lower, so the square of the final mass is at least 2500, and the mass at least 50. The pair can give off at most 20 of its 70 solar masses, 0.286 or 29%.\n\nWith 67 solar masses the entropy is 1.05 × 10⁷⁷ × 4489, and the rise is 1.05 × 10⁷⁷ × (4489 − 2500) = 2.1 × 10⁸⁰ k_B.\n\nThe argument is the one Carnot used for engines. It says nothing about how the merger goes. It only gives the best that any process could do, and it is reached when no entropy is made."
+}

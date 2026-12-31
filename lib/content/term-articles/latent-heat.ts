@@ -100,10 +100,6 @@ export const latentHeat: TermArticle = {
           he: "**זיעה.** כל גרם שמתאדה מהעור לוקח איתו בערך ⁦2.4 kJ⁩. זהו [[term:evaporative-cooling|קירור באידוי]], והוא פועל גם כשהאוויר חם מהגוף.",
         },
         {
-          en: "**Steam burns.** A gram of steam at 100 °C that condenses on skin gives up 2260 J and then, as hot water, another 270 J in cooling to skin temperature. A gram of boiling water gives up only the 270 J.",
-          he: "**כוויות קיטור.** גרם של קיטור ב־⁦100 °C⁩ שמתעבה על העור מוסר ⁦2260 J⁩, ואחר כך, כמים חמים, עוד ⁦270 J⁩ בהתקררות לטמפרטורת העור. גרם של מים רותחים מוסר רק את אותם ⁦270 J⁩.",
-        },
-        {
           en: "**Refrigerators and heat pumps.** A refrigerator lets a liquid evaporate inside the cold box, where it takes in its latent heat, and squeezes the vapour back to liquid outside, where it gives the heat up. This is the [[term:vapour-compression-cycle|vapour-compression cycle]].",
           he: "**מקררים ומשאבות חום.** במקרר נוזל מתאדה בתוך התא הקר ושם קולט את החום הכמוס שלו. בחוץ דוחסים את האדים בחזרה לנוזל, ושם הם מוסרים את החום. זהו [[term:vapour-compression-cycle|מחזור דחיסת האדים]].",
         },
@@ -121,8 +117,8 @@ export const latentHeat: TermArticle = {
           he: "בימיו של בלק חשבו שהתכה כמעט אינה דורשת חום. בלשונו, הנוזליות ״נחשבה בעיני כול לתוצאה של תוספת קטנה לכמות החום שהגוף מכיל״. הוא התחיל לפקפק בכך בערך ב־1757, בדק זאת בגלזגו בעזרת שתי הכוסות, ותיאר את התוצאה לעמיתיו באוניברסיטה ב־1762.",
         },
         {
-          en: "A second experiment agreed with the first. A lump of ice dropped into an equal mass of water at 176 °F melted and left the whole at the freezing point, so melting had used up $176 - 32 = 144$ degrees. Black then did the same for boiling, and found that turning water into steam took about 810 degrees. The modern figure on his scale is about 970. Of the heat that goes into vapour he wrote, \"I gave it the name of latent heat.\"",
-          he: "ניסוי שני הסכים עם הראשון. גוש קרח שהוכנס למסה שווה של מים ב־⁦176 °F⁩ ניתך, והכול נשאר בנקודת הקיפאון, כלומר ההתכה צרכה $176 - 32 = 144$ מעלות. אחר כך עשה בלק אותו דבר ברתיחה, ומצא שהפיכת מים לקיטור דורשת בערך 810 מעלות. הערך המודרני בסולם שלו הוא בערך 970. על החום שנכנס לאדים כתב: ״נתתי לו את השם חום כמוס.״",
+          en: "Black went on to boiling, and found that turning water into steam took as much heat as would warm the same water by about 810 degrees Fahrenheit. The modern figure on his scale is about 970. Of the heat that goes into vapour he wrote, \"I gave it the name of latent heat.\"",
+          he: "אחר כך עבר בלק לרתיחה, ומצא שהפיכת מים לקיטור דורשת חום שהיה מחמם את אותם מים בערך ב־810 מעלות פרנהייט. הערך המודרני בסולם שלו הוא בערך 970. על החום שנכנס לאדים כתב: ״נתתי לו את השם חום כמוס.״",
         },
         {
           en: "Black thought of heat as a substance, as the [[term:caloric-theory|caloric theory]] did, and of latent heat as that substance combined with matter. The measurements outlived the idea. He never printed them; they appeared in his lectures, published in 1803, four years after his death. The full story is on the page about [[/thermodynamics/phase-changes-and-latent-heat|phase changes and latent heat]].",

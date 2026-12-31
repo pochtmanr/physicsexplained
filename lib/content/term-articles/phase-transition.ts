@@ -53,12 +53,12 @@ export const phaseTransition: TermArticle = {
           he: "ב־⁦100 °C⁩ הנוזל צפוף פי 1600 מהאדים. ב־⁦300 °C⁩ הצפיפויות הן 712 ו־⁦46 kg/m³⁩. ב־⁦374 °C⁩ הן נפגשות ב־⁦322 kg/m³⁩: זוהי [[term:critical-point|הנקודה הקריטית]]. שם המעבר *רציף*. שום דבר אינו קופץ, אין חום כמוס, ומעל הטמפרטורה הזאת יש זורם אחד ואין מעבר כלל.",
         },
         {
-          en: "Other transitions are continuous everywhere. Iron stops being a magnet at its [[term:curie-temperature|Curie temperature]], 1043 K: its magnetisation fades smoothly to zero, with no heat hidden. Liquid helium becomes a [[term:superfluidity|superfluid]] at 2.17 K in the same way. The quantity that fades to zero, the difference in density or the magnetisation, is called the [[term:order-parameter|order parameter]]. How it fades is described by [[term:critical-exponent|critical exponents]], a subject of its own later in this branch.",
-          he: "יש מעברים שהם רציפים בכל מקום. ברזל מפסיק להיות מגנט ב[[term:curie-temperature|טמפרטורת קירי]] שלו, ⁦1043 K⁩: המגנוט שלו דועך בהדרגה לאפס, בלי שום חום חבוי. הליום נוזלי הופך ל[[term:superfluidity|נוזל־על]] ב־⁦2.17 K⁩ באותה דרך. הגודל שדועך לאפס, הפרש הצפיפויות או המגנוט, נקרא [[term:order-parameter|פרמטר הסדר]]. את אופן הדעיכה מתארים [[term:critical-exponent|מעריכים קריטיים]], נושא בפני עצמו בהמשך הענף הזה.",
+          en: "Other transitions are continuous everywhere. Iron stops being a magnet at its [[term:curie-temperature|Curie temperature]], 1043 K: its magnetisation fades smoothly to zero, with no heat hidden. Liquid helium becomes a [[term:superfluidity|superfluid]] at 2.17 K in the same way. The quantity that fades to zero, the difference in density or the magnetisation, is called the [[term:order-parameter|order parameter]]. How it fades is described by [[term:critical-exponent|critical exponents]], the subject of our page on [[/thermodynamics/critical-phenomena-and-universality|critical phenomena]].",
+          he: "יש מעברים שהם רציפים בכל מקום. ברזל מפסיק להיות מגנט ב[[term:curie-temperature|טמפרטורת קירי]] שלו, ⁦1043 K⁩: המגנוט שלו דועך בהדרגה לאפס, בלי שום חום חבוי. הליום נוזלי הופך ל[[term:superfluidity|נוזל־על]] ב־⁦2.17 K⁩ באותה דרך. הגודל שדועך לאפס, הפרש הצפיפויות או המגנוט, נקרא [[term:order-parameter|פרמטר הסדר]]. את אופן הדעיכה מתארים [[term:critical-exponent|מעריכים קריטיים]], הנושא של העמוד על [[/thermodynamics/critical-phenomena-and-universality|תופעות קריטיות]].",
         },
         {
-          en: "The older names are first-order and second-order, from a scheme of Paul Ehrenfest that sorts transitions by which derivative of the free energy jumps. The rule that ties the slope of a line on the map to the latent heat, the [[term:clausius-clapeyron-relation|Clausius–Clapeyron relation]], applies only to first-order transitions. A continuous one has no latent heat to put into it.",
-          he: "השמות הישנים הם סדר ראשון וסדר שני, מתוך שיטה של פאול ארנפסט שממיינת מעברים לפי הנגזרת של האנרגיה החופשית שקופצת. הכלל שקושר את השיפוע של קו במפה לחום הכמוס, [[term:clausius-clapeyron-relation|משוואת קלאוזיוס–קלפרון]], חל רק על מעברים מסדר ראשון. במעבר רציף אין חום כמוס להציב בה.",
+          en: "The older names are first-order and second-order, from a scheme of Paul Ehrenfest that sorts transitions by which derivative of the free energy jumps. The rule that ties the slope of a line on the map to the latent heat, the [[term:clausius-clapeyron-relation|Clausius–Clapeyron relation]], applies only to first-order transitions. A continuous one has no latent heat to put into it. The page on [[/thermodynamics/the-clausius-clapeyron-relation|the Clausius–Clapeyron relation]] derives the rule.",
+          he: "השמות הישנים הם סדר ראשון וסדר שני, מתוך שיטה של פאול ארנפסט שממיינת מעברים לפי הנגזרת של האנרגיה החופשית שקופצת. הכלל שקושר את השיפוע של קו במפה לחום הכמוס, [[term:clausius-clapeyron-relation|משוואת קלאוזיוס–קלפרון]], חל רק על מעברים מסדר ראשון. במעבר רציף אין חום כמוס להציב בה. העמוד על [[/thermodynamics/the-clausius-clapeyron-relation|משוואת קלאוזיוס–קלפרון]] גוזר את הכלל.",
         },
       ],
     },
@@ -90,8 +90,8 @@ export const phaseTransition: TermArticle = {
           },
         },
         {
-          en: "The same delay exists at the boiling point. Clean water heated in a smooth cup can pass 100 °C without a bubble and then boil violently when it is disturbed. Only first-order transitions can be delayed like this.",
-          he: "אותו עיכוב קיים בנקודת הרתיחה. מים נקיים שמחממים בכוס חלקה יכולים לעבור את ⁦100 °C⁩ בלי אף בועה, ואז לרתוח בפראות כשמזיזים אותם. רק מעברים מסדר ראשון יכולים להתעכב כך.",
+          en: "The same delay exists at the boiling point, where it is called [[term:supercooling|superheating]]. Only first-order transitions can be delayed like this.",
+          he: "אותו עיכוב קיים גם בנקודת הרתיחה, ושם הוא נקרא [[term:supercooling|חימום יתר]]. רק מעברים מסדר ראשון יכולים להתעכב כך.",
         },
       ],
     },

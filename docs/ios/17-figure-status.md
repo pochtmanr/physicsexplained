@@ -607,6 +607,39 @@ FIG.30 in `branches.ts`, module `applications-and-the-third-law`. Hebrew article
 | 30b | `UnattainabilityScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aPartAGoldenTests` (golden) | no | new port 2026-12-31; salt and axis are menus |
 | 30c | `IceRulesScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aPartAGoldenTests` (golden) | no | new port 2026-12-31; a tap moves a proton |
 
+### thermodynamics/bose-einstein-condensation
+
+FIG.31 in `branches.ts`, module `applications-and-the-third-law`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 31a | `DeBroglieOverlapScene` | current | done | yes | static | yes | web | `ThermodynamicsM8bTopicsGoldenTests` (golden) | no | new port 2026-12-31 |
+| 31b | `BoseCountingScene` | current | done | yes | static | yes | web | see thermodynamics/bose-and-fermi-statistics | no | reused from FIG.24, already native |
+| 31c | `CondensateFractionScene` | current | done | yes | static | yes | web | `ThermodynamicsM8bTopicsGoldenTests` (golden) | no | new port 2026-12-31 |
+| 31d | `BecTimeOfFlightScene` | current | done | yes | static | yes | web | `ThermodynamicsM8bTopicsGoldenTests` (golden) | no | new port 2026-12-31 |
+
+### thermodynamics/thermodynamics-of-the-universe
+
+FIG.32 in `branches.ts`, module `applications-and-the-third-law`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 32a | `CosmicEntropyBudgetScene` | current | done | yes | static | yes | web | `ThermodynamicsM8bUniverseGoldenTests` (golden) | no | new port 2026-12-31; boundary is a menu; a tap on a line chooses it |
+| 32b | `GravityClumpingScene` | current | done | yes | simulation, about 11 s | yes | web | `ThermodynamicsM8bUniverseGoldenTests` (golden) | no | new port 2026-12-31; start is a menu |
+| 32c | `HawkingVersusCmbScene` | current | done | yes | static | yes | web | `ThermodynamicsM8bUniverseGoldenTests` (golden) | no | new port 2026-12-31 |
+| 32d | `FarFutureTimelineScene` | current | done | yes | static | yes | web | `ThermodynamicsM8bUniverseGoldenTests` (golden) | no | new port 2026-12-31; protons are a menu |
+
+### thermodynamics/thermodynamics-meets-life
+
+FIG.33 in `branches.ts`, module `applications-and-the-third-law`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 33a | `SunEarthEntropyScene` | current | done | yes | static | yes | web | `ThermodynamicsM8bTopicsGoldenTests` (golden) | no | new port 2026-12-31 |
+| 33b | `MetabolicScalingScene` | current | done | yes | static | yes | web | `ThermodynamicsM8bTopicsGoldenTests` (golden) | no | new port 2026-12-31; exponent is a menu; 422 species copied by script |
+| 33c | `AtpCouplingScene` | current | done | yes | static | yes | web | `ThermodynamicsM8bTopicsGoldenTests` (golden) | no | new port 2026-12-31 |
+| 33d | `BenardCellsScene` | current | done | yes | simulation, 15 s | yes | web | `ThermodynamicsM8bTopicsGoldenTests` (golden) | no | new port 2026-12-31; steps limited by a frame budget |
+
 ## Part 3. Dictionary figures
 
 Scenes named by the dictionary's term articles (`lib/content/term-articles/<slug>.ts`, read by the
@@ -1420,4 +1453,21 @@ Registered in `SceneRegistry+ThermodynamicsM7Dictionary12.swift` and `SceneRegis
 | joule-thomson-effect | `PorousPlugScene` | current | done | yes | 7 s | yes | web | `ThermodynamicsM8aSet2GoldenTests` (golden) | no | new port 2026-12-31; the gas is a menu |
 | dewar-flask | `FlaskLeakScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aSet2GoldenTests` (golden) | no | new port 2026-12-31; wall, contents and outside are menus |
 | dewar-flask | `EmptyingGapScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aSet2GoldenTests` (golden) | no | new port 2026-12-31; the walls are a menu |
+
+### dictionary, Thermodynamics module 8b
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `bose-einstein-condensate` | `TrapLevelsScene` | current | done | yes | static | yes | web | `ThermodynamicsM8bSet1GoldenTests` (golden) | no | new port 2026-12-31; counting rule is a menu; probe left out |
+| `bose-einstein-condensate` | `CondensateFringesScene` | current | done | yes | static | yes | web | `ThermodynamicsM8bSet1GoldenTests` (golden) | no | new port 2026-12-31; kind of cloud is a menu |
+| `superfluidity` | `FilmFlowScene` | current | done | yes | duration 12 s | yes | web | `ThermodynamicsM8bSet1GoldenTests` (golden) | no | new port 2026-12-31; note under the player |
+| `superfluidity` | `CriticalSpeedScene` | current | done | yes | static | yes | web | `ThermodynamicsM8bSet1GoldenTests` (golden) | no | new port 2026-12-31; liquid is a menu; probe left out |
+| `evaporative-cooling` | `EvaporationCutsScene` | current | done | yes | static | yes | web | `ThermodynamicsM8bSet1GoldenTests` (golden) | no | new port 2026-12-31 |
+| `evaporative-cooling` | `EvaporationRaceScene` | current | done | yes | static | yes | web | `ThermodynamicsM8bSet1GoldenTests` (golden) | no | new port 2026-12-31; probe left out |
+| laser-cooling | `MolassesCloudScene` | current | done | yes | simulation, 10 ms | yes | web | `ThermodynamicsM8bSet2GoldenTests` (golden) | no | new port 2026-12-31; the beams are a menu |
+| laser-cooling | `BeamStopScene` | current | done | yes | 6 s, scrubber | yes | web | `ThermodynamicsM8bSet2GoldenTests` (golden) | no | new port 2026-12-31; the atom is a menu |
+| heat-death | `LastDifferencesScene` | current | done | yes | 10 s, scrubber | yes | web | `ThermodynamicsM8bSet2GoldenTests` (golden) | no | new port 2026-12-31; the start is a menu |
+| heat-death | `CoolingSkyScene` | current | done | yes | static | yes | web | `ThermodynamicsM8bSet2GoldenTests` (golden) | no | new port 2026-12-31; dark energy is a menu |
+| dissipative-structure | `DishPatternScene` | current | done | yes | simulation | yes | web | `ThermodynamicsM8bSet2GoldenTests` (golden) | no | new port 2026-12-31; the supply is a menu; the dish is one picture; steps of a frame are limited in time |
+| dissipative-structure | `FlaskClockScene` | current | done | yes | simulation | yes | web | `ThermodynamicsM8bSet2GoldenTests` (golden) | no | new port 2026-12-31; "Add some X" stays a button |
 

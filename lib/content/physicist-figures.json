@@ -2536,5 +2536,158 @@
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Electrical_Resistance_Vs_Temperature.png",
     "modified": null
+  },
+  "steven-chu/fountain-clock-patent.avif": {
+    "width": 946,
+    "height": 1300,
+    "credit": "S. Chu, C. Wieman and W. Swann, US patent 5,338,930, 1994, sheet 1",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://patents.google.com/patent/US5338930A/en",
+    "modified": "Cropped"
+  },
+  "steven-chu/stanford-fountain-lab.avif": {
+    "width": 1600,
+    "height": 1067,
+    "credit": "Steve Jurvetson, 2010, via Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bose-Einstein_condensate,_a_cloud_of_super-cooled_Rubidium_atoms_in_a_Laser_trap_on_an_Optical_table_-_In_a_game_of_catch_%26_release,_the_atoms_will_shoot_up_a_30_ft._tall_Atomic_fountain_-_Stanford.jpg",
+    "modified": null
+  },
+  "william-phillips/zeeman-slower.avif": {
+    "width": 1600,
+    "height": 1200,
+    "credit": "KaiMartin, 2012, via Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zeeman-Slower-Ospelkaus_2.JPG",
+    "modified": null
+  },
+  "william-phillips/liquid-nitrogen-lecture.avif": {
+    "width": 1600,
+    "height": 1071,
+    "credit": "John F. Williams, US Navy, 2009, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:US_Navy_090519-N-7676W-106_Dr._William_D._Phillips,_from_the_National_Institute_of_Standards_and_Technology_and_recipient_of_the_1997_Nobel_Prize_in_physics,_demonstrates_the_effects_of_liquid_nitrogen_on_balloons.jpg",
+    "modified": null
+  },
+  "claude-cohen-tannoudji/ens-laboratories-1940.avif": {
+    "width": 1123,
+    "height": 1200,
+    "credit": "Unknown photographer, December 1940. Bibliothèque interuniversitaire de la Sorbonne, via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:B%C3%A2timents_de_laboratoires_de_l'Ecole_normale_sup%C3%A9rieure_rue_Lhomond,_d%C3%A9cembre_1940.jpg",
+    "modified": null
+  },
+  "claude-cohen-tannoudji/sisyphus-cooling.avif": {
+    "width": 1200,
+    "height": 849,
+    "credit": "Stefan Pohl, 2011, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sisyphus.svg",
+    "modified": null
+  },
+  "eric-cornell/jila-team.avif": {
+    "width": 1600,
+    "height": 1067,
+    "credit": "E. Cornell, Journal of Research of the National Institute of Standards and Technology 101, 1996, fig. 1, via Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/jresv101n4p419",
+    "modified": "Cropped"
+  },
+  "eric-cornell/jila-apparatus.avif": {
+    "width": 1600,
+    "height": 1074,
+    "credit": "E. Cornell, Journal of Research of the National Institute of Standards and Technology 101, 1996, fig. 9, via Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/jresv101n4p419",
+    "modified": "Cropped"
+  },
+  "carl-wieman/condensate-1995.avif": {
+    "width": 1600,
+    "height": 1066,
+    "credit": "NIST/JILA/CU-Boulder, 1995",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quantum_Physics;_Bose_Einstein_condensate_(5940505475).jpg",
+    "modified": null
+  },
+  "carl-wieman/phet-diffusion.avif": {
+    "width": 1600,
+    "height": 1052,
+    "credit": "PhET Interactive Simulations, University of Colorado Boulder",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PhET_Colorado_Diffusion_Simulation.png",
+    "modified": null
+  },
+  "wolfgang-ketterle/bec-1-apparatus.avif": {
+    "width": 1280,
+    "height": 853,
+    "credit": "SJMW1987, 2020",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BEC1.1.jpg",
+    "modified": null
+  },
+  "wolfgang-ketterle/vortex-lattice.avif": {
+    "width": 900,
+    "height": 770,
+    "credit": "JILA, National Institute of Standards and Technology, 2006",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%27Vortex_Lattices%27_May_Help_Explain_Material_Defects_(5884302909).jpg",
+    "modified": "Cropped"
+  },
+  "erwin-schrodinger/lorentz-letter.avif": {
+    "width": 1204,
+    "height": 1600,
+    "credit": "Hendrik Antoon Lorentz, 19 June 1926",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Page_of_a_letter_by_Hendrik_Antoon_Lorentz_to_Erwin_Schr%C3%B6dinger_-_June_19,_1926.jpg",
+    "modified": null
+  },
+  "erwin-schrodinger/dublin-1942.avif": {
+    "width": 1600,
+    "height": 1085,
+    "credit": "Cecil Keaveney, Dublin Institute for Advanced Studies, 1942",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:DIAS_1942_photo.jpg",
+    "modified": null
+  },
+  "erwin-schrodinger/what-is-life-notice.avif": {
+    "width": 960,
+    "height": 720,
+    "credit": "Notice in The Irish Times, 1943, uploaded by Nesbit1973",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%27What_is_Life%27_announcement_Irish_Times_1943.jpg",
+    "modified": null
+  },
+  "ilya-prigogine/benard-cells.avif": {
+    "width": 926,
+    "height": 280,
+    "credit": "Harke, 2008",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BenardConvection.png",
+    "modified": "Cropped"
+  },
+  "ilya-prigogine/belousov-zhabotinsky.avif": {
+    "width": 1600,
+    "height": 1200,
+    "credit": "Stephen Morris, chemistry by Michael Rogers, 2004",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Belousov_Zhabotinsky_reaction_(4013035510).jpg",
+    "modified": null
   }
 }

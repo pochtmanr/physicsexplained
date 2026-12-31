@@ -1,0 +1,14 @@
+{
+  "name": "Temperature of a Cosmic Horizon",
+  "whatItSolves": "Gives the temperature of the radiation that belongs to the horizon of a universe whose expansion speeds up at a constant rate.",
+  "whenToUse": "Finding the lowest temperature the sky can reach if a cosmological constant drives the expansion.",
+  "whenNotTo": "For the universe today, which still holds matter and does not yet expand at a constant rate. For the background light, whose temperature has another origin.",
+  "commonMistakes": "Using the present expansion rate in place of the final one. Leaving out the factor 2π.",
+  "validity": "Holds for empty space with a cosmological constant alone, where the distance to the horizon is c/H. It follows from the same calculation as the Hawking temperature. It has not been observed.",
+  "symbols": {
+    "T": "Temperature of the horizon.",
+    "hbar": "Reduced Planck constant.",
+    "H": "Expansion rate, constant in time.",
+    "k_B": "Boltzmann constant."
+  }
+}

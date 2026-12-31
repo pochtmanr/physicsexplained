@@ -262,8 +262,8 @@ export const entropy: TermArticle = {
       year: "1865",
       title: { en: "The word entropy", he: "המילה אנטרופיה" },
       text: {
-        en: "Clausius names the quantity. He sums up the two laws of heat: the energy of the universe is constant, and its entropy tends to a maximum.",
-        he: "קלאוזיוס נותן לגודל שם. הוא מסכם את שני חוקי החום: האנרגיה של היקום קבועה, והאנטרופיה שלו שואפת למקסימום.",
+        en: "Clausius names the quantity. He sums up the two laws of heat: the energy of the universe is constant, and [[/thermodynamics/thermodynamics-of-the-universe|its entropy]] tends to a maximum.",
+        he: "קלאוזיוס נותן לגודל שם. הוא מסכם את שני חוקי החום: האנרגיה של היקום קבועה, ו[[/thermodynamics/thermodynamics-of-the-universe|האנטרופיה שלו]] שואפת למקסימום.",
       },
     },
     {

@@ -72,7 +72,7 @@ export const equations: readonly Equation[] = [
   {
     slug: "gibbs-free-energy-change",
     latex: "\\Delta G = \\Delta H - T\\,\\Delta S",
-    relatedTopicSlugs: [TOPIC, "the-third-law"],
+    relatedTopicSlugs: [TOPIC, "the-third-law", "thermodynamics-meets-life"],
     kind: "law",
     symbols: [
       { key: "DG", tex: "\\Delta G", unit: "J" },
@@ -121,7 +121,7 @@ export const equations: readonly Equation[] = [
   {
     slug: "landauer-limit",
     latex: "Q_{\\text{erase}} \\ge k_B T \\ln 2",
-    relatedTopicSlugs: [TOPIC, "the-arrow-of-time"],
+    relatedTopicSlugs: [TOPIC, "the-arrow-of-time", "thermodynamics-meets-life"],
     kind: "law",
     symbols: [
       { key: "Q_erase", tex: "Q_{\\text{erase}}", unit: "J" },

@@ -1,0 +1,73 @@
+{
+  "glossary": [
+    {
+      "slug": "bose-einstein-condensate",
+      "title": "Bose–Einstein condensate",
+      "subtitle": "Matter in which a large part of the particles share one quantum state and act together as a single wave.",
+      "definition": [
+        "A Bose–Einstein condensate is matter in which a large part of all the particles share the quantum state of lowest energy. Together they behave like a single wave. The best known condensates are thin clouds of atoms, cooled to about a millionth of a degree above absolute zero.",
+        "Only bosons can crowd into one state. The pile does not come from the cold alone. In a trap with 2,000 atoms at 30 nK there is enough thermal energy to climb about six energy levels, and yet 80% of the atoms are on the lowest. If the atoms could be told apart, only six or seven would be there.",
+        "Two condensates that overlap form stripes, like two beams of laser light. Condensates have been made of atoms, of molecules and of photons. A condensate is not the same as a superfluid: in superfluid helium only about 7% of the atoms are in the lowest state."
+      ],
+      "history": "Albert Einstein predicted the condensation in 1924 and 1925, starting from Satyendra Nath Bose's way of counting photons. Eric Cornell and Carl Wieman made the first condensate of a gas in Boulder on 5 June 1995, from about 2,000 rubidium atoms at 170 nK. Wolfgang Ketterle followed with sodium in September. The three shared the Nobel Prize of 2001.",
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "satyendra-nath-bose",
+        "albert-einstein",
+        "eric-cornell",
+        "carl-wieman",
+        "wolfgang-ketterle"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "bose-einstein-condensation"
+        }
+      ]
+    },
+    {
+      "slug": "superfluidity",
+      "title": "Superfluidity",
+      "subtitle": "The flow of a liquid or gas without any friction, as in liquid helium below 2.17 K.",
+      "definition": [
+        "Superfluidity is the flow of a liquid or gas without any friction. The best known superfluid is liquid helium-4 below 2.17 K. It passes through the finest slits, and through a film about 30 nm thick it creeps over the rim of an open beaker until the beaker is as empty as its surroundings allow.",
+        "Friction needs disturbances that take up energy. In superfluid helium each disturbance has a price in energy for its momentum, and a body slower than 58 m/s cannot pay it. In practice small whirls form earlier and set a lower limit.",
+        "Helium-3 becomes superfluid at about 2.5 mK, when its atoms have formed pairs, and so do ultracold gases. A superfluid is not the same as a Bose–Einstein condensate, although the two are related: near absolute zero all of the helium is superfluid, but only about 7% of its atoms are condensed."
+      ],
+      "history": "Pyotr Kapitza in Moscow and John F. Allen and Donald Misener in Cambridge found the flow without friction at the end of 1937. Their reports appeared side by side on 8 January 1938. Fritz London linked it to Bose–Einstein condensation in the same year, and Lev Landau explained it in 1941. Superfluid helium-3 was found in 1972.",
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "lev-landau"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "bose-einstein-condensation"
+        }
+      ]
+    },
+    {
+      "slug": "evaporative-cooling",
+      "title": "Evaporative cooling",
+      "subtitle": "Cooling by letting the fastest particles escape, so that the rest have less energy on average.",
+      "definition": [
+        "Evaporative cooling is cooling by letting the most energetic particles escape. Those that stay have less energy on average and are colder. Then they collide, a few become fast again, and the process goes on. This is how sweat cools the skin. A gram of it carries off about 2.4 kJ.",
+        "The same method is the last step to the coldest gases. Atoms are held in a trap, and the edge over which they can escape is lowered step by step. If the atoms above 4 kT are removed ten times, only 6.6% remain, but at 5.2% of the temperature.",
+        "It is a race. New fast atoms come only from collisions, and meanwhile atoms are lost to stray molecules in the imperfect vacuum. With enough collisions the cloud becomes a Bose–Einstein condensate. With too few it is gone before it is cold."
+      ],
+      "history": "Harald Hess proposed the method for trapped hydrogen in 1986, and a group at MIT reached 3 mK with it in 1988. In 1994 groups at MIT and in Boulder combined it with laser cooling, and in 1995 it led both to a Bose–Einstein condensate.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "eric-cornell",
+        "carl-wieman",
+        "wolfgang-ketterle"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "bose-einstein-condensation"
+        }
+      ]
+    }
+  ]
+}

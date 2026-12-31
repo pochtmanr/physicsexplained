@@ -21,8 +21,8 @@ export const thermometer: TermArticle = {
       he: "כל מד־חום שפועל במגע מתבסס על [[term:thermal-equilibrium|שיווי משקל תרמי]]. הצמידו אותו לגוף, וחום זורם ביניהם עד שהטמפרטורות משתוות. מה שהמכשיר מראה אז הוא הטמפרטורה של עצמו, שהיא עכשיו גם הטמפרטורה של הגוף. לכן מד־חום צריך להיות קטן לעומת הדבר שהוא מודד, ולכן המדידה אורכת זמן.",
     },
     {
-      en: "The first instrument of the kind had no numbers at all. Santorio Santorio of Padua described it in print in 1612: a glass bulb of air on a long neck whose open end stands in water. Warm the bulb and the water in the neck goes down; cool it and the water climbs. Such a device is a *thermoscope*: it shows a change and gives no measure of it.",
-      he: "במכשיר הראשון מהסוג הזה לא היו מספרים כלל. סנטוריו סנטוריו מפדובה תיאר אותו בדפוס ב־1612: גולת זכוכית מלאה אוויר על צוואר ארוך, שהקצה הפתוח שלו עומד במים. חממו את הגולה, והמים בצוואר יורדים; קררו אותה, והם מטפסים. מכשיר כזה נקרא *תרמוסקופ*: הוא מראה שינוי ואינו נותן לו מידה.",
+      en: "The first instrument of the kind, described in print by Santorio Santorio of Padua in 1612, was a [[/thermodynamics/what-is-temperature|thermoscope]]: it showed that something had become warmer or colder, but it had no numbers.",
+      he: "המכשיר הראשון מהסוג הזה, שסנטוריו סנטוריו מפדובה תיאר בדפוס ב־1612, היה [[/thermodynamics/what-is-temperature|תרמוסקופ]]: הוא הראה שמשהו נעשה חם יותר או קר יותר, אבל לא היו בו מספרים.",
     },
     {
       scene: "ThermoscopeScene",
@@ -32,8 +32,8 @@ export const thermometer: TermArticle = {
       },
     },
     {
-      en: "In the figure the column falls about 4 mm for each degree of warming. It also climbs 12 mm when the pressure of the atmosphere rises by 10 hPa, as much as if the air had cooled by 3 degrees. The thermoscope is a thermometer and a barometer in one and cannot say which of the two has moved. The cure was to seal a liquid inside the glass, where the weather cannot push on it.",
-      he: "באיור העמוד יורד בערך ⁦4 mm⁩ לכל מעלה של חימום. הוא גם מטפס ⁦12 mm⁩ כשלחץ האטמוספרה עולה ב־⁦10 hPa⁩, כאילו האוויר התקרר ב־3 מעלות. התרמוסקופ הוא מד־חום וברומטר במכשיר אחד, והוא אינו יכול לומר מי מהשניים זז. הפתרון היה לאטום נוזל בתוך הזכוכית, במקום שמזג האוויר אינו יכול לדחוף אותו.",
+      en: "The column answers to the pressure of the atmosphere as well as to the warmth of the air, and the cure was to seal a liquid inside the glass, where the weather cannot push on it.",
+      he: "העמוד מגיב גם ללחץ האטמוספרה ולא רק לחום של האוויר, והפתרון היה לאטום נוזל בתוך הזכוכית, במקום שמזג האוויר אינו יכול לדחוף אותו.",
     },
   ],
   sections: [

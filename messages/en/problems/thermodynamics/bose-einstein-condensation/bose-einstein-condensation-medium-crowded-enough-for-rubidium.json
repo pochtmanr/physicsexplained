@@ -1,0 +1,54 @@
+{
+  "statement": "A gas of rubidium-87 atoms is at 170 nK. One atom has a mass of 1.443 × 10⁻²⁵ kg. Find the thermal wavelength of the atoms and the density at which an ideal gas in a box would begin to condense at this temperature. How much thinner is that than air at 300 K and 1 atm, with 2.45 × 10¹⁹ molecules per cubic centimetre? Use h = 6.626 × 10⁻³⁴ J·s and k_B = 1.381 × 10⁻²³ J/K.",
+  "steps": {
+    "lambda": {
+      "prompt": "What is the thermal wavelength, in nanometres?",
+      "hint": "λ = h/√(2πmk_BT), with T = 170 × 10⁻⁹ K.",
+      "commonMistakes": [
+        "left out the factor 2π",
+        "took the temperature as 170 K"
+      ]
+    },
+    "density": {
+      "prompt": "At what density does the gas begin to condense, in units of 10¹³ atoms per cubic centimetre?",
+      "hint": "At the critical point nλ³ = 2.612. One cubic metre is 10⁶ cubic centimetres.",
+      "commonMistakes": [
+        "set nλ³ equal to 1",
+        "divided by λ and not by λ³"
+      ]
+    },
+    "thin": {
+      "prompt": "How many times denser is air? Give the answer in units of 10⁵.",
+      "hint": "Divide the two densities, both per cubic centimetre.",
+      "commonMistakes": [
+        "mixed densities per cubic metre and per cubic centimetre"
+      ]
+    },
+    "approach": {
+      "prompt": "If a gas is this thin, why not make it as dense as air and condense it at a higher temperature?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The critical temperature does not depend on the density.",
+          "why": "For a gas in a box it does. It grows as the density to the power 2/3."
+        },
+        {
+          "id": "b",
+          "text": "Dense gases consist of fermions.",
+          "why": "Whether an atom is a boson depends on the number of its protons, neutrons and electrons, not on the density."
+        },
+        {
+          "id": "c",
+          "text": "In a dense gas the thermal wavelength is shorter.",
+          "why": "The thermal wavelength depends on mass and temperature only."
+        },
+        {
+          "id": "d",
+          "text": "In a dense gas three atoms meet often, form molecules, and the gas turns into a solid first."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The thermal wavelength is 454 nm. The gas begins to condense at 2.8 × 10¹³ atoms per cubic centimetre, about 880,000 times thinner than air.",
+  "walkthrough": "The thermal wavelength is λ = 6.626 × 10⁻³⁴/√(2π × 1.443 × 10⁻²⁵ × 1.381 × 10⁻²³ × 170 × 10⁻⁹) = 4.54 × 10⁻⁷ m, or 454 nm.\n\nCondensation begins when nλ³ = 2.612. So n = 2.612/(4.54 × 10⁻⁷ m)³ = 2.79 × 10¹⁹ per cubic metre, which is 2.79 × 10¹³ per cubic centimetre.\n\nAir has 2.45 × 10¹⁹ per cubic centimetre, 8.8 × 10⁵ times as many.\n\nA denser gas would have a higher critical temperature. But at such temperatures rubidium wants to be a solid. Only when the atoms are so far apart that three of them seldom meet does the gas live long enough to condense."
+}

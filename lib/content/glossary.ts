@@ -4474,8 +4474,11 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "heat-death",
     category: "concept",
-    relatedPhysicists: ["rudolf-clausius"],
+    visualization: "LastDifferencesScene",
+    relatedPhysicists: ["rudolf-clausius", "lord-kelvin", "hermann-von-helmholtz"],
     relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "thermodynamics-of-the-universe" },
+      { branchSlug: "thermodynamics", topicSlug: "the-arrow-of-time" },
       { branchSlug: "thermodynamics", topicSlug: "entropy-and-the-clausius-inequality" },
     ],
   },
@@ -5379,7 +5382,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "laser-cooling",
     category: "concept",
-    visualization: "DopplerCoolingScene",
+    visualization: "MolassesCloudScene",
     relatedPhysicists: ["steven-chu", "claude-cohen-tannoudji", "william-phillips"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
@@ -5631,6 +5634,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "bose-einstein-condensate",
     category: "phenomenon",
+    visualization: "TrapLevelsScene",
     relatedPhysicists: ["satyendra-nath-bose", "albert-einstein", "eric-cornell", "carl-wieman", "wolfgang-ketterle"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
@@ -5639,6 +5643,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "superfluidity",
     category: "phenomenon",
+    visualization: "FilmFlowScene",
     relatedPhysicists: ["lev-landau"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
@@ -5647,6 +5652,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "evaporative-cooling",
     category: "concept",
+    visualization: "EvaporationCutsScene",
     relatedPhysicists: ["eric-cornell", "carl-wieman", "wolfgang-ketterle"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
@@ -5655,6 +5661,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "dissipative-structure",
     category: "concept",
+    visualization: "DishPatternScene",
     relatedPhysicists: ["ilya-prigogine"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "thermodynamics-meets-life" },

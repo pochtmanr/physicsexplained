@@ -1,0 +1,55 @@
+{
+  "statement": "A cloud of 2.0 × 10⁵⁷ particles is held together by its own gravity. It radiates and shrinks, slowly enough to stay in balance, and its temperature rises from 1.0 × 10⁵ K to 2.0 × 10⁵ K. The heat ends in surroundings at 3000 K. By how much does the total entropy change? Treat the cloud as a gas of single atoms with one temperature. Use k_B = 1.381 × 10⁻²³ J/K.",
+  "steps": {
+    "heat": {
+      "prompt": "How much heat does the cloud give off?",
+      "hint": "The total energy of the cloud is −(3/2)Nk_BT.",
+      "commonMistakes": [
+        "took the heat to be negative because the cloud gets warmer",
+        "used (5/2)Nk_B(T₂ − T₁)"
+      ]
+    },
+    "cloud": {
+      "prompt": "By how much does the entropy of the cloud itself change?",
+      "hint": "Add up the heat lost, divided by the temperature at which it is lost. The integral of 1/T is a logarithm.",
+      "commonMistakes": [
+        "gave a positive number because the temperature rises",
+        "divided the heat by the final temperature"
+      ]
+    },
+    "total": {
+      "prompt": "What is the total change, cloud and surroundings?",
+      "hint": "The surroundings gain Q/T_s.",
+      "commonMistakes": [
+        "added the two amounts without their signs",
+        "used the temperature of the cloud for the surroundings"
+      ]
+    },
+    "approach": {
+      "prompt": "The cloud is smaller and hotter at the end. Why did its entropy fall?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The space open to its particles shrank, and that counts for more than their higher speeds."
+        },
+        {
+          "id": "b",
+          "text": "Its temperature rose, and hotter bodies have less entropy.",
+          "why": "At a fixed volume a hotter gas has more entropy. It is the smaller volume that lowers it."
+        },
+        {
+          "id": "c",
+          "text": "It lost particles together with the heat.",
+          "why": "The number of particles stayed the same. Light carried the heat away."
+        },
+        {
+          "id": "d",
+          "text": "It did not. The entropy of a body can never fall.",
+          "why": "That holds only for a body that is alone. This one gives off heat, and the total still rises."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The total entropy rises by 1.35 × 10³⁶ J/K. The cloud itself loses 2.9 × 10³⁴ J/K, about a fiftieth of what the surroundings gain.",
+  "walkthrough": "The energy of the cloud is E = −(3/2)Nk_BT. When T rises from T₁ to T₂ it falls, so the cloud gives off Q = (3/2)Nk_B(T₂ − T₁) = 4.14 × 10³⁹ J.\n\nAt each temperature on the way the cloud loses δQ/T. The sum is ΔS = −(3/2)Nk_B ln(T₂/T₁) = −4.14 × 10³⁴ × 0.693 = −2.87 × 10³⁴ J/K.\n\nThe surroundings gain Q/T_s = 4.14 × 10³⁹/3000 = 1.38 × 10³⁶ J/K. In all this is 1.35 × 10³⁶ J/K.\n\nThe result can be checked on the volume. A temperature twice as high goes with half the radius and an eighth of the volume. The entropy then changes by Nk_B(3/2 ln 2 − 3 ln 2) = −(3/2)Nk_B ln 2, the same as above."
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Rayleigh Number",
+  "whatItSolves": "Compares the buoyancy that drives convection in a heated layer with the viscosity and heat conduction that oppose it. Above a critical value the layer turns over.",
+  "whenToUse": "Deciding whether a layer of fluid heated from below stays still or convects. Finding the temperature difference at which it starts.",
+  "whenNotTo": "For thin layers with a free surface, where surface tension can drive the flow. For a layer heated from above, which is stable.",
+  "commonMistakes": "Forgetting that the depth enters as its cube. Confusing the dynamic with the kinematic viscosity.",
+  "validity": "The critical value is 1708 for a wide layer between two rigid plates, and lower with free surfaces. The temperature difference should be small enough for the fluid properties to be taken as constant.",
+  "symbols": {
+    "Ra": "Rayleigh number, without a unit.",
+    "g": "Acceleration of gravity.",
+    "beta": "Thermal expansion coefficient of the fluid.",
+    "DT": "Temperature difference between bottom and top.",
+    "d": "Depth of the layer.",
+    "nu": "Kinematic viscosity.",
+    "alpha": "Thermal diffusivity."
+  }
+}

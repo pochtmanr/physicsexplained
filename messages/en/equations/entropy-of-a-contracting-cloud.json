@@ -1,0 +1,16 @@
+{
+  "name": "Entropy Made by a Contracting Cloud",
+  "whatItSolves": "Gives the total change of entropy when a cloud held together by its own gravity radiates, shrinks and warms up.",
+  "whenToUse": "Checking that the second law holds when matter gathers into stars. Comparing the entropy a cloud loses with what its light carries away.",
+  "whenNotTo": "For a cloud that shrinks quickly or loses matter. For a star that burns hydrogen, whose heat does not come from shrinking.",
+  "commonMistakes": "Expecting the entropy of the cloud to rise because it gets hotter. Using the temperature of the cloud for the surroundings.",
+  "validity": "Holds for a slow change through states of balance, with one temperature for the whole cloud and one for the surroundings. The total is positive whenever the surroundings are not warmer than the cloud at the start.",
+  "symbols": {
+    "DS": "Change of the entropy of cloud and surroundings together.",
+    "N": "Number of particles in the cloud.",
+    "k_B": "Boltzmann constant.",
+    "T1": "Temperature of the cloud at the start.",
+    "T2": "Temperature of the cloud at the end.",
+    "Ts": "Temperature of the surroundings that take up the heat."
+  }
+}

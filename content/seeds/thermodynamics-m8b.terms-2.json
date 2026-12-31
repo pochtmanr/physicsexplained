@@ -1,0 +1,83 @@
+{
+  "glossary": [
+    {
+      "slug": "laser-cooling",
+      "title": "Laser cooling",
+      "subtitle": "Slowing the atoms of a gas with laser light, until it is within millionths of a kelvin of absolute zero.",
+      "definition": [
+        "Laser cooling makes a gas extremely cold by slowing its atoms with light. Laser beams shine on the gas from all sides, tuned a little below one of the atoms’ spectral lines. Because of the Doppler effect an atom takes up light mostly from the beam it is flying into, and every photon gives it a small push against its motion.",
+        "The photons also shake the atoms, and where braking and shaking balance the cooling stops. For rubidium this Doppler limit is 146 µK. Atoms with several ground states can be cooled further, to a few µK. A beam of atoms from an oven can be stopped the same way, if the light is kept in tune while the atoms slow down.",
+        "The gas passes its entropy to the scattered light, so the second law is not broken. Laser-cooled atoms are used in the best clocks, in some quantum computers and as the first step towards a Bose–Einstein condensate."
+      ],
+      "history": "Two pairs of physicists, Hänsch with Schawlow and Wineland with Dehmelt, proposed the method in 1975. Trapped ions were cooled first, in 1978. Steven Chu’s group held sodium atoms at 240 µK in 1985, and in 1988 William Phillips’s group found temperatures about six times lower, which Claude Cohen-Tannoudji and others explained. The three shared the Nobel Prize in Physics in 1997.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "steven-chu",
+        "claude-cohen-tannoudji",
+        "william-phillips"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-approach-to-absolute-zero"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "bose-einstein-condensation"
+        }
+      ]
+    },
+    {
+      "slug": "heat-death",
+      "title": "Heat death of the universe",
+      "subtitle": "A possible far future in which no differences are left that could drive anything, although all the energy is still there.",
+      "definition": [
+        "The heat death of the universe is a possible far future in which every difference that could drive a process has been used up. The energy is still there, but it is spread out evenly and can do no work. Despite the name, such a universe would be extremely cold.",
+        "The idea carries the second law of thermodynamics over to everything there is. If entropy never falls, it should climb to a highest value and stay there. No observation shows that this will happen. Gravity makes matter gather into clumps and black holes instead of evening out, and an expanding universe never settles at one temperature and may never reach a highest entropy.",
+        "A milder form is still possible: entropy goes on growing, but by less and less. The last stars would go out after about 10¹⁴ years and the largest black holes would evaporate after about 10¹⁰⁰. If dark energy stays constant, the sky cools to about 2 × 10⁻³⁰ K, the temperature of its horizon."
+      ],
+      "history": "Kelvin described the dissipation of mechanical energy in 1852 and expected an Earth unfit for people. Hermann von Helmholtz extended the idea to the whole universe in a lecture of 1854. In 1865 Rudolf Clausius wrote that the entropy of the universe strives toward a maximum. Kelvin had already objected in 1862 that this would mean an end only if the universe were finite.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "rudolf-clausius",
+        "lord-kelvin",
+        "hermann-von-helmholtz"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "thermodynamics-of-the-universe"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-arrow-of-time"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "entropy-and-the-clausius-inequality"
+        }
+      ]
+    },
+    {
+      "slug": "dissipative-structure",
+      "title": "Dissipative structure",
+      "subtitle": "An ordered pattern that lasts only while energy or matter flows through it, such as convection cells or a chemical clock.",
+      "definition": [
+        "A dissipative structure is an ordered pattern that keeps itself up only while energy or matter flows through it. Convection cells in a heated liquid, travelling waves in some chemical mixtures and hurricanes are examples. When the supply ends, the pattern goes. A crystal, by contrast, is ordered at equilibrium and needs no supply.",
+        "Such order does not break the second law, because the system is open. It passes entropy to its surroundings, and the two together always gain. A flow alone is not enough: the system must be driven beyond a threshold, and something in it must reinforce itself so that a small chance difference can grow.",
+        "Near equilibrium no such patterns form, and there a steady state produces the least entropy. That theorem does not hold for dissipative structures, which appear far from equilibrium. Living cells fit the description, but the term does not by itself explain life."
+      ],
+      "history": "Henri Bénard studied convection cells in 1900, Boris Belousov saw a reaction swing back and forth in 1950, and Alan Turing predicted chemical patterns in 1952. Ilya Prigogine gave such patterns their common name in 1967 and received the Nobel Prize in Chemistry for 1977.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "ilya-prigogine"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "thermodynamics-meets-life"
+        }
+      ]
+    }
+  ]
+}

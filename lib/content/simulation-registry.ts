@@ -2948,6 +2948,41 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   IceRulesScene: lazyScene(() =>
     import("@/components/physics/the-third-law/ice-rules-scene").then((m) => ({ default: m.IceRulesScene })),
   ),
+  // Thermodynamics FIG.31
+  DeBroglieOverlapScene: lazyScene(() =>
+    import("@/components/physics/bose-einstein-condensation/de-broglie-overlap-scene").then((m) => ({ default: m.DeBroglieOverlapScene })),
+  ),
+  CondensateFractionScene: lazyScene(() =>
+    import("@/components/physics/bose-einstein-condensation/condensate-fraction-scene").then((m) => ({ default: m.CondensateFractionScene })),
+  ),
+  BecTimeOfFlightScene: lazyScene(() =>
+    import("@/components/physics/bose-einstein-condensation/bec-time-of-flight-scene").then((m) => ({ default: m.BecTimeOfFlightScene })),
+  ),
+  CosmicEntropyBudgetScene: lazyScene(() =>
+    import("@/components/physics/thermodynamics-of-the-universe/cosmic-entropy-budget-scene").then((m) => ({ default: m.CosmicEntropyBudgetScene })),
+  ),
+  GravityClumpingScene: lazyScene(() =>
+    import("@/components/physics/thermodynamics-of-the-universe/gravity-clumping-scene").then((m) => ({ default: m.GravityClumpingScene })),
+  ),
+  HawkingVersusCmbScene: lazyScene(() =>
+    import("@/components/physics/thermodynamics-of-the-universe/hawking-versus-cmb-scene").then((m) => ({ default: m.HawkingVersusCmbScene })),
+  ),
+  FarFutureTimelineScene: lazyScene(() =>
+    import("@/components/physics/thermodynamics-of-the-universe/far-future-timeline-scene").then((m) => ({ default: m.FarFutureTimelineScene })),
+  ),
+  // Thermodynamics FIG.33
+  SunEarthEntropyScene: lazyScene(() =>
+    import("@/components/physics/thermodynamics-meets-life/sun-earth-entropy-scene").then((m) => ({ default: m.SunEarthEntropyScene })),
+  ),
+  MetabolicScalingScene: lazyScene(() =>
+    import("@/components/physics/thermodynamics-meets-life/metabolic-scaling-scene").then((m) => ({ default: m.MetabolicScalingScene })),
+  ),
+  AtpCouplingScene: lazyScene(() =>
+    import("@/components/physics/thermodynamics-meets-life/atp-coupling-scene").then((m) => ({ default: m.AtpCouplingScene })),
+  ),
+  BenardCellsScene: lazyScene(() =>
+    import("@/components/physics/thermodynamics-meets-life/benard-cells-scene").then((m) => ({ default: m.BenardCellsScene })),
+  ),
   // Thermodynamics dictionary, wave 1 set 3
   EinsteinSolidScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/einstein-solid-scene").then((m) => ({ default: m.EinsteinSolidScene })),
@@ -3244,6 +3279,24 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   NernstTangentScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/nernst-tangent-scene").then((m) => ({ default: m.NernstTangentScene })),
   ),
+  MolassesCloudScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/molasses-cloud-scene").then((m) => ({ default: m.MolassesCloudScene })),
+  ),
+  BeamStopScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/beam-stop-scene").then((m) => ({ default: m.BeamStopScene })),
+  ),
+  LastDifferencesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/last-differences-scene").then((m) => ({ default: m.LastDifferencesScene })),
+  ),
+  CoolingSkyScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/cooling-sky-scene").then((m) => ({ default: m.CoolingSkyScene })),
+  ),
+  DishPatternScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/dish-pattern-scene").then((m) => ({ default: m.DishPatternScene })),
+  ),
+  FlaskClockScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/flask-clock-scene").then((m) => ({ default: m.FlaskClockScene })),
+  ),
   PressureEnthalpyScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/pressure-enthalpy-scene").then((m) => ({ default: m.PressureEnthalpyScene })),
   ),
@@ -3261,6 +3314,24 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   EmptyingGapScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/emptying-gap-scene").then((m) => ({ default: m.EmptyingGapScene })),
+  ),
+  TrapLevelsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/trap-levels-scene").then((m) => ({ default: m.TrapLevelsScene })),
+  ),
+  CondensateFringesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/condensate-fringes-scene").then((m) => ({ default: m.CondensateFringesScene })),
+  ),
+  FilmFlowScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/film-flow-scene").then((m) => ({ default: m.FilmFlowScene })),
+  ),
+  CriticalSpeedScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/critical-speed-scene").then((m) => ({ default: m.CriticalSpeedScene })),
+  ),
+  EvaporationCutsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/evaporation-cuts-scene").then((m) => ({ default: m.EvaporationCutsScene })),
+  ),
+  EvaporationRaceScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/evaporation-race-scene").then((m) => ({ default: m.EvaporationRaceScene })),
   ),
 };
 

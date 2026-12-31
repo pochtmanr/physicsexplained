@@ -1,0 +1,61 @@
+{
+  "statement": "A ribosome joins amino acids into a protein. It picks each one from 20 kinds and spends the free energy of 4 ATP on it, at 50 kJ/mol each. Take the kinds as equally likely and the temperature as 310 K. What is the least free energy that picking one of 20 can cost? How much does the ribosome spend, and how many times the least cost is that? How much free energy goes into a protein of 300 amino acids?",
+  "steps": {
+    "least": {
+      "prompt": "What is the least cost of fixing one choice out of 20, in units of 10⁻²¹ J?",
+      "hint": "Fixing one of M equally likely choices lowers the entropy by k_B ln M. At temperature T this costs at least k_B T ln M.",
+      "commonMistakes": [
+        "used ln 2, the cost of a single bit",
+        "used 20 in place of ln 20"
+      ]
+    },
+    "spent": {
+      "prompt": "How much free energy does the ribosome spend on one amino acid, in units of 10⁻²¹ J?",
+      "hint": "Four times 50 kJ/mol, divided by the number of molecules in a mole.",
+      "commonMistakes": [
+        "forgot the factor 4",
+        "left the answer in J/mol"
+      ]
+    },
+    "ratio": {
+      "prompt": "How many times the least cost is this?",
+      "hint": "Divide the two results.",
+      "commonMistakes": [
+        "divided the wrong way round"
+      ]
+    },
+    "protein": {
+      "prompt": "How much goes into the protein of 300 amino acids, in units of 10⁻¹⁸ J?",
+      "hint": "Multiply the cost of one amino acid by 300. A thousand units of 10⁻²¹ J make one of 10⁻¹⁸ J.",
+      "commonMistakes": [
+        "used the least cost in place of the real one"
+      ]
+    },
+    "approach": {
+      "prompt": "What does the ratio tell us about the cell as a whole?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The whole cell works within a factor of 30 of the least possible cost.",
+          "why": "The ratio belongs to one operation. A cell spends free energy on many other things, and no such figure follows for all of them."
+        },
+        {
+          "id": "b",
+          "text": "The ribosome breaks Landauer's limit.",
+          "why": "It spends more than the limit, not less."
+        },
+        {
+          "id": "c",
+          "text": "Very little: it holds for this one operation, and only for the task as it was counted here."
+        },
+        {
+          "id": "d",
+          "text": "Evolution cannot improve the ribosome any more.",
+          "why": "The ratio is well above one, and speed and accuracy have their price as well. It proves no such thing."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The least cost is 1.28 × 10⁻²⁰ J. The ribosome spends 3.32 × 10⁻¹⁹ J, about 26 times as much, and about 1.0 × 10⁻¹⁶ J on the whole protein.",
+  "walkthrough": "k_B T at 310 K is 4.28 × 10⁻²¹ J, and ln 20 = 3.00. The least cost of one choice is 1.28 × 10⁻²⁰ J.\n\nFour ATP give 200 kJ for each mole of amino acids, which is 200,000/6.022 × 10²³ = 3.32 × 10⁻¹⁹ J for one.\n\nThe ratio is 25.9. For 300 amino acids the ribosome spends 9.96 × 10⁻¹⁷ J.\n\nThe result agrees with a published estimate of about 26. It is for one operation. Copying DNA costs more in the same measure, and most of the free energy a cell spends has nothing to do with choosing symbols."
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Entropy Density of Black-Body Radiation",
+  "whatItSolves": "Gives the entropy in each cubic metre of black-body radiation from its temperature.",
+  "whenToUse": "Finding the entropy of the cosmic microwave background, or of the light inside a hot cavity.",
+  "whenNotTo": "For light that is not in thermal equilibrium, such as starlight far from the star, or a laser beam.",
+  "commonMistakes": "Dividing the energy density by T and stopping: the entropy is 4/3 of that. Using T to the fourth power, which belongs to the energy.",
+  "validity": "Holds for radiation in equilibrium at one temperature. The energy density is 4σT⁴/c, and the entropy density is 4/3 of it divided by T. It goes to zero with T, as the third law asks.",
+  "symbols": {
+    "s": "Entropy per volume.",
+    "sigma": "Stefan–Boltzmann constant.",
+    "T": "Temperature of the radiation.",
+    "c": "Speed of light."
+  }
+}

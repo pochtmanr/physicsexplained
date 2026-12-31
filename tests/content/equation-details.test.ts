@@ -59,6 +59,9 @@ const COMPLETE: readonly Equation[] = [
   thermodynamics.refrigerators,
   thermodynamics.absoluteZero,
   thermodynamics.thirdLaw,
+  thermodynamics.boseEinsteinCondensation,
+  thermodynamics.thermodynamicsOfTheUniverse,
+  thermodynamics.thermodynamicsMeetsLife,
 ].flatMap((topic) => topic.equations);
 
 const LOCALES = ["en", "he"] as const;

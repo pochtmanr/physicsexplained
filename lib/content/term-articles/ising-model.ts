@@ -32,7 +32,7 @@ export const isingModel: TermArticle = {
       title: { en: "Why the number of dimensions matters", he: "למה מספר הממדים חשוב" },
       blocks: [
         { en: "In a single row of spins the change never happens. To break the order, turn over everything beyond some point. That costs one disagreeing pair, $2J$, however long the row is. There are many places for the break, so heat always finds one. A row is ordered only at absolute zero.", he: "בשרשרת אחת של ספינים השינוי לא קורה אף פעם. כדי לשבור את הסדר, הפכו את כל מה שמעבר לנקודה כלשהי. זה עולה זוג אחד שלא מסכים, $2J$, ארוכה השרשרת ככל שתהיה. יש הרבה מקומות אפשריים לשבר, ולכן החום תמיד מוצא אחד. שרשרת מסודרת רק באפס המוחלט." },
-        { en: "In a plane a patch of turned spins has a border that grows with the patch, and every step of the border costs $2J$. Large patches are too expensive as long as it is cold, and the order holds. On the square grid it fails at $k_BT_c = 2.269\\,J$. In space it holds up to $4.511\\,J$. The page on [[/thermodynamics/the-ising-model|the Ising model]] derives both the failure in the row and the exact temperature in the plane.", he: "במישור, לאזור של ספינים הפוכים יש שפה שגדלה יחד איתו, וכל צעד לאורך השפה עולה $2J$. כל עוד קר, אזורים גדולים יקרים מדי, והסדר מחזיק מעמד. בסריג הריבועי הוא נשבר ב־$k_BT_c = 2.269\\,J$. במרחב הוא מחזיק עד $4.511\\,J$. בעמוד על [[/thermodynamics/the-ising-model|מודל איזינג]] מוכיחים גם את הכישלון בשרשרת וגם את הטמפרטורה המדויקת במישור." },
+        { en: "In a plane a patch of turned spins has a border that grows with the patch, and every step of the border costs $2J$. Large patches are too expensive as long as it is cold, and the order holds. On the square grid it fails at $k_BT_c = 2.269\\,J$. In space it holds up to $4.512\\,J$. The page on [[/thermodynamics/the-ising-model|the Ising model]] derives both the failure in the row and the exact temperature in the plane.", he: "במישור, לאזור של ספינים הפוכים יש שפה שגדלה יחד איתו, וכל צעד לאורך השפה עולה $2J$. כל עוד קר, אזורים גדולים יקרים מדי, והסדר מחזיק מעמד. בסריג הריבועי הוא נשבר ב־$k_BT_c = 2.269\\,J$. במרחב הוא מחזיק עד $4.512\\,J$. בעמוד על [[/thermodynamics/the-ising-model|מודל איזינג]] מוכיחים גם את הכישלון בשרשרת וגם את הטמפרטורה המדויקת במישור." },
         { en: "More neighbours help too, but the dimension counts for more than their number. A triangular grid in the plane and a cubic grid in space both give each spin six neighbours. The cubic one stays ordered to a higher temperature.", he: "גם יותר שכנים עוזרים, אבל הממד חשוב יותר ממספרם. סריג משולשים במישור וסריג קובי במרחב נותנים שניהם לכל ספין שישה שכנים. הקובי נשאר מסודר עד טמפרטורה גבוהה יותר." },
       ],
     },
@@ -78,7 +78,7 @@ export const isingModel: TermArticle = {
       [{ en: "Honeycomb, plane", he: "חלת דבש, במישור" }, { en: "3", he: "3" }, { en: "1.519", he: "1.519" }, { en: "3", he: "3" }],
       [{ en: "Square, plane", he: "ריבועי, במישור" }, { en: "4", he: "4" }, { en: "2.269", he: "2.269" }, { en: "4", he: "4" }],
       [{ en: "Triangular, plane", he: "משולשים, במישור" }, { en: "6", he: "6" }, { en: "3.641", he: "3.641" }, { en: "6", he: "6" }],
-      [{ en: "Cubic, space", he: "קובי, במרחב" }, { en: "6", he: "6" }, { en: "4.511", he: "4.511" }, { en: "6", he: "6" }],
+      [{ en: "Cubic, space", he: "קובי, במרחב" }, { en: "6", he: "6" }, { en: "4.512", he: "4.512" }, { en: "6", he: "6" }],
     ],
   },
   timeline: [

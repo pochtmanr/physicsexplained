@@ -1,0 +1,54 @@
+{
+  "statement": "A planet receives 590 W/m² of sunlight on each square metre facing the Sun, a little more than Mars does, and reflects 25 % of it. It turns, and radiates from its whole surface like a black body. Find the power it absorbs for each square metre of its whole surface, the temperature at which it radiates, and the entropy it sends out for each unit it receives. The Sun's surface is at 5772 K, and σ = 5.67 × 10⁻⁸ W/(m²·K⁴).",
+  "steps": {
+    "absorbed": {
+      "prompt": "How much power does the planet absorb, averaged over its whole surface?",
+      "hint": "The planet catches light with its cross-section, a quarter of its surface. Then take off what is reflected.",
+      "commonMistakes": [
+        "left out the factor 1/4",
+        "multiplied by 0.25 for the reflected share where 0.75 is needed"
+      ]
+    },
+    "temperature": {
+      "prompt": "At what temperature does it radiate this power?",
+      "hint": "Solve q = σT⁴ for T.",
+      "commonMistakes": [
+        "took the square root where a fourth root is needed"
+      ]
+    },
+    "ratio": {
+      "prompt": "How much entropy does it send out for each unit it receives?",
+      "hint": "The powers are equal, so 4P/3T gives the ratio of the two temperatures.",
+      "commonMistakes": [
+        "took the ratio the wrong way round",
+        "raised the ratio to the fourth power"
+      ]
+    },
+    "approach": {
+      "prompt": "A cloud cover makes the planet reflect more. What happens to the ratio?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It falls, because less entropy is sent out.",
+          "why": "Less is sent out, but less is received too. The ratio depends on the temperatures."
+        },
+        {
+          "id": "b",
+          "text": "It stays the same, because energy in still equals energy out.",
+          "why": "That holds, but the planet settles at another temperature."
+        },
+        {
+          "id": "c",
+          "text": "It falls, because the planet gets warmer.",
+          "why": "A planet that absorbs less gets colder."
+        },
+        {
+          "id": "d",
+          "text": "It rises, because the planet radiates at a lower temperature."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The planet absorbs 111 W/m², radiates at 210 K and sends out 27.5 units of entropy for each one it receives.",
+  "walkthrough": "Sunlight falls on the cross-section πr² and is spread over the surface 4πr². The average absorbed power is 590 × 0.75/4 = 110.6 W/m².\n\nThe planet settles where σT⁴ equals this: T = (110.6/5.67 × 10⁻⁸)^(1/4) = 210 K.\n\nRadiation of power P carries the entropy 4P/3T. With equal powers the ratio is 5772/210 = 27.5. It is higher than the Earth's 22.7 because the planet is colder."
+}

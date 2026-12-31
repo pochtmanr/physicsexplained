@@ -1,0 +1,16 @@
+{
+  "name": "Width of a Cloud after Time of Flight",
+  "whatItSolves": "Gives the rms half-width, along one direction, of a cloud of cold atoms some time after the trap that held it was switched off. Measured widths give the temperature.",
+  "whenToUse": "Finding the temperature of a cloud of trapped atoms from pictures taken after free flight.",
+  "whenNotTo": "For the condensate itself, whose width follows from the quantum state and the repulsion between the atoms, not from the temperature. For atoms that still collide often while they fly apart.",
+  "commonMistakes": "Using the full width in place of the rms half-width. Leaving out the first term when the flight is short. Using milliseconds or micrometres without converting them.",
+  "validity": "An ideal gas with Maxwell's speeds in a harmonic trap that is switched off at once. Near and below the critical temperature the outer part of the cloud follows it best.",
+  "symbols": {
+    "sigma": "Rms half-width of the cloud along one direction.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature of the gas in the trap.",
+    "m": "Mass of one atom.",
+    "omega": "Angular frequency of the trap in that direction.",
+    "t": "Time since the trap was switched off."
+  }
+}

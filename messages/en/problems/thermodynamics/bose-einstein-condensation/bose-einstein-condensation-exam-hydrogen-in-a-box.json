@@ -1,0 +1,62 @@
+{
+  "statement": "Hydrogen atoms at a density of 1.8 × 10²⁰ per cubic metre are cooled at constant density. Treat them as an ideal gas of bosons in a box, all in one spin state. One atom has a mass of 1.674 × 10⁻²⁷ kg, h = 6.626 × 10⁻³⁴ J·s and k_B = 1.381 × 10⁻²³ J/K. Find the critical temperature, the share of the atoms in the lowest state at half of it, and the temperature at which that share is 90 %.",
+  "steps": {
+    "formula": {
+      "prompt": "Write the critical temperature in terms of h, m, k_B and n.",
+      "hint": "Start from nλ³ = 2.612 with λ = h/√(2πmk_BT), and solve for T.",
+      "commonMistakes": [
+        "left the density out of the power 2/3",
+        "set nλ³ equal to 1"
+      ]
+    },
+    "critical": {
+      "prompt": "What is the critical temperature, in microkelvin?",
+      "hint": "n/2.612 = 6.89 × 10¹⁹ per cubic metre. Raise it to the power 2/3 first.",
+      "commonMistakes": [
+        "used the power 3/2 and not 2/3"
+      ]
+    },
+    "half": {
+      "prompt": "What share of the atoms is in the lowest state at half the critical temperature?",
+      "hint": "1 − (1/2)^(3/2).",
+      "commonMistakes": [
+        "answered one half",
+        "used the power 3, which belongs to a harmonic trap"
+      ]
+    },
+    "ninety": {
+      "prompt": "At what temperature, in microkelvin, are 90 % of the atoms in the lowest state?",
+      "hint": "The states above it then hold 0.10 of the atoms, so (T/T_c)^(3/2) = 0.10.",
+      "commonMistakes": [
+        "set (T/T_c)^(3/2) equal to 0.90",
+        "took 10 % of the critical temperature"
+      ]
+    },
+    "approach": {
+      "prompt": "Just below the critical temperature, why does the lowest state fill up, although the next state is only a tiny step above it?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Because the thermal energy is smaller than the step to the next state.",
+          "why": "In a large box the thermal energy at the critical temperature is very much larger than that step."
+        },
+        {
+          "id": "b",
+          "text": "Because the atoms attract each other and gather there.",
+          "why": "The formula is for atoms that exert no forces on each other at all."
+        },
+        {
+          "id": "c",
+          "text": "Because every state holds one atom, and the lowest is filled first.",
+          "why": "That is how fermions behave. Any number of bosons may share a state."
+        },
+        {
+          "id": "d",
+          "text": "Because all the states above it together have room for a limited number of atoms, and that room is used up."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The gas condenses below 51 µK. At half that temperature 65 % of the atoms are in the lowest state, and at 11 µK 90 %.",
+  "walkthrough": "At the critical point nλ³ = 2.612. With λ = h/√(2πmk_BT) this gives T_c = h²/(2πmk_B) × (n/2.612)^(2/3).\n\nThe numbers are h²/(2πmk_B) = 3.02 × 10⁻¹⁸ K·m² and (6.89 × 10¹⁹)^(2/3) = 1.68 × 10¹³ per square metre. The product is 5.08 × 10⁻⁵ K, or 51 µK. Hydrogen condenses at a much higher temperature than rubidium of the same density, because its atoms are light.\n\nAt T = T_c/2 the states above the lowest hold (1/2)^(3/2) = 0.354 of the atoms. The lowest state has the other 0.646.\n\nFor 90 % in the lowest state, (T/T_c)^(3/2) = 0.10, so T = 0.10^(2/3) × 50.8 = 10.9 µK.\n\nNo attraction and no gap in energy is needed. The states above the lowest can hold only so many atoms, and all the others have to be in the lowest one."
+}

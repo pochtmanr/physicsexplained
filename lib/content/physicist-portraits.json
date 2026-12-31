@@ -1284,16 +1284,16 @@
     "modified": null
   },
   "william-phillips": {
-    "width": 302,
-    "height": 450,
+    "width": 774,
+    "height": 1000,
     "focusX": 50,
     "focusY": 35,
     "note": null,
-    "credit": "NIST, 1997",
-    "license": "Public domain",
-    "licenseUrl": null,
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Phillips-physicist_photo.jpg",
-    "modified": null
+    "credit": "Markus Pössel, 2012, via Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_D._Phillips.jpg",
+    "modified": "Cropped"
   },
   "yakir-aharonov": {
     "width": 540,
@@ -1701,6 +1701,78 @@
     "license": "Public domain",
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacob_Perkins_LCCN2003654348.jpg",
+    "modified": "Cropped"
+  },
+  "steven-chu": {
+    "width": 822,
+    "height": 1000,
+    "focusX": 50,
+    "focusY": 32,
+    "note": null,
+    "credit": "US Department of Energy, 2009",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steven_Chu_official_portrait.jpg",
+    "modified": "Cropped"
+  },
+  "eric-cornell": {
+    "width": 825,
+    "height": 1100,
+    "focusX": 48,
+    "focusY": 42,
+    "note": null,
+    "credit": "Betsythedevine, 2015, via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Physics_Nobel_Laureate_Eric_Allin_Cornell,_in_June_of_2015_(cropped).jpg",
+    "modified": null
+  },
+  "carl-wieman": {
+    "width": 960,
+    "height": 1280,
+    "focusX": 55,
+    "focusY": 33,
+    "note": null,
+    "credit": "Christopher Michel, 2024",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carl_Wieman_in_2024_01.jpg",
+    "modified": "Cropped"
+  },
+  "wolfgang-ketterle": {
+    "width": 960,
+    "height": 1294,
+    "focusX": 51,
+    "focusY": 37,
+    "note": null,
+    "credit": "Kzirkel, 2007",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ketterle.jpg",
+    "modified": null
+  },
+  "erwin-schrodinger": {
+    "width": 941,
+    "height": 1300,
+    "focusX": 51,
+    "focusY": 46,
+    "note": null,
+    "credit": "Unknown photographer, 1933, Narodowe Archiwum Cyfrowe",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Erwin_Schr%C3%B6dinger_-_Narodowe_Archiwum_Cyfrowe_(1-E-939).jpg",
+    "modified": null
+  },
+  "ilya-prigogine": {
+    "width": 430,
+    "height": 600,
+    "focusX": 45,
+    "focusY": 23,
+    "note": null,
+    "credit": "Unknown photographer, Keystone press photograph, 1977",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ilya_Prigogine_1977b.jpg",
     "modified": "Cropped"
   }
 }

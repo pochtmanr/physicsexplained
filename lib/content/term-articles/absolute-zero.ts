@@ -61,8 +61,8 @@ export const absoluteZero: TermArticle = {
           he: "כדי לקרר משהו, מקרר צריך דרך להוציא ממנו [[term:entropy|אנטרופיה]]. שיטה נפוצה אחת, עם מלחים מגנטיים, עובדת בשני צעדים. קודם מגנט מיישר את האטומים, והחום שמשתחרר מורחק, כך שהאנטרופיה יורדת. אחר כך מבודדים את המלח ומכבים את המגנט, והטמפרטורה יורדת.",
         },
         {
-          en: "The trouble is that each stroke does less than the one before. As the temperature nears zero, the entropy with the magnet on and the entropy with the magnet off run together, and there is less and less to remove. This is the third law of thermodynamics. Walther Nernst put the consequence this way in 1912: no procedure leads to zero in a finite number of steps. In 2017 Lluís Masanes and Jonathan Oppenheim derived a limit on how cold a system can get in a given time, for any method, quantum ones included.",
-          he: "הבעיה היא שכל צעד משיג פחות מהקודם. כשהטמפרטורה מתקרבת לאפס, האנטרופיה עם מגנט דולק והאנטרופיה עם מגנט כבוי מתלכדות, ויש פחות ופחות מה להוציא. זהו החוק השלישי של התרמודינמיקה. ולטר נרנסט ניסח את התוצאה כך ב־1912: שום תהליך לא מוביל לאפס במספר סופי של צעדים. ב־2017 גזרו יואיס מסאנס וג׳ונתן אופנהיים גבול לכמה קר מערכת יכולה להגיע בזמן נתון, לכל שיטה, כולל קוונטיות.",
+          en: "The trouble is that each stroke does less than the one before. As the temperature nears zero, the entropy with the magnet on and the entropy with the magnet off run together, and there is less and less to remove. This is the [[/thermodynamics/the-third-law|third law of thermodynamics]]. Walther Nernst put the consequence this way in 1912: no procedure leads to zero in a finite number of steps. In 2017 Lluís Masanes and Jonathan Oppenheim derived a limit on how cold a system can get in a given time, for any method, quantum ones included.",
+          he: "הבעיה היא שכל צעד משיג פחות מהקודם. כשהטמפרטורה מתקרבת לאפס, האנטרופיה עם מגנט דולק והאנטרופיה עם מגנט כבוי מתלכדות, ויש פחות ופחות מה להוציא. זהו [[/thermodynamics/the-third-law|החוק השלישי של התרמודינמיקה]]. ולטר נרנסט ניסח את התוצאה כך ב־1912: שום תהליך לא מוביל לאפס במספר סופי של צעדים. ב־2017 גזרו יואיס מסאנס וג׳ונתן אופנהיים גבול לכמה קר מערכת יכולה להגיע בזמן נתון, לכל שיטה, כולל קוונטיות.",
         },
         {
           en: "A scale of powers of ten shows what that looks like. Going from 10 K to 1 K is one step down, and so is going from 10 billionths of a kelvin to one billionth. Laboratories have come down more than 13 such steps from room temperature. Zero is still as many steps away as it was at the start: infinitely many.",
@@ -132,8 +132,8 @@ export const absoluteZero: TermArticle = {
           he: "כשהחום כמעט נעלם, מתגלות תופעות קוונטיות שהוא בדרך כלל מסתיר. מתחת ל[[term:critical-temperature|טמפרטורה קריטית]] מתכות רבות נעשות *מוליכות־על* ומעבירות זרם בלי שום התנגדות. אצל כספית היא ⁦4.2 K⁩, ויש חומרים קרמיים שמצליחים בכך מעל נקודת הרתיחה של חנקן. מתחת ל־⁦2.17 K⁩ הליום נוזלי נעשה *נוזל־על*. הוא זורם בלי חיכוך דרך חריצים דקים מדי לנוזל רגיל.",
         },
         {
-          en: "A thin gas of atoms can go further and become a *Bose–Einstein condensate*. Thousands of atoms settle into one and the same state and behave as a single wave. Bose and Einstein worked out the theory in 1924 and 1925. Eric Cornell and Carl Wieman made the first one from a gas in 1995, with about 2000 rubidium atoms at less than 170 billionths of a kelvin.",
-          he: "גז דליל של אטומים יכול להמשיך עוד יותר ולהפוך ל*עיבוי בוז–איינשטיין*. אלפי אטומים מתייצבים באותו מצב ממש ומתנהגים כגל אחד. בוז ואיינשטיין פיתחו את התאוריה ב־1924 וב־1925. אריק קורנל וקרל וימן יצרו את הראשון מגז ב־1995, עם כ־2000 אטומי רובידיום בפחות מ־170 מיליארדיות הקלווין.",
+          en: "A thin gas of atoms can [[/thermodynamics/the-approach-to-absolute-zero|go further]] and become a [[/thermodynamics/bose-einstein-condensation|Bose–Einstein condensate]]. Thousands of atoms settle into one and the same state and behave as a single wave. Bose and Einstein worked out the theory in 1924 and 1925. [[person:eric-cornell|Eric Cornell]] and [[person:carl-wieman|Carl Wieman]] made the first one from a gas in 1995, with about 2000 rubidium atoms at less than 170 billionths of a kelvin.",
+          he: "גז דליל של אטומים יכול [[/thermodynamics/the-approach-to-absolute-zero|להמשיך עוד יותר]] ולהפוך ל[[/thermodynamics/bose-einstein-condensation|עיבוי בוז–איינשטיין]]. אלפי אטומים מתייצבים באותו מצב ממש ומתנהגים כגל אחד. בוז ואיינשטיין פיתחו את התאוריה ב־1924 וב־1925. [[person:eric-cornell|אריק קורנל]] ו[[person:carl-wieman|קרל וימן]] יצרו את הראשון מגז ב־1995, עם כ־2000 אטומי רובידיום בפחות מ־170 מיליארדיות הקלווין.",
         },
         {
           en: "Physicists also speak of *negative* absolute temperatures. These belong to special systems whose energy has a ceiling, such as nuclei in a magnetic field, when more of their members are at the top than at the bottom. Such a system is not colder than zero but hotter than any positive temperature: touch it to anything else and heat flows out of it.",
@@ -339,8 +339,8 @@ export const absoluteZero: TermArticle = {
       year: "1995",
       title: { en: "Atoms in step", he: "אטומים בקצב אחד" },
       text: {
-        en: "On 5 June Eric Cornell and Carl Wieman make the first Bose–Einstein condensate in a gas. Wolfgang Ketterle follows within months, and the three share the Nobel Prize in 2001.",
-        he: "ב־5 ביוני יוצרים אריק קורנל וקרל וימן את עיבוי בוז–איינשטיין הראשון בגז. וולפגנג קטרלה מצטרף בתוך חודשים, ושלושתם חולקים את פרס נובל ב־2001.",
+        en: "On 5 June Eric Cornell and Carl Wieman make the first Bose–Einstein condensate in a gas. [[person:wolfgang-ketterle|Wolfgang Ketterle]] follows within months, and the three share the Nobel Prize in 2001.",
+        he: "ב־5 ביוני יוצרים אריק קורנל וקרל וימן את עיבוי בוז–איינשטיין הראשון בגז. [[person:wolfgang-ketterle|וולפגנג קטרלה]] מצטרף בתוך חודשים, ושלושתם חולקים את פרס נובל ב־2001.",
       },
     },
     {

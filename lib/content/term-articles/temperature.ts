@@ -74,12 +74,12 @@ export const temperature: TermArticle = {
       title: { en: "Temperature is not heat", he: "טמפרטורה אינה חום" },
       blocks: [
         {
-          en: "A steel spark of one milligram glowing at 1200 °C is far hotter than a bath of 150 kg of water at 40 °C. Cooling to the 35 °C of skin, the spark gives up about half a joule and the bath about three million. Temperature tells which way the energy will go; it does not tell how much there is to give. That depends also on the size of the body and on its [[term:specific-heat-capacity|specific heat capacity]].",
-          he: "ניצוץ פלדה של מיליגרם אחד, לוהט ב־⁦1200 °C⁩, חם בהרבה מאמבט של ⁦150 kg⁩ מים ב־⁦40 °C⁩. כשהם מתקררים ל־⁦35 °C⁩ של העור, הניצוץ מוסר בערך חצי ג׳אול והאמבט כשלושה מיליון. הטמפרטורה אומרת לאיזה כיוון תלך האנרגיה; היא אינה אומרת כמה יש לתת. זה תלוי גם בגודל הגוף וב[[term:specific-heat-capacity|חום הסגולי]] שלו.",
+          en: "A 250 g cup of tea at 80 °C is far hotter than a swimming pool holding 50 tonnes of water at 25 °C. Cooling to 20 °C, the tea gives up about 63 kJ and the pool about a million kJ. Temperature tells which way the energy will go; it does not tell how much there is to give. That depends also on the size of the body and on its [[term:specific-heat-capacity|specific heat capacity]].",
+          he: "כוס תה של ⁦250 g⁩ ב־⁦80 °C⁩ חמה בהרבה מבריכת שחייה שיש בה 50 טונות של מים ב־⁦25 °C⁩. כשהם מתקררים ל־⁦20 °C⁩, התה מוסר בערך ⁦63 kJ⁩ והבריכה בערך מיליון ⁦kJ⁩. הטמפרטורה אומרת לאיזה כיוון תלך האנרגיה; היא אינה אומרת כמה יש לתת. זה תלוי גם בגודל הגוף וב[[term:specific-heat-capacity|חום הסגולי]] שלו.",
         },
         {
-          en: "The words are kept apart in physics. A body does not contain heat. It contains [[term:internal-energy|internal energy]], and *heat* is the name for energy on its way from one body to another because their temperatures differ. Temperature is the property that decides the direction.",
-          he: "בפיזיקה מקפידים להפריד בין המילים. גוף אינו מכיל חום. יש בו [[term:internal-energy|אנרגיה פנימית]], ו*חום* הוא השם של אנרגיה בדרכה מגוף אחד לאחר בגלל הפרש הטמפרטורות ביניהם. הטמפרטורה היא התכונה שקובעת את הכיוון.",
+          en: "The words are kept apart in physics. What a body contains is [[term:internal-energy|internal energy]]. Energy is called *heat* only while it passes from a hotter body to a colder one, and temperature is the property that decides the direction.",
+          he: "בפיזיקה מקפידים להפריד בין המילים. מה שיש בגוף הוא [[term:internal-energy|אנרגיה פנימית]]. לאנרגיה קוראים *חום* רק בזמן שהיא עוברת מגוף חם לגוף קר ממנו, והטמפרטורה היא התכונה שקובעת את הכיוון.",
         },
         {
           en: "Skin is a poor judge of temperature for a related reason. On a cold morning a steel railing feels much colder than a wooden bench that has stood beside it all night, although the two are at the same temperature. Skin senses how fast it is losing heat, and steel carries heat away faster, by [[term:thermal-conduction|conduction]].",

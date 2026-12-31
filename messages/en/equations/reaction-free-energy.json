@@ -1,0 +1,15 @@
+{
+  "name": "Free Energy Change of a Reaction",
+  "whatItSolves": "Gives the change in Gibbs free energy when a reaction runs at the concentrations present, from its standard value and the ratio Q of products to reactants.",
+  "whenToUse": "Finding which way a reaction runs in a living cell or a flask, and how much work it can do. Setting ΔG to zero gives the equilibrium ratio.",
+  "whenNotTo": "For the speed of a reaction. For concentrated solutions, where activities must replace concentrations.",
+  "commonMistakes": "Judging a reaction by its standard value alone. Putting concentrations in millimoles without converting them to moles in a litre. Using log to base 10 without the factor 2.303.",
+  "validity": "Holds at constant temperature and pressure for dilute solutions. The standard value must belong to the same temperature and acidity.",
+  "symbols": {
+    "DG": "Free energy change for each mole of reaction at the concentrations present.",
+    "DG0": "Standard free energy change, with every substance at 1 mol/L (biochemists fix pH 7).",
+    "R": "Molar gas constant.",
+    "T": "Absolute temperature.",
+    "Q": "Concentrations of the products multiplied together, divided by those of the reactants, in mol/L."
+  }
+}

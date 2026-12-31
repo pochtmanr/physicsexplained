@@ -1,0 +1,15 @@
+{
+  "name": "Metabolic Scaling Law",
+  "whatItSolves": "Relates the resting power of animals of different size: power grows as body mass raised to an exponent b below one.",
+  "whenToUse": "Estimating the energy needs of an animal from its mass. Comparing the power for each kilogram in small and large animals.",
+  "whenNotTo": "For animals of one species as they grow, which can follow another exponent. For exact work on a single species, which can lie a factor of 1.5 from the line.",
+  "commonMistakes": "Taking power as proportional to mass. Treating the exponent 3/4 as settled: analyses of large data sets give values between about 2/3 and 3/4.",
+  "validity": "A rule found by measurement, not derived from basic laws. For mammals at rest it holds from a few grams to some tonnes, with a wide spread.",
+  "symbols": {
+    "P": "Resting power of the animal.",
+    "P_0": "Resting power at the reference mass. About 3 W at 1 kg for mammals.",
+    "M": "Mass of the animal.",
+    "M_0": "Reference mass, for example 1 kg.",
+    "b": "Exponent. Kleiber found about 3/4."
+  }
+}

@@ -303,9 +303,15 @@ import { cryogenics } from "./cryogenics";
 import { dilutionRefrigerator } from "./dilution-refrigerator";
 import { thirdLawOfThermodynamics } from "./third-law-of-thermodynamics";
 import { nernstTheorem } from "./nernst-theorem";
+import { laserCooling } from "./laser-cooling";
+import { heatDeath } from "./heat-death";
+import { dissipativeStructure } from "./dissipative-structure";
 import { vapourPressure } from "./vapour-pressure";
 import { coexistenceCurve } from "./coexistence-curve";
 import { premelting } from "./premelting";
+import { evaporativeCooling } from "./evaporative-cooling";
+import { superfluidity } from "./superfluidity";
+import { boseEinsteinCondensate } from "./bose-einstein-condensate";
 import { criticalPoint } from "./critical-point";
 import { criticalExponent } from "./critical-exponent";
 import { criticalOpalescence } from "./critical-opalescence";
@@ -626,8 +632,14 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "dewar-flask": dewarFlask,
   "cryogenics": cryogenics,
   "dilution-refrigerator": dilutionRefrigerator,
+  "evaporative-cooling": evaporativeCooling,
+  "superfluidity": superfluidity,
+  "bose-einstein-condensate": boseEinsteinCondensate,
   "third-law-of-thermodynamics": thirdLawOfThermodynamics,
   "nernst-theorem": nernstTheorem,
+  "laser-cooling": laserCooling,
+  "heat-death": heatDeath,
+  "dissipative-structure": dissipativeStructure,
   "vapour-pressure": vapourPressure,
   "coexistence-curve": coexistenceCurve,
   premelting,

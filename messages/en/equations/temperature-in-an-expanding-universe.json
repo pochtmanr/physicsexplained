@@ -1,0 +1,14 @@
+{
+  "name": "Temperature in an Expanding Universe",
+  "whatItSolves": "Gives the temperature of a gas or of radiation after every length in the universe has grown by a factor a.",
+  "whenToUse": "Comparing how fast light and matter cool in the expansion. For radiation γ is 4/3 and the temperature falls as 1/a. For a gas of single atoms γ is 5/3 and it falls as 1/a².",
+  "whenNotTo": "When something heats the gas, such as starlight, or when gas and light still exchange energy. Inside galaxies and stars, which do not take part in the expansion.",
+  "commonMistakes": "Using the same law for light and for atoms. Using the factor by which the volume grew in place of the factor for lengths.",
+  "validity": "Holds for an expansion without heat exchange, with γ constant. It follows from the adiabatic law, with the volume growing as a³. For γ = 1 the temperature would not change.",
+  "symbols": {
+    "T": "Temperature after the expansion.",
+    "T0": "Temperature before it.",
+    "a": "Factor by which lengths have grown.",
+    "gamma": "Adiabatic index: 4/3 for radiation, 5/3 for a gas of single atoms."
+  }
+}

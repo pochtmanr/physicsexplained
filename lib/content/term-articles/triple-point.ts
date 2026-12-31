@@ -113,8 +113,8 @@ export const triplePoint: TermArticle = {
           he: "לכל חומר שיש לו מוצק, נוזל ואדים בשיווי משקל יש נקודה משולשת, וכמה מהן משמשות נקודות קבועות של סולם הטמפרטורה המעשי, ⁦ITS-90⁩: מימן ב־⁦13.8033 K⁩, ניאון ב־⁦24.5561 K⁩, חמצן ב־⁦54.3584 K⁩, ארגון ב־⁦83.8058 K⁩ וכספית ב־⁦234.3156 K⁩, ומעליהם מים.",
         },
         {
-          en: "Helium is the exception. Its liquid does not freeze at low pressure however cold it is, so its solid and its vapour never meet and it has no triple point of the ordinary kind. And a substance with several solid forms has several triple points. Ordinary ice, ice III and liquid water exist together at 209.9 MPa and 251 K.",
-          he: "הליום הוא החריג. הנוזל שלו אינו קופא בלחץ נמוך, קר ככל שיהיה, ולכן המוצק והאדים שלו לעולם אינם נפגשים ואין לו נקודה משולשת מהסוג הרגיל. ולחומר שיש לו כמה צורות מוצקות יש כמה נקודות משולשות. קרח רגיל, קרח III ומים נוזליים קיימים יחד ב־⁦209.9 MPa⁩ ו־⁦251 K⁩.",
+          en: "Helium is the exception. Its liquid does not freeze at low pressure however cold it is, so its solid and its vapour never meet and it has no triple point of the ordinary kind. And a substance with several solid forms has several triple points. Ordinary ice, ice III and liquid water exist together at 209 MPa and 251 K.",
+          he: "הליום הוא החריג. הנוזל שלו אינו קופא בלחץ נמוך, קר ככל שיהיה, ולכן המוצק והאדים שלו לעולם אינם נפגשים ואין לו נקודה משולשת מהסוג הרגיל. ולחומר שיש לו כמה צורות מוצקות יש כמה נקודות משולשות. קרח רגיל, קרח III ומים נוזליים קיימים יחד ב־⁦209 MPa⁩ ו־⁦251 K⁩.",
         },
         {
           en: "The triple point of water has even been used as a map datum. For the Mariner 9 mission, zero altitude on Mars was defined as the level where the air pressure equals the pressure of water's triple point. The mean pressure at the surface of Mars is 636 Pa, close to that border, which is why liquid water is at best barely possible there.",

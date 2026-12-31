@@ -181,4 +181,22 @@ export const thermodynamicsSeo: BranchTopicSeo = {
       en: "The third law says the entropy of a perfect crystal goes to zero at absolute zero, and that no finite process gets there. Nernst's theorem and ice explained.",
     },
   },
+  "bose-einstein-condensation": {
+    title: { en: "Bose–Einstein Condensation: Theory and Experiment" },
+    description: {
+      en: "Why cold atoms crowd into one quantum state: the critical temperature in a box and in a trap, the first condensate of 1995, and how it was seen.",
+    },
+  },
+  "thermodynamics-of-the-universe": {
+    title: { en: "Thermodynamics of the Universe: Entropy and Heat Death" },
+    description: {
+      en: "Where the entropy of the universe is today, why gravity makes lumps, when black holes evaporate, and what the idea of heat death assumes.",
+    },
+  },
+  "thermodynamics-meets-life": {
+    title: { en: "Thermodynamics of Life: Entropy, Free Energy and ATP" },
+    description: {
+      en: "Why life does not break the second law: sunlight in and infrared out, metabolic rate and body size, ATP, convection cells and the cost of information.",
+    },
+  },
 };

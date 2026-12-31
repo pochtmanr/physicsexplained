@@ -1,0 +1,13 @@
+{
+  "name": "Capacity of the Excited States",
+  "whatItSolves": "Gives the largest number of bosons that all the states above the lowest can hold together, in a box of given volume at a given temperature. Atoms beyond this number must be in the lowest state.",
+  "whenToUse": "Deciding whether an ideal gas of bosons has a condensate, and counting the atoms outside it below the critical temperature.",
+  "whenNotTo": "For fermions, for photons, whose number is not fixed, or for a gas in a trap, where the count is 1.202 times the cube of the thermal energy over the level spacing.",
+  "commonMistakes": "Reading it as the number of atoms in the gas. Forgetting that the wavelength depends on temperature, so that the capacity falls as the gas is cooled.",
+  "validity": "An ideal gas of bosons without spin in a large three-dimensional box. The number 2.612 is the sum of 1 over k to the power 3/2. In one or two dimensions the corresponding sum has no limit.",
+  "symbols": {
+    "N_exc": "Most atoms that the states above the lowest can hold.",
+    "V": "Volume of the box.",
+    "lambda": "Thermal de Broglie wavelength of the atoms."
+  }
+}

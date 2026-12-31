@@ -1,0 +1,53 @@
+{
+  "statement": "A magnetic trap holds 40,000 rubidium atoms. Their critical temperature is 289 nK. The gas is cooled to 200 nK. Treat it as an ideal gas in a harmonic trap. How many atoms are in the lowest state of the trap?",
+  "steps": {
+    "ratio": {
+      "prompt": "What is the temperature as a fraction of the critical temperature?",
+      "hint": "Both are in nanokelvin, so just divide.",
+      "commonMistakes": [
+        "divided the critical temperature by the temperature"
+      ]
+    },
+    "share": {
+      "prompt": "What share of the atoms is in the lowest state?",
+      "hint": "In a harmonic trap the share outside it is (T/T_c)³. Subtract that from 1.",
+      "commonMistakes": [
+        "used the power 3/2, which belongs to a box",
+        "gave the share outside the lowest state"
+      ]
+    },
+    "number": {
+      "prompt": "How many atoms is that?",
+      "hint": "Multiply the share by 40,000.",
+      "commonMistakes": [
+        "multiplied by the ratio of the temperatures and not by the share"
+      ]
+    },
+    "approach": {
+      "prompt": "Where are these atoms, compared with the others?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "They have come together in one small lump, like a drop in a cloud.",
+          "why": "Nothing pulls them together. What they share is a state of motion, and they fill the same small region only because that state does."
+        },
+        {
+          "id": "b",
+          "text": "They share one wave in the middle of the trap, and the others move through the same region with more energy."
+        },
+        {
+          "id": "c",
+          "text": "They lie on the bottom of the vacuum chamber.",
+          "why": "The trap holds all the atoms in the vacuum. None of them touches a wall."
+        },
+        {
+          "id": "d",
+          "text": "Each sits still at a point of its own.",
+          "why": "An atom at rest at a point would break the uncertainty principle. In the lowest state its place is spread over the whole wave."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "About 26,700 of the 40,000 atoms, 67 % of them, are in the lowest state.",
+  "walkthrough": "The temperature is 200/289 = 0.692 of the critical temperature.\n\nIn a harmonic trap the states above the lowest hold (T/T_c)³ = 0.692³ = 0.331 of the atoms. The rest, 0.669, is in the lowest state.\n\nThat is 0.669 × 40,000 = 26,700 atoms. In a box the power would be 3/2, and the share only 0.42.\n\nThese atoms have not been pulled together by a force. They have the same quantum state, a wave a few micrometres wide or less in the middle of the trap, and the other atoms swing through it."
+}

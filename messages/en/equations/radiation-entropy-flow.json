@@ -1,0 +1,13 @@
+{
+  "name": "Entropy Carried by Thermal Radiation",
+  "whatItSolves": "Gives the entropy that black-body radiation of power P carries away each second from a surface at temperature T.",
+  "whenToUse": "Entropy budgets of planets, stars and anything that cools by radiation. Comparing sunlight with the infrared that the same energy becomes.",
+  "whenNotTo": "For laser light or a filtered beam, whose entropy is far lower. For sunlight after it has been scattered by clouds, which raises its entropy.",
+  "commonMistakes": "Using P/T. That is the entropy the emitting surface itself loses; the radiation carries 4/3 of it, and the extra third is made as the light leaves. Using the temperature of the body that receives the light in place of the one that emitted it.",
+  "validity": "Holds for radiation with the spectrum of a black body at temperature T, leaving into empty space.",
+  "symbols": {
+    "S": "Entropy carried each second.",
+    "P": "Power of the radiation.",
+    "T": "Temperature of the black body that emitted it."
+  }
+}

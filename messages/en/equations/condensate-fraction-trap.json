@@ -1,0 +1,14 @@
+{
+  "name": "Condensate Fraction in a Harmonic Trap",
+  "whatItSolves": "Gives the share of the atoms of an ideal Bose gas that are in the lowest state of a harmonic trap at a temperature below the critical one.",
+  "whenToUse": "Finding the size of the condensate in an experiment with trapped atoms from the temperature, or the temperature from the measured share.",
+  "whenNotTo": "Above the critical temperature. For a uniform gas in a box, where the power is 3/2.",
+  "commonMistakes": "Using the power 3/2 that belongs to a box. Keeping the critical temperature fixed while atoms are lost in evaporation: it falls with the number of atoms.",
+  "validity": "An ideal gas of many atoms in a trap whose force is proportional to the distance, at temperatures from zero up to the critical temperature.",
+  "symbols": {
+    "N0": "Number of atoms in the lowest state of the trap.",
+    "N": "Number of all the atoms.",
+    "T": "Absolute temperature.",
+    "T_c": "Critical temperature, below which a condensate exists."
+  }
+}

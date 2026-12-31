@@ -1,0 +1,13 @@
+{
+  "name": "Free Energy of Coupled Reactions",
+  "whatItSolves": "Says when a reaction that costs free energy can run: when it is tied to another that gives more than it costs, so that the sum is negative.",
+  "whenToUse": "Working out whether splitting ATP can drive a given step in a cell. Finding how far such a step can be pushed.",
+  "whenNotTo": "For two reactions that merely happen in the same place. Without a common step the downhill one just gives off heat and the uphill one does not run.",
+  "commonMistakes": "Comparing only standard values, when the concentrations in the cell are far from standard. Forgetting to count each reaction as often as it takes part.",
+  "validity": "Holds at constant temperature and pressure when a shared intermediate or a molecular machine lets the two reactions happen only together.",
+  "symbols": {
+    "DG_total": "Free energy change of the two together.",
+    "DG_1": "Change of the uphill reaction, positive.",
+    "DG_2": "Change of the downhill reaction, negative."
+  }
+}

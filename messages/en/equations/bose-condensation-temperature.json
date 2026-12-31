@@ -1,0 +1,15 @@
+{
+  "name": "Bose–Einstein Condensation Temperature",
+  "whatItSolves": "Gives the temperature below which an ideal gas of bosons of given density in a box collects a large share of its atoms in the lowest state.",
+  "whenToUse": "Estimating how cold a uniform gas has to be to condense, or how dense it must be at a given temperature. As a first estimate for liquid helium, where it gives 3.13 K against a measured transition at 2.17 K.",
+  "whenNotTo": "For the total number of atoms in a harmonic trap, which has its own formula. For fermions, unless they have formed pairs.",
+  "commonMistakes": "Using a density per cubic centimetre without converting it. Using mass density in place of the number of atoms per volume. Forgetting the power 2/3.",
+  "validity": "An ideal gas in three dimensions, of bosons in a single spin state. Forces between the atoms shift the temperature.",
+  "symbols": {
+    "T_c": "Critical temperature, below which a condensate exists.",
+    "h": "Planck constant.",
+    "m": "Mass of one atom.",
+    "k_B": "Boltzmann constant.",
+    "n": "Number of atoms per volume."
+  }
+}

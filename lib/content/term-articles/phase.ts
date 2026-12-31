@@ -220,8 +220,8 @@ export const phase: TermArticle = {
       year: "1995",
       title: { en: "A new phase from a cold gas", he: "פאזה חדשה מגז קר" },
       text: {
-        en: "Eric Cornell and Carl Wieman make the first [[term:bose-einstein-condensate|Bose–Einstein condensate]] from rubidium atoms. Wolfgang Ketterle makes one from sodium in the same year.",
-        he: "אריק קורנל וקרל וימן יוצרים את [[term:bose-einstein-condensate|עיבוי בוז–איינשטיין]] הראשון מאטומי רובידיום. וולפגנג קטרלה יוצר אחד מנתרן באותה שנה.",
+        en: "[[person:eric-cornell|Eric Cornell]] and [[person:carl-wieman|Carl Wieman]] make the first [[term:bose-einstein-condensate|Bose–Einstein condensate]] from rubidium atoms. [[person:wolfgang-ketterle|Wolfgang Ketterle]] makes one from sodium in the same year.",
+        he: "[[person:eric-cornell|אריק קורנל]] ו[[person:carl-wieman|קרל וימן]] יוצרים את [[term:bose-einstein-condensate|עיבוי בוז–איינשטיין]] הראשון מאטומי רובידיום. [[person:wolfgang-ketterle|וולפגנג קטרלה]] יוצר אחד מנתרן באותה שנה.",
       },
     },
     {

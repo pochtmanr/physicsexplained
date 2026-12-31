@@ -1,0 +1,200 @@
+import { TopicHeader } from "@/components/layout/topic-header";
+import { Section } from "@/components/layout/section";
+import { SceneCard } from "@/components/layout/scene-card";
+import { EquationBlock } from "@/components/math/equation-block";
+import { Callout } from "@/components/layout/callout";
+import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { CosmicEntropyBudgetScene } from "@/components/physics/thermodynamics-of-the-universe/cosmic-entropy-budget-scene";
+import { GravityClumpingScene } from "@/components/physics/thermodynamics-of-the-universe/gravity-clumping-scene";
+import { HawkingVersusCmbScene } from "@/components/physics/thermodynamics-of-the-universe/hawking-versus-cmb-scene";
+import { FarFutureTimelineScene } from "@/components/physics/thermodynamics-of-the-universe/far-future-timeline-scene";
+
+<TopicPageLayout aside={[
+  { type: "physicist", label: "Rudolf Clausius", href: "/physicists/rudolf-clausius" },
+  { type: "physicist", label: "Lord Kelvin", href: "/physicists/lord-kelvin" },
+  { type: "physicist", label: "Jacob Bekenstein", href: "/physicists/jacob-bekenstein" },
+  { type: "physicist", label: "Stephen Hawking", href: "/physicists/stephen-hawking" },
+  { type: "physicist", label: "Roger Penrose", href: "/physicists/roger-penrose" },
+  { type: "term", label: "Heat death", href: "/dictionary/heat-death" },
+  { type: "term", label: "Entropy", href: "/dictionary/entropy" },
+  { type: "term", label: "Cosmic microwave background", href: "/dictionary/cosmic-microwave-background" },
+  { type: "term", label: "Hawking radiation", href: "/dictionary/hawking-radiation" },
+  { type: "term", label: "Bekenstein–Hawking entropy", href: "/dictionary/bekenstein-hawking-entropy" },
+  { type: "term", label: "Cosmological constant", href: "/dictionary/cosmological-constant" },
+  { type: "term", label: "Past hypothesis", href: "/dictionary/past-hypothesis" },
+]}>
+
+<TopicHeader
+  eyebrow="FIG.32 · APPLICATIONS AND THE THIRD LAW"
+  title="THERMODYNAMICS OF THE UNIVERSE"
+  subtitle="Stars burn out, black holes evaporate, and entropy keeps the books."
+/>
+
+<Section index={1} title="Two sentences about everything">
+
+On 24 April 1865 <PhysicistLink slug="rudolf-clausius">Rudolf Clausius</PhysicistLink> read a paper in Zürich that ended with two sentences. The energy of the universe is constant. The <Term slug="entropy">entropy</Term> of the universe strives toward a maximum. His evidence came from steam and gases, and the two sentences are about everything there is.
+
+He was not the first to make the step, and he said so. In April 1852 William Thomson, later <PhysicistLink slug="lord-kelvin">Lord Kelvin</PhysicistLink>, had told the Royal Society of Edinburgh that there is in the material world "a universal tendency to the dissipation of mechanical energy". The Earth, he added, must one day become unfit for people to live on, unless something happens that the known laws do not allow.
+
+Ten years later, in an article on the age of the Sun's heat, he looked again at how far the argument reaches. It would end in "a state of universal rest and death, if the universe were finite and left to obey existing laws". But he could not conceive a limit to the matter in the universe, and so he expected endless progress and not a clock that runs down.
+
+Both halves of that sentence are still with us. This topic follows the first half with the physics we now have, and keeps the *if* in view.
+
+</Section>
+
+<Section index={2} title="What heat death would need">
+
+Work comes from differences. An engine runs between a hot and a cold <Term slug="heat-reservoir">reservoir</Term>, and when the two reach one temperature it stops, although no energy has been lost. <Term slug="heat-death">Heat death</Term> is this state for the whole universe: entropy at its maximum, no difference left anywhere, nothing more that can happen on a large scale. It does not mean hot, and it does not mean that energy has run out.
+
+The conclusion follows for a box with fixed walls. The universe has no walls, and it expands. Expansion cools what is in it, and not everything equally. In the [adiabatic expansion](/thermodynamics/isothermal-and-adiabatic-processes) of a gas, $TV^{\gamma-1}$ stays the same. When every length has grown by the factor $a$, the volume has grown by $a^3$, so
+
+<EquationBlock id="EQ.01">
+$$T = T_0\,a^{-3(\gamma - 1)}$$
+</EquationBlock>
+
+A gas of single atoms has $\gamma = 5/3$, and its temperature falls as $1/a^2$. Radiation behaves like a gas with $\gamma = 4/3$, and falls only as $1/a$. The light of the <Term slug="cosmic-microwave-background">cosmic microwave background</Term> set out at about 3000 K, and lengths have since grown 1100 times. It is now at 2.725 K. A gas that expanded as much from the same temperature, touching nothing, would be at 2.5 mK. Two things that began equally warm have become different, and nobody did any work on them.
+
+Does expansion make entropy, then? Not by itself. Black-body radiation holds an entropy per volume of
+
+<EquationBlock id="EQ.02">
+$$s = \frac{16\,\sigma T^3}{3c}$$
+</EquationBlock>
+
+where $\sigma$ is the Stefan–Boltzmann constant. As $T$ falls like $1/a$, the density $s$ falls like $1/a^3$, and the volume grows like $a^3$. The entropy of the light in a growing region stays the same. What expansion does is keep moving the goal: matter and light drift out of equilibrium faster than they can return to it.
+
+</Section>
+
+<Section index={3} title="The books today">
+
+How far have things come? At 2.725 K, EQ.02 gives $2.04 \times 10^{-14}$ J/K for each cubic metre of space, or $1.48 \times 10^{9}\,k_B$. Multiply by the volume we can see, $3.65 \times 10^{80}$ cubic metres, and the background light holds $5.4 \times 10^{89}\,k_B$.
+
+In 2010 Chas Egan and Charles Lineweaver added up all the parts they could estimate. The stars, with everything that goes on in them, hold about two ten-billionths of what the old, cold light does. But one item leaves the light far behind.
+
+<SceneCard caption="FIG.32a — nearly all the entropy we can count is in black holes. Each line is one part of the universe, and each marked step on the axis is a factor of 10¹⁰. Marks at the end of a line show how uncertain it is. Choose a part to read its share. Then draw the boundary at the cosmic event horizon instead, and see what the horizon itself adds.">
+  <CosmicEntropyBudgetScene />
+</SceneCard>
+
+The very heavy black holes in the centres of galaxies hold about $3.1 \times 10^{104}\,k_B$, almost $6 \times 10^{14}$ times as much as the background light. The number is uncertain by a factor of two either way, and that hardly matters here. When you ask what the universe has done with its time, as entropy counts, the answer is that it has made black holes.
+
+There is a second way to draw the boundary. The expansion is speeding up, and light sent today from beyond a certain distance will never reach us. This *cosmic event horizon* is about 16 billion light-years away. If it has entropy like the horizon of a black hole, it has $2.6 \times 10^{122}\,k_B$. Whether it is right to add it is less settled than the rest.
+
+</Section>
+
+<Section index={4} title="Why gravity makes lumps">
+
+A gas in a box ends up evenly spread. The early universe was filled with a gas that was even to about one part in a hundred thousand, and it did the opposite. It gathered into galaxies and stars. If even means high entropy, this looks like the second law running backwards.
+
+The answer is in how a body behaves that is held together by its own gravity. For such a body, at rest as a whole, the kinetic energy $K$ of its particles is half as large as the potential energy it has given up. The total is $E = K - 2K = -K$, and with $K = \tfrac32 Nk_BT$
+
+<EquationBlock id="EQ.03">
+$$E = -\tfrac{3}{2}\,N k_B T$$
+</EquationBlock>
+
+Look at the sign. If the body loses energy, $T$ goes *up*. A cloud that radiates shrinks, and as it shrinks it gets hotter. Its heat capacity is negative. Two such bodies in contact do not even out: the warmer one gives heat away and becomes warmer still.
+
+Now count the entropy. Let the cloud warm from $T_1$ to $T_2$ by giving off heat to surroundings at $T_s$. The heat is $\tfrac32 Nk_B(T_2 - T_1)$, and the cloud loses $\delta Q/T$ at each temperature on the way:
+
+<EquationBlock id="EQ.04">
+$$\Delta S = \tfrac{3}{2}\,N k_B\left[\frac{T_2 - T_1}{T_s} - \ln\frac{T_2}{T_1}\right]$$
+</EquationBlock>
+
+The second term is the cloud, and its entropy falls. The first is the surroundings, and it is larger, since heat only leaves if $T_s$ is below the temperature of the cloud. So the lump really is the more ordered thing. What pays for it is the light it sends out.
+
+<SceneCard caption="FIG.32b — with gravity, an even spread is where things start. The same particles move in a closed box. Without gravity they stay evenly spread, or become so. With gravity they fall together and speed up. The graph counts the two parts of the entropy: what the places lose, the speeds more than make up for.">
+  <GravityClumpingScene />
+</SceneCard>
+
+The box in the figure lets nothing out, and still the sum rises, because the falling particles gain speed. In the sky the heat gets away, and a cloud can go on shrinking until something else stops it.
+
+In a star that something is nuclear fusion. Hydrogen that turns into helium also raises entropy, because of the light it sends out. For a star like the Sun this is most of the entropy made in its life. In a sense the hydrogen had been waiting. Cold hydrogen is far from its equilibrium, but nothing starts the reaction. Gravity supplies the heat that lights it, as a match does.
+
+</Section>
+
+<Section index={5} title="The coldest things in the sky">
+
+If a body goes on shrinking, it ends as a black hole. <PhysicistLink slug="jacob-bekenstein">Jacob Bekenstein</PhysicistLink> proposed in the early 1970s that its entropy is set by the area $A$ of its <Term slug="event-horizon">horizon</Term>, and <PhysicistLink slug="stephen-hawking">Stephen Hawking</PhysicistLink> found the exact number:
+
+<EquationBlock id="EQ.05">
+$$S_{\mathrm{BH}} = \frac{k_B}{4}\,\frac{A}{\ell_P^2}$$
+</EquationBlock>
+
+The Planck length $\ell_P$ is $1.6 \times 10^{-35}$ m, so the number of cells is vast. The Sun has about $10^{58}\,k_B$. A <Term slug="bekenstein-hawking-entropy">black hole</Term> of the same mass has $1.05 \times 10^{77}\,k_B$. [Its own topic](/relativity/black-hole-thermodynamics) shows how this was found. Here we need what follows from it: something with energy and entropy has a temperature, and so it must radiate.
+
+<EquationBlock id="EQ.06">
+$$T_H = \frac{\hbar c^3}{8\pi G M k_B}$$
+</EquationBlock>
+
+For one solar mass this is $6.2 \times 10^{-8}$ K. The sky is at 2.725 K. So every black hole of a star's mass or more is much colder than its surroundings, and today it takes in more than it gives off. Taken as a black surface of the size of its horizon, a hole of one solar mass absorbs some 340 W of background light and emits $10^{-28}$ W of <Term slug="hawking-radiation">Hawking radiation</Term>. Only a hole lighter than $4.5 \times 10^{22}$ kg, a little over half the mass of the Moon, would lose mass today. Nobody has found one.
+
+A hole also has a negative heat capacity: what it takes in makes it colder. Does the second law hold in both directions, growing and shrinking? Write $x$ for the temperature of the sky divided by that of the hole. The hole gains $\sigma A T_H^4(x^4 - 1)$ of energy each second, and its entropy changes by that divided by $T_H$. Radiation at temperature $T$ carries $4/3$ of its energy divided by $T$. Together
+
+<EquationBlock id="EQ.07">
+$$\frac{dS}{dt} = \sigma A\,T_H^3\left(x^4 - \tfrac{4}{3}x^3 + \tfrac{1}{3}\right)$$
+</EquationBlock>
+
+At $x = 1$ the bracket is zero, and everywhere else it is positive.
+
+<SceneCard caption="FIG.32c — whether a black hole grows depends on the sky above it. In the first graph the sloping line is where hole and sky are equally warm. Above it a hole takes in more than it gives off. The second graph shows the entropy made on each side, and the sum is never below zero. Let the sky cool and find when the hole starts to shrink.">
+  <HawkingVersusCmbScene />
+</SceneCard>
+
+<Callout variant="note">
+Radiation from a black hole has never been measured. It is too weak by a wide margin for any known hole. The formula is trusted because several independent calculations agree on it, and because without it the second law would fail at the horizon.
+</Callout>
+
+</Section>
+
+<Section index={6} title="Further than anyone can check">
+
+What comes next is calculation, on assumptions that will be named.
+
+The first assumption is that the acceleration of the expansion is due to a true <Term slug="cosmological-constant">cosmological constant</Term>. Then lengths in the end grow by a factor $e$ every 17.5 billion years, and the background light cools as fast. When the universe is about 320 billion years old, the sky will have dropped below $6.2 \times 10^{-8}$ K, and a hole of one solar mass will begin to shrink. The heaviest known holes follow before a thousand billion years.
+
+The sky does not cool for ever. The horizon of an accelerating universe, like that of a black hole, should have a temperature, fixed by the expansion rate $H$:
+
+<EquationBlock id="EQ.08">
+$$T = \frac{\hbar H}{2\pi k_B}$$
+</EquationBlock>
+
+This gives $2.2 \times 10^{-30}$ K, lower than the temperature of any black hole there is. So no hole is saved by it.
+
+Fred Adams and Gregory Laughlin worked out the timetable in 1997, in powers of ten of years.
+
+- Up to about $10^{14}$ years there are stars. The gas is then used up, and the smallest and slowest stars go out.
+- After that there are remnants: white dwarfs, <Term slug="neutron-star">neutron stars</Term>, black holes and cold planets. Close encounters throw most of them out of their galaxies by about $10^{19}$ years.
+- If protons decay, ordinary matter disappears. The authors took a lifetime of $10^{37}$ years. No decay has ever been seen, and the Super-Kamiokande detector in Japan puts the limit for one common form of it above $2.4 \times 10^{34}$ years. If protons do not decay, the remnants stay.
+- Then come the black holes. Left to itself, a hole needs
+
+<EquationBlock id="EQ.09">
+$$\tau = \frac{5120\,\pi\,G^2 M^3}{\hbar\,c^4}$$
+</EquationBlock>
+
+to [evaporate](/relativity/hawking-radiation). That is about $2 \times 10^{67}$ years for one solar mass, and $10^{100}$ for the heaviest known, near $10^{11}$ solar masses.
+
+<SceneCard caption="FIG.32d — the future in powers of ten, with the guesses left open. Each bar is a kind of body that is still there. It is filled where well-tested physics is enough, and an outline where it is not. Below is the temperature of the sky. Move through time, and see what changes if protons never decay.">
+  <FarFutureTimelineScene />
+</SceneCard>
+
+What is left is thin light, neutrinos, and perhaps electrons and positrons, too far apart to meet. This is not quite the heat death of 1865. Entropy may never reach a maximum in an expanding universe. It may only stop growing by any amount that matters, because nothing is close enough to anything else.
+
+</Section>
+
+<Section index={7} title="A good start, and a gap in the theory">
+
+Turn the books round. Nearly all the entropy of the background light was there in the first moments, and matter and light were already spread evenly and in local <Term slug="thermal-equilibrium">thermal equilibrium</Term>. Yet the total has since grown some $3 \times 10^{14}$ times. The room for that growth was in what had not happened: the matter was not in lumps, and its hydrogen was not burnt. That the universe began like this is the <Term slug="past-hypothesis">past hypothesis</Term>, and [the arrow of time](/thermodynamics/the-arrow-of-time) rests on it. <PhysicistLink slug="roger-penrose">Roger Penrose</PhysicistLink> has argued for decades that the smoothness of the beginning is the thing to explain. Others answer that for the sunlight we live on, the unburnt hydrogen matters more than gravity.
+
+One reason the matter is open is that nobody has a general formula for the entropy of gravity. We have one for a horizon, and one for a thin gas of gravitational waves. For the cases in between, a galaxy or a slightly uneven gas, we can count the matter and the light, but not the field that holds them. Until a quantum theory of gravity says what the microstates are, "the entropy of the universe" is a sum with a line missing.
+
+A popular argument says that all this will come round again, since a system left alone returns as near as you like to its first state. The theorem behind it needs a system that is bounded and has finite energy. Whether the universe is one is not known.
+
+So the sentence of 1865 needs care in each of its words. *The universe* may not be a closed system in the sense of the steam engine. *The entropy* is defined for part of it. *A maximum* may not exist. What stands is the plain observation that every process we have looked at, from a cup of tea to a galaxy, adds to the total.
+
+</Section>
+
+<Section index={8} title="What's next">
+
+The Sun gives off its heat to a sky two thousand times colder than its surface, and will do so for billions of years yet. A small part of that stream passes through the Earth. Light comes in at a high temperature and leaves at a low one, and between the two there is room for something to build itself up while the total entropy goes up as always. The last topic of this branch, [thermodynamics meets life](/thermodynamics/thermodynamics-meets-life), asks how living things use that room.
+
+</Section>
+
+</TopicPageLayout>

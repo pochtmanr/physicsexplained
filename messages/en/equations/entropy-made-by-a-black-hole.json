@@ -1,0 +1,15 @@
+{
+  "name": "Entropy Made by a Black Hole and Its Sky",
+  "whatItSolves": "Gives the entropy made each second when a black hole exchanges radiation with a sky of black-body radiation.",
+  "whenToUse": "Showing that the second law holds whether the hole grows or shrinks, and that no entropy is made only when hole and sky are equally warm.",
+  "whenNotTo": "For an accurate rate. A real hole is not a perfect black surface of the size of its horizon, and it takes in light from a larger area. For a hole that also swallows gas.",
+  "commonMistakes": "Leaving out the 4/3 in the entropy of radiation. Forgetting that the hole's own entropy falls while it shrinks.",
+  "validity": "Holds for a hole that does not spin, treated as a black surface with the area of its horizon. The bracket is zero at x = 1 and positive everywhere else. In empty, cold space, x = 0, it is one third.",
+  "symbols": {
+    "dSdt": "Entropy made each second, by hole and radiation together.",
+    "sigma": "Stefan–Boltzmann constant.",
+    "A": "Area of the horizon.",
+    "T_H": "Hawking temperature of the hole.",
+    "x": "Temperature of the sky divided by that of the hole."
+  }
+}

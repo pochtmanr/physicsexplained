@@ -2,7 +2,7 @@
   "name": "Critical Temperature of the 2D Ising Model",
   "whatItSolves": "Gives the exact temperature at which the two-dimensional Ising model on a square lattice loses its spontaneous magnetisation: k_B T_c is about 2.269 times the coupling J. Kramers and Wannier located it in 1941, and Onsager's full solution of 1944 confirmed it.",
   "whenToUse": "Locating the transition in a simulation of the square-lattice Ising model. Converting between the coupling energy and the critical temperature.",
-  "whenNotTo": "For other lattices or dimensions: the chain has no transition above zero, and the three-dimensional cubic lattice has T_c ≈ 4.511 J/k_B, known only numerically. With an external field.",
+  "whenNotTo": "For other lattices or dimensions: the chain has no transition above zero, and the three-dimensional cubic lattice has T_c ≈ 4.512 J/k_B, known only numerically. With an external field.",
   "commonMistakes": "Using it for the three-dimensional model. Using log base 10. Forgetting the factor 2.",
   "validity": "Exact for the square lattice with equal nearest-neighbour coupling J and no external field.",
   "symbols": {

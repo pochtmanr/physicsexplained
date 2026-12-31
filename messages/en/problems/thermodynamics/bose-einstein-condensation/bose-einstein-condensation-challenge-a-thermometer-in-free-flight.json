@@ -1,0 +1,55 @@
+{
+  "statement": "A cloud of rubidium-87 atoms is let out of its trap and photographed twice, in two runs of the same experiment. After 10 ms the broad part of the cloud has an rms half-width of 47.1 µm, after 30 ms of 140.8 µm. One atom has a mass of 1.443 × 10⁻²⁵ kg, k_B = 1.381 × 10⁻²³ J/K, and the critical temperature in the trap is 289 nK. Find the temperature of the gas and the share of the atoms that you expect in the narrow peak in the middle.",
+  "steps": {
+    "approach": {
+      "prompt": "Which measurement gives the temperature?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The width of the narrow peak after 30 ms.",
+          "why": "The peak is the condensate. Its width comes from the lowest state of the trap and from repulsion, not from the temperature."
+        },
+        {
+          "id": "b",
+          "text": "The brightness in the middle of the picture.",
+          "why": "It depends on the number of atoms in the peak and on the flight time as well."
+        },
+        {
+          "id": "c",
+          "text": "How fast the broad part of the cloud grows."
+        },
+        {
+          "id": "d",
+          "text": "The time the atoms need to fall out of the picture.",
+          "why": "Gravity pulls on every atom equally, whatever the temperature."
+        }
+      ]
+    },
+    "speed": {
+      "prompt": "What is the rms speed of the atoms along one direction, in mm/s?",
+      "hint": "σ² = σ₀² + v²t². Subtract the two squares, so that the starting width drops out. A micrometre per millisecond is a millimetre per second.",
+      "commonMistakes": [
+        "subtracted the widths and not their squares",
+        "divided by the difference of the times and not of their squares"
+      ]
+    },
+    "temperature": {
+      "prompt": "What is the temperature, in nanokelvin?",
+      "hint": "Along one direction mv² = k_BT.",
+      "commonMistakes": [
+        "used the energy of all three directions, 3k_BT",
+        "forgot to convert the speed to metres per second"
+      ]
+    },
+    "share": {
+      "prompt": "What share of the atoms do you expect in the narrow peak?",
+      "hint": "The atoms were in a harmonic trap: 1 − (T/T_c)³.",
+      "commonMistakes": [
+        "used the power 3/2 of a gas in a box",
+        "gave the share in the broad part"
+      ]
+    }
+  },
+  "finalAnswerProse": "The atoms fly apart at 4.69 mm/s, so the gas was at 230 nK. About half of the atoms, 0.50, should be in the narrow peak.",
+  "walkthrough": "The broad part consists of the thermal atoms. Its width obeys σ² = σ₀² + v²t², where v is the rms speed along one direction.\n\nSubtracting the two squares removes the starting width: v² = (140.8² − 47.1²)/(30² − 10²) = 22.0 in units of (mm/s)². So v = 4.69 mm/s.\n\nThe temperature is T = mv²/k_B = 1.443 × 10⁻²⁵ × (4.69 × 10⁻³)²/1.381 × 10⁻²³ = 2.30 × 10⁻⁷ K, or 230 nK.\n\nThis is 0.796 of the critical temperature, and 0.796³ = 0.504. About half of the atoms are thermal, and the other half is in the peak."
+}

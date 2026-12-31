@@ -1,0 +1,14 @@
+{
+  "name": "Entropy Balance of an Open System",
+  "whatItSolves": "Says how the entropy of a system changes when energy and matter cross its boundary: by what flows in, less what flows out, plus what is made inside, which is never negative.",
+  "whenToUse": "Showing how a living thing, a flame or a planet can keep its own entropy low or steady: it must send out as much entropy as it receives and makes.",
+  "whenNotTo": "For an isolated system the two flows are zero, and the entropy can only grow. The balance alone does not say how large the entropy made inside is.",
+  "commonMistakes": "Thinking that a falling entropy in one place breaks the second law. Leaving out the entropy that matter carries when food, air or waste crosses the boundary.",
+  "validity": "Holds for any system whose entropy is defined. In a steady state the left side is zero and the outflow equals the inflow plus the entropy made.",
+  "symbols": {
+    "dSdt": "Rate at which the entropy of the system changes.",
+    "S_in": "Entropy that enters each second, with heat, radiation and matter.",
+    "S_out": "Entropy that leaves each second.",
+    "sigma": "Entropy made inside each second. Zero only for reversible changes, otherwise positive."
+  }
+}

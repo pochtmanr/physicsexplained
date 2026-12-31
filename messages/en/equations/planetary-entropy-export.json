@@ -1,0 +1,14 @@
+{
+  "name": "Entropy Export of a Planet",
+  "whatItSolves": "Gives the entropy a planet sends out for each unit it receives from its star: the temperature of the star divided by the temperature at which the planet radiates.",
+  "whenToUse": "Finding how much entropy the processes on a planet may make each second. The same ratio is the number of infrared photons sent out for each photon of starlight absorbed.",
+  "whenNotTo": "For a planet that is warming or cooling, or that has an inner source of heat as large as the light it absorbs.",
+  "commonMistakes": "Using the temperature of the ground in place of the one at which the planet radiates to space. For the Earth these are 288 K and 255 K.",
+  "validity": "Holds when the planet gives off as much energy as it absorbs, and both radiations are close to those of black bodies.",
+  "symbols": {
+    "S_out": "Entropy leaving with the infrared each second.",
+    "S_in": "Entropy arriving with the absorbed starlight each second.",
+    "T_star": "Surface temperature of the star. 5772 K for the Sun.",
+    "T_planet": "Temperature at which the planet radiates to space."
+  }
+}
