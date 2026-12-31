@@ -1,5 +1,5 @@
 /**
- * FIG.23 CRITICAL PHENOMENA AND UNIVERSALITY — pure-TS helpers.
+ * FIG.26 CRITICAL PHENOMENA AND UNIVERSALITY — pure-TS helpers.
  *
  * At the critical point a coexistence curve does not cross a boundary; it
  * *ends*. Approaching it, every thermodynamic quantity that can diverge, does —
@@ -24,8 +24,8 @@
  *
  * 2. **The van der Waals critical point** — the first theory to predict a
  *    critical point at all (1873), and the origin of the law of corresponding
- *    states: written in reduced units, every van der Waals fluid is the *same*
- *    fluid. That is universality's first appearance, a century early, and with
+ *    states (1880): written in reduced units, every van der Waals fluid is the *same*
+ *    fluid. That is universality's first appearance, long before its explanation, with
  *    the wrong exponent (β = 1/2 rather than the measured 0.326).
  *
  * 3. **A toy RG flow** — a two-dimensional cartoon of Wilson's idea, with one
@@ -163,7 +163,7 @@ export function orderParameter(t: number, beta: number, amplitude = 1): number {
 /**
  * A divergent response function, χ ~ Γ|t|^−γ — the compressibility of a fluid or
  * the magnetic susceptibility of a magnet. Diverges at t = 0, which by the
- * fluctuation–dissipation theorem (FIG.21) is exactly why the density
+ * fluctuation–dissipation theorem (FIG.23) is exactly why the density
  * fluctuations run away and the fluid turns milky.
  *
  * @param t reduced temperature (must be non-zero)
@@ -251,55 +251,6 @@ export function vdwCriticalPoint(a: number, b: number): VdwCriticalPoint {
 export function vdwReducedPressure(vr: number, tr: number): number {
   if (vr <= 1 / 3) throw new RangeError("reduced volume must exceed 1/3");
   return (8 * tr) / (3 * vr - 1) - 3 / (vr * vr);
-}
-
-// ── Coexistence data (Guggenheim's collapse) ────────────────────────────────
-
-/**
- * One fluid's critical coordinates. In 1945 Guggenheim plotted eight of these
- * against reduced temperature and found every one of them on a single curve —
- * the empirical discovery of universality, twenty-five years before anyone
- * could explain it.
- */
-export interface CriticalFluid {
-  name: string;
-  /** Critical temperature, K. */
-  tcK: number;
-  /** Critical density, kg/m³. */
-  rhoC: number;
-}
-
-/** The fluids of Guggenheim's 1945 coexistence-curve collapse. */
-export const GUGGENHEIM_FLUIDS: readonly CriticalFluid[] = [
-  { name: "Ne", tcK: 44.4, rhoC: 483 },
-  { name: "Ar", tcK: 150.7, rhoC: 536 },
-  { name: "Kr", tcK: 209.4, rhoC: 908 },
-  { name: "Xe", tcK: 289.7, rhoC: 1110 },
-  { name: "N₂", tcK: 126.2, rhoC: 313 },
-  { name: "O₂", tcK: 154.6, rhoC: 436 },
-  { name: "CO", tcK: 132.9, rhoC: 301 },
-  { name: "CH₄", tcK: 190.6, rhoC: 162 },
-];
-
-/**
- * The reduced density gap (ρ_liq − ρ_gas)/ρ_c for a fluid at temperature T,
- * using the 3D-Ising exponent and a shared amplitude. Because the result is
- * reduced by ρ_c and t is reduced by T_c, *every* fluid returns the same number
- * at the same reduced temperature — which is what makes the collapse plot work.
- *
- * @param fluid the substance (only its T_c is used, via the reduction)
- * @param tempK temperature, K
- * @param beta exponent (default: the 3D Ising value)
- * @param amplitude shared non-universal amplitude
- * @returns the reduced gap; 0 at or above T_c
- */
-export function reducedDensityGap(
-  fluid: CriticalFluid,
-  tempK: number,
-  beta = ISING_3D.beta,
-  amplitude = 3.4,
-): number {
-  return orderParameter(reducedTemperature(tempK, fluid.tcK), beta, amplitude);
 }
 
 // ── A toy renormalisation-group flow ────────────────────────────────────────
@@ -402,9 +353,8 @@ export function rgDestination(start: CouplingPoint, steps = 40): RgDestination {
  * The correlation-length exponent implied by the relevant eigenvalue,
  * ν = ln b / ln λ₁, for a coarse-graining that rescales lengths by b.
  *
- * This is the punchline of the renormalisation group in one line: a *number
- * measured in a laboratory* — how a fluid's compressibility diverges — is the
- * eigenvalue of a linearised map on the space of theories.
+ * The exponent is a ratio of logarithms built from the eigenvalue of the
+ * linearised map, not the eigenvalue itself.
  *
  * @param b the length-rescaling factor of one RG step (> 1)
  * @param lambda1 the relevant eigenvalue (> 1)

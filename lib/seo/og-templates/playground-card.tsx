@@ -10,6 +10,7 @@ export const PLAYGROUND_OG_PICTURES: Readonly<Record<string, URL>> = {
   "matter-wave-lab": new URL("./play/matter-wave-lab.jpg", import.meta.url),
   "motion-lab": new URL("./play/motion-lab.jpg", import.meta.url),
   "orbital-mechanics": new URL("./play/orbital-mechanics.jpg", import.meta.url),
+  "phase-lab": new URL("./play/phase-lab.jpg", import.meta.url),
   "quantum-light-lab": new URL("./play/quantum-light-lab.jpg", import.meta.url),
   "relativity-lab": new URL("./play/relativity-lab.jpg", import.meta.url),
   spacecraft: new URL("./play/spacecraft.jpg", import.meta.url),

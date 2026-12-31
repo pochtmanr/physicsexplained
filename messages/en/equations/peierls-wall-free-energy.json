@@ -1,0 +1,16 @@
+{
+  "name": "Free Energy of a Closed Domain Wall",
+  "whatItSolves": "Estimates the change in free energy when a closed wall of ℓ steps is put into an ordered square lattice of Ising spins. Each step breaks one bond and costs 2J. The number of closed walls grows as μ to the power ℓ, which gives an entropy of k_B ln μ per step.",
+  "whenToUse": "Showing why order survives in two dimensions at low temperature: energy and entropy both grow with the length of the wall, so the temperature decides which one wins.",
+  "whenNotTo": "For the exact critical temperature of the square lattice, which is 2.269 J/k_B. For a chain, where a wall is a point with a fixed cost.",
+  "commonMistakes": "Using μ = 4: a wall cannot turn back on itself, so at most three directions are open at each step, and about 2.638 on average for walls that never touch themselves. Counting the area of the region instead of the length of its wall.",
+  "validity": "An estimate for long walls, with only the leading growth of their number. Walls inside walls and walls that touch are left out. It places the balance at k_B T of about 2.06 J, a tenth below the exact value.",
+  "symbols": {
+    "DF": "Change in free energy on adding a wall of the given length.",
+    "ell": "Length of the wall: the number of bonds it breaks.",
+    "J": "Coupling energy between neighbouring spins.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature.",
+    "mu": "Growth in the number of walls per step, about 2.638 on the square lattice."
+  }
+}

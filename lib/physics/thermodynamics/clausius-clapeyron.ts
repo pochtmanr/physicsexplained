@@ -1,38 +1,18 @@
 /**
- * FIG.22 THE CLAUSIUS–CLAPEYRON RELATION — pure-TS helpers.
- *
- * Clapeyron wrote the relation down in 1834 as an engineering formula; Clausius
- * re-derived it from the second law two decades later. It answers one question:
- * given that two phases coexist at some (T, P), which way does that coexistence
- * point move when you change the temperature?
+ * FIG.25 THE CLAUSIUS–CLAPEYRON RELATION — the relation and its integrated form.
  *
  *     dP/dT = L / (T · ΔV)
  *
- * L is the latent heat absorbed crossing the boundary and ΔV the volume change.
- * Both are measurable in a lab, so the slope of every line on a phase diagram is
- * fixed by calorimetry — no microscopic model required. Two consequences drive
- * this module:
+ * L is the latent heat taken in on crossing the line and ΔV the change of
+ * volume, both for the same amount of substance. For liquid → vapour, with an
+ * ideal vapour, no volume for the liquid and a constant L, it integrates to
+ * ln P = const − L/RT; solved for T that gives the boiling point at any
+ * pressure (FIG.25b).
  *
- * 1. **The water anomaly.** Ice is less dense than liquid water, so melting has
- *    ΔV < 0 and therefore dP/dT < 0: water's solid–liquid line leans *left*.
- *    Squeeze ice and it melts. Nearly every other substance (CO₂ included) has
- *    ΔV > 0 and a line that leans right.
- *
- * 2. **The vapour-pressure curve.** For liquid → vapour, ΔV ≈ V_gas = RT/P
- *    (the vapour is ~1000× the liquid's volume), which turns the relation into
- *    d(ln P)/dT = L/(RT²) and integrates to the Clausius–Clapeyron equation
- *    ln P ≈ const − L/RT. Vapour pressure climbs exponentially with T. Invert it
- *    and you get the boiling point at any ambient pressure — which is why water
- *    boils at ~70 °C on Everest and ~101.5 °C at the Dead Sea.
- *
- * This module extends `phase-change.ts` (session 1, FIG.04): that file owns the
- * substance landmarks (WATER, CO2 triple/critical points) and the two-anchor
- * boundary fit used to draw a schematic diagram. Here we work from *measured*
- * latent heats instead, which is what the relation actually asserts. React-free,
- * typed. SI units throughout: J, mol, m³, K, Pa.
+ * The coexistence lines themselves come from measured data in
+ * `phase-diagram.ts`; the figures' other helpers are in
+ * `clausius-clapeyron-figures.ts`. SI units: J, mol, m³, K, Pa.
  */
-
-import { CO2, WATER, type PhaseDiagramModel, type PTPoint } from "./phase-change";
 
 // ── Constants ───────────────────────────────────────────────────────────────
 
@@ -86,8 +66,8 @@ export function coexistenceSlope(
 
 /**
  * The slope of water's solid–liquid line at its triple point, Pa/K. Comes out
- * around −1.35×10⁷ Pa/K: to depress the melting point by a single kelvin you
- * must apply roughly 135 atmospheres. The line is steep as well as backwards.
+ * around −1.35×10⁷ Pa/K: to lower the melting point by one kelvin takes about
+ * 133 atmospheres.
  */
 export function waterFusionSlope(tempK = 273.16): number {
   return coexistenceSlope(L_FUS_WATER_MOLAR, tempK, DV_FUS_WATER_MOLAR);
@@ -192,177 +172,19 @@ export function boilingTemperatureAtElevation(elevationM: number): number {
   return boilingTemperature(pressureAtElevation(elevationM));
 }
 
-/** A named place, its elevation, and the boiling point that follows. */
+/** A place marked in FIG.25b. The name is a string key of `scenes.boilingAltitude.sites`. */
 export interface BoilingSite {
-  name: string;
+  key: "everest" | "baseCamp" | "laPaz" | "denver" | "sea" | "deadSea";
   /** Elevation above sea level, m. */
   elevationM: number;
 }
 
-/**
- * The landmark elevations plotted by FIG.22b, ordered high → low. Boiling points
- * are not stored — they are computed live from Clausius–Clapeyron, which is the
- * whole point of the scene.
- */
+/** High to low. The boiling points are computed, not stored. */
 export const BOILING_SITES: readonly BoilingSite[] = [
-  { name: "Everest summit", elevationM: 8848 },
-  { name: "Everest base camp", elevationM: 5364 },
-  { name: "La Paz", elevationM: 3640 },
-  { name: "Denver", elevationM: 1609 },
-  { name: "Sea level", elevationM: 0 },
-  { name: "Death Valley", elevationM: -86 },
-  { name: "Dead Sea", elevationM: -430 },
+  { key: "everest", elevationM: 8848 },
+  { key: "baseCamp", elevationM: 5364 },
+  { key: "laPaz", elevationM: 3640 },
+  { key: "denver", elevationM: 1609 },
+  { key: "sea", elevationM: 0 },
+  { key: "deadSea", elevationM: -430 },
 ];
-
-// ── Coexistence curves for plotting ─────────────────────────────────────────
-
-/** Which boundary of the phase diagram a curve traces. */
-export type CoexistenceBranch = "sublimation" | "vaporization" | "fusion";
-
-/**
- * A latent-heat model for one substance, in the molar units the relation wants.
- * `fusionSlopePaPerK` is the signed dP/dT of the solid–liquid line: negative for
- * water, positive for CO₂.
- */
-export interface SubstanceModel {
-  /** The phase-diagram landmarks (triple and critical points) from FIG.04. */
-  diagram: PhaseDiagramModel;
-  /** Molar latent heat of vaporisation, J/mol. */
-  latentVaporMolar: number;
-  /** Molar latent heat of sublimation, J/mol (= vaporisation + fusion). */
-  latentSublimationMolar: number;
-  /** Signed slope of the solid–liquid line, Pa/K. */
-  fusionSlopePaPerK: number;
-}
-
-/** Water — note the negative fusion slope. */
-export const WATER_MODEL: SubstanceModel = {
-  diagram: WATER,
-  latentVaporMolar: 40_650,
-  latentSublimationMolar: 51_060,
-  fusionSlopePaPerK: -1.35e7,
-};
-
-/** Carbon dioxide — a normal substance, with a positive fusion slope. */
-export const CO2_MODEL: SubstanceModel = {
-  diagram: CO2,
-  latentVaporMolar: 15_326,
-  latentSublimationMolar: 25_230,
-  fusionSlopePaPerK: 4.6e7,
-};
-
-/**
- * Sample a coexistence curve for plotting, anchored on the triple point and
- * shaped by the measured latent heat.
- *
- * - `vaporization` runs from the triple point to the critical point.
- * - `sublimation` runs below the triple-point temperature (steeper, because the
- *   sublimation latent heat is larger by the latent heat of fusion).
- * - `fusion` is the near-vertical melting line, sampled in pressure and leaning
- *   by the sign of `fusionSlopePaPerK`.
- *
- * @param model substance
- * @param branch which boundary to trace
- * @param samples number of points (≥ 2)
- * @param maxPressurePa ceiling for the fusion line's pressure sweep, Pa
- * @returns points ordered along the curve
- */
-export function coexistenceCurve(
-  model: SubstanceModel,
-  branch: CoexistenceBranch,
-  samples = 120,
-  maxPressurePa?: number,
-): PTPoint[] {
-  if (samples < 2) throw new RangeError("need at least 2 samples");
-  const tp = model.diagram.triplePoint;
-  const cp = model.diagram.criticalPoint;
-  const out: PTPoint[] = [];
-
-  if (branch === "vaporization") {
-    for (let i = 0; i < samples; i++) {
-      const T = tp.tempK + ((cp.tempK - tp.tempK) * i) / (samples - 1);
-      out.push({
-        tempK: T,
-        pressurePa: vaporPressure(
-          T,
-          model.latentVaporMolar,
-          tp.tempK,
-          tp.pressurePa,
-        ),
-      });
-    }
-    return out;
-  }
-
-  if (branch === "sublimation") {
-    const tMin = tp.tempK * 0.72;
-    for (let i = 0; i < samples; i++) {
-      const T = tMin + ((tp.tempK - tMin) * i) / (samples - 1);
-      out.push({
-        tempK: T,
-        pressurePa: vaporPressure(
-          T,
-          model.latentSublimationMolar,
-          tp.tempK,
-          tp.pressurePa,
-        ),
-      });
-    }
-    return out;
-  }
-
-  // fusion: sweep pressure from the triple point up, tilting by the slope sign
-  const pMax = maxPressurePa ?? cp.pressurePa * 4;
-  for (let i = 0; i < samples; i++) {
-    const P = tp.pressurePa + ((pMax - tp.pressurePa) * i) / (samples - 1);
-    out.push({
-      tempK: tp.tempK + (P - tp.pressurePa) / model.fusionSlopePaPerK,
-      pressurePa: P,
-    });
-  }
-  return out;
-}
-
-/**
- * Classify a (T, P) point for a {@link SubstanceModel}, using the latent-heat
- * curves above rather than FIG.04's two-anchor fit. Mirrors the phase names of
- * `classifyPhase` in `phase-change.ts` so scenes can share a colour map.
- *
- * @param model substance
- * @param point the state to classify
- * @returns the phase at that point
- */
-export function classifyState(
-  model: SubstanceModel,
-  point: PTPoint,
-): "solid" | "liquid" | "vapor" | "supercritical" {
-  const { tempK: T, pressurePa: P } = point;
-  const tp = model.diagram.triplePoint;
-  const cp = model.diagram.criticalPoint;
-
-  if (T >= cp.tempK && P >= cp.pressurePa) return "supercritical";
-
-  if (T < tp.tempK) {
-    const pSub = vaporPressure(
-      T,
-      model.latentSublimationMolar,
-      tp.tempK,
-      tp.pressurePa,
-    );
-    return P >= pSub ? "solid" : "vapor";
-  }
-
-  if (T >= cp.tempK) return "vapor";
-
-  const pVap = vaporPressure(
-    T,
-    model.latentVaporMolar,
-    tp.tempK,
-    tp.pressurePa,
-  );
-  if (P < pVap) return "vapor";
-
-  // Condensed. The melting line: T_melt(P) = T_t + (P − P_t)/slope.
-  const tMelt = tp.tempK + (P - tp.pressurePa) / model.fusionSlopePaPerK;
-  return T < tMelt ? "solid" : "liquid";
-}

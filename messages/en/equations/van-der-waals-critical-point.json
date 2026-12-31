@@ -1,0 +1,16 @@
+{
+  "name": "Van der Waals Critical Point",
+  "whatItSolves": "Gives the critical temperature, pressure and molar volume of a van der Waals gas from its two constants a and b.",
+  "whenToUse": "Estimating a critical point from a and b, or finding a and b from a measured critical point. Showing that attraction between molecules is what makes a critical point possible.",
+  "whenNotTo": "For accurate critical volumes: real fluids have a critical volume clearly smaller than 3b when b is fitted to the critical temperature and pressure. For exponents, where the equation gives mean-field values.",
+  "commonMistakes": "Dropping the factor 27. Using litres and bar with R in joules. Fitting a and b to the critical temperature and pressure and then counting their agreement as a success of the theory.",
+  "validity": "Exact for the van der Waals equation, which is itself approximate. It implies PV/RT = 3/8 at the critical point for every gas, while measured values are about 0.23 to 0.30.",
+  "symbols": {
+    "T_c": "Critical temperature.",
+    "P_c": "Critical pressure.",
+    "V_c": "Critical molar volume.",
+    "a": "Constant for the attraction between molecules.",
+    "b": "Volume of the molecules, per mole.",
+    "R": "Molar gas constant."
+  }
+}

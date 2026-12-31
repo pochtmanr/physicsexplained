@@ -1,0 +1,13 @@
+{
+  "name": "Law of Corresponding States",
+  "whatItSolves": "Writes the van der Waals equation with pressure, volume and temperature each measured in units of the critical point. The constants a and b disappear, so one equation serves every gas.",
+  "whenToUse": "Comparing different fluids at equal fractions of their critical temperature and pressure. Estimating a property of one fluid from a similar one that has been measured.",
+  "whenNotTo": "For accurate values. For strongly polar molecules such as water, which depart from the common curve of simple fluids. In the region where liquid and vapour coexist, where the curve has an unphysical loop.",
+  "commonMistakes": "Using ordinary units for one of the three quantities. Setting the reduced volume to 1/3 or less, which the molecules' own volume rules out.",
+  "validity": "This form follows from the van der Waals equation. The wider idea, that similar fluids share one equation in reduced units, holds well for simple fluids such as argon, krypton and xenon even where this equation is inaccurate.",
+  "symbols": {
+    "P_r": "Reduced pressure, P/P_c.",
+    "V_r": "Reduced molar volume, V/V_c.",
+    "T_r": "Reduced temperature, T/T_c. It is 1 at the critical point."
+  }
+}

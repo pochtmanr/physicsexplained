@@ -1,0 +1,62 @@
+{
+  "statement": "For carbon dioxide the van der Waals constants are a = 0.364 Pa·m⁶/mol² and b = 42.7 × 10⁻⁶ m³/mol. Find the critical temperature, pressure and molar volume that the equation predicts. The measured critical density is 467.6 kg/m³ and the molar mass 44.01 g/mol. By what factor is the predicted volume too large? Use R = 8.314 J/(mol·K).",
+  "steps": {
+    "approach": {
+      "prompt": "What marks the critical point on the van der Waals curves of pressure against volume?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The pressure is zero there.",
+          "why": "The critical pressure is large, over 7 MPa for carbon dioxide."
+        },
+        {
+          "id": "b",
+          "text": "The curve has its highest point there.",
+          "why": "A curve below the critical temperature has a highest and a lowest point. They merge at the critical temperature and neither remains."
+        },
+        {
+          "id": "c",
+          "text": "The curve is level there and at the same place changes the way it bends."
+        },
+        {
+          "id": "d",
+          "text": "The volume equals the volume of the molecules, b.",
+          "why": "At that volume the pressure would be infinite. The critical volume is three times larger."
+        }
+      ]
+    },
+    "T_c": {
+      "prompt": "Find the critical temperature.",
+      "hint": "T_c = 8a/(27Rb).",
+      "commonMistakes": [
+        "forgot the factor 27",
+        "used b in cm³/mol"
+      ]
+    },
+    "P_c": {
+      "prompt": "Find the critical pressure in MPa.",
+      "hint": "P_c = a/(27b²). One MPa is 10⁶ Pa.",
+      "commonMistakes": [
+        "forgot to square b",
+        "gave the answer in pascals"
+      ]
+    },
+    "V_c": {
+      "prompt": "Find the critical molar volume in cm³/mol.",
+      "hint": "V_c = 3b, and 1 m³ is 10⁶ cm³.",
+      "commonMistakes": [
+        "used b instead of 3b"
+      ]
+    },
+    "ratio": {
+      "prompt": "How many times larger is this than the measured critical volume?",
+      "hint": "The measured volume of a mole is its mass divided by 467.6 kg/m³. That is 94.1 cm³.",
+      "commonMistakes": [
+        "gave the inverse",
+        "mixed grams and kilograms"
+      ]
+    }
+  },
+  "finalAnswerProse": "T_c ≈ 304 K, P_c ≈ 7.39 MPa and V_c ≈ 128 cm³/mol, which is 1.36 times the measured volume.",
+  "walkthrough": "T_c = 8 × 0.364/(27 × 8.314 × 42.7 × 10⁻⁶) = 304 K.\n\nP_c = 0.364/(27 × (42.7 × 10⁻⁶)²) = 7.39 × 10⁶ Pa.\n\nV_c = 3 × 42.7 = 128 cm³/mol.\n\nThe temperature and pressure agree with the measured 304.13 K and 7.38 MPa, but that is no test: a and b are usually chosen to make them agree. The volume is the test. One mole really takes up 44.01/0.4676 = 94.1 cm³ at the critical point, so the equation is 36 % off."
+}

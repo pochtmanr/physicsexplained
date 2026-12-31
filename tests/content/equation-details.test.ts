@@ -53,6 +53,9 @@ const COMPLETE: readonly Equation[] = [
   thermodynamics.freeEnergies,
   thermodynamics.fluctuations,
   thermodynamics.boseAndFermiStatistics,
+  thermodynamics.clausiusClapeyron,
+  thermodynamics.criticalPhenomena,
+  thermodynamics.isingModel,
 ].flatMap((topic) => topic.equations);
 
 const LOCALES = ["en", "he"] as const;

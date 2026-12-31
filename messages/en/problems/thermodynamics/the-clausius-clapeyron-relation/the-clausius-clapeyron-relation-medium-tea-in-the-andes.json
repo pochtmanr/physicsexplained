@@ -1,0 +1,54 @@
+{
+  "statement": "In a town high in the Andes the air pressure is 65.0 kPa. Water boils at 373.15 K at 101.325 kPa, and its latent heat of vaporisation is 40 650 J/mol. Take R = 8.314 J/(mol·K). At what temperature does the water for tea boil?",
+  "steps": {
+    "approach": {
+      "prompt": "What decides the temperature at which water boils?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The strength of the stove.",
+          "why": "A stronger stove makes more steam per second. The temperature of the boiling water stays the same."
+        },
+        {
+          "id": "b",
+          "text": "The amount of oxygen in the air.",
+          "why": "Boiling is not burning. Only the pressure on the water matters."
+        },
+        {
+          "id": "c",
+          "text": "The temperature of the air outside.",
+          "why": "A cold wind takes heat away, and boiling needs more fuel. The boiling point is not affected."
+        },
+        {
+          "id": "d",
+          "text": "Its vapour pressure must equal the pressure of the air on it."
+        }
+      ]
+    },
+    "ln": {
+      "prompt": "Find the logarithm ln(P₀/P).",
+      "hint": "It is positive, because the pressure in the town is the smaller one.",
+      "commonMistakes": [
+        "took the logarithm to base 10",
+        "turned the ratio over"
+      ]
+    },
+    "Tb": {
+      "prompt": "Find the boiling point, in K.",
+      "hint": "1/T = 1/T₀ + (R/L) ln(P₀/P).",
+      "commonMistakes": [
+        "forgot to take the reciprocal at the end",
+        "used the latent heat per kilogram"
+      ]
+    },
+    "celsius": {
+      "prompt": "Give the boiling point in °C.",
+      "hint": "Subtract 273.15.",
+      "commonMistakes": [
+        "added 273.15 in place of subtracting"
+      ]
+    }
+  },
+  "finalAnswerProse": "The water boils at 360.9 K, which is 87.8 °C.",
+  "walkthrough": "The logarithm of the pressure ratio is ln(101.325/65.0) = 0.444.\n\nThen (R/L) × 0.444 = 9.08 × 10⁻⁵ per kelvin. Add 1/373.15 = 2.680 × 10⁻³ per kelvin and take the reciprocal: 360.9 K, or 87.8 °C.\n\nThe boiling point falls by 12 K. The tea will be weaker, and potatoes take much longer."
+}

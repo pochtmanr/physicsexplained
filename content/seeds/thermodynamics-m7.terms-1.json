@@ -1,0 +1,99 @@
+{
+  "glossary": [
+    {
+      "slug": "clausius-clapeyron-relation",
+      "title": "Clausius–Clapeyron relation",
+      "subtitle": "The rule for how a boiling or melting point moves with pressure. The slope of the line follows from the latent heat and the change of volume.",
+      "definition": [
+        "The Clausius–Clapeyron relation tells how the boiling point or the melting point of a substance moves when the pressure changes. The slope of the line on the phase diagram is dP/dT = L/(TΔV), where L is the latent heat, T the temperature in kelvin and ΔV the change of volume.",
+        "Melting and boiling always take heat in, so the sign depends on the volume alone. Ice shrinks when it melts, and pressure therefore lowers its melting point, by 1 K for every 13.5 MPa. Water boiling at 100 °C grows about 1600 times in volume, and its boiling line rises by only 3.6 kPa for each kelvin.",
+        "For boiling there is an approximate form: the logarithm of the vapour pressure is a straight line against 1/T, and its steepness gives the latent heat. The relation needs a jump between two phases. It says nothing about a critical point, where the latent heat and the change of volume are both zero."
+      ],
+      "history": "Benoît Clapeyron found the relation for vapours in 1834, with a function of temperature that he could not calculate. James Thomson predicted in 1849 that pressure lowers the melting point of ice, and his brother William, later Lord Kelvin, confirmed it in 1850. In the same year Rudolf Clausius rebuilt the theory on the conservation of energy, and the unknown function became the absolute temperature.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "benoit-clapeyron",
+        "rudolf-clausius"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-clausius-clapeyron-relation"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "phase-changes-and-latent-heat"
+        }
+      ]
+    },
+    {
+      "slug": "vapour-pressure",
+      "title": "Vapour pressure",
+      "subtitle": "The pressure at which a vapour is in balance with its liquid. It depends on the substance and the temperature, and a liquid boils when it equals the pressure outside.",
+      "definition": [
+        "Vapour pressure is the pressure of a vapour that is in balance with its own liquid. In a closed vessel water evaporates until as many molecules return to the liquid as leave it. At 20 °C the vapour then has a pressure of 2.34 kPa.",
+        "It depends on the substance and the temperature, and not on the amount of liquid or the size of the vessel. It rises steeply on warming: for water it is 43 times as high at 100 °C as at 20 °C. The Clausius–Clapeyron relation ties this rise to the latent heat.",
+        "A liquid boils at the temperature at which its vapour pressure equals the pressure outside. That is 100 °C for water at one atmosphere, and about 69 °C at 30 kPa, close to the pressure on the summit of Everest."
+      ],
+      "history": "John Dalton reported measurements of the pressure of steam and other vapours in 1801. Henri Victor Regnault presented precise measurements for water in 1844, as part of work for a commission on steam engines. Benoît Clapeyron and Rudolf Clausius explained the shape of the curve in 1834 and 1850.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "rudolf-clausius",
+        "benoit-clapeyron"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-clausius-clapeyron-relation"
+        }
+      ]
+    },
+    {
+      "slug": "coexistence-curve",
+      "title": "Coexistence curve",
+      "subtitle": "The line on a phase diagram along which two phases, such as water and steam, can stand side by side. For liquid and vapour it ends at the critical point.",
+      "definition": [
+        "A coexistence curve is the line on a phase diagram along which two phases of a substance can stand side by side. On one side of it only the first phase is stable, on the other only the second. Once the temperature is chosen, the pressure is fixed.",
+        "Along the curve a molecule has the same chemical potential in both phases. The slope follows from the latent heat and the change of volume, by the Clausius–Clapeyron relation. A pure substance has a curve for boiling, one for melting and one for sublimation, and they meet at the triple point.",
+        "Drawn against density, the curve of liquid and vapour is a dome with the liquid on one flank and the vapour on the other. It closes at the critical point, for water at 647.1 K and 22.06 MPa, where the two phases become one."
+      ],
+      "history": "Charles Cagniard de la Tour found in 1822 that above a certain temperature a liquid and its vapour cannot be told apart. Benoît Clapeyron gave the slope of the curve in 1834, and Thomas Andrews named its end the critical point in 1869. James Clerk Maxwell showed in 1875 how to find the pressure of coexistence from the equation of van der Waals.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "benoit-clapeyron",
+        "rudolf-clausius"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-clausius-clapeyron-relation"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "critical-phenomena-and-universality"
+        }
+      ]
+    },
+    {
+      "slug": "premelting",
+      "title": "Premelting",
+      "subtitle": "The loss of order at the surface of a solid below its melting point. It gives ice a thin film of water-like material well below 0 °C.",
+      "definition": [
+        "Premelting is the melting of the surface of a solid below its melting point. The outermost layers of molecules lose the order of the crystal, while everything beneath them stays solid. On ice this gives a thin water-like film many degrees below 0 °C.",
+        "A molecule at the surface has fewer neighbours to hold it than one inside. The film is stable, and it thickens as the melting point comes nearer. Its thickness on ice is disputed: at about −2 °C the estimates run from 2 to 80 nm.",
+        "Premelting lets snowballs hold together and drives the heaving of frozen ground. Together with the heat of friction it is the usual explanation of why ice is slippery, and the share of each is still studied. The pressure of a skate lowers the melting point by only a quarter of a degree."
+      ],
+      "history": "Michael Faraday wrote in 1842 about pieces of ice that freeze together, and in 1850 he explained it by a film of water on the surface. Gustav Tammann suggested in 1910 that crystals in general melt from the surface inwards. Joost Frenken and Friso van der Veen observed it on a lead crystal in 1985.",
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "michael-faraday"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-clausius-clapeyron-relation"
+        }
+      ]
+    }
+  ]
+}

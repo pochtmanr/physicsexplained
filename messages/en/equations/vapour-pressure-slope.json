@@ -1,0 +1,15 @@
+{
+  "name": "Slope of the Vapour Pressure Curve",
+  "whatItSolves": "Gives how fast the vapour pressure of a liquid rises with temperature at one point of the curve. It is the Clausius–Clapeyron relation with the volume of the vapour taken from the ideal gas law and the volume of the liquid left out.",
+  "whenToUse": "Small steps along the vapour pressure curve: a boiling point on a day of low air pressure, or how much a few degrees raise the vapour pressure. For water at 100 °C it gives about 3.6 kPa per kelvin.",
+  "whenNotTo": "For large steps as if the slope were constant: the curve steepens quickly, and its integrated form should be used. Near the critical point. For melting.",
+  "commonMistakes": "Using the latent heat per kilogram with R; it must be per mole. Forgetting that T is squared. Using degrees Celsius.",
+  "validity": "An approximation for liquid and vapour, or solid and vapour, in equilibrium, well below the critical point, where the vapour is close to an ideal gas.",
+  "symbols": {
+    "dPdT": "Rise of the vapour pressure per kelvin.",
+    "L": "Molar latent heat of vaporisation.",
+    "P": "Vapour pressure at temperature T.",
+    "R": "Molar gas constant.",
+    "T": "Absolute temperature."
+  }
+}

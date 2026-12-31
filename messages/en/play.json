@@ -2327,5 +2327,294 @@
         }
       }
     }
+  },
+  "phase-lab": {
+    "title": "Phase Lab",
+    "subtitle": "Heat ice until it boils on a real phase diagram, or cool a magnet through its critical point",
+    "indexCardDescription": "Heat water or carbon dioxide at the pressure of a mountain top, a pressure cooker or a vacuum chamber and watch it cross the lines of its phase diagram. Then set the temperature of a lattice of spins and see a magnet order itself, lose its order and hesitate in between.",
+    "aiPrompt": "I'm using a phase lab simulation. On one bench a kilogram of water or carbon dioxide is heated at constant pressure across its measured phase diagram (temperature against pressure on a logarithmic scale, with the melting, boiling and sublimation lines, the triple point and the critical point): I choose a pressure or an altitude, and it shows the melting and boiling temperatures, the latent heats, the shares of solid, liquid and gas, and temperature against heat. On the other bench a two-dimensional Ising magnet on a square lattice runs by the Monte Carlo method: I set the temperature in units of J/k, the field, the size of the lattice and whether it begins at random or with every spin up, and it shows the magnetisation and energy per spin beside the exact results for an endless lattice, with the critical temperature 2.269 marked. Explain what I'm seeing with my settings, and what I should change next to test the idea.",
+    "modeLabel": "Bench",
+    "modes": {
+      "water": "Water",
+      "magnet": "Magnet"
+    },
+    "substances": {
+      "water": "Water",
+      "co2": "Carbon dioxide"
+    },
+    "by": {
+      "altitude": "Altitude",
+      "pressure": "Pressure"
+    },
+    "starts": {
+      "random": "At random",
+      "up": "All up"
+    },
+    "pace": {
+      "slow": "Slow",
+      "normal": "Normal",
+      "fast": "Fast"
+    },
+    "legs": {
+      "solid": "solid warms",
+      "melting": "melting",
+      "liquid": "liquid warms",
+      "boiling": "boiling",
+      "sublimating": "sublimating",
+      "gas": "gas warms",
+      "fluid": "supercritical fluid"
+    },
+    "controls": {
+      "substance": "Substance",
+      "by": "Set the pressure by",
+      "pressure": "Pressure",
+      "altitude": "Altitude",
+      "heat": "Heat put in",
+      "temperature": "Temperature",
+      "field": "Field h",
+      "size": "Spins along an edge",
+      "start": "It begins",
+      "pace": "Speed of the picture"
+    },
+    "controlsLong": {
+      "pressure": "Pressure on the sample",
+      "altitude": "Altitude above the sea, which sets the air pressure on the sample",
+      "heat": "Share of all the heat that has gone into the sample",
+      "temperature": "Temperature of the magnet in units of J over the Boltzmann constant",
+      "field": "Magnetic field on every spin, in units of J"
+    },
+    "startAgain": "Start again",
+    "intro": {
+      "water": {
+        "title": "Heat without warming",
+        "text": "Heat goes into one kilogram at a steady pressure, so its state moves straight across the map. Between the lines it gets warmer. On a line it stops: all the heat goes into melting or boiling until the last of the old phase is gone. Change the pressure and the lines are met somewhere else."
+      },
+      "magnet": {
+        "title": "Order from neighbours",
+        "text": "Each cell is a spin that points up or down. Its only wish is to agree with its four neighbours, and heat upsets that wish at random. Below 2.269 J/k the neighbours win and most of the lattice agrees. Above it heat wins, and no direction is preferred."
+      }
+    },
+    "presetsTitle": "Known cases",
+    "presets": {
+      "sea": {
+        "name": "At sea level",
+        "meta": "101 kPa",
+        "story": "Ice melts at 0 °C and water boils at 100 °C. Compare the two level stretches of the heating curve: boiling a kilogram of water away takes 2.26 MJ, almost seven times as much as melting it, and five times as much as warming it from 0 to 100 °C.",
+        "source": "Measured lines of water, Wagner and Pruss (1993) and IAPWS; standard atmosphere, 101,325 Pa."
+      },
+      "everest": {
+        "name": "On Everest",
+        "meta": "8,848 m",
+        "story": "At the summit the air presses with about a third of the pressure at sea level, and water boils at about 70 °C. Turning up the stove does not help: the extra heat only makes more steam. The melting point hardly moves.",
+        "source": "Pressure from the formula of the standard atmosphere; Wikipedia, Mount Everest, gives a third of sea level pressure. In warm weather the real pressure is somewhat higher. The boiling point, 70.2 °C, is read from the measured line; the formula with one constant latent heat gives 69.4 °C."
+      },
+      "cooker": {
+        "name": "Pressure cooker",
+        "meta": "1 bar extra",
+        "story": "A sealed pot holds its steam until the pressure is about 1 bar above the air outside, twice the usual pressure in all. Now the water stays liquid up to 120 °C, and food cooks much faster.",
+        "source": "1 bar or 15 psi above the outside: Wikipedia, Pressure cooker."
+      },
+      "freeze": {
+        "name": "Freeze drying",
+        "meta": "200 Pa",
+        "story": "Below 612 Pa, the pressure of the triple point, there is no liquid water. At 2 millibars ice turns straight into vapour at −13 °C, and frozen coffee or fruit dries without ever getting wet. Each kilogram still costs 2.8 MJ, about as much as melting and boiling together.",
+        "source": "Drying at a few millibars: Wikipedia, Freeze drying."
+      },
+      "dryice": {
+        "name": "Dry ice",
+        "meta": "CO₂ in open air",
+        "story": "The triple point of carbon dioxide lies at 5.2 bar, far above the pressure of the air. So the solid never melts in the open: it sublimates at −78 °C and leaves no puddle. Set the pressure yourself and go above 0.52 MPa to see it melt.",
+        "source": "Measured lines of CO₂, Span and Wagner (1996); Wikipedia, Dry ice."
+      },
+      "boiler": {
+        "name": "No boiling at all",
+        "meta": "25 MPa",
+        "story": "Above 22.064 MPa the pressure line passes over the critical point. The water becomes thinner and thinner until it is what we would call steam, but at no moment is there a surface between the two. Large power stations heat their water this way.",
+        "source": "Wikipedia, Supercritical steam generator. The pressure of 25 MPa is our choice."
+      },
+      "quench": {
+        "name": "Sudden cooling",
+        "meta": "Patches grow",
+        "story": "The spins start at random, as in a very hot magnet, and are cooled at once to 1.5 J/k. Neighbours agree within a few sweeps, but up here and down there. The patches then grow and swallow each other until one direction is left. Not every run gets there: near zero temperature about a third of them end in straight stripes that no longer move.",
+        "source": "Spirin, Krapivsky and Redner, Freezing in Ising ferromagnets, arXiv:cond-mat/0105037."
+      },
+      "critical": {
+        "name": "At the critical point",
+        "meta": "2.269 J/k",
+        "story": "Exactly between order and disorder there are patches of every size, from single spins to the whole lattice, one inside another. They come and go very slowly, so the magnetisation wanders and its mean takes thousands of sweeps to settle. The energy is −√2 J for each spin.",
+        "source": "T_c = 2/ln(1 + √2), Onsager (1944), as given in Wikipedia, Square lattice Ising model."
+      },
+      "warm": {
+        "name": "Order melts",
+        "meta": "Start all up, 3.5 J/k",
+        "story": "Every spin starts up, and the bath is well above the critical temperature. Within a few dozen sweeps the magnetisation is gone. Neighbours still agree more often than not, so there are small patches, but they add up to nothing.",
+        "source": "The same model; the exact energy is Onsager's."
+      },
+      "reversal": {
+        "name": "Against the field",
+        "meta": "h = −0.2 J",
+        "story": "All spins point up but the field asks for down. The lattice does not turn at once: a small patch of down costs more at its edge than it gains inside. For some sweeps nothing seems to happen. Then a patch large enough appears, grows and takes the whole lattice. Superheated water waits for its first bubble in the same way.",
+        "source": "Switching by droplets: Richards and others, arXiv:cond-mat/9611054."
+      },
+      "tiny": {
+        "name": "A tiny magnet",
+        "meta": "16 × 16 spins",
+        "story": "With only 256 spins chance is enough to turn the whole magnet, and now and then it does. Just above 2.269 J/k it still looks magnetic most of the time. A sharp transition needs an endless lattice: the larger yours is, the closer the mean comes to the exact curve.",
+        "source": "Our own runs of this lattice; give it a minute at this speed."
+      }
+    },
+    "status": {
+      "solid": "Solid. The heat makes it warmer.",
+      "melting": "Melting. The temperature stands still.",
+      "liquid": "Liquid. The heat makes it warmer.",
+      "boiling": "Boiling. The temperature stands still.",
+      "sublimating": "Sublimating: solid turns straight into gas.",
+      "gas": "Gas. The heat makes it warmer.",
+      "fluid": "Supercritical: neither liquid nor gas.",
+      "below": "Below the critical temperature: the spins tend to agree.",
+      "critical": "At the critical temperature.",
+      "above": "Above the critical temperature: no lasting order.",
+      "against": "The magnetisation points against the field.",
+      "along": "The magnetisation points along the field."
+    },
+    "sampleTitle": "The sample now",
+    "changesTitle": "At this pressure",
+    "changesHint": {
+      "boils": "The boiling point moves a lot with pressure, the melting point hardly at all. The latent heat of boiling shrinks as the critical point comes nearer, where it is zero.",
+      "sublimates": "This pressure is below the triple point, so there is no liquid at any temperature.",
+      "fluid": "This pressure is above the critical point, so liquid turns into gas without boiling."
+    },
+    "setupTitle": "Substance and pressure",
+    "setupHint": {
+      "altitude": "The air pressure comes from the formula of the standard atmosphere, from the shore of the Dead Sea to just above Everest.",
+      "pressure": "You can also drag the point in the map: up and down sets the pressure, along the axis the temperature."
+    },
+    "magnetTitle": "The magnet now",
+    "latticeTitle": "The magnet",
+    "latticeHint": "Temperature and field act at once on the lattice as it is. A new size or a new beginning starts a new run. You can also drag along the temperature axis in the graph.",
+    "read": {
+      "temperature": "Temperature",
+      "kelvin": "In kelvin",
+      "pressure": "Pressure",
+      "heat": "Heat put in",
+      "noHeat": "At such pressures the heat capacity changes too much with temperature for this simple model, so no heat is given.",
+      "melts": "Melts at",
+      "boils": "Boils at",
+      "never": "does not boil",
+      "sublimates": "Sublimates at",
+      "latentMelting": "Latent heat of melting",
+      "latentBoiling": "Latent heat of boiling",
+      "latentSublimation": "Latent heat of sublimation",
+      "m": "Magnetisation m",
+      "e": "Energy per spin",
+      "meanM": "Mean of |m|",
+      "meanE": "Mean energy",
+      "exactM": "Exact |m|",
+      "exactE": "Exact energy",
+      "ratio": "T / T_c",
+      "sweeps": "Sweeps",
+      "magnetHint": "m is 1 when every spin is up and −1 when every one is down. The means leave out the first part of the run since your last change. The exact values are for an endless lattice, so a small one near the critical temperature differs from them.",
+      "fieldHint": "m is 1 when every spin is up and −1 when every one is down. The means leave out the first part of the run since your last change. No exact solution is known with a field."
+    },
+    "viewTitle": "What is shown",
+    "seeTitle": "What you see",
+    "see": {
+      "lines": {
+        "term": "Three lines.",
+        "text": "On each of them two phases exist side by side: solid and gas, solid and liquid, liquid and gas. The pressure scale is logarithmic."
+      },
+      "isobar": {
+        "term": "Dashed line and point.",
+        "text": "The pressure of your sample, and its temperature now. Rings mark where it crosses a line."
+      },
+      "triple": {
+        "term": "Triangle.",
+        "text": "The triple point, where all three phases exist together."
+      },
+      "critical": {
+        "term": "Ring at the end.",
+        "text": "The critical point. Beyond it liquid and gas cannot be told apart."
+      },
+      "sample": {
+        "term": "Bar at the top.",
+        "text": "The mass of the sample: hatched solid, plain liquid, dotted gas. On a low screen it is left out."
+      },
+      "curve": {
+        "term": "Second graph.",
+        "text": "Temperature against heat. The heavy level stretches are the latent heats. On a phone on its side it is left out."
+      },
+      "cells": {
+        "term": "Lattice.",
+        "text": "A filled cell is a spin that is up, an empty one is down. Opposite edges are joined, so no spin is at a border."
+      },
+      "exact": {
+        "term": "Curve.",
+        "text": "The exact magnetisation of an endless lattice without a field. It drops to zero at the dashed line, 2.269 J/k."
+      },
+      "now": {
+        "term": "Point.",
+        "text": "The size of the magnetisation of your lattice at this moment."
+      },
+      "mean": {
+        "term": "Ring.",
+        "text": "Its mean since the lattice had time to settle."
+      },
+      "record": {
+        "term": "Second graph.",
+        "text": "The last 800 sweeps: magnetisation as a plain line, energy per spin as a dashed one. On a small screen it is left out."
+      }
+    },
+    "readMore": "Read more",
+    "topics": {
+      "phaseChanges": "Phase changes and latent heat",
+      "clapeyron": "The Clausius–Clapeyron relation",
+      "heatCapacity": "Heat capacity and calorimetry",
+      "critical": "Critical phenomena and universality",
+      "ising": "The Ising model",
+      "partition": "The partition function"
+    },
+    "modelTitle": "The model",
+    "modelNote": {
+      "water": "The lines are fits to measurements: for water those of the international association IAPWS, for carbon dioxide those of Span and Wagner. The sample is heated evenly and slowly. Real water is often heated above its boiling point, or cooled below its melting point, before it changes.",
+      "waterMethod": "The latent heat of boiling follows from the slope of the line and the densities of liquid and gas. The heat capacities of each phase are taken as constant, which puts the heat of warm water and steam within about 6 % up to a fifth of the critical pressure. Published latent heats of melting for carbon dioxide differ by several per cent; the lab uses 205 kJ/kg.",
+      "magnet": "This is the Ising model in two dimensions: E = −J Σ s s′ − h Σ s, with s = ±1. Temperatures are in units of J/k, energies in J. In real iron the spins point in any direction and lie in three dimensions, so its critical behaviour is different.",
+      "magnetMethod": "One step picks a spin at random and sets it up or down with the Boltzmann probability its neighbours give. A sweep is as many steps as there are spins. Sweeps are not seconds: the method finds the equilibrium, not the true motion. Random numbers come from a fixed seed, so the same settings always give the same run."
+    },
+    "hint": {
+      "water": {
+        "a": "Drag the point across the map",
+        "b": "Take it up Everest"
+      },
+      "magnet": {
+        "a": "Drag along the temperature axis",
+        "b": "Try 2.269"
+      }
+    },
+    "canvas": {
+      "solid": "solid",
+      "liquid": "liquid",
+      "gas": "gas",
+      "fluid": "supercritical",
+      "triple": "triple point",
+      "critical": "critical point",
+      "atmosphere": "1 atm",
+      "temperature": "temperature",
+      "pressure": "pressure",
+      "heat": "heat",
+      "magnetisation": "magnetisation",
+      "energy": "energy",
+      "exact": "exact",
+      "now": "now",
+      "mean": "mean",
+      "sweeps": "sweeps",
+      "up": "up",
+      "down": "down"
+    },
+    "canvasLabel": {
+      "boils": "Phase diagram, pressure against temperature. Substance: {substance}. At {pressure} it boils at {temperature}. Beside it, temperature against heat.",
+      "sublimates": "Phase diagram, pressure against temperature. Substance: {substance}. At {pressure} the solid turns straight into gas at {temperature}. Beside it, temperature against heat.",
+      "fluid": "Phase diagram, pressure against temperature. Substance: {substance}. At {pressure}, above the critical point, it does not boil. Beside it, temperature against heat.",
+      "magnet": "A square lattice of {size} by {size} spins at temperature {temperature} J/k in a field of {field} J. A filled cell is up, an empty one down. Beside it, magnetisation against temperature with the critical temperature 2.269 marked."
+    }
   }
 }

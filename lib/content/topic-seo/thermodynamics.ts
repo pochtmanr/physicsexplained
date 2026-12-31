@@ -145,4 +145,22 @@ export const thermodynamicsSeo: BranchTopicSeo = {
       en: "Quantum statistics counts identical particles: bosons share states, fermions do not. See why, derive both distributions, and explain metals and cold gases.",
     },
   },
+  "the-clausius-clapeyron-relation": {
+    title: { en: "Clausius–Clapeyron Equation: Boiling Point and Pressure" },
+    description: {
+      en: "The Clausius–Clapeyron equation says how the boiling and melting points move with pressure. Derive it, and see why water boils at 69 °C on Everest.",
+    },
+  },
+  "critical-phenomena-and-universality": {
+    title: { en: "Critical Point, Critical Exponents and Universality" },
+    description: {
+      en: "At a critical point liquid and gas become one, and fluids and magnets follow the same exponents. See critical opalescence, Landau theory and renormalisation.",
+    },
+  },
+  "the-ising-model": {
+    title: { en: "The Ising Model Explained: Spins, Phase Transition, Tc" },
+    description: {
+      en: "The Ising model is a lattice of up and down spins that turns magnetic below a critical temperature. See why one dimension fails and two succeed.",
+    },
+  },
 };

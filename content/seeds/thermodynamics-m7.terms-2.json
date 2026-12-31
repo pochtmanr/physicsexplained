@@ -1,0 +1,109 @@
+{
+  "glossary": [
+    {
+      "slug": "critical-point",
+      "title": "Critical point",
+      "subtitle": "The temperature and pressure at which a liquid and its vapour become the same: 374 °C and 22.06 MPa for water.",
+      "definition": [
+        "The critical point is the temperature and pressure at which a liquid and its vapour become the same. As the two are warmed together, the liquid grows thinner and the vapour denser. At the critical point their densities are equal, and the surface between them is gone. For water this happens at 647.1 K (374 °C) and 22.06 MPa, for carbon dioxide at 304.1 K (31.0 °C) and 7.38 MPa.",
+        "On a map of pressure against temperature the line between liquid and vapour ends there. Below the critical pressure a liquid boils, and its density falls at one stroke. Above that pressure it thins out gradually and never boils. Above the critical temperature no pressure makes a liquid with a surface.",
+        "The critical temperature is high when molecules attract each other strongly: 5.2 K for helium, 647 K for water. Close to the critical point a clear fluid turns milky, and its properties change by power laws that are the same for very different substances."
+      ],
+      "history": "Charles Cagniard de la Tour saw the surface of a liquid disappear in sealed vessels in 1822. Thomas Andrews measured the point for carbon dioxide and gave it its name in 1869. Johannes van der Waals derived it from the size and the attraction of molecules in 1873.",
+      "category": "concept",
+      "relatedPhysicists": ["thomas-andrews", "johannes-van-der-waals", "benoit-clapeyron"],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "phase-changes-and-latent-heat"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-clausius-clapeyron-relation"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "critical-phenomena-and-universality"
+        }
+      ]
+    },
+    {
+      "slug": "critical-exponent",
+      "title": "Critical exponent",
+      "subtitle": "The power with which a quantity vanishes or grows near a critical point, such as 0.326 for the difference in density between liquid and vapour.",
+      "definition": [
+        "A critical exponent says how fast a quantity vanishes or grows as a system comes near its critical point. The difference in density between a liquid and its vapour is proportional to the distance from the critical temperature to the power β. In simple fluids β is about 0.326, so at a tenth of the distance the difference falls to 0.47 of its value.",
+        "Each quantity has its letter: β for the order parameter, γ for the compressibility, ν for the correlation length, α for the heat capacity, δ and η for the behaviour at the critical temperature itself. Relations such as α + 2β + γ = 2 tie them together, and two of them fix the rest.",
+        "The critical temperature differs from substance to substance, but the exponents are shared by whole families of systems. They depend on the number of dimensions and on the kind of order. In the flat Ising model β is exactly 1/8. The older mean-field theories give 1/2, which is wrong in three dimensions."
+      ],
+      "history": "Van der Waals's equation of 1873 implies β = 1/2. Jules-Émile Verschaffelt found about 0.34 in 1900 and was hardly noticed. Edward Guggenheim fitted eight fluids with a cube root in 1945, and Kenneth Wilson showed in 1971 how such numbers can be calculated.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "kenneth-wilson",
+        "lev-landau"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "critical-phenomena-and-universality"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-ising-model"
+        }
+      ]
+    },
+    {
+      "slug": "critical-opalescence",
+      "title": "Critical opalescence",
+      "subtitle": "The milky look of a clear fluid close to its critical point, where strong variations in its density scatter light.",
+      "definition": [
+        "Critical opalescence is the milky look of a clear fluid close to its critical point. The molecules move at random, so the density always varies a little from place to place, and light is scattered wherever it does. Near the critical point the fluid offers almost no resistance to compression, and these variations become strong.",
+        "In carbon dioxide 1 K above the critical temperature, one centimetre scatters 2% of green light. At a tenth of a kelvin it is 25%, and at a hundredth 85%. The patches are then 23 and 100 nm across, still shorter than a wave of light. There are very many of them, and that is enough.",
+        "Short waves are lost first, by the rule that makes the sky blue, so a lamp seen through the fluid looks reddish before the fluid turns white. Mixtures of two liquids show the same effect close to the temperature at which they separate."
+      ],
+      "history": "Charles Cagniard de la Tour noted a very thick cloud in a cooling tube in 1822. Marian Smoluchowski gave the cause, fluctuations of the density, in 1908, and Albert Einstein calculated the scattered light in 1910. Leonard Ornstein and Frits Zernike added the size of the patches in 1914.",
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "marian-smoluchowski",
+        "albert-einstein"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "fluctuations-and-dissipation"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "critical-phenomena-and-universality"
+        }
+      ]
+    },
+    {
+      "slug": "universality",
+      "title": "Universality",
+      "subtitle": "Very different systems behave alike near a critical point: only the number of dimensions and the kind of order matter.",
+      "definition": [
+        "Universality is the fact that very different systems behave in the same way close to a critical point. A fluid, a mixture of two liquids and a magnet with one preferred axis have the same critical exponents: 0.327, 0.327 and 0.325 were measured for β. What they are made of does not show.",
+        "Systems with the same exponents form a universality class. Two things decide the class: the number of dimensions, and the kind of order that appears. A flat magnet has β = 1/8. Iron, whose magnetisation can point in any direction, has 0.367. Critical temperatures and the constants in front of the power laws are not universal.",
+        "The reason is that patches of order become very large near the critical point, so the details of single atoms no longer matter. The renormalisation group makes this exact. It also means that the simplest model of a class, such as the Ising model, gives the exponents of a real fluid."
+      ],
+      "history": "Edward Guggenheim showed in 1945 that eight fluids share one curve when each is measured by its own critical point. Leo Kadanoff brought the word into English in the 1960s, from conversations with the Russian physicists Polyakov and Migdal. Kenneth Wilson explained it in 1971 and received the Nobel Prize in 1982.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "kenneth-wilson",
+        "lars-onsager"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "critical-phenomena-and-universality"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-ising-model"
+        }
+      ]
+    }
+  ]
+}

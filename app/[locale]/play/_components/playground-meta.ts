@@ -10,6 +10,7 @@ import { motionLabSchema } from "@/components/playgrounds/motion-lab/schema";
 import { electricFieldLabSchema } from "@/components/playgrounds/electric-field-lab/schema";
 import { relativityLabSchema } from "@/components/playgrounds/relativity-lab/schema";
 import { gasLabSchema } from "@/components/playgrounds/gas-lab/schema";
+import { phaseLabSchema } from "@/components/playgrounds/phase-lab/schema";
 import { wormholeSchema } from "@/components/playgrounds/wormhole/schema";
 
 /**
@@ -137,6 +138,18 @@ export const PLAYGROUNDS: Record<string, PlaygroundMeta> = {
     loader: () =>
       import("@/components/playgrounds/gas-lab").then((m) => ({
         default: m.GasLabPlayground,
+      })),
+  },
+  "phase-lab": {
+    slug: "phase-lab",
+    titleKey: "play.phase-lab.title",
+    aiPromptKey: "play.phase-lab.aiPrompt",
+    sceneId: "PhaseLabPlayground",
+    schema: phaseLabSchema,
+    urlMode: "blob",
+    loader: () =>
+      import("@/components/playgrounds/phase-lab").then((m) => ({
+        default: m.PhaseLabPlayground,
       })),
   },
   wormhole: {

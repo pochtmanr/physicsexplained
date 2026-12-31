@@ -70,7 +70,7 @@ import * as dictionaryM8a3 from "./dictionary-m8a-3";
 import * as dictionaryM8b1 from "./dictionary-m8b-1";
 import * as dictionaryM8b2 from "./dictionary-m8b-2";
 
-export { whatIsTemperature, heatAndCaloric, heatCapacity, howHeatTravels, phaseChanges, firstLaw, workAndPv, isothermalAdiabatic, heatEngines, engineCycles, secondLaw, entropy, microstates, boltzmannEntropy, arrowOfTime, idealGasLaw, molecularCollisions, maxwellBoltzmann, equipartition, brownianMotion, partitionFunction, freeEnergies, fluctuations, boseAndFermiStatistics };
+export { whatIsTemperature, heatAndCaloric, heatCapacity, howHeatTravels, phaseChanges, firstLaw, workAndPv, isothermalAdiabatic, heatEngines, engineCycles, secondLaw, entropy, microstates, boltzmannEntropy, arrowOfTime, idealGasLaw, molecularCollisions, maxwellBoltzmann, equipartition, brownianMotion, partitionFunction, freeEnergies, fluctuations, boseAndFermiStatistics, clausiusClapeyron, criticalPhenomena, isingModel };
 
 /** Every topic of the branch, in reading order. */
 const TOPICS = [

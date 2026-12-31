@@ -1,278 +1,246 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
-  FONT_HUD,
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_TALL,
-  applyDpr,
-  drawSectionTitle,
-  hexToRgba,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawFocusRing,
+  drawLabel,
+  syncCanvas,
+  useSceneHover,
   useSceneSize,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
+} from "@/components/physics/_shared";
 import {
   BOILING_SITES,
   P_ATM,
   boilingTemperatureAtElevation,
   pressureAtElevation,
 } from "@/lib/physics/thermodynamics/clausius-clapeyron";
+import { ChoiceRow } from "./choice-row";
+
+const LOW_M = -430;
+const HIGH_M = 8848;
+/** Lower end of the axis, m: leaves room for the lowest name. */
+const AXIS_LOW_M = -1200;
+const T_MIN = 66;
+const T_MAX = 104;
+/** Places with a button. */
+const BUTTONS = ["everest", "laPaz", "sea", "deadSea"] as const;
+/** Which side of the curve a place's name stands on, and its vertical shift, px. */
+const PLACE = {
+  everest: { after: true, dy: 2 },
+  baseCamp: { after: true, dy: 0 },
+  laPaz: { after: false, dy: 0 },
+  denver: { after: false, dy: 0 },
+  sea: { after: false, dy: -5 },
+  deadSea: { after: false, dy: 5 },
+} as const;
+
+const boilC = (h: number) => boilingTemperatureAtElevation(h) - 273.15;
+const metres = (h: number) => `${h < 0 ? "−" : ""}${Math.abs(h).toFixed(0)} m`;
 
 /**
- * FIG.22b — where water boils, as a function of where you stand.
- *
- * The terrain profile runs from Everest's summit down to the Dead Sea. Every
- * boiling point on it is computed live: elevation → ambient pressure (the
- * barometric formula) → boiling temperature (the integrated Clausius–Clapeyron
- * equation inverted). Nothing is tabulated. Drag the elevation slider and the
- * marker walks the curve.
- *
- * The teaching point is that 100 °C is not a property of water — it is a
- * property of water *at one atmosphere*. On Everest's summit, where the air
- * holds only a third of that pressure, water boils at about 70 °C: hot enough to
- * bubble furiously, too cool to cook an egg through. Boiling is not "hot enough",
- * it is "vapour pressure has caught up with the air above it".
+ * FIG.25b — the boiling point of water against elevation: standard atmosphere
+ * for the pressure, then the integrated Clausius–Clapeyron formula with a
+ * constant latent heat. Nothing is tabulated.
  */
-
-const PAD_L = 54;
-const PAD_R = 16;
-const PAD_T = 30;
-const PAD_B = 40;
-
-const ELEV_MIN = -430;
-const ELEV_MAX = 8848;
-
 export function BoilingAltitudeScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const t = useTranslations("scenes.boilingAltitude");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const [elevation, setElevation] = useState(0);
-
   const { width, height } = useSceneSize(containerRef, {
     ratio: 0.6,
-    maxHeight: SCENE_HEIGHT_TALL,
-    minHeight: 320,
+    maxHeight: 460,
+    minHeight: 340,
+    initialWidth: 600,
+    fullView: "fill",
   });
+  const [elevation, setElevation] = useState(0);
+  const pressure = pressureAtElevation(elevation);
+  const boils = boilC(elevation);
+
+  const u = (n: number) => n * tokens.scale;
+  const gx = u(48);
+  const gy = u(28);
+  const gw = width - gx - u(14);
+  const gh = height - gy - u(42);
+  const toPx = (tC: number, h: number) => ({
+    x: gx + ((tC - T_MIN) / (T_MAX - T_MIN)) * gw,
+    y: gy + gh - ((h - AXIS_LOW_M) / (HIGH_M - AXIS_LOW_M)) * gh,
+  });
+  const mark = toPx(boils, elevation);
+  const inPlot = (x: number, y: number) => x >= gx && x <= gx + gw && y >= gy && y <= gy + gh;
+  const elevationAt = (y: number) => Math.max(LOW_M, AXIS_LOW_M + ((gy + gh - y) / gh) * (HIGH_M - AXIS_LOW_M));
+
+  const hover = useSceneHover(canvasRef, (x, y) => {
+    if (!inPlot(x, y)) return null;
+    if (Math.hypot(x - mark.x, y - mark.y) < u(12)) return "boils";
+    if (Math.abs(y - mark.y) < u(7) && x < mark.x) return "elevation";
+    if (Math.abs(toPx(boilC(elevationAt(y)), 0).x - x) < u(9)) return "boils";
+    return null;
+  });
+  const key = hover.activeKey;
+  const pointer = hover.pointer;
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
+    const ctx = syncCanvas(canvas, width, height);
     if (!ctx) return;
-    draw(ctx, tokens, elevation, width, height);
-  }, [tokens, elevation, width, height]);
+    const bounds = { width, height };
+    const small = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall } as const;
 
-  const boilC = boilingTemperatureAtElevation(elevation) - 273.15;
-  const pressure = pressureAtElevation(elevation);
+    ctx.strokeStyle = tokens.grid;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let c = 70; c <= 100; c += 10) {
+      const { x } = toPx(c, 0);
+      ctx.moveTo(x, gy);
+      ctx.lineTo(x, gy + gh);
+    }
+    for (let h = 0; h <= 8000; h += 2000) {
+      const { y } = toPx(0, h);
+      ctx.moveTo(gx, y);
+      ctx.lineTo(gx + gw, y);
+    }
+    ctx.stroke();
+    ctx.strokeStyle = tokens.gridHeavy;
+    ctx.beginPath();
+    ctx.moveTo(gx, gy);
+    ctx.lineTo(gx, gy + gh);
+    ctx.lineTo(gx + gw, gy + gh);
+    ctx.stroke();
+
+    // The curve.
+    ctx.strokeStyle = tokens.cyan;
+    ctx.lineWidth = u(key === "boils" ? 3 : 2);
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    for (let i = 0; i <= 160; i++) {
+      const h = LOW_M + (i / 160) * (HIGH_M - LOW_M);
+      const q = toPx(boilC(h), h);
+      if (i === 0) ctx.moveTo(q.x, q.y);
+      else ctx.lineTo(q.x, q.y);
+    }
+    ctx.stroke();
+
+    // From the elevation across to the curve, and down to the temperature.
+    ctx.strokeStyle = tokens.magenta;
+    ctx.setLineDash([u(4), u(3)]);
+    ctx.lineWidth = key === "elevation" || key === "pressure" ? u(2) : 1;
+    ctx.beginPath();
+    ctx.moveTo(gx, mark.y);
+    ctx.lineTo(mark.x, mark.y);
+    ctx.stroke();
+    ctx.lineWidth = key === "boils" ? u(2) : 1;
+    ctx.beginPath();
+    ctx.moveTo(mark.x, mark.y);
+    ctx.lineTo(mark.x, gy + gh);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    for (const site of BOILING_SITES) {
+      const q = toPx(boilC(site.elevationM), site.elevationM);
+      ctx.fillStyle = tokens.textDim;
+      ctx.beginPath();
+      ctx.arc(q.x, q.y, u(3), 0, Math.PI * 2);
+      ctx.fill();
+      const { after, dy } = PLACE[site.key];
+      drawLabel(ctx, t(`sites.${site.key}`), q.x + (after ? u(10) : -u(10)), q.y + u(dy), {
+        ...small,
+        align: after ? "left" : "right",
+        plate: tokens.bg,
+        scale: tokens.scale,
+        direction: "inherit",
+      });
+    }
+    ctx.fillStyle = tokens.magenta;
+    ctx.beginPath();
+    ctx.arc(mark.x, mark.y, u(5.5), 0, Math.PI * 2);
+    ctx.fill();
+    if (key === "elevation" || key === "boils" || key === "place") drawFocusRing(ctx, mark.x, mark.y, u(11), tokens.magenta, tokens.scale);
+
+    const word = (text: string, c: number, h: number) => {
+      const q = toPx(c, h);
+      drawLabel(ctx, text, q.x, q.y, { bounds, color: tokens.textDim, align: "center", font: tokens.fontLabel, direction: "inherit" });
+    };
+    word(t("liquid"), 73, 2700);
+    word(t("vapour"), 97, 7000);
+
+    for (let c = 70; c <= 100; c += 10) {
+      drawLabel(ctx, String(c), toPx(c, 0).x, gy + gh + u(12), { ...small, align: "center" });
+    }
+    for (let h = 0; h <= 8000; h += 2000) {
+      drawLabel(ctx, String(h), gx - u(6), toPx(0, h).y, { ...small, align: "right" });
+    }
+    drawLabel(ctx, t("elevationAxis"), u(6), gy - u(16), { ...small, direction: "inherit" });
+    drawLabel(ctx, t("temperatureAxis"), gx + gw, gy + gh + u(29), { ...small, align: "right", direction: "inherit" });
+
+    if (pointer && inPlot(pointer.x, pointer.y)) {
+      const h = elevationAt(pointer.y);
+      const q = toPx(boilC(h), h);
+      ctx.strokeStyle = tokens.cyan;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([u(4), u(3)]);
+      ctx.beginPath();
+      ctx.moveTo(gx, q.y);
+      ctx.lineTo(q.x, q.y);
+      ctx.lineTo(q.x, gy + gh);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.lineWidth = u(1.5);
+      ctx.beginPath();
+      ctx.arc(q.x, q.y, u(4), 0, Math.PI * 2);
+      ctx.stroke();
+      const read = { bounds, color: tokens.textBright, font: tokens.fontHudSmall, plate: tokens.bg1, scale: tokens.scale } as const;
+      drawLabel(ctx, metres(h), gx + u(4), q.y - u(10), read);
+      drawLabel(ctx, `${boilC(h).toFixed(1)} °C`, q.x, gy + gh - u(10), { ...read, align: "center" });
+    }
+  });
+
+  const place = BUTTONS.find((k) => BOILING_SITES.find((s) => s.key === k)!.elevationM === elevation) ?? null;
 
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label={`Boiling point of water against elevation. At ${elevation} metres the ambient pressure is ${(pressure / 1000).toFixed(1)} kilopascals and water boils at ${boilC.toFixed(1)} degrees Celsius.`}
-      />
-      <div className="mt-3 flex items-center gap-3 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="w-64 shrink-0">
-          h = {elevation.toFixed(0)} m · P = {(pressure / 1000).toFixed(1)} kPa ·
-          T_boil = {boilC.toFixed(1)} °C
-        </span>
-        <input
-          type="range"
-          min={ELEV_MIN}
-          max={ELEV_MAX}
-          step={1}
-          value={elevation}
-          onChange={(e) => setElevation(parseFloat(e.target.value))}
-          className="flex-1"
-          style={{ accentColor: "var(--color-cyan)" }}
-          aria-label="Elevation above sea level in metres"
-        />
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas ref={canvasRef} role="img" aria-label={t("aria")} className={SCENE_CANVAS_CLASS} style={{ width, height }} />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: t("elevation"), value: metres(elevation), color: "var(--color-magenta)", guideKey: "elevation" },
+              { label: t("pressure"), value: `${(pressure / 1000).toFixed(1)} kPa (${(pressure / P_ATM).toFixed(2)} atm)`, guideKey: "pressure" },
+              { label: t("boils"), value: `${boils.toFixed(1)} °C`, color: "var(--color-cyan)", guideKey: "boils" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("elevation")}
+            guideKey="elevation"
+            value={elevation}
+            min={LOW_M}
+            max={HIGH_M}
+            step={1}
+            onChange={setElevation}
+            display={metres(elevation)}
+          />
+          <ChoiceRow
+            guideKey="place"
+            value={place}
+            options={BUTTONS.map((k) => ({ id: k, label: t(`sites.${k}`) }))}
+            onChange={(k) => setElevation(BOILING_SITES.find((s) => s.key === k)!.elevationM)}
+          />
+        </SceneControlGroup>
       </div>
     </div>
   );
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  elevation: number,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-
-  const gx0 = PAD_L;
-  const gx1 = W - PAD_R;
-  const gy0 = PAD_T;
-  const gy1 = H - PAD_B;
-
-  // drawSectionTitle inherits the context's alignment, which the previous
-  // frame left in an arbitrary state — pin it before drawing.
-  ctx.textAlign = "left";
-  ctx.textBaseline = "top";
-  drawSectionTitle(
-    ctx,
-    gx0,
-    8,
-    "boiling point of H₂O vs elevation · live Clausius–Clapeyron",
-    tokens.textMute,
-  );
-
-  // Temperature is the horizontal axis, elevation the vertical — so the plot
-  // reads like a mountain: high and cold on top, deep and hot at the bottom.
-  const tMin = 66;
-  const tMax = 104;
-  const xOf = (tC: number) => gx0 + ((tC - tMin) / (tMax - tMin)) * (gx1 - gx0);
-  const yOf = (h: number) =>
-    gy1 - ((h - ELEV_MIN) / (ELEV_MAX - ELEV_MIN)) * (gy1 - gy0);
-
-  // ── Grid ─────────────────────────────────────────────────────────────────
-  ctx.strokeStyle = tokens.grid;
-  ctx.lineWidth = 1;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillStyle = tokens.textFaint;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "top";
-  for (let t = 70; t <= 100; t += 10) {
-    const x = xOf(t);
-    ctx.beginPath();
-    ctx.moveTo(x, gy0);
-    ctx.lineTo(x, gy1);
-    ctx.stroke();
-    ctx.fillText(`${t}`, x, gy1 + 6);
-  }
-  ctx.textAlign = "right";
-  ctx.textBaseline = "middle";
-  for (let h = 0; h <= 8000; h += 2000) {
-    const y = yOf(h);
-    ctx.beginPath();
-    ctx.moveTo(gx0, y);
-    ctx.lineTo(gx1, y);
-    ctx.stroke();
-    ctx.fillText(`${h / 1000}k`, gx0 - 6, y);
-  }
-
-  // sea level, emphasised
-  const ySea = yOf(0);
-  ctx.strokeStyle = hexToRgba(tokens.blue, 0.55);
-  ctx.setLineDash([4, 4]);
-  ctx.beginPath();
-  ctx.moveTo(gx0, ySea);
-  ctx.lineTo(gx1, ySea);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  ctx.strokeStyle = tokens.axes;
-  ctx.beginPath();
-  ctx.moveTo(gx0, gy0);
-  ctx.lineTo(gx0, gy1);
-  ctx.lineTo(gx1, gy1);
-  ctx.stroke();
-
-  ctx.fillStyle = tokens.textMute;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "top";
-  ctx.fillText("boiling temperature (°C) →", (gx0 + gx1) / 2, gy1 + 21);
-  ctx.save();
-  ctx.translate(13, (gy0 + gy1) / 2);
-  ctx.rotate(-Math.PI / 2);
-  ctx.textBaseline = "middle";
-  ctx.fillText("elevation (m)", 0, 0);
-  ctx.restore();
-
-  // ── The curve ────────────────────────────────────────────────────────────
-  const pts: Array<{ x: number; y: number }> = [];
-  for (let i = 0; i <= 200; i++) {
-    const h = ELEV_MIN + ((ELEV_MAX - ELEV_MIN) * i) / 200;
-    pts.push({ x: xOf(boilingTemperatureAtElevation(h) - 273.15), y: yOf(h) });
-  }
-
-  // shade the "cannot get hotter than this" side
-  ctx.save();
-  ctx.beginPath();
-  ctx.moveTo(gx0, pts[0].y);
-  for (const p of pts) ctx.lineTo(p.x, p.y);
-  ctx.lineTo(gx0, pts[pts.length - 1].y);
-  ctx.closePath();
-  ctx.fillStyle = hexToRgba(tokens.cyan, 0.09);
-  ctx.fill();
-  ctx.restore();
-
-  ctx.strokeStyle = tokens.cyan;
-  ctx.lineWidth = 2.2;
-  ctx.beginPath();
-  pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-  ctx.stroke();
-
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillStyle = hexToRgba(tokens.cyan, 0.75);
-  ctx.textAlign = "left";
-  ctx.textBaseline = "bottom";
-  ctx.fillText("liquid water", xOf(101.6), yOf(6200));
-  ctx.fillStyle = hexToRgba(tokens.amber, 0.75);
-  ctx.fillText("← steam", xOf(67.4), yOf(1200));
-
-  // ── Landmark sites ───────────────────────────────────────────────────────
-  ctx.textBaseline = "middle";
-  for (const site of BOILING_SITES) {
-    const tC = boilingTemperatureAtElevation(site.elevationM) - 273.15;
-    const x = xOf(tC);
-    const y = yOf(site.elevationM);
-    ctx.fillStyle = tokens.textDim;
-    ctx.beginPath();
-    ctx.arc(x, y, 3, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = hexToRgba(tokens.textFaint, 0.5);
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(x + 4, y);
-    ctx.lineTo(x + 12, y);
-    ctx.stroke();
-    ctx.font = FONT_HUD_SMALL;
-    ctx.fillStyle = tokens.textMute;
-    ctx.textAlign = "left";
-    ctx.fillText(`${site.name} · ${tC.toFixed(1)} °C`, x + 15, y);
-  }
-
-  // ── The live marker ──────────────────────────────────────────────────────
-  const boilC = boilingTemperatureAtElevation(elevation) - 273.15;
-  const mx = xOf(boilC);
-  const my = yOf(elevation);
-  ctx.strokeStyle = hexToRgba(tokens.magenta, 0.5);
-  ctx.setLineDash([3, 3]);
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(gx0, my);
-  ctx.lineTo(mx, my);
-  ctx.lineTo(mx, gy1);
-  ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle = tokens.magenta;
-  ctx.beginPath();
-  ctx.arc(mx, my, 6, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = tokens.bg;
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  // readout badge
-  const badge = `${boilC.toFixed(1)} °C @ ${(pressureAtElevation(elevation) / P_ATM).toFixed(2)} atm`;
-  ctx.font = FONT_HUD;
-  const bw = ctx.measureText(badge).width + 12;
-  const bx = Math.min(mx + 10, gx1 - bw);
-  const by = Math.max(my - 26, gy0 + 2);
-  ctx.fillStyle = hexToRgba(tokens.bg, 0.9);
-  ctx.fillRect(bx, by, bw, 18);
-  ctx.strokeStyle = hexToRgba(tokens.magenta, 0.7);
-  ctx.lineWidth = 1;
-  ctx.strokeRect(bx, by, bw, 18);
-  ctx.fillStyle = tokens.magenta;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "middle";
-  ctx.fillText(badge, bx + 6, by + 9);
 }

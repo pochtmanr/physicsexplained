@@ -2221,5 +2221,122 @@
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bose_Einstein_condensate.png",
     "modified": null
+  },
+  "thomas-andrews/apparatus-plate.avif": {
+    "width": 1277,
+    "height": 1600,
+    "credit": "Thomas Andrews, Philosophical Transactions of the Royal Society, 1869, Plate LXIII, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Bakerian_Lecture.-On_the_Continuity_of_the_Gaseous_and_Liquid_States_of_Matter_(IA_jstor-109009).pdf",
+    "modified": "Cropped"
+  },
+  "thomas-andrews/isotherms-1869.avif": {
+    "width": 1500,
+    "height": 954,
+    "credit": "Thomas Andrews, Philosophical Transactions of the Royal Society, 1869, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PV_diagram_of_CO2,_from_%22On_the_Continuity_of_the_Gaseous_and_Liquid_States_of_Matter%22.png",
+    "modified": null
+  },
+  "kenneth-wilson/block-spins.avif": {
+    "width": 976,
+    "height": 1242,
+    "credit": "kismalac, via Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:RenormalizationIsingModel.svg",
+    "modified": null
+  },
+  "kenneth-wilson/critical-ising.avif": {
+    "width": 800,
+    "height": 800,
+    "credit": "Damian Owls, via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ising_Criticality2.gif",
+    "modified": "Cropped, first frame of an animation"
+  },
+  "lev-landau/kharkiv-1934.avif": {
+    "width": 1100,
+    "height": 600,
+    "credit": "Kharkovsky Rabochy newspaper, 20 May 1934, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fotografia-karkov-worker-landau-bohr-ronsenfeld-bronstein.png",
+    "modified": null
+  },
+  "lev-landau/kharkiv-office.avif": {
+    "width": 1200,
+    "height": 1600,
+    "credit": "Kharkivian (Serhii Petrov), 2020, via Wikimedia Commons",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lev_Landau's_office_at_Hudanova_str.,_13_in_Kharkiv_09.2020_(01).jpg",
+    "modified": null
+  },
+  "lev-landau/collected-works.avif": {
+    "width": 900,
+    "height": 1023,
+    "credit": "Dmitry Makeev, 2019, via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B5%D0%B2_%D0%9B%D0%B0%D0%BD%D0%B4%D0%B0%D1%83_-_%D1%81%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D0%B8%D0%B5_%D1%82%D1%80%D1%83%D0%B4%D0%BE%D0%B2.jpg",
+    "modified": null
+  },
+  "lars-onsager/critical-pattern.avif": {
+    "width": 932,
+    "height": 932,
+    "credit": "Damian Owls, 2020, via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ising_Criticality2.gif",
+    "modified": "One frame, cropped"
+  },
+  "lars-onsager/grave.avif": {
+    "width": 780,
+    "height": 960,
+    "credit": "Itub, 2004, via Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kirkwood_onsager.jpg",
+    "modified": "Cropped"
+  },
+  "wilhelm-lenz/spin-lattice.avif": {
+    "width": 1320,
+    "height": 553,
+    "credit": "Ta2o, 2025, via Wikimedia Commons",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2D_ising_model_on_lattice.svg",
+    "modified": null
+  },
+  "wilhelm-lenz/kepler-vector.avif": {
+    "width": 1400,
+    "height": 779,
+    "credit": "Cronholm144, 2007, via Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laplace_Runge_Lenz_vector.svg",
+    "modified": "Cropped"
+  },
+  "ernst-ising/cinqfontaines.avif": {
+    "width": 1600,
+    "height": 1068,
+    "credit": "Jwh, 2013, via Wikimedia Commons",
+    "license": "CC BY-SA 3.0 lu",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/lu/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Klouschter_Cinqfontaines_vum_Osten-003.jpg",
+    "modified": null
+  },
+  "ernst-ising/bradley-postcard.avif": {
+    "width": 1400,
+    "height": 868,
+    "credit": "Tichnor Brothers, about 1930–1945, Boston Public Library, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Horology_Bldg._and_Bradley_Hall,_Bradley_Polytechnic_Institute,_Peoria,_Ill_(64732).jpg",
+    "modified": "Cropped"
   }
 }

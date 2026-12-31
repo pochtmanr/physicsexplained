@@ -1,0 +1,53 @@
+{
+  "statement": "The vapour pressure of water is 47.4 kPa at 80 °C (353.15 K) and 101.4 kPa at 100 °C (373.15 K). Nobody has measured any heat. Take R = 8.314 J/(mol·K) and 0.018015 kg/mol. Find the latent heat of vaporisation per mole and per kilogram, and the entropy that one mole gains when it boils at 100 °C.",
+  "steps": {
+    "approach": {
+      "prompt": "How can two readings of pressure give a heat?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "In a plot of ln P against 1/T the points lie on a line whose slope is −L/R."
+        },
+        {
+          "id": "b",
+          "text": "The heat is the work P ΔV done by the vapour.",
+          "why": "That work is only about 7 % of the latent heat. The rest separates the molecules."
+        },
+        {
+          "id": "c",
+          "text": "The heat is the specific heat times the difference of 20 K.",
+          "why": "That is the heat for warming the water, not for turning it into vapour."
+        },
+        {
+          "id": "d",
+          "text": "Two pressures cannot give a heat. A calorimeter is needed.",
+          "why": "The Clausius–Clapeyron relation ties the slope of the vapour pressure curve to the latent heat, so the curve is enough."
+        }
+      ]
+    },
+    "L": {
+      "prompt": "Find the latent heat, in J/mol.",
+      "hint": "L = R ln(P₂/P₁) / (1/T₁ − 1/T₂).",
+      "commonMistakes": [
+        "used temperatures in °C in the reciprocals",
+        "took the difference of the reciprocals with the wrong sign"
+      ]
+    },
+    "perKg": {
+      "prompt": "Give it in kJ per kilogram.",
+      "hint": "Divide by the mass of one mole.",
+      "commonMistakes": [
+        "multiplied by the molar mass"
+      ]
+    },
+    "dS": {
+      "prompt": "Find the gain in entropy at 100 °C, in J/(mol·K).",
+      "hint": "The heat enters at one temperature, so ΔS = L/T.",
+      "commonMistakes": [
+        "used the mean temperature of the two readings in place of 373.15 K"
+      ]
+    }
+  },
+  "finalAnswerProse": "The latent heat is about 41 700 J/mol, or 2310 kJ/kg, and the entropy rises by about 112 J/(mol·K).",
+  "walkthrough": "ln(101.4/47.4) = 0.7604. The difference of the reciprocal temperatures is 1/353.15 − 1/373.15 = 1.518 × 10⁻⁴ per kelvin. So L = 8.314 × 0.7604 / 1.518 × 10⁻⁴ ≈ 41 700 J/mol.\n\nDivided by 0.018015 kg/mol this is 2310 kJ/kg. It is an average over the range from 80 °C to 100 °C, where tables give 2308 and 2256 kJ/kg. The small excess comes from treating the vapour as an ideal gas.\n\nThe entropy gained at 100 °C is L/T = 41 700/373.15 ≈ 112 J/(mol·K). The tables give 109."
+}

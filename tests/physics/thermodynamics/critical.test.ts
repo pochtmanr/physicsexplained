@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  GUGGENHEIM_FLUIDS,
   ISING_2D,
   ISING_3D,
   MEAN_FIELD,
@@ -8,7 +7,6 @@ import {
   correlationLength,
   nuFromEigenvalue,
   orderParameter,
-  reducedDensityGap,
   reducedTemperature,
   rgDestination,
   rgStep,
@@ -185,34 +183,6 @@ describe("vdwReducedPressure — the law of corresponding states", () => {
   it("rejects volumes inside the hard core", () => {
     expect(() => vdwReducedPressure(1 / 3, 1)).toThrow(RangeError);
     expect(() => vdwReducedPressure(0.2, 1)).toThrow(RangeError);
-  });
-});
-
-describe("reducedDensityGap — Guggenheim's collapse", () => {
-  it("gives every fluid the identical gap at the same reduced temperature", () => {
-    const at = (f: (typeof GUGGENHEIM_FLUIDS)[number]) =>
-      reducedDensityGap(f, 0.9 * f.tcK);
-    const first = at(GUGGENHEIM_FLUIDS[0]);
-    for (const fluid of GUGGENHEIM_FLUIDS) {
-      expect(at(fluid)).toBeCloseTo(first, 10);
-    }
-  });
-
-  it("closes the gap exactly at T_c and leaves it closed above", () => {
-    const xe = GUGGENHEIM_FLUIDS[3];
-    expect(reducedDensityGap(xe, xe.tcK)).toBe(0);
-    expect(reducedDensityGap(xe, 1.1 * xe.tcK)).toBe(0);
-    expect(reducedDensityGap(xe, 0.99 * xe.tcK)).toBeGreaterThan(0);
-  });
-
-  it("traces a straight log-log line whose slope is β", () => {
-    const ar = GUGGENHEIM_FLUIDS[1];
-    const t1 = 1e-3;
-    const t2 = 1e-2;
-    const g1 = reducedDensityGap(ar, (1 - t1) * ar.tcK);
-    const g2 = reducedDensityGap(ar, (1 - t2) * ar.tcK);
-    const slope = (Math.log(g2) - Math.log(g1)) / (Math.log(t2) - Math.log(t1));
-    expect(slope).toBeCloseTo(ISING_3D.beta, 6);
   });
 });
 

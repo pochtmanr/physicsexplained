@@ -1,0 +1,55 @@
+{
+  "statement": "A computer simulates the Ising model on a square lattice at the temperature T = 2.0 J/k_B, with no field. It has picked a spin that agrees with three of its neighbours and disagrees with one. Find the chance that the spin flips by Glauber's rule.",
+  "steps": {
+    "dE": {
+      "prompt": "Find the energy ΔE the flip would cost, as a multiple of the coupling J.",
+      "hint": "Every bond changes its sign. A bond that agreed goes from −J to +J, one that disagreed from +J to −J.",
+      "commonMistakes": [
+        "used the energy before the flip instead of the change",
+        "forgot that the fourth bond gets better"
+      ]
+    },
+    "P": {
+      "prompt": "Find the probability that the flip is accepted.",
+      "hint": "P = 1/(1 + e^(ΔE/k_B T)), with ΔE/k_B T = 4/2.0.",
+      "commonMistakes": [
+        "turned the sign of ΔE round, which gives 0.88",
+        "used Metropolis's rule e^(−ΔE/k_B T), which gives 0.135"
+      ]
+    },
+    "back": {
+      "prompt": "If the spin has flipped and nothing around it has changed, it may be picked again. How many times more likely is it then to flip back than it was to flip in the first place?",
+      "hint": "For the way back the energy change is −ΔE. Divide the two probabilities.",
+      "commonMistakes": [
+        "assumed the two chances are equal",
+        "used 2ΔE in the exponent"
+      ]
+    },
+    "approach": {
+      "prompt": "Why does the rule accept flips that raise the energy at all?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "To make the program faster.",
+          "why": "It would be simpler to refuse them. The purpose is not speed."
+        },
+        {
+          "id": "b",
+          "text": "Because the energy need not be conserved in a computer.",
+          "why": "The lattice is in contact with a heat bath, and energy does pass between them. That alone does not say how often a costly flip must be accepted."
+        },
+        {
+          "id": "c",
+          "text": "So that each state is visited in proportion to e^(−E/k_B T), as in thermal equilibrium."
+        },
+        {
+          "id": "d",
+          "text": "Because the spins must be kept moving, and any rule that moves them would do.",
+          "why": "Another ratio of the two chances would lead to another distribution. Only e^(ΔE/k_B T) gives the right one."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The flip costs 4J and is accepted with probability 0.119. The way back is e² = 7.39 times more likely.",
+  "walkthrough": "Three bonds go from −J to +J and one goes from +J to −J: ΔE = 3 × 2J − 2J = 4J.\n\nAt k_B T = 2.0 J the exponent is ΔE/k_B T = 2. Glauber's rule gives P = 1/(1 + e²) = 1/8.389 = 0.119.\n\nBack: ΔE is −4J, so P_back = 1/(1 + e⁻²) = 0.881. The ratio is 0.881/0.119 = 7.39 = e².\n\nIn equilibrium the lattice is found e² times less often in the state with the higher energy. It leaves that state e² times more readily. So as many flips go one way as the other, and the distribution stays as it is."
+}

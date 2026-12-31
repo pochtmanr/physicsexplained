@@ -1,0 +1,54 @@
+{
+  "statement": "A pressure cooker holds 202.65 kPa, twice the pressure of one atmosphere (101.325 kPa). Water boils at 373.15 K at one atmosphere, L = 40 650 J/mol and R = 8.314 J/(mol·K). Treat the steam as an ideal gas and leave out the volume of the liquid. Find the slope of the vapour pressure curve at 373.15 K, the rise of the boiling point if this slope stayed constant, and the rise from the full curve.",
+  "steps": {
+    "approach": {
+      "prompt": "Will the estimate with a constant slope be too high or too low?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Too low, because the latent heat grows with temperature.",
+          "why": "The latent heat falls with temperature. And it is taken as constant here."
+        },
+        {
+          "id": "b",
+          "text": "Too high, because the curve gets steeper as the temperature rises."
+        },
+        {
+          "id": "c",
+          "text": "Exact, because the relation is exact.",
+          "why": "The relation is exact at each point, but its slope changes from point to point."
+        },
+        {
+          "id": "d",
+          "text": "Too low, because steam expands when it is heated.",
+          "why": "In the cooker the pressure is fixed by the valve. What matters is how the curve bends."
+        }
+      ]
+    },
+    "slope": {
+      "prompt": "Find the slope of the curve at 373.15 K, in kPa/K.",
+      "hint": "With V = RT/P the relation becomes dP/dT = LP/(RT²).",
+      "commonMistakes": [
+        "forgot to square the temperature",
+        "used the pressure in the cooker"
+      ]
+    },
+    "line": {
+      "prompt": "Find the rise of the boiling point at constant slope, in K.",
+      "hint": "Divide the extra pressure by the slope.",
+      "commonMistakes": [
+        "divided the whole 202.65 kPa by the slope"
+      ]
+    },
+    "curve": {
+      "prompt": "Find the rise of the boiling point from the full curve, in K.",
+      "hint": "1/T = 1/T₀ − (R/L) ln(P/P₀). Then subtract T₀.",
+      "commonMistakes": [
+        "added the logarithm in place of subtracting it",
+        "gave the temperature and not the rise"
+      ]
+    }
+  },
+  "finalAnswerProse": "The slope is 3.56 kPa/K. A constant slope would give a rise of 28.5 K; the full curve gives 20.8 K, so the water boils at about 121 °C.",
+  "walkthrough": "The slope at 100 °C is 40 650 × 101.325 / (8.314 × 373.15²) = 3.56 kPa/K.\n\nThe extra pressure is 101.325 kPa. At constant slope the boiling point would rise by 101.325/3.56 = 28.5 K.\n\nThe full curve gives 1/T = 1/373.15 − (8.314/40 650) × ln 2, so T = 394.0 K, a rise of 20.8 K. The curve steepens quickly, and the straight line overshoots by almost 8 K. The measured vapour pressure of water gives 120.6 °C."
+}

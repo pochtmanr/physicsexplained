@@ -286,10 +286,26 @@ import { fluctuationDissipationTheorem } from "./fluctuation-dissipation-theorem
 import { johnsonNoise } from "./johnson-noise";
 import { boseEinsteinDistribution } from "./bose-einstein-distribution";
 import { fermiDiracDistribution } from "./fermi-dirac-distribution";
+import { monteCarloMethod } from "./monte-carlo-method";
+import { spin } from "./spin";
+import { ferromagnet } from "./ferromagnet";
+import { isingModel } from "./ising-model";
 import { degreesOfFreedom } from "./degrees-of-freedom";
 import { equipartitionTheorem } from "./equipartition-theorem";
 import { phonon } from "./phonon";
 import { debyeTemperature } from "./debye-temperature";
+import { clausiusClapeyronRelation } from "./clausius-clapeyron-relation";
+import { vapourPressure } from "./vapour-pressure";
+import { coexistenceCurve } from "./coexistence-curve";
+import { premelting } from "./premelting";
+import { criticalPoint } from "./critical-point";
+import { criticalExponent } from "./critical-exponent";
+import { criticalOpalescence } from "./critical-opalescence";
+import { universality } from "./universality";
+import { renormalisationGroup } from "./renormalisation-group";
+import { orderParameter } from "./order-parameter";
+import { meanFieldTheory } from "./mean-field-theory";
+import { correlationLength } from "./correlation-length";
 
 const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "aether-luminiferous": luminiferousAether,
@@ -554,6 +570,10 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   enthalpy,
   "gibbs-free-energy": gibbsFreeEnergy,
   "helmholtz-free-energy": helmholtzFreeEnergy,
+  "renormalisation-group": renormalisationGroup,
+  "order-parameter": orderParameter,
+  "mean-field-theory": meanFieldTheory,
+  "correlation-length": correlationLength,
   "landauer-principle": landauerPrinciple,
   "legendre-transform": legendreTransform,
   "szilard-engine": szilardEngine,
@@ -579,10 +599,22 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "johnson-noise": johnsonNoise,
   "bose-einstein-distribution": boseEinsteinDistribution,
   "fermi-dirac-distribution": fermiDiracDistribution,
+  "monte-carlo-method": monteCarloMethod,
+  spin,
+  ferromagnet,
+  "ising-model": isingModel,
   "degrees-of-freedom": degreesOfFreedom,
   "equipartition-theorem": equipartitionTheorem,
   phonon,
   "debye-temperature": debyeTemperature,
+  "clausius-clapeyron-relation": clausiusClapeyronRelation,
+  "vapour-pressure": vapourPressure,
+  "coexistence-curve": coexistenceCurve,
+  premelting,
+  "critical-point": criticalPoint,
+  "critical-exponent": criticalExponent,
+  "critical-opalescence": criticalOpalescence,
+  universality,
 };
 
 /** The full article about a term; undefined if it has only its stored text. */

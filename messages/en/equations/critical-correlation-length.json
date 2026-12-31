@@ -1,0 +1,14 @@
+{
+  "name": "Correlation Length near a Critical Point",
+  "whatItSolves": "Gives the distance over which fluctuations belong together at a small distance from the critical temperature.",
+  "whenToUse": "Estimating the size of density patches in a fluid or of aligned regions in a magnet. Finding how close to the critical temperature that size reaches a wavelength of light.",
+  "whenNotTo": "Far from the critical point, where the length is of the size of a molecule. In a sample smaller than the length it predicts, which cuts the growth off.",
+  "commonMistakes": "Using degrees Celsius in the reduced temperature. Using the constant for one side of the critical temperature on the other: for fluids it is about half as large below. Taking 1/2, the mean-field value, for the exponent.",
+  "validity": "Holds as the reduced temperature goes to zero. For three-dimensional fluids the exponent is about 0.63. The constant depends on the substance and is a few tenths of a nanometre or less for simple fluids.",
+  "symbols": {
+    "xi": "Correlation length.",
+    "xi0": "Constant of the substance, about the size of a molecule. For carbon dioxide above the critical temperature it is 0.15 nm.",
+    "t": "Reduced temperature, (T − T_c)/T_c.",
+    "nu": "Critical exponent of the correlation length."
+  }
+}

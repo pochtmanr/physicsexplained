@@ -1,0 +1,63 @@
+{
+  "statement": "Find the magnetisation of the square-lattice Ising model at T = 1.2 J/k_B by counting. Begin with all spins up. A closed wall of ℓ steps costs 2Jℓ, so at low temperature it is present with probability e^(−2Jℓ/k_B T), to a good approximation. Keep only the two smallest walls: the one around a single spin, ℓ = 4, and those around two neighbouring spins, ℓ = 6.",
+  "steps": {
+    "w4": {
+      "prompt": "Find the probability that a given spin is turned alone, in units of 10⁻³.",
+      "hint": "The wall has four steps and costs 8J. Use e^(−8/1.2).",
+      "commonMistakes": [
+        "used a cost of J for each step, which gives e^(−4/1.2)",
+        "multiplied by four, once for each side of the wall"
+      ]
+    },
+    "w6": {
+      "prompt": "Find the probability that the given spin belongs to a turned pair, in units of 10⁻³.",
+      "hint": "The spin can form a pair with each of its four neighbours. Every such pair has a wall of six steps.",
+      "commonMistakes": [
+        "forgot that there are four pairs",
+        "used eight steps, as if the two spins were apart"
+      ]
+    },
+    "loss": {
+      "prompt": "Find how far m falls short of 1, in units of 10⁻³.",
+      "hint": "A turned spin changes the average by 2, from +1 to −1.",
+      "commonMistakes": [
+        "forgot the factor 2",
+        "subtracted the second probability instead of adding it"
+      ]
+    },
+    "exact": {
+      "prompt": "Find the exact value of 1 − m from the formula of Onsager and Yang, in units of 10⁻³.",
+      "hint": "m = [1 − sinh⁻⁴(2J/k_B T)]^(1/8), with 2J/k_B T = 1.6667. Keep six digits.",
+      "commonMistakes": [
+        "used the approximate m in the formula",
+        "rounded m to 1.00 before subtracting"
+      ]
+    },
+    "approach": {
+      "prompt": "Longer walls are left out here. At which temperature does this stop being harmless, and why?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "At no temperature. A longer wall always costs more, so it is always rarer.",
+          "why": "Each single wall is rarer, but there are more and more of them. What counts is the number times the probability."
+        },
+        {
+          "id": "b",
+          "text": "Near T_c, because the number of walls grows with their length about as fast as the probability of each one falls."
+        },
+        {
+          "id": "c",
+          "text": "At absolute zero, where all walls vanish.",
+          "why": "There the approximation is perfect: no wall is present at all."
+        },
+        {
+          "id": "d",
+          "text": "At 1.2 J/k_B already, since the exact value differs.",
+          "why": "The two values differ by about 2% of a loss that is itself only 0.3%."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The two smallest walls give 1 − m = 2.91 × 10⁻³. The exact value is 2.97 × 10⁻³, so m = 0.997.",
+  "walkthrough": "A single turned spin: e^(−8/1.2) = e^(−6.6667) = 1.27 × 10⁻³.\n\nA pair: the spin has four possible partners, so 4 e^(−12/1.2) = 4 e^(−10) = 0.182 × 10⁻³.\n\nEach turned spin lowers the average by 2: 1 − m = 2 × (1.273 + 0.182) × 10⁻³ = 2.91 × 10⁻³.\n\nExact: sinh 1.6667 = 2.5528, and its power −4 is 0.023547. The eighth root of 0.976453 is 0.997026, so 1 − m = 2.97 × 10⁻³.\n\nThe difference comes from walls of eight steps and more. With μ ways per step a wall of length ℓ contributes about (μ e^(−2J/k_B T))^ℓ. While the bracket is well below 1 the long walls are negligible. When it approaches 1 they all matter at once, and that is the transition."
+}

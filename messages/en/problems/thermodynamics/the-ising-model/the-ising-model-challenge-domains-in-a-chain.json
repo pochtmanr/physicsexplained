@@ -1,0 +1,63 @@
+{
+  "statement": "In a crystal the magnetic ions are lined up in long chains, far from one another. Along a chain each moment points up or down, and neighbours are coupled with J = 4.0 meV. Describe the chain at 20 K as an Ising chain with no field: how long are its domains, and how far do its spins know of one another? Use k_B = 0.08617 meV/K.",
+  "steps": {
+    "p_formula": {
+      "prompt": "In a long chain each bond is in one of two states, agreement with energy −J or a wall with energy +J, and the bonds are independent. Express the probability p that a bond holds a wall through J, k and T, where k is the Boltzmann constant.",
+      "hint": "Compare the two Boltzmann factors e^(J/kT) and e^(−J/kT), and divide by their sum.",
+      "commonMistakes": [
+        "used the ratio of the two factors as the probability, without dividing by the sum",
+        "took J for the difference of the two energies"
+      ]
+    },
+    "L": {
+      "prompt": "Find the mean number of spins in a domain.",
+      "hint": "There is one domain for each wall, so the mean length is 1/p.",
+      "commonMistakes": [
+        "gave the number of walls",
+        "used J/k_B T in the exponent instead of 2J/k_B T"
+      ]
+    },
+    "xi": {
+      "prompt": "Find the correlation length, in sites.",
+      "hint": "ξ = −1/ln tanh(J/k_B T), with J/k_B T = 2.321. Keep five digits of the hyperbolic tangent.",
+      "commonMistakes": [
+        "forgot the minus sign",
+        "rounded tanh to 0.98, which gives 49.5"
+      ]
+    },
+    "g": {
+      "prompt": "Find the average product of two spins that are 100 sites apart.",
+      "hint": "Each step along the chain contributes a factor tanh(J/k_B T).",
+      "commonMistakes": [
+        "multiplied tanh by 100",
+        "used the domain length in e^(−r/L)"
+      ]
+    },
+    "approach": {
+      "prompt": "The chain is cooled to 10 K. Does it become a permanent magnet?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "No. The domains become some ten thousand spins long, but in a long enough chain m is still zero."
+        },
+        {
+          "id": "b",
+          "text": "Yes, since 10 K is below the critical temperature 2.269 J/k_B.",
+          "why": "That is the critical temperature of the square lattice. The chain has none above absolute zero."
+        },
+        {
+          "id": "c",
+          "text": "Yes, as soon as the correlation length exceeds 100 sites.",
+          "why": "There is no special length. Order would require a correlation that does not fade at any distance."
+        },
+        {
+          "id": "d",
+          "text": "No. The domains keep their length and only turn more slowly.",
+          "why": "The mean length is 1 + e^(2J/k_B T), which grows steeply when T falls."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "A domain is 105 spins long on average, and the correlation length is 51.9 sites. Spins 100 sites apart still agree a little more often than not, with an average product of 0.145.",
+  "walkthrough": "A bond has the weight e^(J/kT) if the spins agree and e^(−J/kT) if they do not. So p = e^(−J/kT)/(e^(J/kT) + e^(−J/kT)) = 1/(1 + e^(2J/kT)).\n\nWith J/kT = 4.0/(0.08617 × 20) = 2.3210, the mean domain length is 1/p = 1 + e^4.6420 = 105.\n\nThe average product of two neighbours is (1 − p) − p = 1 − 2p = tanh(J/kT) = 0.98091. Since the bonds are independent, the average for r steps is this number to the power r, which is e^(−r/ξ) with ξ = −1/ln 0.98091 = 51.9.\n\nFor r = 100: 0.98091¹⁰⁰ = 0.145.\n\nThe domain is about twice as long as ξ. At 10 K the exponent doubles, and the mean domain is about 1.1 × 10⁴ spins long. That is long, but it is not infinite."
+}

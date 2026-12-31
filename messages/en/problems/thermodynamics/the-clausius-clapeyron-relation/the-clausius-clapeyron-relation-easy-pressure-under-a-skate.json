@@ -1,0 +1,46 @@
+{
+  "statement": "A skater of 70 kg stands on two skates that touch the ice over 200 mm² in all. The melting line of ice near 0 °C falls by one kelvin for every 13.5 MPa. Take g = 9.81 m/s². Find the pressure on the ice, and how far it lowers the melting point.",
+  "steps": {
+    "approach": {
+      "prompt": "Why does pressure lower the melting point of ice?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Pressure heats the ice, so it melts sooner.",
+          "why": "The melting point is a property of the balance between ice and water. No warming is needed to move it."
+        },
+        {
+          "id": "b",
+          "text": "Water takes up less room than the ice it came from, so pressure favours the water."
+        },
+        {
+          "id": "c",
+          "text": "Pressure lowers the melting point of every solid.",
+          "why": "Most solids expand on melting, and pressure raises their melting points. Ice is an exception."
+        },
+        {
+          "id": "d",
+          "text": "Pressure reduces the latent heat of ice to zero.",
+          "why": "The latent heat changes only a little. What gives the direction of the shift is the sign of the change of volume."
+        }
+      ]
+    },
+    "p": {
+      "prompt": "Find the pressure on the ice, in MPa.",
+      "hint": "Weight divided by area. One newton per square millimetre is one megapascal.",
+      "commonMistakes": [
+        "divided the mass by the area and left out g",
+        "counted the area twice"
+      ]
+    },
+    "shift": {
+      "prompt": "Find by how much the melting point falls, in K.",
+      "hint": "Divide the pressure by the slope of the melting line.",
+      "commonMistakes": [
+        "multiplied by the slope in place of dividing"
+      ]
+    }
+  },
+  "finalAnswerProse": "The pressure is 3.43 MPa, about 34 atmospheres, and the melting point falls by 0.25 K.",
+  "walkthrough": "The weight is 70 × 9.81 = 687 N. Over 200 mm² that is 3.43 N/mm², or 3.43 MPa.\n\nThe melting line falls by one kelvin for each 13.5 MPa, so the shift is 3.43 / 13.5 = 0.25 K.\n\nIce in a rink is several degrees below zero. This pressure cannot melt it."
+}

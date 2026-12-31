@@ -1,0 +1,53 @@
+{
+  "statement": "In the south of Lake Vostok in Antarctica the water lies under 3750 m of ice. Take 917 kg/m³ for ice, 1000 kg/m³ for water, g = 9.81 m/s², a latent heat of fusion of 334 000 J/kg and T = 273.15 K. Find the pressure at the base of the ice, the slope of the melting line there, and the shift of the melting point. Give the slope and the shift with their signs.",
+  "steps": {
+    "approach": {
+      "prompt": "What sets the sign of the slope of the melting line?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The sign of the latent heat.",
+          "why": "Ice takes heat in when it melts, as almost every solid does, so L is positive."
+        },
+        {
+          "id": "b",
+          "text": "The direction in which the pressure changes.",
+          "why": "The slope is a property of the line. It is the same whether you go up or down it."
+        },
+        {
+          "id": "c",
+          "text": "The sign of the change of volume on melting."
+        },
+        {
+          "id": "d",
+          "text": "Whether the temperature is above or below 0 °C.",
+          "why": "The relation uses the absolute temperature, which is always positive."
+        }
+      ]
+    },
+    "p": {
+      "prompt": "Find the pressure at the base of the ice, in MPa.",
+      "hint": "p = ρgh with the density of ice.",
+      "commonMistakes": [
+        "used the density of water"
+      ]
+    },
+    "slope": {
+      "prompt": "Find the slope of the melting line, in MPa/K, with its sign.",
+      "hint": "The change of volume per kilogram is 1/ρ(water) − 1/ρ(ice).",
+      "commonMistakes": [
+        "took 1/(ρ(water) − ρ(ice)) for the change of volume",
+        "lost the minus sign"
+      ]
+    },
+    "shift": {
+      "prompt": "Find the shift of the melting point, in K, with its sign.",
+      "hint": "Divide the pressure by the slope.",
+      "commonMistakes": [
+        "gave a positive shift"
+      ]
+    }
+  },
+  "finalAnswerProse": "The pressure is 33.7 MPa, the slope is −13.5 MPa/K, and the melting point is lowered by 2.5 K, to about −2.5 °C.",
+  "walkthrough": "The pressure is 917 × 9.81 × 3750 = 33.7 MPa, more than 300 atmospheres.\n\nA kilogram of ice shrinks by 1/1000 − 1/917 = −9.05 × 10⁻⁵ m³ when it melts. The slope is 334 000 / (273.15 × (−9.05 × 10⁻⁵)) = −13.5 MPa/K.\n\nThe shift is 33.7 / (−13.5) = −2.5 K. The melting line bends slightly, and the measured line gives −2.7 °C at this pressure. The water of the lake is liquid at such a temperature because of the weight of the ice above it and because the ice keeps the heat of the Earth in."
+}

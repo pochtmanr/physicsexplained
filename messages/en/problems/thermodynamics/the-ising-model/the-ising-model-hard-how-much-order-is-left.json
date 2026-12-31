@@ -1,0 +1,55 @@
+{
+  "statement": "An Ising ferromagnet on a large square lattice has cooled to T = 2.0 J/k_B with no field, and one domain fills it. Its critical temperature is 2.269 J/k_B. Find the spontaneous magnetisation m per spin, and the temperature at which only half of the full magnetisation would be left.",
+  "steps": {
+    "m": {
+      "prompt": "Find m at T = 2.0 J/k_B.",
+      "hint": "2J/k_B T = 1.0, and sinh 1.0 = 1.1752. Raise it to the power −4, subtract from 1 and take the eighth root.",
+      "commonMistakes": [
+        "read sinh⁻⁴ as an inverse function",
+        "took a square root instead of the eighth root"
+      ]
+    },
+    "up": {
+      "prompt": "What percentage of the spins points along the magnetisation?",
+      "hint": "If the share is u, then m = u − (1 − u).",
+      "commonMistakes": [
+        "gave m itself as the share",
+        "divided m by two"
+      ]
+    },
+    "Th": {
+      "prompt": "Find the temperature at which m = 0.50, in units of J/k_B.",
+      "hint": "Solve for sinh: sinh(2J/k_B T) = (1 − m⁸)^(−1/4). Keep at least four digits, since m⁸ is only 0.0039.",
+      "commonMistakes": [
+        "used the critical temperature times one half",
+        "rounded m⁸ to zero, which gives T_c itself"
+      ]
+    },
+    "approach": {
+      "prompt": "Close to T_c the magnetisation follows (T_c − T)^(1/8). By how much does m fall when the distance to T_c is halved?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "By half.",
+          "why": "That would hold if m were proportional to the distance, with an exponent of 1."
+        },
+        {
+          "id": "b",
+          "text": "By 29%.",
+          "why": "That is the result for an exponent of 1/2, as in mean-field theory: 2^(−1/2) = 0.71."
+        },
+        {
+          "id": "c",
+          "text": "It does not change until T_c is reached.",
+          "why": "It falls slowly at first and then faster and faster, but at every temperature it falls."
+        },
+        {
+          "id": "d",
+          "text": "By only about 8%."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "At 2.0 J/k_B the magnetisation is still 0.911, with 95.6% of the spins along it. It falls to one half only at 2.267 J/k_B, less than a tenth of a percent below T_c.",
+  "walkthrough": "sinh 1.0 = 1.1752, and its fourth power is 1.9074. So 1 − 1/1.9074 = 0.4757, and the eighth root is m = 0.911.\n\nThe share u along the magnetisation satisfies 2u − 1 = 0.911, so u = 95.6%.\n\nFor m = 0.50: m⁸ = 0.003906. (1 − 0.003906)^(−1/4) = 1.000979. The inverse hyperbolic sine of this is 0.88207, so T = 2/0.88207 = 2.267 J/k_B.\n\nThat lies 0.08% below T_c. Half of the order disappears in the last thousandth of the temperature. Halving the distance to T_c changes m by the factor 2^(−1/8) = 0.917."
+}

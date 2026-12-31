@@ -41,7 +41,9 @@ export function drawAxes(
     strokeLine(ctx, toX(p, at), p.bottom, toX(p, at), p.bottom + u(3));
     drawLabel(ctx, text, toX(p, at), p.bottom + u(11), { ...small, align: "center", margin: 1, direction: "inherit" });
   }
-  drawLabel(ctx, opts.title, u(6), p.top - u(14), { ...small, color: tokens.textDim, direction: "inherit" });
+  // A plot that stands beside a picture gets its title over itself, not at the canvas edge.
+  const titleX = p.left > u(120) ? p.left - u(36) : u(6);
+  drawLabel(ctx, opts.title, titleX, p.top - u(14), { ...small, color: tokens.textDim, direction: "inherit" });
   drawLabel(ctx, opts.xTitle, p.right, p.bottom + u(26), { ...small, align: "right", direction: "inherit" });
 }
 

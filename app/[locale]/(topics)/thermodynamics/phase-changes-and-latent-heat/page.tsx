@@ -9,6 +9,7 @@ import type { AsideLink } from "@/components/layout/aside-links";
 import { makeTopicMetadata } from "@/lib/seo/topic-metadata";
 import { TopicPageSeo } from "@/components/seo/topic-page-seo";
 import { ProblemsSection } from "@/components/problems/problems-section";
+import { PlaygroundLink } from "@/components/content/playground-link";
 
 const SLUG = "thermodynamics/phase-changes-and-latent-heat";
 
@@ -50,6 +51,7 @@ export default async function Page({
       ) : null}
       <ProblemsSection topicSlug="phase-changes-and-latent-heat" branchSlug="thermodynamics" locale={locale} />
       <ContentBlocks blocks={entry.blocks} />
+      <PlaygroundLink slug="phase-lab" locale={locale} />
     </TopicPageLayout>
   );
 }

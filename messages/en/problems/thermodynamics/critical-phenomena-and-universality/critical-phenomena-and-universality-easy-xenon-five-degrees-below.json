@@ -1,0 +1,53 @@
+{
+  "statement": "Xenon has its critical point at 289.7 K, where its density is 1103 kg/m³. At 283.9 K liquid xenon has a density of 1646 kg/m³ and the vapour above it 622 kg/m³. How far below the critical temperature is this, as a fraction, and how large is the density difference as a fraction of the critical density?",
+  "steps": {
+    "approach": {
+      "prompt": "What happens to the difference between liquid and vapour density as xenon is warmed to its critical temperature?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It stays the same until the last moment and then drops to zero.",
+          "why": "A jump of this kind belongs to a transition with latent heat. Here the two densities approach each other all the way."
+        },
+        {
+          "id": "b",
+          "text": "It shrinks continuously and reaches zero at the critical temperature."
+        },
+        {
+          "id": "c",
+          "text": "It grows, because the liquid gets denser on heating.",
+          "why": "The liquid expands on heating, while the vapour above it gets denser."
+        },
+        {
+          "id": "d",
+          "text": "It shrinks to a small value that remains above the critical temperature.",
+          "why": "Above the critical temperature there is only one fluid, so there is no second density to compare."
+        }
+      ]
+    },
+    "distance": {
+      "prompt": "How far below the critical temperature is 283.9 K, as a fraction of it?",
+      "hint": "Divide the 5.8 K by the critical temperature in kelvin.",
+      "commonMistakes": [
+        "divided by 283.9 K",
+        "converted to degrees Celsius first"
+      ]
+    },
+    "gap": {
+      "prompt": "Find the difference between the two densities.",
+      "hint": "Subtract the vapour's density from the liquid's.",
+      "commonMistakes": [
+        "subtracted the critical density instead"
+      ]
+    },
+    "reduced": {
+      "prompt": "Express the difference as a fraction of the critical density.",
+      "hint": "Divide by 1103 kg/m³.",
+      "commonMistakes": [
+        "divided by the density of the liquid"
+      ]
+    }
+  },
+  "finalAnswerProse": "The gas is 2.0 % below its critical temperature. The densities differ by 1024 kg/m³, which is 0.93 of the critical density.",
+  "walkthrough": "The distance from the critical temperature is (289.7 − 283.9)/289.7 = 0.0200.\n\nThe densities differ by 1646 − 622 = 1024 kg/m³. In units of the critical density that is 1024/1103 = 0.93.\n\nOnly 2 % below the critical temperature the difference is still almost as large as the critical density itself. It must fall to zero over the last 5.8 K, so the curve is very steep at its end. That is what an exponent well below 1 means."
+}

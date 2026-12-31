@@ -30928,5 +30928,1975 @@
       },
       "limits": "The filled dots were drawn at random with the chances of the law, and the same random numbers serve every temperature, so that you can see single states fill and empty. In a real solid the states are not spaced evenly, and the chemical potential moves a little with the temperature. The electrons are taken not to act on one another. At 0 K the law leaves a state exactly at μ undecided, and the figure shows one half."
     }
+  },
+  "clausiusClapeyron": {
+    "aria": "Two graphs of pressure against temperature. The first is the phase diagram of water or carbon dioxide with its melting, boiling and sublimation lines. The second is a close-up of one line with a dashed straight line whose slope is computed from the latent heat and the change of volume.",
+    "solid": "solid",
+    "liquid": "liquid",
+    "vapour": "vapour",
+    "tripleTag": "triple",
+    "criticalTag": "critical",
+    "mapTitle": "whole map · P",
+    "closeTitle": "close-up",
+    "latent": "L",
+    "volume": "ΔV",
+    "measured": "slope of the line",
+    "critical": "critical point",
+    "water": "water",
+    "co2": "carbon dioxide",
+    "boilingLine": "boiling",
+    "meltingLine": "melting",
+    "temperature": "temperature",
+    "guide": {
+      "items": {
+        "temperature": {
+          "label": "Temperature T",
+          "text": "Moves the point along the boiling line, in both graphs. The melting line is read at its lower end, the triple point, so there the slider goes away."
+        },
+        "latent": {
+          "label": "Latent heat L",
+          "text": "The heat that one kilogram takes in on crossing the line. On the boiling line it shrinks as the temperature rises, and it reaches zero at the critical point."
+        },
+        "volume": {
+          "label": "Change of volume ΔV",
+          "text": "The volume that one kilogram gains on melting or boiling. It is negative for ice, which shrinks when it melts."
+        },
+        "predicted": {
+          "label": "L/(TΔV)",
+          "text": "The slope that follows from the two numbers before it. The dashed line in the close-up is drawn with this slope."
+        },
+        "measured": {
+          "label": "Slope of the line",
+          "text": "The slope of the published line itself, taken at the point. The solid curve in the close-up is this line."
+        },
+        "triple": {
+          "label": "Triple point",
+          "text": "Where solid, liquid and vapour exist together and the three lines meet."
+        },
+        "critical": {
+          "label": "Critical point",
+          "text": "Where the boiling line ends: 647.1 K and 22.1 MPa for water, 304.1 K and 7.38 MPa for carbon dioxide."
+        },
+        "substance": {
+          "label": "Substance",
+          "text": "Water, or carbon dioxide, which behaves like most substances."
+        },
+        "line": {
+          "label": "Line",
+          "text": "Which line the close-up shows. The map draws it thicker than the others."
+        }
+      },
+      "formulas": {
+        "relation": "The slope of a line on the map, from the latent heat and the change of volume.",
+        "triangle": "The small triangle in the close-up: raise the pressure by ΔP, and the change of phase moves by ΔT."
+      },
+      "try": {
+        "1": "Start with boiling water at 373 K. The latent heat is 2257 kJ/kg, the gain in volume is 1.68 m³/kg, and the slope from them is 3.60 kPa/K, the same as the slope of the line.",
+        "2": "Choose melting. The close-up now leans towards lower temperature: 13.5 MPa more pressure moves the melting point down by one kelvin.",
+        "3": "Choose carbon dioxide, still on the melting line. It leans the other way, by 4.68 MPa for each kelvin.",
+        "4": "Go back to boiling water and raise T to 630 K. The latent heat and the gain in volume both shrink towards zero, and their quotient stays finite."
+      },
+      "limits": "The lines are published fits to measurements (Wagner and Pruss 1993, IAPWS 2011, Span and Wagner 1996). The latent heats and volumes on the boiling lines come from the NIST Chemistry WebBook. Such tables are made to obey the relation, so their agreement here illustrates it and is no independent test. No latent heat is given for melting carbon dioxide, because published values differ by several per cent. The map has a logarithmic pressure axis and the close-up a plain one."
+    }
+  },
+  "boilingAltitude": {
+    "aria": "Graph of elevation against the boiling point of water. The curve runs from 101.5 °C at the Dead Sea through 100 °C at sea level to 69.4 °C on the summit of Everest. A movable point marks the chosen elevation.",
+    "elevation": "elevation",
+    "pressure": "air pressure",
+    "boils": "water boils at",
+    "elevationAxis": "elevation (m)",
+    "temperatureAxis": "temperature (°C)",
+    "liquid": "liquid",
+    "vapour": "vapour",
+    "sites": {
+      "everest": "Everest",
+      "baseCamp": "Everest base camp",
+      "laPaz": "La Paz",
+      "denver": "Denver",
+      "sea": "sea level",
+      "deadSea": "Dead Sea"
+    },
+    "guide": {
+      "items": {
+        "elevation": {
+          "label": "Elevation",
+          "text": "Height above sea level, from the shore of the Dead Sea at −430 m to the summit of Everest at 8848 m."
+        },
+        "pressure": {
+          "label": "Air pressure",
+          "text": "The pressure at that height in the standard atmosphere, a fixed average model of the air."
+        },
+        "boils": {
+          "label": "Water boils at",
+          "text": "The temperature at which the vapour pressure of water equals that air pressure. The curve in the graph joins all these temperatures."
+        },
+        "place": {
+          "label": "Places",
+          "text": "Four buttons that take the point to a known height."
+        }
+      },
+      "formulas": {
+        "boil": "The boiling point at pressure P, counted from 100 °C at one atmosphere with a latent heat of 40.65 kJ/mol.",
+        "air": "The pressure of the standard atmosphere at height h in metres."
+      },
+      "try": {
+        "1": "Choose Everest. The air pressure is 31.4 kPa, less than a third of an atmosphere, and water boils at 69.4 °C.",
+        "2": "Choose La Paz. At 3640 m water boils at 87.6 °C.",
+        "3": "Choose the Dead Sea. The air is slightly denser there, and water boils at 101.5 °C."
+      },
+      "limits": "Real air pressure changes with the weather and the season. On the summit of Everest it is often higher than in the standard atmosphere: 33.7 kPa was measured there in 1981, and at that pressure water boils at about 72 °C. The formula also treats the latent heat as constant. The measured vapour pressure of water gives 70.2 °C instead of 69.4 °C for the same 31.4 kPa."
+    }
+  },
+  "skateBlade": {
+    "aria": "A skate blade on ice above a graph of the melting point of ice against pressure. A point marks the pressure under the blade and the temperature of the ice, and dashed lines show how far it is from the melting line.",
+    "pressure": "pressure on the ice",
+    "hardness": "ice gives way at",
+    "meltsAt": "ice melts there at",
+    "needed": "needed to melt it",
+    "result": "result",
+    "melts": "the ice melts",
+    "stays": "the ice stays solid",
+    "mass": "mass of the skater",
+    "area": "contact area",
+    "iceTemperature": "ice temperature",
+    "contact": "contact {mm} mm",
+    "pressureAxis": "extra pressure (MPa)",
+    "water": "liquid",
+    "ice": "ice",
+    "givesWay": "ice gives way",
+    "never": "no pressure melts it",
+    "guide": {
+      "items": {
+        "pressure": {
+          "label": "Pressure on the ice",
+          "text": "The skater's weight divided by the contact area. When this would be more than the ice can bear, the blade sinks in and the contact grows until the pressure is just what the ice can bear."
+        },
+        "hardness": {
+          "label": "Ice gives way at",
+          "text": "The hardness of ice: the pressure at which it yields under a load. Colder ice is harder. The tinted region holds the pressures that ice cannot carry."
+        },
+        "meltsAt": {
+          "label": "Ice melts there at",
+          "text": "The melting point of ice under the pressure of the blade. The melting line in the graph gives it."
+        },
+        "needed": {
+          "label": "Needed to melt it",
+          "text": "The pressure that would melt ice of this temperature. The dashed line shows how much is missing."
+        },
+        "result": {
+          "label": "Result",
+          "text": "The ice melts by pressure only when the point reaches the melting line."
+        },
+        "mass": {
+          "label": "Mass of the skater",
+          "text": "The weight is shared by two blades. The arrow shows the force on one of them."
+        },
+        "area": {
+          "label": "Contact area",
+          "text": "The area of ice that both blades touch together, on a scale from 10 to 1000 mm². The thick line under the blade shows its length to scale for a blade 4 mm wide."
+        },
+        "ice": {
+          "label": "Ice temperature",
+          "text": "From −30 °C to just below the melting point."
+        }
+      },
+      "formulas": {
+        "pressure": "The pressure of a weight mg on an area A.",
+        "shift": "How far a small extra pressure moves the melting point. For ice it is −0.074 K for each megapascal.",
+        "hardness": "A published fit to the hardness of ice, with the temperature in °C."
+      },
+      "try": {
+        "1": "Start as the figure opens: 70 kg on 200 mm², ice at −5 °C. The pressure is 3.43 MPa, and the melting point falls only to −0.25 °C. To melt this ice would take 59.9 MPa.",
+        "2": "Reduce the area to 10 mm². The pressure stops at 17.7 MPa, because the ice gives way. The melting point under the blade is then −1.36 °C.",
+        "3": "Keep the small area and warm the ice to −1 °C. Now 13.1 MPa is enough, and the ice melts by pressure.",
+        "4": "Cool the ice to −25 °C. No pressure melts it into water: beyond about 209 MPa it changes into another kind of ice."
+      },
+      "limits": "The figure asks one question only: can the pressure of the blade melt the ice? It leaves out the thin liquid-like layer on the surface and the heat of friction, which matter more. The hardness is one fit (Poirier and others); other ways of measuring give other values, and a fast skate meets a stiffer ice than a resting one. The blade is flat where it touches, and its sinking is not to scale."
+    }
+  },
+  "ising1d": {
+    "aria": "A ring of 2400 up and down spins folded into rows at temperature {temperature} J/k, with the walls between domains marked, a ruler one correlation length long, and the magnetisation against time",
+    "chainTitle": "{spins} spins in {rows} rows",
+    "sites": "ξ = {n} sites",
+    "traceTitle": "Magnetisation m",
+    "timeAxis": "Time",
+    "squareLabel": "square lattice",
+    "pace": "{n} sweeps/s",
+    "xi": "Correlation length ξ",
+    "walls": "Walls: now / expected",
+    "magnetisation": "m now",
+    "typical": "Typical m",
+    "square": "Square lattice",
+    "temperature": "Temperature (T)",
+    "aligned": "Start aligned",
+    "random": "Start random",
+    "guide": {
+      "items": {
+        "xi": {
+          "label": "Correlation length ξ",
+          "text": "The distance, in sites, over which one spin still tells you something about another. The ruler under the rows has this length, on the same scale as the spins."
+        },
+        "walls": {
+          "label": "Walls: now / expected",
+          "text": "How many neighbouring pairs disagree at this moment, and the exact average for this temperature. On a ring the number is always even. Up to 120 walls are marked one by one."
+        },
+        "magnetisation": {
+          "label": "m now",
+          "text": "The average of all 2400 spins at this moment: +1 when all are up, −1 when all are down."
+        },
+        "typical": {
+          "label": "Typical m",
+          "text": "The root mean square magnetisation of a ring of this size, from the exact solution. The shaded band reaches this far on each side of zero. For a longer ring it is narrower."
+        },
+        "square": {
+          "label": "Square lattice",
+          "text": "The magnetisation that an infinite square lattice keeps at the same temperature, by Onsager's formula. The dashed lines show it. Above 2.269 J/k it is zero and the lines disappear."
+        },
+        "temperature": {
+          "label": "Temperature (T)",
+          "text": "From 0.4 to 4, in units of J/k, where J is the coupling between neighbours and k is Boltzmann's constant."
+        },
+        "start": {
+          "label": "Start aligned or random",
+          "text": "Begins again with every spin up, or with every spin up or down by chance."
+        },
+        "pace": {
+          "label": "Speed",
+          "text": "Sweeps per second. One sweep offers 2400 randomly chosen spins a flip. The figure runs faster in the cold, where the chain changes slowly, up to 1200 sweeps per second."
+        }
+      },
+      "formulas": {
+        "wall": "The free energy of one wall that has N places to sit.",
+        "length": "The correlation length of the chain, exact at every temperature."
+      },
+      "try": {
+        "1": "Start aligned at 0.50 J/k and watch. Within some ten seconds the first long domains have formed and m has left +1.",
+        "2": "Go down to 0.40, the coldest setting. The correlation length is 74 sites and about 16 walls remain. The square lattice would keep m = 1.00 here. The chain still drifts.",
+        "3": "Raise T to 1.00. The correlation length falls to 3.7 sites and nearly 300 walls crowd the chain.",
+        "4": "Go back to 0.50 and start from random spins. Domains merge, the walls become fewer, and the chain ends in the same state as from the aligned start."
+      },
+      "limits": "The rows are one ring: the end of each row joins the start of the next, and the last row joins the first. The flips follow Glauber's rule, which gives the right equilibrium but is not the motion of a real magnet. With 2400 spins m still wanders visibly at low temperature. Only in an endless chain is it exactly zero."
+    }
+  },
+  "peierlsWall": {
+    "aria": "Two graphs at temperature {temperature} J/k. For a chain, the constant energy cost of a wall and the growing gain from its freedom against the number of places. For the square lattice, cost and gain both growing in proportion to the length of the wall",
+    "chainTitle": "Chain: energy ÷ J",
+    "latticeTitle": "Square lattice: energy ÷ J",
+    "placesAxis": "Places for the wall (N)",
+    "stepsAxis": "Length of the wall (ℓ)",
+    "costLabel": "cost",
+    "gainLabel": "gain",
+    "chain": "Chain: ΔF ÷ J",
+    "balance": "Balance in the chain at N",
+    "loop": "Lattice: ΔF ÷ J",
+    "temperature": "Temperature (T)",
+    "places": "Places (N)",
+    "steps": "Wall length (ℓ)",
+    "guide": {
+      "items": {
+        "chain": {
+          "label": "Chain: ΔF ÷ J",
+          "text": "Cost minus gain for one wall in the chain, in units of the coupling J. When it is negative, walls appear by themselves."
+        },
+        "balance": {
+          "label": "Balance in the chain at N",
+          "text": "The number of places at which the gain has caught up with the cost, e^(2J/kT). The ring on the graph marks it. A longer chain breaks up."
+        },
+        "loop": {
+          "label": "Lattice: ΔF ÷ J",
+          "text": "Cost minus gain for all closed walls of the chosen length. It has the same sign for every length."
+        },
+        "temperature": {
+          "label": "Temperature (T)",
+          "text": "From 0.3 to 3.5, in units of J/k. It tilts both dashed lines. The costs do not move."
+        },
+        "places": {
+          "label": "Places (N)",
+          "text": "The number of bonds in the chain, from 10 to a million. Each step on the axis multiplies it, so the gain is a straight line."
+        },
+        "steps": {
+          "label": "Wall length (ℓ)",
+          "text": "The number of unhappy bonds the closed wall crosses. The small picture shows the square region with that perimeter. Regions of other shapes are counted in the gain as well."
+        }
+      },
+      "formulas": {
+        "chain": "One wall in the chain: a fixed cost against a gain that grows without limit.",
+        "loop": "A closed wall of ℓ steps on the square lattice: both terms grow with ℓ. The number μ is about 2.638."
+      },
+      "try": {
+        "1": "Leave T at 1.00 and shorten the chain to 10 places. ΔF is barely negative, −0.3 J. The balance lies at only 7 places.",
+        "2": "Cool to 0.40. The balance moves out to 148 places. Colder still it moves further, but it never leaves for infinity: a long enough chain breaks at any temperature above zero.",
+        "3": "Now change the length of the wall on the lattice at T = 1.00. Cost and gain grow together, and ΔF stays positive at every length. Walls remain small and rare.",
+        "4": "Raise T slowly. At about 2.06 J/k the two lines of the lattice lie on each other, and above it walls of every length pay. This rough count comes within a tenth of the exact 2.269."
+      },
+      "limits": "Only the leading term of each count is used. For the lattice that is 2.638 multiplied by itself once per step, the known growth of the number of closed paths that never touch themselves. Smaller corrections, walls inside walls and walls that touch are left out, so the balance of 2.06 is an estimate and not the critical temperature. A ring needs two walls instead of one, and the conclusion is the same. The square in the small picture can be drawn for lengths that are multiples of four."
+    }
+  },
+  "ising2d": {
+    "aria": "A lattice of 96 by 96 up and down spins at temperature {temperature} J/k, {state}, and its magnetisation against time",
+    "latticeTitle": "{side} × {side} spins",
+    "traceTitle": "Magnetisation m",
+    "timeAxis": "Time",
+    "exactLabel": "exact",
+    "state": "State",
+    "ordered": "ordered",
+    "critical": "critical",
+    "disordered": "disordered",
+    "magnetisation": "m now",
+    "exact": "Exact m",
+    "xi": "Correlation length ξ",
+    "temperature": "Temperature (T)",
+    "snap": "Set T to 2.269",
+    "quench": "Start hot",
+    "aligned": "Start aligned",
+    "pace": "{n} sweeps/s",
+    "guide": {
+      "items": {
+        "state": {
+          "label": "State",
+          "text": "What an endless lattice would be at this temperature. The figure says critical only where the correlation length is more than a quarter of this lattice, between about 2.24 and 2.32 J/k."
+        },
+        "magnetisation": {
+          "label": "m now",
+          "text": "The average of all 9216 spins at this moment. Full cells are up, faint cells are down."
+        },
+        "exact": {
+          "label": "Exact m",
+          "text": "The spontaneous magnetisation of an infinite square lattice, by Onsager's formula. Up and down are equally good, so there are two dashed lines. Above 2.269 J/k it is zero."
+        },
+        "xi": {
+          "label": "Correlation length ξ",
+          "text": "The exact distance, in sites, over which spins remain related along a row. Point here to see its length drawn on the lattice. Below the critical temperature it measures the size of the islands inside a domain, not the domain."
+        },
+        "temperature": {
+          "label": "Temperature (T)",
+          "text": "From 0.6 to 4.5, in units of J/k. Changing it does not start a new run: the spins go on from where they are."
+        },
+        "critical": {
+          "label": "Set T to 2.269",
+          "text": "Sets the temperature to the exact critical value, 2/ln(1 + √2)."
+        },
+        "start": {
+          "label": "Start hot or aligned",
+          "text": "Start hot gives every spin a random direction, as at an endless temperature, and lets it develop at the temperature you have set. Each hot start uses new random numbers. Start aligned puts every spin up."
+        },
+        "pace": {
+          "label": "Speed",
+          "text": "Sweeps per second. One sweep offers 9216 randomly chosen spins a flip. Use the slow speed to see single flips."
+        }
+      },
+      "formulas": {
+        "energy": "The energy: every pair of neighbours that agree lowers it by J.",
+        "magnetisation": "The spontaneous magnetisation of the infinite lattice, below the critical temperature.",
+        "rule": "The chance that a chosen spin flips, from the energy ΔE the flip costs."
+      },
+      "try": {
+        "1": "Leave T at 2.00 and press Start hot. Small domains grow into large ones, and in most runs m moves to one of the two dashed lines.",
+        "2": "Set T to 1.00 and press Start hot several times, with ten seconds or more for each run. In about one run in three the last two domains become straight bands across the lattice, and m stays away from ±1. Straight walls have no reason to move, so the lattice remains stuck.",
+        "3": "Press Set T to 2.269 and wait. Patches of every size appear, from single spins to the whole lattice, and m wanders slowly over a wide range.",
+        "4": "Raise T to 4.00. The correlation length is 1.1 sites, the patches dissolve into a fine grain, and m stays close to zero."
+      },
+      "limits": "The lattice is small and its opposite edges are joined, so that no spin lies on a border. In a finite lattice nothing is perfectly sharp: near the critical temperature m does not reach zero, and it can change its sign. The flips follow Glauber's rule, one spin at a time. It samples the right states, but it is slow near the critical temperature, where large patches need thousands of sweeps to change. It is not the motion of a real magnet."
+    }
+  },
+  "isingPhase": {
+    "aria": "Mean size of the magnetisation against temperature, measured on simulated lattices while they cool, here with {side} by {side} spins, together with the exact curve that falls to zero at 2.269 J/k",
+    "title": "Mean size of m",
+    "temperatureAxis": "Temperature (J/k)",
+    "exactLabel": "exact",
+    "temperature": "Last temperature",
+    "measured": "Measured mean |m|",
+    "exact": "Exact m",
+    "chance": "Chance alone",
+    "steps": "Points",
+    "fresh": "Fresh run",
+    "guide": {
+      "items": {
+        "temperature": {
+          "label": "Last temperature",
+          "text": "The temperature of the newest point. The run begins at 4.00 and cools to 0.80 in steps of 0.08, in units of J/k."
+        },
+        "measured": {
+          "label": "Measured mean |m|",
+          "text": "The average of the size of m, without its sign, over 600 sweeps, after 200 sweeps to settle. The sign is dropped because a small lattice sometimes turns over as a whole."
+        },
+        "exact": {
+          "label": "Exact m",
+          "text": "Onsager's formula for an infinite lattice at the same temperature. It falls to zero with a vertical slope, as the eighth root of the distance from the critical temperature."
+        },
+        "chance": {
+          "label": "Chance alone",
+          "text": "The mean size of m for spins that point at random and ignore one another, √(2/πN). The dotted level shows it. Correlated spins lie above it, the more so the closer they are to the critical temperature."
+        },
+        "steps": {
+          "label": "Points",
+          "text": "How many of the 41 temperatures have been measured."
+        },
+        "size": {
+          "label": "Size of the lattice",
+          "text": "Cools a lattice of 16, 32 or 64 spins on a side. Points of the other sizes remain as outlines, each size with its own shape."
+        },
+        "fresh": {
+          "label": "Fresh run",
+          "text": "Cools the chosen lattice again with other random numbers."
+        }
+      },
+      "formulas": {
+        "exact": "The spontaneous magnetisation of the infinite square lattice.",
+        "chance": "The mean size of m for N spins that ignore one another."
+      },
+      "try": {
+        "1": "Let the 32 × 32 lattice cool. Below about 2.1 J/k the points lie on the exact curve.",
+        "2": "Look at the points above 2.269. They do not drop to zero, and near the critical temperature they lie many times higher than chance alone.",
+        "3": "Cool the 16 × 16 lattice and then the 64 × 64 one. The tail above the critical temperature is lower for the larger lattice, and the fall is steeper.",
+        "4": "Press Fresh run a few times with the 64 × 64 lattice. Far from the critical temperature the points repeat. Close to it they scatter, because 600 sweeps are too few there."
+      },
+      "limits": "The points come from a simulation with Glauber's rule, not from an experiment. A point near the critical temperature can be well off, because the lattice changes too slowly there to be averaged in the time given. A 64 × 64 lattice sometimes cools into two bands, and its points then stay below the curve until the bands dissolve. A lattice of finite size has no sharp transition. The corner in the exact curve belongs to an infinite one."
+    }
+  },
+  "criticalOpalescence": {
+    "ariaAbove": "Carbon dioxide {distance} above its critical temperature: a cell filled by one fluid with stripes behind it, and a magnified slice showing patches of higher and lower density",
+    "ariaBelow": "Carbon dioxide {distance} below its critical temperature: a cell with liquid under vapour and stripes behind it, and a magnified slice showing patches of higher and lower density",
+    "cell": "1 cm cell",
+    "slice": "slice, 2 µm wide",
+    "light": "light",
+    "liquid": "liquid",
+    "vapour": "vapour",
+    "oneFluid": "one fluid",
+    "xi": "Correlation length ξ",
+    "scattered": "Light scattered in 1 cm",
+    "lifetime": "Lifetime of a patch",
+    "gap": "Density difference",
+    "sag": "Sag under gravity in 1 cm",
+    "large": "over 10 %",
+    "distance": "Distance from T_c",
+    "below": "Below T_c",
+    "above": "Above T_c",
+    "guide": {
+      "items": {
+        "xi": {
+          "label": "Correlation length",
+          "text": "The distance over which density departures belong together, drawn as a bar in the slice. Below the critical temperature it is about half as long as at the same distance above."
+        },
+        "scattered": {
+          "label": "Light scattered in 1 cm",
+          "text": "The share of a green beam, 550 nm in empty space, that is thrown out of its path in one centimetre. The stripes behind the cell fade by this amount."
+        },
+        "light": {
+          "label": "The light, to scale",
+          "text": "Two waves of the same light inside the fluid, at the scale of the slice."
+        },
+        "lifetime": {
+          "label": "Lifetime of a patch",
+          "text": "The time a patch of size ξ takes to dissolve by diffusion. It grows as the cube of ξ."
+        },
+        "gap": {
+          "label": "Density difference",
+          "text": "Liquid minus vapour. It is zero above the critical temperature, where there is only one fluid."
+        },
+        "sag": {
+          "label": "Sag under gravity",
+          "text": "How much denser the fluid is at the foot of a cell one centimetre high than at its top, because its own weight compresses it. Past 10 % the simple estimate fails, and the figure only says so."
+        },
+        "distance": {
+          "label": "Distance from T_c",
+          "text": "From 10 K to 1 mK, on a logarithmic scale. The critical temperature itself is never reached."
+        },
+        "side": {
+          "label": "Below or above",
+          "text": "Choose liquid with vapour or the single fluid."
+        }
+      },
+      "formulas": {
+        "xi": "The correlation length above the critical temperature, with ξ₀ = 0.15 nm for carbon dioxide.",
+        "lifetime": "The time to diffuse over a distance ξ in a fluid of viscosity η."
+      },
+      "try": {
+        "1": "Start 1 K above. Patches are 5.5 nm across, a hundredth of a wave of light, and only 1.9 % of the beam is lost. The fluid looks clear.",
+        "2": "Go to 100 mK. The loss is now 25 %, although ξ has only reached 23 nm.",
+        "3": "Go to 10 mK. With ξ = 100 nm, 85 % of the beam is lost and the stripes are nearly gone. The sag has passed 10 %, so a real cell on Earth is no longer at one density.",
+        "4": "Stay at 10 mK and switch to below. Two phases return, and the loss drops to 51 %."
+      },
+      "limits": "The numbers are computed for the critical density from measured constants of carbon dioxide. The slice is a random sheet with the right mixture of patch sizes, a still picture with its contrast fixed so that it can be seen. Light scattered twice is left out, and near the critical temperature that is a large part. Gravity is reported but not drawn."
+    }
+  },
+  "criticalExponent": {
+    "ariaOwn": "Liquid minus vapour density of ten fluids against kelvins below their critical temperatures on logarithmic axes: ten separate, nearly parallel lines, with {fluid} marked",
+    "ariaReduced": "The same data divided by each fluid's critical density and critical temperature: the points gather along one line close to slope 0.326, away from the dashed line of slope one half, with {fluid} marked",
+    "slope": "slope",
+    "fluid": "Fluid",
+    "critical": "Critical point",
+    "fitted": "Fitted slope",
+    "constant": "Constant B",
+    "own": "Kelvins and kg/m³",
+    "reduced": "Reduced units",
+    "neon": "neon",
+    "argon": "argon",
+    "krypton": "krypton",
+    "xenon": "xenon",
+    "nitrogen": "nitrogen",
+    "oxygen": "oxygen",
+    "carbonMonoxide": "carbon monoxide",
+    "methane": "methane",
+    "carbonDioxide": "carbon dioxide",
+    "water": "water",
+    "guide": {
+      "items": {
+        "points": {
+          "label": "Points",
+          "text": "Nine temperatures for each fluid, from the NIST tables. Round marks are the eight fluids Guggenheim compared in 1945, square marks are carbon dioxide and water. Point at one to read both densities."
+        },
+        "ising": {
+          "label": "Slope 0.326",
+          "text": "The exponent of the three-dimensional Ising class, which holds close to the critical point."
+        },
+        "mean": {
+          "label": "Slope 1/2",
+          "text": "What the theories of van der Waals and Landau predict, dashed. Both lines are drawn through the same point."
+        },
+        "critical": {
+          "label": "Critical point",
+          "text": "Critical temperature and critical density of the chosen fluid."
+        },
+        "fitted": {
+          "label": "Fitted slope",
+          "text": "The best straight line through the points between 1 % and 30 % below the critical temperature. It is an average slope over that range, not the limit at the critical point."
+        },
+        "constant": {
+          "label": "Constant B",
+          "text": "The height of that line. It differs from fluid to fluid, while the slope hardly does."
+        },
+        "fluid": {
+          "label": "Fluid",
+          "text": "Marks one of the ten fluids."
+        },
+        "axes": {
+          "label": "Axes",
+          "text": "Kelvins and kilograms per cubic metre, or each fluid measured by its own critical temperature and density."
+        }
+      },
+      "formulas": {
+        "law": "The density difference close to the critical point.",
+        "mean": "The same law in mean-field theory."
+      },
+      "try": {
+        "1": "Start with kelvins and kg/m³. The lines are nearly parallel and lie apart from each other.",
+        "2": "Choose reduced units. Eight of the ten fluids now fall almost on one line.",
+        "3": "Choose water. It lies about a fifth higher, with B = 4.14 against 3.62 for argon, but its line runs nearly parallel to the others.",
+        "4": "Compare the points with the dashed line. No fluid comes near slope 1/2."
+      },
+      "limits": "The NIST tables are computed from equations fitted to measurements, not raw readings. Such equations are smooth and cannot follow the critical point all the way, so points nearer than half a percent are left out. The fitted slopes, 0.32 to 0.36, are averages over a wide range. Experiments much closer to the critical point give about 0.326."
+    }
+  },
+  "landauFreeEnergy": {
+    "ariaOne": "Landau's free energy against the order parameter at reduced temperature {t}: one well, with its bottom at zero. A second graph shows the equilibrium order parameter against temperature",
+    "ariaTwo": "Landau's free energy against the order parameter at reduced temperature {t}: two equal wells on either side of a hump at zero. A second graph shows the equilibrium order parameter against temperature",
+    "orderAxis": "equilibrium m",
+    "wells": "Wells",
+    "order": "Order parameter m",
+    "barrier": "Height of the hump",
+    "temperature": "Temperature",
+    "guide": {
+      "items": {
+        "energy": {
+          "label": "Free energy",
+          "text": "The bold curve shows what each value of m costs at this temperature. The faint one belongs to the critical temperature, where the bottom is flattest."
+        },
+        "order": {
+          "label": "Order parameter",
+          "text": "The filled dot rests at the lowest free energy. The same state is marked on the second graph."
+        },
+        "barrier": {
+          "label": "Height of the hump",
+          "text": "How far the free energy at m = 0 lies above the bottom of the wells. It is zero at and above the critical temperature."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "The reduced temperature t, negative below the critical temperature. The dashed upright line marks it."
+        },
+        "well": {
+          "label": "Which well",
+          "text": "The two wells are equally deep. The formula does not choose between them, so you do."
+        }
+      },
+      "formulas": {
+        "energy": "Landau's free energy. The figure sets a = b = 1.",
+        "order": "The bottom of the wells below the critical temperature."
+      },
+      "try": {
+        "1": "Set t = 0.50. There is one well, and m = 0.",
+        "2": "Go down to t = 0. The well is still single, but its bottom is almost flat.",
+        "3": "Go to t = −0.50. There are two wells at m = 0.50 and −0.50, and the hump is 0.063 high. Now switch from one to the other.",
+        "4": "Compare t = −0.25 with t = −1.00. Four times the distance gives twice the order parameter, 0.35 and 0.71: that is the exponent 1/2."
+      },
+      "limits": "This is a mean-field picture: one value of m for the whole system. Near the critical point real matter has patches of many sizes, and the real curve rises more steeply from zero than the one on the second graph, with an exponent near 0.326. For a fluid the two wells stand for liquid and vapour, and m for the density minus its critical value."
+    }
+  },
+  "rgFlow": {
+    "ariaAt": "A map of models with a fixed point in the middle. Seven models start at the critical temperature with different details, and step by step all of them move into the fixed point",
+    "ariaOff": "A map of models with a fixed point in the middle. Seven models start slightly away from the critical temperature. They first approach the fixed point and are then carried off sideways",
+    "fixed": "fixed point",
+    "detail": "detail",
+    "distance": "distance from T_c",
+    "step": "Steps",
+    "spread": "Spread of detail",
+    "reach": "Largest distance from T_c",
+    "offMap": "off the map",
+    "offset": "Start",
+    "guide": {
+      "items": {
+        "models": {
+          "label": "Seven models",
+          "text": "Each ring is where a model starts and each dot where it is now. They differ in u, which stands for all the details that set one substance apart from another."
+        },
+        "fixed": {
+          "label": "Fixed point",
+          "text": "The one model that a step leaves as it was."
+        },
+        "step": {
+          "label": "Steps",
+          "text": "At each step the smallest patches are averaged away and the picture is shrunk back to its old scale. Drag to any step."
+        },
+        "spread": {
+          "label": "Spread of detail",
+          "text": "How far apart the seven models are in u."
+        },
+        "reach": {
+          "label": "Largest distance from T_c",
+          "text": "The largest t among the seven models. Each step multiplies a small t by about 1.6."
+        },
+        "offset": {
+          "label": "Start",
+          "text": "The reduced temperature at which all seven begin. Zero is exactly the critical temperature."
+        }
+      },
+      "formulas": {
+        "map": "One step near the fixed point: t grows, u shrinks.",
+        "nu": "How such a factor gives a critical exponent, if a step shrinks lengths by b."
+      },
+      "try": {
+        "1": "Leave the start at zero and press play. After 5 steps the spread has fallen from 4.50 to 0.05. All seven end in the fixed point.",
+        "2": "Set the start to +0.004 and play again. The models gather near the fixed point first, then leave together. The first is off the map at step 11.",
+        "3": "Try −0.004. They leave on the other side, towards the ordered state.",
+        "4": "Set the start to +0.020. The nearer to the critical temperature a system begins, the longer it stays near the fixed point, and here the stay is short."
+      },
+      "limits": "This is a toy map with made-up numbers, 1.6 and 0.4, chosen to show the structure. It is not computed from any substance, and no measured exponent follows from it. A real calculation has many directions, not two."
+    }
+  },
+  "sealedTube": {
+    "aria": "A closed tube of carbon dioxide with liquid under vapour, beside a graph in which the densities of the two meet at 31 °C",
+    "densityAxis": "density (kg/m³)",
+    "liquidName": "liquid",
+    "vapourName": "vapour",
+    "contents": "In the tube",
+    "liquid": "Liquid",
+    "vapour": "Vapour",
+    "share": "Liquid fills",
+    "temperature": "Temperature",
+    "filling": "Mean density",
+    "states": {
+      "two": "two phases",
+      "liquid": "all liquid",
+      "vapour": "all vapour",
+      "one": "one fluid"
+    },
+    "guide": {
+      "items": {
+        "contents": {
+          "label": "In the tube",
+          "text": "Two phases with a surface between them, or a single one. Above the critical temperature the word liquid or vapour no longer means anything, so the figure says one fluid."
+        },
+        "liquid": {
+          "label": "Liquid",
+          "text": "Density of the liquid. It expands as it is warmed, so its curve comes down."
+        },
+        "vapour": {
+          "label": "Vapour",
+          "text": "Density of the vapour over the liquid. More and more molecules crowd into it, so its curve goes up."
+        },
+        "share": {
+          "label": "Liquid fills",
+          "text": "The part of the tube below the surface. The tube is closed, so the masses of liquid and vapour must always add up to what was put in."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "The whole tube is warmed evenly and slowly, from 0 to 35 °C."
+        },
+        "filling": {
+          "label": "Mean density",
+          "text": "How much carbon dioxide was sealed in, divided by the volume of the tube. It is the dashed line in the graph. The middle choice is the critical density."
+        }
+      },
+      "formulas": {
+        "balance": "Mass is conserved: x is the part of the volume that is liquid, and the bar means the average over the whole tube."
+      },
+      "try": {
+        "1": "Keep the critical filling and warm the tube from 20 °C. The surface hardly moves. At 31.0 °C it is gone, with fluid of equal density above and below.",
+        "2": "Choose 600 kg/m³ and warm again. The liquid expands until it fills the tube, at 29.9 °C. The surface leaves at the top.",
+        "3": "Choose 330 kg/m³. Now the liquid boils away, and the last of it is gone at 29.6 °C.",
+        "4": "Watch the two dots in the graph. In every case the same two curves are followed; only the dashed line differs."
+      },
+      "limits": "The densities are the NIST values for carbon dioxide, interpolated between nine temperatures, which is good to 4 kg/m³. The bend of the surface is drawn larger than life and shrinks with the density difference. The cloudiness close to the critical point and the pull of gravity are left out."
+    }
+  },
+  "densityIsobars": {
+    "aria": "Density of carbon dioxide against temperature at seven pressures: the three lowest curves break where the liquid boils, the others are unbroken",
+    "densityAxis": "density (kg/m³)",
+    "criticalPoint": "critical point",
+    "density": "Density",
+    "boils": "Boils at",
+    "jump": "Jump",
+    "never": "never",
+    "none": "none",
+    "temperature": "Temperature",
+    "pressure": "Pressure, MPa",
+    "guide": {
+      "items": {
+        "density": {
+          "label": "Density",
+          "text": "Mass of one cubic metre at the chosen temperature and pressure."
+        },
+        "boils": {
+          "label": "Boils at",
+          "text": "The temperature at which liquid and vapour exist side by side at this pressure. Above 7.38 MPa there is none."
+        },
+        "jump": {
+          "label": "Jump",
+          "text": "Liquid minus vapour density at the boiling point, dashed in the graph. It shrinks as the pressure rises and is zero at the critical point."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Moves the dot along the chosen curve, from 280 to 330 K, that is 7 to 57 °C."
+        },
+        "pressure": {
+          "label": "Pressure",
+          "text": "The pressure at which the fluid is warmed. 7.38 MPa is the critical pressure."
+        }
+      },
+      "formulas": {
+        "steep": "At the critical point the curve stands upright: the slightest warming changes the density a great deal."
+      },
+      "try": {
+        "1": "Warm the liquid at 6 MPa. At 295.1 K it boils, and the density falls from 751 to 211 kg/m³ at one temperature.",
+        "2": "Choose 6.8 MPa. It boils later, at 300.6 K, and the jump is smaller, 390 kg/m³.",
+        "3": "Choose 7.38 MPa. The jump is gone, but at 304.1 K the curve is vertical.",
+        "4": "Choose 11 MPa. The dense fluid thins out to less than half its density without boiling at all."
+      },
+      "limits": "The curves are the NIST tables for carbon dioxide, thinned out and joined by straight lines that stay within 2.5 kg/m³ of the full table."
+    }
+  },
+  "exponentDial": {
+    "aria": "Nine measured density differences of xenon and a power law with exponent {beta} laid as close to them as it can go",
+    "curve": "Curve",
+    "miss": "Typical miss",
+    "tenfold": "Ten times closer",
+    "beta": "Exponent beta",
+    "axes": "Axes",
+    "plain": "even",
+    "log": "logarithmic",
+    "guide": {
+      "items": {
+        "points": {
+          "label": "Points",
+          "text": "Liquid minus vapour density of xenon at nine temperatures, in units of its critical density. The values are from the NIST tables."
+        },
+        "curve": {
+          "label": "Curve",
+          "text": "The power law with your exponent. The number in front is chosen for you, so that the curve comes as close to the points as this exponent allows. x is the distance below the critical temperature as a fraction of it."
+        },
+        "miss": {
+          "label": "Typical miss",
+          "text": "How far a point usually lies from the curve, as a share of its value. The first point, nearer than 1 %, is not counted."
+        },
+        "tenfold": {
+          "label": "Ten times closer",
+          "text": "What the density difference is multiplied by when the distance to the critical temperature becomes ten times smaller."
+        },
+        "beta": {
+          "label": "Exponent β",
+          "text": "The power itself, from 0.1 to 1."
+        },
+        "axes": {
+          "label": "Axes",
+          "text": "Even steps, or steps that each multiply by the same number. On logarithmic axes a power law is a straight line and the exponent is its slope."
+        }
+      },
+      "formulas": {
+        "law": "The power law. x is the distance below the critical temperature, as a fraction.",
+        "log": "The same law after taking logarithms: a straight line of slope β."
+      },
+      "try": {
+        "1": "Start at β = 0.5, the value of the first theories. The curve misses the points by 18 %. It is too low near the critical point and too high far away.",
+        "2": "Lower β until the miss is smallest. That happens near 0.35, with less than 1 %.",
+        "3": "Change to logarithmic axes. The curve is now a straight line, and β turns it.",
+        "4": "Set β = 1. On even axes the curve becomes a straight line that misses the points by far. The real curve comes in steeply, because β is below 1."
+      },
+      "limits": "Between 1 % and 30 % below the critical temperature the best value is 0.352. This is an average over a wide range. Experiments much closer to the critical point give about 0.326, the value of the pure power law."
+    }
+  },
+  "lightThroughFluid": {
+    "aria": "Share of red, green and blue light that crosses carbon dioxide against the distance from its critical temperature: all three fall towards it, blue first",
+    "axis": "light that gets through",
+    "red": "Red, 650 nm",
+    "green": "Green, 550 nm",
+    "blue": "Blue, 450 nm",
+    "distance": "Distance from T_c",
+    "length": "Depth of the cell",
+    "guide": {
+      "items": {
+        "red": {
+          "label": "Red light",
+          "text": "Share of a beam of wavelength 650 nm that crosses the cell without being thrown aside."
+        },
+        "green": {
+          "label": "Green light",
+          "text": "The same for 550 nm."
+        },
+        "blue": {
+          "label": "Blue light",
+          "text": "The same for 450 nm. Short waves are scattered most."
+        },
+        "strip": {
+          "label": "Strip",
+          "text": "What is left of white light behind the cell, mixed from the three shares."
+        },
+        "distance": {
+          "label": "Distance from T_c",
+          "text": "How far the fluid is above its critical temperature, from 10 K to 1 mK. Each step along the axis is ten times closer."
+        },
+        "length": {
+          "label": "Depth of the cell",
+          "text": "How much fluid the light has to cross."
+        }
+      },
+      "formulas": {
+        "loss": "The beam weakens exponentially with the depth L. τ is the loss per metre.",
+        "blue": "Far from the critical point the loss goes as the inverse fourth power of the wavelength, as in the sky."
+      },
+      "try": {
+        "1": "Look at 1 K with a cell of 1 cm. Between 96 % and 99 % of the light gets through, and the fluid looks clear.",
+        "2": "Go to 100 mK. 86 % of the red light still crosses, but only 55 % of the blue. What comes through is tinted like a sunset.",
+        "3": "Go to 10 mK. Hardly any blue is left, 3.5 %, and the strip darkens.",
+        "4": "Go back to 1 K and choose 10 cm. Ten times as much fluid shows the tint that 1 cm did not."
+      },
+      "limits": "Computed for carbon dioxide at its critical density from its measured constants. Each photon is taken to be lost at its first scattering. In a real cell close to the critical point much of the light is scattered many times and comes out as a white glow, which is what makes the fluid look milky. Gravity is left out."
+    }
+  },
+  "threeLattices": {
+    "aria": {
+      "temperature": "Magnetisation against temperature for three lattices: three similar curves that fall to zero at 1.52, 2.27 and 3.64",
+      "distance": "The same magnetisations against the distance from each critical temperature on logarithmic axes: three nearly equal lines of slope one eighth"
+    },
+    "honeycomb": "honeycomb",
+    "square": "square",
+    "triangular": "triangular",
+    "magnetisation": "magnetisation m",
+    "slope": "Slope here",
+    "distance": "(T_c − T)/T_c",
+    "lattice": "Lattice",
+    "axes": "Against",
+    "views": {
+      "temperature": "temperature",
+      "distance": "distance from T_c"
+    },
+    "guide": {
+      "items": {
+        "honeycomb": {
+          "label": "Honeycomb",
+          "text": "Every atom has three neighbours. Magnetisation at the chosen distance from its critical temperature."
+        },
+        "square": {
+          "label": "Square",
+          "text": "Every atom has four neighbours."
+        },
+        "triangular": {
+          "label": "Triangular",
+          "text": "Every atom has six neighbours, so order survives to a higher temperature."
+        },
+        "critical": {
+          "label": "T_c",
+          "text": "Critical temperature of the chosen lattice, in units of the coupling J between neighbours divided by Boltzmann's constant."
+        },
+        "slope": {
+          "label": "Slope here",
+          "text": "Slope of the chosen curve on logarithmic axes, at the chosen distance. It is the exponent that a measurement there would give."
+        },
+        "distance": {
+          "label": "Distance",
+          "text": "How far below the critical temperature the dots stand, as a fraction of it. The slider moves towards the critical point."
+        },
+        "lattice": {
+          "label": "Lattice",
+          "text": "Marks one of the three."
+        },
+        "axes": {
+          "label": "Against",
+          "text": "Temperature on even axes, or distance from the critical temperature on logarithmic ones."
+        }
+      },
+      "formulas": {
+        "law": "The law close to each critical point. Only the number A in front depends on the lattice.",
+        "critical": "The three critical temperatures, in the order honeycomb, square, triangular."
+      },
+      "try": {
+        "1": "Look at the three curves against temperature. They end at 1.519, 2.269 and 3.641, so the lattice matters a great deal.",
+        "2": "Change to distance from T_c. The three curves nearly coincide and run parallel.",
+        "3": "Move the distance from 0.1 to 0.0001. The slope goes from about 0.10 to 0.125 on every lattice.",
+        "4": "At 0.0001 compare the three values: 0.396, 0.387 and 0.381. The constants in front differ by a few percent, the exponent does not."
+      },
+      "limits": "These are exact formulas for infinite lattices without a magnetic field, not a simulation. All neighbours are coupled equally strongly. The three lattices are flat; in three dimensions the exponent is 0.326."
+    }
+  },
+  "tinyLattice": {
+    "aria": "Sixteen up and down spins with an energy of {energy} J, and a bar chart of the chance of every energy at the chosen temperature",
+    "latticeTitle": "Tap a spin",
+    "chanceAxis": "Share",
+    "energyAxis": "Energy (J)",
+    "energy": "Energy",
+    "m": "Magnetisation m",
+    "states": "States with this energy",
+    "chance": "Chance of this energy",
+    "order": "Mean size of m",
+    "temperature": "Temperature (T)",
+    "up": "All up",
+    "mixed": "Mixed",
+    "checkerboard": "Checkerboard",
+    "guide": {
+      "items": {
+        "energy": {
+          "label": "Energy",
+          "text": "The energy of the pattern you see. Each of the 32 neighbouring pairs gives −J if it agrees and +J if it does not. Strokes mark the pairs that disagree. Opposite edges are joined, so a pair across an edge is marked on both edges."
+        },
+        "m": {
+          "label": "Magnetisation m",
+          "text": "The average of the sixteen spins of this pattern, from −1 to +1."
+        },
+        "states": {
+          "label": "States with this energy",
+          "text": "How many of the 65,536 possible patterns have the same energy. The outlined bars show this number as a share of all patterns."
+        },
+        "chance": {
+          "label": "Chance of this energy",
+          "text": "The chance of finding the lattice at this energy at the chosen temperature: the number of patterns, each weighed by its Boltzmann factor. The filled bars show it, with a small pointer at the energy of your pattern."
+        },
+        "order": {
+          "label": "Mean size of m",
+          "text": "The average size of the magnetisation over all patterns, weighed in the same way."
+        },
+        "temperature": {
+          "label": "Temperature (T)",
+          "text": "From 0.5 to 8, in units of J/k. It changes the weights, not the patterns."
+        },
+        "patterns": {
+          "label": "All up, Mixed, Checkerboard",
+          "text": "Three patterns to start from: the lowest energy, an energy of zero, and the highest one."
+        }
+      },
+      "formulas": {
+        "energy": "The energy: minus J for every pair that agrees, plus J for every pair that does not.",
+        "chance": "The chance of an energy E that Ω patterns share. Z is the sum over all energies."
+      },
+      "try": {
+        "1": "Press All up and turn over one spin. Four pairs now disagree, and the energy rises by 8 J, from −32 J to −24 J.",
+        "2": "Press Checkerboard. Every pair disagrees. Only two of the 65,536 patterns have this energy.",
+        "3": "Press Mixed. The energy is 0, and 20,524 patterns share it. At T = 2.0 the lattice is found there only 0.1% of the time.",
+        "4": "Set T to 1.0, then to 4.0. At 1.0 the two uniform patterns take 99.4% of the time. At 4.0 they take 3%, and the most likely energy is −8 J."
+      },
+      "limits": "Every bar is exact: the figure counts all the patterns. That is possible only because the lattice is so small. With 32 × 32 spins there would be about 10³⁰⁸ patterns. So small a lattice has no sharp critical temperature; its order fades gradually."
+    }
+  },
+  "magnetCurves": {
+    "aria": "Magnetisation of iron, cobalt, nickel and gadolinium against temperature. Each curve starts full, falls slowly at first and then steeply to zero at the Curie temperature",
+    "magnetisationAxis": "Magnetisation of a domain",
+    "kelvinAxis": "Temperature (K)",
+    "shareAxis": "T ÷ Curie temperature",
+    "iron": "Iron",
+    "cobalt": "Cobalt",
+    "nickel": "Nickel",
+    "gadolinium": "Gadolinium",
+    "temperature": "Temperature",
+    "axis": "Axis",
+    "inKelvin": "Kelvin",
+    "inShare": "Share of T_c",
+    "guide": {
+      "items": {
+        "iron": {
+          "label": "Iron",
+          "text": "Its magnetisation inside a domain, as a share of the value at absolute zero. The Curie temperature is 1043 K."
+        },
+        "cobalt": {
+          "label": "Cobalt",
+          "text": "The Curie temperature is 1388 K, the highest of all the elements. Other sources give up to 1400 K."
+        },
+        "nickel": {
+          "label": "Nickel",
+          "text": "The Curie temperature is 627 K."
+        },
+        "gadolinium": {
+          "label": "Gadolinium",
+          "text": "The Curie temperature is 292 K, that of a cool room."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "From absolute zero to 1500 K. The dots mark the four metals at this temperature."
+        },
+        "axis": {
+          "label": "Axis",
+          "text": "Plots the curves against the temperature in kelvin, or against the temperature divided by each metal's own Curie temperature."
+        }
+      },
+      "formulas": {
+        "curve": "The curve drawn for each metal. The exponent a is 3.0 for iron, 2.7 for cobalt and nickel, and 2.05 for gadolinium."
+      },
+      "try": {
+        "1": "At 300 K iron, cobalt and nickel keep 95% or more of their magnetisation. Gadolinium has lost all of it.",
+        "2": "Lower the temperature to 290 K. Gadolinium is a weak magnet again.",
+        "3": "Raise it to 620 K, then to 630 K. Nickel falls from 27% to nothing in ten degrees.",
+        "4": "Switch the axis to the share of the Curie temperature. Cobalt and nickel fall on one curve, although one is twice as hot as the other."
+      },
+      "limits": "The curves are a simple formula fitted to published measurements, not the measurements themselves. Close to absolute zero and very close to the Curie temperature the real curves differ a little from it. They describe the inside of one domain. A whole piece of metal can show less, or nothing, because its domains point in different directions."
+    }
+  },
+  "fieldSwing": {
+    "aria": "A lattice of up and down spins at temperature {temperature} J/k in a field that swings, and its magnetisation against the field",
+    "latticeTitle": "64 × 64 spins",
+    "magnetisationAxis": "Magnetisation m",
+    "fieldAxis": "Field h (J)",
+    "field": "Field h",
+    "now": "m now",
+    "left": "Left at zero field",
+    "undo": "Field that undoes it",
+    "temperature": "Temperature (T)",
+    "guide": {
+      "items": {
+        "field": {
+          "label": "Field h",
+          "text": "The energy that a spin gains by pointing along the field, in units of J. It rises to +1.5, falls to −1.5 and rises again."
+        },
+        "now": {
+          "label": "m now",
+          "text": "The average of the 4096 spins at this moment. Full cells are up, faint cells are down. The bright dot shows it on the graph."
+        },
+        "left": {
+          "label": "Left at zero field",
+          "text": "The size of the magnetisation when the field last passed through zero. Engineers call it the remanence."
+        },
+        "undo": {
+          "label": "Field that undoes it",
+          "text": "The size of the opposing field at which the magnetisation last changed its sign. It is called the coercive field."
+        },
+        "temperature": {
+          "label": "Temperature (T)",
+          "text": "From 1 to 4, in units of J/k. The critical temperature of this lattice is 2.269. A change bends the run from where it is."
+        }
+      },
+      "formulas": {
+        "energy": "The energy: neighbours that agree and spins along the field both lower it."
+      },
+      "try": {
+        "1": "Let the field swing at T = 1.5. The magnetisation stays near 1 when the field returns to zero, and it takes a field of about −0.57 J to turn the lattice over.",
+        "2": "Watch the lattice at that moment. A few patches turn first and then grow through the rest.",
+        "3": "Set T to 1.0 and replay. The loop becomes wider: a cold magnet is harder to turn.",
+        "4": "Set T to 4.0. The magnetisation follows the field up and down almost on one line, and nothing is left at zero field. This is a paramagnet."
+      },
+      "limits": "This is an Ising lattice following Glauber's rule, not a piece of iron. The width of the loop depends on how fast the field swings; a slower swing gives a narrower one. In a real magnet the loop is set mostly by domain walls that catch on grains and flaws. Just above the critical temperature a little of the loop remains, because the lattice cannot follow the field in time."
+    }
+  },
+  "silverBeam": {
+    "ariaSpin": "Silver atoms pass between two magnet poles and land on a plate in two separate traces",
+    "ariaArrows": "Atoms with freely pointing magnets pass between two magnet poles and land on a plate in one broad trace",
+    "oven": "Oven",
+    "magnet": "Magnet",
+    "plate": "Plate",
+    "heightAxis": "Height (mm)",
+    "countAxis": "Atoms at each height",
+    "landed": "Atoms landed",
+    "apart": "Traces apart",
+    "middle": "In the middle",
+    "gradient": "Change of the field",
+    "rule": "Atoms",
+    "spin": "Spin ½",
+    "arrows": "Free arrows",
+    "guide": {
+      "items": {
+        "landed": {
+          "label": "Atoms landed",
+          "text": "The number of atoms on the plate so far, out of 2000. The plate is shown face on, and the bars count the atoms at each height."
+        },
+        "apart": {
+          "label": "Traces apart",
+          "text": "The distance between the middle of the upper trace and the middle of the lower one, half of the atoms of a trace lying on each side. Dashed lines mark the two middles."
+        },
+        "middle": {
+          "label": "In the middle",
+          "text": "The share of the atoms that land within 0.02 mm of the straight path."
+        },
+        "gradient": {
+          "label": "Change of the field",
+          "text": "How fast the strength of the field changes with height. The push on an atom is proportional to it. Stern and Gerlach had about 10 T/cm."
+        },
+        "rule": {
+          "label": "Atoms",
+          "text": "Spin ½ is what nature does: the magnet of each atom counts as fully up or fully down. Free arrows are what the older physics expected: little magnets that point in all directions."
+        },
+        "run": {
+          "label": "Time",
+          "text": "The atoms arrive one after another. Drag to go back and forth."
+        }
+      },
+      "formulas": {
+        "force": "The force on an atom: the part of its magnetic moment along the field, times the change of the field with height.",
+        "values": "The only two values that a measurement gives for silver. μ_B is the Bohr magneton."
+      },
+      "try": {
+        "1": "Let the atoms land with 10 T/cm. Two traces form, about 0.19 mm apart. Stern and Gerlach saw 0.2 mm.",
+        "2": "Look at the middle, where the plate stays almost clean: 1% of the atoms land there.",
+        "3": "Switch to Free arrows. Now the middle is the place where most atoms land, about a quarter of them within 0.02 mm.",
+        "4": "Set the field change to 0. Both kinds of atoms make the same thin line. The two traces need a field that is stronger on one side."
+      },
+      "limits": "The numbers of the experiment of 1922 are used: an oven at 1000 °C, a magnet of 3.5 cm and slits of 0.03 mm. The plate stands directly behind the magnet. Atoms leave the oven with different speeds, and slow ones are deflected more, so the traces are blurred. A few very slow atoms land outside the part of the plate that is shown. The sketch of the apparatus is not to scale. In the real pictures the traces met at their ends, because the field was not the same across the whole beam."
+    }
+  },
+  "turnedMagnet": {
+    "aria": "One hundred atoms measured by a magnet turned by {angle} degrees: {counted} are found up. A curve shows the share against the angle",
+    "atomsTitle": "100 atoms after magnet 2",
+    "shareAxis": "Found up",
+    "angleAxis": "Angle between the magnets",
+    "chance": "Chance of up",
+    "counted": "Counted up",
+    "mean": "Average result",
+    "angle": "Angle",
+    "fresh": "Fresh 100 atoms",
+    "guide": {
+      "items": {
+        "chance": {
+          "label": "Chance of up",
+          "text": "The chance that an atom from the upper beam of the first magnet is found up by the second one. The curve shows it for every angle."
+        },
+        "counted": {
+          "label": "Counted up",
+          "text": "The number of the hundred atoms that were found up. The filled dot on the graph shows it. It scatters about the curve, as counts of random events do."
+        },
+        "mean": {
+          "label": "Average result",
+          "text": "The average of the results if up counts as +ħ/2 and down as −ħ/2. It is the cosine of the angle, the value a tilted arrow would have."
+        },
+        "angle": {
+          "label": "Angle",
+          "text": "How far the second magnet is turned against the first. All arrows in the picture lie along the second magnet, one way or the other."
+        },
+        "fresh": {
+          "label": "Fresh 100 atoms",
+          "text": "Sends another hundred atoms from the upper beam of the first magnet."
+        }
+      },
+      "formulas": {
+        "chance": "The chance of finding a spin one half up along a direction turned by θ."
+      },
+      "try": {
+        "1": "Set the angle to 0°. All hundred atoms are found up. A second look along the same direction repeats the first result.",
+        "2": "Set it to 90°. Each atom now has an even chance. The first result says nothing about the second.",
+        "3": "Set it to 60° and press Fresh 100 atoms a few times. The count stays near 75 but is seldom exactly 75.",
+        "4": "Set it to 180°. No atom is found up. The second magnet is upside down, so its up is the first one's down."
+      },
+      "limits": "The atoms are simulated with a random number for each, and both magnets are taken to sort perfectly. The arrows show results, not the direction of the spin before it was measured. The atoms do not affect one another."
+    }
+  },
+  "piPoints": {
+    "aria": "Random points in a square with a quarter circle, and the value of pi estimated from them, which approaches 3.14 slowly as the number of points grows",
+    "squareTitle": "Random points",
+    "estimateAxis": "Estimate of π",
+    "numberAxis": "Number of points",
+    "points": "Points",
+    "inside": "Inside the arc",
+    "estimate": "Estimate of π",
+    "error": "Typical error",
+    "fresh": "Fresh run",
+    "guide": {
+      "items": {
+        "points": {
+          "label": "Points",
+          "text": "How many points have been placed. Each has two random coordinates between 0 and 1."
+        },
+        "inside": {
+          "label": "Inside the arc",
+          "text": "How many lie closer to the corner than one side of the square. The quarter circle covers π/4 of the square, about 78.5%."
+        },
+        "estimate": {
+          "label": "Estimate of π",
+          "text": "Four times the share of the points inside. The line shows how it changed as the points came in."
+        },
+        "error": {
+          "label": "Typical error",
+          "text": "The distance from π within which about two thirds of all runs lie. The shaded band shows it. It shrinks as one over the square root of the number of points."
+        },
+        "run": {
+          "label": "Time",
+          "text": "The number of points grows tenfold every three seconds, up to 10,000."
+        },
+        "fresh": {
+          "label": "Fresh run",
+          "text": "Starts again with other random numbers."
+        }
+      },
+      "formulas": {
+        "estimate": "The estimate: four times the share of the points inside the quarter circle.",
+        "error": "Its typical error after N points."
+      },
+      "try": {
+        "1": "Stop near 10 points. The estimate can be off by half a unit.",
+        "2": "Let the run go on to 100, 1000 and 10,000. The typical error falls from 0.16 to 0.05 to 0.016.",
+        "3": "Press Fresh run several times. The line starts in a different place each time and ends in the same narrow band.",
+        "4": "Note what the last decimal costs. One more correct digit takes a hundred times as many points."
+      },
+      "limits": "The points come from a computer's random number generator, which is a fixed recipe whose results only look random. The first run happens to end at 3.142, closer to π than one can expect of 10,000 points. The axis of the graph is logarithmic. Nobody computes π in this way in earnest: the figure shows the method, not a good use of it."
+    }
+  },
+  "vapourBalance": {
+    "aria": "A closed vessel with water and a movable lid beside a graph of pressure against time. The space above the water starts empty. The pressure rises quickly, then more slowly, and levels off at the vapour pressure, where evaporation and condensation are equal.",
+    "timeAxis": "time (ms)",
+    "limitTag": "vapour pressure",
+    "pressure": "pressure now",
+    "limit": "vapour pressure",
+    "evaporation": "evaporates",
+    "condensation": "condenses",
+    "temperature": "Temperature",
+    "height": "Space above",
+    "guide": {
+      "items": {
+        "pressure": {
+          "label": "Pressure now",
+          "text": "Pressure of the vapour above the water. It starts at zero, because the space was empty."
+        },
+        "limit": {
+          "label": "Vapour pressure",
+          "text": "The level at which the pressure stops rising. Only the temperature sets it."
+        },
+        "evaporation": {
+          "label": "Evaporates",
+          "text": "Mass of water that leaves each square metre of the surface in a second. It depends on the temperature and not on how much vapour is already there."
+        },
+        "condensation": {
+          "label": "Condenses",
+          "text": "Mass of vapour that strikes the surface and returns to the liquid. It grows with the pressure until it equals the evaporation."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Temperature of the water, the vapour and the walls, kept fixed during the run."
+        },
+        "height": {
+          "label": "Space above",
+          "text": "Height of the space between the water and the lid. The lid is held in place during the run."
+        },
+        "run": {
+          "label": "Time",
+          "text": "Five thousandths of a second of real time, slowed down two thousand times."
+        }
+      },
+      "formulas": {
+        "rate": "Mass of vapour that strikes one square metre each second at pressure P. M is the molar mass.",
+        "fill": "The pressure approaches its limit. The time τ is proportional to the height of the space."
+      },
+      "try": {
+        "1": "Play at 40 °C. The pressure levels off at 7.39 kPa, when both rates are 7.75 kg/(m²·s).",
+        "2": "Double the space to 20 cm. The pressure rises half as fast and ends at the same 7.39 kPa.",
+        "3": "Set 60 °C. The limit is now 19.95 kPa, almost three times as high."
+      },
+      "limits": "The dots are a sketch: their number follows the real density of the vapour, but each stands for an enormous number of molecules, and their speeds are not to scale. The model assumes that every molecule that strikes the water is caught, and that the water does not cool as it evaporates. With air in the vessel the same pressure of vapour is reached far more slowly."
+    }
+  },
+  "vapourCurves": {
+    "aria": "Graph of vapour pressure against temperature for ether, ethanol and water. All three curves rise ever more steeply. A level line marks the pressure outside, and each curve crosses it at the boiling point of its liquid.",
+    "pressureAxis": "vapour pressure (kPa)",
+    "temperatureAxis": "temperature (°C)",
+    "ether": "ether",
+    "ethanol": "ethanol",
+    "water": "water",
+    "outside": "pressure outside",
+    "etherBoils": "ether boils at",
+    "ethanolBoils": "ethanol boils at",
+    "waterBoils": "water boils at",
+    "setOutside": "Pressure outside",
+    "guide": {
+      "items": {
+        "outside": {
+          "label": "Pressure outside",
+          "text": "The dashed level line: the pressure on the surface of the liquid, usually that of the air."
+        },
+        "ether": {
+          "label": "Ether",
+          "text": "Diethyl ether, drawn with long dashes. Its molecules hold one another weakly, so its vapour pressure is high."
+        },
+        "ethanol": {
+          "label": "Ethanol",
+          "text": "Drinking alcohol, drawn with dots."
+        },
+        "water": {
+          "label": "Water",
+          "text": "The solid curve. Water has the lowest vapour pressure of the three and the highest boiling point."
+        },
+        "setOutside": {
+          "label": "Pressure outside",
+          "text": "From 30 kPa, about the pressure on the summit of Everest, to 150 kPa. One standard atmosphere is 101.325 kPa."
+        }
+      },
+      "formulas": {
+        "boil": "A liquid boils at the temperature at which its vapour pressure equals the pressure outside.",
+        "fit": "The Antoine equation, fitted to measurements on each liquid. A, B and C are numbers for that liquid."
+      },
+      "try": {
+        "1": "At 101 kPa ether boils at 34 °C, ethanol at 78 °C and water at 100 °C.",
+        "2": "Go down to 30 kPa. Water boils at 69 °C and ether at 4 °C.",
+        "3": "Go up to 150 kPa. All three boiling points rise, water's to 111 °C."
+      },
+      "limits": "Water follows the equation of Wagner and Pruss. Ether and ethanol follow fits listed by NIST. The fit for ether was made below 20 °C and is continued here; it gives the measured boiling point to 0.1 °C. That for ethanol was made up to 78.5 °C and is continued to 90 °C."
+    }
+  },
+  "latentHeatLine": {
+    "aria": "Graph of vapour pressure on a logarithmic scale against one thousand divided by the temperature in kelvin. Acetone, ethanol, water and mercury each give a nearly straight falling line. Two points on the chosen line form a triangle whose steepness gives the latent heat.",
+    "pressureAxis": "vapour pressure (Pa)",
+    "inverseAxis": "1000 / T (1/K)",
+    "acetone": "acetone",
+    "ethanol": "ethanol",
+    "water": "water",
+    "mercury": "mercury",
+    "lowPressure": "P at cooler point",
+    "highPressure": "P at warmer point",
+    "latent": "L from the slope",
+    "measured": "L measured",
+    "liquid": "Liquid",
+    "setLow": "Cooler point",
+    "setHigh": "Warmer point",
+    "guide": {
+      "items": {
+        "low": {
+          "label": "P at the cooler point",
+          "text": "Vapour pressure at the lower of the two temperatures."
+        },
+        "high": {
+          "label": "P at the warmer point",
+          "text": "Vapour pressure at the higher of the two temperatures."
+        },
+        "latent": {
+          "label": "L from the slope",
+          "text": "Latent heat worked out from the two pressures and the two temperatures alone. No heat is measured."
+        },
+        "measured": {
+          "label": "L measured",
+          "text": "Latent heat at the liquid's normal boiling point, from published tables."
+        },
+        "liquid": {
+          "label": "Liquid",
+          "text": "Chooses the line that carries the two points. The other lines stay for comparison."
+        },
+        "setLow": {
+          "label": "Cooler point",
+          "text": "Moves the first point along the line. Low temperatures lie at large 1/T."
+        },
+        "setHigh": {
+          "label": "Warmer point",
+          "text": "Moves the second point along the line."
+        }
+      },
+      "formulas": {
+        "line": "With an ideal vapour and a constant latent heat, the logarithm of the pressure is a straight line in 1/T.",
+        "slope": "The same formula solved for the latent heat per mole. T₁ and T₂ are in kelvin."
+      },
+      "try": {
+        "1": "For water between 30 and 90 °C the slope gives 42.8 kJ/mol. The measured value at 100 °C is 40.7 kJ/mol.",
+        "2": "Choose mercury. At 25 °C its vapour pressure is ten thousand times lower than water's, but the method works just as well: 61.2 kJ/mol against 59.1.",
+        "3": "Choose acetone. The line is the least steep, and the latent heat is the smallest, 30.9 kJ/mol."
+      },
+      "limits": "The lines are not perfectly straight, because the latent heat falls as the temperature rises. The slope gives a mean over the chosen range, and the measured value belongs to the boiling point, so the two should differ by a few percent. The formula also treats the vapour as an ideal gas."
+    }
+  },
+  "sealedVessel": {
+    "aria": "A closed vessel holding liquid water and vapour, beside a map of pressure against temperature. While both phases are present the state moves along the coexistence curve. The point at which one phase disappears is marked, and so is the critical point where the curve ends.",
+    "liquid": "liquid",
+    "vapour": "vapour",
+    "fluid": "one fluid",
+    "criticalTag": "critical point",
+    "phases": "in the vessel",
+    "pressure": "pressure",
+    "level": "liquid, by volume",
+    "mass": "liquid, by mass",
+    "leaves": "one phase left at",
+    "filling": "Filled when cold",
+    "fill": {
+      "little": "0.5%",
+      "critical": "32%",
+      "full": "70%"
+    },
+    "temperature": "Temperature",
+    "state": {
+      "both": "liquid and vapour",
+      "vapour": "vapour only",
+      "liquid": "liquid only",
+      "fluid": "one fluid"
+    },
+    "guide": {
+      "items": {
+        "phases": {
+          "label": "In the vessel",
+          "text": "The phases present. The vessel is rigid and closed, so its volume and the mass of water never change."
+        },
+        "pressure": {
+          "label": "Pressure",
+          "text": "While both phases are there it is read from the curve. After the liquid has gone it is the pressure of the vapour alone, along the dashed line. For a vessel full of liquid it is not worked out."
+        },
+        "level": {
+          "label": "Liquid, by volume",
+          "text": "Share of the vessel that is liquid, drawn to scale."
+        },
+        "mass": {
+          "label": "Liquid, by mass",
+          "text": "Share of the water that is liquid. It is larger than the share by volume, since the liquid is denser."
+        },
+        "leaves": {
+          "label": "One phase left at",
+          "text": "Temperature at which the last liquid or the last vapour disappears, or the critical temperature. A ring marks it on the curve."
+        },
+        "curve": {
+          "label": "Coexistence curve",
+          "text": "All the pairs of temperature and pressure at which liquid water and its vapour stand side by side."
+        },
+        "filling": {
+          "label": "Filled when cold",
+          "text": "Share of the vessel filled with liquid at 20 °C. The mean densities are 5, 322 and 700 kg/m³."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Temperature of the whole vessel, raised slowly enough for the two phases to stay in balance."
+        }
+      },
+      "formulas": {
+        "level": "Share of the volume that is liquid. The bar marks the mean density: the mass of water divided by the volume of the vessel.",
+        "balance": "The condition for coexistence. The chemical potential, the Gibbs energy per molecule, is the same in both phases."
+      },
+      "try": {
+        "1": "Start with 0.5% at 100 °C. The pressure is 101 kPa, and 88% of the water is still liquid.",
+        "2": "Heat it past 179 °C. The last drop is gone, and the point leaves the curve and climbs much more slowly.",
+        "3": "Choose 70% and heat. The liquid swells, and at 306 °C it fills the whole vessel. In a real vessel the pressure would now shoot up.",
+        "4": "Choose 32%. The surface stays near the middle and the point follows the curve to its end, 374 °C, where the surface disappears."
+      },
+      "limits": "Pressures and densities on the curve are the published equations of Wagner and Pruss. After the liquid is gone the vapour is treated as an ideal gas from that point on, which is good to several percent. The vessel does not stretch, and the pressure axis is logarithmic. Never heat water in a closed vessel that was not built for it."
+    }
+  },
+  "moltenLayers": {
+    "aria": "A side view of ice in six double layers of molecules with vapour above. The lower layers form a regular lattice. The outermost layer, and above minus 16 degrees Celsius the second one too, have lost the pattern and move about.",
+    "vapourTag": "vapour",
+    "filmTag": "premelted film",
+    "iceTag": "ice crystal",
+    "layers": "molten double layers",
+    "thickness": "film",
+    "neighbours": "neighbours in the crystal",
+    "second": "second layer melts at",
+    "temperature": "Temperature",
+    "guide": {
+      "items": {
+        "layers": {
+          "label": "Molten double layers",
+          "text": "Number of double layers that have lost the order of the crystal."
+        },
+        "thickness": {
+          "label": "Film",
+          "text": "Their thickness, at 0.37 nm for each double layer."
+        },
+        "neighbours": {
+          "label": "Neighbours in the crystal",
+          "text": "Inside ice every molecule is bonded to four others. A molecule at the surface has fewer, so it comes loose more easily."
+        },
+        "second": {
+          "label": "Second layer melts at",
+          "text": "The step seen in the experiment, 257 K, on the flat face of the crystal."
+        },
+        "crystal": {
+          "label": "Ice crystal",
+          "text": "The ordered part. Its molecules shake but keep their places."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "All of the range lies below the melting point of ice, 0 °C."
+        }
+      },
+      "formulas": {
+        "surface": "The reason for a film. The bare surface of a solid (sv) can cost more energy than two surfaces, solid to liquid (sl) and liquid to vapour (lv), together."
+      },
+      "try": {
+        "1": "At −25 °C only the outermost double layer has lost its order.",
+        "2": "Warm the ice past −16 °C. The second double layer gives way as well, sixteen degrees below the melting point."
+      },
+      "limits": "A drawing, not a simulation. The step at 257 K and the number of layers come from an experiment with laser light and a computer model of the same surface, both published in 2017. The motion is slowed enormously, and one of the four bonds of each molecule points out of the page. The film is not ordinary water: it stays partly ordered by the ice below. Above −3 °C, where the film grows further, methods disagree, so the slider stops there."
+    }
+  },
+  "filmThickness": {
+    "aria": "Graph with logarithmic axes. The thickness of the film on ice is plotted against the distance below the melting point. Eleven published estimates by seven methods are scattered between less than one and eighty nanometres. A dashed line shows a film that thickens as the cube root law predicts.",
+    "thicknessAxis": "film thickness (nm)",
+    "belowAxis": "degrees below melting",
+    "estimate": "estimates",
+    "source": "how",
+    "law": "law at",
+    "method": "Method",
+    "one": "Law: film at −1 °C",
+    "methods": {
+      "protons": "protons",
+      "xray": "X-rays",
+      "light": "light",
+      "tip": "fine tip",
+      "absorption": "X-ray absorption",
+      "vibration": "vibrations",
+      "simulation": "simulation"
+    },
+    "sources": {
+      "protons": "proton scattering, 1978",
+      "xray": "X-ray scattering, 1995",
+      "light": "reflected light, 1987 and 1993",
+      "tip": "atomic force microscope, 2000",
+      "absorption": "electrons set free by X-rays, 2002",
+      "vibration": "laser light on surface bonds, 2017",
+      "simulation": "computer model of the molecules"
+    },
+    "guide": {
+      "items": {
+        "estimate": {
+          "label": "Estimates",
+          "text": "The thickness reported with the chosen method, with the temperature it belongs to."
+        },
+        "source": {
+          "label": "How",
+          "text": "The kind of measurement. Each reacts to a different property of the film: its order, its density, its bonds or its softness."
+        },
+        "law": {
+          "label": "Law",
+          "text": "Thickness of the dashed curve ten degrees below the melting point."
+        },
+        "method": {
+          "label": "Method",
+          "text": "Marks the points of one method. The small rings are the others."
+        },
+        "one": {
+          "label": "Film at −1 °C",
+          "text": "Fixes the height of the dashed curve. Its shape comes from the theory; its height has to be measured."
+        }
+      },
+      "formulas": {
+        "law": "A film held by van der Waals forces. It is d₁ thick one degree below the melting point T_m, and twice as thick when the distance is eight times smaller."
+      },
+      "try": {
+        "1": "The fine tip found 11 nm at −10 °C and 32 nm at −1 °C. Set the curve to 25 nm: it passes close to both points.",
+        "2": "Choose X-ray absorption. It gave 2 nm at −2 °C, where protons gave 80 nm.",
+        "3": "Set the curve to 3 nm. It now suits the X-ray absorption and lies far below most of the older results."
+      },
+      "limits": "The values are those collected in a review by Slater and Michaelides (2019), some of them read from graphs. Several are for the flat face of the crystal, others for the side faces. A tip or a trace of dirt on the ice can thicken the film. A recent review argues that measurements which do not touch the ice agree better, with less than 10 nm down to −1 °C."
+    }
+  },
+  "blockSpin": {
+    "aria": "A square lattice of spins drawn as {side} by {side} blocks, {state}, beside a graph of the share of neighbours that agree after each step",
+    "yAxis": "Neighbours that agree",
+    "xAxis": "Steps",
+    "grid": "Blocks shown",
+    "agreement": "Agree, here",
+    "mean": "Agree, mean",
+    "xi": "ξ in blocks",
+    "step": "Steps",
+    "temperature": "Temperature",
+    "below": "Below T_c",
+    "critical": "At T_c",
+    "above": "Above T_c",
+    "fresh": "New lattice",
+    "guide": {
+      "items": {
+        "grid": {
+          "label": "Blocks shown",
+          "text": "Each step turns every 3 × 3 square into one block that takes the side of the majority. The picture always shows the same piece of matter, more and more coarsely."
+        },
+        "agreement": {
+          "label": "Agree, here",
+          "text": "The share of neighbouring blocks that point the same way in this lattice. By chance alone it would be 50%."
+        },
+        "mean": {
+          "label": "Agree, mean",
+          "text": "The same share averaged over 400 simulated lattices. The graph shows it for all three temperatures."
+        },
+        "xi": {
+          "label": "ξ in blocks",
+          "text": "The correlation length counted in the blocks of the picture. Each step makes it three times shorter, unless it is infinite."
+        },
+        "step": {
+          "label": "Steps",
+          "text": "How many times the blocks have been formed, from 0 to 3."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "2.20, 2.269 or 2.40 in units of J/k. The middle one is the critical temperature."
+        },
+        "fresh": {
+          "label": "New lattice",
+          "text": "Draws another typical state at the same temperature."
+        }
+      },
+      "formulas": {
+        "rule": "A block spin points the way most of its nine spins do.",
+        "length": "Counted in blocks, the correlation length shrinks by the size of the block."
+      },
+      "try": {
+        "1": "At the critical temperature move through the steps. Patches of every size remain, and the share of agreeing neighbours changes little.",
+        "2": "Go to above T_c. By step 3 the picture is close to random and the mean share has dropped from 80% to 56%. The lattice has moved to higher temperature.",
+        "3": "Go to below T_c. The stray spins disappear and the share climbs to almost 100%. This lattice has moved to lower temperature.",
+        "4": "Compare the first pictures at step 0. The three temperatures differ by less than 10%, and only the steps bring the difference out."
+      },
+      "limits": "The lattices are simulated, 243 × 243 spins with opposite edges joined. At the critical temperature the share creeps up from 85% to 89%. Part of this is the first steps on the way to the fixed point, part is the small number of blocks left at the end. The majority rule is one choice of many, and the forces between blocks are a little more complicated than those between the first spins."
+    }
+  },
+  "couplingStaircase": {
+    "aria": "Graph of the coupling after one step against the coupling before it for the {model}, with a staircase of repeated steps",
+    "yAxis": "Coupling after a step",
+    "xAxis": "Coupling before, tanh(J/kT)",
+    "same": "no change",
+    "fixedName": "fixed point",
+    "after": "After {n} steps",
+    "fixed": "Fixed point",
+    "none": "none",
+    "spacing": "Block size",
+    "temperature": "Temperature at the start",
+    "steps": "Steps",
+    "model": "Model",
+    "chain": "Chain",
+    "square": "Square lattice",
+    "guide": {
+      "items": {
+        "after": {
+          "label": "After n steps",
+          "text": "The temperature that a lattice of the original kind would need to behave like the blocks."
+        },
+        "fixed": {
+          "label": "Fixed point",
+          "text": "The temperature that a step leaves alone, marked by a cross. The curve meets the dashed line there."
+        },
+        "spacing": {
+          "label": "Block size",
+          "text": "How many of the original spacings lie between two spins that are left. It doubles in each step."
+        },
+        "temperature": {
+          "label": "Temperature at the start",
+          "text": "In units of J/k. A high temperature is a weak coupling, near 0 on the axis. A low one is a strong coupling, near 1."
+        },
+        "steps": {
+          "label": "Steps",
+          "text": "Each step goes to the curve and then across to the dashed line, which makes the result the next starting point."
+        },
+        "model": {
+          "label": "Model",
+          "text": "The chain is exact. For the square lattice the rule is an approximation by Migdal and Kadanoff."
+        }
+      },
+      "formulas": {
+        "chain": "The chain, with v = tanh(J/kT). A number below 1 always gets smaller when it is squared.",
+        "square": "The square lattice, after its bonds are moved together in pairs.",
+        "exponent": "The exponent from the growth λ of a small distance to the fixed point. Here λ = 1.68 and ν = 1.34. The exact value is 1."
+      },
+      "try": {
+        "1": "Start at 3.20 on the square lattice. The first steps are tiny. After 8 steps the temperature has fallen to 0.99.",
+        "2": "Start at 3.40, barely hotter. After 8 steps it has risen to about 73.",
+        "3": "Choose the chain and start at 1.00. The staircase runs to weak coupling, and it does so from every start. A chain has no critical temperature.",
+        "4": "On the square lattice look for the start that stays put the longest. It is 3.28."
+      },
+      "limits": "The true critical temperature of the square lattice is 2.269, so this simple rule is off by 45%. Better rules keep track of more kinds of forces and come far closer. What the rule gets right is the shape: one fixed point that pushes everything away, to the hot side or to the cold."
+    }
+  },
+  "alloyOrder": {
+    "aria": "A model alloy of copper and zinc atoms on a square lattice at {ratio} times its critical temperature, beside its order parameter against time",
+    "traceTitle": "Order parameter",
+    "timeAxis": "Time",
+    "exactLabel": "large crystal",
+    "noOrder": "large crystal: 0",
+    "copper": "Copper atoms",
+    "right": "In their places",
+    "order": "Order parameter",
+    "exact": "Large crystal",
+    "temperature": "Temperature",
+    "view": "Show",
+    "atoms": "Atoms",
+    "places": "Right or wrong",
+    "again": "Start from perfect order",
+    "guide": {
+      "items": {
+        "copper": {
+          "label": "Copper atoms",
+          "text": "The share of copper in the whole crystal. It stays near 50% whether the atoms are in order or not."
+        },
+        "right": {
+          "label": "In their places",
+          "text": "The share of atoms that sit where the perfect pattern wants them. By chance it is 50%."
+        },
+        "order": {
+          "label": "Order parameter",
+          "text": "The share in the right places minus the share in the wrong ones. It is 1 in a perfect crystal, and −1 when copper and zinc have changed places everywhere, which is just as orderly."
+        },
+        "exact": {
+          "label": "Large crystal",
+          "text": "The exact value for a crystal without end."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "As a share of the critical temperature."
+        },
+        "view": {
+          "label": "Show",
+          "text": "The atoms as they are, copper filled and zinc hollow, or each place marked filled when it is right and hollow when it is wrong."
+        },
+        "again": {
+          "label": "Start from perfect order",
+          "text": "Puts every atom back in its place."
+        }
+      },
+      "formulas": {
+        "order": "Share in the right places minus share in the wrong places.",
+        "exact": "The value for an endless flat crystal, by the formula of Onsager and Yang, with J the strength of the preference for unlike neighbours."
+      },
+      "try": {
+        "1": "At 0.80 T_c about 98% of the atoms are in their places and the order parameter is near 0.95.",
+        "2": "Raise the temperature to 1.50 T_c. The chessboard falls apart and the order parameter drops towards 0. The share of copper has not changed.",
+        "3": "Choose right or wrong at 1.05 T_c. There are large patches in which the pattern is shifted by one place.",
+        "4": "Cool back to 0.80 T_c. Order returns, but sometimes with the opposite sign."
+      },
+      "limits": "A flat model alloy of 32 × 32 atoms, simulated. Real beta brass is a crystal in space and loses its order at about 740 K. For speed the model lets an atom turn into the other kind, so the share of copper wavers by a few per cent. In a real crystal atoms trade places and the share is fixed."
+    }
+  },
+  "smoothOrJump": {
+    "aria": "Graph of three order parameters against temperature, two falling to zero without a gap and one with a jump",
+    "yAxis": "Order parameter",
+    "xAxis": "T / T of the transition",
+    "magnet": "Flat magnet",
+    "fluid": "Carbon dioxide",
+    "crystal": "Liquid crystal",
+    "temperature": "Temperature",
+    "guide": {
+      "items": {
+        "magnet": {
+          "label": "Flat magnet",
+          "text": "The share of spins up minus the share down on a square lattice, exact."
+        },
+        "fluid": {
+          "label": "Carbon dioxide",
+          "text": "The difference between the densities of liquid and vapour, divided by their sum. The dots are values from the NIST tables."
+        },
+        "crystal": {
+          "label": "Liquid crystal",
+          "text": "How well rod-shaped molecules are aligned, in the theory of Maier and Saupe. 1 is perfect alignment, 0 is none."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "As a share of the temperature at which each system loses its order."
+        }
+      },
+      "formulas": {
+        "fluid": "The order parameter of the fluid, scaled to lie between 0 and 1.",
+        "crystal": "The order parameter of a liquid crystal. θ is the angle between a molecule and the common direction."
+      },
+      "try": {
+        "1": "Go up to 0.999. The liquid crystal still has 0.433. The other two are falling fast.",
+        "2": "Go to 1.001. All three are zero. The liquid crystal got there in one jump, from 0.429.",
+        "3": "Compare the magnet and the fluid at 0.950. The magnet still has 0.83, the fluid 0.66. Their exponents are 1/8 and 0.326.",
+        "4": "Go down to 0.800 and read all three. The fluid and the magnet are nearly complete, the liquid crystal is at 0.72."
+      },
+      "limits": "Between the dots the curve of the fluid is an interpolation, and closer to the critical point than 0.5% it follows the power law with 0.326. The theory of Maier and Saupe is a mean-field theory. Real liquid crystals jump too, but the size of the jump differs from one substance to another."
+    }
+  },
+  "selfConsistentField": {
+    "aria": "Graph of the average a spin takes against the average assumed for its neighbours, with a dashed line where the two are equal",
+    "yAxis": "Average the spin takes",
+    "xAxis": "Average assumed for its neighbours",
+    "same": "equal",
+    "curve": "the spin's answer",
+    "settled": "Settles at",
+    "solutions": "Solutions",
+    "slope": "Steepness",
+    "temperature": "Temperature",
+    "guess": "First guess",
+    "field": "Outside field",
+    "guide": {
+      "items": {
+        "settled": {
+          "label": "Settles at",
+          "text": "The average reached when each answer is put back in as the next assumption, again and again."
+        },
+        "solutions": {
+          "label": "Solutions",
+          "text": "How many averages reproduce themselves. They lie where the curve crosses the dashed line."
+        },
+        "slope": {
+          "label": "Steepness",
+          "text": "The slope of the curve at its steepest point, T_c/T. Without a field there are three solutions only when it is above 1."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "As a share of the critical temperature of the theory, zJ/k, where z is the number of neighbours."
+        },
+        "guess": {
+          "label": "First guess",
+          "text": "The average you assume at the start. The staircase begins there."
+        },
+        "field": {
+          "label": "Outside field",
+          "text": "A push from outside that favours one direction, in units of zJ."
+        }
+      },
+      "formulas": {
+        "law": "The average must reproduce itself.",
+        "tc": "The critical temperature of the theory."
+      },
+      "try": {
+        "1": "At 0.80 T_c the guess 0.20 climbs to 0.710. Any other guess above zero ends there too.",
+        "2": "Set the guess to 0. It stays at 0, but the smallest push up or down would carry it away.",
+        "3": "Raise the temperature to 1.20 T_c. Only one solution is left, and every guess ends at 0.",
+        "4": "At 0.80 T_c put the guess at −0.60 and raise the field slowly. At a field of 0.10 the lower solution has vanished, and the magnet turns over to 0.816."
+      },
+      "limits": "The theory replaces the changing neighbours by one steady average. The staircase is a way to find the solution, not the motion of a real magnet in time."
+    }
+  },
+  "averageAgainstExact": {
+    "aria": "Graph of the magnetisation against temperature in mean-field theory and in the {kind}",
+    "yAxis": "Magnetisation",
+    "xAxis": "kT / zJ",
+    "theoryName": "mean field",
+    "theory": "Mean field",
+    "real": "True value",
+    "trueTc": "True T_c",
+    "temperature": "Temperature",
+    "lattice": "Lattice",
+    "chain": "Chain",
+    "square": "Square",
+    "cubic": "Cubic",
+    "guide": {
+      "items": {
+        "theory": {
+          "label": "Mean field",
+          "text": "The magnetisation when every spin feels only the average. In these units it is one curve for all lattices."
+        },
+        "real": {
+          "label": "True value",
+          "text": "Exact for the chain and the square lattice, simulated for the cubic one."
+        },
+        "trueTc": {
+          "label": "True T_c",
+          "text": "The real critical temperature divided by the one of mean-field theory. A perfect theory would have 1."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "In units of zJ/k, where z is the number of neighbours."
+        },
+        "lattice": {
+          "label": "Lattice",
+          "text": "A chain has 2 neighbours for each spin, the square lattice 4, the cubic lattice 6."
+        }
+      },
+      "formulas": {
+        "theory": "Mean-field theory.",
+        "square": "The square lattice, by the exact formula of Onsager and Yang."
+      },
+      "try": {
+        "1": "At 0.600 mean-field theory promises 0.907 for the square lattice. In truth its magnetisation is already gone.",
+        "2": "Choose the cubic lattice at the same temperature. The true value is 0.862, not far from the theory.",
+        "3": "Choose the chain. It has no magnetisation at any temperature above zero, and the theory fails completely.",
+        "4": "Cool to 0.300. Now the theory is right within 0.1% for the square and the cubic lattice."
+      },
+      "limits": "The curve of the cubic lattice joins a formula fitted to simulations by Talapov and Blöte to the first terms of a series for low temperature. The two meet within 0.1%."
+    }
+  },
+  "correlationDecay": {
+    "aria": "A square lattice of spins with patches about {xi} sites wide, beside a graph of the correlation of two spins against their distance",
+    "yAxis": "Correlation",
+    "xAxis": "Distance (sites)",
+    "xi": "Correlation length",
+    "pair": "Correlation there",
+    "same": "Point the same way",
+    "sites": "{n} sites",
+    "temperature": "Temperature",
+    "distance": "Distance",
+    "guide": {
+      "items": {
+        "xi": {
+          "label": "Correlation length",
+          "text": "The exact value for the square lattice. The bar in the picture has this length, and the dashed curve falls at the pace it sets."
+        },
+        "pair": {
+          "label": "Correlation there",
+          "text": "The mean product of two spins at the chosen distance, 1 when they always agree and 0 when they know nothing of each other."
+        },
+        "same": {
+          "label": "Point the same way",
+          "text": "How often the two spins agree. 50% is chance."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "In units of J/k. The critical temperature is 2.269, just below the coldest setting."
+        },
+        "distance": {
+          "label": "Distance",
+          "text": "How far apart the two spins are, along a row or a column."
+        }
+      },
+      "formulas": {
+        "decay": "At distances beyond a few sites, with r in sites. The square root belongs to a flat lattice.",
+        "chain": "In a chain the fall is a pure exponential."
+      },
+      "try": {
+        "1": "At 2.50 the correlation length is 6.0 sites. Two spins 6 sites apart still agree 56% of the time.",
+        "2": "Raise the temperature to 4.50. The patches shrink to single spins, and beyond three sites the correlation is lost in the noise.",
+        "3": "Cool to 2.35. The bar grows to 16.3 sites and the points fall slowly.",
+        "4": "Set the distance to 12 and move from 2.35 to 3.00. The share of pairs that agree drops from 56% to 50%."
+      },
+      "limits": "Simulated: 96 × 96 spins with opposite edges joined, and the points are the average of 40 states. Values below 0.01 are noise and are left out. Close to the critical temperature the lattice is only a few correlation lengths wide, so the points there wander."
+    }
+  },
+  "correlationReach": {
+    "aria": "Graph of the correlation length of {fluid} against the distance from the critical temperature, both on logarithmic scales, with the sizes of a molecule, a virus and a light wave",
+    "yAxis": "Correlation length",
+    "xAxis": "Above the critical temperature",
+    "molecule": "a molecule",
+    "virus": "a virus",
+    "light": "a wave of green light",
+    "xi": "Correlation length",
+    "molecules": "In molecules",
+    "theory": "Mean-field theory",
+    "approach": "Above T_c by",
+    "fluid": "Fluid",
+    "co2": "CO₂",
+    "xenon": "Xenon",
+    "guide": {
+      "items": {
+        "xi": {
+          "label": "Correlation length",
+          "text": "From the measured amplitude and the exponent 0.63."
+        },
+        "molecules": {
+          "label": "In molecules",
+          "text": "The same length counted in molecules of carbon dioxide, 0.33 nm each."
+        },
+        "theory": {
+          "label": "Mean-field theory",
+          "text": "What the length would be with the exponent 1/2 of the first theories, drawn dashed."
+        },
+        "approach": {
+          "label": "Above T_c by",
+          "text": "How far the fluid is from its critical temperature. Moving the slider on brings it closer."
+        },
+        "fluid": {
+          "label": "Fluid",
+          "text": "Carbon dioxide, critical at 304.13 K, or xenon, at 289.73 K."
+        }
+      },
+      "formulas": {
+        "law": "ξ₀ is 0.15 nm for carbon dioxide and 0.184 nm for xenon."
+      },
+      "try": {
+        "1": "At 1 K above the critical temperature of carbon dioxide the length is 5.5 nm, about 17 molecules.",
+        "2": "Go to 1 mK. It is 427 nm, almost a wave of light. Each factor of ten in temperature lengthens it 4.3 times.",
+        "3": "Change to xenon. The line moves up a little and keeps its slope. The exponent is shared, the amplitude is not.",
+        "4": "Compare with mean-field theory at 1 mK. It gives 83 nm, five times too little."
+      },
+      "limits": "The fluid is held at its critical density. The power law is exact only close to the critical point. At tens of kelvins the line is a guide, and there the length is about the size of a molecule. On Earth the weight of the fluid spoils the uniform density within the last millikelvins."
+    }
   }
 }

@@ -1,0 +1,15 @@
+{
+  "name": "Shift of the Melting Point with Pressure",
+  "whatItSolves": "Gives how far a melting point moves when the pressure on the solid changes by a small amount. It is the Clausius–Clapeyron relation turned over: the shift is the change in pressure times T ΔV and divided by the latent heat.",
+  "whenToUse": "The melting point of ice at the base of a glacier or under a skate, and of any solid under a moderate change of pressure. For ice the shift is −0.074 K per megapascal, about −0.0075 K per atmosphere.",
+  "whenNotTo": "For pressures so large that the slope of the melting line changes: for ice above some tens of megapascals the true shift is larger than this. Above about 209 MPa ordinary ice does not exist. For boiling, where the volume of the vapour depends strongly on the pressure.",
+  "commonMistakes": "Losing the minus sign for ice, which shrinks on melting. Mixing a latent heat per mole with a volume per kilogram. Using degrees Celsius for T.",
+  "validity": "A first-order approximation, with the temperature, the latent heat and the change of volume taken as constant over the shift. L and ΔV must refer to the same amount of substance.",
+  "symbols": {
+    "DT": "Shift of the melting temperature.",
+    "T": "Absolute melting temperature before the change.",
+    "DV": "Volume of the liquid minus volume of the solid, per kilogram.",
+    "L": "Latent heat of fusion, per kilogram.",
+    "DP": "Change of the pressure."
+  }
+}

@@ -2144,6 +2144,21 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   PeakBalanceScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/peak-balance-scene").then((m) => ({ default: m.PeakBalanceScene })),
   ),
+  SealedTubeScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/sealed-tube-scene").then((m) => ({ default: m.SealedTubeScene })),
+  ),
+  DensityIsobarsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/density-isobars-scene").then((m) => ({ default: m.DensityIsobarsScene })),
+  ),
+  ExponentDialScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/exponent-dial-scene").then((m) => ({ default: m.ExponentDialScene })),
+  ),
+  LightThroughFluidScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/light-through-fluid-scene").then((m) => ({ default: m.LightThroughFluidScene })),
+  ),
+  ThreeLatticesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/three-lattices-scene").then((m) => ({ default: m.ThreeLatticesScene })),
+  ),
   WorkFromBathScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/work-from-bath-scene").then((m) => ({ default: m.WorkFromBathScene })),
   ),
@@ -2874,17 +2889,26 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   BoilingAltitudeScene: lazyScene(() =>
     import("@/components/physics/the-clausius-clapeyron-relation/boiling-altitude-scene").then((m) => ({ default: m.BoilingAltitudeScene })),
   ),
+  SkateBladeScene: lazyScene(() =>
+    import("@/components/physics/the-clausius-clapeyron-relation/skate-blade-scene").then((m) => ({ default: m.SkateBladeScene })),
+  ),
   CriticalOpalescenceScene: lazyScene(() =>
     import("@/components/physics/critical-phenomena-and-universality/critical-opalescence-scene").then((m) => ({ default: m.CriticalOpalescenceScene })),
   ),
   CriticalExponentScene: lazyScene(() =>
     import("@/components/physics/critical-phenomena-and-universality/critical-exponent-scene").then((m) => ({ default: m.CriticalExponentScene })),
   ),
+  LandauFreeEnergyScene: lazyScene(() =>
+    import("@/components/physics/critical-phenomena-and-universality/landau-free-energy-scene").then((m) => ({ default: m.LandauFreeEnergyScene })),
+  ),
   RgFlowScene: lazyScene(() =>
     import("@/components/physics/critical-phenomena-and-universality/rg-flow-scene").then((m) => ({ default: m.RgFlowScene })),
   ),
   Ising1dScene: lazyScene(() =>
     import("@/components/physics/the-ising-model/ising-1d-scene").then((m) => ({ default: m.Ising1dScene })),
+  ),
+  PeierlsWallScene: lazyScene(() =>
+    import("@/components/physics/the-ising-model/peierls-wall-scene").then((m) => ({ default: m.PeierlsWallScene })),
   ),
   Ising2dScene: lazyScene(() =>
     import("@/components/physics/the-ising-model/ising-2d-scene").then((m) => ({ default: m.Ising2dScene })),
@@ -3119,6 +3143,67 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   FermiStepScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/fermi-step-scene").then((m) => ({ default: m.FermiStepScene })),
+  ),
+  // Thermodynamics · wave 7, term set 4
+  TinyLatticeScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/tiny-lattice-scene").then((m) => ({ default: m.TinyLatticeScene })),
+  ),
+  MagnetCurvesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/magnet-curves-scene").then((m) => ({ default: m.MagnetCurvesScene })),
+  ),
+  FieldSwingScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/field-swing-scene").then((m) => ({ default: m.FieldSwingScene })),
+  ),
+  SilverBeamScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/silver-beam-scene").then((m) => ({ default: m.SilverBeamScene })),
+  ),
+  TurnedMagnetScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/turned-magnet-scene").then((m) => ({ default: m.TurnedMagnetScene })),
+  ),
+  PiPointsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/pi-points-scene").then((m) => ({ default: m.PiPointsScene })),
+  ),
+  VapourBalanceScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/vapour-balance-scene").then((m) => ({ default: m.VapourBalanceScene })),
+  ),
+  VapourCurvesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/vapour-curves-scene").then((m) => ({ default: m.VapourCurvesScene })),
+  ),
+  LatentHeatLineScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/latent-heat-line-scene").then((m) => ({ default: m.LatentHeatLineScene })),
+  ),
+  SealedVesselScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/sealed-vessel-scene").then((m) => ({ default: m.SealedVesselScene })),
+  ),
+  MoltenLayersScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/molten-layers-scene").then((m) => ({ default: m.MoltenLayersScene })),
+  ),
+  FilmThicknessScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/film-thickness-scene").then((m) => ({ default: m.FilmThicknessScene })),
+  ),
+  BlockSpinScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/block-spin-scene").then((m) => ({ default: m.BlockSpinScene })),
+  ),
+  CouplingStaircaseScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/coupling-staircase-scene").then((m) => ({ default: m.CouplingStaircaseScene })),
+  ),
+  AlloyOrderScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/alloy-order-scene").then((m) => ({ default: m.AlloyOrderScene })),
+  ),
+  SmoothOrJumpScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/smooth-or-jump-scene").then((m) => ({ default: m.SmoothOrJumpScene })),
+  ),
+  SelfConsistentFieldScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/self-consistent-field-scene").then((m) => ({ default: m.SelfConsistentFieldScene })),
+  ),
+  AverageAgainstExactScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/average-against-exact-scene").then((m) => ({ default: m.AverageAgainstExactScene })),
+  ),
+  CorrelationDecayScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/correlation-decay-scene").then((m) => ({ default: m.CorrelationDecayScene })),
+  ),
+  CorrelationReachScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/correlation-reach-scene").then((m) => ({ default: m.CorrelationReachScene })),
   ),
 };
 

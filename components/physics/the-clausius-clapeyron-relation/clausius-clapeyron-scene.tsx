@@ -1,551 +1,425 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
-  FONT_HUD,
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_TALL,
-  applyDpr,
-  drawSectionTitle,
-  hexToRgba,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawFocusRing,
+  drawLabel,
+  formatTick,
+  niceTicks,
+  syncCanvas,
+  useSceneHover,
   useSceneSize,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
+} from "@/components/physics/_shared";
+import { coexistenceSlope } from "@/lib/physics/thermodynamics/clausius-clapeyron";
+import { BOILING_RANGE, ICE_MELTING, boilingTransition } from "@/lib/physics/thermodynamics/clausius-clapeyron-figures";
 import {
-  CO2_MODEL,
-  WATER_MODEL,
-  classifyState,
-  coexistenceCurve,
-  type SubstanceModel,
-} from "@/lib/physics/thermodynamics/clausius-clapeyron";
-import type { PTPoint } from "@/lib/physics/thermodynamics/phase-change";
+  ATMOSPHERE_PA,
+  ICE_IH_END_K,
+  LINES,
+  meltingPressure,
+  meltingSlope,
+  meltingTemperature,
+  sublimationPressure,
+  sublimationTemperature,
+  vapourPressure,
+  type Substance,
+} from "@/lib/physics/thermodynamics/phase-diagram";
+import { ChoiceRow } from "./choice-row";
 
-/**
- * FIG.22a — the P–T phase diagram, for H₂O and CO₂.
- *
- * Three coexistence curves meet at the triple point; the liquid–vapour line
- * stops dead at the critical point. Drag the state marker anywhere and the
- * readout names the phase. The point of the toggle is the solid–liquid line:
- * water's leans LEFT (dP/dT < 0, because ice is less dense than water), CO₂'s
- * leans RIGHT like every well-behaved substance. That lean is only a few kelvin
- * across the whole plotted pressure range, so the inset magnifies the melting
- * line ~40× in temperature to make its direction unmistakable.
- */
-
-const PAD_L = 52;
-const PAD_R = 16;
-const PAD_T = 28;
-const PAD_B = 34;
-
-interface Frame {
-  tMin: number;
-  tMax: number;
-  /** Pressure axis is logarithmic — the diagram spans six decades. */
-  logPMin: number;
-  logPMax: number;
+type Line = "melting" | "boiling";
+interface Px {
+  x: number;
+  y: number;
+}
+interface Rect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
 }
 
-const WATER_FRAME: Frame = { tMin: 200, tMax: 700, logPMin: 2, logPMax: 8 };
-const CO2_FRAME: Frame = { tMin: 150, tMax: 340, logPMin: 3.5, logPMax: 7.7 };
+/** The whole map: temperature range, K, pressure range, Pa (logarithmic), and where the region names stand. */
+const MAP = {
+  water: { t: [130, 760], p: [10, 2e8], solid: [200, 1e6], liquid: [400, 1e7], vapor: [520, 3e3], start: 373 },
+  co2: { t: [140, 360], p: [1e3, 2e8], solid: [172, 1e7], liquid: [262, 3e7], vapor: [290, 1e4], start: 250 },
+} as const;
 
-type SubstanceKey = "water" | "co2";
+/** The close-up of the melting line: temperature range, K, and top of the linear pressure axis, Pa. */
+const MELT_WINDOW = {
+  water: { t: [270.4, 275], top: 30e6 },
+  co2: { t: [212.6, 220], top: 14e6 },
+} as const;
 
-const SUBSTANCES: Record<
-  SubstanceKey,
-  { label: string; model: SubstanceModel; frame: Frame; start: PTPoint }
-> = {
-  water: {
-    label: "H₂O",
-    model: WATER_MODEL,
-    frame: WATER_FRAME,
-    start: { tempK: 320, pressurePa: 101_325 },
-  },
-  co2: {
-    label: "CO₂",
-    model: CO2_MODEL,
-    frame: CO2_FRAME,
-    start: { tempK: 280, pressurePa: 3.0e6 },
-  },
-};
+/** Half-width of the close-up on the boiling line, and the run of the slope triangle, K. */
+const BOIL_HALF = 8;
+const BOIL_RUN = 4;
 
-const PHASE_LABEL: Record<string, string> = {
-  solid: "SOLID",
-  liquid: "LIQUID",
-  vapor: "VAPOUR",
-  supercritical: "SUPERCRITICAL",
-};
+function pressureText(pa: number): string {
+  if (pa < 1e3) return `${pa.toFixed(0)} Pa`;
+  if (pa < 1e6) return `${Number((pa / 1e3).toPrecision(3))} kPa`;
+  return `${Number((pa / 1e6).toPrecision(3))} MPa`;
+}
 
+function volumeText(m3: number): string {
+  if (Math.abs(m3) >= 0.1) return `${Number(m3.toPrecision(3))} m³/kg`;
+  return `${Number((m3 * 1000).toPrecision(3))} L/kg`.replace("-", "−");
+}
+
+function slopeText(paPerK: number): string {
+  const a = Math.abs(paPerK);
+  const sign = paPerK < 0 ? "−" : "";
+  return a < 1e3 ? `${sign}${a.toPrecision(3)} Pa/K` : a < 1e6 ? `${sign}${(a / 1e3).toPrecision(3)} kPa/K` : `${sign}${(a / 1e6).toPrecision(3)} MPa/K`;
+}
+
+/**
+ * FIG.25a — the lines of the phase diagram and their slope. The map shows
+ * measured coexistence lines of water or carbon dioxide; the close-up shows
+ * one of them on plain axes with a dashed straight line whose slope is
+ * L/(T ΔV), from the latent heat and the volume change alone.
+ */
 export function ClausiusClapeyronScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const t = useTranslations("scenes.clausiusClapeyron");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const [key, setKey] = useState<SubstanceKey>("water");
-  const [state, setState] = useState<PTPoint>(SUBSTANCES.water.start);
-  const draggingRef = useRef(false);
-
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.62,
-    maxHeight: SCENE_HEIGHT_TALL,
-    minHeight: 320,
+    ratio: 0.6,
+    maxHeight: 480,
+    minHeight: 470,
+    initialWidth: 720,
+    fullView: "fill",
+  });
+  const [substance, setSubstance] = useState<Substance>("water");
+  const [line, setLine] = useState<Line>("boiling");
+  const [boilK, setBoilK] = useState<number>(MAP.water.start);
+
+  const lines = LINES[substance];
+  const map = MAP[substance];
+  const boiling = line === "boiling";
+  const T0 = boiling ? boilK : lines.tripleK;
+  const P0 = boiling ? vapourPressure(substance, T0) : lines.triplePa;
+  // No heat of melting is used for carbon dioxide: published values differ by several per cent.
+  const step = boiling ? boilingTransition(substance, T0) : substance === "water" ? ICE_MELTING : null;
+  const curveSlope = boiling
+    ? (vapourPressure(substance, T0 + 0.01) - vapourPressure(substance, T0 - 0.01)) / 0.02
+    : meltingSlope(substance, T0);
+  const slope = step ? coexistenceSlope(step.latent, T0, step.deltaV) : null;
+
+  const u = (n: number) => n * tokens.scale;
+  const side = width > u(560);
+  const mapBox: Rect = side ? { x: 0, y: 0, w: width * 0.54, h: height } : { x: 0, y: 0, w: width, h: height * 0.52 };
+  const closeBox: Rect = side
+    ? { x: mapBox.w, y: 0, w: width - mapBox.w, h: height }
+    : { x: 0, y: mapBox.h, w: width, h: height - mapBox.h };
+  const inner = (b: Rect): Rect => ({ x: b.x + u(56), y: b.y + u(28), w: b.w - u(70), h: b.h - u(66) });
+  const m = inner(mapBox);
+  const c = inner(closeBox);
+
+  const lg = Math.log10;
+  const toMap = (T: number, p: number): Px => ({
+    x: m.x + ((T - map.t[0]) / (map.t[1] - map.t[0])) * m.w,
+    y: m.y + m.h - ((lg(Math.max(p, map.p[0])) - lg(map.p[0])) / (lg(map.p[1]) - lg(map.p[0]))) * m.h,
   });
 
-  const { label, model, frame } = SUBSTANCES[key];
+  // The close-up window.
+  const run = boiling ? BOIL_RUN : curveSlope < 0 ? -1 : 1;
+  const rise = (slope ?? curveSlope) * run;
+  const win = boiling
+    ? {
+        t: [T0 - BOIL_HALF, T0 + BOIL_HALF] as const,
+        p: [
+          0.94 * vapourPressure(substance, T0 - BOIL_HALF),
+          1.04 * Math.max(vapourPressure(substance, T0 + BOIL_HALF), P0 + rise * 1.25),
+        ] as const,
+      }
+    : { t: MELT_WINDOW[substance].t, p: [0, MELT_WINDOW[substance].top] as const };
+  const toClose = (T: number, p: number): Px => ({
+    x: c.x + ((T - win.t[0]) / (win.t[1] - win.t[0])) * c.w,
+    y: c.y + c.h - ((p - win.p[0]) / (win.p[1] - win.p[0])) * c.h,
+  });
+  const curveAt = (T: number): number | null => {
+    if (boiling) return T >= lines.tripleK && T <= lines.criticalK ? vapourPressure(substance, T) : null;
+    const exists = substance === "water" ? T <= lines.tripleK && T >= ICE_IH_END_K : T >= lines.tripleK;
+    return exists ? meltingPressure(substance, T) : null;
+  };
 
-  const pick = useCallback(
-    (clientX: number, clientY: number) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const rect = canvas.getBoundingClientRect();
-      const x = clientX - rect.left;
-      const y = clientY - rect.top;
-      const gx0 = PAD_L;
-      const gx1 = width - PAD_R;
-      const gy0 = PAD_T;
-      const gy1 = height - PAD_B;
-      const fx = Math.max(0, Math.min(1, (x - gx0) / (gx1 - gx0)));
-      const fy = Math.max(0, Math.min(1, (gy1 - y) / (gy1 - gy0)));
-      setState({
-        tempK: frame.tMin + fx * (frame.tMax - frame.tMin),
-        pressurePa: Math.pow(
-          10,
-          frame.logPMin + fy * (frame.logPMax - frame.logPMin),
-        ),
-      });
-    },
-    [frame, width, height],
-  );
+  const tripleAt = toMap(lines.tripleK, lines.triplePa);
+  const criticalAt = toMap(lines.criticalK, lines.criticalPa);
+  const markAt = toMap(T0, P0);
+  const pointAt = toClose(T0, P0);
+
+  const inside = (r: Rect, x: number, y: number) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
+  const hover = useSceneHover(canvasRef, (x, y) => {
+    const near = (q: Px, r: number) => Math.hypot(x - q.x, y - q.y) < r;
+    if (inside(m, x, y)) {
+      if (boiling && near(markAt, u(12))) return "temperature";
+      if (near(tripleAt, u(11))) return "triple";
+      if (near(criticalAt, u(11))) return "critical";
+      return null;
+    }
+    if (inside(c, x, y)) {
+      if (near(pointAt, u(12))) return boiling ? "temperature" : "triple";
+      const T = win.t[0] + ((x - c.x) / c.w) * (win.t[1] - win.t[0]);
+      const p = curveAt(T);
+      const dCurve = p === null ? Infinity : Math.abs(toClose(T, p).y - y);
+      const dLine = slope === null ? Infinity : Math.abs(toClose(T, P0 + slope * (T - T0)).y - y);
+      if (Math.min(dCurve, dLine) < u(10)) return dCurve <= dLine ? "measured" : "predicted";
+    }
+    return null;
+  });
+  const key = hover.activeKey;
+  const pointer = hover.pointer;
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
+    const ctx = syncCanvas(canvas, width, height);
     if (!ctx) return;
-    draw(ctx, tokens, model, frame, state, label, width, height);
-  }, [tokens, model, frame, state, label, width, height]);
+    const bounds = { width, height };
+    const small = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall } as const;
 
-  const phase = classifyState(model, state);
+    const path = (pts: Px[], color: string, w: number, alpha = 1) => {
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = w;
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      pts.forEach((q, i) => (i === 0 ? ctx.moveTo(q.x, q.y) : ctx.lineTo(q.x, q.y)));
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    };
+    const clipTo = (r: Rect, f: () => void) => {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(r.x, r.y, r.w, r.h);
+      ctx.clip();
+      f();
+      ctx.restore();
+    };
+    const frame = (r: Rect, xs: number[], ys: number[]) => {
+      ctx.strokeStyle = tokens.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (const x of xs) {
+        ctx.moveTo(x, r.y);
+        ctx.lineTo(x, r.y + r.h);
+      }
+      for (const y of ys) {
+        ctx.moveTo(r.x, y);
+        ctx.lineTo(r.x + r.w, y);
+      }
+      ctx.stroke();
+      ctx.strokeStyle = tokens.gridHeavy;
+      ctx.beginPath();
+      ctx.moveTo(r.x, r.y);
+      ctx.lineTo(r.x, r.y + r.h);
+      ctx.lineTo(r.x + r.w, r.y + r.h);
+      ctx.stroke();
+    };
+    const dot = (q: Px, r: number, color: string) => {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(q.x, q.y, r, 0, Math.PI * 2);
+      ctx.fill();
+    };
+    const accent = boiling ? tokens.amber : tokens.cyan;
+
+    // ── The map ──
+    const mt = niceTicks(map.t[0], map.t[1], m.w > u(300) ? 6 : 3);
+    const decades: number[] = [];
+    for (let e = Math.ceil(lg(map.p[0])); e <= Math.floor(lg(map.p[1])); e++) decades.push(Math.pow(10, e));
+    frame(m, mt.ticks.map((v) => toMap(v, map.p[0]).x), decades.map((p) => toMap(map.t[0], p).y));
+    clipTo(m, () => {
+      const N = 90;
+      const sub: Px[] = [];
+      const vap: Px[] = [];
+      const melt: Px[] = [];
+      const subStart = Math.max(lines.minK, sublimationTemperature(substance, map.p[0]) ?? lines.minK);
+      const meltEnd = meltingTemperature(substance, lines.maxMeltPa) ?? lines.tripleK;
+      for (let i = 0; i <= N; i++) {
+        const f = i / N;
+        const Ts = subStart + f * (lines.tripleK - subStart);
+        sub.push(toMap(Ts, sublimationPressure(substance, Ts)));
+        const Tv = lines.tripleK + f * (lines.criticalK - lines.tripleK);
+        vap.push(toMap(Tv, vapourPressure(substance, Tv)));
+        const Tm = lines.tripleK + f * f * f * (meltEnd - lines.tripleK);
+        melt.push(toMap(Tm, i === N ? lines.maxMeltPa : meltingPressure(substance, Tm)));
+      }
+      ctx.setLineDash([u(2), u(4)]);
+      const ya = toMap(map.t[0], ATMOSPHERE_PA).y;
+      path([{ x: m.x, y: ya }, { x: m.x + m.w, y: ya }], tokens.axes, 1);
+      ctx.setLineDash([]);
+      path(sub, tokens.textDim, u(1.5));
+      path(vap, boiling ? tokens.amber : tokens.textDim, u(boiling ? 3 : 1.5));
+      path(melt, boiling ? tokens.textDim : tokens.cyan, u(boiling ? 1.5 : 3));
+    });
+    dot(tripleAt, u(4), tokens.textBright);
+    dot(criticalAt, u(4), tokens.textBright);
+    if (key === "triple") drawFocusRing(ctx, tripleAt.x, tripleAt.y, u(10), tokens.textBright, tokens.scale);
+    if (key === "critical") drawFocusRing(ctx, criticalAt.x, criticalAt.y, u(10), tokens.textBright, tokens.scale);
+    dot(markAt, u(5.5), tokens.magenta);
+    if (key === "temperature") drawFocusRing(ctx, markAt.x, markAt.y, u(11), tokens.magenta, tokens.scale);
+
+    const word = (text: string, q: Px) =>
+      drawLabel(ctx, text, q.x, q.y, { bounds, color: tokens.textDim, align: "center", font: tokens.fontLabel, direction: "inherit" });
+    word(t("solid"), toMap(map.solid[0], map.solid[1]));
+    word(t("liquid"), toMap(map.liquid[0], map.liquid[1]));
+    word(t("vapour"), toMap(map.vapor[0], map.vapor[1]));
+    const tag = (text: string, q: Px, dy: number) =>
+      drawLabel(ctx, text, q.x + u(8), q.y + dy, { ...small, plate: tokens.bg, scale: tokens.scale, direction: "inherit" });
+    tag(t("tripleTag"), tripleAt, u(14));
+    tag(t("criticalTag"), criticalAt, -u(13));
+    drawLabel(ctx, "1 atm", m.x + m.w, toMap(map.t[0], ATMOSPHERE_PA).y - u(8), { ...small, align: "right" });
+    for (const v of mt.ticks) drawLabel(ctx, formatTick(v, mt.step), toMap(v, map.p[0]).x, m.y + m.h + u(11), { ...small, align: "center" });
+    decades.forEach((p, i) => {
+      if (i % 2 === 0) drawLabel(ctx, pressureText(p), m.x - u(6), toMap(map.t[0], p).y, { ...small, align: "right" });
+    });
+    drawLabel(ctx, t("mapTitle"), m.x, m.y - u(14), { ...small, color: tokens.textDim, direction: "inherit" });
+    drawLabel(ctx, "T (K)", m.x + m.w, m.y + m.h + u(27), { ...small, align: "right" });
+
+    // ── The close-up ──
+    const unit = win.p[1] < 1e3 ? { d: 1, s: "Pa" } : win.p[1] < 1e6 ? { d: 1e3, s: "kPa" } : { d: 1e6, s: "MPa" };
+    const ct = niceTicks(win.t[0], win.t[1], 4);
+    const cp = niceTicks(win.p[0] / unit.d, win.p[1] / unit.d, 5);
+    frame(c, ct.ticks.map((v) => toClose(v, 0).x), cp.ticks.map((v) => toClose(T0, v * unit.d).y));
+    const corner = toClose(T0, P0 + rise);
+    const end = toClose(T0 + run, P0 + rise);
+    clipTo(c, () => {
+      const pts: Px[] = [];
+      for (let i = 0; i <= 160; i++) {
+        const T = win.t[0] + (i / 160) * (win.t[1] - win.t[0]);
+        const p = curveAt(T);
+        if (p !== null) pts.push(toClose(T, p));
+      }
+      if (!boiling) {
+        if (substance === "water") pts.push(pointAt);
+        else pts.unshift(pointAt);
+      }
+      path(pts, accent, u(key === "measured" ? 3.5 : 2.5), key === "predicted" ? 0.35 : 1);
+      if (slope !== null) {
+        ctx.setLineDash([u(7), u(5)]);
+        const far = boiling ? win.t[0] : T0;
+        const to = boiling ? win.t[1] : substance === "water" ? win.t[0] : win.t[1];
+        path([toClose(far, P0 + slope * (far - T0)), toClose(to, P0 + slope * (to - T0))], tokens.textBright, u(key === "predicted" ? 2.5 : 1.5), key === "measured" ? 0.35 : 1);
+        ctx.setLineDash([]);
+      }
+      path([pointAt, corner, end], tokens.magenta, u(key === "predicted" || key === "measured" ? 2 : 1.25));
+    });
+    dot(pointAt, u(5.5), tokens.magenta);
+    if (key === "temperature" || (!boiling && key === "triple")) drawFocusRing(ctx, pointAt.x, pointAt.y, u(11), tokens.magenta, tokens.scale);
+
+    // Names of the two phases, on their own sides of the line.
+    const at = (fx: number, fy: number): Px => ({ x: c.x + fx * c.w, y: c.y + (1 - fy) * c.h });
+    if (boiling) {
+      word(t("liquid"), at(0.18, 0.9));
+      word(t("vapour"), at(0.82, 0.1));
+    } else if (substance === "water") {
+      word(t("solid"), at(0.2, 0.12));
+      word(t("liquid"), at(0.8, 0.9));
+    } else {
+      word(t("solid"), at(0.13, 0.9));
+      word(t("liquid"), at(0.8, 0.12));
+    }
+    const leftOfLeg = run > 0;
+    const plate = { ...small, color: tokens.magenta, plate: tokens.bg, scale: tokens.scale } as const;
+    drawLabel(ctx, `ΔP = ${pressureText(rise)}`, corner.x + (leftOfLeg ? -u(5) : u(5)), (corner.y + pointAt.y) / 2, {
+      ...plate,
+      align: leftOfLeg ? "right" : "left",
+    });
+    drawLabel(ctx, `ΔT = ${run < 0 ? "−" : ""}${Math.abs(run)} K`, (corner.x + end.x) / 2, corner.y - u(11), { ...plate, align: "center" });
+
+    for (const v of ct.ticks) drawLabel(ctx, formatTick(v, ct.step), toClose(v, 0).x, c.y + c.h + u(11), { ...small, align: "center" });
+    for (const v of cp.ticks) drawLabel(ctx, formatTick(v, cp.step), c.x - u(6), toClose(T0, v * unit.d).y, { ...small, align: "right" });
+    drawLabel(ctx, `${t("closeTitle")} · P (${unit.s})`, c.x, c.y - u(14), { ...small, color: tokens.textDim, direction: "inherit" });
+    drawLabel(ctx, "T (K)", c.x + c.w, c.y + c.h + u(27), { ...small, align: "right" });
+
+    // Read a point of the measured curve under the pointer.
+    if (pointer && inside(c, pointer.x, pointer.y)) {
+      const T = win.t[0] + ((pointer.x - c.x) / c.w) * (win.t[1] - win.t[0]);
+      const p = curveAt(T);
+      if (p !== null && p <= win.p[1]) {
+        const q = toClose(T, p);
+        ctx.setLineDash([u(4), u(3)]);
+        path([{ x: c.x, y: q.y }, q, { x: q.x, y: c.y + c.h }], accent, 1);
+        ctx.setLineDash([]);
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = u(1.5);
+        ctx.beginPath();
+        ctx.arc(q.x, q.y, u(4), 0, Math.PI * 2);
+        ctx.stroke();
+        const read = { bounds, color: tokens.textBright, font: tokens.fontHudSmall, plate: tokens.bg1, scale: tokens.scale } as const;
+        drawLabel(ctx, pressureText(p), c.x + u(4), q.y - u(10), read);
+        drawLabel(ctx, `${T.toFixed(2)} K`, q.x, c.y + c.h - u(10), { ...read, align: "center" });
+      }
+    }
+  });
+
+  const none = "—";
+  const range = BOILING_RANGE[substance];
 
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block", touchAction: "none", cursor: "crosshair" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label={`Pressure-temperature phase diagram for ${label}, with draggable state marker currently in the ${phase} region.`}
-        onPointerDown={(e) => {
-          draggingRef.current = true;
-          e.currentTarget.setPointerCapture(e.pointerId);
-          pick(e.clientX, e.clientY);
-        }}
-        onPointerMove={(e) => {
-          if (draggingRef.current) pick(e.clientX, e.clientY);
-        }}
-        onPointerUp={(e) => {
-          draggingRef.current = false;
-          e.currentTarget.releasePointerCapture(e.pointerId);
-        }}
-        onPointerCancel={() => {
-          draggingRef.current = false;
-        }}
-      />
-      <div className="mt-3 flex flex-wrap items-center gap-3 font-mono text-xs">
-        <span className="text-[var(--color-fg-3)]">substance</span>
-        {(Object.keys(SUBSTANCES) as SubstanceKey[]).map((k) => (
-          <button
-            key={k}
-            type="button"
-            onClick={() => {
-              setKey(k);
-              setState(SUBSTANCES[k].start);
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas ref={canvasRef} role="img" aria-label={t("aria")} className={SCENE_CANVAS_CLASS} style={{ width, height }} />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: "T, P", value: `${T0.toFixed(boiling ? 0 : 2)} K, ${pressureText(P0)}`, color: "var(--color-magenta)", guideKey: boiling ? "temperature" : "triple" },
+              { label: t("latent"), value: step ? `${(step.latent / 1000).toFixed(0)} kJ/kg` : none, guideKey: "latent" },
+              { label: t("volume"), value: step ? volumeText(step.deltaV) : none, guideKey: "volume" },
+              { label: "L/(TΔV)", value: slope === null ? none : slopeText(slope), guideKey: "predicted" },
+              { label: t("measured"), value: slopeText(curveSlope), color: boiling ? "var(--color-amber)" : "var(--color-cyan)", guideKey: "measured" },
+              { label: t("critical"), value: `${lines.criticalK.toFixed(1)} K, ${pressureText(lines.criticalPa)}`, guideKey: "critical" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <ChoiceRow
+            guideKey="substance"
+            value={substance}
+            options={[
+              { id: "water", label: t("water") },
+              { id: "co2", label: t("co2") },
+            ]}
+            onChange={(s) => {
+              setSubstance(s);
+              setBoilK(MAP[s].start);
             }}
-            className={`border px-2 py-1 ${
-              k === key
-                ? "border-[var(--color-cyan)] text-[var(--color-cyan)]"
-                : "border-[var(--color-fg-4)] text-[var(--color-fg-3)]"
-            }`}
-          >
-            {SUBSTANCES[k].label}
-          </button>
-        ))}
-        <span className="text-[var(--color-fg-3)]">
-          drag the marker · T = {state.tempK.toFixed(1)} K (
-          {(state.tempK - 273.15).toFixed(1)} °C) · P ={" "}
-          {formatPressure(state.pressurePa)} → {PHASE_LABEL[phase]}
-        </span>
+          />
+          <ChoiceRow
+            guideKey="line"
+            value={line}
+            options={[
+              { id: "boiling", label: t("boilingLine") },
+              { id: "melting", label: t("meltingLine") },
+            ]}
+            onChange={setLine}
+          />
+          {boiling ? (
+            <SceneSlider
+              label="T"
+              ariaLabel={t("temperature")}
+              guideKey="temperature"
+              value={boilK}
+              min={range[0]}
+              max={range[1]}
+              step={1}
+              onChange={setBoilK}
+              display={`${boilK.toFixed(0)} K`}
+            />
+          ) : null}
+        </SceneControlGroup>
       </div>
     </div>
   );
-}
-
-function formatPressure(pa: number): string {
-  if (pa >= 1e6) return `${(pa / 1e6).toFixed(2)} MPa`;
-  if (pa >= 1e3) return `${(pa / 1e3).toFixed(2)} kPa`;
-  return `${pa.toFixed(1)} Pa`;
-}
-
-function phaseColor(tokens: SceneTokens, phase: string): string {
-  switch (phase) {
-    case "solid":
-      return tokens.blue;
-    case "liquid":
-      return tokens.cyan;
-    case "vapor":
-      return tokens.amber;
-    default:
-      return tokens.purple;
-  }
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  model: SubstanceModel,
-  frame: Frame,
-  state: PTPoint,
-  label: string,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-
-  const gx0 = PAD_L;
-  const gx1 = W - PAD_R;
-  const gy0 = PAD_T;
-  const gy1 = H - PAD_B;
-
-  const xOf = (T: number) =>
-    gx0 + ((T - frame.tMin) / (frame.tMax - frame.tMin)) * (gx1 - gx0);
-  const yOf = (P: number) => {
-    const lp = Math.log10(Math.max(P, 1e-9));
-    return (
-      gy1 - ((lp - frame.logPMin) / (frame.logPMax - frame.logPMin)) * (gy1 - gy0)
-    );
-  };
-
-  // drawSectionTitle inherits the context's alignment, which the previous
-  // frame left in an arbitrary state — pin it before drawing.
-  ctx.textAlign = "left";
-  ctx.textBaseline = "top";
-  drawSectionTitle(ctx, gx0, 8, `${label} · P–T phase diagram`, tokens.textMute);
-
-  const tp = model.diagram.triplePoint;
-  const cp = model.diagram.criticalPoint;
-  const pMaxPa = Math.pow(10, frame.logPMax);
-  const pMinPa = Math.pow(10, frame.logPMin);
-
-  const sub = coexistenceCurve(model, "sublimation", 160);
-  const vap = coexistenceCurve(model, "vaporization", 160);
-  const fus = coexistenceCurve(model, "fusion", 60, pMaxPa);
-
-  // ── Region fills ─────────────────────────────────────────────────────────
-  // Vapour: everything under the sublimation→vaporisation boundary, capped at
-  // P_c once past T_c.
-  ctx.save();
-  ctx.beginPath();
-  ctx.moveTo(xOf(frame.tMin), yOf(pMinPa));
-  const boundary = [...sub, ...vap].filter(
-    (p) => p.tempK >= frame.tMin && p.tempK <= frame.tMax,
-  );
-  for (const p of boundary) ctx.lineTo(xOf(p.tempK), yOf(p.pressurePa));
-  ctx.lineTo(xOf(frame.tMax), yOf(cp.pressurePa));
-  ctx.lineTo(xOf(frame.tMax), yOf(pMinPa));
-  ctx.closePath();
-  ctx.fillStyle = hexToRgba(tokens.amber, 0.12);
-  ctx.fill();
-
-  // Solid: left of the melting line, above the sublimation curve.
-  ctx.beginPath();
-  ctx.moveTo(xOf(frame.tMin), yOf(pMaxPa));
-  const fusTop = fus[fus.length - 1];
-  ctx.lineTo(xOf(fusTop.tempK), yOf(fusTop.pressurePa));
-  for (let i = fus.length - 1; i >= 0; i--) {
-    ctx.lineTo(xOf(fus[i].tempK), yOf(fus[i].pressurePa));
-  }
-  for (let i = sub.length - 1; i >= 0; i--) {
-    ctx.lineTo(xOf(sub[i].tempK), yOf(sub[i].pressurePa));
-  }
-  ctx.lineTo(xOf(frame.tMin), yOf(pMaxPa));
-  ctx.closePath();
-  ctx.fillStyle = hexToRgba(tokens.blue, 0.14);
-  ctx.fill();
-
-  // Liquid: right of the melting line, above the vaporisation curve, left of T_c.
-  ctx.beginPath();
-  ctx.moveTo(xOf(tp.tempK), yOf(tp.pressurePa));
-  for (const p of vap) ctx.lineTo(xOf(p.tempK), yOf(p.pressurePa));
-  ctx.lineTo(xOf(cp.tempK), yOf(pMaxPa));
-  ctx.lineTo(xOf(fusTop.tempK), yOf(pMaxPa));
-  for (let i = fus.length - 1; i >= 0; i--) {
-    ctx.lineTo(xOf(fus[i].tempK), yOf(fus[i].pressurePa));
-  }
-  ctx.closePath();
-  ctx.fillStyle = hexToRgba(tokens.cyan, 0.13);
-  ctx.fill();
-
-  // Supercritical: past both critical coordinates.
-  ctx.beginPath();
-  ctx.rect(
-    xOf(cp.tempK),
-    yOf(pMaxPa),
-    xOf(frame.tMax) - xOf(cp.tempK),
-    yOf(cp.pressurePa) - yOf(pMaxPa),
-  );
-  ctx.fillStyle = hexToRgba(tokens.purple, 0.14);
-  ctx.fill();
-  ctx.restore();
-
-  // ── Grid + axes ──────────────────────────────────────────────────────────
-  ctx.strokeStyle = tokens.grid;
-  ctx.lineWidth = 1;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillStyle = tokens.textFaint;
-  ctx.textAlign = "right";
-  ctx.textBaseline = "middle";
-  for (let lp = Math.ceil(frame.logPMin); lp <= Math.floor(frame.logPMax); lp++) {
-    const y = yOf(Math.pow(10, lp));
-    ctx.beginPath();
-    ctx.moveTo(gx0, y);
-    ctx.lineTo(gx1, y);
-    ctx.stroke();
-    ctx.fillText(`10${superscript(lp)}`, gx0 - 6, y);
-  }
-  ctx.textAlign = "center";
-  ctx.textBaseline = "top";
-  const tStep = niceStep(frame.tMax - frame.tMin);
-  for (
-    let T = Math.ceil(frame.tMin / tStep) * tStep;
-    T <= frame.tMax;
-    T += tStep
-  ) {
-    const x = xOf(T);
-    ctx.beginPath();
-    ctx.moveTo(x, gy0);
-    ctx.lineTo(x, gy1);
-    ctx.stroke();
-    ctx.fillText(`${T}`, x, gy1 + 6);
-  }
-
-  ctx.strokeStyle = tokens.axes;
-  ctx.beginPath();
-  ctx.moveTo(gx0, gy0);
-  ctx.lineTo(gx0, gy1);
-  ctx.lineTo(gx1, gy1);
-  ctx.stroke();
-
-  ctx.fillStyle = tokens.textMute;
-  ctx.textAlign = "center";
-  ctx.fillText("T (K) →", (gx0 + gx1) / 2, gy1 + 19);
-  ctx.save();
-  ctx.translate(13, (gy0 + gy1) / 2);
-  ctx.rotate(-Math.PI / 2);
-  ctx.textBaseline = "middle";
-  ctx.fillText("P (Pa)", 0, 0);
-  ctx.restore();
-
-  // ── Coexistence curves ───────────────────────────────────────────────────
-  const stroke = (pts: PTPoint[], color: string, dash: number[] = []) => {
-    ctx.save();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 2;
-    ctx.setLineDash(dash);
-    ctx.beginPath();
-    pts.forEach((p, i) => {
-      const x = xOf(p.tempK);
-      const y = yOf(p.pressurePa);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    });
-    ctx.stroke();
-    ctx.restore();
-  };
-  stroke(sub, tokens.textDim);
-  stroke(vap, tokens.textDim);
-  stroke(fus, tokens.magenta);
-
-  // ── Landmarks ────────────────────────────────────────────────────────────
-  const dot = (p: PTPoint, color: string, text: string, dy: number) => {
-    const x = xOf(p.tempK);
-    const y = yOf(p.pressurePa);
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.arc(x, y, 4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.font = FONT_HUD_SMALL;
-    ctx.textBaseline = "middle";
-    // The critical point sits near the right edge, so a label drawn rightward
-    // would run off the canvas — flip it to the other side when it won't fit.
-    const w = ctx.measureText(text).width;
-    if (x + 7 + w > gx1) {
-      ctx.textAlign = "right";
-      ctx.fillText(text, x - 7, y + dy);
-    } else {
-      ctx.textAlign = "left";
-      ctx.fillText(text, x + 7, y + dy);
-    }
-  };
-  dot(tp, tokens.mint, "triple point", -10);
-  dot(cp, tokens.red, "critical point", -10);
-
-  // Region labels
-  ctx.font = FONT_HUD;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  const midLogSolid = (Math.log10(tp.pressurePa) + frame.logPMax) / 2;
-  ctx.fillStyle = hexToRgba(tokens.blue, 0.85);
-  ctx.fillText("SOLID", xOf(tp.tempK) - 42, yOf(Math.pow(10, midLogSolid)));
-  ctx.fillStyle = hexToRgba(tokens.cyan, 0.85);
-  ctx.fillText(
-    "LIQUID",
-    (xOf(tp.tempK) + xOf(cp.tempK)) / 2,
-    yOf(Math.pow(10, midLogSolid)),
-  );
-  ctx.fillStyle = hexToRgba(tokens.amber, 0.85);
-  ctx.fillText(
-    "VAPOUR",
-    (xOf(tp.tempK) + xOf(cp.tempK)) / 2,
-    yOf(Math.pow(10, frame.logPMin + 0.5)),
-  );
-  ctx.fillStyle = hexToRgba(tokens.purple, 0.85);
-  // Sits at the same height as SOLID/LIQUID rather than up near the top, where
-  // the melting-line inset lives.
-  ctx.fillText(
-    "SUPERCRIT.",
-    (xOf(cp.tempK) + gx1) / 2,
-    yOf(Math.pow(10, midLogSolid)),
-  );
-
-  // ── State marker ─────────────────────────────────────────────────────────
-  const phase = classifyState(model, state);
-  const sx = xOf(state.tempK);
-  const sy = yOf(state.pressurePa);
-  const c = phaseColor(tokens, phase);
-  ctx.strokeStyle = hexToRgba(c, 0.5);
-  ctx.lineWidth = 1;
-  ctx.setLineDash([3, 3]);
-  ctx.beginPath();
-  ctx.moveTo(gx0, sy);
-  ctx.lineTo(sx, sy);
-  ctx.lineTo(sx, gy1);
-  ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle = c;
-  ctx.beginPath();
-  ctx.arc(sx, sy, 6, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = tokens.bg;
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  drawMeltingInset(ctx, tokens, model, gx1, gy1, W);
-}
-
-/**
- * The melting-line inset. Across the six decades of the main plot the solid–
- * liquid line shifts by only a few kelvin, so at full scale it reads as vertical
- * for both substances. Here temperature is re-scaled to a ±8 K window around the
- * triple point and pressure runs linearly, which turns the lean into something
- * you can actually see — and its sign is the entire physics of the topic.
- */
-function drawMeltingInset(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  model: SubstanceModel,
-  gx1: number,
-  gy1: number,
-  W: number,
-) {
-  const iw = Math.min(132, W * 0.24);
-  const ih = 92;
-  // Bottom-right: the deep-vapour corner is the only large empty area, and it
-  // keeps the panel clear of the critical point, which sits high and to the
-  // right on both substances' diagrams.
-  const ix = gx1 - iw - 6;
-  const iy = gy1 - ih - 6;
-
-  ctx.save();
-  ctx.fillStyle = hexToRgba(tokens.bg, 0.92);
-  ctx.fillRect(ix, iy, iw, ih);
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.lineWidth = 1;
-  ctx.strokeRect(ix, iy, iw, ih);
-
-  const tp = model.diagram.triplePoint;
-  const win = 8; // ±8 K around the triple point
-  const pTop = 1.2e8;
-  const padX = 10;
-  const padY = 20;
-  const x0 = ix + padX;
-  const x1 = ix + iw - padX;
-  const y0 = iy + padY;
-  const y1 = iy + ih - 12;
-
-  const xi = (T: number) => x0 + ((T - (tp.tempK - win)) / (2 * win)) * (x1 - x0);
-  const yi = (P: number) => y1 - (P / pTop) * (y1 - y0);
-
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillStyle = tokens.textMute;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "top";
-  ctx.fillText("melting line ·40× T", ix + 5, iy + 4);
-
-  // triple-point reference vertical
-  ctx.strokeStyle = tokens.grid;
-  ctx.setLineDash([2, 3]);
-  ctx.beginPath();
-  ctx.moveTo(xi(tp.tempK), y0);
-  ctx.lineTo(xi(tp.tempK), y1);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // the leaning melting line
-  ctx.strokeStyle = tokens.magenta;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  for (let i = 0; i <= 40; i++) {
-    const P = tp.pressurePa + (pTop - tp.pressurePa) * (i / 40);
-    const T = tp.tempK + (P - tp.pressurePa) / model.fusionSlopePaPerK;
-    const x = xi(T);
-    const y = yi(P);
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.stroke();
-
-  const negative = model.fusionSlopePaPerK < 0;
-  ctx.fillStyle = negative ? tokens.red : tokens.mint;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "bottom";
-  ctx.fillText(negative ? "dP/dT < 0" : "dP/dT > 0", (x0 + x1) / 2, y1 + 11);
-  ctx.restore();
-}
-
-function superscript(n: number): string {
-  const map: Record<string, string> = {
-    "0": "⁰",
-    "1": "¹",
-    "2": "²",
-    "3": "³",
-    "4": "⁴",
-    "5": "⁵",
-    "6": "⁶",
-    "7": "⁷",
-    "8": "⁸",
-    "9": "⁹",
-    "-": "⁻",
-  };
-  return String(n)
-    .split("")
-    .map((c) => map[c] ?? c)
-    .join("");
-}
-
-function niceStep(span: number): number {
-  const raw = span / 5;
-  const pow = Math.pow(10, Math.floor(Math.log10(raw)));
-  const n = raw / pow;
-  const mult = n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10;
-  return mult * pow;
 }

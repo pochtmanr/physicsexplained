@@ -1,0 +1,100 @@
+{
+  "glossary": [
+    {
+      "slug": "ising-model",
+      "title": "Ising model",
+      "subtitle": "A grid of arrows that point up or down and prefer to agree with their neighbours: the simplest model of a magnet.",
+      "definition": [
+        "The Ising model is a grid of spins, small arrows that can only point up or down. A neighbouring pair that agrees has the energy −J, and a pair that disagrees has +J. That is the whole model. It was invented to explain why iron is magnetic below a certain temperature and not above it.",
+        "Low energy favours agreement, and heat favours disorder, because there are many more mixed patterns than ordered ones. In a single row of spins heat always wins, and there is no order above absolute zero. In a plane the order holds up to a sharp critical temperature, 2.269 J/k_B on the square grid. On the cubic grid in space it holds up to 4.511 J/k_B.",
+        "The rule does not mention magnetism, and the same model describes condensing gases, alloys and networks that store patterns. Near the critical temperature its exponent in three dimensions, 0.326, is the same as that of real liquids and vapours. Iron has a different one, because its spins can point in any direction."
+      ],
+      "history": "Wilhelm Lenz proposed the model in 1920. His student Ernst Ising solved the row in his thesis of 1924 and wrongly expected no magnet in space either. Rudolf Peierls argued in 1936 that a plane becomes ordered, Hendrik Kramers and Gregory Wannier found its critical temperature in 1941, and Lars Onsager solved it exactly in 1944. No exact solution is known in three dimensions.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "ernst-ising",
+        "wilhelm-lenz",
+        "lars-onsager"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-ising-model"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "critical-phenomena-and-universality"
+        }
+      ]
+    },
+    {
+      "slug": "ferromagnet",
+      "title": "Ferromagnet",
+      "subtitle": "A material, such as iron, whose atoms line up by themselves, so that it can be a magnet with no other magnet near it.",
+      "definition": [
+        "A ferromagnet is a material that can stay magnetised by itself, with no other magnet or current near it. Iron, cobalt and nickel are the best known. Their atoms are small magnets, and neighbouring atoms line up with one another over long distances.",
+        "The cause is electric, not magnetic. Electrons with parallel spins stay farther apart, which lowers the energy of their repulsion. This exchange interaction is about a thousand times stronger in iron than the magnetic pull between its atoms. Heat works against it, and at the Curie temperature the order is gone: 1043 K for iron, 627 K for nickel. The magnetisation falls to zero there without a jump.",
+        "A piece of iron is usually not a magnet, because it is divided into domains that point in different directions. A field lets the favoured domains grow. In soft iron most of the effect is lost when the field is removed; in a permanent magnet it stays, and an opposing field is needed to undo it."
+      ],
+      "history": "The pull of lodestone was known in antiquity; lodestone itself is a ferrimagnet, a close relative. Pierre Weiss explained ferromagnets in 1907 by a strong inner field and by domains. Werner Heisenberg traced the inner field to the quantum exchange of electrons in 1928. The Ising model, proposed by Wilhelm Lenz in 1920, is the simplest description of how the order arises and is lost.",
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "ernst-ising",
+        "wilhelm-lenz"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-ising-model"
+        }
+      ]
+    },
+    {
+      "slug": "spin",
+      "title": "Spin",
+      "subtitle": "Angular momentum that a particle has by its nature, although nothing turns. For an electron a measurement gives up or down.",
+      "definition": [
+        "Spin is an angular momentum that a particle has by its nature, as it has a mass and a charge. An electron has it even at rest, and every electron has exactly the same amount. Nothing is known to turn, but the angular momentum is real. Measured along any direction, the spin of an electron gives only two results, +ħ/2 or −ħ/2, called up and down. This is spin one half.",
+        "A particle of spin s gives 2s + 1 results. Particles with a half, such as electrons and protons, are fermions, and no two of them share a state. Particles with a whole number, such as photons, are bosons, and any number of them may. Atoms, metals, lasers and white dwarf stars all depend on the difference.",
+        "A charged particle with spin is a small magnet. Unpaired electron spins make matter magnetic, and in iron they line one another up. In thermal physics the word often means something simpler, a variable on a grid that is either +1 or −1, as in the Ising model. It keeps the two values and drops the rest."
+      ],
+      "history": "Otto Stern and Walther Gerlach split a beam of silver atoms in two in 1922 without knowing that spin was the cause. George Uhlenbeck and Samuel Goudsmit proposed the spin of the electron in 1925. Paul Dirac's equation of 1928 contained it without being asked to. In 1940 Wolfgang Pauli, following Markus Fierz, proved why spin decides whether a particle is a fermion or a boson.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "ernst-ising",
+        "wilhelm-lenz"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-ising-model"
+        }
+      ]
+    },
+    {
+      "slug": "monte-carlo-method",
+      "title": "Monte Carlo method",
+      "subtitle": "Finding a number by many random trials. In physics, a random walk through the likely states of a system.",
+      "definition": [
+        "The Monte Carlo method finds the answer to a problem by random trials: a computer tries many random cases and takes the average. Points placed at random in a square give π from the share that lands inside a quarter circle. The error shrinks as one over the square root of the number of trials, however many quantities vary at once.",
+        "For matter at a given temperature the states are not equally likely, and almost every state picked blindly has no weight. The Metropolis rule walks instead. It tries a small random change, accepts it if the energy falls, and accepts a rise ΔE with the chance exp(−ΔE/k_BT). The walk then visits states as often as nature would, and a plain average over it is the answer.",
+        "The method gives the properties of liquids and magnets that no formula can give, such as the critical temperature of the Ising model in three dimensions. Close to a critical point it becomes slow, because neighbouring steps are almost the same state. The order of the steps is not a motion in time."
+      ],
+      "history": "Stanisław Ulam thought of it in 1946 while playing solitaire, John von Neumann worked out a plan in 1947, and Nicholas Metropolis suggested the name of the casino. Enrico Fermi had used random numbers by hand in the 1930s. The Metropolis rule was published in 1953 by Metropolis, Arianna and Marshall Rosenbluth, and Augusta and Edward Teller. Roy Glauber's rule followed in 1963.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "lars-onsager"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-ising-model"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "brownian-motion"
+        }
+      ]
+    }
+  ]
+}

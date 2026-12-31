@@ -1,0 +1,14 @@
+{
+  "name": "Correlation Length of the Ising Chain",
+  "whatItSolves": "Gives the distance, in sites, over which spins of a one-dimensional Ising chain remain related. The average product of two spins falls by a factor e for every such distance between them.",
+  "whenToUse": "Judging how long the ordered stretches of a chain are at a given temperature, and how long a simulated chain must be to show that it has no lasting order.",
+  "whenNotTo": "In two or three dimensions, where the correlation length diverges at a critical temperature above zero. With an external field.",
+  "commonMistakes": "Leaving out the minus sign: the logarithm of a hyperbolic tangent is negative. Taking the result in metres; it counts sites. Confusing it with the mean length of a domain, which at low temperature is about twice as long.",
+  "validity": "Exact for a long chain with nearest-neighbour coupling J and no external field, at any temperature above zero.",
+  "symbols": {
+    "xi": "Correlation length, counted in sites.",
+    "J": "Coupling energy between neighbouring spins. Positive for a ferromagnet.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature."
+  }
+}

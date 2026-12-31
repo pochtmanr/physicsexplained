@@ -1,0 +1,62 @@
+{
+  "statement": "Near its critical temperature a system has the Landau free energy F = F₀ + a t m² + b m⁴ with a = 2.0 J and b = 0.50 J. It is 4.0 % below its critical temperature, so t = −0.040. Find the order parameter m and the height of the free-energy hump at m = 0 above the wells. Then compare with a real fluid: by what factor does its density difference grow when the distance from the critical temperature becomes four times larger, if β = 0.326?",
+  "steps": {
+    "m_formula": {
+      "prompt": "Write the positive value of m that makes F smallest, in terms of a, b and s = −t.",
+      "hint": "Set the slope of −a s m² + b m⁴ to zero and discard m = 0.",
+      "commonMistakes": [
+        "forgot the factor 2 from the derivative of m²",
+        "took the solution m = 0, which is a maximum here"
+      ]
+    },
+    "m": {
+      "prompt": "Find its value.",
+      "hint": "Put a = 2.0, b = 0.50 and s = 0.040 into your formula.",
+      "commonMistakes": [
+        "left out the square root"
+      ]
+    },
+    "hump": {
+      "prompt": "How high is the hump at m = 0 above the wells, in millijoules?",
+      "hint": "Put m² = a s/(2b) back into F. The result is F₀ − a²s²/(4b).",
+      "commonMistakes": [
+        "gave the height in joules",
+        "forgot one of the two terms"
+      ]
+    },
+    "real": {
+      "prompt": "By what factor does the density difference of a real fluid grow at four times the distance?",
+      "hint": "Raise 4 to the power 0.326.",
+      "commonMistakes": [
+        "used the exponent 1/2",
+        "multiplied 4 by 0.326"
+      ]
+    },
+    "approach": {
+      "prompt": "Landau's theory gives a factor of 2 here. Can another choice of a and b repair it?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes, with a larger a.",
+          "why": "A larger a makes m larger at both distances by the same factor, so the ratio is unchanged."
+        },
+        {
+          "id": "b",
+          "text": "No. They change the size of m, but its growth stays a square root."
+        },
+        {
+          "id": "c",
+          "text": "Yes, with a smaller b.",
+          "why": "b also changes m by the same factor at both distances."
+        },
+        {
+          "id": "d",
+          "text": "Yes, if both are changed together.",
+          "why": "m depends on them only through the factor in front of the root. The ratio is always 2."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "m = 0.28, and the hump is 3.2 mJ high. A real fluid's density difference grows 1.57 times where Landau's theory gives 2.",
+  "walkthrough": "With s = −t the slope of F is −2a s m + 4b m³. It vanishes at m = 0 and at m² = a s/(2b). The second gives the wells: m = √(2.0 × 0.040/(2 × 0.50)) = 0.28.\n\nPutting this back, F lies a²s²/(4b) = 4.0 × 0.0016/2.0 = 0.0032 J below F₀, so the hump is 3.2 mJ high.\n\nFour times the distance gives √4 = 2 times the order parameter in Landau's theory, whatever a and b are. A real fluid follows 4^0.326 = 1.57.\n\nThe exponent is fixed by the form of the expansion. To change it one has to give up the assumption behind it, that a single value of m describes the whole system."
+}

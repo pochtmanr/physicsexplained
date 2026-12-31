@@ -1,269 +1,259 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
-  FONT_HUD,
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
-  drawSectionTitle,
-  hexToRgba,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawLabel,
+  syncCanvas,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
-import { createLattice1D } from "@/lib/physics/thermodynamics/lattice";
+} from "@/components/physics/_shared";
+import { LinkedRow } from "@/components/physics/fluctuations-and-dissipation/noise-kit";
+import { TC_2D, createIsingState, onsagerMagnetization, type IsingStart, type IsingState } from "@/lib/physics/thermodynamics/ising";
 import {
-  TC_2D,
-  createIsingState,
-  isingSweep,
-  magnetizationPerSite,
-  onsagerMagnetization,
-  type IsingParams,
-  type IsingState,
-} from "@/lib/physics/thermodynamics/ising";
-import { createRng } from "@/lib/physics/thermodynamics/random";
+  chainCorrelationLength,
+  chainRelaxationSweeps,
+  chainRmsMagnetization,
+  chainWallShare,
+  countWalls,
+  sweepAt,
+} from "@/lib/physics/thermodynamics/ising-figures";
+import { createLattice1D } from "@/lib/physics/thermodynamics/lattice";
+import { createRng, type Rng } from "@/lib/physics/thermodynamics/random";
+import { TRACE, drawTrace, inside, paintSpins, signed } from "./ising-kit";
 
-/**
- * FIG.24a — the 1D Ising chain: Ising's own case, and his disappointment.
- *
- * A ring of 120 spins under Monte Carlo. Drag the temperature as low as you
- * like — 0.4, well below the 2D model's T_c of 2.269, where a square lattice
- * would be frozen solid into one domain — and the chain still will not hold a
- * magnetisation. Domains form, drift, and dissolve; m(t) wanders around zero and
- * never commits.
- *
- * The reason is a free-energy argument you can do on a napkin, and it is the
- * whole content of Ising's 1924 thesis. Breaking an ordered chain in two costs a
- * fixed energy 2J — one unhappy bond, no matter how long the chain. But the
- * break can go in any of N places, so it gains entropy k_B ln N. The free-energy
- * change is ΔF = 2J − k_B T ln N, which for any T > 0 goes **negative** once N is
- * large enough. Order is never worth it. The chain always breaks.
- *
- * Ising drew the obvious conclusion and guessed the same held in every
- * dimension. He was wrong, and FIG.24b is why: in 2D the boundary of a domain is
- * a *line* whose cost grows with the domain, and that changes the verdict.
- */
+const COLUMNS = 120;
+const ROWS = 20;
+const SPINS = COLUMNS * ROWS;
+const SEED = 1924;
+const T = { min: 0.4, max: 4, start: 0.5 } as const;
+/** Walls are marked one by one up to this many. */
+const MARKED = 120;
 
-const N = 120;
-const TRACE_LEN = 200;
-const SWEEPS_PER_FRAME = 1;
+/** Sweeps per second: about four seconds for the chain to forget, within limits. */
+const paceAt = (temperature: number) => Math.min(1200, Math.max(12, chainRelaxationSweeps(temperature) / 4));
 
-export function Ising1dScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const stateRef = useRef<IsingState | null>(null);
-  const rngRef = useRef(createRng(19_240_101)); // Ising's thesis, 1924
-  const traceRef = useRef<number[]>([]);
-  const tokens = useSceneTokens();
-  const [temperature, setTemperature] = useState(1.0);
-  const tRef = useRef(temperature);
-  tRef.current = temperature;
-
-  const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.46,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 280,
-  });
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
-    if (!ctx) return;
-
-    if (!stateRef.current) {
-      stateRef.current = createIsingState(
-        createLattice1D(N),
-        { j: 1, h: 0, temperature: tRef.current },
-        rngRef.current,
-        "random",
-      );
-    }
-
-    let raf = 0;
-    const loop = () => {
-      const state = stateRef.current!;
-      const params: IsingParams = { j: 1, h: 0, temperature: tRef.current };
-      for (let s = 0; s < SWEEPS_PER_FRAME; s++) {
-        isingSweep(state, params, rngRef.current);
-      }
-      traceRef.current.push(magnetizationPerSite(state));
-      if (traceRef.current.length > TRACE_LEN) traceRef.current.shift();
-      draw(ctx, tokens, state, tRef.current, traceRef.current, width, height);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [tokens, width, height]);
-
-  return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label={`A chain of 120 Ising spins at temperature ${temperature.toFixed(2)}. The magnetisation wanders around zero: a one-dimensional chain never orders.`}
-      />
-      <div className="mt-3 flex items-center gap-3 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="w-56 shrink-0">T = {temperature.toFixed(2)} J/k_B</span>
-        <input
-          type="range"
-          min={0.3}
-          max={4}
-          step={0.01}
-          value={temperature}
-          onChange={(e) => setTemperature(parseFloat(e.target.value))}
-          className="flex-1"
-          style={{ accentColor: "var(--color-cyan)" }}
-          aria-label="Temperature in units of J over Boltzmann's constant"
-        />
-      </div>
-    </div>
-  );
+interface Run {
+  state: IsingState;
+  rng: Rng;
+  trace: number[];
+  owed: number;
+  sinceSample: number;
 }
 
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  state: IsingState,
-  temperature: number,
-  trace: number[],
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-  // drawSectionTitle inherits the context's alignment, which the previous
-  // frame left in an arbitrary state — pin it before drawing.
-  ctx.textAlign = "left";
-  ctx.textBaseline = "top";
-  drawSectionTitle(
-    ctx,
-    16,
-    8,
-    "1D Ising chain · 120 spins · Ising, 1924",
-    tokens.textMute,
-  );
+const newRun = (start: IsingStart, temperature: number): Run => {
+  const rng = createRng(SEED);
+  const state = createIsingState(createLattice1D(SPINS), { j: 1, h: 0, temperature }, rng, start);
+  return { state, rng, trace: [state.magnetization / SPINS], owed: 0, sinceSample: 0 };
+};
 
-  const padX = 16;
-  const chainY = 44;
-  const cellW = (W - 2 * padX) / N;
-  const cellH = 26;
+/**
+ * FIG.27a — a ring of 2400 spins under Glauber's rule, folded into rows, with
+ * its walls marked, the exact correlation length as a ruler and the
+ * magnetisation against time.
+ */
+export function Ising1dScene() {
+  const t = useTranslations("scenes.ising1d");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const pictureRef = useRef<HTMLCanvasElement | null>(null);
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, { ratio: 0.62, maxHeight: 450, minHeight: 420, fullView: "fill" });
+  const [temperature, setTemperature] = useState<number>(T.start);
+  const [start, setStart] = useState<IsingStart>("up");
+  const startRef = useRef<IsingStart>("up");
+  const runRef = useRef<Run | null>(null);
+  runRef.current ??= newRun("up", T.start);
 
-  // ── The spin chain ───────────────────────────────────────────────────────
-  for (let i = 0; i < N; i++) {
-    ctx.fillStyle = state.spins[i] === 1 ? tokens.cyan : tokens.magenta;
-    ctx.fillRect(padX + i * cellW, chainY, Math.max(1, cellW - 0.5), cellH);
-  }
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.lineWidth = 1;
-  ctx.strokeRect(padX, chainY, W - 2 * padX, cellH);
+  const xi = chainCorrelationLength(temperature);
+  const typical = chainRmsMagnetization(temperature, SPINS);
+  const square = onsagerMagnetization(temperature);
 
-  // Domain walls — the unhappy bonds. Their count is the entire physics.
-  let walls = 0;
-  for (let i = 0; i < N; i++) {
-    if (state.spins[i] !== state.spins[(i + 1) % N]) {
-      walls++;
-      const x = padX + (i + 1) * cellW;
-      ctx.strokeStyle = tokens.amber;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(x, chainY - 5);
-      ctx.lineTo(x, chainY + cellH + 5);
-      ctx.stroke();
-    }
-  }
+  // ---- Layout: rows of spins, the ruler, the trace ----
+  const u = (n: number) => n * tokens.scale;
+  const traceHeight = Math.max(u(92), height * 0.27);
+  const plot = { left: u(34), right: width - u(12), top: height - u(24) - traceHeight, bottom: height - u(24) };
+  const block = { left: u(12), right: width - u(12), top: u(24), bottom: plot.top - u(56) };
+  const cell = (block.right - block.left) / COLUMNS;
+  const row = (block.bottom - block.top) / ROWS;
+  const barHeight = row * 0.74;
+  const rulerY = block.bottom + u(12);
 
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillStyle = tokens.amber;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "top";
-  ctx.fillText(
-    `${walls} domain walls — each costs 2J, each can sit anywhere`,
-    padX,
-    chainY + cellH + 10,
-  );
-
-  // ── m(t) trace ───────────────────────────────────────────────────────────
-  const trY = chainY + cellH + 32;
-  const trH = H - trY - 34;
-  if (trH < 40) return;
-
-  const ym = (v: number) => trY + trH / 2 - (v * (trH - 8)) / 2;
-
-  ctx.strokeStyle = tokens.grid;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(padX, trY);
-  ctx.lineTo(padX, trY + trH);
-  ctx.stroke();
-
-  // zero line — where the chain always ends up
-  ctx.strokeStyle = hexToRgba(tokens.textFaint, 0.7);
-  ctx.setLineDash([3, 3]);
-  ctx.beginPath();
-  ctx.moveTo(padX, ym(0));
-  ctx.lineTo(W - padX, ym(0));
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // What a 2D lattice would do at this same temperature — the contrast that
-  // makes Ising's result surprising rather than obvious.
-  const twoD = onsagerMagnetization(Math.max(temperature, 1e-6));
-  if (twoD > 0) {
-    ctx.strokeStyle = hexToRgba(tokens.mint, 0.8);
-    ctx.lineWidth = 1.4;
-    ctx.setLineDash([6, 4]);
-    for (const sgn of [1, -1]) {
-      ctx.beginPath();
-      ctx.moveTo(padX, ym(sgn * twoD));
-      ctx.lineTo(W - padX, ym(sgn * twoD));
-      ctx.stroke();
-    }
-    ctx.setLineDash([]);
-    ctx.font = FONT_HUD_SMALL;
-    ctx.fillStyle = hexToRgba(tokens.mint, 0.95);
-    ctx.textAlign = "right";
-    ctx.textBaseline = "bottom";
-    ctx.fillText("where 2D would be pinned", W - padX - 2, ym(twoD) - 3);
-  }
-
-  ctx.strokeStyle = tokens.cyan;
-  ctx.lineWidth = 1.6;
-  ctx.beginPath();
-  trace.forEach((v, i) => {
-    const x = padX + (i / (TRACE_LEN - 1)) * (W - 2 * padX);
-    if (i === 0) ctx.moveTo(x, ym(v));
-    else ctx.lineTo(x, ym(v));
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    if (inside(block, x, y)) return "walls";
+    if (Math.abs(y - rulerY) < u(10)) return "xi";
+    if (!inside(plot, x, y)) return null;
+    const m = ((plot.top + plot.bottom) / 2 - y) / (((plot.bottom - plot.top) / 2) * 0.94);
+    if (square > 0 && Math.abs(Math.abs(m) - square) < 0.12) return "square";
+    return Math.abs(m) < typical ? "typical" : "magnetisation";
   });
-  ctx.stroke();
 
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillStyle = tokens.textFaint;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "middle";
-  ctx.fillText("m = +1", padX + 4, ym(1) + 6);
-  ctx.fillText("0", padX + 4, ym(0) - 7);
-  ctx.fillText("m = −1", padX + 4, ym(-1) - 6);
+  const draw = () => {
+    const canvas = canvasRef.current;
+    const ctx = canvas && syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const { state, trace } = runRef.current!;
+    const bounds = { width, height };
+    drawLabel(ctx, t("chainTitle", { spins: SPINS, rows: ROWS }), width / 2, u(12), {
+      bounds,
+      font: tokens.fontLabel,
+      color: tokens.textDim,
+      align: "center",
+      direction: "inherit",
+    });
 
-  // ── Verdict ──────────────────────────────────────────────────────────────
-  ctx.font = FONT_HUD;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "top";
-  ctx.fillStyle = tokens.cyan;
-  const m = magnetizationPerSite(state);
-  ctx.fillText(`m(t) = ${m >= 0 ? "+" : ""}${m.toFixed(3)}`, padX, H - 24);
+    // ---- The chain, row by row ----
+    const picture = (pictureRef.current ??= document.createElement("canvas"));
+    paintSpins(picture, state.spins, COLUMNS, tokens);
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    for (let r = 0; r < ROWS; r++) {
+      ctx.drawImage(picture, 0, r, COLUMNS, 1, block.left, block.top + r * row, block.right - block.left, barHeight);
+    }
+    ctx.restore();
+    if (countWalls(state.spins) <= MARKED) {
+      const w = u(activeKey === "walls" ? 3.5 : 2);
+      ctx.fillStyle = tokens.amber;
+      for (let i = 0; i < SPINS; i++) {
+        if (state.spins[i] === state.spins[(i + 1) % SPINS]) continue;
+        const x = block.left + ((i % COLUMNS) + 1) * cell;
+        ctx.fillRect(x - w / 2, block.top + Math.floor(i / COLUMNS) * row - u(1), w, barHeight + u(2));
+      }
+    }
 
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "right";
-  ctx.fillStyle = temperature < TC_2D ? tokens.mint : tokens.textFaint;
-  ctx.fillText(
-    temperature < TC_2D
-      ? "a 2D lattice would be frozen at this T — the chain is not"
-      : "no order here, and none at any T > 0",
-    W - padX,
-    H - 22,
+    // ---- The correlation length, to the scale of the rows ----
+    ctx.strokeStyle = tokens.textBright;
+    ctx.lineWidth = u(activeKey === "xi" ? 3 : 1.6);
+    const end = block.left + xi * cell;
+    ctx.beginPath();
+    ctx.moveTo(block.left, rulerY);
+    ctx.lineTo(end, rulerY);
+    for (const x of [block.left, end]) {
+      ctx.moveTo(x, rulerY - u(4));
+      ctx.lineTo(x, rulerY + u(4));
+    }
+    ctx.stroke();
+    drawLabel(ctx, t("sites", { n: xi < 10 ? xi.toFixed(1) : xi.toFixed(0) }), end + u(8), rulerY, {
+      bounds,
+      font: tokens.fontHudSmall,
+      color: tokens.textBright,
+      direction: "inherit",
+    });
+
+    drawTrace(ctx, {
+      plot,
+      trace,
+      title: t("traceTitle"),
+      timeAxis: t("timeAxis"),
+      level: square > 0 ? { value: square, name: t("squareLabel"), active: activeKey === "square" } : undefined,
+      band: { value: typical, active: activeKey === "typical" },
+      active: activeKey === "magnetisation",
+      tokens,
+      bounds,
+    });
+  };
+
+  const playback = useScenePlayback({
+    elementRef: containerRef,
+    draw,
+    simulation: {
+      step: (dt) => {
+        const run = runRef.current!;
+        run.owed += Math.min(dt, 0.05) * paceAt(temperature);
+        for (; run.owed >= 1; run.owed--) sweepAt(run.state, temperature, run.rng);
+        run.sinceSample += dt;
+        if (run.sinceSample < 1 / TRACE.perSecond) return;
+        run.sinceSample = 0;
+        run.trace.push(run.state.magnetization / SPINS);
+        if (run.trace.length > TRACE.samples) run.trace.shift();
+      },
+      reset: () => {
+        runRef.current = newRun(startRef.current, temperature);
+      },
+      isDone: () => false,
+    },
+  });
+  const begin = (from: IsingStart) => {
+    startRef.current = from;
+    setStart(from);
+    playback.replay();
+  };
+  const { state } = runRef.current;
+
+  return (
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria", { temperature: temperature.toFixed(2) })}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls
+            playback={playback}
+            note={t("pace", { n: Number(paceAt(temperature).toPrecision(2)) })}
+            noteKey="pace"
+          />
+          <SceneReadout
+            items={[
+              { label: t("xi"), value: xi < 10 ? xi.toFixed(1) : xi.toFixed(0), guideKey: "xi" },
+              {
+                label: t("walls"),
+                value: `${countWalls(state.spins)} / ${(SPINS * chainWallShare(temperature)).toFixed(0)}`,
+                color: "var(--color-amber)",
+                guideKey: "walls",
+              },
+              {
+                label: t("magnetisation"),
+                value: signed(state.magnetization / SPINS, 2),
+                color: "var(--color-cyan)",
+                guideKey: "magnetisation",
+              },
+              { label: t("typical"), value: `±${typical.toFixed(2)}`, color: "var(--color-amber)", guideKey: "typical" },
+              {
+                label: t("square"),
+                value: temperature < TC_2D ? `±${square.toFixed(2)}` : "0",
+                color: "var(--color-mint)",
+                guideKey: "square",
+              },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("temperature")}
+            guideKey="temperature"
+            value={temperature}
+            min={T.min}
+            max={T.max}
+            step={0.02}
+            onChange={setTemperature}
+            display={`${temperature.toFixed(2)} J/k`}
+          />
+          <LinkedRow guideKey="start">
+            <Button active={start === "up"} aria-pressed={start === "up"} onClick={() => begin("up")}>
+              {t("aligned")}
+            </Button>
+            <Button active={start === "random"} aria-pressed={start === "random"} onClick={() => begin("random")}>
+              {t("random")}
+            </Button>
+          </LinkedRow>
+        </SceneControlGroup>
+      </div>
+    </div>
   );
 }

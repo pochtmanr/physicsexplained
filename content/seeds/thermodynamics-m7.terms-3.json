@@ -1,0 +1,101 @@
+{
+ "glossary": [
+  {
+   "slug": "renormalisation-group",
+   "title": "Renormalisation group",
+   "subtitle": "A method that follows how the law of a system changes when it is viewed more and more coarsely.",
+   "definition": [
+    "The renormalisation group is a method for finding out how the description of a system changes when you look at it more and more coarsely. You average over the smallest details, work out what forces act between the coarser pieces that remain, and repeat.",
+    "The strengths of the forces change with each step. Some differences between systems shrink and are called irrelevant. A few grow and are called relevant. At a fixed point nothing changes any more, and the system looks the same at every magnification. A magnet at its critical temperature is such a case.",
+    "Substances that differ only in irrelevant ways end at the same fixed point. That is why fluids, alloys and certain magnets share the same critical exponents, whatever they are made of. The exponents follow from how fast the relevant differences grow."
+   ],
+   "history": "Ernst Stueckelberg and André Petermann in 1953, and Murray Gell-Mann and Francis Low in 1954, used the idea in the theory of particles. Leo Kadanoff proposed blocks of spins in 1966. Kenneth Wilson turned it into a general method in 1971 and received the Nobel Prize in Physics in 1982.",
+   "category": "concept",
+   "relatedPhysicists": [
+    "kenneth-wilson"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "critical-phenomena-and-universality"
+    }
+   ]
+  },
+  {
+   "slug": "order-parameter",
+   "title": "Order parameter",
+   "subtitle": "A quantity that is zero in one phase of matter and not zero in the other, and so measures the order.",
+   "definition": [
+    "An order parameter is a quantity that is zero in one phase of matter and different from zero in the other. In a magnet it is the magnetisation. In a fluid it is the difference between the density of the liquid and that of its vapour.",
+    "It has to be chosen with care. In an alloy of equal parts copper and zinc the share of copper is the same with and without order. The order parameter counts how many atoms sit in the right places of the pattern, minus those in the wrong ones.",
+    "At a continuous transition the order parameter falls smoothly to zero, at a first-order transition it jumps. What kind of quantity it is, a number, an arrow or a wave, decides together with the dimension of space how it behaves near a continuous transition."
+   ],
+   "history": "In 1934 Lawrence Bragg and Evan Williams described the order of atoms in an alloy by a number. In 1937 Lev Landau made the order parameter the centre of a theory of continuous transitions. In 1950 he and Vitaly Ginzburg described a superconductor by a complex order parameter.",
+   "category": "concept",
+   "relatedPhysicists": [
+    "lev-landau"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "critical-phenomena-and-universality"
+    },
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "the-ising-model"
+    }
+   ]
+  },
+  {
+   "slug": "mean-field-theory",
+   "title": "Mean-field theory",
+   "subtitle": "The approximation in which each particle feels only the average effect of all the others.",
+   "definition": [
+    "Mean-field theory is a way to treat many particles that act on each other. It replaces everything that the neighbours do to one particle by their average effect, and then demands that particles which behave in this way really produce that average.",
+    "It explains why a magnet orders by itself below a critical temperature and why a gas condenses. It overrates order, because an average never wavers. For the square lattice of the Ising model it gives a critical temperature of 4 J/k, and the exact value is 2.269.",
+    "The more neighbours a particle has, the better the theory. Close to a critical point in three dimensions it fails, because particles act together in large patches there. It gives the exponent 1/2 for the order, while fluids have 0.326. Above four dimensions its exponents are right."
+   ],
+   "history": "Johannes van der Waals used the average attraction of the molecules in 1873, and Pierre Weiss a molecular field for magnets in 1907. Lev Landau found the common form of such theories in 1937. Lars Onsager's exact solution of 1944 showed that they fail near the critical point.",
+   "category": "concept",
+   "relatedPhysicists": [
+    "lev-landau",
+    "johannes-van-der-waals"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "critical-phenomena-and-universality"
+    },
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "the-ising-model"
+    }
+   ]
+  },
+  {
+   "slug": "correlation-length",
+   "title": "Correlation length",
+   "subtitle": "The distance over which the parts of a system still know of each other.",
+   "definition": [
+    "The correlation length is the distance over which the parts of a system still influence each other. Two atoms closer than this tend to do the same, and two that are much farther apart know nothing of each other. It is written ξ.",
+    "Each atom acts only on its neighbours, but agreement is passed on, and heat keeps breaking it up. In a chain of spins the tie between two of them falls to 37% after one correlation length. In a fluid the length is the size of the patches that are a little denser or thinner than the mean.",
+    "Usually it is about the size of a few atoms. Near a critical point it grows without limit. In carbon dioxide it is 5.5 nm at 1 K above the critical temperature and 427 nm at one thousandth of a kelvin. The details of the atoms then no longer matter, and different substances behave alike."
+   ],
+   "history": "Leonard Ornstein and Frits Zernike showed in 1914 how far a dense spot in a fluid makes itself felt. Lars Onsager's solution of the Ising model of 1944 gave an exact correlation length in a plane. In 1966 Leo Kadanoff argued that near a critical point it is the only length that matters.",
+   "category": "concept",
+   "relatedPhysicists": [
+    "kenneth-wilson"
+   ],
+   "relatedTopics": [
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "critical-phenomena-and-universality"
+    },
+    {
+     "branchSlug": "thermodynamics",
+     "topicSlug": "the-ising-model"
+    }
+   ]
+  }
+ ]
+}

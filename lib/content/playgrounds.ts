@@ -236,6 +236,28 @@ export const PLAYGROUND_LIST: readonly PlaygroundInfo[] = [
       term("entropy-of-mixing", "Entropy of mixing", "אנטרופיית ערבוב"),
     ],
   },
+  {
+    slug: "phase-lab",
+    branch: "thermodynamics",
+    is3D: false,
+    added: "2026-12-30",
+    image: "/images/play/phase-lab.avif",
+    topics: topic(
+      "thermodynamics",
+      "the-ising-model",
+      "the-clausius-clapeyron-relation",
+      "phase-changes-and-latent-heat",
+      "critical-phenomena-and-universality",
+      "heat-capacity-and-calorimetry",
+      "the-partition-function",
+    ),
+    terms: [
+      term("phase-diagram", "Phase diagram", "דיאגרמת פאזות"),
+      term("triple-point", "Triple point", "הנקודה המשולשת"),
+      term("latent-heat", "Latent heat", "חום כמוס"),
+      term("ising-model", "Ising model", "מודל איזינג"),
+    ],
+  },
 ];
 
 export function getPlaygroundInfo(slug: string): PlaygroundInfo | undefined {

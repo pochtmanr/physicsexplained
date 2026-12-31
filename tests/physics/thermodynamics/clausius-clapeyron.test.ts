@@ -1,16 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
   BOILING_SITES,
-  CO2_MODEL,
   DV_FUS_WATER_MOLAR,
   L_VAP_WATER_MOLAR,
   P_ATM,
   T_BOIL_WATER,
-  WATER_MODEL,
   boilingTemperature,
   boilingTemperatureAtElevation,
-  classifyState,
-  coexistenceCurve,
   coexistenceSlope,
   iceMeltingTemperature,
   pressureAtElevation,
@@ -49,7 +45,7 @@ describe("waterFusionSlope", () => {
     expect(slope).toBeLessThan(-1.3e7);
   });
 
-  it("means ~135 atm are needed to drop the melting point one kelvin", () => {
+  it("means ~133 atm are needed to drop the melting point one kelvin", () => {
     // ΔP for ΔT = −1 K, expressed in atmospheres.
     const deltaPAtm = Math.abs(waterFusionSlope()) / P_ATM;
     expect(deltaPAtm).toBeGreaterThan(120);
@@ -153,7 +149,7 @@ describe("pressureAtElevation", () => {
 });
 
 describe("boilingTemperatureAtElevation", () => {
-  it("reproduces the FIG.22b landmarks", () => {
+  it("reproduces the FIG.25b landmarks", () => {
     const c = (m: number) => boilingTemperatureAtElevation(m) - 273.15;
     expect(c(0)).toBeCloseTo(100, 1);
     expect(c(8848)).toBeGreaterThan(66); // Everest ≈ 70 °C
@@ -169,130 +165,5 @@ describe("boilingTemperatureAtElevation", () => {
     for (let i = 1; i < temps.length; i++) {
       expect(temps[i]).toBeGreaterThan(temps[i - 1]);
     }
-  });
-});
-
-describe("coexistenceCurve", () => {
-  it("runs the vaporisation branch from the triple to the critical point", () => {
-    const curve = coexistenceCurve(WATER_MODEL, "vaporization", 50);
-    expect(curve).toHaveLength(50);
-    expect(curve[0].tempK).toBeCloseTo(WATER_MODEL.diagram.triplePoint.tempK, 6);
-    expect(curve[49].tempK).toBeCloseTo(
-      WATER_MODEL.diagram.criticalPoint.tempK,
-      6,
-    );
-    // pressure climbs all the way along
-    for (let i = 1; i < curve.length; i++) {
-      expect(curve[i].pressurePa).toBeGreaterThan(curve[i - 1].pressurePa);
-    }
-  });
-
-  it("makes sublimation steeper than vaporisation at the triple point", () => {
-    const tp = WATER_MODEL.diagram.triplePoint;
-    const dT = 0.5;
-    const vapSlope =
-      (vaporPressure(
-        tp.tempK + dT,
-        WATER_MODEL.latentVaporMolar,
-        tp.tempK,
-        tp.pressurePa,
-      ) -
-        tp.pressurePa) /
-      dT;
-    const subSlope =
-      (vaporPressure(
-        tp.tempK + dT,
-        WATER_MODEL.latentSublimationMolar,
-        tp.tempK,
-        tp.pressurePa,
-      ) -
-        tp.pressurePa) /
-      dT;
-    expect(subSlope).toBeGreaterThan(vapSlope);
-  });
-
-  it("leans water's melting line left and CO₂'s right", () => {
-    const water = coexistenceCurve(WATER_MODEL, "fusion", 20);
-    const co2 = coexistenceCurve(CO2_MODEL, "fusion", 20);
-    // pressure rises along both
-    expect(water[19].pressurePa).toBeGreaterThan(water[0].pressurePa);
-    expect(co2[19].pressurePa).toBeGreaterThan(co2[0].pressurePa);
-    // ...but water gets COLDER as it is squeezed, and CO₂ gets warmer
-    expect(water[19].tempK).toBeLessThan(water[0].tempK);
-    expect(co2[19].tempK).toBeGreaterThan(co2[0].tempK);
-  });
-
-  it("rejects fewer than two samples", () => {
-    expect(() => coexistenceCurve(WATER_MODEL, "fusion", 1)).toThrow(RangeError);
-  });
-});
-
-describe("classifyState", () => {
-  it("calls room-temperature water at 1 atm a liquid", () => {
-    expect(classifyState(WATER_MODEL, { tempK: 298, pressurePa: P_ATM })).toBe(
-      "liquid",
-    );
-  });
-
-  it("calls a warm near-vacuum a vapour", () => {
-    expect(classifyState(WATER_MODEL, { tempK: 298, pressurePa: 100 })).toBe(
-      "vapor",
-    );
-  });
-
-  it("calls sub-freezing water at 1 atm a solid", () => {
-    expect(classifyState(WATER_MODEL, { tempK: 250, pressurePa: P_ATM })).toBe(
-      "solid",
-    );
-  });
-
-  it("identifies the supercritical region past both critical coordinates", () => {
-    expect(
-      classifyState(WATER_MODEL, { tempK: 700, pressurePa: 30e6 }),
-    ).toBe("supercritical");
-  });
-
-  it("calls CO₂ at room temperature and 1 atm a gas — dry ice has no liquid", () => {
-    // CO₂'s triple point sits at 5.2 atm, so a 1 atm isobar never crosses a
-    // liquid field at all: solid goes straight to gas. Dry ice sublimes at
-    // 194.7 K, so 1 atm is solid just below that line and vapour just above it.
-    expect(classifyState(CO2_MODEL, { tempK: 298, pressurePa: P_ATM })).toBe(
-      "vapor",
-    );
-    expect(classifyState(CO2_MODEL, { tempK: 190, pressurePa: P_ATM })).toBe(
-      "solid",
-    );
-    expect(classifyState(CO2_MODEL, { tempK: 200, pressurePa: P_ATM })).toBe(
-      "vapor",
-    );
-  });
-
-  it("puts CO₂'s 1 atm sublimation point near the measured 194.7 K", () => {
-    const tp = CO2_MODEL.diagram.triplePoint;
-    const T = boilingTemperature(
-      P_ATM,
-      CO2_MODEL.latentSublimationMolar,
-      tp.tempK,
-      tp.pressurePa,
-    );
-    expect(T).toBeGreaterThan(192);
-    expect(T).toBeLessThan(198);
-  });
-
-  it("agrees with the coexistence curve on both sides of the boundary", () => {
-    const tp = WATER_MODEL.diagram.triplePoint;
-    const T = 400;
-    const pVap = vaporPressure(
-      T,
-      WATER_MODEL.latentVaporMolar,
-      tp.tempK,
-      tp.pressurePa,
-    );
-    expect(classifyState(WATER_MODEL, { tempK: T, pressurePa: pVap * 1.05 })).toBe(
-      "liquid",
-    );
-    expect(classifyState(WATER_MODEL, { tempK: T, pressurePa: pVap * 0.95 })).toBe(
-      "vapor",
-    );
   });
 });

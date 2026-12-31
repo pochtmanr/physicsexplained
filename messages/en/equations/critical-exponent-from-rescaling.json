@@ -1,0 +1,13 @@
+{
+  "name": "Critical Exponent from Rescaling",
+  "whatItSolves": "Gives the exponent of the correlation length from one step of the renormalisation group: the step shrinks lengths by b and multiplies the reduced temperature by λ.",
+  "whenToUse": "Turning the growth of the distance from the critical temperature under rescaling into a number that can be measured.",
+  "whenNotTo": "With the shrinking directions, whose factor is below 1. Far from the fixed point, where a step no longer multiplies by a constant factor.",
+  "commonMistakes": "Taking the factor λ itself for the exponent. Turning the ratio of logarithms upside down.",
+  "validity": "Holds near a fixed point, where the step can be treated as linear. b and λ depend on the size of the step, but their ratio of logarithms does not.",
+  "symbols": {
+    "nu": "Critical exponent of the correlation length.",
+    "b": "Factor by which one step shrinks lengths, larger than 1.",
+    "lambda": "Factor by which one step multiplies a small distance from the critical temperature, larger than 1."
+  }
+}

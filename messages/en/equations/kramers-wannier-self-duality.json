@@ -1,0 +1,13 @@
+{
+  "name": "Kramers–Wannier Self-Duality",
+  "whatItSolves": "Fixes the critical temperature of the Ising model on the square lattice. The same sum over closed loops describes the model at high and at low temperature, with the weight tanh(J/k_B T) per step in one case and e^(−2J/k_B T) in the other. The two weights are equal at the critical temperature.",
+  "whenToUse": "Finding the critical temperature without solving the model. With x for the common weight it reads x² + 2x − 1 = 0, so x = √2 − 1.",
+  "whenNotTo": "For the magnetisation or the exponents, about which it says nothing. For the cubic lattice, which is not its own dual.",
+  "commonMistakes": "Taking it as an identity: the two sides are equal at one temperature only. Forgetting the factor 2 in the exponent, which comes from a bond changing from −J to +J.",
+  "validity": "Holds for the square lattice with equal nearest-neighbour coupling J and no external field, if there is a single transition.",
+  "symbols": {
+    "J": "Coupling energy between neighbouring spins.",
+    "k_B": "Boltzmann constant.",
+    "T_c": "Critical temperature."
+  }
+}

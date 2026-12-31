@@ -5,6 +5,7 @@ import { gasLab } from "./gas-lab";
 import { matterWaveLab } from "./matter-wave-lab";
 import { motionLab } from "./motion-lab";
 import { orbitalMechanics } from "./orbital-mechanics";
+import { phaseLab } from "./phase-lab";
 import { quantumLightLab } from "./quantum-light-lab";
 import { relativityLab } from "./relativity-lab";
 import { spacecraft } from "./spacecraft";
@@ -22,6 +23,7 @@ export const PLAYGROUND_PAGES: Readonly<Record<string, PlaygroundPage>> = {
   "electric-field-lab": electricFieldLab,
   "relativity-lab": relativityLab,
   "gas-lab": gasLab,
+  "phase-lab": phaseLab,
   wormhole,
 };
 

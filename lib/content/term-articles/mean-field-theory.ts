@@ -1,0 +1,97 @@
+import type { TermArticle } from "./types";
+
+const CRITICAL = { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" } as const;
+const ISING = { branchSlug: "thermodynamics", topicSlug: "the-ising-model" } as const;
+
+export const meanFieldTheory: TermArticle = {
+  seo: {
+    title: { en: "Mean-Field Theory: What It Is and When It Fails", he: "תורת השדה הממוצע: מהי ומתי היא נכשלת" },
+    description: { en: "Mean-field theory replaces all the neighbours of a particle by their average. How it predicts a magnet, why its exponents are wrong, and where it is right.", he: "תורת השדה הממוצע מחליפה את כל השכנים של חלקיק בממוצע שלהם. איך היא חוזה מגנט, למה המעריכים שלה שגויים, ואיפה היא צודקת." },
+  },
+  definition: [
+    { en: "Mean-field theory is a way to treat many particles that act on each other. It replaces everything that the neighbours do to one particle by their average effect. A problem with countless particles becomes a problem with one particle in a steady field. The name means a field that is the mean of many.", he: "תורת השדה הממוצע היא דרך לטפל בחלקיקים רבים שפועלים זה על זה. היא מחליפה את כל מה שהשכנים עושים לחלקיק אחד בהשפעה הממוצעת שלהם. בעיה עם אינספור חלקיקים הופכת לבעיה של חלקיק אחד בשדה קבוע. מכאן השם: שדה שהוא הממוצע של רבים." },
+    { en: "The average is not known at the start, since it is made by particles like the one you look at. So the theory asks for consistency. Assume some average, work out how one particle behaves in it, and demand that the behaviour gives back the average you assumed. For that reason it is also called the theory of the self-consistent field.", he: "את הממוצע לא יודעים בהתחלה, כי יוצרים אותו חלקיקים כמו זה שמסתכלים עליו. לכן התאוריה דורשת עקביות. מניחים ממוצע כלשהו, מחשבים איך חלקיק אחד מתנהג בו, ודורשים שההתנהגות תחזיר את הממוצע שהונח. בגלל זה היא נקראת גם תורת השדה העקבי עצמית." },
+    { scene: "SelfConsistentFieldScene", caption: { en: "The theory is right where assumption and answer agree. The curve shows what average a spin takes when its neighbours have a given average. It meets the dashed line where the two are equal. The staircase starts from a guess and puts every answer back in. Below the critical temperature it climbs to a magnet, above it falls to zero.", he: "התאוריה נכונה במקום שבו ההנחה והתשובה מסכימות. העקומה מראה איזה ממוצע מקבל ספין כשלשכנים שלו יש ממוצע נתון. היא פוגשת את הקו המקווקו במקום שבו השניים שווים. המדרגות מתחילות מניחוש ומחזירות פנימה כל תשובה. מתחת לטמפרטורה הקריטית הן מטפסות אל מגנט, ומעליה הן יורדות לאפס." } },
+    { en: "The method is quick and often good. It explains why there are magnets, why a gas condenses and why both have a critical temperature. Close to that temperature it goes wrong, for a reason that can be stated exactly.", he: "השיטה מהירה, ולעיתים קרובות טובה. היא מסבירה למה יש מגנטים, למה גז מתעבה, ולמה לשניהם יש טמפרטורה קריטית. קרוב לטמפרטורה הזאת היא טועה, מסיבה שאפשר לנסח במדויק." },
+  ],
+  sections: [
+    {
+      title: { en: "A magnet in one line", he: "מגנט בשורה אחת" },
+      blocks: [
+        { en: "Take a lattice of [[term:spin|spins]] that point up or down, the [[term:ising-model|Ising model]]. A spin with $z$ neighbours gains the energy $J$ for each one that agrees with it and loses it for each one that does not. If the neighbours have the average $m$, the spin feels a field $zJm$. A single spin in a field at the temperature $T$ has the average $\\tanh(zJm/k_BT)$. This must be $m$ again:", he: "קחו סריג של [[term:spin|ספינים]] שמצביעים למעלה או למטה, [[term:ising-model|מודל איזינג]]. ספין עם $z$ שכנים מרוויח את האנרגיה $J$ על כל שכן שמסכים איתו, ומפסיד אותה על כל אחד שלא. אם הממוצע של השכנים הוא $m$, הספין מרגיש שדה $zJm$. לספין יחיד בשדה בטמפרטורה $T$ יש הממוצע $\\tanh(zJm/k_BT)$. הוא חייב להיות שוב $m$:" },
+        { en: "$m = \\tanh\\dfrac{zJm}{k_BT}$. The value $m = 0$ always solves it. When it is hot, nothing else does. When $k_BT$ is below $zJ$, the curve starts steeper than the line and two more solutions appear, one up and one down. That is a magnet that nobody has magnetised. The critical temperature is $T_c = zJ/k_B$.", he: "$m = \\tanh\\dfrac{zJm}{k_BT}$. הערך $m = 0$ תמיד פותר אותה. כשחם, שום ערך אחר לא. כש־$k_BT$ קטן מ־$zJ$, העקומה מתחילה תלולה יותר מהקו, ומופיעים עוד שני פתרונות, אחד למעלה ואחד למטה. זה מגנט שאיש לא מגנט אותו. הטמפרטורה הקריטית היא $T_c = zJ/k_B$." },
+        { en: "The square lattice has $z = 4$, so the theory says $T_c = 4J/k_B$. The exact answer is 2.269. The theory promises too much order, because an average never wavers. In reality some neighbours are turned the wrong way by chance, their neighbours follow, and order is lost earlier.", he: "לסריג הריבועי יש $z = 4$, ולכן התאוריה אומרת $T_c = 4J/k_B$. התשובה המדויקת היא 2.269. התאוריה מבטיחה יותר מדי סדר, כי ממוצע אף פעם לא מתנודד. במציאות כמה שכנים פונים במקרה לכיוון הלא נכון, השכנים שלהם הולכים אחריהם, והסדר אובד מוקדם יותר." },
+      ],
+    },
+    {
+      title: { en: "How good is it?", he: "עד כמה היא טובה?" },
+      blocks: [
+        { en: "The more neighbours a spin has, the less the chance errors of single ones count. So the theory should improve from a chain to a plane to a solid. It does.", he: "ככל שלספין יש יותר שכנים, הטעויות המקריות של שכנים בודדים חשובות פחות. לכן התאוריה אמורה להשתפר משרשרת למישור ולמוצק. וזה מה שקורה." },
+        { scene: "AverageAgainstExactScene", caption: { en: "The theory overrates order, and least so where there are many neighbours. The dashed curve is the magnetisation in mean-field theory, the same for all lattices in these units. The others are true values: none for the chain, an early loss for the square lattice, a later one for the cubic. Far below the critical temperature all of them but the chain agree with the theory.", he: "התאוריה מפריזה בסדר, והכי פחות במקום שבו יש שכנים רבים. העקומה המקווקוות היא המגנטיזציה בתורת השדה הממוצע, ביחידות האלה אותה עקומה לכל הסריגים. האחרות הן הערכים האמיתיים: אפס בשרשרת, אובדן מוקדם בסריג הריבועי, מאוחר יותר בסריג הקובייתי. הרחק מתחת לטמפרטורה הקריטית כולן חוץ מהשרשרת מסכימות עם התאוריה." } },
+        { en: "For a chain it is wrong altogether: a chain has no magnetisation at any temperature above zero. If every spin acted on every other one with the same weak force, the theory would be exact. It is also very good for ordinary superconductors, in which each pair of electrons overlaps with a great number of other pairs.", he: "בשרשרת היא שגויה לגמרי: לשרשרת אין מגנטיזציה בשום טמפרטורה מעל האפס. אילו כל ספין פעל על כל ספין אחר באותו כוח חלש, התאוריה הייתה מדויקת. היא טובה מאוד גם למוליכי־על רגילים, שבהם כל זוג אלקטרונים חופף למספר גדול של זוגות אחרים." },
+      ],
+    },
+    {
+      title: { en: "Where it must fail", he: "איפה היא חייבת להיכשל" },
+      blocks: [
+        { en: "Near the critical temperature the theory says that the order grows as $\\sqrt{T_c - T}$, a [[term:critical-exponent|critical exponent]] of 1/2. All theories of this kind say so, whatever they describe. Experiments and exact results disagree: 0.326 for fluids and 1/8 for the flat Ising model.", he: "ליד הטמפרטורה הקריטית התאוריה אומרת שהסדר גדל כמו $\\sqrt{T_c - T}$, כלומר [[term:critical-exponent|מעריך קריטי]] של 1/2. כל התאוריות מהסוג הזה אומרות כך, לא משנה מה הן מתארות. ניסויים ותוצאות מדויקות לא מסכימים: 0.326 לזורמים ו־1/8 למודל איזינג השטוח." },
+        { en: "The reason is that close to $T_c$ particles act in large patches, as long as the [[term:correlation-length|correlation length]]. A particle in such a patch does not feel the average of the whole. It feels its own patch. Around 1960 Vitaly Ginzburg turned this into a test. Compare the wavering of the order inside one patch with the order itself. In more than four dimensions the wavering loses close to $T_c$, and the exponents of the theory are right. In three it wins. The page on [[/thermodynamics/critical-phenomena-and-universality|critical phenomena]] goes through the comparison. What replaces the average there is the [[term:renormalisation-group|renormalisation group]].", he: "הסיבה היא שקרוב ל־$T_c$ חלקיקים פועלים יחד באזורים גדולים, שאורכם הוא [[term:correlation-length|אורך הקורלציה]]. חלקיק באזור כזה לא מרגיש את הממוצע של השלם. הוא מרגיש את האזור שלו. בסביבות 1960 הפך ויטלי גינצבורג את זה למבחן. משווים את התנודות של הסדר בתוך אזור אחד לסדר עצמו. ביותר מארבעה ממדים התנודות מפסידות קרוב ל־$T_c$, והמעריכים של התאוריה נכונים. בשלושה הן מנצחות. העמוד על [[/thermodynamics/critical-phenomena-and-universality|תופעות קריטיות]] עובר על ההשוואה. מה שבא שם במקום הממוצע הוא [[term:renormalisation-group|חבורת הרנורמליזציה]]." },
+        { en: "How near is near depends on the material. In many superconductors the failure is confined to so narrow a range of temperature that nobody sees it. In a fluid it shows a few per cent below the critical point.", he: "כמה קרוב הוא קרוב, זה תלוי בחומר. במוליכי־על רבים הכישלון מוגבל לתחום טמפרטורות כל כך צר, שאיש לא רואה אותו. בזורם הוא ניכר כבר כמה אחוזים מתחת לנקודה הקריטית." },
+      ],
+    },
+    {
+      title: { en: "One idea under many names", he: "רעיון אחד בשמות רבים" },
+      blocks: [
+        { en: "In a gas the average pull of all the other molecules is the term $a/V^2$ of the [[term:van-der-waals-equation|van der Waals equation]]. In a magnet it is the molecular field of [[person:pierre-weiss|Pierre Weiss]]. In an alloy it is the approximation of Bragg and Williams. In an atom with many electrons each electron is given the average field of the others. [[person:lev-landau|Lev Landau]] found the common form of all such theories of phase transitions in 1937: a free energy written as a series in the [[term:order-parameter|order parameter]].", he: "בגז המשיכה הממוצעת של כל המולקולות האחרות היא האיבר $a/V^2$ של [[term:van-der-waals-equation|משוואת ואן דר ואלס]]. במגנט זה השדה המולקולרי של [[person:pierre-weiss|פייר וייס]]. בסגסוגת זה הקירוב של בראג וויליאמס. באטום עם אלקטרונים רבים נותנים לכל אלקטרון את השדה הממוצע של האחרים. את הצורה המשותפת של כל התאוריות האלה למעברי פאזה מצא [[person:lev-landau|לב לנדאו]] ב־1937: אנרגיה חופשית שכתובה כטור ב[[term:order-parameter|פרמטר הסדר]]." },
+      ],
+    },
+  ],
+  formulas: [
+    { tex: "m = \\tanh\\frac{zJm + h}{k_BT}", text: { en: "The average spin m of the Ising model. z is the number of neighbours, J the coupling and h an outside field.", he: "הספין הממוצע m של מודל איזינג. z הוא מספר השכנים, J הצימוד ו־h שדה חיצוני." }, topic: ISING },
+    { tex: "T_c = \\frac{zJ}{k_B}", text: { en: "The critical temperature of the theory. It is always higher than the true one.", he: "הטמפרטורה הקריטית של התאוריה. היא תמיד גבוהה מהאמיתית." }, topic: ISING },
+    { tex: "m \\approx \\sqrt{3\\left(1 - \\frac{T}{T_c}\\right)}", text: { en: "Just below the critical temperature. The square root is the exponent β = 1/2.", he: "קצת מתחת לטמפרטורה הקריטית. השורש הריבועי הוא המעריך ⁦β = 1/2⁩." }, topic: CRITICAL },
+    { tex: "\\left(P + \\frac{a}{V^2}\\right)(V - b) = RT", text: { en: "The van der Waals equation for one mole. The term a/V² is the average attraction of all the other molecules.", he: "משוואת ואן דר ואלס למול אחד. האיבר ⁦a/V²⁩ הוא המשיכה הממוצעת של כל המולקולות האחרות." }, topic: CRITICAL },
+    { tex: "\\frac{\\langle(\\delta m)^2\\rangle}{m^2} \\sim |t|^{(d-4)/2}", text: { en: "Ginzburg's test in d dimensions, with t = (T − T_c)/T_c. In three dimensions it grows towards the critical point.", he: "המבחן של גינצבורג ב־d ממדים, עם ⁦t = (T − T_c)/T_c⁩. בשלושה ממדים היחס גדל לעבר הנקודה הקריטית." }, topic: CRITICAL },
+  ],
+  table: {
+    title: { en: "The critical temperature in more and more dimensions", he: "הטמפרטורה הקריטית ביותר ויותר ממדים" },
+    intro: { en: "Ising model on lattices like the square and the cube, in units of J/k. Exact for one and two dimensions, simulated for the others.", he: "מודל איזינג על סריגים כמו הריבוע והקובייה, ביחידות של ⁦J/k⁩. מדויק בממד אחד ובשניים, מסימולציה באחרים." },
+    header: [{ en: "Dimensions", he: "ממדים" }, { en: "Neighbours", he: "שכנים" }, { en: "Mean-field theory", he: "תורת השדה הממוצע" }, { en: "True value", he: "הערך האמיתי" }, { en: "True / mean field", he: "אמיתי / שדה ממוצע" }],
+    rows: [
+      [{ en: "1, a chain", he: "1, שרשרת" }, "2", "2", "0", "0"],
+      [{ en: "2, the square lattice", he: "2, הסריג הריבועי" }, "4", "4", "2.269", "0.567"],
+      [{ en: "3, the cubic lattice", he: "3, הסריג הקובייתי" }, "6", "6", "4.512", "0.752"],
+      ["4", "8", "8", "6.680", "0.835"],
+      ["5", "10", "10", "8.778", "0.878"],
+      ["6", "12", "12", "10.834", "0.903"],
+      ["7", "14", "14", "12.869", "0.919"],
+    ],
+  },
+  timeline: [
+    { year: "1873", title: { en: "The attraction of all the others", he: "המשיכה של כל האחרות" }, text: { en: "[[person:johannes-van-der-waals|Johannes van der Waals]] puts the average attraction of the molecules into the gas law and finds a critical point.", he: "[[person:johannes-van-der-waals|יוהנס ואן דר ואלס]] מכניס את המשיכה הממוצעת של המולקולות לחוק הגזים, ומוצא נקודה קריטית." } },
+    { year: "1895", title: { en: "Curie's measurements", he: "המדידות של קירי" }, text: { en: "[[person:pierre-curie|Pierre Curie]] publishes his study of how magnetism depends on temperature, on which the theory of magnets builds.", he: "[[person:pierre-curie|פייר קירי]] מפרסם את המחקר שלו על התלות של המגנטיות בטמפרטורה, ועליו נבנית התאוריה של המגנטים." } },
+    { year: "1907", title: { en: "The molecular field", he: "השדה המולקולרי" }, text: { en: "Pierre Weiss assumes that the atoms of a ferromagnet feel a field proportional to the magnetisation. His argument shows that it cannot be an ordinary magnetic field.", he: "פייר וייס מניח שהאטומים של פרומגנט מרגישים שדה פרופורציונלי למגנטיזציה. הטיעון שלו מראה שזה לא יכול להיות שדה מגנטי רגיל." } },
+    { year: "1928", title: { en: "Where the field comes from", he: "מאיפה בא השדה" }, text: { en: "Werner Heisenberg finds the origin of the force between the atomic magnets in quantum mechanics.", he: "ורנר הייזנברג מוצא את מקור הכוח בין המגנטים האטומיים במכניקת הקוונטים." } },
+    { year: "1934", title: { en: "Alloys", he: "סגסוגות" }, text: { en: "[[person:william-lawrence-bragg|Lawrence Bragg]] and Evan Williams use the same reasoning for the order of atoms in an alloy.", he: "[[person:william-lawrence-bragg|לורנס בראג]] ואוון ויליאמס משתמשים באותו טיעון לסדר של אטומים בסגסוגת." } },
+    { year: "1937", title: { en: "The common form", he: "הצורה המשותפת" }, text: { en: "Lev Landau writes down the free energy that all such theories share near a continuous transition.", he: "לב לנדאו כותב את האנרגיה החופשית שמשותפת לכל התאוריות האלה ליד מעבר רציף." } },
+    { year: "1944", title: { en: "An exact answer disagrees", he: "תשובה מדויקת לא מסכימה" }, text: { en: "[[person:lars-onsager|Lars Onsager]] solves the flat Ising model. The results contradict mean-field theory.", he: "[[person:lars-onsager|לארס אונסאגר]] פותר את מודל איזינג השטוח. התוצאות סותרות את תורת השדה הממוצע." } },
+    { year: "1971", title: { en: "Beyond the average", he: "מעבר לממוצע" }, text: { en: "[[person:kenneth-wilson|Kenneth Wilson]] shows how to calculate where the average fails.", he: "[[person:kenneth-wilson|קנת׳ וילסון]] מראה איך לחשב במקום שבו הממוצע נכשל." } },
+  ],
+  questions: [
+    { question: { en: "What is mean-field theory in simple words?", he: "מהי תורת השדה הממוצע במילים פשוטות?" }, answer: { en: "It treats one particle as if it lived among averages. Instead of following every neighbour, you give the particle their mean effect, and then check that particles like this one really produce that mean.", he: "היא מתייחסת לחלקיק אחד כאילו הוא חי בין ממוצעים. במקום לעקוב אחרי כל שכן, נותנים לחלקיק את ההשפעה הממוצעת שלהם, ואז בודקים שחלקיקים כמוהו באמת יוצרים את הממוצע הזה." } },
+    { question: { en: "Why does mean-field theory fail near the critical point?", he: "למה תורת השדה הממוצע נכשלת ליד הנקודה הקריטית?" }, answer: { en: "Because particles there act together in large patches. What a particle feels is its own patch, and patches differ widely from the average.", he: "כי שם חלקיקים פועלים יחד באזורים גדולים. מה שחלקיק מרגיש הוא האזור שלו, והאזורים שונים מאוד מהממוצע." } },
+    { question: { en: "When is mean-field theory accurate?", he: "מתי תורת השדה הממוצע מדויקת?" }, answer: { en: "When each particle feels many others at once: in many dimensions, with forces of long range, or far from the critical temperature. Above four dimensions even its critical exponents are right.", he: "כשכל חלקיק מרגיש רבים אחרים בבת אחת: בממדים רבים, עם כוחות ארוכי טווח, או רחוק מהטמפרטורה הקריטית. מעל ארבעה ממדים אפילו המעריכים הקריטיים שלה נכונים." } },
+    { question: { en: "What does mean-field theory get right?", he: "במה תורת השדה הממוצע צודקת?" }, answer: { en: "That there is a transition, roughly where it lies, and that the order appears by itself. It fails for a chain, where it predicts a magnet that does not exist.", he: "בכך שיש מעבר, במקום שבו הוא נמצא בערך, ובכך שהסדר מופיע מעצמו. היא נכשלת בשרשרת, שבה היא חוזה מגנט שלא קיים." } },
+    { question: { en: "Is the van der Waals equation a mean-field theory?", he: "האם משוואת ואן דר ואלס היא תורת שדה ממוצע?" }, answer: { en: "Yes. Each molecule is attracted by the average density of the others. This is why the equation gives the exponent 1/2 at the critical point, and not the measured 0.326.", he: "כן. כל מולקולה נמשכת אל הצפיפות הממוצעת של האחרות. לכן המשוואה נותנת את המעריך 1/2 בנקודה הקריטית, ולא את 0.326 שנמדד." } },
+  ],
+  related: ["ising-model", "order-parameter", "critical-exponent", "van-der-waals-equation", "curie-temperature", "ferromagnet", "correlation-length", "renormalisation-group", "universality", "critical-point"],
+  links: [
+    { url: "https://arxiv.org/abs/0906.0653", label: { en: "L. P. Kadanoff, More is the same: phase transitions and mean field theories (2009)", he: "ל׳ פ׳ קדנוף, יותר הוא אותו דבר: מעברי פאזה ותורות שדה ממוצע (2009)" }, publisher: "arXiv" },
+    { url: "https://arxiv.org/abs/2509.00632", label: { en: "Origins of the Ising model: Weiss, Gorsky, Bragg and Williams, Heisenberg (2025)", he: "המקורות של מודל איזינג: וייס, גורסקי, בראג וויליאמס, הייזנברג (2025)" }, publisher: "arXiv" },
+    { url: "https://en.wikipedia.org/wiki/Ginzburg_criterion", label: { en: "Ginzburg criterion: when the average can be trusted, and four dimensions", he: "הקריטריון של גינצבורג: מתי אפשר לסמוך על הממוצע, וארבעה ממדים" }, publisher: "Wikipedia" },
+    { url: "https://arxiv.org/abs/cond-mat/9603013", label: { en: "A. L. Talapov and H. W. J. Blöte, The magnetization of the 3D Ising model (1996)", he: "א׳ ל׳ טלאפוב וה׳ ו׳ י׳ בלטה, המגנטיזציה של מודל איזינג התלת־ממדי (1996)" }, publisher: "arXiv" },
+    { url: "https://arxiv.org/abs/1502.07613", label: { en: "The Ising model in five dimensions: critical points in 5, 6 and 7 dimensions (2015)", he: "מודל איזינג בחמישה ממדים: נקודות קריטיות ב־5, 6 ו־7 ממדים (2015)" }, publisher: "arXiv" },
+    { url: "https://arxiv.org/abs/hep-lat/0205023", label: { en: "Ising spins on a four-dimensional lattice: the critical point in 4 dimensions (2002)", he: "ספיני איזינג על סריג ארבעה־ממדי: הנקודה הקריטית ב־4 ממדים (2002)" }, publisher: "arXiv" },
+    { url: "https://www.nobelprize.org/uploads/2018/06/wilson-lecture-2.pdf", label: { en: "K. G. Wilson, The renormalization group and critical phenomena, Nobel lecture (1982)", he: "ק׳ ג׳ וילסון, חבורת הרנורמליזציה ותופעות קריטיות, הרצאת נובל (1982)" }, publisher: "NobelPrize.org" },
+  ],
+};

@@ -3989,12 +3989,13 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "critical-point",
     category: "concept",
-    relatedPhysicists: ["benoit-clapeyron"],
+    relatedPhysicists: ["thomas-andrews", "johannes-van-der-waals", "benoit-clapeyron"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "phase-changes-and-latent-heat" },
       { branchSlug: "thermodynamics", topicSlug: "the-clausius-clapeyron-relation" },
       { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
     ],
+    visualization: "SealedTubeScene",
   },
 
   // ─── Module 5 kinetic-theory (thermo sprint 2026-06-20) ───
@@ -4683,6 +4684,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
       { branchSlug: "thermodynamics", topicSlug: "fluctuations-and-dissipation" },
       { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
     ],
+    visualization: "CriticalOpalescenceScene",
   },
   // QM §05 Module 1 — The Birth of Quantum (prose in content/seeds/quantum-module-1.json)
   {
@@ -5191,7 +5193,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "coexistence-curve",
     category: "concept",
-    visualization: "ClausiusClapeyronScene",
+    visualization: "SealedVesselScene",
     relatedPhysicists: ["benoit-clapeyron", "rudolf-clausius"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-clausius-clapeyron-relation" },
@@ -5211,7 +5213,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "critical-exponent",
     category: "concept",
-    visualization: "CriticalExponentScene",
+    visualization: "ExponentDialScene",
     relatedPhysicists: ["kenneth-wilson", "lev-landau"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
@@ -5221,7 +5223,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "universality",
     category: "concept",
-    visualization: "CriticalExponentScene",
+    visualization: "ThreeLatticesScene",
     relatedPhysicists: ["kenneth-wilson", "lars-onsager"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
@@ -5231,7 +5233,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "renormalisation-group",
     category: "concept",
-    visualization: "RgFlowScene",
+    visualization: "BlockSpinScene",
     relatedPhysicists: ["kenneth-wilson"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
@@ -5240,7 +5242,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "order-parameter",
     category: "concept",
-    visualization: "CriticalExponentScene",
+    visualization: "AlloyOrderScene",
     relatedPhysicists: ["lev-landau"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
@@ -5255,6 +5257,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
       { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
       { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
     ],
+    visualization: "SelfConsistentFieldScene",
   },
   {
     slug: "ising-model",
@@ -5269,7 +5272,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "ferromagnet",
     category: "phenomenon",
-    visualization: "Ising2dScene",
+    visualization: "MagnetCurvesScene",
     relatedPhysicists: ["ernst-ising", "wilhelm-lenz"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
@@ -5282,11 +5285,12 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
     ],
+    visualization: "SilverBeamScene",
   },
   {
     slug: "monte-carlo-method",
     category: "concept",
-    visualization: "Ising2dScene",
+    visualization: "PiPointsScene",
     relatedPhysicists: ["lars-onsager"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
@@ -5583,6 +5587,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-clausius-clapeyron-relation" },
     ],
+    visualization: "VapourBalanceScene",
   },
   {
     slug: "correlation-length",
@@ -5592,6 +5597,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
       { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
       { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
     ],
+    visualization: "CorrelationDecayScene",
   },
   {
     slug: "premelting",
@@ -5600,6 +5606,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-clausius-clapeyron-relation" },
     ],
+    visualization: "MoltenLayersScene",
   },
   {
     slug: "refrigerant",

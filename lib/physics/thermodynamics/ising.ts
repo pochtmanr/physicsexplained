@@ -1,5 +1,5 @@
 /**
- * FIG.24 THE ISING MODEL — a Monte Carlo simulator, plus the exact results it
+ * FIG.27 THE ISING MODEL — a Monte Carlo simulator, plus the exact results it
  * has to reproduce.
  *
  * The model is almost nothing. Put a variable on each site of a lattice that can
@@ -12,15 +12,16 @@
  * That is the whole specification — no molecules, no forces, no dynamics.
  *
  * From this nothing comes a phase transition, and the history is famous:
- * Wilhelm Lenz posed it to Ernst Ising in 1920; Ising solved the 1D case in his
+ * Wilhelm Lenz proposed it in 1920 and gave it to Ernst Ising in 1922; Ising solved the 1D case in his
  * 1924 thesis, found **no** transition at any T > 0, wrongly guessed the same
  * would hold in higher dimensions, and left the subject. Lars Onsager solved the
- * 2D case exactly in 1944 — one of the hardest calculations ever completed in
+ * 2D case without a field exactly in 1944 — one of the hardest calculations ever completed in
  * physics — and found a transition at
  *
  *     T_c = 2J / (k_B ln(1 + √2)) ≈ 2.269 J/k_B
  *
- * with a magnetisation vanishing as (T_c − T)^{1/8}. Since the 3D model has no
+ * (located by Kramers and Wannier in 1941). The magnetisation, announced by
+ * Onsager in 1948 and proved by Yang in 1952, vanishes as (T_c − T)^{1/8}. Since the 3D model has no
  * exact solution, simulation is the only way to see it — which is what this
  * module is for.
  *
@@ -311,7 +312,7 @@ export function isingSweep(
  * equally good ordered states and will occasionally tunnel between them, so the
  * signed mean magnetisation tends to zero given enough time even in a perfectly
  * ordered phase. ⟨|m|⟩ is the standard finite-size stand-in for the spontaneous
- * magnetisation, and it is what the FIG.24c curve plots.
+ * magnetisation, and it is what the FIG.27d curve plots.
  *
  * @param state configuration, mutated in place
  * @param params model parameters

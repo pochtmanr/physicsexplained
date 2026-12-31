@@ -6,16 +6,21 @@ import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import { ClausiusClapeyronScene } from "@/components/physics/the-clausius-clapeyron-relation/clausius-clapeyron-scene";
 import { BoilingAltitudeScene } from "@/components/physics/the-clausius-clapeyron-relation/boiling-altitude-scene";
+import { SkateBladeScene } from "@/components/physics/the-clausius-clapeyron-relation/skate-blade-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Benoît Clapeyron", href: "/physicists/benoit-clapeyron" },
   { type: "physicist", label: "Rudolf Clausius", href: "/physicists/rudolf-clausius" },
+  { type: "physicist", label: "Lord Kelvin", href: "/physicists/lord-kelvin" },
+  { type: "physicist", label: "Michael Faraday", href: "/physicists/michael-faraday" },
   { type: "term", label: "Clausius–Clapeyron relation", href: "/dictionary/clausius-clapeyron-relation" },
   { type: "term", label: "Coexistence curve", href: "/dictionary/coexistence-curve" },
+  { type: "term", label: "Vapour pressure", href: "/dictionary/vapour-pressure" },
   { type: "term", label: "Phase diagram", href: "/dictionary/phase-diagram" },
   { type: "term", label: "Triple point", href: "/dictionary/triple-point" },
   { type: "term", label: "Critical point", href: "/dictionary/critical-point" },
   { type: "term", label: "Latent heat", href: "/dictionary/latent-heat" },
+  { type: "term", label: "Premelting", href: "/dictionary/premelting" },
 ]}>
 
 <TopicHeader
@@ -24,105 +29,145 @@ import { BoilingAltitudeScene } from "@/components/physics/the-clausius-clapeyro
   subtitle="How pressure moves the melting and boiling points of a substance."
 />
 
-<Section index={1} title="A line on a diagram, and where it leans">
+<Section index={1} title="An engine that must not run">
 
-Water is a strange substance, and the strangeness is visible on a chart. Draw the pressure and temperature of H₂O on a pair of axes and mark which states are ice, which are liquid, which are steam. Three curves divide the plane, and the one dividing ice from water leans *backwards*: raise the pressure and the melting point goes **down**. Almost nothing else behaves this way. Squeeze carbon dioxide, benzene, iron, and their melting points rise. Squeeze ice and it turns to water.
+In January 1849 the Royal Society of Edinburgh heard a paper by James Thomson, an engineer. It began with a puzzle that his younger brother William, later <PhysicistLink slug="lord-kelvin">Lord Kelvin</PhysicistLink>, had put to him. Water expands when it freezes, and it can lift a heavy load while it does so. Take a cylinder of water at 0 °C, put a weight on the piston, and let the water freeze. The weight rises. Take the weight off, let the ice melt, and begin again. If freezing and melting both happen at 0 °C, everything happens at one temperature, and the engine lifts weights for ever with no fall of heat from hot to cold. The [second law](/thermodynamics/the-second-law), then still being worked out, forbids it.
 
-This is not a curiosity of tabulation. That backwards lean is a single minus sign in a formula written down by <PhysicistLink slug="benoit-clapeyron" /> in 1834 and re-derived from the second law by <PhysicistLink slug="rudolf-clausius" /> two decades later — and it follows from one homely fact anyone who has left a bottle in the freezer already knows. Ice floats. Ice is *bigger* than the water it came from.
+James Thomson saw one way out. Under the load the water must freeze at a *lower* temperature. Then the engine takes in heat at one temperature and gives it out at another, and it is an ordinary heat engine after all. From the measured heats and volumes he calculated how much lower: 0.0075 °C for each atmosphere of added pressure.
 
-The relation that connects the two is among the most useful in physical science. It says that the slope of every boundary on that chart is fixed by two numbers you can measure in an afternoon with a thermometer and a balance: the <Term slug="latent-heat" /> absorbed crossing the line, and the volume change across it. No microscopic model of a molecule is required. This topic is about that relation — where it comes from, what its minus sign does, and how far it reaches.
+Nobody had ever seen this. In the first weeks of 1850 William filled a strong glass cylinder with ice and water, lowered in a sensitive thermometer filled with ether, and turned the screw. At 16.8 atmospheres the thermometer fell by 0.232 °F. His brother's theory gave 0.227 °F. A fact about ice had been predicted from an argument about engines.
+
+The rule behind the prediction holds for boiling as well as for melting, and for every substance. This page derives it and uses it on ice, on kettles and on skates.
 
 </Section>
 
-<Section index={2} title="Coexistence curves">
+<Section index={2} title="Lines on a map">
 
-Most of the P–T plane is boring: pick a temperature and a pressure at random and H₂O has one right answer — ice, or water, or steam. The interesting states are the curves where that answer becomes *two*. On a **coexistence curve**, two phases sit in genuine equilibrium, neither one winning. A pot at 100 °C and 1 atm holds liquid and vapour together indefinitely; add heat and you get more steam at the same temperature, not hotter water. That is the plateau of FIG.05's heating curve, seen now from above.
+At most temperatures and pressures water has one stable form: ice, liquid or vapour. On the [map of phases](/thermodynamics/phase-changes-and-latent-heat) these are three regions, and lines separate them. On such a line, a <Term slug="coexistence-curve">coexistence curve</Term>, two forms can stand side by side for as long as you like. Water and steam at 100 °C and one atmosphere are a point on one line. Ice and water in a glass are a point on another.
 
-Three such curves exist, and they are not independent — they meet. The solid–vapour curve (sublimation) climbs from low temperature to the **triple point**; there it meets the solid–liquid curve (melting) heading up, and the liquid–vapour curve (vaporisation) heading right. Follow vaporisation far enough and it does something the other two never do: it *stops*, at the **critical point**, in the middle of the plane, ending in nothing at all. That ending is the subject of the next topic.
+The three lines meet at the <Term slug="triple-point">triple point</Term>, at 273.16 K and 611.657 Pa for water. The line between liquid and vapour ends at the <Term slug="critical-point">critical point</Term>, at 647.096 K and 22.064 MPa.
 
-<SceneCard caption="FIG.25a — the P–T phase diagram for H₂O and CO₂. Pressure runs logarithmically over six decades; the three coexistence curves meet at the triple point and the liquid–vapour line dies at the critical point. Drag the marker and the readout names the phase. Then hit the toggle: water's melting line (magenta) leans left, CO₂'s leans right. The lean is only a few kelvin across the whole plot, so the inset magnifies the melting line forty-fold in temperature — the sign of its slope is the entire physics of this topic.">
+<SceneCard caption="FIG.25a — two numbers fix the slope of every line on the map. The map shows the measured lines of water or carbon dioxide. The close-up shows one of them on plain axes. The dashed straight line there is drawn from the latent heat and the change of volume alone.">
   <ClausiusClapeyronScene />
 </SceneCard>
 
-Notice what the CO₂ diagram tells you about dry ice. Its triple point sits at 5.2 atmospheres — *above* room pressure. A 1 atm horizontal line across that diagram never enters the liquid field at all, which is why a block of dry ice on a table does not melt into a puddle. It goes straight from solid to gas, at −78.5 °C. Liquid CO₂ is not a thing you can have at room pressure; the phase diagram forbids it.
+The lines lean. Every boiling line rises towards higher temperature: more pressure, higher boiling point. The melting line of carbon dioxide rises too, and that is the common case. The melting line of water falls. The question is what decides the slope, and the answer needs only two measurements at a point of the line. One is the <Term slug="latent-heat">latent heat</Term>, the heat needed to cross it. The other is the change of volume.
 
 </Section>
 
-<Section index={3} title="Deriving the relation">
+<Section index={3} title="Two ways to the same slope">
 
-Here is the argument, and it is short. Two phases coexisting in equilibrium have equal **Gibbs free energies** per mole — if they did not, matter would flow from the expensive phase to the cheap one until one of them was gone. That is what equilibrium *means* here, and it is the tool [free energies](/thermodynamics/free-energies-and-maxwells-demon) were built for: at fixed $T$ and $P$, the Gibbs energy is the quantity that settles to a minimum.
+Start with Thomson's engine. Let one kilogram change from phase 1 to phase 2 at temperature $T$, taking in the latent heat $L$ and growing by the volume $\Delta V$. Lower the pressure by a small amount $dP$. The change now happens at a temperature lower by $dT$; reverse it there, and return to the start. The engine has done the work $dP\,\Delta V$. [Carnot's theorem](/thermodynamics/heat-engines-and-carnot) says that a reversible engine turns the fraction $dT/T$ of the heat into work. So $dP\,\Delta V = L\,dT/T$, and
 
-Now step a little way along the coexistence curve, to $(T + dT, P + dP)$. Both phases are still in equilibrium there, so their Gibbs energies are still equal, and therefore their *changes* must be equal too: $dG_1 = dG_2$. Substituting the differential $dG = -S\,dT + V\,dP$ for each phase and collecting terms gives
+<EquationBlock id="EQ.01">
+$$\frac{dP}{dT} = \frac{L}{T\,\Delta V}$$
+</EquationBlock>
 
-<EquationBlock id="EQ.01">$$\frac{dP}{dT} = \frac{S_2 - S_1}{V_2 - V_1} = \frac{L}{T\,\Delta V}$$</EquationBlock>
+This is the <Term slug="clausius-clapeyron-relation">Clausius–Clapeyron relation</Term>. $L$ and $\Delta V$ must belong to the same amount of substance, and to the same direction of change.
 
-In words: the slope of a coexistence curve equals the entropy change across the transition divided by the volume change — and since crossing the line at temperature $T$ absorbs a latent heat $L = T\,\Delta S$, that is the same as $L$ over $T\,\Delta V$. The whole content of the relation is that the *shape* of the phase diagram is dictated by two lab measurements. Both are ordinary quantities; neither knows anything about atoms.
+The second way uses the [Gibbs free energy](/thermodynamics/free-energies-and-maxwells-demon). At a fixed temperature and pressure, matter goes to the phase in which its Gibbs energy $G$ is lower. Two phases can stand together only where the values for one mole are equal, $G_1 = G_2$. Take a small step along the line. The values must still be equal, so both must have changed by the same amount. For each phase $dG = -S\,dT + V\,dP$, and therefore
 
-<Callout variant="math">
-The derivation never assumes what the phases *are*. Solid–liquid, liquid–vapour, solid–vapour, one crystal structure turning into another, a magnet losing its magnetisation — any boundary across which a latent heat is absorbed and a volume changes obeys EQ.01. This is thermodynamics doing what it does best: saying something exact and universal while knowing nothing about the microscopic machinery.
-</Callout>
+$$-S_1\,dT + V_1\,dP = -S_2\,dT + V_2\,dP$$
 
-</Section>
+Collect the terms, and the slope is the change of entropy divided by the change of volume. The heat goes in at one fixed temperature, so that entropy is the latent heat divided by $T$:
 
-<Section index={4} title="The water anomaly">
+<EquationBlock id="EQ.02">
+$$\frac{dP}{dT} = \frac{S_2 - S_1}{V_2 - V_1}, \qquad L = T\,(S_2 - S_1)$$
+</EquationBlock>
 
-Look at EQ.01 and ask what could possibly make $dP/dT$ negative. Not $L$: melting always absorbs heat, so $L > 0$. Not $T$: absolute temperature is positive. Only $\Delta V$ is left. If a substance *shrinks* when it melts, its melting line leans backwards — and that is exactly what water does.
+This is EQ.01 again. Nothing has been said about molecules, and no approximation has been made.
 
-The numbers are these. A mole of ice occupies 19.65 cm³; a mole of liquid water occupies 18.02 cm³. Melting a mole of ice therefore takes $\Delta V = -1.63$ cm³, and with $L = 6.01$ kJ/mol at $T = 273.16$ K, EQ.01 gives
-
-<EquationBlock id="EQ.02">$$\frac{dP}{dT} = \frac{6010}{273.16 \times (-1.63 \times 10^{-6})} \approx -1.35 \times 10^{7}\ \text{Pa/K}$$</EquationBlock>
-
-Read that as it deserves to be read. The slope is negative — pressure lowers the melting point, confirming the backwards lean. But it is also *enormous*: $1.35 \times 10^7$ Pa is about 135 atmospheres. To depress the melting point of ice by a single kelvin you must squeeze it with 135 times the weight of the atmosphere. The line leans, but it leans very, very steeply.
-
-The cause is hydrogen bonding. In liquid water the molecules jostle and pack close; on freezing they lock into a crystal whose bonds hold each molecule at arm's length from its neighbours in an open hexagonal cage, with holes in it. The solid is the *roomier* structure. That is why ice floats, why lakes freeze from the top down and fish survive the winter, why frozen pipes burst — and why the melting line leans the wrong way. One structural quirk, cashed out in a minus sign.
+<PhysicistLink slug="benoit-clapeyron">Benoît Clapeyron</PhysicistLink> had found the relation for vapours in 1834, by the first route. He still took heat to be a substance that is never used up, and where we write $T$ his formula had a function of temperature that he could not calculate. He asked for precise experiments to find it. <PhysicistLink slug="rudolf-clausius">Rudolf Clausius</PhysicistLink> rebuilt the theory in 1850 on the conservation of energy, and the unknown function turned out to be the absolute temperature itself. That is why the relation has two names.
 
 </Section>
 
-<Section index={5} title="What the skater is actually riding on">
+<Section index={4} title="The minus sign of ice">
 
-Which brings us to the ice-skater, and to a correction. The standard story says her blade concentrates her weight, the pressure melts the ice beneath it, and she glides on the film of water she has made. The story is charming, it invokes the right equation — and the arithmetic does not support it.
+What could make a slope negative? Melting takes heat in, so $L$ is positive (solid helium close to absolute zero is the one exception), and $T$ is positive by definition. Only $\Delta V$ is left. A solid that *shrinks* when it melts has a melting line that falls.
 
-Run the numbers with EQ.02. A 70 kg skater on two blades of contact area around 1 cm² generates roughly 3.4 MPa, some 34 atmospheres. Divide by 135 atmospheres per kelvin and the melting point falls by about **0.25 K**. That will not save you at −5 °C, and skating works fine at −20 °C. Pressure melting is real, it is measurable, and it is far too feeble to be the answer.
+Ice is such a solid. One mole of ice fills 19.65 cm³, and the same mole of water 18.02 cm³, so $\Delta V = -1.63$ cm³. With $L = 6010$ J/mol at $T = 273.16$ K:
 
-The real explanation is a *surface* effect the bulk relation knows nothing about. Ice carries a premelted liquid-like layer, a few molecules thick, at temperatures well below 0 °C — the molecules at the surface have no neighbours above them to bond to, so they never fully lock into the crystal. Friction from the moving blade then supplies heat and thickens that layer. The skater does glide on water, and the water is partly her own doing; but she makes it with rubbing and with surface physics, not by squeezing.
+<EquationBlock id="EQ.03">
+$$\frac{dP}{dT} = \frac{6010}{273.16 \times (-1.63 \times 10^{-6})} = -1.35 \times 10^{7}\ \text{Pa/K}$$
+</EquationBlock>
 
-<Callout variant="intuition">
-This is worth keeping. The Clausius–Clapeyron relation is exactly true and still gives the wrong answer to "why do skates glide", because the relation describes bulk phases in equilibrium and a skate blade is a surface, in motion, out of equilibrium. A correct equation applied to the wrong system is one of the most reliable ways to be confidently wrong.
-</Callout>
+Each kelvin costs 13.5 MPa, or 133 atmospheres. Turned round, one atmosphere lowers the melting point by 0.0075 K, which is James Thomson's number.
+
+Ice takes up more room because of its bonds. In the crystal every molecule holds four neighbours at fixed angles, and the pattern leaves open spaces. In the liquid the pattern breaks down and molecules move into the gaps. The same fact makes ice float.
+
+The effect is small in a glass of water and large under a glacier. In the south of Lake Vostok, in Antarctica, liquid water lies beneath 3750 m of ice. The pressure there is about 34 MPa, and the melting point is close to −2.7 °C.
 
 </Section>
 
-<Section index={6} title="The vapour-pressure curve, where the relation earns its keep">
+<Section index={5} title="The boiling line">
 
-Turn from melting to boiling, and the relation stops being a curiosity and starts being an engineering tool. Crossing the liquid–vapour line, the volume change is huge and lopsided: a mole of steam at 1 atm occupies about 30 litres against liquid water's 18 millilitres, so $\Delta V \approx V_{\text{gas}}$ to a fraction of a percent. Take the vapour to be ideal, so $V_{\text{gas}} = RT/P$, and EQ.01 becomes a differential equation you can solve. Integrating it (with $L$ roughly constant across the range) gives the form that carries the two men's names:
+For boiling the change of volume is enormous. At 100 °C and one atmosphere a kilogram of water becomes 1.67 m³ of steam, about 1600 times its volume as a liquid. With $L = 2257$ kJ/kg the slope is only $3.6$ kPa for each kelvin, nearly four thousand times less than for melting. This is why the weather can shift a boiling point and cannot be seen to shift a melting point.
 
-<EquationBlock id="EQ.03">$$\ln P = \text{const} - \frac{L}{RT}$$</EquationBlock>
+The size of the vapour also gives a short cut. Leave out the volume of the liquid, and treat the vapour as an [ideal gas](/thermodynamics/the-ideal-gas-law), so that one mole fills $V = RT/P$. The relation becomes
 
-Vapour pressure rises **exponentially** with temperature — that is the whole message, and it explains a great deal of daily life. It is why a puddle at 30 °C dries so much faster than one at 10 °C, and why a modest fever drives so much more evaporative cooling than the four-degree rise suggests.
+<EquationBlock id="EQ.04">
+$$\frac{dP}{dT} = \frac{L\,P}{R\,T^2} \quad\Longrightarrow\quad \ln P = \text{const} - \frac{L}{RT}$$
+</EquationBlock>
 
-Invert EQ.03 and it answers the practical question directly: a liquid boils when its vapour pressure catches up with the pressure of the air pushing down on it, so at ambient pressure $P$ the boiling point is
+where the second form also takes $L$ per mole as constant. The <Term slug="vapour-pressure">vapour pressure</Term> therefore grows almost exponentially. For water near room temperature each kelvin adds about 6 %. At 10 °C it is 1.2 kPa, and at 30 °C it is 4.2 kPa, which is one reason why washing dries so much faster on a warm day. The formula also works backwards. Plot $\ln P$ against $1/T$, and the slope of the line gives the latent heat without a calorimeter.
 
-<EquationBlock id="EQ.04">$$T_b = \left(\frac{1}{T_0} - \frac{R}{L}\ln\frac{P}{P_0}\right)^{-1}$$</EquationBlock>
+A liquid boils when its vapour pressure reaches the pressure on it, because only then can a bubble of vapour hold itself open. Solve EQ.04 for the temperature, starting from a known boiling point $T_0$ at pressure $P_0$:
 
-Lower the air pressure and $T_b$ falls; raise it and $T_b$ climbs. A pressure cooker holds about 2 atm and reaches roughly 120 °C, which is why it cooks in a third of the time — the chemistry of cooking cares about temperature, not about bubbles.
+<EquationBlock id="EQ.05">
+$$T_b = \left(\frac{1}{T_0} - \frac{R}{L}\ln\frac{P}{P_0}\right)^{-1}$$
+</EquationBlock>
 
-<SceneCard caption="FIG.25b — where water boils, as a function of where you stand. Elevation runs up the vertical axis from the Dead Sea to Everest's summit; the cyan curve is the boiling point, computed live from elevation → barometric pressure → EQ.04. Nothing here is tabulated. Drag the slider: at 8848 m the air holds a third of an atmosphere and water boils at about 70 °C — bubbling furiously, and far too cool to hard-boil an egg.">
+<SceneCard caption="FIG.25b — the boiling point of water from the Dead Sea to Everest. Choose a height. The air pressure follows from the standard atmosphere, and the boiling point from the formula above with one latent heat, 40.65 kJ/mol.">
   <BoilingAltitudeScene />
 </SceneCard>
 
-The mountaineering consequence is real. On Everest's summit water boils at roughly 70 °C, so food will not cook properly no matter how long you wait or how vigorously the pot bubbles; expeditions carry pressure cookers as equipment, not as luxuries. At the Dead Sea, 430 m *below* sea level under a slightly heavier column of air, water holds out until about 101.5 °C. Boiling was never a property of water. It is a negotiation between the liquid and the sky.
+By this formula water boils at 69.4 °C on the summit of Everest, too cool to cook most food. At the Dead Sea, 430 m below sea level, it boils at 101.5 °C. A pressure cooker works in the other direction: at two atmospheres the formula gives 121 °C. The formula is an approximation, since the latent heat falls as the temperature rises. The measured vapour pressure of water gives 70.2 °C on Everest and 101.4 °C at the Dead Sea.
+
+<Callout variant="intuition">
+A stronger flame does not make boiling water hotter. It makes more steam. The temperature is set by the pressure above the water.
+</Callout>
 
 </Section>
 
-<Section index={7} title="The point that defined the kelvin, and the point that ends the line">
+<Section index={6} title="What a skate can and cannot do">
 
-Two landmarks on the diagram deserve a last word, because each one is where a bigger story starts.
+In 1886 an engineer in Dublin, John Joly, applied the Thomsons' result to skating. The edge of a blade touches very little ice, he argued, so the pressure is huge. He estimated 466 atmospheres and a melting point of −3.5 °C. The skater would glide on water made by pressure. The idea is still repeated, and the relation itself shows what is wrong with it.
 
-The **triple point** is the single (T, P) at which solid, liquid and vapour all coexist. Its precision is what makes it valuable: unlike a melting or boiling point, which drifts as you change the pressure, the triple point is a *point* — nudge either coordinate and a phase disappears. That reproducibility made it metrology's anchor. From 1954 until 2019 the kelvin was **defined** as 1/273.16 of the thermodynamic temperature of the triple point of water, which is why that number is exact by fiat rather than by measurement, and why 0 °C sits at the faintly odd value of 273.15 K. The 2019 SI redefinition handed the job to a fixed value of Boltzmann's constant, and water's triple point became an experimental quantity again — a demotion it earned by being, in the end, a property of one particular substance. The story of that handover is [what is temperature](/thermodynamics/what-is-temperature).
+Take a skater of 70 kg standing on two blades that touch the ice over 1 cm² each. The pressure is $687\ \text{N} / 2\times10^{-4}\ \text{m}^2 = 3.4$ MPa, about 34 atmospheres. The melting point falls by
 
-The **critical point** is stranger. The melting line, as far as anyone knows, runs on forever — no one has found a pressure at which the distinction between ice and water simply stops mattering. But the vaporisation line ends, for water at 647 K and 22 MPa, for CO₂ at a mere 304 K. Push past it and the meniscus vanishes; there is no surface, no boiling, no liquid and no gas, only a single fluid that fills its container like a gas and dissolves things like a liquid. Two phases that were sharply distinct have merged without any transition ever occurring, because you can walk *around* the end of the line and never cross it.
+<EquationBlock id="EQ.06">
+$$\Delta T_{\text{melt}} \approx \frac{T\,\Delta V}{L}\,\Delta P = \frac{3.4\ \text{MPa}}{-13.5\ \text{MPa/K}} \approx -0.25\ \text{K}$$
+</EquationBlock>
 
-What happens *at* that endpoint is one of the deepest stories in physics: fluctuations on every length scale at once, a fluid that turns milky white, and power laws whose exponents turn out to be shared by magnets and alloys that have nothing to do with each other. That is [critical phenomena and universality](/thermodynamics/critical-phenomena-and-universality) — and the divergence that drives it is the one [fluctuations and dissipation](/thermodynamics/fluctuations-and-dissipation) left us at the door of.
+A rink for figure skating is kept near −5.5 °C, and people skate at −30 °C. A smaller contact does not rescue the idea, because ice is not strong enough. Press harder than its hardness, about 18 MPa at −5 °C in one set of measurements, and the ice gives way. The blade sinks until the area is large enough to carry the weight.
+
+<SceneCard caption="FIG.25c — the pressure of a skate set against the melting line of ice. Set the skater's mass, the contact area and the temperature of the ice. The filled point is the ice under the blade, and the melting line is where it would have to be. Pressures in the tinted region crush the ice first.">
+  <SkateBladeScene />
+</SceneCard>
+
+By these numbers pressure alone can melt the ice only when it is warmer than about −1.2 °C. For ice at −5 °C it would take 60 MPa. Below about −22 °C no pressure makes liquid water, since the ice turns into a denser kind of ice instead.
+
+So why is ice slippery? <PhysicistLink slug="michael-faraday">Michael Faraday</PhysicistLink> suggested in the middle of the nineteenth century that ice carries a thin film of liquid even below its melting point. This <Term slug="premelting">premelting</Term> is now well established: the outermost molecules have fewer neighbours to hold them. In 1939 Frank Bowden and T. P. Hughes, working in an ice cave on the Jungfraujoch in Switzerland, found evidence that friction melts more ice as a ski slides. Many accounts today combine the two. How much each contributes, and whether something else is at work in very cold ice, is still being studied.
+
+<Callout variant="warning">
+The Clausius–Clapeyron relation is exact, but it describes two bulk phases in equilibrium. A sliding blade on a surface is neither. A correct law can give a wrong explanation when it is used on the wrong system.
+</Callout>
+
+</Section>
+
+<Section index={7} title="Where the lines end">
+
+EQ.01 is a ratio of two differences, and it has a meaning only while the two phases differ. Follow the boiling line upwards. The liquid expands as it warms, and the vapour is squeezed. Their volumes approach each other, and the latent heat falls: for water from 2257 kJ/kg at 373 K to about 780 kJ/kg at 630 K. At the critical point both differences reach zero together. Beyond it there is one fluid, and you can take water from liquid to vapour around the end of the line without ever seeing it boil.
+
+The melting line of ordinary ice ends for another reason. At about 209 MPa and 251 K it meets the region of a denser ice. The denser ices sink in water, their $\Delta V$ on melting is positive, and their melting lines rise. No critical point has ever been found on a melting line. A crystal has a pattern and a liquid has none, and it is hard to see how one could turn into the other without a step.
+
+Some transitions have no latent heat at all. Iron warmed to 1043 K loses its magnetism smoothly, with no jump in entropy or volume. There EQ.01 reads zero divided by zero, and other ideas are needed.
+
+</Section>
+
+<Section index={8} title="What's next">
+
+The relation says how a boundary runs. It is silent about what happens at the point where the boundary stops. There the fluid turns milky, regions of liquid and vapour appear at every size at once, and its behaviour follows numbers that are the same for water, carbon dioxide and some magnets. That is the subject of [critical phenomena and universality](/thermodynamics/critical-phenomena-and-universality).
 
 </Section>
 

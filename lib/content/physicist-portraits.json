@@ -1618,5 +1618,53 @@
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Satyendra-nath-bose.jpg",
     "modified": "Cropped"
+  },
+  "thomas-andrews": {
+    "width": 830,
+    "height": 1060,
+    "focusX": 52,
+    "focusY": 33,
+    "note": null,
+    "credit": "Engraving, frontispiece of The Scientific Papers of the Late Thomas Andrews, 1889, via Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/cu31924012212019",
+    "modified": "Cropped"
+  },
+  "kenneth-wilson": {
+    "width": 675,
+    "height": 787,
+    "focusX": 47,
+    "focusY": 36,
+    "note": null,
+    "credit": null,
+    "license": null,
+    "licenseUrl": null,
+    "sourceUrl": null,
+    "modified": null
+  },
+  "ernst-ising": {
+    "width": 300,
+    "height": 378,
+    "focusX": 51,
+    "focusY": 37,
+    "note": null,
+    "credit": null,
+    "license": null,
+    "licenseUrl": null,
+    "sourceUrl": null,
+    "modified": null
+  },
+  "wilhelm-lenz": {
+    "width": 767,
+    "height": 1064,
+    "focusX": 53,
+    "focusY": 21,
+    "note": null,
+    "credit": null,
+    "license": null,
+    "licenseUrl": null,
+    "sourceUrl": null,
+    "modified": null
   }
 }

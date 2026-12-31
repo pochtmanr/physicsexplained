@@ -22,12 +22,6 @@ export interface TermSeo {
 }
 
 export const TERM_SEO: Record<string, TermSeo> = {
-  "renormalisation-group": {
-    title: { en: "Renormalization Group: What It Is and Why Physics Needs It" },
-    description: {
-      en: "The renormalization group tracks how a theory changes as you zoom out. Kenneth Wilson's method: blur the fine detail step by step and watch the theory flow.",
-    },
-  },
   "electromagnetic-field-tensor": {
     title: { en: "Electromagnetic Field Tensor (Faraday Tensor) Explained" },
     description: {

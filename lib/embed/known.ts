@@ -17,6 +17,7 @@ export const EMBED_PLAYGROUND_SLUGS: readonly string[] = [
   "electric-field-lab",
   "relativity-lab",
   "gas-lab",
+  "phase-lab",
   "wormhole",
 ];
 

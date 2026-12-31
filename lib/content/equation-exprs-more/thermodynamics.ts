@@ -242,6 +242,17 @@ export const THERMODYNAMICS_MORE_EXPRS: Readonly<Record<string, Readonly<Record<
     N: "exp((2*J - DF)/(k_B*T))",
     J: "(DF + k_B*T*log(N))/2",
   },
+  "ising-chain-correlation-length": {
+    xi: "-1/log(tanh(J/(k_B*T)))",
+    T: "J/(k_B*atanh(exp(-1/xi)))",
+    J: "k_B*T*atanh(exp(-1/xi))",
+  },
+  "peierls-wall-free-energy": {
+    DF: "ell*(2*J - k_B*T*log(mu))",
+    ell: "DF/(2*J - k_B*T*log(mu))",
+    T: "(2*J - DF/ell)/(k_B*log(mu))",
+    J: "(DF/ell + k_B*T*log(mu))/2",
+  },
   "onsager-critical-temperature": { T_c: "2*J/(k_B*log(1 + sqrt(2)))", J: "k_B*T_c*log(1 + sqrt(2))/2" },
   "onsager-spontaneous-magnetisation": {
     m: "(1 - sinh(2*J/(k_B*T))^(-4))^(1/8)",

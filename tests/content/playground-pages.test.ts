@@ -8,6 +8,7 @@ import { gasLabSchema } from "@/components/playgrounds/gas-lab/schema";
 import { matterWaveLabSchema } from "@/components/playgrounds/matter-wave-lab/schema";
 import { motionLabSchema } from "@/components/playgrounds/motion-lab/schema";
 import { orbitalSchema } from "@/components/playgrounds/orbital-mechanics/schema";
+import { phaseLabSchema } from "@/components/playgrounds/phase-lab/schema";
 import { quantumLightLabSchema } from "@/components/playgrounds/quantum-light-lab/schema";
 import { relativityLabSchema } from "@/components/playgrounds/relativity-lab/schema";
 import { spacecraftSchema } from "@/components/playgrounds/spacecraft-globe/schema";
@@ -23,6 +24,7 @@ const SCHEMAS: Record<string, z.ZodObject<z.ZodRawShape>> = {
   "matter-wave-lab": matterWaveLabSchema,
   "motion-lab": motionLabSchema,
   "orbital-mechanics": orbitalSchema,
+  "phase-lab": phaseLabSchema,
   "quantum-light-lab": quantumLightLabSchema,
   "relativity-lab": relativityLabSchema,
   spacecraft: spacecraftSchema,

@@ -1,0 +1,55 @@
+{
+  "statement": "In carbon dioxide above its critical temperature of 304.13 K, the correlation length is ξ = ξ₀ t^(−ν) with ξ₀ = 0.15 nm and ν = 0.63. How large is it 1.0 K above the critical temperature? How close to the critical temperature must the gas be for ξ to reach 250 nm, half a wave of green light in the fluid? By what factor has the volume of a patch grown?",
+  "steps": {
+    "approach": {
+      "prompt": "The gas is brought ten times closer to its critical temperature. What happens to the correlation length?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It grows about four times."
+        },
+        {
+          "id": "b",
+          "text": "It grows ten times.",
+          "why": "That would need ν = 1. Here 10 is raised to the power 0.63."
+        },
+        {
+          "id": "c",
+          "text": "It grows about three times.",
+          "why": "That is 10 to the power 1/2, the mean-field exponent. The measured exponent is 0.63."
+        },
+        {
+          "id": "d",
+          "text": "It shrinks about four times.",
+          "why": "The exponent carries a minus sign, so a smaller t gives a larger length."
+        }
+      ]
+    },
+    "xi": {
+      "prompt": "Find the correlation length 1.0 K above the critical temperature.",
+      "hint": "t = 1.0/304.13 = 0.00329. Raise it to the power −0.63 and multiply by 0.15 nm.",
+      "commonMistakes": [
+        "used t = 1.0",
+        "lost the minus sign of the exponent"
+      ]
+    },
+    "dT": {
+      "prompt": "How far above the critical temperature does ξ reach 250 nm?",
+      "hint": "Solve for t: t = (ξ₀/ξ)^(1/ν). Then multiply by 304.13 K and change to millikelvins.",
+      "commonMistakes": [
+        "multiplied by ν instead of dividing by it",
+        "gave t instead of a temperature"
+      ]
+    },
+    "growth": {
+      "prompt": "By what factor has the volume of a patch grown between the two temperatures?",
+      "hint": "Volume goes as the cube of the length. Compare 250 nm with your first answer.",
+      "commonMistakes": [
+        "gave the ratio of the lengths",
+        "squared the ratio"
+      ]
+    }
+  },
+  "finalAnswerProse": "ξ = 5.5 nm at 1.0 K above. It reaches 250 nm only 2.3 mK above the critical temperature, and a patch then has about 94,000 times the volume.",
+  "walkthrough": "At 1.0 K above, t = 1.0/304.13 = 0.00329, and ξ = 0.15 × 0.00329^(−0.63) = 5.5 nm.\n\nFor 250 nm, t = (0.15/250)^(1/0.63) = 7.7 × 10⁻⁶. Times 304.13 K this is 2.3 mK.\n\nThe length has grown 45 times, and the volume 45³, about 94,000 times.\n\nA real experiment needs a temperature held steady to a small part of a millikelvin. The fluid turns milky long before that, because a great many patches much smaller than a wave of light already scatter strongly."
+}

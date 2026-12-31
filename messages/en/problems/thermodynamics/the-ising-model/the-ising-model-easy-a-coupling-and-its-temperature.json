@@ -1,0 +1,47 @@
+{
+  "statement": "In a layered crystal the magnetic atoms form square lattices, and each atom has a moment that points up or down. Neighbours in a layer are coupled with J = 2.5 meV, and the layers hardly feel one another. Treat a layer as a two-dimensional Ising model. Below which temperature is it ordered? Use k_B = 0.08617 meV/K.",
+  "steps": {
+    "Tc": {
+      "prompt": "Find the critical temperature, in kelvin.",
+      "hint": "k_B T_c = 2J/ln(1 + √2), and ln(1 + √2) = 0.8814.",
+      "commonMistakes": [
+        "left out the factor 2",
+        "used the logarithm to base 10"
+      ]
+    },
+    "dE": {
+      "prompt": "The layer is close to absolute zero and all moments point up. What energy does it take to turn a single one, in meV?",
+      "hint": "The moment has four neighbours. Each of the four bonds changes from −J to +J.",
+      "commonMistakes": [
+        "counted a change of J for each bond instead of 2J",
+        "counted two neighbours, as in a chain"
+      ]
+    },
+    "approach": {
+      "prompt": "Suppose the same atoms, with the same J, were stacked in a cubic lattice, coupled to six neighbours each. What would happen to the critical temperature?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It would stay the same, since J is the same.",
+          "why": "J sets the scale, but the number in front of it depends on the lattice."
+        },
+        {
+          "id": "b",
+          "text": "It would rise, to about 4.51 J/k_B."
+        },
+        {
+          "id": "c",
+          "text": "It would fall, since there are more spins to keep in line.",
+          "why": "More neighbours hold each spin more firmly. The number of spins does not matter in an infinite lattice."
+        },
+        {
+          "id": "d",
+          "text": "It would become zero, as in the chain.",
+          "why": "The chain has no transition because a wall in it costs a fixed energy. In a plane or in space the cost grows with the size of the domain."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The layer orders below T_c = 65.8 K. Turning one moment in the ordered layer costs 8J = 20 meV.",
+  "walkthrough": "k_B T_c = 2J/ln(1 + √2) = 5.0 meV/0.88137 = 5.673 meV. Dividing by 0.08617 meV/K gives 65.8 K.\n\nIn the ordered layer each of the four bonds of an atom has the energy −J. After the turn each has +J. The cost is 4 × 2J = 8J = 20 meV.\n\nThat is 3.5 times k_B T_c, so a lone turned spin is rare even at the critical temperature. Order is lost through whole patches, whose walls cost less per spin.\n\nOn a cubic lattice the number 2.269 is replaced by 4.51, which is known only from numerical work. The same J would give about 131 K."
+}

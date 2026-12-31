@@ -11380,4 +11380,512 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
     ],
     terms: ["johnson-noise", "fluctuation-dissipation-theorem", "fluctuation", "resistor", "resistance", "equipartition-theorem", "boltzmann-constant", "absolute-zero"],
   },
+  "thomas-andrews": {
+    figures: [
+      figure("thomas-andrews/apparatus-plate.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The pressure apparatus", he: "מתקן הלחץ" },
+        caption: {
+          en: "The plate of the 1869 paper. The gas sits in a fine glass tube above mercury. Turning a steel screw at the bottom presses water against the mercury and squeezes the gas. In Fig. 6 two tubes stand side by side, one with air as a pressure gauge and one with carbon dioxide, and water from the heated tank keeps the second at a fixed temperature.",
+          he: "הלוח מהמאמר של 1869. הגז נמצא בצינור זכוכית דק מעל כספית. סיבוב של בורג פלדה בתחתית לוחץ מים על הכספית ודוחס את הגז. באיור 6 עומדים שני צינורות זה ליד זה, האחד עם אוויר, שמשמש מד לחץ, והאחר עם פחמן דו־חמצני, ומים מהמכל המחומם שומרים עליו בטמפרטורה קבועה.",
+        },
+        alt: {
+          en: "An engraved plate with seven drawings of upright metal tubes on a table, each with a thin glass tube on top and a screw handle below. In the largest one a lamp heats a tank of water beside a box with two tubes.",
+          he: "לוח חרוט עם שבעה ציורים של צינורות מתכת עומדים על שולחן, ובכל אחד צינור זכוכית דק למעלה וידית בורג למטה. בגדול שבהם מנורה מחממת מכל מים ליד תיבה עם שני צינורות.",
+        },
+        term: "critical-point",
+      }),
+      figure("thomas-andrews/isotherms-1869.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "The curves of 1869", he: "העקומות של 1869" },
+        caption: {
+          en: "Andrews's own diagram for carbon dioxide. Pressure runs along the horizontal axis in atmospheres, and the volume grows upwards. At 13.1 and 21.5 °C the volume drops steeply at one pressure, where the gas turns to liquid. At 31.1 °C, just above the critical point, the drop has become a bend, and at 48.1 °C it is gone. The dashed curves are for air.",
+          he: "התרשים של אנדרוז עצמו לפחמן דו־חמצני. הלחץ נמדד לאורך הציר האופקי באטמוספרות, והנפח גדל כלפי מעלה. ב־13.1 וב־⁦21.5 °C⁩ הנפח צונח בלחץ אחד, שבו הגז הופך לנוזל. ב־⁦31.1 °C⁩, קצת מעל הנקודה הקריטית, הצניחה נעשתה כיפוף, וב־⁦48.1 °C⁩ היא נעלמה. העקומות המקווקוות הן של אוויר.",
+        },
+        alt: {
+          en: "A printed graph with scales from 50 to 110 atmospheres. Six solid curves are marked with temperatures from 13.1 to 48.1 degrees. The two coldest have a vertical part.",
+          he: "גרף מודפס עם סולמות מ־50 עד 110 אטמוספרות. שש עקומות רציפות מסומנות בטמפרטורות מ־13.1 עד 48.1 מעלות. בשתי הקרות ביותר יש קטע אנכי.",
+        },
+        term: "isothermal-process",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\left(\\frac{\\partial P}{\\partial V}\\right)_{T_c} = 0, \\qquad \\left(\\frac{\\partial^2 P}{\\partial V^2}\\right)_{T_c} = 0",
+        text: {
+          en: "The critical point in modern form. On the curve at the critical temperature there is one point where the pressure stops changing with the volume. Below that temperature the point widens into a flat stretch, where liquid and vapour exist together. Above it the curve is never flat.",
+          he: "הנקודה הקריטית בניסוח של היום. בעקומה של הטמפרטורה הקריטית יש נקודה אחת שבה הלחץ מפסיק להשתנות עם הנפח. מתחת לטמפרטורה הזאת הנקודה מתרחבת לקטע ישר, שבו נוזל ואדים קיימים יחד. מעליה העקומה לעולם אינה אופקית.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+      },
+      {
+        tex: "\\frac{PV}{nRT} \\approx 0.6",
+        text: {
+          en: "How far carbon dioxide is from an ideal gas just before it condenses. For an ideal gas the ratio is 1. Andrews found that at 13.1 °C and about 49 atmospheres the gas fills little more than three fifths of the volume that the ideal gas law gives.",
+          he: "עד כמה פחמן דו־חמצני רחוק מגז אידאלי רגע לפני שהוא מתעבה. בגז אידאלי היחס הוא 1. אנדרוז מצא שב־⁦13.1 °C⁩ ובלחץ של בערך 49 אטמוספרות הגז תופס רק קצת יותר משלוש חמישיות מהנפח שנותן חוק הגז האידאלי.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
+      },
+    ],
+    table: {
+      title: { en: "His carbon dioxide against today's values", he: "פחמן דו־חמצני אצלו ובערכים של היום" },
+      intro: {
+        en: "Andrews read the pressure from the volume of a column of air, as if air obeyed Boyle's law exactly. He knew that it does not quite, and said so. At these pressures air is about 2% denser than the law says, which explains most of the difference. The modern pressures are from the NIST Chemistry WebBook.",
+        he: "אנדרוז קרא את הלחץ מתוך הנפח של עמודת אוויר, כאילו האוויר מציית לחוק בויל בדיוק. הוא ידע שזה לא לגמרי כך, וכתב זאת. בלחצים האלה האוויר צפוף בערך ב־2% יותר ממה שהחוק אומר, וזה מסביר את רוב ההפרש. הלחצים של היום הם מתוך NIST Chemistry WebBook.",
+      },
+      header: [
+        { en: "Quantity", he: "גודל" },
+        { en: "Andrews, 1869", he: "אנדרוז, 1869" },
+        { en: "Today", he: "היום" },
+      ],
+      rows: [
+        [{ en: "Critical temperature", he: "הטמפרטורה הקריטית" }, "30.92 °C", "30.98 °C"],
+        [{ en: "Pressure at which the gas condenses at 13.1 °C", he: "הלחץ שבו הגז מתעבה ב־⁦13.1 °C⁩" }, "48.9 atm", "47.9 atm"],
+        [{ en: "Pressure at which the gas condenses at 21.5 °C", he: "הלחץ שבו הגז מתעבה ב־⁦21.5 °C⁩" }, "60.1 atm", "58.5 atm"],
+      ],
+    },
+    links: [
+      { url: "https://archive.org/details/cu31924012212019", label: { en: "The Scientific Papers of the Late Thomas Andrews, 1889, with a memoir", he: "The Scientific Papers of the Late Thomas Andrews‏, 1889, עם תולדות חייו" }, publisher: "Internet Archive" },
+      { url: "https://commons.wikimedia.org/wiki/File:The_Bakerian_Lecture.-On_the_Continuity_of_the_Gaseous_and_Liquid_States_of_Matter_(IA_jstor-109009).pdf", label: { en: "The Bakerian Lecture of 1869, the whole paper with its plate", he: "הרצאת בייקר של 1869, המאמר המלא עם הלוח" }, publisher: "Wikimedia Commons" },
+      { url: "https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389", label: { en: "Carbon dioxide: measured properties", he: "פחמן דו־חמצני: תכונות מדודות" }, publisher: "NIST Chemistry WebBook" },
+    ],
+    terms: ["critical-point", "critical-opalescence", "phase-transition", "isothermal-process", "pv-diagram", "coexistence-curve", "phase-diagram", "van-der-waals-equation", "vapour-pressure"],
+  },
+  "kenneth-wilson": {
+    figures: [
+      figure("kenneth-wilson/block-spins.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "From spins to blocks", he: "מספינים לגושים" },
+        caption: {
+          en: "Leo Kadanoff's picture of 1966. Four neighbouring spins are replaced by one that points the way they do, and the grid is drawn again at the old size. Wilson turned this step into a calculation, in which the new spins may act on each other in every possible way. In a real magnet the four often disagree, and a rule must decide.",
+          he: "התמונה של ליאו קדנוף מ־1966. ארבעה ספינים שכנים מוחלפים באחד שמצביע לכיוון שלהם, והסריג מצויר שוב בגודל הישן. וילסון הפך את הצעד הזה לחישוב, שבו הספינים החדשים יכולים לפעול זה על זה בכל דרך אפשרית. במגנט אמיתי הארבעה לא תמיד מסכימים, וצריך כלל שיכריע.",
+        },
+        alt: {
+          en: "Two grids of arrows that point up or down. A marked region of 6 by 4 arrows in the lower grid becomes 3 by 2 larger arrows in the upper one.",
+          he: "שני סריגים של חצים שמצביעים למעלה או למטה. אזור מסומן של 6 על 4 חצים בסריג התחתון הופך ל־3 על 2 חצים גדולים יותר בעליון.",
+        },
+        term: "renormalisation-group",
+      }),
+      figure("kenneth-wilson/critical-ising.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "A magnet near its critical point", he: "מגנט ליד הנקודה הקריטית שלו" },
+        caption: {
+          en: "A computer simulation of the two-dimensional Ising model very close to its critical temperature. Dark and light are spins pointing up and down. There are patches of every size, with smaller patches inside them, and no size stands out. This is the problem that Wilson's method was made for.",
+          he: "הדמיית מחשב של מודל איזינג בשני ממדים, קרוב מאוד לטמפרטורה הקריטית. כהה ובהיר הם ספינים שמצביעים למעלה ולמטה. יש כתמים בכל הגדלים, ובתוכם כתמים קטנים יותר, ואף גודל אינו בולט. לבעיה כזאת נועדה השיטה של וילסון.",
+        },
+        alt: {
+          en: "A square filled with irregular dark and light patches, from single dots to large ragged areas.",
+          he: "ריבוע מלא בכתמים כהים ובהירים לא סדירים, מנקודות בודדות ועד אזורים גדולים ומשוננים.",
+        },
+        term: "ising-model",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "K' = R(K), \\qquad K^{*} = R(K^{*})",
+        text: {
+          en: "One step of the renormalisation group. K stands for all the strengths with which the parts of the system act on each other. R averages over the shortest scale and gives the strengths of what remains. At a fixed point the step changes nothing: the system looks the same at every magnification.",
+          he: "צעד אחד של חבורת הרנורמליזציה. K מייצג את כל העוצמות שבהן חלקי המערכת פועלים זה על זה. R ממצע על הסולם הקצר ביותר ונותן את העוצמות של מה שנשאר. בנקודת שבת הצעד לא משנה דבר: המערכת נראית אותו דבר בכל הגדלה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+      },
+      {
+        tex: "\\nu = \\frac{\\ln b}{\\ln \\lambda}",
+        text: {
+          en: "Where an exponent comes from. In one step lengths shrink by the factor b, and a small distance from the critical temperature grows by the factor λ. Together they fix ν, which says how fast the correlation length grows as the critical point is approached.",
+          he: "מאיפה בא מעריך. בצעד אחד האורכים מתכווצים פי b, ומרחק קטן מהטמפרטורה הקריטית גדל פי λ. שניהם יחד קובעים את ν, שאומר כמה מהר גדל אורך הקורלציה כשמתקרבים לנקודה הקריטית.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+      },
+      {
+        tex: "\\beta = \\frac{1}{2} - \\frac{\\varepsilon}{6} + \\dots, \\qquad \\nu = \\frac{1}{2} + \\frac{\\varepsilon}{12} + \\dots, \\qquad \\varepsilon = 4 - d",
+        text: {
+          en: "The expansion of 1972, for the Ising model. In four dimensions Landau's values are right. The number of dimensions d is treated as a quantity that can be a little less than four, and the corrections are calculated in powers of the difference. For our space ε is 1.",
+          he: "הפיתוח מ־1972, למודל איזינג. בארבעה ממדים הערכים של לנדאו נכונים. מתייחסים למספר הממדים d כאל גודל שיכול להיות קצת פחות מארבע, ומחשבים את התיקונים בחזקות של ההפרש. במרחב שלנו ε הוא 1.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+      },
+      {
+        tex: "\\langle W(C)\\rangle \\sim e^{-\\sigma A}, \\qquad V(r) = \\sigma r",
+        text: {
+          en: "Quarks on a lattice, 1974. W is the Wilson loop, a quantity measured around a closed path C in space and time. If it falls with the area A inside the path, the energy V of a quark and an antiquark grows in proportion to their distance r, and they cannot be pulled apart.",
+          he: "קווארקים על סריג, 1974. W היא לולאת וילסון, גודל שנמדד לאורך מסלול סגור C במרחב ובזמן. אם היא קטנה עם השטח A שבתוך המסלול, האנרגיה V של קווארק ואנטי־קווארק גדלה ביחס ישר למרחק r ביניהם, ואי אפשר להפריד אותם.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "Exponents of the three-dimensional Ising model", he: "המעריכים של מודל איזינג בשלושה ממדים" },
+      intro: {
+        en: "Three exponents by three methods. The middle column is the first correction of the expansion around four dimensions, with ε = 1. It moves every value from Landau's towards the right one. The last column is modern, from the most precise calculation of 2016.",
+        he: "שלושה מעריכים בשלוש שיטות. העמודה האמצעית היא התיקון הראשון בפיתוח סביב ארבעה ממדים, עם ε = 1. הוא מזיז כל ערך מזה של לנדאו לעבר הערך הנכון. העמודה האחרונה מודרנית, מתוך החישוב המדויק של 2016.",
+      },
+      header: [
+        { en: "Exponent", he: "מעריך" },
+        { en: "Landau", he: "לנדאו" },
+        { en: "First correction", he: "התיקון הראשון" },
+        { en: "Modern", he: "היום" },
+      ],
+      rows: [
+        [{ en: "β, the order below the critical point", he: "β, הסדר מתחת לנקודה הקריטית" }, "0.5", "0.33", "0.326"],
+        [{ en: "ν, the correlation length", he: "ν, אורך הקורלציה" }, "0.5", "0.58", "0.630"],
+        [{ en: "γ, the response to a small field", he: "γ, התגובה לשדה קטן" }, "1", "1.17", "1.237"],
+      ],
+    },
+    links: [
+      { url: "https://www.nobelprize.org/uploads/2018/06/wilson-lecture-2.pdf", label: { en: "His Nobel lecture, 1982", he: "הרצאת נובל שלו, 1982, באנגלית" }, publisher: "The Nobel Prize" },
+      { url: "https://www.nobelprize.org/prizes/physics/1982/wilson/biographical/", label: { en: "His own account of his life", he: "תולדות חייו במילותיו, באנגלית" }, publisher: "The Nobel Prize" },
+      { url: "https://arxiv.org/abs/1405.7086", label: { en: "Michael Peskin: Ken Wilson, Solving the Strong Interactions", he: "מייקל פסקין על דרכו של וילסון אל הכוח החזק, באנגלית" }, publisher: "arXiv" },
+      { url: "https://arxiv.org/abs/1312.6861", label: { en: "Andreas Kronfeld: Kenneth Geddes Wilson, with memories of Cornell", he: "אנדראס קרונפלד: על וילסון, עם זיכרונות מקורנל, באנגלית" }, publisher: "arXiv" },
+      { url: "https://physicstoday.aip.org/obituaries/kenneth-geddes-wilson", label: { en: "Obituary", he: "דברים לזכרו, באנגלית" }, publisher: "Physics Today" },
+    ],
+    terms: ["renormalisation-group", "universality", "critical-exponent", "critical-point", "correlation-length", "ising-model", "phase-transition", "gauge-invariance", "mean-field-theory"],
+  },
+  "lev-landau": {
+    figures: [
+      figure("lev-landau/kharkiv-1934.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "With Niels Bohr in Kharkiv, 1934", he: "עם נילס בוהר בחרקיב, 1934" },
+        caption: {
+          en: "A Kharkiv newspaper of 20 May 1934 on the conference that Landau organised. The printed line names, in order, Landau, Bohr, Léon Rosenfeld and Matvei Bronstein.",
+          he: "עיתון מחרקיב מ־20 במאי 1934, על הכנס שלנדאו ארגן. השורה המודפסת מונה לפי הסדר את לנדאו, בוהר, לאון רוזנפלד ומטוויי ברונשטיין.",
+        },
+        alt: {
+          en: "A coarse newspaper picture of four men talking around a table, with two lines of Russian text below.",
+          he: "תמונת עיתון גסה של ארבעה גברים שמשוחחים סביב שולחן, ומתחתיה טקסט ברוסית.",
+        },
+      }),
+      figure("lev-landau/kharkiv-office.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "His office in Kharkiv", he: "חדר העבודה שלו בחרקיב" },
+        caption: {
+          en: "Landau's office in the old building of the institute in Kharkiv, photographed in 2020. He led the theory group there from 1932 to 1937, the years in which the theory of phase transitions was written.",
+          he: "חדר העבודה של לנדאו בבניין הישן של המכון בחרקיב, בצילום מ־2020. הוא עמד שם בראש הקבוצה התאורטית מ־1932 עד 1937, השנים שבהן נכתבה תאוריית מעברי הפאזה.",
+        },
+        alt: {
+          en: "A bright room with a wooden desk, a lamp, a portrait on the wall and a model crocodile hanging on the curtain.",
+          he: "חדר מואר ובו שולחן כתיבה מעץ, מנורה, דיוקן על הקיר ודגם של תנין שתלוי על הווילון.",
+        },
+        term: "phase-transition",
+      }),
+      figure("lev-landau/collected-works.avif", {
+        beside: "biography",
+        at: 7,
+        title: { en: "His collected papers", he: "אוסף מאמריו" },
+        caption: {
+          en: "The two volumes of Landau's papers in Russian, edited by Evgeny Lifshitz and published in Moscow in 1969, the year after his death.",
+          he: "שני הכרכים של מאמרי לנדאו ברוסית, בעריכת יבגני ליפשיץ, שיצאו במוסקבה ב־1969, שנה אחרי מותו.",
+        },
+        alt: {
+          en: "Two dark cloth-bound books, one showing its cover, with the name L. D. Landau stamped in Russian letters.",
+          he: "שני ספרים בכריכת בד כהה, אחד מהם מראה את כריכתו, ועליה מוטבע השם ל. ד. לנדאו באותיות רוסיות.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "F(m) = F_0 + a\\,t\\,m^2 + b\\,m^4 + \\dots, \\qquad t = \\frac{T - T_c}{T_c}",
+        text: {
+          en: "The free energy near a transition as a power series in the order parameter m. Odd powers are missing because turning the order round costs nothing. Above the critical temperature the lowest point is at m = 0. Below it t is negative, and the single valley splits into two.",
+          he: "האנרגיה החופשית ליד מעבר, כטור חזקות של פרמטר הסדר m. החזקות האי־זוגיות חסרות כי היפוך הסדר לא עולה דבר. מעל הטמפרטורה הקריטית הנקודה הנמוכה ביותר היא ב־m = 0. מתחתיה t שלילי, והעמק היחיד מתפצל לשניים.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+      },
+      {
+        tex: "m = \\pm\\sqrt{-\\frac{a\\,t}{2b}} \\qquad (t < 0)",
+        text: {
+          en: "The order that appears below the critical temperature. It grows as a square root, so Landau's exponent β is 1/2. Real magnets and fluids in three dimensions give about a third, because the fluctuations that the theory leaves out matter there.",
+          he: "הסדר שמופיע מתחת לטמפרטורה הקריטית. הוא גדל כמו שורש ריבועי, ולכן המעריך β של לנדאו הוא 1/2. מגנטים ונוזלים אמיתיים בשלושה ממדים נותנים בערך שליש, כי התנודות שהתאוריה משמיטה חשובות שם.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+      },
+      {
+        tex: "v_c = \\min_p \\frac{\\varepsilon(p)}{p}",
+        text: {
+          en: "How fast a superfluid may flow. An excitation of momentum p costs the energy ε(p). Below the speed v_c the moving liquid cannot pay for even the cheapest one, so it has no way to lose energy to the walls.",
+          he: "כמה מהר נוזל־על יכול לזרום. עירור עם תנע p עולה אנרגיה ε(p). מתחת למהירות v_c הנוזל הנע לא יכול לשלם אפילו על הזול ביותר, ולכן אין לו דרך לאבד אנרגיה לדפנות.",
+        },
+      },
+      {
+        tex: "E_n = \\hbar\\omega_c\\left(n + \\tfrac{1}{2}\\right), \\qquad \\omega_c = \\frac{eB}{m_e}",
+        text: {
+          en: "Landau levels, 1930: the energy of an electron circling in a magnetic field B, for the motion across the field. The steps are equal, and they grow in proportion to the field.",
+          he: "רמות לנדאו, 1930: האנרגיה של אלקטרון שמסתובב בשדה מגנטי B, עבור התנועה בניצב לשדה. המדרגות שוות, וגודלן יחסי לשדה.",
+        },
+      },
+    ],
+    links: [
+      { url: "https://www.nobelprize.org/prizes/physics/1962/landau/biographical/", label: { en: "Biography on the site of the Nobel Prize", he: "ביוגרפיה באתר של פרס נובל, באנגלית" }, publisher: "The Nobel Prize" },
+      { url: "https://www.nobelprize.org/prizes/physics/1962/ceremony-speech/", label: { en: "The speech at the prize ceremony of 1962", he: "הנאום בטקס הפרס של 1962, באנגלית" }, publisher: "The Nobel Prize" },
+      { url: "https://kipt.kharkov.ua/itp/akhiezer/en/recollections/landau_90/index.html", label: { en: "Memories of Landau by his pupil Alexander Akhiezer", he: "זיכרונות על לנדאו מאת תלמידו אלכסנדר אחייזר, באנגלית" }, publisher: "Kharkiv Institute of Physics and Technology" },
+      { url: "https://mathshistory.st-andrews.ac.uk/Biographies/Landau_Lev/", label: { en: "Biography, with many references", he: "ביוגרפיה עם מקורות רבים, באנגלית" }, publisher: "MacTutor, University of St Andrews" },
+      { url: "https://arxiv.org/abs/1012.2678", label: { en: "Breaking the symmetry: how the idea of 1937 came about", he: "איך נולד הרעיון של 1937: מאמר על שבירת סימטריה, באנגלית" }, publisher: "arXiv" },
+    ],
+    terms: ["order-parameter", "mean-field-theory", "phase-transition", "symmetry", "superfluidity", "critical-point", "critical-exponent", "helmholtz-free-energy", "ferromagnet"],
+  },
+  "lars-onsager": {
+    figures: [
+      figure("lars-onsager/critical-pattern.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The model he solved", he: "המודל שהוא פתר" },
+        caption: {
+          en: "A computer run of the two-dimensional Ising model very near its critical temperature. Each dot is a spin, dark for one direction and light for the other. Patches of every size appear, small ones inside large ones. Onsager's solution gives the exact temperature at which this happens.",
+          he: "הרצת מחשב של מודל איזינג הדו־ממדי קרוב מאוד לטמפרטורה הקריטית שלו. כל נקודה היא ספין, כהה לכיוון אחד ובהירה לכיוון ההפוך. מופיעים כתמים בכל הגדלים, קטנים בתוך גדולים. הפתרון של אונסאגר נותן את הטמפרטורה המדויקת שבה זה קורה.",
+        },
+        alt: {
+          en: "A square filled with ragged dark and light patches of many sizes, with no direction or centre.",
+          he: "ריבוע מלא כתמים כהים ובהירים משוננים בגדלים רבים, בלי כיוון ובלי מרכז.",
+        },
+        term: "ising-model",
+      }),
+      figure("lars-onsager/grave.avif", {
+        beside: "biography",
+        at: 7,
+        title: { en: "Nobel Laureate, etc.", he: "חתן פרס נובל, וכולי" },
+        caption: {
+          en: "Two chemists' graves in New Haven. John Kirkwood, who persuaded Onsager to publish his formula for liquids, has a long list of posts and medals on his stone. Onsager's says only Gibbs Professor and Nobel Laureate, with an asterisk that leads to the word etc. at the bottom.",
+          he: "קברים של שני כימאים בניו הייבן. על המצבה של ג׳ון קירקווד, ששכנע את אונסאגר לפרסם את הנוסחה שלו לנוזלים, חרוטה רשימה ארוכה של משרות ומדליות. על זו של אונסאגר כתוב רק פרופסור בקתדרת גיבס וחתן פרס נובל, עם כוכבית שמובילה למילה ״וכולי״ בתחתית.",
+        },
+        alt: {
+          en: "Two gravestones on grass: a tall smooth one covered with fine writing, and a low rough one with a small plain panel for Lars and Margarethe Onsager.",
+          he: "שתי מצבות על דשא: אחת גבוהה וחלקה מכוסה כתב צפוף, ואחת נמוכה ומחוספסת עם לוח קטן ופשוט ללארס ולמרגרטה אונסאגר.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "J_i = \\sum_j L_{ij} X_j, \\qquad L_{ij} = L_{ji}",
+        text: {
+          en: "The reciprocal relations of 1931. Each flow J, of heat, charge or matter, answers to all the forces X at once, and the coefficients L say how strongly. The effect of force 2 on flow 1 is exactly as strong as the effect of force 1 on flow 2. It holds near equilibrium, with no magnetic field and no rotation.",
+          he: "יחסי ההדדיות מ־1931. כל זרימה J, של חום, מטען או חומר, מגיבה לכל הכוחות X יחד, והמקדמים L אומרים באיזו עוצמה. ההשפעה של כוח 2 על זרימה 1 חזקה בדיוק כמו ההשפעה של כוח 1 על זרימה 2. הדבר נכון קרוב לשיווי משקל, בלי שדה מגנטי ובלי סיבוב.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "fluctuations-and-dissipation" },
+      },
+      {
+        tex: "\\Pi = S\\,T",
+        text: {
+          en: "The oldest case. S is the voltage that one kelvin of temperature difference produces in a pair of metals. Π is the heat that a unit of charge carries across their junction. Lord Kelvin found the relation in the nineteenth century by an argument that was not quite sound. Onsager's law proves it.",
+          he: "המקרה הוותיק ביותר. S הוא המתח שהפרש של קלווין אחד יוצר בזוג מתכות. Π הוא החום שיחידת מטען נושאת דרך הצומת שלהן. לורד קלווין מצא את היחס במאה התשע עשרה בטיעון שלא היה מוצק לגמרי. החוק של אונסאגר מוכיח אותו.",
+        },
+      },
+      {
+        tex: "k_B T_c = \\frac{2J}{\\ln\\left(1 + \\sqrt{2}\\right)} \\approx 2.269\\,J",
+        text: {
+          en: "The critical temperature of the Ising model on a square lattice, where J is the strength of the bond between two neighbours. Kramers and Wannier located it in 1941, and Onsager's exact free energy of 1944 confirmed it. The simplest approximate theory gives 4 instead of 2.269.",
+          he: "הטמפרטורה הקריטית של מודל איזינג בסריג ריבועי, כש־J היא חוזק הקשר בין שני שכנים. קרמרס וּונייה מצאו אותה ב־1941, והאנרגיה החופשית המדויקת של אונסאגר מ־1944 אישרה אותה. התאוריה המקורבת הפשוטה ביותר נותנת 4 במקום 2.269.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+      },
+      {
+        tex: "m = \\left[1 - \\sinh^{-4}\\!\\left(\\frac{2J}{k_B T}\\right)\\right]^{1/8}",
+        text: {
+          en: "The magnetisation below the critical temperature, as a share of its full value: the formula from the blackboard at Cornell. Close to the transition it goes as the distance to the critical temperature to the power 1/8. This was the first critical exponent known exactly in a model with real neighbours, and it was not the 1/2 of the approximate theories.",
+          he: "המגנטיזציה מתחת לטמפרטורה הקריטית, כחלק מהערך המלא שלה: הנוסחה מהלוח בקורנל. קרוב למעבר היא מתנהגת כמו המרחק מהטמפרטורה הקריטית בחזקת 1/8. זה היה המעריך הקריטי הראשון שנודע במדויק במודל עם שכנים של ממש, והוא לא היה 1/2 של התאוריות המקורבות.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+      },
+      {
+        tex: "\\oint \\vec{v}\\cdot d\\vec{\\ell} = n\\,\\frac{h}{m}",
+        text: {
+          en: "Vortices in superfluid helium, 1949. Add up the flow velocity around a vortex: the result can only be a whole number n of steps h/m, where h is Planck's constant and m the mass of one helium atom. One step is about 1.0 × 10⁻⁷ m²/s.",
+          he: "מערבולות בהליום נוזלי־על, 1949. סוכמים את מהירות הזרימה סביב מערבולת: התוצאה יכולה להיות רק מספר שלם n של מנות h/m, כש־h הוא קבוע פלאנק ו־m היא המסה של אטום הליום אחד. מנה אחת היא בערך ⁦1.0 × 10⁻⁷ m²/s⁩.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "How the magnetisation goes", he: "איך המגנטיזציה נעלמת" },
+      intro: {
+        en: "Share of the spins' full magnetisation in the square Ising model, with no outside field, computed from Onsager's formula and from the simplest approximate (mean-field) theory.",
+        he: "החלק מהמגנטיזציה המלאה של הספינים במודל איזינג הריבועי, בלי שדה חיצוני, מחושב מהנוסחה של אונסאגר ומהתאוריה המקורבת הפשוטה ביותר (שדה ממוצע).",
+      },
+      header: [
+        { en: "Temperature k_BT/J", he: "טמפרטורה k_BT/J" },
+        { en: "Onsager, exact", he: "אונסאגר, מדויק" },
+        { en: "Mean field", he: "שדה ממוצע" },
+      ],
+      rows: [
+        [{ en: "1.50", he: "1.50" }, { en: "0.987", he: "0.987" }, { en: "0.990", he: "0.990" }],
+        [{ en: "2.00", he: "2.00" }, { en: "0.911", he: "0.911" }, { en: "0.958", he: "0.958" }],
+        [{ en: "2.20", he: "2.20" }, { en: "0.785", he: "0.785" }, { en: "0.936", he: "0.936" }],
+        [{ en: "2.26", he: "2.26" }, { en: "0.613", he: "0.613" }, { en: "0.928", he: "0.928" }],
+        [{ en: "2.30", he: "2.30" }, { en: "0", he: "0" }, { en: "0.922", he: "0.922" }],
+      ],
+    },
+    links: [
+      { url: "https://www.nobelprize.org/prizes/chemistry/1968/onsager/biographical/", label: { en: "His own short biography, 1968", he: "הביוגרפיה הקצרה שכתב, 1968, באנגלית" }, publisher: "Nobel Prize" },
+      { url: "https://www.ntnu.edu/onsager/lars-onsager-archive", label: { en: "The Lars Onsager Archive, notes and letters", he: "ארכיון לארס אונסאגר, רשימות ומכתבים, באנגלית" }, publisher: "NTNU, Trondheim" },
+      { url: "https://aip.brightspotcdn.com/PTO.v30.i2.77_1.online.pdf", label: { en: "Obituary by Elliott Montroll, February 1977", he: "דברים לזכרו מאת אליוט מונטרול, פברואר 1977, באנגלית" }, publisher: "Physics Today" },
+      { url: "https://arxiv.org/abs/1103.3347", label: { en: "Rodney Baxter on the unpublished proof of Onsager and Kaufman, with their draft", he: "רודני בקסטר על ההוכחה שאונסאגר וקאופמן לא פרסמו, עם הטיוטה שלהם, באנגלית" }, publisher: "arXiv" },
+    ],
+    terms: ["ising-model", "critical-exponent", "phase-transition", "critical-temperature", "irreversible-process", "fluctuation-dissipation-theorem", "superfluidity", "brownian-motion", "mean-field-theory"],
+  },
+  "wilhelm-lenz": {
+    figures: [
+      figure("wilhelm-lenz/spin-lattice.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "Up or down, nothing between", he: "למעלה או למטה, ושום דבר באמצע" },
+        caption: {
+          en: "Lenz's idea of 1920 in a modern drawing. An atomic magnet sits at every crossing of a lattice and has only two choices, up or down. The bars join the neighbours that act on each other.",
+          he: "הרעיון של לנץ מ־1920 בשרטוט מודרני. בכל הצטלבות של הסריג יושב מגנט אטומי, ויש לו רק שתי אפשרויות, למעלה (up) או למטה (down). הקווים מחברים בין השכנים שמשפיעים זה על זה.",
+        },
+        alt: {
+          en: "A slanted grid of lines with a small arrow at each crossing, some pointing up and some down, and a key that reads up spin, down spin.",
+          he: "רשת קווים נטויה ובכל הצטלבות חץ קטן, חלקם מצביעים למעלה וחלקם למטה, ומקרא באנגלית: up spin, down spin.",
+        },
+        term: "ising-model",
+      }),
+      figure("wilhelm-lenz/kepler-vector.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "One arrow for a whole orbit", he: "חץ אחד למסלול שלם" },
+        caption: {
+          en: "An orbit with eccentricity 0.8, at four moments. The arrows p × L and mk r̂ change from point to point, but their difference, the vector A, always has the same length and points along the long axis. A small disturbance turns A slowly, and Lenz calculated with that.",
+          he: "מסלול באקסצנטריות 0.8, בארבעה רגעים. החצים ⁦p × L⁩ ו־⁦mk r̂⁩ משתנים מנקודה לנקודה, אבל ההפרש ביניהם, הווקטור A, תמיד באותו אורך ומצביע לאורך הציר הארוך. הפרעה קטנה מסובבת את A לאט, ובזה השתמש לנץ בחישוב.",
+        },
+        alt: {
+          en: "An ellipse with four numbered points. At each point arrows form a small triangle, and the arrow marked A is the same at all four.",
+          he: "אליפסה עם ארבע נקודות ממוספרות. בכל נקודה חצים יוצרים משולש קטן, והחץ שמסומן A זהה בכל הארבע.",
+        },
+        term: "ellipse",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\vec{A} = \\vec{p}\\times\\vec{L} - mk\\,\\hat{r}, \\qquad |\\vec{A}| = mk\\,e",
+        text: {
+          en: "The vector Lenz used, now called after Laplace, Runge and Lenz. p is the momentum, L the angular momentum, m the mass, and the attraction is k/r². It stays constant along the whole orbit, points to the nearest point of it, and its length divided by mk is the eccentricity e.",
+          he: "הווקטור שבו השתמש לנץ, שנקרא היום על שם לפלס, רונגה ולנץ. p הוא התנע, L התנע הזוויתי, m המסה, וכוח המשיכה הוא k/r². הוא קבוע לאורך כל המסלול, מצביע אל הנקודה הקרובה ביותר שבו, ואורכו חלקי mk הוא האקסצנטריות e.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "kepler" },
+      },
+      {
+        tex: "m = \\tanh\\left(\\frac{\\mu B}{k_B T}\\right) \\approx \\frac{\\mu B}{k_B T}",
+        text: {
+          en: "Magnets that can only flip, in a field B. μ is the strength of one of them, and m the share of the full magnetisation. In a weak field it is proportional to 1/T, which is Curie's law. Magnets that turn freely give only a third as much.",
+          he: "מגנטים שיכולים רק להתהפך, בשדה B. μ הוא חוזקו של אחד מהם, ו־m הוא החלק מהמגנטיזציה המלאה. בשדה חלש הוא מתכונתי ל־1/T, וזהו חוק קירי. מגנטים שמסתובבים בחופשיות נותנים רק שליש מזה.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "ferromagnetism-and-hysteresis" },
+      },
+      {
+        tex: "E = -J\\sum_{\\langle ij\\rangle} s_i s_j, \\qquad s_i = \\pm 1",
+        text: {
+          en: "The last paragraph of 1920, as it is written today. Each s is one atom, +1 or −1. The sum runs over pairs of neighbours, and a pair that agrees lowers the energy by J. Lenz gave the idea in words, without a formula and without a solution.",
+          he: "הפסקה האחרונה מ־1920, כפי שכותבים אותה היום. כל s הוא אטום אחד, ⁦+1⁩ או ⁦−1⁩. הסכום עובר על זוגות של שכנים, וזוג שמסכים מוריד את האנרגיה ב־J. לנץ נתן את הרעיון במילים, בלי נוסחה ובלי פתרון.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+      },
+    ],
+    table: {
+      title: { en: "The length of the vector for real orbits", he: "אורך הווקטור במסלולים אמיתיים" },
+      intro: {
+        en: "Modern values. The length of A divided by mk is the eccentricity: 0 for a circle, close to 1 for a long, thin ellipse.",
+        he: "ערכים מודרניים. האורך של A חלקי mk הוא האקסצנטריות: 0 למעגל, קרוב ל־1 לאליפסה ארוכה וצרה.",
+      },
+      header: [
+        { en: "Body", he: "גוף" },
+        { en: "|A| / mk", he: "|A| / mk" },
+      ],
+      rows: [
+        [{ en: "Venus", he: "נוגה" }, { en: "0.007", he: "0.007" }],
+        [{ en: "Earth", he: "כדור הארץ" }, { en: "0.017", he: "0.017" }],
+        [{ en: "Mars", he: "מאדים" }, { en: "0.094", he: "0.094" }],
+        [{ en: "Mercury", he: "כוכב חמה" }, { en: "0.206", he: "0.206" }],
+        [{ en: "Halley's comet", he: "כוכב השביט של האלי" }, { en: "0.968", he: "0.968" }],
+      ],
+    },
+    links: [
+      { url: "https://www.deutsche-biographie.de/sfz50333.html", label: { en: "Biography by Helmut Rechenberg, 1985, in German", he: "ביוגרפיה מאת הלמוט רכנברג, 1985, בגרמנית" }, publisher: "Neue Deutsche Biographie" },
+      { url: "https://www.physik.uni-rostock.de/storages/uni-rostock/Alle_MNF/Physik/Historisches/Kalenderblaetter_Physik/KB_2013_06_Lenz/Physik_HH_Lenz.pdf", label: { en: "Karin Reich on Lenz and physics in Hamburg, 2011, in German", he: "קארין רייך על לנץ ועל הפיזיקה בהמבורג, 2011, בגרמנית" }, publisher: "University of Rostock" },
+      { url: "https://arxiv.org/abs/1208.3114", label: { en: "Helge Kragh on Lenz and his closed universe, 2012", he: "הלגה קראג על לנץ ועל היקום הסגור שלו, 2012, באנגלית" }, publisher: "arXiv" },
+    ],
+    terms: ["ising-model", "ferromagnetism", "paramagnetism", "magnetic-moment", "curie-temperature", "ellipse", "eccentricity", "angular-momentum", "bohr-model"],
+  },
+  "ernst-ising": {
+    figures: [
+      figure("ernst-ising/cinqfontaines.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "Cinqfontaines, Luxembourg", he: "סנקפונטן, לוקסמבורג" },
+        caption: {
+          en: "The monastery of Cinqfontaines, or Fünfbrunnen, in the north of Luxembourg, photographed in 2013. During the occupation the Germans held Jews here before deporting them to the camps. Ising cared for the old and the sick among them until the last train left in April 1943.",
+          he: "מנזר סנקפונטן, בגרמנית פינפברונן, בצפון לוקסמבורג, בצילום מ־2013. בימי הכיבוש החזיקו כאן הגרמנים יהודים לפני שגירשו אותם למחנות. איזינג טיפל בזקנים ובחולים שביניהם עד שיצאה הרכבת האחרונה באפריל 1943.",
+        },
+        alt: {
+          en: "A long three-storey stone building with a chapel and a small spire at one end, on a hillside in front of a wood.",
+          he: "בניין אבן ארוך בן שלוש קומות, ובקצהו קפלה וצריח קטן, על מורד גבעה לפני חורשה.",
+        },
+      }),
+      figure("ernst-ising/bradley-postcard.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "Bradley, in Peoria", he: "ברדלי, בפיאוריה" },
+        caption: {
+          en: "A postcard of the school in Peoria, Illinois, printed when it was still called Bradley Polytechnic Institute, between about 1930 and 1945. By the time Ising came in 1948 it was Bradley University. He taught physics here for 28 years.",
+          he: "גלויה של המוסד בפיאוריה שבאילינוי, שנדפסה כשעוד נקרא המכון הפוליטכני ברדלי, בין 1930 ל־1945 בערך. כשאיזינג הגיע ב־1948 זו כבר הייתה אוניברסיטת ברדלי. הוא לימד כאן פיזיקה 28 שנה.",
+        },
+        alt: {
+          en: "A tinted postcard of a stone building with a clock tower behind bare trees, and a second building with a battlemented tower beyond it.",
+          he: "גלויה צבועה של בניין אבן עם מגדל שעון מאחורי עצים חשופים, ומאחוריו בניין שני עם מגדל משונן.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "m = \\frac{\\sinh\\alpha}{\\sqrt{\\sinh^2\\alpha + e^{-4J/k_B T}}}, \\qquad \\alpha = \\frac{\\mu B}{k_B T}",
+        text: {
+          en: "His result for the chain, in today's notation. m is the share of the full magnetisation in a field B, μ the strength of one atomic magnet, J the bond between neighbours. Without a field α is zero, so m is zero too, at every temperature above absolute zero. In the cold a very weak field is enough to line up almost the whole chain.",
+          he: "התוצאה שלו לשרשרת, בסימון של היום. m הוא החלק מהמגנטיזציה המלאה בשדה B, μ הוא חוזקו של מגנט אטומי אחד, ו־J הוא הקשר בין שכנים. בלי שדה α הוא אפס, ולכן גם m אפס, בכל טמפרטורה מעל האפס המוחלט. בקור די בשדה חלש מאוד כדי לסדר כמעט את השרשרת כולה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+      },
+      {
+        tex: "\\xi = \\frac{1}{\\ln\\coth\\left(J/k_B T\\right)}",
+        text: {
+          en: "The correlation length of the chain, counted in spins: how far a spin's direction can still be felt. It grows very fast in the cold but is infinite only at absolute zero. That is why a short piece of a cold chain looks like a magnet and a long one does not.",
+          he: "אורך הקורלציה של השרשרת, במספר ספינים: עד כמה רחוק עוד מורגש הכיוון של ספין. הוא גדל מהר מאוד בקור, אבל הוא אינסופי רק באפס המוחלט. לכן קטע קצר של שרשרת קרה נראה כמו מגנט, וקטע ארוך לא.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+      },
+      {
+        tex: "\\Delta F \\approx 2J - k_B T\\ln N",
+        text: {
+          en: "Why the chain fails, in an argument made later by others. One break between opposite neighbours costs the energy 2J, however long the chain is. But it can sit in about N places, which gains the entropy k_B ln N. In a long enough chain the gain always wins, and the order breaks up.",
+          he: "למה השרשרת נכשלת, בטיעון מאוחר של אחרים. שבר אחד בין שכנים הפוכים עולה באנרגיה 2J, ולא משנה כמה השרשרת ארוכה. אבל הוא יכול לשבת בערך ב־N מקומות, וזה מוסיף אנטרופיה k_B ln N. בשרשרת ארוכה מספיק הרווח תמיד מנצח, והסדר מתפרק.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+      },
+    ],
+    table: {
+      title: { en: "How long the chain stays in order", he: "לאורך כמה ספינים נשמר הסדר" },
+      intro: {
+        en: "Computed from the exact solution of the chain, with no field. A run is a stretch of neighbours that all point the same way.",
+        he: "מחושב מהפתרון המדויק של השרשרת, בלי שדה. רצף הוא קטע של שכנים שכולם מצביעים לאותו כיוון.",
+      },
+      header: [
+        { en: "Temperature k_BT/J", he: "טמפרטורה k_BT/J" },
+        { en: "Mean run, in spins", he: "רצף ממוצע, בספינים" },
+        { en: "Correlation length, in spins", he: "אורך הקורלציה, בספינים" },
+      ],
+      rows: [
+        [{ en: "2.0", he: "2.0" }, { en: "3.7", he: "3.7" }, { en: "1.3", he: "1.3" }],
+        [{ en: "1.0", he: "1.0" }, { en: "8.4", he: "8.4" }, { en: "3.7", he: "3.7" }],
+        [{ en: "0.5", he: "0.5" }, { en: "56", he: "56" }, { en: "27", he: "27" }],
+        [{ en: "0.4", he: "0.4" }, { en: "149", he: "149" }, { en: "74", he: "74" }],
+        [{ en: "0.2", he: "0.2" }, { en: "22,027", he: "22,027" }, { en: "11,013", he: "11,013" }],
+      ],
+    },
+    links: [
+      { url: "https://arxiv.org/abs/1706.01764", label: { en: "The Fate of Ernst Ising and the Fate of his Model, with his son's memories, 2017", he: "גורלו של ארנסט איזינג וגורל המודל שלו, עם זיכרונות בנו, 2017, באנגלית" }, publisher: "arXiv" },
+      { url: "https://arxiv.org/abs/2203.13849", label: { en: "Reinhard Folk on the survival of Ernst Ising, 2022", he: "ריינהרד פולק על הישרדותו של ארנסט איזינג, 2022, באנגלית" }, publisher: "arXiv" },
+      { url: "https://www.physik.uni-rostock.de/storages/uni-rostock/Alle_MNF/Physik/Historisches/Kalenderblaetter_Physik/KB_2013_06_Lenz/Physik_HH_Lenz.pdf", label: { en: "Karin Reich on his doctorate in Hamburg, 2011, in German", he: "קארין רייך על הדוקטורט שלו בהמבורג, 2011, בגרמנית" }, publisher: "University of Rostock" },
+    ],
+    terms: ["ising-model", "ferromagnetism", "phase-transition", "correlation-length", "spin", "order-parameter", "curie-temperature", "partition-function", "entropy"],
+  },
 };

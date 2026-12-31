@@ -2043,6 +2043,7 @@ export const PHYSICISTS: readonly Physicist[] = [
     nationality: "German-American",
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+      { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
     ],
   },
   {
@@ -2092,6 +2093,7 @@ export const PHYSICISTS: readonly Physicist[] = [
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
       { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+      { branchSlug: "thermodynamics", topicSlug: "fluctuations-and-dissipation" },
     ],
   },
   {
@@ -2176,6 +2178,7 @@ export const PHYSICISTS: readonly Physicist[] = [
     nationality: "German",
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+      { branchSlug: "classical-mechanics", topicSlug: "kepler" },
     ],
   },
   {

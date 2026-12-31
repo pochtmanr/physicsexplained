@@ -1,0 +1,53 @@
+{
+  "statement": "Methane has its critical temperature at 190.56 K. According to the NIST tables, the densities of liquid and vapour are 306.05 and 41.61 kg/m³ at 171.51 K, and 222.03 and 105.50 kg/m³ at 188.66 K. Assume that the difference follows a power law in the distance from the critical temperature, and find the exponent β from these two temperatures.",
+  "steps": {
+    "approach": {
+      "prompt": "The unknown constant in front of the power law is not given. How can the exponent still be found?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Set the constant to 1.",
+          "why": "The constant is a property of the substance. In reduced units it is about 3.6 for methane."
+        },
+        {
+          "id": "b",
+          "text": "Take the constant from another gas.",
+          "why": "It differs from gas to gas, and there is no need for it."
+        },
+        {
+          "id": "c",
+          "text": "Subtract one density difference from the other.",
+          "why": "The constant remains as a factor in a difference of two powers."
+        },
+        {
+          "id": "d",
+          "text": "Divide one density difference by the other."
+        }
+      ]
+    },
+    "gaps": {
+      "prompt": "By what factor is the density difference larger at 171.51 K than at 188.66 K?",
+      "hint": "The two differences are 264.44 and 116.53 kg/m³.",
+      "commonMistakes": [
+        "used the liquid densities alone"
+      ]
+    },
+    "distances": {
+      "prompt": "By what factor is 171.51 K farther from the critical temperature than 188.66 K?",
+      "hint": "The two distances are 19.05 K and 1.90 K.",
+      "commonMistakes": [
+        "divided the temperatures themselves"
+      ]
+    },
+    "beta": {
+      "prompt": "Find the exponent β.",
+      "hint": "The first factor is the second raised to the power β. Take logarithms and divide.",
+      "commonMistakes": [
+        "turned the quotient upside down",
+        "divided the factors without taking logarithms"
+      ]
+    }
+  },
+  "finalAnswerProse": "β ≈ 0.355, averaged between 1 % and 10 % below the critical temperature.",
+  "walkthrough": "The density differences are 306.05 − 41.61 = 264.44 kg/m³ and 222.03 − 105.50 = 116.53 kg/m³. Their ratio is 2.27.\n\nThe distances from the critical temperature are 19.05 K and 1.90 K, a ratio of 10.0.\n\nFrom 2.27 = 10.0^β follows β = ln 2.27 / ln 10.0 = 0.82/2.31 = 0.355.\n\nThis is close to 1/3 and far from the 1/2 of mean-field theory. It is a little above 0.326 because the pure power law holds only near the critical point, and because the tables come from smooth equations that are not exact there."
+}

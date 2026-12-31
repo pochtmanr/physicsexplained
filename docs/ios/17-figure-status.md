@@ -528,6 +528,46 @@ FIG.24 in `branches.ts`, module `statistical-mechanics`. Hebrew article: yes.
 | 24c | `FermiSeaScene` | current | done | yes | static | yes | web | `ThermodynamicsM6PartBGoldenTests` (golden) | no | new port 2026-12-30; metal is a menu |
 | 24d | `DegeneracyMapScene` | current | done | yes | static | yes | web | `ThermodynamicsM6PartBGoldenTests` (golden) | no | new port 2026-12-30; gas is a menu |
 
+### thermodynamics/the-clausius-clapeyron-relation
+
+FIG.25 in `branches.ts`, module `phase-transitions`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 25a | `ClausiusClapeyronScene` | current | done | yes | static | yes | web | `ThermodynamicsM7PartAGoldenTests` (golden) | no | new port 2026-12-31; substance and line are menus |
+| 25b | `BoilingAltitudeScene` | current | done | yes | static | yes | web | `ThermodynamicsM7PartAGoldenTests` (golden) | no | new port 2026-12-31; places are a menu |
+| 25c | `SkateBladeScene` | current | done | yes | static | yes | web | `ThermodynamicsM7PartAGoldenTests` (golden) | no | new port 2026-12-31 |
+
+### thermodynamics/critical-phenomena-and-universality
+
+FIG.26 in `branches.ts`, module `phase-transitions`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 26a | `CriticalOpalescenceScene` | current | done | yes | static | yes | web | `ThermodynamicsM7PartBGoldenTests` (golden) | no | new port 2026-12-31; side of T_c is a menu |
+| 26b | `CriticalExponentScene` | current | done | yes | static | yes | web | `ThermodynamicsM7PartBGoldenTests` (golden) | no | new port 2026-12-31; NIST densities as data; axes and fluid are menus; values under a pointer left out |
+| 26c | `LandauFreeEnergyScene` | current | done | yes | static | yes | web | `ThermodynamicsM7PartBGoldenTests` (golden) | no | new port 2026-12-31; the well is a menu |
+| 26d | `RgFlowScene` | current | done | yes | 8.4 s, scrub | yes | web | `ThermodynamicsM7PartBGoldenTests` (golden) | no | new port 2026-12-31 |
+
+### thermodynamics/the-ising-model
+
+FIG.27 in `branches.ts`, module `phase-transitions`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 27a | `Ising1dScene` | current | done | yes | simulation, open ended | yes | web | `ThermodynamicsM7PartAGoldenTests` (golden) | no | new port 2026-12-31; sweeps have 8 ms a frame at most |
+| 27b | `PeierlsWallScene` | current | done | yes | static | yes | web | `ThermodynamicsM7PartAGoldenTests` (golden) | no | new port 2026-12-31 |
+| 27c | `Ising2dScene` | current | done | yes | simulation, open ended | yes | web | `ThermodynamicsM7PartAGoldenTests` (golden) | no | new port 2026-12-31; speed is a menu; sweeps have 8 ms a frame at most |
+| 27d | `IsingPhaseScene` | current | done | yes | simulation, 41 points | yes | web | `ThermodynamicsM7PartAGoldenTests` (golden) | no | new port 2026-12-31; size is a menu; T_c with a real subscript |
+
+### Playground: phase-lab
+
+Native Phase Lab in `PXScenes/Playground/PhaseLab/`, registered in `SceneRegistry+Playground.swift`.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| play | `PhaseLabPlayground` | current | done | yes | clock, 8 ms of sweeps a frame at most | yes | web | `PhaseLabGoldenTests` (golden), `PhaseLabTests` | no | new port 2026-12-31; needs the lead's catalogue, registry and App lines |
+
 ### No topic page
 
 `BeatsScene` is in the Ask catalog (`lib/ask/scene-catalog.ts`) and on no topic page. Web file `components/physics/beats-scene.tsx`.
@@ -1297,3 +1337,35 @@ Registered in `SceneRegistry+ThermodynamicsM6.swift`; Swift files in `Scenes/dic
 | `johnson-noise` | `JohnsonReadingsScene` | current | done | yes | static | yes | web | `ThermodynamicsM6Sets23GoldenTests` (golden) | no | new port 2026-12-30; graph is a menu; probe left out |
 | `bose-einstein-distribution` | `PhotonsInAWaveScene` | current | done | yes | static | yes | web | `ThermodynamicsM6Sets23GoldenTests` (golden) | no | new port 2026-12-30; example is a menu; tiny numbers read "≈ 0"; probe left out |
 | `fermi-dirac-distribution` | `FermiStepScene` | current | done | yes | static | yes | web | `ThermodynamicsM6Sets23GoldenTests` (golden) | no | new port 2026-12-30; probe left out |
+
+### dictionary, Thermodynamics module 7
+
+Registered in `SceneRegistry+ThermodynamicsM7Dictionary12.swift` and `SceneRegistry+ThermodynamicsM7Dictionary34.swift`; Swift files in `Scenes/dictionary/`, maths in `PXMath/Thermodynamics/`. The first column is the term.
+
+| Term | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `clausius-clapeyron-relation` | `LatentHeatLineScene` | current | done | yes | static | yes | web | `ThermodynamicsM7Sets12GoldenTests` (golden) | no | new port 2026-12-31; liquid is a menu; probe left out |
+| `vapour-pressure` | `VapourBalanceScene` | current | done | yes | duration 10 s, scrub | yes | web | `ThermodynamicsM7Sets12GoldenTests` (golden) | no | new port 2026-12-31; probe left out |
+| `vapour-pressure` | `VapourCurvesScene` | current | done | yes | static | yes | web | `ThermodynamicsM7Sets12GoldenTests` (golden) | no | new port 2026-12-31; probe left out |
+| `coexistence-curve` | `SealedVesselScene` | current | done | yes | static | yes | web | `ThermodynamicsM7Sets12GoldenTests` (golden) | no | new port 2026-12-31; filling is a menu; probe left out |
+| `premelting` | `MoltenLayersScene` | current | done | yes | duration 12 s | yes | web | `ThermodynamicsM7Sets12GoldenTests` (golden) | no | new port 2026-12-31; probe left out |
+| `premelting` | `FilmThicknessScene` | current | done | yes | static | yes | web | `ThermodynamicsM7Sets12GoldenTests` (golden) | no | new port 2026-12-31; method is a menu; probe left out |
+| `critical-point` | `SealedTubeScene` | current | done | yes | static | yes | web | `ThermodynamicsM7Sets12GoldenTests` (golden) | no | new port 2026-12-31; mean density is a menu; probe left out |
+| `critical-point` | `DensityIsobarsScene` | current | done | yes | static | yes | web | `ThermodynamicsM7Sets12GoldenTests` (golden) | no | new port 2026-12-31; pressure is a menu; probe left out |
+| `critical-exponent` | `ExponentDialScene` | current | done | yes | static | yes | web | `ThermodynamicsM7Sets12GoldenTests` (golden) | no | new port 2026-12-31; axes are a menu; probe left out |
+| `critical-opalescence` | `LightThroughFluidScene` | current | done | yes | static | yes | web | `ThermodynamicsM7Sets12GoldenTests` (golden) | no | new port 2026-12-31; depth is a menu; probe left out |
+| `universality` | `ThreeLatticesScene` | current | done | yes | static | yes | web | `ThermodynamicsM7Sets12GoldenTests` (golden) | no | new port 2026-12-31; lattice and axes are menus; J/k_B stands in the name of the number; probe left out |
+| renormalisation-group | `BlockSpinScene` | current | done | yes | static | yes | web | `ThermodynamicsM7Sets34GoldenTests` (golden) | no | new port 2026-12-31; lattices made off the main thread; temperature is a menu |
+| renormalisation-group | `CouplingStaircaseScene` | current | done | yes | static | yes | web | `ThermodynamicsM7Sets34GoldenTests` (golden) | no | new port 2026-12-31; model is a menu |
+| order-parameter | `AlloyOrderScene` | current | done | yes | simulation, open ended | yes | web | `ThermodynamicsM7Sets34GoldenTests` (golden) | no | new port 2026-12-31; run of `IsingKit`; what is shown is a menu |
+| order-parameter | `SmoothOrJumpScene` | current | done | yes | static | yes | web | `ThermodynamicsM7Sets34GoldenTests` (golden) | no | new port 2026-12-31 |
+| mean-field-theory | `SelfConsistentFieldScene` | current | done | yes | static | yes | web | `ThermodynamicsM7Sets34GoldenTests` (golden) | no | new port 2026-12-31 |
+| mean-field-theory | `AverageAgainstExactScene` | current | done | yes | static | yes | web | `ThermodynamicsM7Sets34GoldenTests` (golden) | no | new port 2026-12-31; lattice is a menu |
+| correlation-length | `CorrelationDecayScene` | current | done | yes | static | yes | web | `ThermodynamicsM7Sets34GoldenTests` (golden) | no | new port 2026-12-31; lattices averaged off the main thread |
+| correlation-length | `CorrelationReachScene` | current | done | yes | static | yes | web | `ThermodynamicsM7Sets34GoldenTests` (golden) | no | new port 2026-12-31; fluid is a menu |
+| ising-model | `TinyLatticeScene` | current | done | yes | static | yes | web | `ThermodynamicsM7Sets34GoldenTests` (golden) | no | new port 2026-12-31; a tap turns a spin; probe left out |
+| ferromagnet | `MagnetCurvesScene` | current | done | yes | static | yes | web | `ThermodynamicsM7Sets34GoldenTests` (golden) | no | new port 2026-12-31; axis is a menu; probe left out |
+| ferromagnet | `FieldSwingScene` | current | done | yes | simulation, about 13 s | yes | web | `ThermodynamicsM7Sets34GoldenTests` (golden) | no | new port 2026-12-31 |
+| spin | `SilverBeamScene` | current | done | yes | duration 10 s, scrub | yes | web | `ThermodynamicsM7Sets34GoldenTests` (golden) | no | new port 2026-12-31; kind of atoms is a menu |
+| spin | `TurnedMagnetScene` | current | done | yes | static | yes | web | `ThermodynamicsM7Sets34GoldenTests` (golden) | no | new port 2026-12-31; probe left out |
+| monte-carlo-method | `PiPointsScene` | current | done | yes | duration 12 s, scrub | yes | web | `ThermodynamicsM7Sets34GoldenTests` (golden) | no | new port 2026-12-31; probe left out |
