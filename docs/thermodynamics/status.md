@@ -112,14 +112,14 @@ Wave briefs and prompts: `.claude/thermo/` (local, not in git).
 
 | FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 28 | refrigerators-and-heat-pumps | — | — | — | — | — | — | — | — | no, written |
-| 29 | the-approach-to-absolute-zero | — | — | — | — | — | — | — | — | no, written |
-| 30 | the-third-law | — | — | — | — | — | — | — | — | no, written |
+| 28 | refrigerators-and-heat-pumps | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | 2026-12-31 | yes, new page |
+| 29 | the-approach-to-absolute-zero | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | 2026-12-31 | yes, new page |
+| 30 | the-third-law | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | 2026-12-31 | yes, new page |
 
 | Also in the wave | State |
 |---|---|
-| Dictionary: 12 full articles | — |
-| Scientists: Perkins, Midgley, Molina, Rowland, Kamerlingh Onnes, Dewar, Giauque, Nernst, Pauling | — |
+| Dictionary: 12 full articles, 15 new figures | ✅ English and Hebrew, web and iOS; read by the lead, no review agent; published 2026-12-31 |
+| Scientists: Perkins, Midgley, Molina, Rowland, Kamerlingh Onnes, Dewar, Giauque, Nernst, Pauling | ✅ English and Hebrew; published 2026-12-31; new portraits for Perkins and Dewar, Rowland's replaced; the Giauque portrait is the owner's file, rights not confirmed |
 
 ## Wave 8b · Applications and the Third Law: condensate, universe, life
 
