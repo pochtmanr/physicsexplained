@@ -1,0 +1,54 @@
+{
+  "statement": "Nitrogen at 300 K passes through a valve and loses 20 bar of pressure (2.0 × 10⁶ Pa). Take a = 0.137 Pa·m⁶/mol², b = 3.87 × 10⁻⁵ m³/mol, C_p = 29.1 J/(mol·K) and R = 8.314 J/(mol·K), and treat the coefficient as constant. By how much does the gas cool?",
+  "steps": {
+    "approach": {
+      "prompt": "Which quantity is the same before and after the valve?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The enthalpy U + PV."
+        },
+        {
+          "id": "b",
+          "text": "The internal energy U.",
+          "why": "The gas behind pushes it in and it pushes the gas ahead. The two works differ in general, so U can change."
+        },
+        {
+          "id": "c",
+          "text": "The entropy S.",
+          "why": "The flow through the valve is irreversible, and the entropy rises."
+        },
+        {
+          "id": "d",
+          "text": "The temperature T.",
+          "why": "That is true of an ideal gas only. Nitrogen is close to one, but not equal to it."
+        }
+      ]
+    },
+    "bracket": {
+      "prompt": "Find 2a/RT − b, in 10⁻⁵ m³/mol.",
+      "hint": "Work out 2a/RT first. It is about three times b.",
+      "commonMistakes": [
+        "left out the factor 2",
+        "added b in place of subtracting it"
+      ]
+    },
+    "mu": {
+      "prompt": "Find the Joule–Thomson coefficient, in K/bar.",
+      "hint": "Divide by C_p. One bar is 10⁵ Pa.",
+      "commonMistakes": [
+        "gave the value in K/Pa",
+        "divided by C_V"
+      ]
+    },
+    "dT": {
+      "prompt": "Find by how much the gas cools, in K.",
+      "hint": "Multiply by 20 bar.",
+      "commonMistakes": [
+        "used the pressure in Pa with a coefficient in K/bar"
+      ]
+    }
+  },
+  "finalAnswerProse": "The gas cools by about 4.9 K.",
+  "walkthrough": "2a/RT = 0.274 / (8.314 × 300) = 1.099 × 10⁻⁴ m³/mol. Less b = 0.387 × 10⁻⁴ this leaves 7.12 × 10⁻⁵ m³/mol.\n\nDivided by 29.1 J/(mol·K) it is 2.45 × 10⁻⁶ K/Pa, or 0.245 K per bar. For 20 bar the gas cools by 4.9 K.\n\nThis is far from the 77 K at which nitrogen boils. A single pass is never enough. Linde sent the cooled gas back along the incoming gas, so that every round started colder."
+}

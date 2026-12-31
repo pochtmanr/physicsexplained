@@ -2924,8 +2924,17 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   VapourCompressionScene: lazyScene(() =>
     import("@/components/physics/refrigerators-and-heat-pumps/vapour-compression-scene").then((m) => ({ default: m.VapourCompressionScene })),
   ),
+  HeatPumpSeasonScene: lazyScene(() =>
+    import("@/components/physics/refrigerators-and-heat-pumps/heat-pump-season-scene").then((m) => ({ default: m.HeatPumpSeasonScene })),
+  ),
   CoolingTimelineScene: lazyScene(() =>
     import("@/components/physics/the-approach-to-absolute-zero/cooling-timeline-scene").then((m) => ({ default: m.CoolingTimelineScene })),
+  ),
+  JouleThomsonInversionScene: lazyScene(() =>
+    import("@/components/physics/the-approach-to-absolute-zero/joule-thomson-inversion-scene").then((m) => ({ default: m.JouleThomsonInversionScene })),
+  ),
+  DopplerCoolingScene: lazyScene(() =>
+    import("@/components/physics/the-approach-to-absolute-zero/doppler-cooling-scene").then((m) => ({ default: m.DopplerCoolingScene })),
   ),
   AdiabaticDemagnetisationScene: lazyScene(() =>
     import("@/components/physics/the-approach-to-absolute-zero/adiabatic-demagnetisation-scene").then((m) => ({ default: m.AdiabaticDemagnetisationScene })),
@@ -2935,6 +2944,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   UnattainabilityScene: lazyScene(() =>
     import("@/components/physics/the-third-law/unattainability-scene").then((m) => ({ default: m.UnattainabilityScene })),
+  ),
+  IceRulesScene: lazyScene(() =>
+    import("@/components/physics/the-third-law/ice-rules-scene").then((m) => ({ default: m.IceRulesScene })),
   ),
   // Thermodynamics dictionary, wave 1 set 3
   EinsteinSolidScene: lazyScene(() =>
@@ -3204,6 +3216,51 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   CorrelationReachScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/correlation-reach-scene").then((m) => ({ default: m.CorrelationReachScene })),
+  ),
+  FreezerThermostatScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/freezer-thermostat-scene").then((m) => ({ default: m.FreezerThermostatScene })),
+  ),
+  HeatingEmissionsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/heating-emissions-scene").then((m) => ({ default: m.HeatingEmissionsScene })),
+  ),
+  RatingAgainstLiftScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/rating-against-lift-scene").then((m) => ({ default: m.RatingAgainstLiftScene })),
+  ),
+  CarnotBothWaysScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/carnot-both-ways-scene").then((m) => ({ default: m.CarnotBothWaysScene })),
+  ),
+  CryogenBoilOffScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/cryogen-boil-off-scene").then((m) => ({ default: m.CryogenBoilOffScene })),
+  ),
+  DilutionLoopScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/dilution-loop-scene").then((m) => ({ default: m.DilutionLoopScene })),
+  ),
+  HeliumMixtureScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/helium-mixture-scene").then((m) => ({ default: m.HeliumMixtureScene })),
+  ),
+  EntropyAreaScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/entropy-area-scene").then((m) => ({ default: m.EntropyAreaScene })),
+  ),
+  NernstTangentScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/nernst-tangent-scene").then((m) => ({ default: m.NernstTangentScene })),
+  ),
+  PressureEnthalpyScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/pressure-enthalpy-scene").then((m) => ({ default: m.PressureEnthalpyScene })),
+  ),
+  BoilingPressuresScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/boiling-pressures-scene").then((m) => ({ default: m.BoilingPressuresScene })),
+  ),
+  LeakedKilogramScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/leaked-kilogram-scene").then((m) => ({ default: m.LeakedKilogramScene })),
+  ),
+  PorousPlugScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/porous-plug-scene").then((m) => ({ default: m.PorousPlugScene })),
+  ),
+  FlaskLeakScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/flask-leak-scene").then((m) => ({ default: m.FlaskLeakScene })),
+  ),
+  EmptyingGapScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/emptying-gap-scene").then((m) => ({ default: m.EmptyingGapScene })),
   ),
 };
 

@@ -1,10 +1,10 @@
 {
   "name": "Residual Entropy of Ice",
-  "whatItSolves": "Gives Pauling's estimate of the entropy ice keeps at absolute zero: R ln(3/2), about 3.37 J/(mol·K). The protons can be arranged in about (3/2)^N ways that all obey the ice rules, so the ground state is not unique.",
+  "whatItSolves": "Gives Pauling's estimate of the entropy ice keeps at absolute zero: R ln(3/2), about 3.37 J/(mol·K). The protons can be arranged in about (3/2)^N ways that all obey the ice rules, and a cold crystal stays frozen in one of them.",
   "whenToUse": "Explaining why the measured entropy of ice, 3.4 ± 0.2 J/(mol·K), does not go to zero. As an example of residual entropy and of counting with S = k_B ln Ω.",
   "whenNotTo": "For other substances; carbon monoxide, for example, has about R ln 2 in principle. As an exact result: Pauling's count is an approximation.",
-  "commonMistakes": "Taking it as a failure of the third law; Nernst's form concerns entropy differences and is not affected. Using log base 10.",
-  "validity": "An approximate count for ordinary ice, in which each oxygen has two near and two far protons and each bond holds one proton.",
+  "commonMistakes": "Taking it as a failure of the third law: the protons are frozen in and not in equilibrium, and ice that is helped to rearrange gives most of this entropy up near 72 K. Using log base 10.",
+  "validity": "An approximate count for ordinary ice, in which each oxygen has two near and two far protons and each bond holds one proton. Counting the shared bonds correctly gives 3.41 J/(mol·K).",
   "symbols": {
     "S0": "Molar entropy of ice at absolute zero.",
     "R": "Molar gas constant."

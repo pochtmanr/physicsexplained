@@ -1,0 +1,54 @@
+{
+  "statement": "Sodium atoms (mass 3.82 × 10⁻²⁶ kg) are cooled on a line at 589 nm whose natural width is 9.8 MHz. Take h = 6.626 × 10⁻³⁴ J·s and k_B = 1.381 × 10⁻²³ J/K. Find the Doppler limit, the typical speed along one direction at that temperature, and how many photons it takes to stop an atom that leaves an oven at 600 m/s.",
+  "steps": {
+    "approach": {
+      "prompt": "Why can Doppler cooling not go on to zero?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The laser runs out of power near the end.",
+          "why": "The rate of absorption depends on the light and the line, not on how cold the atoms are."
+        },
+        {
+          "id": "b",
+          "text": "Every photon absorbed and sent out gives the atom a random kick, and the kicks heat."
+        },
+        {
+          "id": "c",
+          "text": "Slow atoms have no Doppler shift, so they are transparent.",
+          "why": "A slow atom still absorbs, equally from both beams. Its average push vanishes, but the random kicks do not."
+        },
+        {
+          "id": "d",
+          "text": "The lines get narrower in the cold.",
+          "why": "The natural width belongs to the atom and does not depend on temperature."
+        }
+      ]
+    },
+    "TD": {
+      "prompt": "Find the Doppler limit, in µK.",
+      "hint": "k_B T = ħΓ/2, and ħΓ is h times the width in hertz.",
+      "commonMistakes": [
+        "used 9.8 MHz for Γ and ħ for h, which loses a factor 2π",
+        "left out the factor 1/2"
+      ]
+    },
+    "v": {
+      "prompt": "Find the typical speed along one direction, in m/s.",
+      "hint": "For one direction, m v² = k_B T.",
+      "commonMistakes": [
+        "used the three-dimensional speed, √3 times larger",
+        "used ½ m v² = k_B T"
+      ]
+    },
+    "N": {
+      "prompt": "Find how many photons stop the atom.",
+      "hint": "One photon changes the speed by h/(mλ).",
+      "commonMistakes": [
+        "divided the kinetic energy by the energy of a photon"
+      ]
+    }
+  },
+  "finalAnswerProse": "The limit is about 235 µK, the typical speed there about 0.29 m/s, and it takes about 20 000 photons to stop the atom.",
+  "walkthrough": "T = hν/(2k_B) with ν = 9.8 MHz: 6.626 × 10⁻³⁴ × 9.8 × 10⁶ / (2 × 1.381 × 10⁻²³) = 2.35 × 10⁻⁴ K, or 235 µK. The value usually quoted is 240 µK.\n\nAlong one direction v = √(k_B T/m) = 0.29 m/s.\n\nOne photon carries h/λ = 1.12 × 10⁻²⁷ kg·m/s and changes the speed by 0.0294 m/s. From 600 m/s that takes 20 400 photons. An atom that absorbs ten million a second is stopped in about 2 ms.\n\nCounting energies would be wrong: almost all the energy of each absorbed photon leaves again with the photon that is sent out. Only the momentum adds up."
+}

@@ -6,148 +6,156 @@ import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import { ReverseCarnotScene } from "@/components/physics/refrigerators-and-heat-pumps/reverse-carnot-scene";
 import { VapourCompressionScene } from "@/components/physics/refrigerators-and-heat-pumps/vapour-compression-scene";
+import { HeatPumpSeasonScene } from "@/components/physics/refrigerators-and-heat-pumps/heat-pump-season-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Jacob Perkins", href: "/physicists/jacob-perkins" },
   { type: "physicist", label: "Thomas Midgley Jr.", href: "/physicists/thomas-midgley" },
   { type: "physicist", label: "Mario Molina", href: "/physicists/mario-molina" },
+  { type: "physicist", label: "Sherwood Rowland", href: "/physicists/sherwood-rowland" },
   { type: "term", label: "Refrigerator", href: "/dictionary/refrigerator" },
   { type: "term", label: "Heat pump", href: "/dictionary/heat-pump" },
   { type: "term", label: "Coefficient of performance", href: "/dictionary/coefficient-of-performance" },
   { type: "term", label: "Reverse Carnot cycle", href: "/dictionary/reverse-carnot-cycle" },
   { type: "term", label: "Vapour-compression cycle", href: "/dictionary/vapour-compression-cycle" },
+  { type: "term", label: "Refrigerant", href: "/dictionary/refrigerant" },
 ]}>
 
 <TopicHeader
-  eyebrow="FIG.28 · APPLICATIONS"
+  eyebrow="FIG.28 · APPLICATIONS AND THE THIRD LAW"
   title="REFRIGERATORS AND HEAT PUMPS"
   subtitle="The second law doesn't forbid pumping heat uphill — it just sends a bill."
 />
 
-<Section index={1} title="Perkins builds the first one">
+<Section index={1} title="Ice in London, in August">
 
-In August 1834, a London engineer named <PhysicistLink slug="jacob-perkins" /> was granted British patent No. 6662. It described a closed loop in which a volatile fluid — he used ether — is compressed, condensed, throttled through a valve, and allowed to boil again, absorbing heat as it does. His mechanic built the machine and it produced a small quantity of ice.
+On 14 August 1834 <PhysicistLink slug="jacob-perkins" />, an American engineer of sixty-eight who lived in London, was granted a patent for "apparatus and means for producing ice, and in cooling fluids". Ice in summer was then a natural product: it was cut from ponds and lakes in winter and kept in ice houses. Perkins proposed to make it with a pump.
 
-Nothing happened. Perkins was sixty-eight, never commercialised it, and the patent lapsed into obscurity. Ice continued to reach London by ship from Norway and the frozen lakes of New England, cut in winter and packed in sawdust for the voyage.
+That a boiling liquid cools its surroundings was known. In Scotland, around 1750, William Cullen had put ether under a vacuum pump. At low pressure it boiled without a flame, took the heat it needed from whatever was near, and froze a little water. But the vapour was lost, and with it the ether. Perkins closed the loop. In his patent the vapour is compressed, turned back into liquid, and let through a valve to boil again, "without waste". Oliver Evans, whom he had known in America, had described such a machine in 1805 and never built it. For Perkins an engineer named John Hague did build one, and it made ice.
 
-It took ninety years for his loop to reach a kitchen. When it did, it arrived permanently: every refrigerator, air conditioner, and heat pump on Earth runs the cycle he patented. There are more than two billion of them, consuming something like a fifth of the world's electricity.
+Nobody ordered a second. London had no need of artificial ice yet, and the idea waited for others to take it up twenty years later. Today about 5.4 billion refrigerators, freezers, air conditioners and heat pumps are at work, and cooling takes about a fifth of the world's electricity. Almost all of them send a fluid round Perkins's loop.
 
-What Perkins built is a [heat engine](/thermodynamics/heat-engines-and-carnot) running backwards. An engine takes heat from a hot place, converts part to work, and dumps the rest somewhere cold. Reverse every arrow: put work *in*, and heat moves from cold to hot — against the direction the [second law](/thermodynamics/the-second-law) says heat flows.
+</Section>
 
-The second law does not forbid this. Clausius's statement is that no process can have *as its sole result* the transfer of heat from a colder body to a hotter one. The words "sole result" are the loophole, and refrigeration lives inside them. Pumping heat uphill is legal. You just have to pay.
+<Section index={2} title="What the two laws allow">
 
-<Callout variant="intuition">
-A refrigerator does not make cold. There is no such thing as cold to make — there is only heat, and where you put it. The machine moves heat out of the box and into the room, and the room gains more than the box lost, because the work you paid for lands there too. Leave the door open and the kitchen gets *warmer*.
+Heat runs by itself from warm to cold, never the other way. In <PhysicistLink slug="rudolf-clausius">Clausius's</PhysicistLink> wording of [the second law](/thermodynamics/the-second-law), no machine can carry heat from a colder body to a warmer one *and change nothing else*. A <Term slug="refrigerator" /> does change something else. It uses up work.
+
+How much? Let the machine run through whole cycles. In each one it takes the heat $Q_c$ from the cold space at $T_c$, takes in the work $W$, and gives the heat $Q_h$ to the warm surroundings at $T_h$, all three counted as positive amounts. After a cycle the machine is back in its first state, so its energy is what it was, and [the first law](/thermodynamics/internal-energy-and-the-first-law) leaves
+
+<EquationBlock id="EQ.01">
+$$Q_h = Q_c + W$$
+</EquationBlock>
+
+The kitchen receives the heat of the food and the work as well. Leave the refrigerator open, and the kitchen gets warmer.
+
+The second law adds a condition. The cold space loses the [entropy](/thermodynamics/entropy-and-the-clausius-inequality) $Q_c/T_c$, the kitchen gains $Q_h/T_h$, and the machine itself gains none over a cycle. The total may not fall:
+
+<EquationBlock id="EQ.02">
+$$\frac{Q_h}{T_h} \ge \frac{Q_c}{T_c}$$
+</EquationBlock>
+
+Without work, $Q_h$ would equal $Q_c$, and dividing by the larger temperature would give the smaller number. So the entropy would fall, which is why heat does not climb unaided. The work makes up the difference. Put EQ.01 into EQ.02, and the smallest possible bill is $W = Q_c\,(T_h - T_c)/T_c$.
+
+</Section>
+
+<Section index={3} title="Carnot's engine, reversed">
+
+A machine that pays only this smallest bill must create no entropy at all. We already know one: [the Carnot cycle](/thermodynamics/heat-engines-and-carnot). It is reversible, so it can be driven round the other way, and every flow of heat or work keeps its size and changes its direction. The <Term slug="reverse-carnot-cycle" /> has four legs. An insulated gas expands and cools from $T_h$ to $T_c$. In contact with the cold space it goes on expanding and takes in $Q_c$. Insulated again, it is compressed until it is back at $T_h$. In contact with the kitchen it is compressed further and gives out $Q_h$.
+
+The trick is in the two insulated legs. At no point does heat climb. The gas is made as cold as the cold space before it takes heat in, and as warm as the kitchen before it gives heat out. What is lifted is the gas, by work.
+
+On a graph of temperature against entropy the loop is a rectangle, because heat taken in reversibly at a temperature $T$ is $T$ times the change of entropy. The area under the cold leg is $Q_c$, the area inside the loop is $W$, and both together are $Q_h$. The bill can be seen at a glance: it is the strip between the two temperatures.
+
+<SceneCard caption="FIG.28a — heat lifted from cold to warm, and what it costs. A gas goes round Carnot's cycle backwards. The hatched area is heat taken from the cold space, the area inside the loop is work. The bars show what one joule of work brings, for an ideal machine and for a real one. Bring the temperatures together, then cool the cold space towards absolute zero.">
+  <ReverseCarnotScene />
+</SceneCard>
+
+</Section>
+
+<Section index={4} title="Two ratings of one machine">
+
+An engine is rated by its efficiency, the share of the heat that becomes work. For a refrigerator we want to know how much heat is moved for the work we pay. This is its <Term slug="coefficient-of-performance" />, and the smallest bill sets its largest value:
+
+<EquationBlock id="EQ.03">
+$$\mathrm{COP}_{\text{fridge}} = \frac{Q_c}{W} \le \frac{T_c}{T_h - T_c}$$
+</EquationBlock>
+
+Take a freezer at 255 K ($-18$ °C) in a kitchen at 298 K (25 °C). The limit is $255/43 = 5.9$. An ideal machine would lift 1000 J out of the freezer for 169 J of work. A number above 1 is no miracle, because the work is not turned into cold. It moves heat that is already there.
+
+The same machine can be bought for its warm side. Then it is a <Term slug="heat-pump" />, and what counts is the heat delivered:
+
+<EquationBlock id="EQ.04">
+$$\mathrm{COP}_{\text{pump}} = \frac{Q_h}{W} \le \frac{T_h}{T_h - T_c}$$
+</EquationBlock>
+
+For the freezer in the kitchen that limit is $298/43 = 6.9$. Divide EQ.01 by $W$, and the reason for the step of one appears:
+
+<EquationBlock id="EQ.05">
+$$\mathrm{COP}_{\text{pump}} = \mathrm{COP}_{\text{fridge}} + 1$$
+</EquationBlock>
+
+The one is the work itself, which also ends up as heat on the warm side. EQ.05 follows from the first law alone, so it holds for every machine, however poor. Even a refrigerator that cools nothing heats the kitchen like an electric heater, with a rating of 1.
+
+Both limits depend on the difference of the temperatures. A small lift is cheap and a large one is dear. For cooling, the price also rises as $T_c$ itself falls. With the warm side at 298 K and the cold side at 90 K the limit is 0.43, and every joule removed costs more than two joules of work.
+
+<Callout variant="warning">
+As the cold side goes to absolute zero, the price of a joule grows without limit. It is tempting to read this as a proof that zero cannot be reached. It is not one. The price per joule comes from the second law, but near zero there are hardly any joules left to remove, because heat capacities vanish too, and the total work can stay finite. That absolute zero is out of reach needs [a law of its own](/thermodynamics/the-third-law).
 </Callout>
 
 </Section>
 
-<Section index={2} title="Running Carnot backwards">
+<Section index={5} title="How a real refrigerator does it">
 
-<SceneCard caption="FIG.28a — the Carnot cycle traced counter-clockwise. The marker runs the circuit in the refrigeration direction: down the adiabat to T_c, along the cold isotherm (cyan) where the fluid drinks Q_c out of the freezer, up the adiabat to T_h, and along the hot isotherm (red) where Q_h is dumped into the kitchen. The shaded area is the work you pay. On the right, the COP bars: the Carnot ceiling read as a fridge and as a heat pump, each with the ~50%-of-Carnot real-device estimate filled in, against the dashed COP = 1 line a resistive heater delivers. Drag T_c toward absolute zero and watch the fridge ceiling collapse — the first sign of the third law.">
-  <ReverseCarnotScene />
-</SceneCard>
+No refrigerator in a shop runs Carnot's cycle. A gas carries little heat for its bulk, and the legs at constant temperature would take forever. Perkins's machine, the <Term slug="vapour-compression-cycle" />, solves both problems by letting the fluid boil and condense. At a fixed pressure both happen at a fixed temperature, and they carry the [latent heat](/thermodynamics/phase-changes-and-latent-heat). A kilogram of isobutane, the fluid in many kitchens today, takes in 377 kJ when it boils at $-25$ °C. Warming its vapour by ten degrees takes about 15 kJ.
 
-Every step of the [Carnot cycle](/thermodynamics/heat-engines-and-carnot) is reversible, which is exactly what makes it runnable either way. Traverse the four legs counter-clockwise:
+Pressure decides where the boiling point lies, and so the circuit has a low-pressure side and a high-pressure side. In the evaporator, inside the cold box, the liquid boils at 0.58 bar and $-25$ °C. The compressor draws off the vapour and squeezes it to 5.3 bar. At that pressure the boiling point is 40 °C, so in the condenser, on the back of the refrigerator, the vapour turns to liquid and warms the room. Then the liquid is let through a narrow tube, the throttle. The pressure drops, part of the liquid flashes into vapour, and what remains is cold again. The last step is the [Joule–Thomson effect](/thermodynamics/the-approach-to-absolute-zero) in a fluid that boils on the way.
 
-1. **Adiabatic expansion** — the fluid expands with no heat exchange, cooling from $T_h$ to $T_c$. It is now colder than the freezer.
-2. **Isothermal expansion at $T_c$** — being colder than the cold box, it absorbs heat. This is $Q_c$, the heat lifted out of your food.
-3. **Adiabatic compression** — the fluid warms back to $T_h$, and is now hotter than the kitchen.
-4. **Isothermal compression at $T_h$** — being hotter than the room, it releases heat. This is $Q_h$, dumped behind the fridge.
-
-The adiabats do the essential trick. They make the fluid colder than the cold thing and then hotter than the hot thing, so that at every moment heat flows the way heat always flows — downhill. The refrigerator never breaks the second law locally. It keeps rearranging which way "downhill" points.
-
-The bookkeeping is the first law, and it is exact:
-
-<EquationBlock id="EQ.01">$$Q_h = Q_c + W$$</EquationBlock>
-
-The heat dumped into the kitchen is the heat taken out of the box *plus* the work paid. Nothing is created. The fridge is a pump, and $W$ is what running it costs.
-
-</Section>
-
-<Section index={3} title="Coefficient of performance">
-
-How good is a refrigerator? Not "efficiency" — that is work out over heat in, and a fridge produces no work. The right figure of merit is heat moved per unit work, the <Term slug="coefficient-of-performance" />:
-
-<EquationBlock id="EQ.02">$$\mathrm{COP}_{\text{fridge}} = \frac{Q_c}{W} \leq \frac{T_c}{T_h - T_c}, \qquad \mathrm{COP}_{\text{pump}} = \frac{Q_h}{W} \leq \frac{T_h}{T_h - T_c}$$</EquationBlock>
-
-Read these as: how many joules you move per joule paid, and the ceiling the two temperatures impose. Both follow from the Carnot ratio $Q_h/Q_c = T_h/T_c$ and are reached only by a reversible cycle.
-
-**They are not efficiencies, and routinely exceed 1.** A freezer at $-18\ ^\circ$C in a $25\ ^\circ$C kitchen has $\mathrm{COP} \le 255/43 \approx 5.9$: six joules moved per joule of electricity. Not perpetual motion — you are relocating energy, not creating it, and no law says relocation must cost as much as the thing relocated.
-
-**The same box has two COPs, differing by exactly one.** Dividing $Q_h = Q_c + W$ by $W$:
-
-<EquationBlock id="EQ.03">$$\mathrm{COP}_{\text{pump}} = \mathrm{COP}_{\text{fridge}} + 1$$</EquationBlock>
-
-A machine is a fridge if you care about the cold side and a heat pump if you care about the hot side — and the hot side always gets one extra unit, the work itself, which ends up as heat there.
-
-**The ceiling collapses as $T_c \to 0$.** Push the cold reservoir down and $T_c/(T_h - T_c)$ falls toward zero: each joule removed costs more work than the last. At 90 K the ceiling is already near 0.43, so removing a joule costs over two joules of work. That is not an engineering limitation but a preview of [the third law](/thermodynamics/the-third-law), visible in a formula about kitchen appliances.
-
-Real machines reach 40–50% of their ceiling. The losses are unglamorous: the compressor is not reversible, the throttle is an irreversible expansion, and both exchangers need a real temperature difference to move heat at a useful rate — widening the effective gap the formula punishes.
-
-</Section>
-
-<Section index={4} title="The vapour-compression cycle">
-
-<SceneCard caption="FIG.28b — a household fridge, opened up. Only the evaporator sits inside the cold box; the compressor and condenser are out in the kitchen, and W enters at the compressor alone. Particles take their colour from the fluid's phase — bright cyan vapour, dense blue liquid — so the two phase changes appear as colour changes: vapour condensing to liquid down the condenser, liquid boiling back to vapour up the evaporator. Toggle the refrigerant class to see what each generation fixed and what it broke.">
+<SceneCard caption="FIG.28b — one lap round the circuit of a refrigerator. The liquid boils in the cold box and condenses in the kitchen, and the compressor does the work between. The filled part of the pipe is the share of the fluid that is liquid. Change the refrigerant, then the two temperatures, and compare the heat, the work and the pressures.">
   <VapourCompressionScene />
 </SceneCard>
 
-Perkins's loop is not a literal Carnot cycle — no real machine is. It is the <Term slug="vapour-compression-cycle" />, and its central trick is one Carnot never needed: the working fluid **changes phase**.
+The heats follow from the <Term slug="enthalpy" /> $h$ of one kilogram at the numbered points. Heat exchanged at constant pressure is the change of enthalpy. So is the work of an insulated compressor that the fluid flows through, and the throttle, with no heat and no work, leaves $h$ as it was. With $h_4 = h_3$,
 
-**Compressor.** The only place work enters. It squeezes cold low-pressure vapour, raising its pressure and temperature to roughly $60\ ^\circ$C, above the kitchen's.
+<EquationBlock id="EQ.06">
+$$\mathrm{COP}_{\text{fridge}} = \frac{h_1 - h_3}{h_2 - h_1}$$
+</EquationBlock>
 
-**Condenser.** The black coil behind your fridge. The vapour, now hotter than the room, gives up heat and *condenses*. This is $Q_h$.
-
-**Throttle valve.** A narrow capillary. The liquid squirts through into the low-pressure side with no work extracted — a [Joule–Thomson](/thermodynamics/the-approach-to-absolute-zero) expansion — flashing part of it to vapour and plunging it to about $-25\ ^\circ$C, below the freezer's.
-
-**Evaporator.** The coil inside the box. The remaining liquid *boils*, and boiling takes latent heat from your food. This is $Q_c$.
-
-The phase changes are the whole point. [Latent heat](/thermodynamics/phase-changes-and-latent-heat) dwarfs sensible heat: boiling a kilogram of isobutane absorbs about $300$ kJ, while warming that kilogram by ten degrees absorbs about $17$ kJ. By boiling and condensing rather than merely warming and cooling, the same circulating mass moves an order of magnitude more heat per lap. Every practical refrigerator boils something.
+For isobutane between $-25$ °C and 40 °C, with a compressor that wastes 30 % of its work, this gives 1.9, a third of the 5.9 allowed. Where did the rest go? The fluid has to be colder than the freezer and warmer than the kitchen, or no heat would flow. Between $-25$ °C and 40 °C the limit is already down to 3.8. The throttle, which wastes the pressure instead of getting work from it, and the compressor take the other half.
 
 </Section>
 
-<Section index={5} title="Freon, the ozone hole, and Montreal">
+<Section index={6} title="What goes round in the pipes">
 
-Early refrigerants were awful — ammonia, sulphur dioxide, methyl chloride: toxic, corrosive, or both. Through the 1920s, leaking fridges killed people in their sleep, and General Motors asked an engineer for something safe.
+Ammonia, sulphur dioxide and methyl chloride were the usual fluids of the 1920s, and all three are poisonous. Leaks killed people. At the end of the 1920s the chemist <PhysicistLink slug="thomas-midgley" /> and his colleagues, working for General Motors, found a <Term slug="refrigerant" /> that neither burns nor poisons: dichlorodifluoromethane, later sold as Freon-12. In 1930, before the American Chemical Society, Midgley breathed in a lungful and blew out a candle with it.
 
-<PhysicistLink slug="thomas-midgley" /> delivered in three days. In 1928 he synthesised CFC-12, trade-named Freon, and demonstrated it in 1930 by inhaling a lungful and using it to blow out a candle: non-toxic, non-flammable, in one theatrical breath. It went into every fridge and aerosol can on Earth.
+Others tried to get rid of the leak itself. After reading of a Berlin family killed by their refrigerator, <PhysicistLink slug="albert-einstein" /> and <PhysicistLink slug="leo-szilard" /> spent years from 1926 on designs without moving parts, and were granted 45 patents. One was an absorption refrigerator, a relative of the machine of the Swedes von Platen and Munters: butane boils in it, ammonia keeps the pressure equal everywhere, water soaks up the ammonia, and a flame drives the round. Another kept the compressor but made its piston of liquid metal, pushed by a travelling magnetic field. Freon and the depression ended the project. Refrigerators driven by heat are still made, for caravans and for places without a power line.
 
-Its inertness was the problem. Nothing in the lower atmosphere reacts with a CFC, so a molecule released in Detroit drifts intact for decades to the stratosphere, where ultraviolet light cracks it and frees a chlorine atom. Chlorine catalyses ozone destruction — it takes an $\mathrm{O_3}$ apart, is regenerated, and repeats — so one atom can destroy on the order of $10^5$ ozone molecules.
+Freon-12 was safe in a kitchen because almost nothing attacks it. For the same reason it survives until it drifts into the stratosphere. In June 1974 <PhysicistLink slug="mario-molina" /> and <PhysicistLink slug="sherwood-rowland" /> showed in *Nature* what happens there: ultraviolet light splits off a chlorine atom, which destroys ozone and comes out unchanged. One atom can remove some 100,000 ozone molecules. In May 1985 the British Antarctic Survey reported that each spring much of the ozone over Halley Bay was disappearing. A NASA satellite had recorded the low values too. They had been flagged as suspicious, and were being checked. Two years later the Montreal Protocol began to end the use of these gases. The ozone over Antarctica is expected to be back at its level of 1980 around 2066.
 
-<PhysicistLink slug="mario-molina" /> and <PhysicistLink slug="sherwood-rowland" /> published this in *Nature* in June 1974. The industry disputed it for a decade. Then in 1985 the British Antarctic Survey reported the ozone column over Halley Bay dropping more than 40% each spring — a hole the size of a continent, which satellites had been discarding as instrument error because nobody had thought to look for something that large.
-
-The Montreal Protocol was signed in 1987 and phased CFCs out worldwide. It is the most successful environmental treaty ever written; the ozone layer is measurably recovering, and Molina and Rowland shared the 1995 Nobel Prize in Chemistry.
-
-The sequel is instructive. CFCs were replaced by HFCs, which contain no chlorine — problem solved, in exactly the dimension that had been measured. But HFC-134a is a greenhouse gas about 1,430 times more potent than $\mathrm{CO_2}$ per kilogram, which is why the 2016 Kigali Amendment now phases *those* down, toward hydrocarbons and $\mathrm{CO_2}$ itself. Midgley, who also invented leaded petrol, has been described as having had more impact on the atmosphere than any other single organism in Earth's history. He was, both times, solving the problem in front of him.
+The first substitutes, such as R-134a, contain no chlorine, but a kilogram of R-134a warms the climate about 1,500 times as much as a kilogram of $\mathrm{CO_2}$ does over a century. Since 2016 a further agreement, made in Kigali, reduces these gases as well. Many refrigerators now hold isobutane, which harms neither ozone nor climate to speak of. It burns, so a kitchen refrigerator holds only a small charge.
 
 </Section>
 
-<Section index={6} title="The fridge with no moving parts">
+<Section index={7} title="Heating a house with cold air">
 
-In 1926 <PhysicistLink slug="albert-einstein" /> read of a Berlin family killed by a leaking refrigerator seal. He went to his former student <PhysicistLink slug="leo-szilard" />, and the two spent seven years designing refrigerators.
+In 1852 William Thomson, later <PhysicistLink slug="lord-kelvin" />, pointed out that an engine run backwards could heat a building, and would need less fuel than a fire. It took more than eighty years before anyone did it in earnest. In 1938 the town hall of Zürich replaced its wood stoves with a heat pump that took heat from the river Limmat, at about 7 °C, and gave it to heating water at about 60 °C. Over the winter of 1938–39 it delivered 2.16 units of heat for each unit of electricity. The fluid in it was Freon-12. It ran for 63 years.
 
-Their answer was to eliminate the compressor — a compressor needs a moving seal, and a seal leaks. The Einstein–Szilard designs used **absorption refrigeration**: the input is *heat*, not work. A flame drives ammonia out of solution in water; the vapour condenses, evaporates in the cold box absorbing $Q_c$, and is reabsorbed. A second gas holds the total pressure constant so no pump is needed. Nothing moves but the fluids.
+An electric heater delivers exactly 1. For heat at 20 °C taken from outdoor air at 0 °C, the limit of EQ.04 is $293/20 = 14.7$. No house reaches it, because the heating water must be warmer than the room. With water at 35 °C, enough for heating under the floor, the limit is 8.8, and machines on the test bench reach about 3.5. With radiators at 55 °C they reach about 2.6.
 
-They filed some forty-five patents in six countries. Commercially it went nowhere: the absorption fridge's COP is poor, and by the early 1930s Freon had made the compressor fridge safe, cheap, and quiet. Szilard's modest royalties helped fund him in London in 1933, where he conceived the nuclear chain reaction while waiting at a traffic light.
+<SceneCard caption="FIG.28c — a heat pump through one winter. The upper line is Carnot's limit, the lower one a fit to tested machines, the dotted one an electric heater. The bars show how much of a season's heat is needed at each outdoor temperature. Move the outdoor temperature, then make the heating water hotter, then take the heat from the soil.">
+  <HeatPumpSeasonScene />
+</SceneCard>
 
-The idea did not die. Absorption cooling runs today wherever electricity is scarce but heat is not — propane fridges in caravans, and industrial chillers driven by the waste heat of power plants and data centres. If you have a hot exhaust you were going to throw away, a machine that eats heat instead of work is exactly what you want.
+The formula has an awkward side: the colder it is outdoors, the more heat a house needs and the less a heat pump gives for each joule. It matters less than it seems, since most hours of a European winter are mild. In the reference season of the figure, only about a third of the heat is needed at 0 °C or below, and the average over the season is 3.7. Another way out is a better source. A few metres down, the soil stays near 10 °C all year.
+
+Is it worth making electricity from fuel only to turn it back into heat? A power station that turns 40 % of its fuel's heat into electricity, followed by a heat pump with an average of 3.7, delivers about 1.5 J of warmth for each joule of fuel. A boiler that burns the fuel in the house cannot deliver more than 1. Heating buildings causes about a tenth of the world's emissions of $\mathrm{CO_2}$, which is why so many plans to cut them include Thomson's idea.
 
 </Section>
 
-<Section index={7} title="Why the bill is worth paying">
+<Section index={8} title="What's next">
 
-Run the argument backwards once more and it becomes climate policy.
-
-A resistive heater turns one joule of electricity into exactly one joule of heat; $\mathrm{COP} = 1$ is its ceiling and its floor. A heat pump moving heat from $0\ ^\circ$C outdoors to $20\ ^\circ$C indoors has a Carnot ceiling of $293/20 \approx 14.7$, and even at real-world efficiencies delivers three to four joules per joule of electricity. It is not better by a few percent but by a factor of three — because it is not making heat at all. It is *importing* heat that is already outside and paying only the transport.
-
-That factor is why heat pumps are load-bearing in nearly every decarbonisation plan. Heating buildings is roughly a quarter of global energy demand; multiply the efficiency of that quarter by three, clean the electricity, and a large part of the problem moves. The physics is Perkins's 1834 patent, unchanged. What changed is that we now count the exhaust.
-
-There is a catch, and the formula names it: $\mathrm{COP}_{\text{pump}} = T_h/(T_h - T_c)$ falls as the outdoors gets colder. A heat pump is worst exactly when you need it most. Real units answer with variable-speed compressors and ground loops that tap soil at a steady $10\ ^\circ$C instead of frigid air — the thermodynamics is not negotiable, so the engineering goes and finds a warmer cold reservoir.
-
-And notice what that same formula has been saying throughout. $\mathrm{COP}_{\text{fridge}} = T_c/(T_h - T_c) \to 0$ as $T_c \to 0$: the colder your cold reservoir, the more each extracted joule costs, without limit. To reach absolute zero, the last joule would cost infinity.
-
-That is not a design flaw in refrigerators. It is a statement about the universe, and it is where this module goes next: [the approach to absolute zero](/thermodynamics/the-approach-to-absolute-zero), where a century of ingenious machines got within a billionth of a degree of the floor, and [the third law](/thermodynamics/the-third-law), which explains why they will never arrive.
+The machines on this page stop at around $-40$ °C. The [Gas Lab](/play/gas-lab) lets you take a gas round Carnot's loop backwards by hand. To go lower, one can stack machines, each cooling the warm side of the next, or use a gas instead of a boiling liquid. The throttle that wastes work in a kitchen refrigerator then becomes the main tool. In 1908 it made liquid helium, 4 K above absolute zero. The next page follows [the approach to absolute zero](/thermodynamics/the-approach-to-absolute-zero) from there to temperatures of less than a billionth of a kelvin, and the one after it explains why the way never ends: [the third law](/thermodynamics/the-third-law).
 
 </Section>
 

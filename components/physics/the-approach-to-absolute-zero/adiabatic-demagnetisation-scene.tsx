@@ -1,526 +1,277 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_TALL,
-  applyDpr,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
   drawArrow,
-  drawHudReadout,
-  drawSectionTitle,
+  drawFocusRing,
+  drawLabel,
   hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
-  useSceneTick,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
+} from "@/components/physics/_shared";
 import {
-  RESIDUAL_FIELD_DEFAULT,
-  SPIN_HALF_MAX_ENTROPY,
-  demagnetisationCycle,
+  DEMAG_BATH,
+  DEMAG_ENDS,
+  demagRun,
+  simpleDemagTemperature,
+  spinLevels,
+  spinTilt,
+} from "@/lib/physics/thermodynamics/cold-frontier";
+import {
+  FULL_ENTROPY,
   effectiveField,
-  paramagnetEntropy,
-} from "@/lib/physics/thermodynamics/cooling";
+  isolatedTemperature,
+  ratioForEntropy,
+  spinEntropy,
+} from "@/lib/physics/thermodynamics/magnetic-cooling";
+
+/** Ends of the logarithmic temperature axis, K. */
+const T_LO = 0.01;
+const T_HI = 10;
+const T_TICKS = [0.01, 0.1, 1, 10];
+const S_HI = 1.6;
+const S_TICKS = [0, 0.5, 1, 1.5];
+const CURVE_STEPS = 140;
+const SPINS = 24;
+const COLUMNS = 12;
+const MAX_FIELD = 4;
+
+const kelvin = (T: number) => {
+  if (T === 0) return "0 K";
+  return T < 0.9995 ? `${(T * 1000).toFixed(T < 0.0995 ? 1 : 0)} mK` : `${T.toFixed(2)} K`;
+};
 
 /**
- * FIG.26b — adiabatic demagnetisation, in three steps.
- *
- * LEFT: the paramagnetic salt as a grid of spins. In zero field they point
- *   every which way; as B rises they snap toward it. A helium bath sits below,
- *   thermally connected in step 1 and cut loose in step 2.
- *
- * RIGHT: S(T) curves for the low field and the high field. The cycle draws as
- *   a path on this plot — down (isothermal magnetisation, entropy leaving as
- *   heat), then left along a horizontal line (adiabatic demagnetisation, S
- *   fixed, T plunging). The horizontal leg is the cooling, and its flatness is
- *   the point: entropy is conserved, so the only thing that can give is T.
- *
- * Step through the cycle with the buttons; the field slider sets how hard you
- * magnetise, which sets how cold you finish.
+ * FIG.29c — magnetic cooling of chrome alum. The spins of the salt between a
+ * helium bath and an open link, and the same run on the graph of entropy
+ * against temperature: down at the bath's temperature, then across at
+ * constant entropy.
  */
-
-const PAD = 16;
-const GRID_N = 6; // 6 × 6 spins
-const T_INITIAL = 1.0; // K — a pumped-helium bath
-const B_FINAL = 0; // fully demagnetised
-
-const STEP_LABELS = [
-  "1 · start",
-  "2 · magnetise",
-  "3 · decouple",
-  "4 · demagnetise",
-] as const;
-
 export function AdiabaticDemagnetisationScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const t = useTranslations("scenes.adiabaticDemagnetisation");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const tickRef = useSceneTick(true);
-
-  const [step, setStep] = useState(0);
-  const [bInitial, setBInitial] = useState(2);
-
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.6,
-    maxHeight: SCENE_HEIGHT_TALL,
-    minHeight: 340,
+    ratio: 0.72,
+    maxHeight: 500,
+    minHeight: 420,
+    fullView: "fill",
+  });
+  const [high, setHigh] = useState(2);
+  const [lowChoice, setLow] = useState(0);
+  const low = Math.min(lowChoice, high);
+
+  // ---- Layout ----
+  const u = (n: number) => n * tokens.scale;
+  const block = { left: Math.max(u(12), width / 2 - u(230)), right: Math.min(width - u(12), width / 2 + u(230)) };
+  const bathTop = u(6);
+  const bathBottom = u(26);
+  const saltTop = u(42);
+  const saltBottom = u(102);
+  const plot = { left: u(40), right: width - u(14), top: u(140), bottom: height - u(42) };
+  const decades = Math.log(T_HI / T_LO);
+  const toX = (T: number) => plot.left + (Math.log(T / T_LO) / decades) * (plot.right - plot.left);
+  const atFraction = (f: number) => T_LO * Math.exp(f * decades);
+  const toY = (s: number) => plot.bottom - (s / S_HI) * (plot.bottom - plot.top);
+  const inPlot = (x: number, y: number) =>
+    x >= plot.left && x <= plot.right && y >= plot.top && y <= plot.bottom;
+
+  const floor = isolatedTemperature(DEMAG_BATH, high, 0);
+  const startEntropy = spinEntropy(0, DEMAG_BATH);
+  const alignedEntropy = spinEntropy(high, DEMAG_BATH);
+  const last = isolatedTemperature(DEMAG_BATH, high, low);
+
+  const timeRef = useRef<() => number>(() => 0);
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    if (y < saltBottom + u(4)) {
+      if (y < bathBottom) return "bath";
+      return y > saltTop && x > block.left && x < block.right ? "spins" : null;
+    }
+    const s = demagRun(timeRef.current(), high, low);
+    if (Math.hypot(x - toX(s.temperature), y - toY(s.entropy)) < u(12)) return "temperature";
+    if (Math.abs(x - toX(floor)) < u(6) && y > plot.top && y < plot.bottom) return "floor";
+    if (Math.abs(x - toX(DEMAG_BATH)) < u(8) && y > toY(startEntropy) && y < toY(alignedEntropy)) return "removed";
+    return inPlot(x, y) ? "entropy" : null;
   });
 
-  const cycle = useMemo(
-    () => demagnetisationCycle(T_INITIAL, bInitial, B_FINAL),
-    [bInitial],
-  );
-  const state = cycle[step];
-
-  // Fixed random spin directions, so the "disordered" look is stable across
-  // re-renders rather than jittering every frame.
-  const spinPhases = useMemo(
-    () =>
-      Array.from(
-        { length: GRID_N * GRID_N },
-        (_, i) => ((i * 2654435761) % 1000) / 1000,
-      ),
-    [],
-  );
-
-  useEffect(() => {
+  const draw = (time: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
+    const ctx = syncCanvas(canvas, width, height);
     if (!ctx) return;
-
-    let raf = 0;
-    const loop = () => {
-      draw(ctx, tokens, {
-        W: width,
-        H: height,
-        cycle,
-        step,
-        bInitial,
-        spinPhases,
-        t: tickRef.current / 1000,
-      });
-      raf = requestAnimationFrame(loop);
+    const now = demagRun(time, high, low);
+    const on = (key: string) => activeKey === key;
+    const bounds = { width, height };
+    const small = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall } as const;
+    const prose = { ...small, direction: "inherit" } as const;
+    const line = (ax: number, ay: number, bx: number, by: number) => {
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(bx, by);
+      ctx.stroke();
     };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [tokens, width, height, cycle, step, bInitial, spinPhases, tickRef]);
 
-  return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label={`Adiabatic demagnetisation of a paramagnetic salt in three steps. Currently at step ${step + 1}: ${state.note} Applied field ${state.bTesla.toFixed(2)} tesla, temperature ${formatK(state.tK)}, molar entropy ${state.entropy.toFixed(2)} joules per mole per kelvin.`}
-      />
+    // ---- The bath, the link and the salt ----
+    const mid = (block.left + block.right) / 2;
+    const linked = now.phase === "magnetise";
+    ctx.fillStyle = hexToRgba(tokens.blue, on("bath") ? 0.35 : 0.2);
+    ctx.fillRect(block.left, bathTop, block.right - block.left, bathBottom - bathTop);
+    drawLabel(ctx, t("bath"), block.left + u(8), (bathTop + bathBottom) / 2, { ...prose, color: tokens.textBright });
+    ctx.strokeStyle = tokens.textDim;
+    ctx.lineWidth = u(3);
+    if (linked) line(mid, bathBottom, mid, saltTop);
+    else line(mid, bathBottom, mid + u(12), bathBottom + u(9));
+    drawLabel(ctx, t(linked ? "linkClosed" : "linkOpen"), mid + u(18), (bathBottom + saltTop) / 2, prose);
+    ctx.strokeStyle = on("spins") ? tokens.textBright : tokens.textDim;
+    ctx.lineWidth = u(on("spins") ? 2 : 1);
+    ctx.strokeRect(block.left, saltTop, block.right - block.left, saltBottom - saltTop);
 
-      <div className="mt-3 flex flex-wrap items-center gap-2 font-mono text-xs">
-        {STEP_LABELS.map((label, i) => (
-          <button
-            key={label}
-            type="button"
-            onClick={() => setStep(i)}
-            className={`cursor-pointer border px-2 py-1 ${
-              i === step
-                ? "border-[var(--color-cyan)] text-[var(--color-cyan)]"
-                : "border-[var(--color-fg-4)] text-[var(--color-fg-3)]"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+    // The field: vertical lines, stronger with B.
+    ctx.strokeStyle = hexToRgba(tokens.magenta, 0.55 * (now.field / MAX_FIELD));
+    ctx.lineWidth = u(on("high") || on("low") ? 3 : 2);
+    const cell = (block.right - block.left) / COLUMNS;
+    for (let i = 1; i < COLUMNS; i++) line(block.left + i * cell, saltTop + u(3), block.left + i * cell, saltBottom - u(3));
 
-      <label className="mt-3 flex items-center gap-3 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="w-44 shrink-0">B applied: {bInitial.toFixed(1)} T</span>
-        <input
-          type="range"
-          min={0.5}
-          max={8}
-          step={0.1}
-          value={bInitial}
-          onChange={(e) => setBInitial(parseFloat(e.target.value))}
-          className="flex-1"
-          style={{ accentColor: "var(--color-magenta)" }}
-        />
-      </label>
+    const half = Math.min(u(10), cell * 0.42);
+    spinLevels(effectiveField(now.field) / now.temperature, SPINS).forEach((m, i) => {
+      const cx = block.left + ((i % COLUMNS) + 0.5) * cell;
+      const cy = saltTop + (i < COLUMNS ? 0.27 : 0.73) * (saltBottom - saltTop);
+      const tilt = spinTilt(m) * (i % 2 === 0 ? 1 : -1);
+      const dx = Math.sin(tilt) * half;
+      const dy = -Math.cos(tilt) * half;
+      drawArrow(ctx, cx - dx, cy - dy, cx + dx, cy + dy, tokens.cyan, u(1.5), u(5));
+    });
 
-      <p className="mt-3 border border-[var(--color-fg-4)] p-3 font-mono text-xs leading-relaxed text-[var(--color-fg-2)]">
-        {state.note}
-      </p>
-    </div>
-  );
-}
-
-function formatK(tK: number): string {
-  if (tK >= 1) return `${tK.toPrecision(3)} K`;
-  if (tK >= 1e-3) return `${(tK * 1e3).toPrecision(3)} mK`;
-  return `${(tK * 1e6).toPrecision(3)} µK`;
-}
-
-interface DrawArgs {
-  W: number;
-  H: number;
-  cycle: ReturnType<typeof demagnetisationCycle>;
-  step: number;
-  bInitial: number;
-  spinPhases: number[];
-  t: number;
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  a: DrawArgs,
-): void {
-  const { W, H, cycle, step, bInitial, spinPhases, t } = a;
-  const state = cycle[step];
-
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-
-  const gap = 18;
-  const leftW = Math.max(140, Math.min(240, W * 0.36));
-  const leftX0 = PAD;
-  const rightX0 = PAD + leftW + gap;
-  const rightX1 = W - PAD;
-  const panelY0 = PAD + 22;
-  const panelY1 = H - PAD;
-  if (rightX1 - rightX0 < 80 || panelY1 - panelY0 < 80) return;
-
-  drawSaltPanel(ctx, tokens, {
-    x0: leftX0,
-    y0: panelY0,
-    w: leftW,
-    h: panelY1 - panelY0,
-    state,
-    step,
-    bInitial,
-    spinPhases,
-    t,
-  });
-
-  drawEntropyPanel(ctx, tokens, {
-    x0: rightX0,
-    y0: panelY0,
-    w: rightX1 - rightX0,
-    h: panelY1 - panelY0,
-    cycle,
-    step,
-    bInitial,
-  });
-}
-
-// ── Left: the salt ────────────────────────────────────────────────────────
-
-function drawSaltPanel(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  o: {
-    x0: number;
-    y0: number;
-    w: number;
-    h: number;
-    state: ReturnType<typeof demagnetisationCycle>[number];
-    step: number;
-    bInitial: number;
-    spinPhases: number[];
-    t: number;
-  },
-): void {
-  const { x0, y0, w, h, state, step, spinPhases, t } = o;
-
-  ctx.textAlign = "left";
-  ctx.textBaseline = "alphabetic";
-  drawSectionTitle(ctx, x0, y0 - 8, "PARAMAGNETIC SALT", tokens.textMute);
-
-  const bathH = 26;
-  const saltH = h - bathH - 30;
-  const saltY0 = y0 + 6;
-
-  // Field-strength backdrop: the stronger B, the more the panel glows.
-  const bNorm = Math.min(1, state.bTesla / 8);
-  ctx.fillStyle = hexToRgba(tokens.magenta, 0.04 + bNorm * 0.1);
-  ctx.fillRect(x0, saltY0, w, saltH);
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.lineWidth = 1;
-  ctx.strokeRect(x0, saltY0, w, saltH);
-
-  // Field arrows up the sides when magnetised.
-  if (state.bTesla > 0.01) {
-    const alpha = 0.25 + bNorm * 0.6;
-    for (const fx of [x0 + 8, x0 + w - 8]) {
-      drawArrow(
-        ctx,
-        fx,
-        saltY0 + saltH - 8,
-        fx,
-        saltY0 + 8,
-        hexToRgba(tokens.magenta, alpha),
-        1.5,
-        6,
-      );
+    // ---- Axes ----
+    ctx.lineWidth = 1;
+    for (const s of S_TICKS) {
+      ctx.strokeStyle = tokens.grid;
+      line(plot.left, toY(s), plot.right, toY(s));
+      drawLabel(ctx, s.toFixed(1), plot.left - u(6), toY(s), { ...small, align: "right" });
     }
-  }
-
-  // Spins. Alignment tracks the effective field over temperature: the same
-  // x = μB/kT that sets the entropy, so the picture and the plot agree.
-  const cellW = (w - 26) / GRID_N;
-  const cellH = (saltH - 22) / GRID_N;
-  const order = spinOrder(state.bTesla, state.tK);
-  const len = Math.min(cellW, cellH) * 0.34;
-
-  for (let r = 0; r < GRID_N; r++) {
-    for (let c = 0; c < GRID_N; c++) {
-      const i = r * GRID_N + c;
-      const cx = x0 + 13 + cellW * (c + 0.5);
-      const cy = saltY0 + 11 + cellH * (r + 0.5);
-
-      // Disordered angle from the fixed phase; ordered angle is straight up.
-      const randomAngle = spinPhases[i] * Math.PI * 2;
-      const jitter = Math.sin(t * 1.6 + i) * 0.28 * (1 - order);
-      const upAngle = -Math.PI / 2;
-      const angle = lerpAngle(randomAngle + jitter, upAngle, order);
-
-      const dx = Math.cos(angle) * len;
-      const dy = Math.sin(angle) * len;
-      drawArrow(
-        ctx,
-        cx - dx,
-        cy - dy,
-        cx + dx,
-        cy + dy,
-        order > 0.6 ? tokens.magenta : tokens.cyan,
-        1.4,
-        5,
-      );
+    for (const T of T_TICKS) {
+      ctx.strokeStyle = tokens.grid;
+      line(toX(T), plot.top, toX(T), plot.bottom);
+      drawLabel(ctx, String(T), toX(T), plot.bottom + u(13), { ...small, align: "center" });
     }
-  }
+    ctx.strokeStyle = tokens.axes;
+    line(plot.left, plot.top, plot.left, plot.bottom);
+    line(plot.left, plot.bottom, plot.right, plot.bottom);
+    drawLabel(ctx, t("entropyAxis"), u(6), plot.top - u(15), prose);
+    drawLabel(ctx, t("temperatureAxis"), (plot.left + plot.right) / 2, plot.bottom + u(30), { ...prose, align: "center" });
 
-  // The helium bath, and whether it is still connected.
-  const bathY = saltY0 + saltH + 8;
-  const coupled = step <= 1;
-  ctx.fillStyle = hexToRgba(coupled ? tokens.blue : tokens.textFaint, 0.18);
-  ctx.fillRect(x0, bathY, w, bathH);
-  ctx.strokeStyle = coupled ? tokens.blue : tokens.textFaint;
-  ctx.setLineDash(coupled ? [] : [4, 4]);
-  ctx.lineWidth = 1;
-  ctx.strokeRect(x0, bathY, w, bathH);
-  ctx.setLineDash([]);
+    // The most entropy the spins can have.
+    ctx.strokeStyle = tokens.textDim;
+    ctx.setLineDash([u(2), u(4)]);
+    line(plot.left, toY(FULL_ENTROPY), plot.right, toY(FULL_ENTROPY));
+    // The coldest this run could end: field all the way off.
+    ctx.strokeStyle = on("floor") ? tokens.textBright : tokens.amber;
+    ctx.lineWidth = u(on("floor") ? 2 : 1);
+    line(toX(floor), toY(alignedEntropy), toX(floor), plot.bottom);
+    ctx.setLineDash([]);
 
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillStyle = coupled ? tokens.blue : tokens.textFaint;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(
-    coupled ? "helium bath — coupled" : "bath — DECOUPLED",
-    x0 + w / 2,
-    bathY + bathH / 2,
-  );
+    // ---- The curve without a field, and the one for the field now ----
+    const curve = (B: number, color: string, w: number) => {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = u(w);
+      ctx.beginPath();
+      for (let i = 0; i <= CURVE_STEPS; i++) {
+        const T = atFraction(i / CURVE_STEPS);
+        const y = toY(spinEntropy(B, T));
+        if (i === 0) ctx.moveTo(toX(T), y);
+        else ctx.lineTo(toX(T), y);
+      }
+      ctx.stroke();
+    };
+    curve(0, tokens.amber, on("entropy") ? 3 : 2);
+    curve(now.field, tokens.magenta, on("high") || on("low") ? 3 : 2);
 
-  // Heat leaving the salt during isothermal magnetisation.
-  if (step === 1) {
-    const pulse = 0.5 + 0.5 * Math.sin(t * 3);
-    drawArrow(
-      ctx,
-      x0 + w / 2,
-      saltY0 + saltH - 2,
-      x0 + w / 2,
-      bathY - 2,
-      hexToRgba(tokens.red, 0.4 + pulse * 0.6),
-      2,
-      7,
-    );
-    ctx.fillStyle = tokens.red;
-    ctx.textAlign = "left";
-    ctx.fillText("heat out", x0 + w / 2 + 8, (saltY0 + saltH + bathY) / 2);
-  }
-
-  ctx.textAlign = "left";
-  ctx.textBaseline = "alphabetic";
-}
-
-/**
- * How aligned the spins look, in [0, 1]. Uses tanh(x) with x = μB_eff/(k_B T)
- * — the same argument that sets the entropy — so a step that leaves B/T fixed
- * also leaves the picture unchanged, which is exactly the physics.
- */
-function spinOrder(bApplied: number, tK: number): number {
-  const B = effectiveField(bApplied);
-  const s = paramagnetEntropy(B, tK);
-  // Entropy R ln 2 → fully disordered (0); entropy 0 → fully ordered (1).
-  return 1 - s / SPIN_HALF_MAX_ENTROPY;
-}
-
-function lerpAngle(from: number, to: number, t: number): number {
-  let d = ((to - from + Math.PI) % (Math.PI * 2)) - Math.PI;
-  if (d < -Math.PI) d += Math.PI * 2;
-  return from + d * t;
-}
-
-// ── Right: the S(T) plot ──────────────────────────────────────────────────
-
-function drawEntropyPanel(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  o: {
-    x0: number;
-    y0: number;
-    w: number;
-    h: number;
-    cycle: ReturnType<typeof demagnetisationCycle>;
-    step: number;
-    bInitial: number;
-  },
-): void {
-  const { x0, y0, w, h, cycle, step, bInitial } = o;
-
-  const plotX0 = x0 + 34;
-  const plotX1 = x0 + w - 8;
-  const plotY0 = y0 + 8;
-  const plotY1 = y0 + h - 54;
-  if (plotX1 - plotX0 < 40 || plotY1 - plotY0 < 40) return;
-
-  const tMax = T_INITIAL * 1.25;
-  const sMax = SPIN_HALF_MAX_ENTROPY * 1.08;
-
-  const sx = (tK: number) => plotX0 + (tK / tMax) * (plotX1 - plotX0);
-  const sy = (s: number) => plotY1 - (s / sMax) * (plotY1 - plotY0);
-
-  ctx.textAlign = "left";
-  ctx.textBaseline = "alphabetic";
-  drawSectionTitle(ctx, plotX0, y0 - 8, "ENTROPY vs TEMPERATURE", tokens.textMute);
-
-  // Axes
-  ctx.strokeStyle = tokens.axes;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(plotX0, plotY0);
-  ctx.lineTo(plotX0, plotY1);
-  ctx.lineTo(plotX1, plotY1);
-  ctx.stroke();
-
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillStyle = tokens.textMute;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "top";
-  ctx.fillText("T →", (plotX0 + plotX1) / 2, plotY1 + 6);
-  ctx.save();
-  ctx.translate(plotX0 - 24, (plotY0 + plotY1) / 2);
-  ctx.rotate(-Math.PI / 2);
-  ctx.fillText("S", 0, 0);
-  ctx.restore();
-
-  // R ln 2 ceiling — one bit per spin, the most disorder there is.
-  const capY = sy(SPIN_HALF_MAX_ENTROPY);
-  ctx.strokeStyle = hexToRgba(tokens.textFaint, 0.9);
-  ctx.setLineDash([3, 3]);
-  ctx.beginPath();
-  ctx.moveTo(plotX0, capY);
-  ctx.lineTo(plotX1, capY);
-  ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle = tokens.textFaint;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "bottom";
-  ctx.fillText("R ln 2", plotX0 + 4, capY - 2);
-
-  // The two S(T) curves: weak (residual only) and strong (applied) field.
-  const curve = (bApplied: number, color: string, wid: number) => {
+    // ---- The way so far ----
+    const x0 = toX(DEMAG_BATH);
+    const from = toY(startEntropy);
+    const here = { x: toX(now.temperature), y: toY(now.entropy) };
+    ctx.strokeStyle = tokens.cyan;
+    ctx.lineWidth = u(on("removed") ? 4 : 2.5);
+    line(x0, from, x0, linked ? here.y : toY(alignedEntropy));
+    if (now.phase === "lower") line(x0, toY(alignedEntropy), here.x, here.y);
+    ctx.fillStyle = tokens.cyan;
     ctx.beginPath();
-    const N = 160;
-    for (let i = 0; i <= N; i++) {
-      const tK = (tMax * i) / N;
-      if (tK <= 0) continue;
-      const s = paramagnetEntropy(effectiveField(bApplied), tK);
-      const px = sx(tK);
-      const py = sy(s);
-      if (i <= 1) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
-    ctx.strokeStyle = color;
-    ctx.lineWidth = wid;
-    ctx.stroke();
+    ctx.arc(here.x, here.y, u(5.5), 0, Math.PI * 2);
+    ctx.fill();
+    if (on("temperature")) drawFocusRing(ctx, here.x, here.y, u(11), tokens.cyan, tokens.scale);
+
+    // ---- Names of the curves, on the cold side of one and the warm side of the other ----
+    const name = { ...small, font: tokens.fontLabel, plate: tokens.bg, scale: tokens.scale } as const;
+    drawLabel(ctx, "B = 0", toX(effectiveField(0) / ratioForEntropy(1.05)) - u(8), toY(1.05), {
+      ...name,
+      color: tokens.amber,
+      align: "right",
+    });
+    drawLabel(ctx, `B = ${now.field.toFixed(1)} T`, toX(effectiveField(now.field) / ratioForEntropy(0.12)) + u(10), toY(0.12), {
+      ...name,
+      color: tokens.magenta,
+    });
   };
 
-  curve(0, tokens.cyan, 1.8);
-  curve(bInitial, tokens.magenta, 1.8);
+  const playback = useScenePlayback({ elementRef: containerRef, draw, duration: DEMAG_ENDS.lower });
+  timeRef.current = playback.getTime;
+  const now = demagRun(playback.time, high, low);
 
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textBaseline = "middle";
-  ctx.textAlign = "left";
-  ctx.fillStyle = tokens.cyan;
-  ctx.fillText("B ≈ 0", sx(tMax * 0.62), sy(paramagnetEntropy(effectiveField(0), tMax * 0.62)) - 10);
-  ctx.fillStyle = tokens.magenta;
-  ctx.fillText(
-    `B = ${bInitial.toFixed(1)} T`,
-    sx(tMax * 0.5),
-    sy(paramagnetEntropy(effectiveField(bInitial), tMax * 0.5)) + 12,
+  return (
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas ref={canvasRef} role="img" aria-label={t("aria")} className={SCENE_CANVAS_CLASS} style={{ width, height }} />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} scrub scrubKey="step" note={t(`steps.${now.phase}`)} noteKey="step" />
+          <SceneReadout
+            items={[
+              { label: t("fieldNow"), value: `${now.field.toFixed(2)} T`, color: "var(--color-magenta)", guideKey: "fieldNow" },
+              { label: t("temperature"), value: kelvin(now.temperature), color: "var(--color-cyan)", guideKey: "temperature" },
+              { label: t("entropy"), value: `${now.entropy.toFixed(2)} R`, guideKey: "entropy" },
+              { label: t("removed"), value: `${(100 * (1 - alignedEntropy / startEntropy)).toFixed(0)}%`, guideKey: "removed" },
+              { label: t("end"), value: kelvin(last), color: "var(--color-cyan)", guideKey: "end" },
+              { label: t("simple"), value: kelvin(simpleDemagTemperature(high, low)), guideKey: "simple" },
+              { label: t("floor"), value: kelvin(floor), color: "var(--color-amber)", guideKey: "floor" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("high")}
+            guideKey="high"
+            value={high}
+            min={0.5}
+            max={MAX_FIELD}
+            step={0.1}
+            onChange={setHigh}
+            display={`${high.toFixed(1)} T`}
+          />
+          <SceneSlider
+            label={t("low")}
+            guideKey="low"
+            value={low}
+            min={0}
+            max={0.5}
+            step={0.01}
+            onChange={setLow}
+            display={`${low.toFixed(2)} T`}
+          />
+        </SceneControlGroup>
+      </div>
+    </div>
   );
-
-  // ── The cycle path, drawn up to the current step ────────────────────────
-  const pts = cycle.map((s) => ({
-    x: sx(Math.max(s.tK, tMax * 0.004)),
-    y: sy(s.entropy),
-  }));
-
-  ctx.strokeStyle = hexToRgba(tokens.amber, 0.9);
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  for (let i = 0; i <= step; i++) {
-    if (i === 0) ctx.moveTo(pts[i].x, pts[i].y);
-    else ctx.lineTo(pts[i].x, pts[i].y);
-  }
-  ctx.stroke();
-
-  // Leg annotations.
-  if (step >= 1) {
-    ctx.fillStyle = tokens.amber;
-    ctx.textAlign = "left";
-    ctx.textBaseline = "middle";
-    ctx.fillText("isothermal ↓", pts[0].x + 6, (pts[0].y + pts[1].y) / 2);
-  }
-  if (step >= 3) {
-    ctx.fillStyle = tokens.amber;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "bottom";
-    ctx.fillText("adiabatic — S fixed, T plunges", (pts[2].x + pts[3].x) / 2, pts[3].y - 6);
-  }
-
-  // Current-state marker.
-  const cur = pts[step];
-  ctx.fillStyle = tokens.amber;
-  ctx.beginPath();
-  ctx.arc(cur.x, cur.y, 4.5, 0, Math.PI * 2);
-  ctx.fill();
-
-  // ── HUD ─────────────────────────────────────────────────────────────────
-  const state = cycle[step];
-  let hy = plotY1 + 22;
-  ctx.textAlign = "left";
-  hy = drawHudReadout(
-    ctx,
-    plotX0,
-    hy,
-    "T = ",
-    formatK(state.tK),
-    tokens.textDim,
-    tokens.cyan,
-    16,
-  );
-  drawHudReadout(
-    ctx,
-    plotX0,
-    hy,
-    "B = ",
-    `${state.bTesla.toFixed(2)} T  (+ ${RESIDUAL_FIELD_DEFAULT} T residual)`,
-    tokens.textDim,
-    tokens.magenta,
-    16,
-  );
-
-  ctx.textAlign = "left";
-  ctx.textBaseline = "alphabetic";
 }

@@ -576,6 +576,37 @@ Native Phase Lab in `PXScenes/Playground/PhaseLab/`, registered in `SceneRegistr
 |---|---|---|---|---|---|---|---|---|---|---|
 | none | `BeatsScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+E; `SceneTicker`; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
 
+### thermodynamics/refrigerators-and-heat-pumps
+
+FIG.28 in `branches.ts`, module `applications-and-the-third-law`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 28a | `ReverseCarnotScene` | current | done | yes | duration 12 s, scrub | yes | web | `ThermodynamicsM8aPartAGoldenTests` (golden) | no | new port 2026-12-31 |
+| 28b | `VapourCompressionScene` | current | done | yes | duration 10 s | yes | web | `ThermodynamicsM8aPartAGoldenTests` (golden) | no | new port 2026-12-31; refrigerant is a menu |
+| 28c | `HeatPumpSeasonScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aPartAGoldenTests` (golden) | no | new port 2026-12-31; source is a menu; reading under the pointer left out |
+
+### thermodynamics/the-approach-to-absolute-zero
+
+FIG.29 in `branches.ts`, module `applications-and-the-third-law`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 29a | `CoolingTimelineScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aPartBGoldenTests` (golden) | no | new port 2026-12-31; a tap on a mark chooses it; the kinds are a menu |
+| 29b | `JouleThomsonInversionScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aPartBGoldenTests` (golden) | no | new port 2026-12-31; the gas is a menu |
+| 29c | `AdiabaticDemagnetisationScene` | current | done | yes | 8 s, scrub | yes | web | `ThermodynamicsM8aPartBGoldenTests` (golden) | no | new port 2026-12-31; salt from `MagneticCooling` |
+| 29d | `DopplerCoolingScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aPartBGoldenTests` (golden) | no | new port 2026-12-31 |
+
+### thermodynamics/the-third-law
+
+FIG.30 in `branches.ts`, module `applications-and-the-third-law`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 30a | `ThirdLawEntropyScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aPartAGoldenTests` (golden) | no | new port 2026-12-31; pair is a menu; reading under the pointer left out |
+| 30b | `UnattainabilityScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aPartAGoldenTests` (golden) | no | new port 2026-12-31; salt and axis are menus |
+| 30c | `IceRulesScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aPartAGoldenTests` (golden) | no | new port 2026-12-31; a tap moves a proton |
+
 ## Part 3. Dictionary figures
 
 Scenes named by the dictionary's term articles (`lib/content/term-articles/<slug>.ts`, read by the
@@ -1369,3 +1400,24 @@ Registered in `SceneRegistry+ThermodynamicsM7Dictionary12.swift` and `SceneRegis
 | spin | `SilverBeamScene` | current | done | yes | duration 10 s, scrub | yes | web | `ThermodynamicsM7Sets34GoldenTests` (golden) | no | new port 2026-12-31; kind of atoms is a menu |
 | spin | `TurnedMagnetScene` | current | done | yes | static | yes | web | `ThermodynamicsM7Sets34GoldenTests` (golden) | no | new port 2026-12-31; probe left out |
 | monte-carlo-method | `PiPointsScene` | current | done | yes | duration 12 s, scrub | yes | web | `ThermodynamicsM7Sets34GoldenTests` (golden) | no | new port 2026-12-31; probe left out |
+
+### dictionary, Thermodynamics module 8a
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `refrigerator` | `FreezerThermostatScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aSets13GoldenTests` (golden) | no | new port 2026-12-31; probe left out |
+| `heat-pump` | `HeatingEmissionsScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aSets13GoldenTests` (golden) | no | new port 2026-12-31; region is a menu; probe left out |
+| `coefficient-of-performance` | `RatingAgainstLiftScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aSets13GoldenTests` (golden) | no | new port 2026-12-31; machine and purpose are menus; probe left out |
+| `reverse-carnot-cycle` | `CarnotBothWaysScene` | current | done | yes | duration 12 s, scrub | yes | web | `ThermodynamicsM8aSets13GoldenTests` (golden) | no | new port 2026-12-31; direction is a menu; probe left out |
+| `cryogenics` | `CryogenBoilOffScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aSets13GoldenTests` (golden) | no | new port 2026-12-31; liquid is a menu; probe left out |
+| `dilution-refrigerator` | `DilutionLoopScene` | current | done | yes | duration 12 s | yes | web | `ThermodynamicsM8aSets13GoldenTests` (golden) | no | new port 2026-12-31 |
+| `dilution-refrigerator` | `HeliumMixtureScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aSets13GoldenTests` (golden) | no | new port 2026-12-31 |
+| `third-law-of-thermodynamics` | `EntropyAreaScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aSets13GoldenTests` (golden) | no | new port 2026-12-31; solid is a menu; probe left out |
+| `nernst-theorem` | `NernstTangentScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aSets13GoldenTests` (golden) | no | new port 2026-12-31; probe left out |
+| vapour-compression-cycle | `PressureEnthalpyScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aSet2GoldenTests` (golden) | no | new port 2026-12-31 |
+| refrigerant | `BoilingPressuresScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aSet2GoldenTests` (golden) | no | new port 2026-12-31; the fluid is a menu |
+| refrigerant | `LeakedKilogramScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aSet2GoldenTests` (golden) | no | new port 2026-12-31; the refrigerant is a menu; masses from 100 g are written plainly |
+| joule-thomson-effect | `PorousPlugScene` | current | done | yes | 7 s | yes | web | `ThermodynamicsM8aSet2GoldenTests` (golden) | no | new port 2026-12-31; the gas is a menu |
+| dewar-flask | `FlaskLeakScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aSet2GoldenTests` (golden) | no | new port 2026-12-31; wall, contents and outside are menus |
+| dewar-flask | `EmptyingGapScene` | current | done | yes | static | yes | web | `ThermodynamicsM8aSet2GoldenTests` (golden) | no | new port 2026-12-31; the walls are a menu |
+

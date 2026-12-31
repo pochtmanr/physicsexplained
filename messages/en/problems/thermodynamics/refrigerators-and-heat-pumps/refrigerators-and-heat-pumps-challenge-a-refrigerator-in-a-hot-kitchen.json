@@ -1,0 +1,66 @@
+{
+  "statement": "Heat leaks into a refrigerator at a rate of 1.5 W for each kelvin between the kitchen and the inside, which is kept at 278 K. The machine reaches 30 % of the Carnot limit. Find the electric power it needs on average when the kitchen is at 293 K and when it is at 308 K, and the ratio of the two.",
+  "steps": {
+    "approach": {
+      "prompt": "The kitchen gets warmer and the difference of temperature doubles. What happens to the power?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It doubles, because twice as much heat leaks in.",
+          "why": "That is one of two effects. Each joule also has to be lifted twice as far."
+        },
+        {
+          "id": "b",
+          "text": "It becomes four times as large, because twice the heat has to be lifted twice as far."
+        },
+        {
+          "id": "c",
+          "text": "It stays the same, because the inside is still at 278 K.",
+          "why": "Both the leak and the price of a joule depend on the kitchen."
+        },
+        {
+          "id": "d",
+          "text": "It grows by the ratio of the kitchen temperatures, 308/293.",
+          "why": "That ratio is only 1.05. What counts is the difference of the temperatures."
+        }
+      ]
+    },
+    "P_formula": {
+      "prompt": "Write the average power as a formula in K, T1, Tc and share, for a kitchen at T1.",
+      "hint": "The heat leaking in is K (T1 − Tc). Divide it by the real coefficient of performance, share/100 × Tc/(T1 − Tc).",
+      "commonMistakes": [
+        "forgot that the coefficient of performance also contains the difference"
+      ]
+    },
+    "Q1": {
+      "prompt": "How much heat leaks in each second at 293 K, in watts?",
+      "hint": "1.5 W for each kelvin of difference.",
+      "commonMistakes": [
+        "used 293 K instead of the difference"
+      ]
+    },
+    "P1": {
+      "prompt": "Find the average electric power at 293 K, in watts.",
+      "hint": "The limit is 278/15, and the machine reaches 30 % of it.",
+      "commonMistakes": [
+        "used the full Carnot limit, getting 1.2 W"
+      ]
+    },
+    "P2": {
+      "prompt": "Find the average electric power at 308 K, in watts.",
+      "hint": "The same formula with a difference of 30 K.",
+      "commonMistakes": [
+        "only doubled the first result"
+      ]
+    },
+    "ratio": {
+      "prompt": "Find the ratio of the two powers.",
+      "hint": "Only the differences of temperature are left.",
+      "commonMistakes": [
+        "took the ratio of the kitchen temperatures"
+      ]
+    }
+  },
+  "finalAnswerProse": "At 293 K the refrigerator needs 4.05 W on average, at 308 K 16.2 W: four times as much for a kitchen 15 K warmer.",
+  "walkthrough": "In a steady state the machine has to remove what leaks in: K (T1 − Tc) = 1.5 × 15 = 22.5 W.\n\nIts coefficient of performance is 0.30 × 278/15 = 5.56. The power is 22.5/5.56 = 4.05 W. In symbols it is K (T1 − Tc)²/(0.30 Tc): the difference appears once in the leak and once in the price of a joule.\n\nAt 308 K the difference is 30 K. The leak is 45 W, the coefficient of performance 2.78, and the power 16.2 W.\n\nThe ratio is (30/15)² = 4. This is why a refrigerator should not stand beside an oven. Real ones use more than these figures, since doors are opened, warm food is put in, and the fluid has to be colder than the box and warmer than the kitchen."
+}

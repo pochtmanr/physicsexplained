@@ -1,0 +1,15 @@
+{
+  "name": "Entropy of a Classical Solid",
+  "whatItSolves": "Gives the entropy of a solid whose heat capacity stays at the classical value 3R. It falls without limit as the temperature goes to zero, which contradicts the third law.",
+  "whenToUse": "Showing why classical physics has no lowest entropy. For a real solid well above its Debye temperature, it gives the change of entropy between two temperatures.",
+  "whenNotTo": "For a real solid well below its Debye temperature, where the heat capacity falls towards zero.",
+  "commonMistakes": "Taking the minus infinity as a property of real matter. Using degrees Celsius in the ratio.",
+  "validity": "Holds as long as the heat capacity is 3R per mole of atoms, which is the Dulong–Petit value of warm solids.",
+  "symbols": {
+    "S": "Molar entropy at temperature T, per mole of atoms.",
+    "S0": "Molar entropy at the reference temperature.",
+    "R": "Molar gas constant.",
+    "T": "Absolute temperature.",
+    "T0": "Reference temperature."
+  }
+}

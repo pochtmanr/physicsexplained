@@ -1,0 +1,60 @@
+{
+  "statement": "A mole of copper at 298.15 K has an entropy of 33.164 J/K, counted from absolute zero, and an enthalpy 5.007 kJ above its value there. What is the least work that would cool a copper block of 1.0 kg from 298.15 K to absolute zero, if the surroundings are at 298.15 K? How much ice at 0 °C would the same energy melt? Take 63.55 g/mol for copper and 334 kJ/kg for melting ice.",
+  "steps": {
+    "heat": {
+      "prompt": "How much heat must the surroundings take up for each mole, in kJ/mol?",
+      "hint": "The entropy that leaves the copper has to appear in the surroundings, so the heat is at least T times S.",
+      "commonMistakes": [
+        "used the enthalpy in place of T times S",
+        "left the result in joules"
+      ]
+    },
+    "work": {
+      "prompt": "How much work is needed for each mole, in kJ/mol?",
+      "hint": "The copper itself gives up 5.007 kJ. The rest of the heat has to come in as work.",
+      "commonMistakes": [
+        "added the enthalpy in place of subtracting it"
+      ]
+    },
+    "block": {
+      "prompt": "How much work does the block need, in kilojoules?",
+      "hint": "A kilogram is 1000/63.55 = 15.7 mol.",
+      "commonMistakes": [
+        "multiplied by 63.55 in place of dividing"
+      ]
+    },
+    "ice": {
+      "prompt": "How much ice at 0 °C would this energy melt, in kilograms?",
+      "hint": "Divide by 334 kJ/kg.",
+      "commonMistakes": [
+        "divided 334 by the energy"
+      ]
+    },
+    "approach": {
+      "prompt": "The answer is finite. Why can the block still not be brought to absolute zero?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Because a real refrigerator needs more work than the least.",
+          "why": "It does, but that only raises the bill. It does not make it infinite, and it is not what stands in the way."
+        },
+        {
+          "id": "b",
+          "text": "Because every step of a cooling process leaves the temperature above zero, and only finitely many steps are possible."
+        },
+        {
+          "id": "c",
+          "text": "Because the last joule of heat costs infinitely much work.",
+          "why": "The work for each joule does grow without limit, but the heat still to be removed shrinks faster. The total stays finite."
+        },
+        {
+          "id": "d",
+          "text": "Because the copper would first have to lose the motion of its lowest energy state.",
+          "why": "That motion belongs to the state of lowest energy and need not be removed. Absolute zero means that the copper is in this state."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "At least 77 kJ, which would melt 0.23 kg of ice. The price of absolute zero is finite, but no finite process gets there.",
+  "walkthrough": "The entropy of the copper has to end up in the surroundings. They take up at least 298.15 × 33.164 = 9888 J, or 9.89 kJ, for each mole.\n\nThe copper supplies 5.007 kJ of this. The remaining 4.88 kJ is work.\n\nThe block has 1000/63.55 = 15.74 mol, so it needs 76.8 kJ. Divided by 334 kJ/kg this is 0.23 kg of ice.\n\nThe efficiency of a refrigerator goes to zero with the temperature, yet the total is finite, because the heat capacity of copper goes to zero too. The third law does not say that absolute zero is expensive. It says that no finite number of steps leads to it."
+}

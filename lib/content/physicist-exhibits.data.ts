@@ -1257,11 +1257,11 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
         title: { en: "How the experiment works", he: "איך הניסוי פועל" },
         caption: {
           en: "An engraving of 1869 in Harper's New Monthly Magazine. The weight on the right falls a measured height along the scale; its string, over a pulley, turns the spindle and the paddles inside the water-filled vessel, and the thermometer at the left reads the warming. Turning the handle winds the string up again for the next fall.",
-          he: "תחריט מ־1869 בירחון Harper's New Monthly Magazine. המשקולת מימין יורדת גובה מדוד לאורך הסרגל; החוט שלה, העובר על גלגלת, מסובב את הציר ואת הכפות בתוך הכלי המלא מים, והמדחום משמאל מראה את ההתחממות. סיבוב הידית מלפף את החוט מחדש לקראת הנפילה הבאה.",
+          he: "תחריט מ־1869 בירחון Harper's New Monthly Magazine. המשקולת מימין יורדת גובה מדוד לאורך הסרגל; החוט שלה, העובר על גלגלת, מסובב את הציר ואת הכפות בתוך הכלי המלא מים, ומד־החום משמאל מראה את ההתחממות. סיבוב הידית מלפף את החוט מחדש לקראת הנפילה הבאה.",
         },
         alt: {
           en: "A line engraving: a vessel cut away to show two paddles on a spindle and a thermometer, a crank on a frame above, and a string running right over a pulley to a hanging weight beside a vertical scale.",
-          he: "תחריט קווי: כלי בחתך שבו נראים שתי כפות על ציר ומדחום, ארכובה על מסגרת מעליו, וחוט הנמשך ימינה מעל גלגלת אל משקולת תלויה לצד סרגל אנכי.",
+          he: "תחריט קווי: כלי בחתך שבו נראים שתי כפות על ציר ומד־חום, ארכובה על מסגרת מעליו, וחוט הנמשך ימינה מעל גלגלת אל משקולת תלויה לצד סרגל אנכי.",
         },
         term: "calorimetry",
       }),
@@ -11316,7 +11316,7 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
       figure("john-b-johnson/noise-temperature.avif", {
         beside: "formulas",
         at: 1,
-        title: { en: "Noise as a thermometer", he: "רעש בתור מדחום" },
+        title: { en: "Noise as a thermometer", he: "רעש בתור מד־חום" },
         caption: {
           en: "Figure 6 of the same paper. The noise of three wire resistors, divided by their resistance, is plotted against the absolute temperature, from liquid air to boiling water. The line runs to zero at absolute zero.",
           he: "איור 6 מאותו מאמר. הרעש של שלושה נגדי תיל, מחולק בהתנגדות שלהם, מוצג לפי הטמפרטורה המוחלטת, מאוויר נוזלי ועד מים רותחים. הקו מגיע לאפס באפס המוחלט.",
@@ -11887,5 +11887,748 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
       { url: "https://www.physik.uni-rostock.de/storages/uni-rostock/Alle_MNF/Physik/Historisches/Kalenderblaetter_Physik/KB_2013_06_Lenz/Physik_HH_Lenz.pdf", label: { en: "Karin Reich on his doctorate in Hamburg, 2011, in German", he: "קארין רייך על הדוקטורט שלו בהמבורג, 2011, בגרמנית" }, publisher: "University of Rostock" },
     ],
     terms: ["ising-model", "ferromagnetism", "phase-transition", "correlation-length", "spin", "order-parameter", "curie-temperature", "partition-function", "entropy"],
+  },
+  "james-dewar": {
+    figures: [
+      figure("james-dewar/benzene-models-1869.avif", {
+        beside: "biography",
+        at: 1,
+        title: { en: "Seven ways to build benzene, 1869", he: "שבע דרכים לבנות בנזן, 1869" },
+        caption: {
+          en: "The plate from Dewar's paper on his jointed bars. Each dark disc is a carbon atom with four arms, and each H is a hydrogen. He showed what the device allows for six carbons and six hydrogens. One of the shapes, with a bond across the ring, is still called Dewar benzene. It was a possibility on paper, and chemists made the molecule only in the twentieth century.",
+          he: "לוח התרשימים ממאמרו של דיואר על המוטות המחוברים. כל עיגול כהה הוא אטום פחמן עם ארבע זרועות, וכל H הוא מימן. הוא הראה מה המתקן מאפשר לשישה פחמנים ושישה מימנים. אחת הצורות, עם קשר שחוצה את הטבעת, נקראת עד היום בנזן דיואר. זו הייתה אפשרות על הנייר, ואת המולקולה עצמה הכינו כימאים רק במאה העשרים.",
+        },
+        alt: {
+          en: "Seven line drawings of jointed bars and dark discs, open and closed shapes, with the letter H at the free ends and the words Formulae of Benzol below.",
+          he: "שבעה ציורי קו של מוטות מחוברים ועיגולים כהים, בצורות פתוחות וסגורות, עם האות H בקצוות החופשיים והכיתוב Formulae of Benzol למטה.",
+        },
+      }),
+      figure("james-dewar/vacuum-flask.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "A vacuum vessel at the Royal Institution", he: "כלי ואקום במכון המלכותי" },
+        caption: {
+          en: "Glass inside glass, with nothing in between. Look through the outer cylinder and you see the round bottom of the inner vessels hanging free. They touch the outer glass only at the top, so heat has a long, thin path to follow. This one has no silver coating, so you can see how it is built. It stands in the museum of the Royal Institution in London, where Dewar worked.",
+          he: "זכוכית בתוך זכוכית, ובאמצע כלום. מבעד לגליל החיצוני רואים את התחתית העגולה של הכלים הפנימיים, תלויה באוויר. הם נוגעים בזכוכית החיצונית רק למעלה, ולכן לחום יש דרך ארוכה ודקה לעבור. על הכלי הזה אין ציפוי כסף, ולכן אפשר לראות איך הוא בנוי. הוא מוצג במוזיאון של המכון המלכותי בלונדון, שם עבד דיואר.",
+        },
+        alt: {
+          en: "A tall clear glass cylinder with a rounded inner vessel visible inside it, on a lit museum shelf.",
+          he: "גליל זכוכית גבוה ושקוף, ובתוכו נראה כלי פנימי בעל תחתית מעוגלת, על מדף מואר במוזיאון.",
+        },
+        term: "dewar-flask",
+      }),
+      figure("james-dewar/discourse-1904.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "Dewar shows liquid hydrogen, 1904", he: "דיואר מציג מימן נוזלי, 1904" },
+        caption: {
+          en: "A Friday evening at the Royal Institution, painted by Henry Jamyn Brooks. Dewar stands behind the long bench with a round vessel in his hands, his assistants near him, and the audience in evening dress fills the hall. These lectures were how the Institution showed new science to London.",
+          he: "ערב יום שישי במכון המלכותי, בציור של הנרי ג׳מין ברוקס. דיואר עומד מאחורי השולחן הארוך ובידיו כלי עגול, עוזריו לידו, והקהל בלבוש ערב ממלא את האולם. בהרצאות האלה הציג המכון ללונדון את המדע החדש.",
+        },
+        alt: {
+          en: "An oil painting of a steep, crowded lecture hall; a man in a dark suit holds up a glass vessel behind a bench covered with apparatus.",
+          he: "ציור שמן של אולם הרצאות תלול ומלא; גבר בחליפה כהה מחזיק כלי זכוכית מאחורי שולחן עמוס מכשירים.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "q = \\frac{\\sigma\\left(T_h^4 - T_c^4\\right)}{2/\\varepsilon - 1}",
+        text: {
+          en: "The heat that still crosses the vacuum by radiation, per square metre of wall. ε says how well the two facing surfaces radiate: about 0.9 for bare glass, about 0.02 for polished silver. Between a wall at 300 K and liquid nitrogen at 77 K, bare glass lets through about 370 W/m² and silver about 5. That is why the walls are silvered.",
+          he: "החום שעדיין עובר דרך הוואקום בקרינה, לכל מטר רבוע של דופן. ε אומר עד כמה שני המשטחים שפונים זה לזה קורנים: בערך 0.9 לזכוכית חשופה, ובערך 0.02 לכסף מלוטש. בין דופן ב־300 K לחנקן נוזלי ב־77 K, זכוכית חשופה מעבירה כ־370 W/m² וכסף כ־5. לכן מצפים את הדפנות בכסף.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "how-heat-travels" },
+      },
+      {
+        tex: "\\mu_{JT} = \\left(\\frac{\\partial T}{\\partial P}\\right)_{H} \\approx \\frac{1}{C_P}\\left(\\frac{2a}{RT} - b\\right)",
+        text: {
+          en: "How much a gas cools when its pressure drops through a nozzle, estimated with the van der Waals constants a and b. The sign changes at the temperature 2a/(Rb). For hydrogen the estimate gives 224 K, and the measured value is about 204 K. Above it hydrogen warms, so Dewar had to cool it with liquid air first.",
+          he: "עד כמה גז מתקרר כשהלחץ שלו יורד בנחיר, באומדן לפי קבועי ואן דר ואלס a ו־b. הסימן מתהפך בטמפרטורה ⁦2a/(Rb)⁩. למימן האומדן נותן 224 K, והערך המדוד הוא כ־204 K. מעליה המימן מתחמם, ולכן דיואר היה חייב לקרר אותו קודם באוויר נוזלי.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      },
+    ],
+    table: {
+      title: { en: "The cold liquids, one after another", he: "הנוזלים הקרים, בזה אחר זה" },
+      intro: {
+        en: "Boiling and freezing points at ordinary pressure are modern values, in kelvin.",
+        he: "נקודות הרתיחה והקיפאון בלחץ רגיל הן ערכים מודרניים, בקלווין.",
+      },
+      header: [
+        { en: "Substance", he: "החומר" },
+        { en: "Boils at, K", he: "רותח ב־, K" },
+        { en: "Freezes at, K", he: "קופא ב־, K" },
+        { en: "Dewar's part", he: "חלקו של דיואר" },
+      ],
+      rows: [
+        [{ en: "Oxygen", he: "חמצן" }, { en: "90.2", he: "90.2" }, { en: "54.4", he: "54.4" }, { en: "liquid by the pint, 1891", he: "נוזל בכמויות של חצי ליטר, 1891" }],
+        [{ en: "Fluorine", he: "פלואור" }, { en: "85.0", he: "85.0" }, { en: "53.5", he: "53.5" }, { en: "liquid 1897, solid 1903, with Moissan", he: "נוזל ב־1897, מוצק ב־1903, עם מואסאן" }],
+        [{ en: "Nitrogen", he: "חנקן" }, { en: "77.4", he: "77.4" }, { en: "63.2", he: "63.2" }, { en: "solid air, 1894", he: "אוויר מוצק, 1894" }],
+        [{ en: "Hydrogen", he: "מימן" }, { en: "20.3", he: "20.3" }, { en: "13.8", he: "13.8" }, { en: "liquid 1898, solid 1899", he: "נוזל ב־1898, מוצק ב־1899" }],
+        [{ en: "Helium", he: "הליום" }, { en: "4.2", he: "4.2" }, { en: "only under pressure", he: "רק תחת לחץ" }, { en: "not reached; Leiden, 1908", he: "לא הושג; ליידן, 1908" }],
+      ],
+    },
+    links: [
+      { url: "https://www.rigb.org/explore-science/explore/collection/james-dewars-vacuum-flask", label: { en: "Dewar's vacuum flask in the collection", he: "כלי הוואקום של דיואר באוסף, באנגלית" }, publisher: "Royal Institution" },
+      { url: "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Liquid_Gases", label: { en: "Liquid Gases, the Britannica article of 1911 with the runs of 1898 described", he: "״גזים נוזליים״, הערך בבריטניקה מ־1911 עם תיאור ההרצות של 1898, באנגלית" }, publisher: "Wikisource" },
+      { url: "https://www.aps.org/apsnews/2012/01/james-dewar-produces-solid-air", label: { en: "January 1894: Dewar produces solid air", he: "ינואר 1894: דיואר מפיק אוויר מוצק, באנגלית" }, publisher: "APS News" },
+    ],
+    terms: ["dewar-flask", "cryogenics", "joule-thomson-effect", "absolute-zero", "thermal-radiation", "thermal-conduction", "convection", "phase-transition"],
+  },
+  "william-giauque": {
+    figures: [
+      figure("william-giauque/gilman-hall-plaque.avif", {
+        beside: "biography",
+        at: 1,
+        title: { en: "The plaque on Gilman Hall, Berkeley", he: "הלוחית על גילמן הול, ברקלי" },
+        caption: {
+          en: "Gilman Hall was built in 1916 and 1917 for the chemists around Gilbert Lewis, just as Giauque arrived as a student. The American Chemical Society put up this plaque in 1997. It names two Nobel Prizes for work done in the building: Giauque's of 1949 for substances at extremely low temperatures, and Glenn Seaborg's of 1951.",
+          he: "גילמן הול נבנה ב־1916 וב־1917 עבור הכימאים שסביב גילברט לואיס, בדיוק כשג׳יוק הגיע כסטודנט. האגודה האמריקנית לכימיה הציבה את הלוחית הזאת ב־1997. היא מזכירה שני פרסי נובל על עבודה שנעשתה בבניין: של ג׳יוק ב־1949, על חומרים בטמפרטורות נמוכות ביותר, ושל גלן סיבורג ב־1951.",
+        },
+        alt: {
+          en: "A bronze plaque headed National Historic Chemical Landmark, Gilman Hall, University of California, with a paragraph of raised text.",
+          he: "לוחית ברונזה שבראשה הכיתוב National Historic Chemical Landmark, Gilman Hall, University of California, ומתחתיו פסקה באותיות בולטות.",
+        },
+      }),
+      figure("william-giauque/gadolinium-sulfate.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "Gadolinium sulfate, the salt he cooled", he: "גדוליניום גופרתי, המלח שהוא קירר" },
+        caption: {
+          en: "A modern sample of gadolinium sulfate with its crystal water, Gd₂(SO₄)₃·8H₂O. Giauque and MacDougall used 61 grams of it in 1933. Each gadolinium ion is a small magnet, and in this salt the magnets are far enough apart to stay in disorder even in liquid helium. That disorder is what the field takes away.",
+          he: "דגימה מודרנית של גדוליניום גופרתי עם מי הגביש שלו, ⁦Gd₂(SO₄)₃·8H₂O⁩. ג׳יוק ומקדוגל השתמשו ב־61 גרם ממנו ב־1933. כל יון גדוליניום הוא מגנט קטן, ובמלח הזה המגנטים רחוקים מספיק זה מזה כדי להישאר לא מסודרים אפילו בהליום נוזלי. את אי־הסדר הזה לוקח השדה.",
+        },
+        alt: {
+          en: "Clear, glassy crystal fragments heaped in the bottom of a glass beaker, seen from above on a dark ground.",
+          he: "שברי גביש שקופים וזגוגיים בערימה בתחתית כוס כימית, במבט מלמעלה על רקע כהה.",
+        },
+        term: "adiabatic-demagnetisation",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "S(T) = \\int_0^{T} \\frac{C_P}{T'}\\,dT' + \\sum_i \\frac{L_i}{T_i}",
+        text: {
+          en: "The entropy of a substance from measurements of heat: add up heat capacity over temperature, and add the latent heat of every change of phase on the way, divided by its temperature. The sum starts from zero only if the third law holds. Giauque compared it with the entropy found from the states of the molecules.",
+          he: "האנטרופיה של חומר מתוך מדידות של חום: מחברים קיבול חום חלקי טמפרטורה, ומוסיפים את החום הכמוס של כל מעבר פאזה בדרך, חלקי הטמפרטורה שלו. הסכום מתחיל מאפס רק אם החוק השלישי נכון. ג׳יוק השווה אותו לאנטרופיה שמתקבלת ממצבי המולקולות.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
+      },
+      {
+        tex: "S_0 = R\\ln 2 = 5.76\\ \\mathrm{J/(mol\\cdot K)}",
+        text: {
+          en: "The entropy left in solid carbon monoxide if every molecule lies one way or the other purely by chance. The measured gap is about 4.6, so a little order does arise before the molecules stick.",
+          he: "האנטרופיה שנשארת בפחמן חד־חמצני מוצק אם כל מולקולה שוכבת לצד זה או אחר באופן מקרי לגמרי. הפער שנמדד הוא בערך 4.6, כלומר מעט סדר בכל זאת נוצר לפני שהמולקולות נתקעות.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
+      },
+      {
+        tex: "S_{\\text{mag}} = R\\ln(2J+1) = R\\ln 8 = 17.3\\ \\mathrm{J/(mol\\cdot K)}",
+        text: {
+          en: "The entropy in the directions of the atomic magnets, per mole of gadolinium. Each ion has J = 7/2, so it can point in eight ways, all nearly equal in energy. At 1 K this is far more than the entropy of the vibrations of the crystal. It is the store that magnetic cooling uses.",
+          he: "האנטרופיה שבכיווני המגנטים האטומיים, למול של גדוליניום. לכל יון ⁦J = 7/2⁩, ולכן הוא יכול לפנות בשמונה דרכים, כולן כמעט שוות באנרגיה. ב־1 K זה הרבה יותר מהאנטרופיה של תנודות הגביש. זה המאגר שהקירור המגנטי משתמש בו.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      },
+      {
+        tex: "T_f = T_i\\sqrt{\\frac{B_f^2 + b^2}{B_i^2 + b^2}}",
+        text: {
+          en: "The temperature after the field on an insulated salt is lowered from B_i to B_f. b is a small field that the atomic magnets make for one another. It never goes away, and so it sets how cold a given salt can get. The formula is a simple model: it keeps the order of the magnets fixed.",
+          he: "הטמפרטורה אחרי שהשדה על מלח מבודד יורד מ־B_i ל־B_f. b הוא שדה קטן שהמגנטים האטומיים יוצרים זה לזה. הוא לא נעלם לעולם, ולכן הוא קובע עד כמה מלח נתון יכול להתקרר. הנוסחה היא מודל פשוט: הסדר של המגנטים נשאר בה קבוע.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      },
+    ],
+    table: {
+      title: { en: "Below one kelvin", he: "מתחת לקלווין אחד" },
+      intro: {
+        en: "The first steps with magnetic cooling, beside the limit of pumped helium.",
+        he: "הצעדים הראשונים בקירור מגנטי, לצד הגבול של הליום בשאיבה.",
+      },
+      header: [
+        { en: "Method", he: "השיטה" },
+        { en: "Where", he: "איפה" },
+        { en: "Reached, K", he: "הושג, K" },
+      ],
+      rows: [
+        [{ en: "Pumping on liquid helium", he: "שאיבה מעל הליום נוזלי" }, { en: "Leiden, 1922", he: "ליידן, 1922" }, { en: "0.82", he: "0.82" }],
+        [{ en: "Gadolinium sulfate, first run", he: "גדוליניום גופרתי, הרצה ראשונה" }, { en: "Berkeley, 19 March 1933", he: "ברקלי, 19 במרץ 1933" }, { en: "0.53", he: "0.53" }],
+        [{ en: "Gadolinium sulfate, a later run", he: "גדוליניום גופרתי, הרצה מאוחרת יותר" }, { en: "Berkeley, 1933", he: "ברקלי, 1933" }, { en: "0.25", he: "0.25" }],
+        [{ en: "Another salt, field of 2.4 tesla", he: "מלח אחר, שדה של 2.4 טסלה" }, { en: "Leiden, de Haas and Wiersma", he: "ליידן, דה האס ווירסמה" }, { en: "0.004", he: "0.004" }],
+      ],
+    },
+    links: [
+      { url: "https://www.nobelprize.org/uploads/2018/06/giauque-lecture.pdf", label: { en: "His Nobel lecture, with photographs of the laboratory", he: "הרצאת הנובל שלו, עם תצלומי המעבדה, באנגלית" }, publisher: "Nobel Prize" },
+      { url: "https://chemistry.berkeley.edu/news/william-francis-giauque", label: { en: "A memoir by his colleagues", he: "דברים לזכרו מאת עמיתיו, באנגלית" }, publisher: "UC Berkeley College of Chemistry" },
+      { url: "https://link.aps.org/doi/10.1103/PhysRev.43.768", label: { en: "Giauque and MacDougall, the first result, 1933", he: "ג׳יוק ומקדוגל, התוצאה הראשונה, 1933, באנגלית" }, publisher: "Physical Review" },
+    ],
+    terms: ["adiabatic-demagnetisation", "third-law-of-thermodynamics", "residual-entropy", "entropy", "nernst-theorem", "cryogenics", "paramagnetism", "absolute-zero", "molar-heat-capacity"],
+  },
+  "walther-nernst": {
+    figures: [
+      figure("walther-nernst/nernst-lamp.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "A Nernst lamp, about 1901", he: "מנורת נרנסט, 1901 בערך" },
+        caption: {
+          en: "The lamp that made Nernst rich. The light came from a small rod of metal oxides, a ceramic. Cold, it does not conduct, so a heater had to warm it first, and then the current kept it glowing. It needed no vacuum: the globe only softens the light. Metal filaments that lit at once soon replaced it. This one is in the Deutsches Museum in Munich.",
+          he: "המנורה שהעשירה את נרנסט. האור בא ממוט קטן של תחמוצות מתכת, חומר קרמי. כשהוא קר הוא אינו מוליך, ולכן גוף חימום חימם אותו תחילה, ואז הזרם המשיך להחזיק אותו זוהר. לא נדרש לה ואקום: הכדור רק מרכך את האור. חוטי מתכת, שנדלקים מיד, החליפו אותה במהרה. המנורה הזאת נמצאת במוזיאון הגרמני במינכן.",
+        },
+        alt: {
+          en: "An old electric lamp lying on its side: a screw base, a slotted metal housing and a large frosted globe.",
+          he: "מנורה חשמלית ישנה מונחת על הצד: תושבת הברגה, בית מתכת עם חריצים וכדור זכוכית גדול וחלבי.",
+        },
+      }),
+      figure("walther-nernst/solvay-1911.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The first Solvay conference, Brussels, 1911", he: "ועידת סולביי הראשונה, בריסל, 1911" },
+        caption: {
+          en: "The meeting on the quantum that Nernst set in motion. He sits at the near end of the table, beside Hendrik Lorentz. Among the people seated are Jean Perrin, Marie Curie and Henri Poincaré. Max Planck and Albert Einstein stand behind them. Ernest Solvay, who paid for it all, was away when the picture was taken, and his head was pasted in later.",
+          he: "המפגש על הקוונט שנרנסט יזם. הוא יושב בקצה הקרוב של השולחן, ליד הנדריק לורנץ. בין היושבים נמצאים ז׳אן פרן, מארי קירי ואנרי פואנקרה. מקס פלאנק ואלברט איינשטיין עומדים מאחוריהם. ארנסט סולביי, שמימן את הכול, לא היה שם בזמן הצילום, וראשו הודבק אחר כך.",
+        },
+        alt: {
+          en: "A black-and-white group photograph in a panelled room: men and one woman seated round a table covered with papers, others standing behind.",
+          he: "תצלום קבוצתי בשחור־לבן בחדר מצופה עץ: גברים ואישה אחת יושבים סביב שולחן מכוסה ניירות, ואחרים עומדים מאחוריהם.",
+        },
+      }),
+      figure("walther-nernst/neuer-waermesatz-1918.avif", {
+        beside: "formulas",
+        at: 1,
+        title: { en: "The book on the heat theorem, 1918", he: "הספר על משפט החום, 1918" },
+        caption: {
+          en: "Title page of The Theoretical and Experimental Foundations of the New Heat Theorem, printed in Halle in the last year of the war. Nernst put together twelve years of measurements that tested his idea. The signature is that of an owner of this copy, now in the library of the American Institute of Physics.",
+          he: "שער הספר ״היסודות העיוניים והניסיוניים של משפט החום החדש״, שנדפס בהאלה בשנה האחרונה של המלחמה. נרנסט ריכז בו שתים־עשרה שנים של מדידות שבחנו את הרעיון שלו. החתימה היא של בעל העותק, שנמצא היום בספריית המכון האמריקני לפיזיקה.",
+        },
+        alt: {
+          en: "A German title page: Die theoretischen und experimentellen Grundlagen des neuen Wärmesatzes, von W. Nernst, Halle (Saale), 1918, with a pencilled name.",
+          he: "שער ספר בגרמנית: Die theoretischen und experimentellen Grundlagen des neuen Wärmesatzes, von W. Nernst, Halle (Saale), 1918, ועליו שם בעיפרון.",
+        },
+        term: "nernst-theorem",
+      }),
+      figure("walther-nernst/neo-bechstein.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "Inside the electric grand piano", he: "בתוך פסנתר הכנף החשמלי" },
+        caption: {
+          en: "The Neo-Bechstein, in a piano museum in Limoux, France. Hammers strike the strings, but there is no sounding board. The horseshoe magnets above the strings pick up their motion, as in an electric guitar, and an amplifier makes it loud. This instrument was built in 1932.",
+          he: "הנאו־בכשטיין, במוזיאון לפסנתרים בלימו שבצרפת. פטישים מכים במיתרים, אבל אין לוח תהודה. מגנטי הפרסה שמעל המיתרים קולטים את תנועתם, כמו בגיטרה חשמלית, ומגבר מחזק את הצליל. הכלי הזה נבנה ב־1932.",
+        },
+        alt: {
+          en: "Close view into an open grand piano: rows of strings, wooden dampers, and a line of small horseshoe-shaped magnets with wires.",
+          he: "מבט מקרוב לתוך פסנתר כנף פתוח: שורות של מיתרים, עמעמים מעץ, ושורה של מגנטים קטנים בצורת פרסה עם חוטים.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "E = E^{\\circ} - \\frac{RT}{zF}\\ln Q",
+        text: {
+          en: "The Nernst equation: the voltage of a cell when its solutions are not at the standard concentration. Q is the ratio of the products of the reaction to what it uses up, z the number of electrons that move, and F the charge of a mole of electrons. As a battery runs down Q grows, and the voltage falls until it reaches zero at equilibrium.",
+          he: "משוואת נרנסט: המתח של תא חשמלי כשהתמיסות שבו אינן בריכוז התקני. Q הוא היחס בין תוצרי התגובה למה שהיא צורכת, z הוא מספר האלקטרונים שעוברים, ו־F הוא המטען של מול אלקטרונים. כשסוללה מתרוקנת Q גדל, והמתח יורד עד שהוא מגיע לאפס בשיווי משקל.",
+        },
+      },
+      {
+        tex: "\\lim_{T\\to 0}\\frac{d(\\Delta F)}{dT} = \\lim_{T\\to 0}\\frac{d(\\Delta U)}{dT} = 0",
+        text: {
+          en: "The heat theorem in Nernst's own way, without the word entropy. ΔU is the change of energy in a reaction between solids or liquids and ΔF the change of free energy. The two curves meet at absolute zero whatever happens. The new claim is that both arrive there flat.",
+          he: "משפט החום בדרך של נרנסט, בלי המילה אנטרופיה. ΔU הוא שינוי האנרגיה בתגובה בין מוצקים או נוזלים, ו־ΔF הוא שינוי האנרגיה החופשית. שתי העקומות נפגשות באפס המוחלט בכל מקרה. הטענה החדשה היא ששתיהן מגיעות אליו שטוחות.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
+      },
+      {
+        tex: "\\lim_{T\\to 0}\\Delta S = 0",
+        text: {
+          en: "The same statement in the language of entropy, because the slope of ΔF is −ΔS. Planck went one step further in 1911 and set the entropy of each substance at absolute zero to zero. This holds for a perfect crystal in equilibrium. Glass and ordinary ice keep some.",
+          he: "אותה טענה בשפת האנטרופיה, כי השיפוע של ΔF הוא ⁦−ΔS⁩. ב־1911 הלך פלאנק צעד נוסף, וקבע שהאנטרופיה של כל חומר באפס המוחלט היא אפס. זה נכון לגביש מושלם בשיווי משקל. לזכוכית ולקרח רגיל נשארת מעט אנטרופיה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
+      },
+      {
+        tex: "C_V = 3R\\left(\\frac{\\theta}{T}\\right)^2\\frac{e^{\\theta/T}}{\\left(e^{\\theta/T}-1\\right)^2}",
+        text: {
+          en: "Einstein's formula of 1907 for the heat capacity of a solid, which Nernst set out to test. θ is a temperature that belongs to the material. Well above θ the heat capacity is 3R, and in the cold it drops to zero, as the heat theorem needs. Nernst and Frederick Lindemann found that it drops a little less steeply than this. Peter Debye explained why in 1912.",
+          he: "הנוסחה של איינשטיין מ־1907 לקיבול החום של מוצק, שנרנסט יצא לבחון. θ היא טמפרטורה שאופיינית לחומר. הרבה מעל θ קיבול החום הוא 3R, ובקור הוא יורד לאפס, כפי שמשפט החום דורש. נרנסט ופרדריק לינדמן מצאו שהוא יורד קצת פחות בתלילות. פטר דביי הסביר למה ב־1912.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
+      },
+    ],
+    table: {
+      title: { en: "What a difference in concentration is worth", he: "כמה שווה הפרש בריכוז" },
+      intro: {
+        en: "Voltage between two solutions of the same ion, computed from the Nernst equation at 25 °C.",
+        he: "המתח בין שתי תמיסות של אותו יון, מחושב ממשוואת נרנסט ב־25 °C.",
+      },
+      header: [
+        { en: "Ratio of concentrations", he: "יחס הריכוזים" },
+        { en: "Ion of charge 1, mV", he: "יון עם מטען 1, mV" },
+        { en: "Ion of charge 2, mV", he: "יון עם מטען 2, mV" },
+      ],
+      rows: [
+        [{ en: "2", he: "2" }, { en: "17.8", he: "17.8" }, { en: "8.9", he: "8.9" }],
+        [{ en: "10", he: "10" }, { en: "59.2", he: "59.2" }, { en: "29.6", he: "29.6" }],
+        [{ en: "100", he: "100" }, { en: "118.3", he: "118.3" }, { en: "59.2", he: "59.2" }],
+        [{ en: "1,000", he: "1,000" }, { en: "177.5", he: "177.5" }, { en: "88.7", he: "88.7" }],
+      ],
+    },
+    links: [
+      { url: "https://eudml.org/doc/58630", label: { en: "The heat theorem paper of 1906, in German", he: "המאמר על משפט החום מ־1906, בגרמנית" }, publisher: "European Digital Mathematics Library" },
+      { url: "https://archive.org/details/experimentaltheo00nernuoft", label: { en: "His Yale lectures on thermodynamics and chemistry, 1907", he: "הרצאותיו בייל על תרמודינמיקה וכימיה, 1907, באנגלית" }, publisher: "Internet Archive" },
+      { url: "https://www.nobelprize.org/prizes/chemistry/1920/nernst/biographical/", label: { en: "Biography", he: "ביוגרפיה, באנגלית" }, publisher: "Nobel Prize" },
+      { url: "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/1983-226/", label: { en: "The Nernst lamp in the museum's collection, in German", he: "מנורת נרנסט באוסף המוזיאון, בגרמנית" }, publisher: "Deutsches Museum" },
+    ],
+    terms: ["nernst-theorem", "third-law-of-thermodynamics", "absolute-zero", "entropy", "gibbs-free-energy", "helmholtz-free-energy", "molar-heat-capacity", "debye-temperature", "residual-entropy"],
+  },
+  "linus-pauling": {
+    figures: [
+      figure("linus-pauling/alpha-helix-sculpture.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The alpha helix in front of his childhood home", he: "סליל האלפא לפני בית ילדותו" },
+        caption: {
+          en: "Alpha Helix for Linus Pauling, a steel sculpture three metres high by Julian Voss-Andreae, 2004. It follows the winding of a protein chain, with one straight piece for each link. It stands on Hawthorne Boulevard in Portland, at the house where Pauling's mother took in boarders.",
+          he: "״סליל אלפא ללינוס פאולינג״, פסל פלדה בגובה שלושה מטרים מאת ג׳וליאן פוס־אנדריאה, 2004. הוא עוקב אחרי הפיתול של שרשרת חלבון, קטע ישר אחד לכל חוליה. הוא עומד בשדרות הות׳ורן בפורטלנד, ליד הבית שבו השכירה אמו של פאולינג חדרים.",
+        },
+        alt: {
+          en: "A tall zigzag sculpture of painted steel beams winding upwards in the front garden of a wooden house.",
+          he: "פסל זיגזג גבוה של קורות פלדה צבועות שמתפתל כלפי מעלה בגינה הקדמית של בית עץ.",
+        },
+      }),
+      figure("linus-pauling/dna-triplex.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "Pauling's DNA, which was wrong", he: "ה־DNA של פאולינג, שהיה שגוי" },
+        caption: {
+          en: "The structure that Pauling and Corey proposed in February 1953, seen along the axis and from the side, in a modern drawing. Three strands wind round each other with the phosphate groups in the middle and the bases outside. But phosphates carry negative charge and push one another away. In the real molecule there are two strands, with the bases inside.",
+          he: "המבנה שפאולינג וקורי הציעו בפברואר 1953, במבט לאורך הציר ובמבט מהצד, בציור מודרני. שלושה גדילים כרוכים זה סביב זה, קבוצות הפוספט באמצע והבסיסים בחוץ. אבל לפוספטים יש מטען שלילי והם דוחים זה את זה. במולקולה האמיתית יש שני גדילים, והבסיסים בפנים.",
+        },
+        alt: {
+          en: "Two computer drawings of a molecule: a pinwheel shape seen from the end, and a column with flat rings sticking out on every side.",
+          he: "שני ציורי מחשב של מולקולה: צורת שבשבת במבט מהקצה, ועמוד שטבעות שטוחות בולטות ממנו לכל צד.",
+        },
+      }),
+      figure("linus-pauling/passport-refusal-1952.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "No passport, 14 February 1952", he: "אין דרכון, 14 בפברואר 1952" },
+        caption: {
+          en: "The letter in which the State Department refuses Pauling a passport, signed by Ruth Shipley, the head of its passport division. It says that his proposed travel “would not be in the best interests of the United States”, gives no other reason, and promises to return the fee of nine dollars.",
+          he: "המכתב שבו מסרבת מחלקת המדינה לתת לפאולינג דרכון, בחתימת רות שיפלי, ראש מחלקת הדרכונים. נאמר בו שהנסיעה המוצעת ״לא תהיה לטובת האינטרסים של ארצות הברית״, אין בו שום נימוק אחר, והוא מבטיח להחזיר את האגרה, תשעה דולרים.",
+        },
+        alt: {
+          en: "A short typed letter on paper headed Department of State, Washington, stamped Feb 14 1952 and signed R. B. Shipley.",
+          he: "מכתב קצר במכונת כתיבה על נייר שבראשו Department of State, Washington, עם חותמת Feb 14 1952 וחתימה R. B. Shipley.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "S_0 = R\\ln\\frac{3}{2} = 3.37\\ \\mathrm{J/(mol\\cdot K)}",
+        text: {
+          en: "The entropy that ordinary ice keeps at absolute zero. Each molecule brings two links, with two places for the proton on each, so there are 4 ways per molecule without any rule. Round one oxygen, 6 of the 16 patterns have two protons near and two far. That leaves 4 × 6/16 = 3/2 ways per molecule.",
+          he: "האנטרופיה שנשארת לקרח רגיל באפס המוחלט. לכל מולקולה יש שני קשרים, ובכל אחד שני מקומות לפרוטון, כלומר 4 דרכים למולקולה בלי שום כלל. סביב חמצן אחד, ב־6 מתוך 16 התבניות יש שני פרוטונים קרובים ושניים רחוקים. נשארות ⁦4 × 6/16 = 3/2⁩ דרכים למולקולה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
+      },
+      {
+        tex: "\\psi = \\tfrac{1}{2}\\left(s + p_x + p_y + p_z\\right)",
+        text: {
+          en: "One of the four mixed electron waves of carbon. The other three have two minus signs among the p waves. The four are alike and point to the corners of a tetrahedron, 109.5° apart, which is the shape of methane.",
+          he: "אחד מארבעת גלי האלקטרונים המעורבים של הפחמן. בשלושת האחרים יש שני סימני מינוס בין גלי ה־p. הארבעה זהים ופונים לקודקודים של ארבעון, בזוויות של 109.5° זה מזה, וזו הצורה של המתאן.",
+        },
+      },
+      {
+        tex: "\\chi_A - \\chi_B = \\sqrt{D_{AB} - \\tfrac{1}{2}\\left(D_{AA} + D_{BB}\\right)}",
+        text: {
+          en: "His scale of electronegativity. D is the energy, in electronvolts, needed to break the bond between two atoms. If A and B are joined more strongly than the average of AA and BB, the electrons are shared unequally, and the excess measures by how much. The formula gives only differences, so one element must be fixed by choice.",
+          he: "סולם האלקטרושליליות שלו. D היא האנרגיה, באלקטרון־וולט, שדרושה כדי לשבור את הקשר בין שני אטומים. אם הקשר בין A ל־B חזק מהממוצע של AA ו־BB, האלקטרונים מתחלקים באופן לא שווה, והעודף מודד עד כמה. הנוסחה נותנת רק הפרשים, ולכן צריך לקבוע יסוד אחד לפי בחירה.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "How strongly atoms pull on shared electrons", he: "באיזו עוצמה אטומים מושכים אלקטרונים משותפים" },
+      intro: {
+        en: "Modern values on Pauling's scale. The larger the difference from hydrogen, the more unequal the bond with it.",
+        he: "ערכים מודרניים בסולם של פאולינג. ככל שההפרש מהמימן גדול יותר, הקשר איתו פחות שווה.",
+      },
+      header: [
+        { en: "Element", he: "היסוד" },
+        { en: "Electronegativity", he: "אלקטרושליליות" },
+        { en: "Difference from hydrogen", he: "ההפרש מהמימן" },
+      ],
+      rows: [
+        [{ en: "Fluorine", he: "פלואור" }, { en: "3.98", he: "3.98" }, { en: "1.78", he: "1.78" }],
+        [{ en: "Oxygen", he: "חמצן" }, { en: "3.44", he: "3.44" }, { en: "1.24", he: "1.24" }],
+        [{ en: "Chlorine", he: "כלור" }, { en: "3.16", he: "3.16" }, { en: "0.96", he: "0.96" }],
+        [{ en: "Nitrogen", he: "חנקן" }, { en: "3.04", he: "3.04" }, { en: "0.84", he: "0.84" }],
+        [{ en: "Carbon", he: "פחמן" }, { en: "2.55", he: "2.55" }, { en: "0.35", he: "0.35" }],
+        [{ en: "Hydrogen", he: "מימן" }, { en: "2.20", he: "2.20" }, { en: "0", he: "0" }],
+        [{ en: "Sodium", he: "נתרן" }, { en: "0.93", he: "0.93" }, { en: "−1.27", he: "⁦−1.27⁩" }],
+      ],
+    },
+    links: [
+      { url: "https://scarc.library.oregonstate.edu/coll/pauling/", label: { en: "The Ava Helen and Linus Pauling Papers", he: "ארכיון אווה הלן ולינוס פאולינג, באנגלית" }, publisher: "Oregon State University Libraries" },
+      { url: "https://www.nobelprize.org/prizes/chemistry/1954/pauling/lecture/", label: { en: "His Nobel lecture in chemistry", he: "הרצאת הנובל שלו בכימיה, באנגלית" }, publisher: "Nobel Prize" },
+      { url: "https://www.nobelprize.org/prizes/peace/1962/pauling/facts/", label: { en: "The Peace Prize of 1962", he: "פרס נובל לשלום לשנת 1962, באנגלית" }, publisher: "Nobel Prize" },
+      { url: "https://arxiv.org/abs/cond-mat/0609211", label: { en: "The entropy of ice counted by computer, 2007", he: "האנטרופיה של הקרח בספירה במחשב, 2007, באנגלית" }, publisher: "arXiv" },
+    ],
+    terms: ["residual-entropy", "third-law-of-thermodynamics", "entropy", "microstate", "multiplicity", "absolute-zero", "crystal-lattice"],
+  },
+  "jacob-perkins": {
+    figures: [
+      figure("jacob-perkins/piezometer-plate.avif", {
+        beside: "biography", at: 2,
+        title: { en: "Water in a cannon", he: "מים בתוך תותח" },
+        caption: {
+          en: "The plate from his paper of 1820. The long cylinder with a thin rod is the piezometer. It stood inside the cannon, which was plugged, set upright in the ground and pumped full of water. A ring on the rod stayed where the rod had been pushed in, and showed how much the water had shrunk. The cylinder with the narrow waist is his second instrument: a valve let water in under pressure and kept it there, so that he could weigh the gain.",
+          he: "הלוח מהמאמר שלו מ־1820. הגליל הארוך עם המוט הדק הוא הפייזומטר. הוא עמד בתוך התותח, שנאטם, הוצב זקוף באדמה ומולא מים בלחץ. טבעת על המוט נשארה במקום שאליו נדחף המוט, והראתה בכמה הצטמצמו המים. הגליל עם המותן הצר הוא המכשיר השני שלו: שסתום הכניס מים בלחץ ולא נתן להם לצאת, וכך אפשר היה לשקול את התוספת.",
+        },
+        alt: {
+          en: "An engraved plate with a cannon cut open lengthwise, a thin cylinder with a rod on top, and two views of a cylinder with a narrow waist.",
+          he: "לוח חרוט ובו תותח חתוך לאורכו, גליל דק עם מוט בראשו, ושני מבטים על גליל עם מותן צר.",
+        },
+      }),
+      figure("jacob-perkins/printing-press.avif", {
+        beside: "biography", at: 3,
+        title: { en: "The press that printed the Penny Black", he: "המכבש שהדפיס את הפני השחור" },
+        caption: {
+          en: "A Perkins press in the British Library. The printer turned the big wheel by hand to press paper onto a hardened steel plate. The first adhesive stamps were made in 1840 on presses like this one, by the firm that Perkins had founded.",
+          he: "מכבש של פרקינס בספרייה הבריטית. המדפיס סובב את הגלגל הגדול ביד, ולחץ נייר אל לוח פלדה מוקשה. על מכבשים כאלה הודפסו ב־1840 הבולים הדביקים הראשונים, בבית הדפוס שפרקינס ייסד.",
+        },
+        alt: {
+          en: "An iron hand press with a tall spoked wheel and a sheet of paper on its bed.",
+          he: "מכבש יד מברזל עם גלגל חישורים גבוה וגיליון נייר עליו.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "Q_h = Q_c + W",
+        text: {
+          en: "The energy account of his ice machine. The boiling liquid takes the heat Q_c out of the water that is to freeze. The pump adds the work W. Both leave together, as Q_h, where the vapour condenses.",
+          he: "חשבון האנרגיה של מכונת הקרח שלו. הנוזל הרותח לוקח את החום Q_c מהמים שצריכים לקפוא. המשאבה מוסיפה את העבודה W. שניהם יוצאים יחד, בתור Q_h, במקום שבו האדים מתעבים.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+      },
+      {
+        tex: "Q_c = m\\,L",
+        text: {
+          en: "Why the fluid must boil. Evaporating a mass m takes the latent heat L for every kilogram, and the temperature stays the same meanwhile. A few grams of boiling liquid carry as much heat as a large amount of gas that only warms up.",
+          he: "למה הנוזל חייב לרתוח. כדי לאדות מסה m צריך את החום הכמוס L לכל קילוגרם, והטמפרטורה בינתיים לא משתנה. גרמים אחדים של נוזל רותח נושאים חום כמו כמות גדולה של גז שרק מתחמם.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "phase-changes-and-latent-heat" },
+      },
+      {
+        tex: "\\frac{\\Delta V}{V} = -\\kappa\\,\\Delta p",
+        text: {
+          en: "What the piezometer measured. κ is the compressibility: the fraction of its volume that water loses for each unit of extra pressure. For water it is so small that many people took it for zero.",
+          he: "מה שמדד הפייזומטר. κ היא הדחיסות: החלק מהנפח שהמים מאבדים על כל יחידה של לחץ נוסף. במים היא כל כך קטנה, שרבים חשבו שהיא אפס.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "How much did the water shrink?", he: "בכמה הצטמצמו המים?" },
+      intro: {
+        en: "His two results of 1819 and 1820, beside the modern values for water at about 9 °C, the temperature he noted for the second one.",
+        he: "שתי התוצאות שלו, מ־1819 ומ־1820, ליד הערכים המודרניים למים בטמפרטורה של ⁦9 °C⁩ בערך, זו שרשם במדידה השנייה.",
+      },
+      header: [
+        { en: "Pressure", he: "הלחץ" },
+        { en: "Perkins", he: "פרקינס" },
+        { en: "Modern value", he: "הערך המודרני" },
+      ],
+      rows: [
+        [{ en: "100 atmospheres", he: "100 אטמוספרות" }, { en: "about 1 %", he: "בערך ⁦1 %⁩" }, "0.48 %"],
+        [{ en: "326 atmospheres", he: "326 אטמוספרות" }, "3.5 %", "1.5 %"],
+      ],
+    },
+    links: [
+      { url: "https://www.asme.org/about-asme/engineering-history/landmarks/274-perkins-vapor-compression-cycle-for-refrigeration", label: { en: "His refrigeration cycle as an engineering landmark", he: "מחזור הקירור שלו כציון דרך הנדסי, באנגלית" }, publisher: "ASME" },
+      { url: "https://www.gracesguide.co.uk/Jacob_Perkins", label: { en: "Biography, with his obituary", he: "ביוגרפיה, עם ההספד עליו, באנגלית" }, publisher: "Grace's Guide" },
+      { url: "https://archive.org/details/jstor-107563", label: { en: "“On the Compressibility of Water”, 1820", he: "המאמר על דחיסת המים, 1820, באנגלית" }, publisher: "Internet Archive" },
+    ],
+    terms: ["vapour-compression-cycle", "refrigerant", "refrigerator", "latent-heat", "heat-pump", "coefficient-of-performance"],
+  },
+  "thomas-midgley": {
+    figures: [
+      figure("thomas-midgley/lead-warning.avif", {
+        beside: "biography", at: 3,
+        title: { en: "Contains lead", he: "מכיל עופרת" },
+        caption: {
+          en: "A warning plate on an old petrol pump in Washington State: for use as a motor fuel only, contains lead. The compound is named in brackets, tetraethyl. The brand name Ethyl left the lead out.",
+          he: "לוח אזהרה על משאבת דלק ישנה במדינת וושינגטון: לשימוש כדלק למנוע בלבד, מכיל עופרת. התרכובת כתובה בסוגריים, טטרה־אתיל. בשם המותג, אתיל, העופרת לא הוזכרה.",
+        },
+        alt: {
+          en: "A small metal plate that reads: for use as a motor fuel only, contains lead (tetraethyl).",
+          he: "לוחית מתכת קטנה שעליה כתוב באנגלית: לשימוש כדלק למנוע בלבד, מכיל עופרת (טטרה־אתיל).",
+        },
+      }),
+      figure("thomas-midgley/freon-sign.avif", {
+        beside: "biography", at: 5,
+        title: { en: "Freon in neon", he: "פריאון בניאון" },
+        caption: {
+          en: "A neon sign of Du Pont, which made the refrigerant with General Motors. Freon began as a trade name for CFC-12 and grew into a name for a whole family of gases.",
+          he: "שלט ניאון של דו פונט, שייצרה את חומר הקירור עם ג׳נרל מוטורס. פריאון התחיל כשם מסחרי של ⁦CFC-12⁩ ונעשה שם למשפחה שלמה של גזים.",
+        },
+        alt: {
+          en: "A glowing neon sign with the Du Pont oval and the word Freon.",
+          he: "שלט ניאון זוהר עם הסמל הסגלגל של Du Pont והמילה Freon.",
+        },
+        term: "refrigerant",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\eta = 1 - \\frac{1}{r^{\\,\\gamma - 1}}",
+        text: {
+          en: "Why knock mattered. In the ideal petrol engine the efficiency η depends only on the compression ratio r and on γ, the ratio of the heat capacities of the gas. Squeeze harder and more of the heat becomes work. Knock set the limit on r, and tetraethyl lead raised it.",
+          he: "למה הנקישות היו חשובות. במנוע בנזין אידיאלי הנצילות η תלויה רק ביחס הדחיסה r וב־γ, היחס בין קיבולי החום של הגז. ככל שדוחסים חזק יותר, חלק גדול יותר מהחום הופך לעבודה. הנקישות הגבילו את r, והעופרת העלתה את הגבול.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "engine-cycles" },
+      },
+      {
+        tex: "\\mathrm{COP} = \\frac{Q_c}{W}",
+        text: {
+          en: "What a refrigerant is for. The coefficient of performance is the heat taken out of the cold space for each joule of work. The fluid has to boil a little below the temperature of the cold space at a pressure the pump can handle. CFC-12 does.",
+          he: "לשם מה צריך חומר קירור. מקדם הביצועים הוא החום שיוצא מהחלל הקר על כל ג׳אול של עבודה. הנוזל צריך לרתוח קצת מתחת לטמפרטורה של החלל הקר, בלחץ שהמשאבה עומדת בו. ⁦CFC-12⁩ עושה את זה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+      },
+    ],
+    table: {
+      title: { en: "The refrigerants he had to choose from", he: "חומרי הקירור שמהם היה צריך לבחור" },
+      intro: {
+        en: "Boiling points at atmospheric pressure. Isobutane fills many kitchen refrigerators today, in charges small enough to be safe.",
+        he: "נקודות הרתיחה בלחץ האטמוספרי. איזובוטאן ממלא היום מקררים ביתיים רבים, בכמות קטנה מספיק כדי להיות בטוחה.",
+      },
+      header: [
+        { en: "Fluid", he: "החומר" },
+        { en: "Boils at", he: "רותח ב־" },
+        { en: "The trouble with it", he: "הבעיה בו" },
+      ],
+      rows: [
+        [{ en: "Ammonia", he: "אמוניה" }, "−33 °C", { en: "poisonous", he: "רעילה" }],
+        [{ en: "CFC-12 (Freon)", he: "⁦CFC-12⁩ (פריאון)" }, "−30 °C", { en: "destroys ozone", he: "הורס אוזון" }],
+        [{ en: "Methyl chloride", he: "מתיל כלוריד" }, "−24 °C", { en: "poisonous, burns", he: "רעיל ודליק" }],
+        [{ en: "Isobutane", he: "איזובוטאן" }, "−12 °C", { en: "burns", he: "דליק" }],
+        [{ en: "Sulphur dioxide", he: "גפרית דו־חמצנית" }, "−10 °C", { en: "poisonous", he: "רעילה" }],
+      ],
+    },
+    links: [
+      { url: "https://web.archive.org/web/2020/https://www.nasonline.org/publications/biographical-memoirs/memoir-pdfs/midgley-thomas.pdf", label: { en: "Memoir by Charles Kettering, 1947", he: "זיכרונות מאת צ׳ארלס קטרינג, 1947, באנגלית" }, publisher: "National Academy of Sciences" },
+      { url: "https://www.cnn.com/2024/05/24/world/thomas-midgley-jr-leaded-gas-freon-scn", label: { en: "The two inventions, a hundred years on", he: "שתי ההמצאות, מאה שנה אחרי, באנגלית" }, publisher: "CNN" },
+      { url: "https://theconversation.com/a-century-of-tragedy-how-the-car-and-gas-industry-knew-about-the-health-risks-of-leaded-fuel-but-sold-it-for-100-years-anyway-173395", label: { en: "What was known about lead, by William Kovarik", he: "מה ידעו על העופרת, מאת ויליאם קובריק, באנגלית" }, publisher: "The Conversation" },
+    ],
+    terms: ["refrigerant", "refrigerator", "vapour-compression-cycle", "otto-cycle", "coefficient-of-performance", "working-substance"],
+  },
+  "mario-molina": {
+    figures: [
+      figure("mario-molina/chlorine-cycle.avif", {
+        beside: "biography", at: 2,
+        title: { en: "One atom, again and again", he: "אטום אחד, שוב ושוב" },
+        caption: {
+          en: "The cycle he found, drawn for the public by the scientists who report on the ozone layer. A chlorine atom takes one oxygen atom from ozone and becomes ClO. A free oxygen atom then frees the chlorine, and it starts over. The chlorine is the same at the end as at the start, which is what makes it a catalyst.",
+          he: "המחזור שמצא, כפי שציירו אותו לציבור המדענים שמדווחים על מצב שכבת האוזון. אטום כלור לוקח אטום חמצן אחד מהאוזון והופך ל־⁦ClO⁩. אטום חמצן חופשי משחרר את הכלור, והוא מתחיל מחדש. הכלור בסוף זהה לכלור בהתחלה, ולכן הוא זרז.",
+        },
+        alt: {
+          en: "A circular diagram of two reactions: chlorine with ozone gives ClO and oxygen, and ClO with an oxygen atom gives chlorine and oxygen.",
+          he: "תרשים מעגלי של שתי תגובות: כלור עם אוזון נותן ClO וחמצן, ו־ClO עם אטום חמצן נותן כלור וחמצן.",
+        },
+      }),
+      figure("mario-molina/ozone-hole-1998.avif", {
+        beside: "biography", at: 4,
+        title: { en: "The hole, 1 October 1998", he: "החור, 1 באוקטובר 1998" },
+        caption: {
+          en: "Ozone over the southern half of the Earth, measured from a NASA satellite. The scale is in Dobson units, from 100 to 500. The lowest values cover almost all of Antarctica. They come in the southern spring, when sunlight returns to the ice clouds that have been preparing the chlorine all winter.",
+          he: "האוזון מעל חצי הכדור הדרומי, במדידה מלוויין של נאס״א. הסקלה היא ביחידות דובסון, מ־100 עד 500. הערכים הנמוכים ביותר מכסים כמעט את כל אנטארקטיקה. הם מופיעים באביב הדרומי, כשאור השמש חוזר אל ענני הקרח שהכינו את הכלור כל החורף.",
+        },
+        alt: {
+          en: "A globe centred on Antarctica with a map of ozone amounts and a scale from 100 to 500 Dobson units.",
+          he: "כדור הארץ כשאנטארקטיקה במרכזו, עם מפה של כמות האוזון וסקלה מ־100 עד 500 יחידות דובסון.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\mathrm{Cl} + \\mathrm{O_3} \\rightarrow \\mathrm{ClO} + \\mathrm{O_2} \\qquad \\mathrm{ClO} + \\mathrm{O} \\rightarrow \\mathrm{Cl} + \\mathrm{O_2}",
+        text: {
+          en: "The two steps of the cycle. Add them up and the chlorine drops out: one ozone molecule and one oxygen atom have become two ordinary oxygen molecules. The chlorine is free to do it again, about 100,000 times.",
+          he: "שני השלבים של המחזור. כשמחברים אותם הכלור מצטמצם: מולקולת אוזון אחת ואטום חמצן אחד נעשו שתי מולקולות חמצן רגילות. הכלור חופשי לעשות זאת שוב, בערך ⁦100,000⁩ פעמים.",
+        },
+      },
+      {
+        tex: "2\\,\\mathrm{ClO} \\rightarrow \\mathrm{Cl_2O_2} \\qquad \\mathrm{Cl_2O_2} + h\\nu \\rightarrow 2\\,\\mathrm{Cl} + \\mathrm{O_2}",
+        text: {
+          en: "The polar cycle of 1987. Low over Antarctica there are few free oxygen atoms, so the first cycle stalls. Here two ClO molecules join, in the cold, and a photon of sunlight, hν, splits the pair and frees both chlorine atoms.",
+          he: "המחזור הקוטבי מ־1987. בגובה הנמוך מעל אנטארקטיקה יש מעט אטומי חמצן חופשיים, ולכן המחזור הראשון נתקע. כאן שתי מולקולות ClO מתחברות בקור, ופוטון של אור שמש, hν, מפרק את הזוג ומשחרר את שני אטומי הכלור.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "How long does a CFC molecule stay in the air?", he: "כמה זמן נשארת מולקולת CFC באוויר?" },
+      intro: {
+        en: "The lifetimes that Molina and Rowland calculated, and the estimates of 1995, after twenty years of measurements.",
+        he: "זמני החיים שחישבו מולינה ורולנד, וההערכות מ־1995, אחרי עשרים שנות מדידה.",
+      },
+      header: [
+        { en: "Gas", he: "הגז" },
+        { en: "Calculated", he: "לפי החישוב" },
+        { en: "Estimate of 1995", he: "ההערכה מ־1995" },
+      ],
+      rows: [
+        ["CFC-11 (CCl₃F)", { en: "40 to 75 years", he: "40 עד 75 שנה" }, { en: "50 years", he: "50 שנה" }],
+        ["CFC-12 (CCl₂F₂)", { en: "75 to 150 years", he: "75 עד 150 שנה" }, { en: "102 years", he: "102 שנה" }],
+      ],
+    },
+    links: [
+      { url: "https://www.nobelprize.org/prizes/chemistry/1995/molina/biographical/", label: { en: "His life, in his own words", he: "חייו במילים שלו, באנגלית" }, publisher: "Nobel Prize" },
+      { url: "https://www.nobelprize.org/prizes/chemistry/1995/molina/lecture/", label: { en: "His Nobel lecture, “Polar Ozone Depletion”", he: "הרצאת הנובל שלו על האוזון בקטבים, באנגלית" }, publisher: "Nobel Prize" },
+      { url: "https://sciencehistory.org/historical-profile/mario-molina", label: { en: "Profile, with an oral history interview", he: "פרופיל, עם ריאיון מוקלט, באנגלית" }, publisher: "Science History Institute" },
+    ],
+    terms: ["refrigerant", "refrigerator", "vapour-compression-cycle", "photon"],
+  },
+  "sherwood-rowland": {
+    figures: [
+      figure("sherwood-rowland/gas-concentrations.avif", {
+        beside: "biography", at: 5,
+        title: { en: "What the treaty did", he: "מה עשתה האמנה" },
+        caption: {
+          en: "The amounts of ozone-destroying gases, and of other gases of the same kind, in the air since 1978, in parts per trillion. The scale goes up in steps of ten, so a small dip is a large change. CFC-12 climbs into the 2000s and then turns down slowly, because each molecule lasts for about a century. Methyl chloroform, which lasts only a few years, has almost gone. The gases that replaced them climb instead.",
+          he: "הכמויות באוויר של גזים שהורסים אוזון, ושל גזים אחרים מאותו סוג, מאז 1978, בחלקים לטריליון. הסקלה עולה בכפולות של עשר, ולכן ירידה קטנה בגרף היא שינוי גדול. ⁦CFC-12⁩ עולה עד שנות האלפיים ואז יורד לאט, כי כל מולקולה מחזיקה בערך מאה שנה. מתיל כלורופורם, שמחזיק שנים אחדות בלבד, כמעט נעלם. הגזים שהחליפו אותם עולים במקומם.",
+        },
+        alt: {
+          en: "Two line graphs with logarithmic scales from 1978 on: ozone-depleting substances and other halogenated gases.",
+          he: "שני גרפים של קווים מ־1978 ואילך, עם ציר אנכי לוגריתמי: חומרים שפוגעים באוזון וגזים הלוגניים אחרים.",
+        },
+      }),
+      figure("sherwood-rowland/rowland-hall.avif", {
+        beside: "biography", at: 6,
+        title: { en: "Rowland Hall", he: "רולנד הול" },
+        caption: {
+          en: "Rowland Hall at the University of California, Irvine, in 2004. In 2017 the American Chemical Society named the building a National Historic Chemical Landmark for the work on CFCs and ozone.",
+          he: "רולנד הול באוניברסיטת קליפורניה באירוויין, ב־2004. ב־2017 הכריזה האגודה האמריקנית לכימיה על הבניין כציון דרך לאומי בתולדות הכימיה, בזכות העבודה על ⁦CFC⁩ ועל האוזון.",
+        },
+        alt: {
+          en: "A large concrete university building with rows of deep-set windows.",
+          he: "בניין אוניברסיטה גדול מבטון עם שורות של חלונות שקועים.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\tau = \\frac{N}{L}",
+        text: {
+          en: "The question behind the paper of 1974. If N molecules are in the air and L of them are destroyed each year, a molecule stays for τ years on average. For CCl₃F the lower air offers no way out, so L is small and τ is about half a century. What is released today stays for our grandchildren.",
+          he: "השאלה שמאחורי המאמר מ־1974. אם באוויר יש N מולקולות ובכל שנה L מהן נהרסות, מולקולה נשארת שם τ שנים בממוצע. ל־⁦CCl₃F⁩ אין דרך החוצה מהאוויר התחתון, ולכן L קטן ו־τ הוא בערך חצי מאה. מה שמשתחרר היום נשאר לנכדים שלנו.",
+        },
+      },
+      {
+        tex: "\\mathrm{CCl_3F} + h\\nu \\rightarrow \\mathrm{CCl_2F} + \\mathrm{Cl}",
+        text: {
+          en: "How the chlorine gets out. A photon hν must carry enough energy, which means ultraviolet light shorter than about 220 nanometres. Ozone and oxygen stop such light, so the molecule is safe until it has drifted up to 25 or 30 kilometres, above most of them.",
+          he: "איך הכלור יוצא. הפוטון hν צריך לשאת מספיק אנרגיה, כלומר אור על־סגול שקצר מ־220 ננומטר בערך. אוזון וחמצן עוצרים אור כזה, ולכן המולקולה מוגנת עד שהיא נסחפת לגובה של 25 או 30 קילומטרים, מעל רובם.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "the-photoelectric-effect" },
+      },
+    ],
+    table: {
+      title: { en: "CCl₃F in the air", he: "⁦CCl₃F⁩ באוויר" },
+      intro: {
+        en: "Molecules of CFC-11 in every trillion molecules of air. The first three values are for the northern hemisphere, from his Nobel lecture. The others are world averages.",
+        he: "מולקולות של ⁦CFC-11⁩ בכל טריליון מולקולות אוויר. שלושת הערכים הראשונים הם לחצי הכדור הצפוני, מהרצאת הנובל שלו. האחרים הם ממוצעים עולמיים.",
+      },
+      header: [
+        { en: "Year", he: "השנה" },
+        { en: "Parts per trillion", he: "חלקים לטריליון" },
+      ],
+      rows: [["1971", "70"], ["1979", "170"], ["1987", "250"], ["1994", "268"], ["2003", "254"], ["2024", "216"]],
+    },
+    links: [
+      { url: "https://www.nobelprize.org/prizes/chemistry/1995/rowland/biographical/", label: { en: "His life, in his own words", he: "חייו במילים שלו, באנגלית" }, publisher: "Nobel Prize" },
+      { url: "https://www.nobelprize.org/prizes/chemistry/1995/rowland/lecture/", label: { en: "His Nobel lecture", he: "הרצאת הנובל שלו, באנגלית" }, publisher: "Nobel Prize" },
+      { url: "https://news.uci.edu/2017/04/19/rowland-hall-earns-landmark-status", label: { en: "Rowland Hall becomes a chemical landmark", he: "רולנד הול נעשה ציון דרך כימי, באנגלית" }, publisher: "UC Irvine" },
+      { url: "https://gml.noaa.gov/hats/", label: { en: "Measurements of CFCs in the air today", he: "מדידות של CFC באוויר היום, באנגלית" }, publisher: "NOAA" },
+    ],
+    terms: ["refrigerant", "refrigerator", "vapour-compression-cycle", "photon"],
+  },
+  "heike-kamerlingh-onnes": {
+    figures: [
+      figure("heike-kamerlingh-onnes/helium-liquefier.avif", {
+        beside: "biography", at: 3,
+        title: { en: "The helium liquefier", he: "המתקן לנזילת הליום" },
+        caption: {
+          en: "The Leiden helium liquefier in the Boerhaave Museum, in its wrapping. Inside, helium gas that liquid hydrogen had already cooled expanded through a valve, cooled a little more, and went round to do it again until some of it was liquid. The liquid gathered in a glass vessel with a vacuum between its walls, like a thermos.",
+          he: "מתקן נזילת ההליום מליידן במוזאון בורהאווה, בתוך העטיפה שלו. בפנים התפשט דרך שסתום גז הליום שכבר קורר במימן נוזלי, התקרר עוד קצת, וחזר לסיבוב נוסף, עד שחלק ממנו נעשה נוזל. הנוזל נאסף בכלי זכוכית עם ריק בין הדפנות, כמו בתרמוס.",
+        },
+        alt: {
+          en: "A tall apparatus wrapped in pale cloth, with pipes and wires coming out of its top.",
+          he: "מתקן גבוה עטוף בבד בהיר, עם צינורות וחוטים שיוצאים מראשו.",
+        },
+        term: "joule-thomson-effect",
+      }),
+      figure("heike-kamerlingh-onnes/resistance-curves.avif", {
+        beside: "biography", at: 4,
+        title: { en: "Mercury against gold and platinum", he: "כספית מול זהב ופלטינה" },
+        caption: {
+          en: "Resistance against temperature in kelvins, redrawn from his Nobel lecture of 1913. Platinum and gold level off as they get colder, and what is left comes from impurities. Mercury falls to nothing near 4.2 K.",
+          he: "ההתנגדות מול הטמפרטורה בקלווין, בשרטוט מחדש מתוך הרצאת הנובל שלו מ־1913. פלטינה וזהב מתייצבים כשהם מתקררים, ומה שנשאר בא מזיהומים. הכספית צונחת לאפס ליד ⁦4.2 K⁩.",
+        },
+        alt: {
+          en: "A graph with curves for platinum, two samples of gold, and mercury. The mercury curve drops to zero just above 4 kelvins.",
+          he: "גרף עם עקומות לפלטינה, לשתי דגימות של זהב ולכספית. עקומת הכספית צונחת לאפס מעט מעל 4 קלווין.",
+        },
+        term: "resistance",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "p\\,v = RT\\left(1 + \\frac{B}{v} + \\frac{C}{v^2} + \\cdots\\right)",
+        text: {
+          en: "His equation of state for a real gas, in modern letters. v is the volume of one mole. The first term is the ideal gas law. B corrects for pairs of molecules and C for groups of three, and both change with temperature. Measuring B for helium told him that it could be liquefied.",
+          he: "משוואת המצב שלו לגז אמיתי, באותיות של היום. v הוא הנפח של מול אחד. האיבר הראשון הוא חוק הגז האידיאלי. B מתקן בגלל זוגות של מולקולות ו־C בגלל שלשות, ושניהם משתנים עם הטמפרטורה. המדידה של B בהליום אמרה לו שאפשר לנזל אותו.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
+      },
+      {
+        tex: "\\mu = \\left(\\frac{\\partial T}{\\partial p}\\right)_{H}",
+        text: {
+          en: "The Joule–Thomson coefficient: how much a gas cools when it passes a valve and its pressure drops. It is positive, and the valve cools, only below the inversion temperature. For helium that is about 43 K, so he had to start with liquid hydrogen.",
+          he: "מקדם ג׳ול–תומסון: כמה מתקרר גז כשהוא עובר דרך שסתום והלחץ שלו יורד. הוא חיובי, והשסתום מקרר, רק מתחת לטמפרטורת ההיפוך. בהליום היא בערך ⁦43 K⁩, ולכן היה צריך להתחיל ממימן נוזלי.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      },
+      {
+        tex: "R = 0 \\quad \\text{for}\\quad T < T_c",
+        text: {
+          en: "Superconductivity in one line. Below the critical temperature the resistance R is zero, and a current needs no voltage to keep going. For mercury T_c is 4.2 K. The magnetic side of the story was found only in 1933.",
+          he: "מוליכות־על בשורה אחת. מתחת לטמפרטורה הקריטית ההתנגדות R היא אפס, וזרם לא צריך מתח כדי להמשיך. בכספית T_c היא ⁦4.2 K⁩. הצד המגנטי של הסיפור התגלה רק ב־1933.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "superconductivity-and-meissner" },
+      },
+    ],
+    table: {
+      title: { en: "Down the ladder in Leiden", he: "במורד הסולם בליידן" },
+      intro: { en: "How cold his laboratory could go, step by step.", he: "עד כמה יכלה המעבדה שלו לקרר, שלב אחר שלב." },
+      header: [
+        { en: "Year", he: "השנה" },
+        { en: "What was used", he: "במה השתמשו" },
+        { en: "Temperature", he: "הטמפרטורה" },
+      ],
+      rows: [
+        ["1893", { en: "liquid oxygen", he: "חמצן נוזלי" }, "90 K"],
+        ["1906", { en: "liquid hydrogen", he: "מימן נוזלי" }, "20 K"],
+        ["1908", { en: "liquid helium", he: "הליום נוזלי" }, "4.2 K"],
+        ["1908", { en: "helium, vapour pumped away", he: "הליום, אחרי שאיבת האדים" }, "1.7 K"],
+        ["1910", { en: "helium, better pumps", he: "הליום, משאבות טובות יותר" }, "1.1 K"],
+        ["1922", { en: "helium, a battery of pumps", he: "הליום, סוללה של משאבות" }, "0.82 K"],
+      ],
+    },
+    links: [
+      { url: "https://www.nobelprize.org/prizes/physics/1913/onnes/lecture/", label: { en: "His Nobel lecture", he: "הרצאת הנובל שלו, באנגלית" }, publisher: "Nobel Prize" },
+      { url: "https://aip.brightspotcdn.com/PTO.v61.i3.36_1.online.pdf", label: { en: "“Little cup of helium, big science”, by Dirk van Delft", he: "ספל קטן של הליום, מאת דירק ואן דלפט, באנגלית" }, publisher: "Physics Today" },
+      { url: "https://physicstoday.aip.org/features/the-discovery-of-superconductivity", label: { en: "What the notebooks say about 1911", he: "מה מספרות המחברות על 1911, באנגלית" }, publisher: "Physics Today" },
+    ],
+    terms: ["cryogenics", "joule-thomson-effect", "dewar-flask", "absolute-zero", "critical-temperature", "resistance", "equation-of-state", "superfluidity", "meissner-effect"],
   },
 };

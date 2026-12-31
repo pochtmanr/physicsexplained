@@ -1,0 +1,46 @@
+{
+  "statement": "You want to liquefy hydrogen by letting it expand through a valve. Its van der Waals constants are a = 0.0248 Pa·m⁶/mol² and b = 2.66 × 10⁻⁵ m³/mol. Take R = 8.314 J/(mol·K). Find the inversion temperature the formula gives, and by how much hydrogen at 300 K has to be cooled first.",
+  "steps": {
+    "approach": {
+      "prompt": "What happens to hydrogen at 300 K when it passes the valve?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It cools, because every expanding gas cools.",
+          "why": "A gas cools when it does work on a piston. In a valve only the forces between its molecules can change the temperature."
+        },
+        {
+          "id": "b",
+          "text": "Nothing, because no heat is exchanged.",
+          "why": "The enthalpy stays the same, but in a real gas that does not keep the temperature the same."
+        },
+        {
+          "id": "c",
+          "text": "It warms, because at this temperature the size of the molecules counts for more than their attraction."
+        },
+        {
+          "id": "d",
+          "text": "It turns liquid, because the pressure falls.",
+          "why": "Liquid hydrogen boils at 20 K. A lower pressure makes it harder to get a liquid, not easier."
+        }
+      ]
+    },
+    "Tinv": {
+      "prompt": "Find the inversion temperature, in K.",
+      "hint": "T = 2a/(Rb).",
+      "commonMistakes": [
+        "left out the factor 2",
+        "used the critical temperature 8a/(27Rb)"
+      ]
+    },
+    "drop": {
+      "prompt": "Find how far hydrogen at 300 K has to be cooled to reach it, in K.",
+      "hint": "Subtract.",
+      "commonMistakes": [
+        "gave the inversion temperature itself"
+      ]
+    }
+  },
+  "finalAnswerProse": "The formula gives an inversion temperature of about 224 K, so the hydrogen has to be cooled by about 76 K before the valve helps.",
+  "walkthrough": "T_inv = 2 × 0.0248 / (8.314 × 2.66 × 10⁻⁵) ≈ 224 K. From 300 K that is a step of 76 K.\n\nThe measured value at low pressure is 204 K, so the real step is a little larger. In practice hydrogen is cooled much further, to the 77 K of liquid nitrogen or the 80 K or so of liquid air, because the cooling per bar grows as the gas gets colder."
+}

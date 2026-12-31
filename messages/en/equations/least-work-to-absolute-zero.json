@@ -1,0 +1,15 @@
+{
+  "name": "Least Work of Cooling to Absolute Zero",
+  "whatItSolves": "Gives the smallest work that would take a body from the temperature of its surroundings to absolute zero. The surroundings must take up the heat T_h times S, and the body itself supplies only part of it.",
+  "whenToUse": "Showing that the total work is finite although the efficiency of a refrigerator goes to zero. Estimating the least cost of cooling a sample to a temperature close to zero.",
+  "whenNotTo": "As a proof that absolute zero can be reached: the third law rules out a finite process that gets there. For a real refrigerator, which needs many times more work.",
+  "commonMistakes": "Concluding from the falling efficiency of refrigerators that the work is infinite. Leaving out the heat that the body itself gives up.",
+  "validity": "Holds for reversible cooling at constant pressure with surroundings at the starting temperature, and for a body whose entropy is zero at absolute zero.",
+  "symbols": {
+    "W_min": "Least work, per mole.",
+    "T_h": "Temperature of the surroundings and of the body at the start.",
+    "S_h": "Molar entropy of the body at the start, counted from absolute zero.",
+    "H_h": "Molar enthalpy of the body at the start.",
+    "H0": "Molar enthalpy of the body at absolute zero."
+  }
+}

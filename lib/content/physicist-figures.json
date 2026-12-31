@@ -2338,5 +2338,203 @@
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Horology_Bldg._and_Bradley_Hall,_Bradley_Polytechnic_Institute,_Peoria,_Ill_(64732).jpg",
     "modified": "Cropped"
+  },
+  "james-dewar/discourse-1904.avif": {
+    "width": 1200,
+    "height": 678,
+    "credit": "Henry Jamyn Brooks, 1904, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henry_Jamyn_Brooks_-_A_Friday_Evening_Discourse_at_the_Royal_Institution;_Sir_James_Dewar_on_Liquid_Hydrogen,_1904.jpg",
+    "modified": null
+  },
+  "james-dewar/vacuum-flask.avif": {
+    "width": 760,
+    "height": 1200,
+    "credit": "Vera de Kok, 2014",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ri_2014_-_Thermos_flask_-_James_Dewar_(27).jpg",
+    "modified": "Cropped"
+  },
+  "james-dewar/benzene-models-1869.avif": {
+    "width": 884,
+    "height": 1250,
+    "credit": "James Dewar, 1869, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Historic_Benzene_Formula_Dewar_1869_proposals_(original).png",
+    "modified": null
+  },
+  "william-giauque/gadolinium-sulfate.avif": {
+    "width": 1019,
+    "height": 1019,
+    "credit": "Keresluna, 2026",
+    "license": "CC0",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gadolinium(III)_sulfate_octahydrate.jpg",
+    "modified": null
+  },
+  "william-giauque/gilman-hall-plaque.avif": {
+    "width": 1200,
+    "height": 1600,
+    "credit": "Www78, 2005",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilman_Hall_Plaque.jpg",
+    "modified": null
+  },
+  "walther-nernst/neuer-waermesatz-1918.avif": {
+    "width": 1123,
+    "height": 1600,
+    "credit": "Walther Nernst, 1918, Niels Bohr Library & Archives, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nernst-2.jpg",
+    "modified": null
+  },
+  "walther-nernst/nernst-lamp.avif": {
+    "width": 1404,
+    "height": 1040,
+    "credit": "Deutsches Museum",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nernst-Lampe_Type_D.jpg",
+    "modified": null
+  },
+  "walther-nernst/solvay-1911.avif": {
+    "width": 1600,
+    "height": 1135,
+    "credit": "Benjamin Couprie, 1911, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1911_Solvay_conference.jpg",
+    "modified": null
+  },
+  "walther-nernst/neo-bechstein.avif": {
+    "width": 1600,
+    "height": 1067,
+    "credit": "Tylwyth Eldar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piano_Neo-Bechstein_1932_01.jpg",
+    "modified": null
+  },
+  "linus-pauling/passport-refusal-1952.avif": {
+    "width": 900,
+    "height": 1179,
+    "credit": "US Department of State, 1952, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Letter_from_Ruth_B._Shipley,_Chief_Passport_Division,_Department_of_State_(United_States)_to_Linus_Pauling_on_February_14,_1952.jpg",
+    "modified": null
+  },
+  "linus-pauling/alpha-helix-sculpture.avif": {
+    "width": 944,
+    "height": 1200,
+    "credit": "Julian Voss-Andreae, 2004",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:AlphHelixForLinusPauling.jpg",
+    "modified": null
+  },
+  "linus-pauling/dna-triplex.avif": {
+    "width": 857,
+    "height": 1600,
+    "credit": "Thomas Shafee, 2019",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pauling_DNA_triplex.png",
+    "modified": null
+  },
+  "jacob-perkins/piezometer-plate.avif": {
+    "width": 1222,
+    "height": 1600,
+    "credit": "James Basire, for the Philosophical Transactions, 1820",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/jstor-107563",
+    "modified": "Cropped"
+  },
+  "jacob-perkins/printing-press.avif": {
+    "width": 1125,
+    "height": 1600,
+    "credit": "takomabibelot (Jim Kuhn)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Perkins_D_cylinder_printing_press_in_the_British_Library.jpg",
+    "modified": null
+  },
+  "thomas-midgley/lead-warning.avif": {
+    "width": 604,
+    "height": 604,
+    "credit": "Joe Mabel, edited by F. Lamiot",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gas_pump_lead_warningSmall.jpg",
+    "modified": null
+  },
+  "thomas-midgley/freon-sign.avif": {
+    "width": 1280,
+    "height": 931,
+    "credit": "PLBechly",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Neon_sign.jpg",
+    "modified": null
+  },
+  "mario-molina/chlorine-cycle.avif": {
+    "width": 1280,
+    "height": 854,
+    "credit": "WMO and NOAA, Twenty Questions 2018 (R. J. Salawitch and others), vectorised by Mrmw",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ozone_destruction_Cycle.svg",
+    "modified": null
+  },
+  "mario-molina/ozone-hole-1998.avif": {
+    "width": 1280,
+    "height": 1171,
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hole_in_the_Ozone_Layer_Over_Antarctica_-_GPN-2002-000117.jpg",
+    "modified": null
+  },
+  "sherwood-rowland/gas-concentrations.avif": {
+    "width": 928,
+    "height": 598,
+    "credit": "US Environmental Protection Agency, 2024",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Halogenated_gas_concentrations_1978-present.png",
+    "modified": null
+  },
+  "sherwood-rowland/rowland-hall.avif": {
+    "width": 1280,
+    "height": 960,
+    "credit": "Allyunion",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:UC_Irvine_Rowland_Hall.jpg",
+    "modified": null
+  },
+  "heike-kamerlingh-onnes/helium-liquefier.avif": {
+    "width": 1067,
+    "height": 1600,
+    "credit": "Jos van den Broek",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Museum_Boerhaave_-_Helium_Liquefier.jpg",
+    "modified": null
+  },
+  "heike-kamerlingh-onnes/resistance-curves.avif": {
+    "width": 500,
+    "height": 450,
+    "credit": "After Heike Kamerlingh Onnes, 1913",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Electrical_Resistance_Vs_Temperature.png",
+    "modified": null
   }
 }

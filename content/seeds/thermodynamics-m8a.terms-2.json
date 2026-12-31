@@ -1,0 +1,99 @@
+{
+  "glossary": [
+    {
+      "slug": "vapour-compression-cycle",
+      "title": "Vapour-compression cycle",
+      "subtitle": "The loop inside almost every refrigerator and heat pump: a fluid boils where it is cold, is compressed, condenses where it is warm, and returns through a throttle.",
+      "definition": [
+        "The vapour-compression cycle is the loop inside almost every refrigerator, freezer, air conditioner and heat pump. A fluid boils in the cold place and takes in heat. A compressor squeezes the vapour, which condenses in the warm place and gives the heat out. A narrow passage, the throttle, lets the liquid back to the low pressure.",
+        "It works because the boiling point depends on the pressure. Isobutane boils at −25 °C under 0.58 bar and condenses at 40 °C under 5.31 bar. Boiling also carries much more heat than warming: a kilogram takes in 377 kJ when it boils at −25 °C, and only about 15 kJ when its vapour is warmed by ten degrees.",
+        "Between those two temperatures, and with a compressor that wastes 30 % of its work, a kilogram of isobutane takes 225 kJ from the cold side for 117 kJ of work. The coefficient of performance is 1.92, about a third of the limit of 5.9 for a freezer at 255 K in a kitchen at 298 K. The rest is lost in the coils, the throttle and the compressor."
+      ],
+      "history": "Oliver Evans described such a cycle in 1805 without building it. Jacob Perkins patented one in London in 1834, and a machine was built. James Harrison made it a business in Australia in the 1850s, and Carl von Linde built ammonia compressors in 1876. The cycle has stayed the same since, while the fluid in it has changed several times.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "jacob-perkins",
+        "thomas-midgley"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "refrigerators-and-heat-pumps"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "phase-changes-and-latent-heat"
+        }
+      ]
+    },
+    {
+      "slug": "refrigerant",
+      "title": "Refrigerant",
+      "subtitle": "The fluid that carries the heat in a refrigerator or heat pump by boiling on the cold side and condensing on the warm one.",
+      "definition": [
+        "A refrigerant is the fluid that goes round in a refrigerator, air conditioner or heat pump and carries the heat. It boils where it is cold and takes heat in, and condenses where it is warm and gives the heat out.",
+        "It is chosen by the pressures at which it boils at the wanted temperatures, by the room its vapour takes up, and by what it does when it leaks. Isobutane (R-600a) burns, ammonia (R-717) is poisonous, carbon dioxide (R-744) needs high pressure. No fluid is best in every respect.",
+        "The chlorine compounds of the twentieth century, such as R-12, destroy ozone and warm the climate: a kilogram of R-12 counts as 12,500 kg of carbon dioxide over a century. Its successor R-134a spares the ozone but still counts 1,530 times. Many kitchen refrigerators now hold isobutane, which counts for less than carbon dioxide."
+      ],
+      "history": "Early machines ran on ether, later ones on ammonia, sulphur dioxide, carbon dioxide and methyl chloride. At the end of the 1920s Thomas Midgley and his colleagues found Freon, which does not burn and is of little danger to people. In 1974 Mario Molina and Sherwood Rowland showed that such gases destroy ozone. The Montreal Protocol of 1987 began to end their use, and the Kigali Amendment of 2016 limits their chlorine-free successors.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "thomas-midgley"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "refrigerators-and-heat-pumps"
+        }
+      ]
+    },
+    {
+      "slug": "joule-thomson-effect",
+      "title": "Joule–Thomson effect",
+      "subtitle": "The change of temperature of a real gas pressed through a valve or porous plug. Most gases cool, but hydrogen and helium warm at room temperature.",
+      "definition": [
+        "The Joule–Thomson effect is the change of temperature of a gas that is pressed through a narrow valve or a porous plug, from high to low pressure, without exchanging heat. The enthalpy of the gas stays the same. Air that falls from 40 bar to 1 bar cools from 300 K to about 292 K. An ideal gas would not change its temperature at all.",
+        "Two properties of the molecules compete. Their attraction cools the gas as they move apart, and their size does the reverse. The attraction wins in a cold gas. The temperature at which the two cancel is the inversion temperature: at low pressure 607 K for nitrogen, 204 K for hydrogen and 43 K for helium. Below it a gas cools in a valve, above it the gas warms.",
+        "With the cooled gas led back to cool the gas that follows, the small effect is enough to make air liquid. Hydrogen and helium must first be cooled below their inversion temperatures by other means."
+      ],
+      "history": "James Prescott Joule and William Thomson, later Lord Kelvin, found the effect in 1852 with a porous plug. William Hampson and Carl von Linde used it in 1895 to make liquid air. James Dewar made liquid hydrogen with it in 1898, and Heike Kamerlingh Onnes liquid helium in 1908.",
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "james-prescott-joule",
+        "james-dewar"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-approach-to-absolute-zero"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "refrigerators-and-heat-pumps"
+        }
+      ]
+    },
+    {
+      "slug": "dewar-flask",
+      "title": "Dewar flask",
+      "subtitle": "A vessel with two walls and a vacuum between them, usually silvered. It keeps liquid gases cold and, as a vacuum flask, tea hot.",
+      "definition": [
+        "A Dewar flask is a vessel with two walls and a vacuum between them, usually coated with silver. The vacuum stops heat from being carried by air, and the silver reflects heat rays. It slows heat in both directions, so it keeps cold things cold and hot things hot.",
+        "The vacuum has to be very good. As long as molecules collide with each other more often than with the walls, thinner air carries almost as much heat as dense air. For a gap of 5 mm the leak falls steeply only below about 1 Pa, a hundred-thousandth of the pressure of the air.",
+        "What remains is mostly heat that creeps down the neck, where the walls meet. A simple silvered one-litre flask, by calculation, keeps liquid nitrogen for more than three days, but liquid helium for only about 70 minutes. Helium is therefore often shielded further, for example with a jacket of liquid nitrogen."
+      ],
+      "history": "James Dewar made the flask in 1892 and showed it at the Royal Institution on Christmas Day. Adolf Weinhold had described a vessel with a vacuum jacket in 1881. Dewar took no patent. Reinhold Burger patented a flask for everyday use in 1903 and registered the name Thermos in 1904, and Dewar lost a court case over the invention.",
+      "category": "instrument",
+      "relatedPhysicists": [
+        "james-dewar",
+        "heike-kamerlingh-onnes"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-approach-to-absolute-zero"
+        }
+      ]
+    }
+  ]
+}

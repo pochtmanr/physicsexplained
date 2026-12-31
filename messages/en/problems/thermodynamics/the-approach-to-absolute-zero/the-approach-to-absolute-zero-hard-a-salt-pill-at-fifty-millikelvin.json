@@ -1,0 +1,54 @@
+{
+  "statement": "A pill of chrome alum is magnetised to 2.0 T on a helium bath at 1.3 K, then isolated. Its ions feel a residual field of 0.041 T from their neighbours. Find the temperature it would reach with the magnet switched off, and the applied field at which it is at exactly 50 mK.",
+  "steps": {
+    "approach": {
+      "prompt": "What stays constant while the field of the isolated salt is lowered?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The applied field divided by the temperature.",
+          "why": "That is the simple formula. It leaves out the neighbours and would give 0 K with the magnet off."
+        },
+        {
+          "id": "b",
+          "text": "The energy of the spins.",
+          "why": "The energy of each direction depends on the field, so the total changes as the field falls, although the spins do not turn."
+        },
+        {
+          "id": "c",
+          "text": "The temperature, because no heat enters.",
+          "why": "No heat enters, so the entropy is constant. The temperature falls."
+        },
+        {
+          "id": "d",
+          "text": "The total field each ion feels divided by the temperature."
+        }
+      ]
+    },
+    "Boff": {
+      "prompt": "Find the total field each ion feels at the start, in T.",
+      "hint": "The applied and the residual field add as squares: √(B² + b²).",
+      "commonMistakes": [
+        "added the two fields directly"
+      ]
+    },
+    "Tf": {
+      "prompt": "Find the temperature with the magnet switched off, in mK.",
+      "hint": "The total field is then 0.041 T alone.",
+      "commonMistakes": [
+        "set the final field to zero",
+        "used the applied field for one of the two fields and the total for the other"
+      ]
+    },
+    "Bhold": {
+      "prompt": "Find the applied field at which the salt is at 50 mK, in T.",
+      "hint": "First find the total field at 50 mK, then take the residual field out of it, as squares.",
+      "commonMistakes": [
+        "gave the total field, 0.077 T, as the applied field",
+        "subtracted 0.041 T directly"
+      ]
+    }
+  },
+  "finalAnswerProse": "Switched off completely, the magnet leaves the salt at about 26.6 mK. It is at 50 mK when the applied field is about 0.065 T.",
+  "walkthrough": "At the start each ion feels √(2.0² + 0.041²) = 2.0004 T, almost the applied field.\n\nWith the magnet off only 0.041 T is left, so T = 1.3 × 0.041/2.0004 = 26.6 mK.\n\nAt 50 mK the total field is 2.0004 × 0.050/1.3 = 0.0769 T. The applied part is √(0.0769² − 0.041²) = 0.065 T. A real refrigerator stops there and then lowers this last field slowly while the salt soaks up heat, so that the temperature stays at 50 mK."
+}

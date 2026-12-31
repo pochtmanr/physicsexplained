@@ -1,0 +1,55 @@
+{
+  "statement": "An ideal magnetic salt is cooled in repeated steps. Each step starts in a field of 0.10 T and ends with the magnet off. The ions still feel an inner field of 0.041 T, which adds to the applied one as √(B² + b²). The start is at 100 mK. Find the temperature after three steps and the number of steps needed to reach 1.0 µK.",
+  "steps": {
+    "ratio": {
+      "prompt": "What fraction of the temperature does one step leave?",
+      "hint": "The entropy depends only on field over temperature, so the temperature falls in the ratio of the effective fields: b/√(B² + b²).",
+      "commonMistakes": [
+        "divided b by B and forgot the inner field at the start",
+        "turned the fraction upside down"
+      ]
+    },
+    "third": {
+      "prompt": "What is the temperature after three steps, in millikelvin?",
+      "hint": "Multiply 100 mK by the fraction three times.",
+      "commonMistakes": [
+        "multiplied the fraction by 3",
+        "subtracted the same number of millikelvin at each step"
+      ]
+    },
+    "count": {
+      "prompt": "Solve T₀rⁿ = 1.0 µK for n. What number comes out?",
+      "hint": "n = ln(T/T₀)/ln r, with both temperatures in the same unit: 1.0 µK is 0.001 mK.",
+      "commonMistakes": [
+        "mixed millikelvin and microkelvin",
+        "divided the ratio of temperatures by r"
+      ]
+    },
+    "approach": {
+      "prompt": "How many whole steps are needed for 1.0 µK, and how many for absolute zero?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "11 steps, and a few more for zero.",
+          "why": "After 11 steps the salt is still above 1 µK. And no number of further steps gives zero."
+        },
+        {
+          "id": "b",
+          "text": "12 steps, and 24 for zero.",
+          "why": "Twice the number of steps squares the fraction. It gives a temperature near 10 pK, not zero."
+        },
+        {
+          "id": "c",
+          "text": "12 steps, and zero as soon as the field is strong enough.",
+          "why": "A stronger field makes the fraction smaller, but it stays above zero in any finite field."
+        },
+        {
+          "id": "d",
+          "text": "12 steps, and no finite number for zero."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "Each step leaves 0.379 of the temperature. After three steps the salt is at 5.5 mK, and 1.0 µK takes 12 steps. No finite number reaches zero.",
+  "walkthrough": "At the start of a step the effective field is √(0.10² + 0.041²) = 0.108 T, at the end 0.041 T. The entropy depends only on their ratio to the temperature, so each step leaves r = 0.041/0.108 = 0.379 of the temperature.\n\nAfter three steps the temperature is 100 × 0.379³ = 5.46 mK.\n\nFrom 100 mK to 1.0 µK is a factor of 10⁻⁵. So n = ln(10⁻⁵)/ln(0.379) = 11.9, which means 12 whole steps.\n\nThe temperature is multiplied each time by the same number above zero. The result is above zero after any number of steps."
+}

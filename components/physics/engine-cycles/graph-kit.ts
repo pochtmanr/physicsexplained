@@ -68,7 +68,7 @@ export function drawGraph(
   ctx.stroke();
   // A number is written with the decimals its own size needs: 0.1, 1, 10.
   const text = (v: number, all: readonly number[]) =>
-    v === 0 ? "0" : formatTick(v, all[0] === 0 ? all[1] - all[0] : v);
+    v === 0 ? "0" : formatTick(v, all[0] === 0 ? all[1] - all[0] : v).replace("-", "−");
   let end = -Infinity;
   for (const v of ticks.x) {
     if (g.x(v) - u(10) < end) continue;

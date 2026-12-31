@@ -1,0 +1,15 @@
+{
+  "name": "Absolute Entropy with Changes of State",
+  "whatItSolves": "Gives the absolute entropy of a substance that melts, boils or changes its crystal form on the way up from absolute zero. Each change adds its latent heat divided by its temperature.",
+  "whenToUse": "Building the entropy of a liquid or a gas from measured heat capacities and latent heats.",
+  "whenNotTo": "For solids with residual entropy, unless that is added. For a transition without latent heat, such as that at a critical point, which has no term in the sum.",
+  "commonMistakes": "Leaving out one of the changes of state. Dividing the latent heat by the final temperature in place of the temperature of the change. Mixing heat per gram with heat capacity per mole.",
+  "validity": "Holds when each change happens at equilibrium, at constant pressure, and the substance reaches a single lowest state at absolute zero.",
+  "symbols": {
+    "S": "Molar entropy at temperature T.",
+    "T": "Absolute temperature.",
+    "C_p": "Molar heat capacity at constant pressure of the phase that is stable at each temperature.",
+    "L_i": "Molar latent heat of the i-th change of state.",
+    "T_i": "Temperature at which that change takes place."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Residual Entropy from the Number of Ways",
+  "whatItSolves": "Gives the entropy per mole that a solid keeps at absolute zero when each of its molecules has w equally good ways to be frozen in.",
+  "whenToUse": "Estimating a residual entropy from the structure of a crystal. Turning a measured residual entropy into a number of ways for each molecule.",
+  "whenNotTo": "When the ways differ enough in energy for the molecules to settle into the best one. For a glass, whose structure offers no simple count.",
+  "commonMistakes": "Using log base 10. Taking w for the number of arrangements of the whole crystal, which is w multiplied by itself once for each molecule.",
+  "validity": "Holds when all allowed arrangements are equally likely. With w = 1 it gives zero, Planck's form of the third law.",
+  "symbols": {
+    "S0": "Molar entropy at absolute zero.",
+    "R": "Molar gas constant.",
+    "w": "Ways for each molecule. For ice it is about 1.5, for a molecule that can lie either way round it is 2."
+  }
+}

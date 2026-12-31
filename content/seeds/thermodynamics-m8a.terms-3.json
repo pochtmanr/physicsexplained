@@ -1,0 +1,94 @@
+{
+  "glossary": [
+    {
+      "slug": "cryogenics",
+      "title": "Cryogenics",
+      "subtitle": "The making and use of temperatures below about 120 K, or −153 °C, where the gases of the air turn liquid.",
+      "definition": [
+        "Cryogenics is the science and engineering of very low temperatures: how to make them, how to keep them, and what matter does there. By convention it begins at 120 K, or −153 °C. Nitrogen, oxygen, argon, methane, hydrogen, neon and helium all boil below that line.",
+        "The two most important cold liquids are nitrogen, at 77 K, and helium, at 4.2 K. Helium is far harder to keep. A heat leak of one watt boils away 1.4 litres of it in an hour, 63 times as much as of nitrogen, and carrying that heat back to room temperature takes at least 70 watts.",
+        "The cold is made by letting gas expand through a valve and using the cooled gas to chill the gas that follows, and it is kept in vessels with a vacuum in their walls. It serves to separate air, ship natural gas, fuel rockets, cool superconducting magnets and store living cells. Cryonics, the freezing of dead people, is not part of it."
+      ],
+      "history": "Oxygen was first seen as a mist in 1877 and collected in quantity in Kraków in 1883. James Dewar invented his flask in 1892 and liquefied hydrogen in 1898. Heike Kamerlingh Onnes, who made the word “cryogenic” in 1894, liquefied helium in Leiden on 10 July 1908. The limit of 120 K was accepted by an international congress in 1971.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "heike-kamerlingh-onnes",
+        "james-dewar"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-approach-to-absolute-zero"
+        }
+      ]
+    },
+    {
+      "slug": "dilution-refrigerator",
+      "title": "Dilution refrigerator",
+      "subtitle": "A machine that holds a few thousandths of a kelvin without a break, by letting liquid helium-3 dissolve in helium-4.",
+      "definition": [
+        "A dilution refrigerator cools by letting one kind of liquid helium dissolve in another. Below 0.87 K a mixture of helium-3 and helium-4 parts into two layers. An atom of helium-3 that crosses from the rich upper layer into the lower one takes up heat, much as an evaporating atom does.",
+        "Pumping on a cold liquid fails when no vapour is left. Here the lower layer plays the part of the vapour, and it keeps about 6.6% helium-3 even at absolute zero. The helium-3 is pumped out of a warmer pot, the still, and sent round again, so the machine runs without a break.",
+        "The cooling power falls with the square of the temperature: 420 µW at 100 mK and 4.2 µW at 10 mK, for a flow of 500 millionths of a mole per second. The lowest temperature reported is 1.75 mK. Superconducting quantum computers work inside such machines."
+      ],
+      "history": "Heinz London suggested the idea in 1951, and worked out a design with G. R. Clarke and E. Mendoza in 1962. P. Das, Rudolf de Bruyn Ouboter and K. W. Taconis in Leiden published the first machine in 1965 and reported 0.22 K.",
+      "category": "instrument",
+      "relatedPhysicists": [],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-approach-to-absolute-zero"
+        }
+      ]
+    },
+    {
+      "slug": "third-law-of-thermodynamics",
+      "title": "Third law of thermodynamics",
+      "subtitle": "A perfect crystal has no entropy at absolute zero, and no finite number of steps leads there.",
+      "definition": [
+        "The third law of thermodynamics says that the entropy of a perfect crystal is zero at absolute zero, where only one arrangement of its atoms is left. It also says that nothing can be cooled to absolute zero in a finite number of steps.",
+        "The law gives entropy a starting point. Add up the heat put into a substance, divided by the temperature at which it goes in, from absolute zero upwards, and the sum is its entropy. A mole of copper has 33.15 J/K at 298.15 K. The sum is finite because heat capacity goes to zero in the cold.",
+        "The law holds for things in internal equilibrium. Glass and ordinary ice keep some entropy, because their atoms or protons became stuck in disorder. The law does not follow from the first two, nor from the growing cost of cooling: the least work that would take a mole of copper to absolute zero is finite, 4.88 kJ."
+      ],
+      "history": "The law grew from the heat theorem that Walther Nernst published in 1906. Max Planck set the entropy itself to zero in 1911. In 1912 Nernst stated that absolute zero cannot be reached in a finite number of steps. The two forms can be proved from each other only with extra assumptions.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "walther-nernst",
+        "max-planck",
+        "william-giauque"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-third-law"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-approach-to-absolute-zero"
+        }
+      ]
+    },
+    {
+      "slug": "nernst-theorem",
+      "title": "Nernst's heat theorem",
+      "subtitle": "Near absolute zero a change between two states of a solid or liquid no longer changes the entropy.",
+      "definition": [
+        "Nernst's heat theorem says that the entropy change of any process between equilibrium states of solids or liquids goes to zero as the temperature goes to absolute zero.",
+        "Walther Nernst wanted to calculate chemical equilibria from heat. The first two laws link the heat of a change to the greatest work it can do, but they leave one constant open. The theorem fixes it: the curves of heat and work touch at absolute zero and both start level. For the two crystals of sulphur, heat alone then gives a change point of 369.5 K. The direct measurement gave 368.4 K.",
+        "The theorem speaks of differences. That the entropy itself is zero is a further step, taken by Max Planck. Glasses do not obey the theorem, because they are not in equilibrium: silica glass keeps 4.6 J/(mol·K) more than quartz."
+      ],
+      "history": "Nernst presented the theorem in Göttingen on 23 December 1905 and it was printed in 1906. His institute in Berlin tested it for more than ten years by measuring heat capacities in the cold, and the results supported the quantum theory. He received the Nobel Prize in Chemistry for 1920. Francis Simon later added the condition of internal equilibrium.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "walther-nernst",
+        "max-planck"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-third-law"
+        }
+      ]
+    }
+  ]
+}

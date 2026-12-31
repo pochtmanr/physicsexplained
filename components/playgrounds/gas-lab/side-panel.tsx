@@ -65,6 +65,7 @@ const TOPICS = {
     { key: "work", href: "/thermodynamics/work-and-pv-diagrams" },
     { key: "processes", href: "/thermodynamics/isothermal-and-adiabatic-processes" },
     { key: "engines", href: "/thermodynamics/heat-engines-and-carnot" },
+    { key: "refrigerators", href: "/thermodynamics/refrigerators-and-heat-pumps" },
     { key: "entropy", href: "/thermodynamics/entropy-and-the-clausius-inequality" },
   ],
 } as const;

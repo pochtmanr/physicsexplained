@@ -1,0 +1,59 @@
+{
+  "statement": "A house needs 8.0 kW of heat on a day when the air outdoors is at 273 K. A heat pump delivers it to heating water at 308 K, and its coefficient of performance is 40 % of the Carnot limit. Find the limit, the real coefficient of performance, the electric power, and the heat drawn from the outdoor air each second.",
+  "steps": {
+    "approach": {
+      "prompt": "Which two temperatures set the limit?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "That of the outdoor air and that of the heating water."
+        },
+        {
+          "id": "b",
+          "text": "That of the outdoor air and that of the rooms.",
+          "why": "The machine gives its heat to the water, which is warmer than the rooms. It has to lift the heat that far."
+        },
+        {
+          "id": "c",
+          "text": "Only that of the heating water.",
+          "why": "The bill is for the lift, so it depends on where the heat starts as well."
+        },
+        {
+          "id": "d",
+          "text": "None: a heat pump is an electric heater with a fan.",
+          "why": "An electric heater turns electricity into heat. A heat pump brings in heat from outside as well."
+        }
+      ]
+    },
+    "limit": {
+      "prompt": "Find the Carnot limit for this heat pump.",
+      "hint": "Th/(Th − Tc).",
+      "commonMistakes": [
+        "put Tc on top, getting 7.8, which is the limit as a refrigerator"
+      ]
+    },
+    "cop": {
+      "prompt": "Find its real coefficient of performance.",
+      "hint": "40 % of the limit.",
+      "commonMistakes": [
+        "took 40 % of the refrigerator's limit"
+      ]
+    },
+    "P": {
+      "prompt": "Find the electric power, in kilowatts.",
+      "hint": "Power = heat delivered per second divided by the coefficient of performance.",
+      "commonMistakes": [
+        "multiplied instead of dividing"
+      ]
+    },
+    "Q_out": {
+      "prompt": "Find the heat drawn from the outdoor air each second, in kilowatts.",
+      "hint": "What the house receives, less the electric power.",
+      "commonMistakes": [
+        "divided 8 kW by the limit as a refrigerator"
+      ]
+    }
+  },
+  "finalAnswerProse": "The limit is 8.80 and the machine reaches 3.52. It takes 2.27 kW of electric power and draws 5.73 kW from the cold air.",
+  "walkthrough": "The heat goes from air at 273 K to water at 308 K. The limit for a heat pump is 308/(308 − 273) = 8.80.\n\nThe machine reaches 0.40 × 8.80 = 3.52.\n\nThe house needs 8.0 kW, so the electric power is 8.0/3.52 = 2.27 kW. An electric heater would take the full 8.0 kW.\n\nThe rest, 8.0 − 2.27 = 5.73 kW, comes from outdoors. Air at the freezing point still has plenty of heat to give: it only has to meet something colder, and the fluid in the outdoor coil is."
+}

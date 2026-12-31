@@ -315,8 +315,8 @@ export const absoluteZero: TermArticle = {
       year: "1908",
       title: { en: "Helium turns liquid", he: "ההליום הופך לנוזל" },
       text: {
-        en: "On 10 July [[person:heike-kamerlingh-onnes|Heike Kamerlingh Onnes]] liquefies the last gas that had resisted, in Leiden. By pumping on the liquid he gets down to about 1.5 K.",
-        he: "ב־10 ביולי [[person:heike-kamerlingh-onnes|הייקה קמרלינג אונס]] מנזל בליידן את הגז האחרון שעוד עמד בכך. בשאיבת האדים מעל הנוזל הוא יורד עד ⁦1.5 K⁩ בערך.",
+        en: "On 10 July [[person:heike-kamerlingh-onnes|Heike Kamerlingh Onnes]] liquefies the last gas that had resisted, in Leiden. By pumping on the liquid he gets down to about 1.7 K the same day.",
+        he: "ב־10 ביולי [[person:heike-kamerlingh-onnes|הייקה קמרלינג אונס]] מנזל בליידן את הגז האחרון שעוד עמד בכך. בשאיבת האדים מעל הנוזל הוא יורד עוד באותו יום עד ⁦1.7 K⁩ בערך.",
       },
     },
     {

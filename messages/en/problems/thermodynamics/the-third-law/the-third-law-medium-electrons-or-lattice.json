@@ -1,0 +1,54 @@
+{
+  "statement": "At low temperature the heat capacity of copper has two parts: γT from the conduction electrons, with γ = 0.695 mJ/(mol·K²), and Debye's T³ law from the lattice, with a Debye temperature of 343 K. Find both at 2.0 K, and the temperature at which they are equal. Use R = 8.314 J/(mol·K).",
+  "steps": {
+    "electrons": {
+      "prompt": "What is the electrons' part at 2.0 K, in mJ/(mol·K)?",
+      "hint": "Multiply γ by the temperature.",
+      "commonMistakes": [
+        "divided γ by the temperature"
+      ]
+    },
+    "lattice": {
+      "prompt": "What is the lattice's part at 2.0 K, in mJ/(mol·K)?",
+      "hint": "C = (12π⁴/5) R (T/θ)³. The factor in front of the bracket is 1944 J/(mol·K).",
+      "commonMistakes": [
+        "forgot the cube",
+        "left the result in joules"
+      ]
+    },
+    "equal": {
+      "prompt": "At what temperature are the two parts equal?",
+      "hint": "Set γT = (12π⁴/5) R T³/θ³ and divide by T. Then T² = 5γθ³/(12π⁴R), with γ in J/(mol·K²).",
+      "commonMistakes": [
+        "took a cube root in place of a square root",
+        "used γ in millijoules together with R in joules"
+      ]
+    },
+    "approach": {
+      "prompt": "What happens to the two parts as the temperature goes to zero?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Both vanish, and the lattice's part vanishes faster."
+        },
+        {
+          "id": "b",
+          "text": "Only the lattice's part vanishes; the electrons keep theirs.",
+          "why": "γT is proportional to T, so it goes to zero as well. It just does so more slowly."
+        },
+        {
+          "id": "c",
+          "text": "They become equal.",
+          "why": "They are equal at one temperature only. Below it the ratio of the electrons' part to the lattice's grows as 1/T²."
+        },
+        {
+          "id": "d",
+          "text": "Both approach 3R.",
+          "why": "That is the value for warm solids. In the cold the motions freeze out, and the heat capacity must vanish."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "At 2.0 K the electrons contribute 1.39 mJ/(mol·K) and the lattice 0.385 mJ/(mol·K). The two are equal at 3.8 K.",
+  "walkthrough": "The electrons give 0.695 × 2.0 = 1.39 mJ/(mol·K).\n\nFor the lattice (12π⁴/5) R = 1944 J/(mol·K), and (2.0/343)³ = 1.98 × 10⁻⁷. The product is 3.85 × 10⁻⁴ J/(mol·K), or 0.385 mJ/(mol·K).\n\nThe two are equal when γ = 1944 T²/θ³, which gives T = √(0.000695 × 343³/1944) = 3.80 K.\n\nBelow that temperature the electrons dominate. Both parts go to zero, as they must if the entropy is to have a finite starting value."
+}

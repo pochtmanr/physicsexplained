@@ -1,0 +1,47 @@
+{
+  "statement": "Heating from absolute zero to 368.3 K gives a mole of rhombic sulphur an entropy of 37.015 J/K, and a mole of monoclinic sulphur 38.103 J/K. At 368.3 K the first form changes into the second. How much heat does the change of 2.0 mol take up, if both forms have the same entropy at absolute zero?",
+  "steps": {
+    "gap": {
+      "prompt": "By how much is the molar entropy of the monoclinic form higher at 368.3 K?",
+      "hint": "Both sums start from the same value, so it cancels in the difference.",
+      "commonMistakes": [
+        "added the two entropies",
+        "divided the entropies by the temperature"
+      ]
+    },
+    "heat": {
+      "prompt": "How much heat does the change of 2.0 mol take up?",
+      "hint": "At constant temperature Q = T ΔS. Multiply by the number of moles.",
+      "commonMistakes": [
+        "forgot that there are 2.0 mol",
+        "used 95.15, the temperature in degrees Celsius"
+      ]
+    },
+    "approach": {
+      "prompt": "Suppose a careful measurement of the heat had given twice this value. What would follow?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The first law would be wrong.",
+          "why": "Energy is conserved whatever the entropies are. The heat of the change is measured, not derived from the first law."
+        },
+        {
+          "id": "b",
+          "text": "The heat capacities would have to be negative.",
+          "why": "The heat capacities are measured and positive. The disagreement would lie in the starting values."
+        },
+        {
+          "id": "c",
+          "text": "The two forms would have different entropies at absolute zero, against Nernst's theorem."
+        },
+        {
+          "id": "d",
+          "text": "The change would happen at twice the temperature.",
+          "why": "The temperature of the change is measured directly. A larger heat at the same temperature means a larger entropy difference."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The change takes up about 801 J. Measured directly it is 401 J for each mole, which confirms Nernst's theorem for sulphur.",
+  "walkthrough": "If the entropies at absolute zero are equal, the difference at 368.3 K is the difference of what heating has added: 38.103 − 37.015 = 1.088 J/(mol·K).\n\nThe change happens at constant temperature, so the heat is T ΔS = 368.3 × 1.088 = 401 J for each mole and 801 J for 2.0 mol.\n\nThe heat of the change has also been measured directly, and is 401 J/mol. The two results come from different experiments. They agree only because the two forms start from the same entropy."
+}

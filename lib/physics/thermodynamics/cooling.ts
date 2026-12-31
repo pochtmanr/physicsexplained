@@ -1,10 +1,8 @@
 /**
- * FIG.26 THE APPROACH TO ABSOLUTE ZERO — pure-TS helpers.
- *
- * Heike Kamerlingh Onnes, Leiden, 10 July 1908: helium liquefies at 4.2 K.
- * His laboratory motto — *Door meten tot weten*, "through measurement to
- * knowledge" — is carved over the door. For decades the coldest place in the
- * known universe was a Dutch workbench.
+ * FIG.29 THE APPROACH TO ABSOLUTE ZERO — Joule–Thomson expansion and the
+ * spin-½ model of magnetic cooling. The timeline, the measured inversion
+ * temperatures and laser cooling are in cold-frontier.ts, the salt of the
+ * magnetic refrigerator in magnetic-cooling.ts.
  *
  * This module carries the two pieces of physics the cold frontier runs on:
  *
@@ -79,7 +77,7 @@ export function jouleThomsonCoefficient(tK: number, gas: JTGas): number {
  * cools. This single number is why the cascade existed.
  *
  * Air's inversion temperature is far above room temperature, so Linde could
- * simply throttle it. Hydrogen's is ~205 K and helium's ~45 K, both *below*
+ * simply throttle it. Hydrogen's is 204 K and helium's 43 K when measured, both *below*
  * room temperature, so throttling them warm does nothing but heat them up.
  * Each had to be pre-cooled below its own inversion point first — by the
  * previous cryogen in the chain.
@@ -110,12 +108,10 @@ export function throttlingTemperatureChange(
 }
 
 /**
- * The gases of the cascade, in the order they fell. Van der Waals constants
- * are the standard tabulated values; inversion temperatures computed from them
- * reproduce the textbook figures to within the model's accuracy (the van der
- * Waals estimate runs high — helium's true maximum inversion temperature is
- * ~45 K — but the *ordering* and the sign changes, which are what matter here,
- * are right).
+ * The gases of the cascade, in the order they fell, with the tabulated van der
+ * Waals constants. The formula gives inversion temperatures of 852, 224 and
+ * 35 K for N₂, H₂ and He, against 607, 204 and 43 K measured: rough values,
+ * in the right order.
  */
 export const JT_GASES: readonly JTGas[] = [
   {
@@ -283,9 +279,8 @@ export function effectiveField(
  *   2. Decouple: break the thermal link. Nothing changes yet — this is the
  *      step that makes the next one adiabatic.
  *   3. Demagnetise adiabatically: turn the field down at constant entropy.
- *      The spins re-randomise, and the entropy they take back has to come from
- *      somewhere — it comes out of the lattice vibrations, i.e. out of the
- *      temperature. T plunges to T_i·B_f/B_i.
+ *      The order of the spins stays as it is, because S depends on B/T alone,
+ *      so T falls with B: to T_i·B_f/B_i while B is far above the residual field.
  */
 export function demagnetisationCycle(
   tInitial: number,
@@ -330,153 +325,7 @@ export function demagnetisationCycle(
       bTesla: bFinal,
       tK: tFinal,
       entropy: sAt(bFinal, tFinal),
-      note: "Demagnetise adiabatically: the spins re-randomise, and the entropy they reclaim is paid for out of the lattice vibrations. The temperature plunges.",
+      note: "Demagnetise adiabatically: the entropy of the spins stays the same, so the temperature falls with the field.",
     },
   ];
 }
-
-// ── The cold frontier, as a timeline ──────────────────────────────────────
-
-/** One milestone on the road down. */
-export interface ColdMilestone {
-  /** Year achieved. */
-  year: number;
-  /** Temperature reached, K. */
-  tK: number;
-  /** What was cooled, or what the record was. */
-  label: string;
-  /** The technique that got there. */
-  technique: string;
-  /** Who, and the one-line story. */
-  note: string;
-}
-
-/**
- * "Coldest achieved" from 1877 to the 2010s. The span is eleven orders of
- * magnitude, 90 K down to ~10⁻¹⁰ K, which is why the scene plots it
- * logarithmically — and why the curve never touches the axis.
- *
- * Note the pattern: each entry is not an improvement on the last one's method
- * but a *replacement* of it. Every factor of a thousand cost a new idea,
- * because the old technique's own physics ran out. That is the third law
- * showing up as a history of engineering.
- */
-export const COLD_MILESTONES: readonly ColdMilestone[] = [
-  {
-    year: 1877,
-    tK: 90,
-    label: "Liquid oxygen",
-    technique: "Cascade + expansion",
-    note: "Louis Cailletet in Paris and Raoul Pictet in Geneva produced a mist of liquid oxygen within days of each other — the first of the 'permanent gases' to fall.",
-  },
-  {
-    year: 1883,
-    tK: 77,
-    label: "Liquid nitrogen",
-    technique: "Cascade cooling",
-    note: "Wróblewski and Olszewski in Kraków collected liquid nitrogen in a measurable quantity — the first stable pool of a permanent gas rather than a fleeting mist.",
-  },
-  {
-    year: 1898,
-    tK: 20,
-    label: "Liquid hydrogen",
-    technique: "Joule–Thomson + pre-cooling",
-    note: "James Dewar at the Royal Institution. Hydrogen warms on throttling at room temperature, so he pre-cooled it below its 205 K inversion point first — and kept it in the vacuum flask he had invented in 1892.",
-  },
-  {
-    year: 1908,
-    tK: 4.2,
-    label: "Liquid helium",
-    technique: "Joule–Thomson + hydrogen pre-cooling",
-    note: "Kamerlingh Onnes in Leiden, 10 July. The last gas to fall. Three years later, in the same cold liquid, he found the resistance of mercury drop to exactly zero — superconductivity.",
-  },
-  {
-    year: 1922,
-    tK: 0.83,
-    label: "Pumped helium",
-    technique: "Evaporative cooling",
-    note: "Onnes again, pumping on the vapour above liquid helium to drive evaporation. Below ~1 K the vapour pressure collapses and the method stalls — the first hard floor.",
-  },
-  {
-    year: 1933,
-    tK: 0.25,
-    label: "Paramagnetic salt",
-    technique: "Adiabatic demagnetisation",
-    note: "William Giauque at Berkeley, realising Debye's 1926 proposal. Broke the millikelvin barrier and won the 1949 Nobel in chemistry.",
-  },
-  {
-    year: 1956,
-    tK: 1e-3,
-    label: "Millikelvin",
-    technique: "Adiabatic demagnetisation",
-    note: "Successive demagnetisation stages, each starting where the last stopped. The staircase converges — every step costs more and buys less.",
-  },
-  {
-    year: 1965,
-    tK: 1e-2,
-    label: "Continuous millikelvin",
-    technique: "³He/⁴He dilution refrigeration",
-    note: "Not a record but a revolution: the first fridge to hold millikelvin *continuously* instead of for one shot. It is the standard platform under every quantum computer today.",
-  },
-  {
-    year: 1995,
-    tK: 1.7e-7,
-    label: "Bose–Einstein condensate",
-    technique: "Laser + evaporative cooling",
-    note: "Cornell and Wieman in Boulder, 170 nanokelvin — cold enough for a new state of matter to appear.",
-  },
-  {
-    year: 1997,
-    tK: 1e-6,
-    label: "Optical molasses",
-    technique: "Laser cooling",
-    note: "Chu, Cohen-Tannoudji, and Phillips share the Nobel. Photon recoil drains kinetic energy from atoms directly, reaching microkelvin — colder than interstellar space, which sits at 2.7 K.",
-  },
-  {
-    year: 2003,
-    tK: 4.5e-10,
-    label: "Sodium gas",
-    technique: "Magnetic trap + evaporation",
-    note: "Ketterle's group at MIT: 450 picokelvin, half a billionth of a degree.",
-  },
-  {
-    year: 2015,
-    tK: 5e-10,
-    label: "Optical lattice",
-    technique: "Laser cooling in a lattice",
-    note: "Sub-nanokelvin, and still not zero. Eleven orders of magnitude below the first liquid oxygen, and the floor is no nearer than when Onnes started.",
-  },
-];
-
-/** The coldest milestone on record. */
-export function coldestMilestone(): ColdMilestone {
-  return COLD_MILESTONES.reduce((a, b) => (b.tK < a.tK ? b : a));
-}
-
-/**
- * The record envelope: the coldest temperature achieved *as of* each milestone,
- * i.e. the running minimum in year order.
- *
- * Not every milestone is a record. Dilution refrigeration (1965) runs warmer
- * than the demagnetisation records that preceded it but was the first to hold
- * millikelvin *continuously*; laser cooling (1997) is warmer than the 1995
- * condensate but is the technique that made it reachable. Plotting a
- * "coldest achieved" line straight through those points would draw an upward
- * tick that never happened — the record never went back up. The envelope is
- * what descends monotonically; the milestones sit on or above it.
- */
-export function recordEnvelope(): { milestone: ColdMilestone; envelopeK: number; isRecord: boolean }[] {
-  let best = Infinity;
-  return COLD_MILESTONES.map((m) => {
-    const isRecord = m.tK < best;
-    if (isRecord) best = m.tK;
-    return { milestone: m, envelopeK: best, isRecord };
-  });
-}
-
-/**
- * The temperature of the cosmic microwave background, K — the ambient
- * temperature of empty space, and the number every laboratory cryostat has
- * beaten since the 1930s. Deep space is not cold by laboratory standards.
- */
-export const CMB_TEMPERATURE = 2.725;

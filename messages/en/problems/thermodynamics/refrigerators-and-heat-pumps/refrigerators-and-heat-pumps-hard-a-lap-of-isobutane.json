@@ -1,0 +1,73 @@
+{
+  "statement": "In a refrigerator, one kilogram of isobutane has an enthalpy of 408.5 kJ as it leaves the evaporator (point 1), 525.2 kJ after the compressor (point 2) and 183.8 kJ after the condenser (point 3). At the evaporating temperature the pure liquid has 31.9 kJ and the pure vapour 408.5 kJ. The machine has to remove 120 W from the box. Find the heat taken in and the work per kilogram, the coefficient of performance, the flow of isobutane, the power of the compressor, and the share of vapour after the throttle.",
+  "steps": {
+    "approach": {
+      "prompt": "What is the enthalpy just after the throttle, at point 4?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "That of the pure liquid at the evaporating temperature, 31.9 kJ.",
+          "why": "The liquid does cool to that temperature, but part of it boils to do so. The mixture keeps the enthalpy it had."
+        },
+        {
+          "id": "b",
+          "text": "That of the vapour, 408.5 kJ.",
+          "why": "It reaches that value only at the end of the evaporator, after taking in heat from the box."
+        },
+        {
+          "id": "c",
+          "text": "Halfway between points 1 and 3.",
+          "why": "Nothing averages them. The throttle has one stream going in and one coming out."
+        },
+        {
+          "id": "d",
+          "text": "The same as before the throttle, 183.8 kJ."
+        }
+      ]
+    },
+    "q": {
+      "prompt": "Find the heat one kilogram takes from the box, in kJ/kg.",
+      "hint": "It enters the evaporator with the enthalpy of point 3 and leaves with that of point 1.",
+      "commonMistakes": [
+        "used the full latent heat, 376.6 kJ/kg"
+      ]
+    },
+    "w": {
+      "prompt": "Find the work done on one kilogram, in kJ/kg.",
+      "hint": "The rise in enthalpy across the compressor.",
+      "commonMistakes": [
+        "took the difference between points 2 and 3, which is the heat given out"
+      ]
+    },
+    "cop": {
+      "prompt": "Find the coefficient of performance as a refrigerator.",
+      "hint": "Heat taken in divided by work.",
+      "commonMistakes": [
+        "divided the heat given out by the work, getting 2.93"
+      ]
+    },
+    "m": {
+      "prompt": "Find the flow of isobutane, in grams per second.",
+      "hint": "120 J each second, with 224.7 J for each gram.",
+      "commonMistakes": [
+        "divided by the latent heat"
+      ]
+    },
+    "P": {
+      "prompt": "Find the power of the compressor, in watts.",
+      "hint": "The flow times the work per gram, or the 120 W divided by the coefficient of performance.",
+      "commonMistakes": [
+        "multiplied 120 W by the coefficient of performance"
+      ]
+    },
+    "x": {
+      "prompt": "What share of the mass is vapour after the throttle, in per cent?",
+      "hint": "The enthalpy of the mixture lies between those of liquid and vapour in proportion to the share.",
+      "commonMistakes": [
+        "divided h3 by h1, leaving out the liquid's enthalpy"
+      ]
+    }
+  },
+  "finalAnswerProse": "Each kilogram takes in 224.7 kJ for 116.7 kJ of work, a coefficient of performance of 1.93. It takes 0.534 g of isobutane per second and 62.3 W. After the throttle 40.3 % of the mass is already vapour.",
+  "walkthrough": "The throttle exchanges no heat and no work, so the enthalpy at point 4 equals that at point 3.\n\nHeat taken in: 408.5 − 183.8 = 224.7 kJ/kg. Work: 525.2 − 408.5 = 116.7 kJ/kg. The coefficient of performance is 224.7/116.7 = 1.93.\n\nTo remove 120 W the machine has to send round 120/224.7 = 0.534 g each second. The compressor needs 0.534 × 116.7 = 62.3 W, the same as 120/1.93.\n\nA share x of vapour has the enthalpy 31.9 + x (408.5 − 31.9). Set this equal to 183.8, and x = 151.9/376.6 = 0.403.\n\nSo two fifths of the fluid have boiled before they reach the box, only to cool the rest. That is one price of the throttle."
+}

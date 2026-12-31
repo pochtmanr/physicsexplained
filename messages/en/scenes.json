@@ -32898,5 +32898,1711 @@
       },
       "limits": "The fluid is held at its critical density. The power law is exact only close to the critical point. At tens of kelvins the line is a guide, and there the length is about the size of a molecule. On Earth the weight of the fluid spoils the uniform density within the last millikelvins."
     }
+  },
+  "reverseCarnot": {
+    "aria": "A graph of temperature against entropy. A rectangle marks Carnot's cycle run backwards: down, across at the cold temperature, up, and back across at the warm temperature. The hatched area below it is heat taken in, the area inside is work. Two bars under or beside the graph show the heat delivered for one joule of work, for an ideal and for a real machine.",
+    "entropy": "entropy",
+    "heatInMark": "heat in",
+    "workMark": "work",
+    "perJoule": "heat out per joule of work",
+    "ideal": "ideal",
+    "realRow": "real",
+    "gas": "gas now at",
+    "heatIn": "heat from the cold",
+    "work": "work",
+    "heatOut": "heat to the warm",
+    "limits": "limit, fridge / pump",
+    "real": "real, fridge / pump",
+    "cold": "Cold space",
+    "hot": "Warm surroundings",
+    "share": "Share of the limit",
+    "guide": {
+      "items": {
+        "gas": {
+          "label": "Temperature of the gas",
+          "text": "The point on the loop. It falls and rises on the two dashed legs, where no heat crosses, and stays put on the two solid ones."
+        },
+        "heatIn": {
+          "label": "Heat from the cold space",
+          "text": "The hatched area under the cold leg: the cold temperature times the change of entropy."
+        },
+        "work": {
+          "label": "Work",
+          "text": "The area inside the loop, between the two temperatures. It is the smallest work that can lift this heat."
+        },
+        "heatOut": {
+          "label": "Heat to the warm side",
+          "text": "Both areas together: the heat from the cold space plus the work."
+        },
+        "limits": {
+          "label": "Limit as fridge and as pump",
+          "text": "The largest possible heat taken in, and heat delivered, for each joule of work. The upper bar shows them: the first block is the joule of work, the rest is heat from the cold space."
+        },
+        "real": {
+          "label": "Real machine",
+          "text": "The same two numbers for a machine that reaches only part of the refrigerator's limit. The step between them is still exactly 1."
+        },
+        "cold": {
+          "label": "Cold space",
+          "text": "Temperature of the freezer, or of the outdoor air for a heat pump. It goes from 10 K to 279 K."
+        },
+        "hot": {
+          "label": "Warm surroundings",
+          "text": "Temperature of the kitchen, or of the heated room."
+        },
+        "share": {
+          "label": "Share of the limit",
+          "text": "How close the real machine comes to the refrigerator's limit. It changes the lower bar only."
+        },
+        "scrub": {
+          "label": "Time slider",
+          "text": "Moves the gas round the loop, three seconds for each leg."
+        }
+      },
+      "formulas": {
+        "areas": "Heat exchanged reversibly at one temperature is that temperature times the change of entropy.",
+        "fridge": "Heat taken from the cold space, divided by the work.",
+        "pump": "Heat delivered, divided by the work. The work arrives on the warm side too."
+      },
+      "try": {
+        "1": "Start at 255 K and 298 K. 1000 J from the freezer costs 169 J, and 1169 J reach the kitchen: ratings of 5.9 and 6.9.",
+        "2": "Set the share of the limit to 20 %, then to 100 %. The lower bar changes from 1.2 + 1 to 5.9 + 1. The step of one stays.",
+        "3": "Set 273 K and 293 K, a house at 20 °C in air at 0 °C. As a heat pump the limit is 14.7.",
+        "4": "Cool the cold space to 90 K, then to 10 K. The rating falls to 0.43 and to 0.03, and almost everything the kitchen receives is work."
+      },
+      "limits": "The loop is ideal: no friction, and heat crosses without any difference in temperature, which would take forever. The change of entropy is kept the same at every setting, so the heat taken in shrinks with the temperature. The speed of the lap has no physical meaning. A real machine reaches a different share of the limit at different temperatures; the slider sets it by hand."
+    }
+  },
+  "vapourCompression": {
+    "aria": "The circuit of a refrigerator, a closed rectangle of pipe. Its lower side, the evaporator, lies in a cold box; the upper side, the condenser, is in the kitchen. A compressor sits in the pipe going up, a throttle in the pipe coming down. The filled part of the pipe shows how much of the fluid is liquid. Arrows show heat entering below, work at the compressor and heat leaving above.",
+    "kitchen": "kitchen",
+    "box": "cold box",
+    "throttle": "throttle",
+    "heatIn": "heat in",
+    "work": "work",
+    "heatOut": "heat out",
+    "cop": "heat in / work",
+    "share": "share of the limit",
+    "pressures": "low / high pressure",
+    "discharge": "after the compressor",
+    "flash": "vapour after the throttle",
+    "gwp": "warming, CO₂ = 1",
+    "ozone": "ozone damage, CFC-11 = 1",
+    "hazard": "if it leaks indoors",
+    "fluid": "refrigerant",
+    "cold": "Boils at",
+    "hot": "Condenses at",
+    "fluids": {
+      "ammonia": "Ammonia",
+      "r12": "Freon-12",
+      "r134a": "R-134a",
+      "isobutane": "Isobutane",
+      "propane": "Propane"
+    },
+    "hazards": {
+      "ammonia": "poisonous",
+      "r12": "little danger",
+      "r134a": "little danger",
+      "isobutane": "flammable",
+      "propane": "flammable"
+    },
+    "guide": {
+      "items": {
+        "heatIn": {
+          "label": "Heat in",
+          "text": "Heat that one kilogram takes from the cold box in one lap, while it boils in the evaporator."
+        },
+        "work": {
+          "label": "Work",
+          "text": "Work of the compressor on one kilogram. A loss-free compressor would need 70 % of it."
+        },
+        "heatOut": {
+          "label": "Heat out",
+          "text": "Heat that one kilogram gives to the kitchen in the condenser: heat in plus work. The arrows are as thick as the energies they stand for."
+        },
+        "cop": {
+          "label": "Heat in divided by work",
+          "text": "The coefficient of performance of this machine as a refrigerator."
+        },
+        "share": {
+          "label": "Share of the limit",
+          "text": "Compared with Carnot's 5.9 for a box at −18 °C in a kitchen at 25 °C."
+        },
+        "pressures": {
+          "label": "Low and high pressure",
+          "text": "The pressures at which this fluid boils and condenses at the temperatures you chose. Below 1 bar air leaks in; far above it the pipes must be strong."
+        },
+        "discharge": {
+          "label": "After the compressor",
+          "text": "Temperature of the vapour at point 2. It is higher than the condensing temperature, and the vapour has to cool before it can condense."
+        },
+        "flash": {
+          "label": "Vapour after the throttle",
+          "text": "Share of the mass that has already turned into vapour at point 4. This part can no longer boil in the evaporator."
+        },
+        "gwp": {
+          "label": "Warming",
+          "text": "How much a kilogram released warms the climate over 100 years, compared with a kilogram of CO₂."
+        },
+        "ozone": {
+          "label": "Ozone damage",
+          "text": "How much ozone a kilogram destroys, compared with a kilogram of CFC-11, another gas of the Freon family. These are the figures of the Montreal Protocol."
+        },
+        "hazard": {
+          "label": "If it leaks indoors",
+          "text": "The main danger to people in the room from the usual small amounts. In the safety standard ASHRAE 34, Freon-12 and R-134a are in the class with the least danger, neither poisonous nor able to spread a flame."
+        },
+        "fluid": {
+          "label": "Refrigerant",
+          "text": "The fluid in the pipes. It changes the pressures and energies as well as what a leak would do."
+        },
+        "cold": {
+          "label": "Boiling temperature",
+          "text": "Temperature of the fluid in the evaporator. It has to be below that of the box."
+        },
+        "hot": {
+          "label": "Condensing temperature",
+          "text": "Temperature at which the fluid condenses. It has to be above that of the kitchen."
+        }
+      },
+      "formulas": {
+        "cop": "Enthalpy per kilogram at the numbered points. Leaving the condenser and leaving the throttle it is the same.",
+        "balance": "The first law for one lap."
+      },
+      "try": {
+        "1": "Start with isobutane, −25 °C and 40 °C. Each kilogram takes 225 kJ from the box for 117 kJ of work: 1.92, or 32 % of the limit.",
+        "2": "Choose ammonia. A kilogram now carries 1040 kJ, but the vapour leaves the compressor at 209 °C, and the high pressure is 15.5 bar instead of 5.31.",
+        "3": "Compare the ratings of all five fluids at these temperatures. They lie between 1.86 and 2.03: the refrigerant is chosen for pressure and safety more than for economy.",
+        "4": "With isobutane, let it boil at −20 °C and condense at 30 °C. The rating rises to 2.82. This is what larger coils and a clean condenser do."
+      },
+      "limits": "Pressures and energies come from the published equations for each fluid, evaluated with the program CoolProp. The vapour enters the compressor just boiled and the liquid leaves the condenser just condensed; the compressor needs 1/0.7 of the ideal work, and the pipes lose nothing. Real machines warm the vapour a little before they compress it. The specks move at one speed all round, while the real vapour goes much faster than the liquid. The filled part of the pipe shows mass, not volume. Carbon dioxide is left out because it cannot condense above 31 °C. Warming values are from the sixth IPCC report, over 100 years."
+    }
+  },
+  "heatPumpSeason": {
+    "aria": "A graph of the heat a heat pump delivers for each unit of electricity against the outdoor temperature, from −10 to 15 °C. The Carnot limit is the upper dashed line, tested machines the solid line below it, an electric heater the dotted line at 1. Bars under the graph show how much of a season's heat is needed at each temperature.",
+    "yAxis": "heat per unit of electricity",
+    "xAxis": "outdoors (°C)",
+    "strip": "share of the season's heat",
+    "limitName": "Carnot limit",
+    "realName": "tested",
+    "heaterName": "electric heater",
+    "real": "tested machines",
+    "limit": "Carnot limit",
+    "electricity": "for 10 kWh of heat",
+    "heater": "electric heater",
+    "demand": "heat needed at this temperature",
+    "season": "average of the season",
+    "source": "heat from",
+    "air": "outdoor air",
+    "ground": "soil",
+    "outdoor": "Outdoor temperature",
+    "water": "Heating water",
+    "guide": {
+      "items": {
+        "real": {
+          "label": "Tested machines",
+          "text": "Heat delivered for each unit of electricity: the lower, solid line. It is a fit to manufacturers' test data."
+        },
+        "limit": {
+          "label": "Carnot limit",
+          "text": "The most that any machine could deliver between the source and the heating water: the dashed line."
+        },
+        "electricity": {
+          "label": "For 10 kWh of heat",
+          "text": "The electricity a tested machine needs to deliver 10 kWh of heat at this outdoor temperature."
+        },
+        "heater": {
+          "label": "Electric heater",
+          "text": "It turns electricity into heat one for one: the dotted line."
+        },
+        "demand": {
+          "label": "Heat needed at this temperature",
+          "text": "The share of the whole season's heat that is needed while it is this cold outdoors, to the nearest degree. The marked bar."
+        },
+        "season": {
+          "label": "Average of the season",
+          "text": "All the heat of the season divided by all the electricity."
+        },
+        "source": {
+          "label": "Source of heat",
+          "text": "Outdoor air, or soil at 10 °C, which stays the same all winter."
+        },
+        "outdoor": {
+          "label": "Outdoor temperature",
+          "text": "Moves the upright line along the graph."
+        },
+        "water": {
+          "label": "Heating water",
+          "text": "Temperature of the water sent to the rooms: about 35 °C for heating under the floor, 55 °C for ordinary radiators."
+        }
+      },
+      "formulas": {
+        "limit": "The heating water is the warm side and the source is the cold side, both in kelvin.",
+        "season": "Each temperature counts with its share q of the heat."
+      },
+      "try": {
+        "1": "With outdoor air at 0 °C and water at 35 °C, a tested machine gives 3.54 against a limit of 8.8. For 10 kWh of heat it takes 2.8 kWh of electricity.",
+        "2": "Go to −10 °C. The rating falls to 3.04, yet the bar there is almost invisible: so cold an hour is rare in this climate.",
+        "3": "Raise the heating water to 55 °C. The average of the season drops from 3.69 to 2.74.",
+        "4": "Set 35 °C again and take the heat from the soil. The line becomes level, and the average is 5.07."
+      },
+      "limits": "The upright scale is logarithmic: equal steps are equal factors. The tested machines are fits by Ruhnau, Hirth and Praktiknjo (2019) to manufacturers' data for machines that run at full power or not at all; the authors take 15 % off for losses in real houses. For the soil, the fluid in the ground pipes is taken 5 °C colder than the soil. The hours are those of the average climate in a European regulation of 2013, with a heat demand that grows in step as it gets colder than 16 °C. The heating water is held at one temperature, while real controls let it cool in mild weather, which helps."
+    }
+  },
+  "thirdLawEntropy": {
+    "entropyAxis": "Entropy S, J/(mol·K)",
+    "gapAxis": "Difference, J/(mol·K)",
+    "temperatureAxis": "T, K",
+    "sulphur": {
+      "name": "Two crystals of sulphur",
+      "first": "rhombic",
+      "second": "monoclinic",
+      "aria": "Entropy of rhombic and monoclinic sulphur against temperature, marked at {T} kelvin. A second graph shows the difference between them, which goes to zero at absolute zero"
+    },
+    "silica": {
+      "name": "Quartz and glass",
+      "first": "quartz",
+      "second": "silica glass",
+      "aria": "Entropy of quartz and silica glass against temperature, marked at {T} kelvin. A second graph shows the difference between them, which ends at 4.59 joules per mole and kelvin at absolute zero"
+    },
+    "classical": {
+      "name": "Copper and classical physics",
+      "first": "copper",
+      "second": "classical solid",
+      "aria": "Entropy of copper and of a solid with a constant heat capacity against temperature, marked at {T} kelvin. The second falls without limit towards absolute zero, and so does the difference, shown in a second graph"
+    },
+    "difference": "Difference at {T} K",
+    "floor": "Difference at absolute zero",
+    "pair": "Compare",
+    "temperature": "Temperature",
+    "guide": {
+      "items": {
+        "first": {
+          "label": "The reference",
+          "text": "Entropy per mole of the first solid, drawn as an unbroken line. It starts from zero at absolute zero. The dots are tabulated values."
+        },
+        "second": {
+          "label": "The other solid",
+          "text": "Entropy per mole of the second solid, drawn as a dashed line. Its dots are tabulated too, except for the classical solid, which exists only on paper."
+        },
+        "difference": {
+          "label": "Difference",
+          "text": "The second entropy minus the first at the chosen temperature. This is what one substance would gain by changing into the other at that temperature."
+        },
+        "floor": {
+          "label": "Difference at absolute zero",
+          "text": "Where the difference ends. Nernst's theorem says zero for states in equilibrium. The open circle marks it."
+        },
+        "pair": {
+          "label": "Compare",
+          "text": "Two crystal forms of sulphur, one mole of atoms. Quartz and glass of the same formula, SiO₂. Or real copper beside a solid whose heat capacity stays at the classical value 3R all the way down."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Moves the dashed upright line on both graphs."
+        }
+      },
+      "formulas": {
+        "gain": "What heating from absolute zero adds to the entropy.",
+        "gap": "Nernst's theorem: the difference between two equilibrium states vanishes."
+      },
+      "try": {
+        "1": "Compare the two crystals of sulphur at 368 K, where one changes into the other. The difference is 1.09 J/(mol·K). Go down to 100 K, then to 20 K, and it shrinks to 0.45 and 0.07.",
+        "2": "Choose quartz and glass and go to 0 K. The curves do not meet. The glass keeps 4.59 J/(mol·K).",
+        "3": "With the same pair, move between 100 K and 400 K. The difference hardly changes: nearly all of it was frozen in when the glass formed.",
+        "4": "Choose copper and classical physics and go down. The classical entropy is zero near 79 K and has no lowest value: at 0 K it is minus infinity."
+      },
+      "limits": "The dots come from the NIST-JANAF tables. The curves between them are vibration models fitted to the tabulated entropies and heat capacities; below 100 K, where the table has no entries, the model alone draws them. Its vibrations never exceed the classical limit of 3R for each mole of atoms. For monoclinic sulphur a small extra step near 198 K is smoothed over. The entropy of the glass at 0 K is a value found by comparison with quartz, and it varies a little with the way the glass was made."
+    }
+  },
+  "unattainability": {
+    "aria": "Entropy of a magnetic salt against temperature, without a field and in a field. A staircase of {n} cooling steps between the two curves ends at {T}, above absolute zero",
+    "ariaZero": "Entropy of an imagined salt against temperature, without a field and in a field. The two curves do not meet at absolute zero, and step {n} of the staircase ends at {T}",
+    "yAxis": "Spin entropy, in units of R",
+    "xLinear": "T, mK",
+    "xLog": "T, each mark 10 times colder",
+    "noField": "no field",
+    "inField": "in the field",
+    "temperature": "{n, plural, one {After # step} other {After # steps}}",
+    "ratio": "Temperature left by each step",
+    "varies": "not constant",
+    "drop": "Entropy given to the bath, last step",
+    "toMicro": "Steps to 1 µK",
+    "steps": "Steps",
+    "field": "Strong field",
+    "salt": "Salt",
+    "real": "Real",
+    "imagined": "Curves end apart",
+    "axis": "Temperature axis",
+    "linear": "Even",
+    "log": "By tens",
+    "guide": {
+      "items": {
+        "temperature": {
+          "label": "Temperature reached",
+          "text": "Where the last step ends, the large dot."
+        },
+        "ratio": {
+          "label": "Temperature left by each step",
+          "text": "The part of the temperature that remains when the field is taken away. It follows from the two fields alone, so it is the same at every step. The level parts of the staircase show it."
+        },
+        "drop": {
+          "label": "Entropy given to the bath",
+          "text": "The length of the last upright part, in units of R. The heat carried away is this times the temperature. Both shrink from step to step."
+        },
+        "toMicro": {
+          "label": "Steps to 1 µK",
+          "text": "How many whole steps would bring this ideal salt from 100 mK to a millionth of a kelvin."
+        },
+        "steps": {
+          "label": "Steps",
+          "text": "Each step has two parts. In contact with a bath the field is raised, and the entropy drops at constant temperature. Then the salt is isolated and the field removed, and the temperature drops at constant entropy."
+        },
+        "field": {
+          "label": "Strong field",
+          "text": "The field at the end of the upright part. The other field is what is left when the magnet is off: 0.041 T, which the magnetic ions make for each other."
+        },
+        "salt": {
+          "label": "Salt",
+          "text": "The real curves meet at absolute zero. The other choice is an imagined salt that keeps an entropy of 0.4 R there without a field and none in a field. The open circle marks where its curve ends. The third law says that there is no such salt."
+        },
+        "axis": {
+          "label": "Temperature axis",
+          "text": "Even marks, or one mark for every factor of ten. On the second axis absolute zero is infinitely far away."
+        }
+      },
+      "formulas": {
+        "ratio": "The part of the temperature left by one step, from the strong field and the inner field b.",
+        "sequence": "After n steps. It is above zero for every n."
+      },
+      "try": {
+        "1": "Set the strong field to 0.10 T and go through the steps. Each one leaves 0.38 of the temperature: 38 mK, 14 mK, 5.5 mK.",
+        "2": "Raise the field to 0.25 T. Each step now leaves 0.16, and 7 steps in place of 12 reach 1 µK. No field makes the ratio zero.",
+        "3": "Set the marks of the axis by tens. All steps are now equally long, and there is no end for them to run into.",
+        "4": "Go back to 0.10 T and even marks, and let the curves end apart. The second step lands on absolute zero. That is why curves that meet and a zero out of reach belong together."
+      },
+      "limits": "The curves are calculated for chrome alum with the model used to design magnetic refrigerators: independent spins in the applied field and a constant inner field of 0.041 T. The real salt orders at some ten millikelvin, and the model does not know that. Each step also needs a bath already as cold as the step before, so a real staircase needs a chain of ever smaller refrigerators."
+    }
+  },
+  "iceRules": {
+    "aria": "A flat sheet of {n} oxygen atoms with a proton on every bond, of which {good} have exactly two protons near. A graph shows the number of allowed arrangements per molecule for sheets of growing size, coming down towards Pauling's value of one and a half",
+    "waysAxis": "Ways per molecule",
+    "sizeAxis": "molecules",
+    "endless": "endless sheet 1.540",
+    "paulingLine": "Pauling 1.5",
+    "obeying": "Oxygens that keep the rule",
+    "of": "{n} of {all}",
+    "free": "Placements without a rule",
+    "allowed": "Placements that keep the rule",
+    "share": "Share that keep it",
+    "ways": "Ways per molecule",
+    "pauling": "Pauling's entropy",
+    "size": "Sheet",
+    "throw": "Throw at random",
+    "obey": "Obey the rule",
+    "guide": {
+      "items": {
+        "obeying": {
+          "label": "Oxygens that keep the rule",
+          "text": "A filled circle has exactly two protons near it and is a water molecule. An open circle does not, and the number inside says how many it has."
+        },
+        "proton": {
+          "label": "Protons",
+          "text": "Each bond carries one proton, the small dot, near one of its two ends. Tap a bond to move its proton to the other end."
+        },
+        "free": {
+          "label": "Placements without a rule",
+          "text": "Two places on every bond and two bonds for each molecule: a factor of 4 for each molecule."
+        },
+        "allowed": {
+          "label": "Placements that keep the rule",
+          "text": "All of them for this sheet, counted exactly by computer."
+        },
+        "share": {
+          "label": "Share that keep it",
+          "text": "The chance that a random throw gives a sheet of whole water molecules."
+        },
+        "ways": {
+          "label": "Ways per molecule",
+          "text": "The number which, multiplied by itself once for each molecule, gives the count. The dots show it for seven sizes, and the ring marks the sheet drawn here."
+        },
+        "pauling": {
+          "label": "Pauling's estimate",
+          "text": "He took the oxygens as independent and found 4 × 6/16 = 1.5 ways for each. That is an entropy of R ln 1.5 per mole."
+        },
+        "size": {
+          "label": "Sheet",
+          "text": "From 9 to 36 molecules. The sheet closes on itself: a bond that leaves at one edge comes back at the opposite one."
+        },
+        "placing": {
+          "label": "New arrangement",
+          "text": "Puts every proton at a random end of its bond, or draws one of the arrangements that keep the rule."
+        }
+      },
+      "formulas": {
+        "count": "Pauling's estimate for N molecules.",
+        "entropy": "The entropy that this many arrangements leave in a mole of ice."
+      },
+      "try": {
+        "1": "Throw a few times. On average 6 oxygens in 16 keep the rule, because 6 of the 16 patterns round one oxygen do.",
+        "2": "Now repair the sheet by tapping bonds until every circle is filled. It can always be done, and in very many ways.",
+        "3": "Let the sheet obey the rule and tap one bond. Two oxygens break at once, one with three protons and one with a single proton. One proton cannot move alone.",
+        "4": "Make the sheet larger. At 36 molecules 16,448,400 arrangements keep the rule, 1.587 for each molecule, and the dots go on coming down towards the value for an endless sheet."
+      },
+      "limits": "Real ice is not flat. Its oxygens form a network of tetrahedra, but each has four neighbours and the same rule, and Pauling's estimate does not depend on the shape. The exact value for an endless flat sheet is 1.540, and for real ice 1.507. Sizes of atoms and lengths of bonds are not to scale."
+    }
+  },
+  "coolingTimeline": {
+    "aria": "Graph of temperature against year from 1877 to 2026, on a logarithmic axis from 1000 kelvin down to one picokelvin. Three stepped lines go down: one for solids and liquids, one for nuclear spins and one for clouds of atoms. A dashed line marks the temperature of empty space",
+    "reached": "Reached in",
+    "temperature": "Temperature",
+    "whose": "What was cold",
+    "decades": "Powers of ten below 300 K",
+    "background": "Empty space",
+    "landmark": "Landmark",
+    "all": "all",
+    "matter": "solids and liquids",
+    "spins": "nuclear spins",
+    "gas": "clouds of atoms",
+    "steps": {
+      "oxygen": "droplets of oxygen, Cailletet and Pictet",
+      "hydrogen": "liquid hydrogen, Dewar",
+      "helium": "liquid helium, pumped on, Kamerlingh Onnes",
+      "pumped": "helium with stronger pumps, Kamerlingh Onnes",
+      "salt": "magnetic salt, Giauque and MacDougall",
+      "copper": "nuclei of copper, Oxford",
+      "dilution": "first dilution refrigerator, Leiden",
+      "molasses": "sodium slowed by light, Chu and colleagues",
+      "condensate": "rubidium condensate, Cornell and Wieman",
+      "platinum": "platinum cooled by its nuclei, Bayreuth",
+      "rhodium": "nuclei of rhodium, Helsinki",
+      "sodium": "sodium condensate, MIT",
+      "dropTower": "rubidium in free fall, Bremen",
+      "spaceStation": "rubidium in orbit, Tiangong"
+    },
+    "guide": {
+      "items": {
+        "reached": {
+          "label": "Reached in",
+          "text": "The year and what was done. The ring in the graph marks it."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "For the clouds of atoms it is worked out from how fast the cloud spreads. For oxygen and hydrogen it is the boiling point."
+        },
+        "matter": {
+          "label": "Solids and liquids",
+          "text": "Round marks. The thing as a whole was at this temperature. For platinum it is the temperature of the electrons in the metal."
+        },
+        "spins": {
+          "label": "Nuclear spins",
+          "text": "Square marks. Only the nuclei of the metal were this cold. The electrons around them were much warmer."
+        },
+        "gas": {
+          "label": "Clouds of atoms",
+          "text": "Diamond marks. A few thousand to a few billion atoms, held in a vacuum by light or a magnetic field and touching nothing."
+        },
+        "decades": {
+          "label": "Powers of ten below 300 K",
+          "text": "How many times the temperature was divided by ten, starting from room temperature. Zero would need infinitely many."
+        },
+        "background": {
+          "label": "Empty space",
+          "text": "The dashed line: the cosmic microwave background, 2.725 K. Things far from any star end up there."
+        },
+        "landmark": {
+          "label": "Landmark",
+          "text": "Goes through the landmarks by year. You can also choose a mark in the graph."
+        },
+        "filter": {
+          "label": "What is shown",
+          "text": "All three kinds, or one of them alone."
+        }
+      },
+      "formulas": {
+        "decades": "The number of powers of ten between room temperature and T."
+      },
+      "try": {
+        "1": "Start with 1908. Helium under the pump was at 1.7 K, already colder than empty space. That is 2.2 powers of ten below room temperature.",
+        "2": "Go to 1965. The first dilution refrigerator was hardly colder than the salt of 1933. It counted because the method can run without stopping, which later machines did.",
+        "3": "Compare 1996 and 1999. The platinum was at 2 µK, the nuclei of rhodium at 100 pK: 20 000 times colder, but only the nuclei.",
+        "4": "Go to 2026. The cloud on the space station is 13.5 powers of ten below room temperature, and zero is still not on the axis."
+      },
+      "limits": "These are landmarks and not every record: there were other steps between them. The lines join the coldest landmarks of each kind that are shown here. Sources for old values differ a little, 0.82 K or 0.83 K for 1922, for example. The 20 µK of 1956 is the lowest that was measured; right after the field was lowered the nuclei were colder still. The figure of 9.7 pK was measured as somewhere between 7.0 and 12.9."
+    }
+  },
+  "jouleThomsonInversion": {
+    "aria": "Graph of the cooling of a gas per bar of pressure drop against its temperature, with curves for helium, hydrogen and nitrogen. Each curve falls with temperature and crosses zero at the inversion temperature, below which the gas cools in a valve and above which it warms",
+    "coolingAxis": "Cooling per bar (K)",
+    "temperatureAxis": "Temperature before the valve (K)",
+    "warmsHere": "warms",
+    "change": "Change",
+    "model": "Turns at (formula)",
+    "measured": "Turns at (measured)",
+    "result": "In the valve",
+    "cools": "the gas cools",
+    "warms": "the gas warms",
+    "disagree": "formula and measurement disagree",
+    "nitrogen": "nitrogen",
+    "hydrogen": "hydrogen",
+    "helium": "helium",
+    "start": "Starting temperature",
+    "guide": {
+      "items": {
+        "change": {
+          "label": "Change",
+          "text": "How much the temperature changes for one bar of pressure drop, by the formula. A minus sign means that the gas comes out colder."
+        },
+        "model": {
+          "label": "Turns at (formula)",
+          "text": "The inversion temperature of a van der Waals gas. The filled dot, where the curve crosses zero."
+        },
+        "measured": {
+          "label": "Turns at (measured)",
+          "text": "The highest temperature at which the real gas still cools in a valve. The ring on the zero line."
+        },
+        "result": {
+          "label": "In the valve",
+          "text": "What happens at this starting temperature. Between the dot and the ring the formula and the measurement give different answers, and the measurement is right."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "Each curve starts at the boiling point of its gas. The chosen one is drawn stronger."
+        },
+        "start": {
+          "label": "Starting temperature",
+          "text": "The temperature of the gas in front of the valve, from its boiling point to 1000 K."
+        }
+      },
+      "formulas": {
+        "coefficient": "The change of temperature with pressure at constant enthalpy, for a thin van der Waals gas.",
+        "inversion": "The temperature at which the two terms cancel."
+      },
+      "try": {
+        "1": "Start with hydrogen at 300 K. It comes out 0.02 K warmer for each bar. A valve cannot cool it from room temperature.",
+        "2": "Cool the hydrogen to 77 K, the boiling point of nitrogen. Now each bar cools it by 0.18 K. This is why Dewar needed liquid air.",
+        "3": "Choose helium at 77 K. It still warms. Take it to 14 K, where hydrogen freezes, and each bar cools it by 0.17 K.",
+        "4": "Choose nitrogen at 300 K. It cools by 0.24 K per bar with no help at all. At 700 K the formula still says cooling, but the real gas warms above 607 K."
+      },
+      "limits": "The formula holds for a thin gas and for a small drop in pressure. At high pressure the inversion temperature is lower, and at very high pressure no gas cools. The measured values are those for low pressure; other tables give values that differ by a few per cent, 621 K for nitrogen, for example. The heat capacity is taken as constant, although that of hydrogen falls in the cold."
+    }
+  },
+  "adiabaticDemagnetisation": {
+    "aria": "A block of salt with 24 spins under a helium bath, joined to it by a link that opens. Below it a graph of spin entropy against temperature, where a point moves down at 1.3 kelvin while the magnetic field rises and then across to a far lower temperature at constant entropy while the field falls",
+    "bath": "helium bath, 1.3 K",
+    "linkClosed": "link closed",
+    "linkOpen": "link open",
+    "entropyAxis": "Spin entropy S/R",
+    "temperatureAxis": "Temperature (K)",
+    "steps": {
+      "magnetise": "1: raise the field",
+      "isolate": "2: open the link",
+      "lower": "3: lower the field"
+    },
+    "fieldNow": "Field now",
+    "temperature": "Temperature now",
+    "entropy": "Spin entropy",
+    "removed": "Entropy removed",
+    "end": "This run ends at",
+    "simple": "Simple formula says",
+    "floor": "Coldest possible",
+    "high": "Highest field",
+    "low": "Final field",
+    "guide": {
+      "items": {
+        "step": {
+          "label": "Step",
+          "text": "The three steps. Drag the bar to go back and forth in time."
+        },
+        "bath": {
+          "label": "Helium bath",
+          "text": "Liquid helium with a pump on it, held at 1.3 K. It takes up heat only while the link is closed."
+        },
+        "spins": {
+          "label": "Spins",
+          "text": "Each arrow is one chromium ion, tilted by one of its four allowed angles to the field. The numbers of each tilt follow the Boltzmann factor. The faint lines behind them are the field."
+        },
+        "fieldNow": {
+          "label": "Field now",
+          "text": "The field of the magnet at this moment. The curve for it moves across the graph as the field changes."
+        },
+        "temperature": {
+          "label": "Temperature now",
+          "text": "The point on the graph. The axis is logarithmic."
+        },
+        "entropy": {
+          "label": "Spin entropy",
+          "text": "In units of the gas constant R. The most possible is ln 4, or 1.39, the dotted line. It drops in step 1 and stays the same in step 3."
+        },
+        "removed": {
+          "label": "Entropy removed",
+          "text": "The part of the entropy that goes into the bath in step 1."
+        },
+        "end": {
+          "label": "This run ends at",
+          "text": "The temperature when the field has come down to its final value, with the field of the neighbours included."
+        },
+        "simple": {
+          "label": "Simple formula says",
+          "text": "The same end by the simple formula, the bath temperature times the final field over the highest field, which leaves the neighbours out."
+        },
+        "floor": {
+          "label": "Coldest possible",
+          "text": "The end of the run if the magnet is switched off completely. The dashed line that goes down to the axis."
+        },
+        "high": {
+          "label": "Highest field",
+          "text": "The field reached in step 1."
+        },
+        "low": {
+          "label": "Final field",
+          "text": "The field at which step 3 stops."
+        }
+      },
+      "formulas": {
+        "entropy": "The entropy depends on the field that a spin feels, divided by the temperature, and on nothing else.",
+        "end": "The end of step 3. The field b of the neighbours is 0.041 T here.",
+        "simple": "What remains of it when b is left out."
+      },
+      "try": {
+        "1": "Let it run with 2.0 T and a final field of 0. The salt ends at 26.6 mK. The simple formula says 0 K.",
+        "2": "Watch the spins from step 2 on. They do not change while the temperature falls to a fiftieth.",
+        "3": "Set the final field to 0.50 T. The run ends at 326 mK and the simple formula says 325 mK. Far above 0.041 T the neighbours do not matter.",
+        "4": "Go back to a final field of 0 and raise the highest field to 4.0 T. The end halves to 13.3 mK. Twice the magnet buys a factor of two, never zero."
+      },
+      "limits": "The salt is chrome alum, treated as free spins 3/2 in the field of the magnet plus a fixed field of 0.041 T. The real salt orders by itself near 10 mK, so the coldest results are optimistic. The times are not to scale: a real run takes minutes to hours. The heat held by the vibrations of the crystal is very small at these temperatures and is left out."
+    }
+  },
+  "dopplerCooling": {
+    "aria": "An atom between two laser beams that point at it from opposite sides. Below it a graph of acceleration against velocity with a dashed curve for the push of each beam and a solid curve for their sum, which opposes the motion when the light is tuned below the line",
+    "forceAxis": "Acceleration (km/s²)",
+    "speedAxis": "Velocity of the atom (m/s)",
+    "beam1": "beam 1",
+    "beam2": "beam 2",
+    "force": "Net acceleration",
+    "effect": "The light",
+    "slows": "slows the atom",
+    "speeds": "drives the atom on",
+    "none": "has no net effect",
+    "limit": "Lowest temperature",
+    "noLimit": "no cooling",
+    "speed": "Velocity",
+    "detuning": "Laser off the line",
+    "guide": {
+      "items": {
+        "beam1": {
+          "label": "Beam 1",
+          "text": "Photons absorbed each second from the beam that pushes towards positive velocity. In the drawing a thicker arrow means more photons; in the graph it is the curve with long dashes."
+        },
+        "beam2": {
+          "label": "Beam 2",
+          "text": "The same for the beam that pushes towards negative velocity, the curve with short dashes."
+        },
+        "force": {
+          "label": "Net acceleration",
+          "text": "Both pushes together, the solid curve. The Earth's gravity gives 0.0098 km/s². The arrow under the atom shows it too."
+        },
+        "effect": {
+          "label": "The light",
+          "text": "The light slows the atom when the acceleration is opposite to the velocity."
+        },
+        "limit": {
+          "label": "Lowest temperature",
+          "text": "Where cooling and the random kicks of the photons balance, for this tuning and weak light."
+        },
+        "speed": {
+          "label": "Velocity",
+          "text": "How fast the atom moves, and which way. A positive velocity takes it towards beam 2."
+        },
+        "detuning": {
+          "label": "Laser off the line",
+          "text": "How far the laser is tuned from the line of an atom at rest, in natural linewidths Γ. A minus sign means below the line."
+        }
+      },
+      "formulas": {
+        "rate": "Photons absorbed per second from one beam. The Doppler shift kv has one sign for one beam and the other sign for the other.",
+        "limit": "The lowest temperature of all is reached half a linewidth below the line."
+      },
+      "try": {
+        "1": "Start with an atom at 3.0 m/s and the laser 1.0 Γ below the line. It absorbs seven times as many photons from beam 2, the one ahead of it, and slows down at 5.9 km/s².",
+        "2": "Set the velocity to −3.0 m/s. Now beam 1 is ahead, and the push is reversed. The light works against the motion both ways.",
+        "3": "Tune to 1.0 Γ above the line. The same beams now drive the atom on, and there is no cooling.",
+        "4": "Set the laser to −0.5 Γ. The lowest temperature is 146 µK, the Doppler limit. At −3.0 Γ it is 449 µK."
+      },
+      "limits": "One line of rubidium-87 at 780 nm, one direction of motion, and weak light: a tenth of the saturation intensity in each beam. The atom is treated as having two levels only. Real rubidium has several ground states, and because of them it can be cooled well below the limit shown here. The two arrows under the atom have different scales."
+    }
+  },
+  "freezerThermostat": {
+    "aria": "A graph of the temperature in a freezer over six hours. It zigzags inside a narrow band round the chosen temperature: falling along solid lines while the compressor runs, rising along dashed lines while it is off. Blocks in a strip under the graph show when the compressor runs.",
+    "yAxis": "in the freezer (°C)",
+    "xAxis": "time (hours)",
+    "strip": "compressor on",
+    "heatIn": "heat leaking in",
+    "rating": "heat out per joule",
+    "running": "compressor runs",
+    "daily": "electricity per day",
+    "temperature": "temperature",
+    "box": "Freezer set to",
+    "kitchen": "Kitchen",
+    "leak": "Heat leak",
+    "guide": {
+      "items": {
+        "heatIn": {
+          "label": "Heat leaking in",
+          "text": "Heat that comes through the walls each second: the leak times the difference in temperature."
+        },
+        "rating": {
+          "label": "Heat out per joule",
+          "text": "The coefficient of performance: heat taken from the freezer for each joule of electricity."
+        },
+        "running": {
+          "label": "Compressor runs",
+          "text": "Share of the time the compressor is on. The blocks in the strip show when."
+        },
+        "daily": {
+          "label": "Electricity per day",
+          "text": "A compressor of 45 W, for the share of the day it runs."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "The limits between which the thermostat keeps the freezer. If the compressor cannot keep up, this is the temperature at which the freezer ends."
+        },
+        "box": {
+          "label": "Chosen temperature",
+          "text": "The dashed level line. The shaded band is 2 °C to each side of it."
+        },
+        "kitchen": {
+          "label": "Kitchen",
+          "text": "Temperature of the room. A warmer room sends in more heat and also makes each joule harder to move."
+        },
+        "leak": {
+          "label": "Heat leak",
+          "text": "Heat that enters each second for every degree of difference. New refrigerators have about 0.5 to 0.8 W/K. An old door seal or thin walls raise it."
+        }
+      },
+      "formulas": {
+        "leak": "Heat that comes in each second. U is the heat leak in W/K.",
+        "share": "Over a day the compressor has to remove what leaks in. P is its power while it runs."
+      },
+      "try": {
+        "1": "Start at −18 °C in a kitchen at 25 °C. The compressor runs for 38 minutes and rests for 58. It uses 0.43 kWh a day.",
+        "2": "Warm the kitchen to 35 °C. The electricity rises to 0.61 kWh, by more than 40 %.",
+        "3": "Go back to 25 °C and double the heat leak to 1.6 W/K. The electricity doubles too, to 0.86 kWh.",
+        "4": "Now set the kitchen to 40 °C. The compressor never stops, and the freezer still warms up to −4 °C."
+      },
+      "limits": "A simple model. The food and the inner walls hold 30 kJ for each degree, like 14 kg of frozen food, and share one temperature. The compressor draws 45 W whenever it runs. Its rating follows from the temperatures of box and kitchen: the fluid boils 7 °C colder than the box, condenses 15 °C warmer than the kitchen, and the machine reaches half of the limit between the two. Nobody opens the door."
+    }
+  },
+  "heatingEmissions": {
+    "aria": "A graph of the carbon dioxide released for one kilowatt-hour of warmth against the carbon dioxide released for each kilowatt-hour of electricity. A gas boiler is a level dashed line. An electric heater is a steep dotted line, a heat pump a much flatter solid line. The heat pump and the boiler cross at a marked point.",
+    "yAxis": "g CO₂ per kWh of heat",
+    "xAxis": "g CO₂ per kWh of electricity",
+    "heaterName": "electric heater",
+    "boilerName": "gas boiler",
+    "pumpName": "heat pump",
+    "pump": "heat pump",
+    "boiler": "gas boiler",
+    "heater": "electric heater",
+    "breakEven": "equal at",
+    "region": "electricity of",
+    "eu": "EU",
+    "world": "world",
+    "india": "India",
+    "grid": "CO₂ of the electricity",
+    "rating": "Heat pump, season's average",
+    "efficiency": "Boiler efficiency",
+    "guide": {
+      "items": {
+        "pump": {
+          "label": "Heat pump",
+          "text": "The CO₂ of the electricity divided by the heat delivered for each unit of it: the solid line."
+        },
+        "boiler": {
+          "label": "Gas boiler",
+          "text": "It burns its fuel in the house, so the electricity does not matter: the level dashed line."
+        },
+        "heater": {
+          "label": "Electric heater",
+          "text": "One unit of heat for one unit of electricity: the dotted line."
+        },
+        "breakEven": {
+          "label": "Equal at",
+          "text": "With electricity of this kind, heat pump and boiler release the same. With cleaner electricity the heat pump releases less. The ring marks the point if it lies on the graph."
+        },
+        "region": {
+          "label": "Electricity of",
+          "text": "Averages for 2025, all greenhouse gases counted as CO₂: 210 g in the European Union, 458 g in the world, 670 g in India."
+        },
+        "grid": {
+          "label": "CO₂ of the electricity",
+          "text": "Grams released for each kilowatt-hour generated. Moves the upright line."
+        },
+        "rating": {
+          "label": "Average of the season",
+          "text": "Heat delivered over a whole winter for each unit of electricity."
+        },
+        "efficiency": {
+          "label": "Boiler efficiency",
+          "text": "Share of the fuel's heat that reaches the rooms. A condensing boiler has about 90 %."
+        }
+      },
+      "formulas": {
+        "pump": "I is the CO₂ of a kilowatt-hour of electricity.",
+        "boiler": "g is the CO₂ of a kilowatt-hour of gas, η the efficiency of the boiler.",
+        "equal": "Setting the two equal gives the crossing."
+      },
+      "try": {
+        "1": "Start with the world's electricity. A heat pump with an average of 3.7 releases 124 g for a kilowatt-hour of heat, a gas boiler 201 g.",
+        "2": "Choose India. The heat pump still releases less, 181 g, but the electric heater releases 670 g.",
+        "3": "With India's electricity, lower the season's average to 3.0. Now the heat pump releases 223 g, more than the boiler.",
+        "4": "Choose the EU. Even at an average of 1.5 the heat pump stays below the boiler, with 140 g."
+      },
+      "limits": "Natural gas counts with 181 g of CO₂ for each kilowatt-hour of its heat, the figure of a United States regulation. Gas that leaks on its way to the house, refrigerant that leaks from the heat pump and losses in the power lines are left out, and so is the making of both machines. Winter evenings can have dirtier electricity than the yearly average."
+    }
+  },
+  "ratingAgainstLift": {
+    "aria": "A graph of the coefficient of performance against the difference between the warm and the cold side, from 5 to 100 kelvin, with a logarithmic upright scale. A dashed line shows the limit and a solid line below it a real machine. Both fall as the difference grows. A dotted level line marks a rating of 1.",
+    "yCold": "heat removed / work",
+    "yWarm": "heat delivered / work",
+    "xAxis": "temperature difference (K)",
+    "limitName": "limit",
+    "realName": "this machine",
+    "rating": "rating",
+    "limit": "limit",
+    "fromCold": "1 kWh takes from the cold",
+    "toWarm": "1 kWh brings to the warm",
+    "btu": "in American units",
+    "machine": "machine",
+    "freezer": "Freezer",
+    "floor": "Floor heating",
+    "radiators": "Radiators",
+    "purpose": "wanted",
+    "cold": "cold",
+    "warm": "warmth",
+    "lift": "Temperature difference",
+    "warmSide": "Warm side",
+    "share": "Share of the limit",
+    "guide": {
+      "items": {
+        "rating": {
+          "label": "Rating",
+          "text": "The coefficient of performance of this machine: useful heat for each unit of work. The solid line."
+        },
+        "limit": {
+          "label": "Limit",
+          "text": "The largest rating that the second law allows at these temperatures. The dashed line."
+        },
+        "fromCold": {
+          "label": "From the cold",
+          "text": "Heat that one kilowatt-hour of electricity takes from the cold side."
+        },
+        "toWarm": {
+          "label": "To the warm",
+          "text": "Heat that arrives on the warm side: the same, plus the kilowatt-hour itself."
+        },
+        "btu": {
+          "label": "In American units",
+          "text": "The rating for cooling in British thermal units per watt-hour, as on the label of an American air conditioner (EER). It is 3.412 times the plain ratio."
+        },
+        "machine": {
+          "label": "Machine",
+          "text": "Three cases from the article on refrigerators and heat pumps: a freezer in a kitchen, and a heat pump at 0 °C outdoors for a warm floor or for radiators."
+        },
+        "purpose": {
+          "label": "What is wanted",
+          "text": "Count the heat taken from the cold side, or the heat brought to the warm side. The second is always larger by 1."
+        },
+        "lift": {
+          "label": "Temperature difference",
+          "text": "Warm side minus cold side."
+        },
+        "warmSide": {
+          "label": "Warm side",
+          "text": "Temperature at which the heat is delivered. It changes the ratings far less than the difference does."
+        },
+        "share": {
+          "label": "Share of the limit",
+          "text": "How close the machine comes to the limit for cooling."
+        }
+      },
+      "formulas": {
+        "cold": "For cooling. Both temperatures in kelvin.",
+        "warm": "For heating, always larger by 1."
+      },
+      "try": {
+        "1": "Start with the freezer. The rating is 1.92, the limit 5.93. One kilowatt-hour takes 1.92 kWh out of the freezer and brings 2.92 kWh to the kitchen.",
+        "2": "Choose floor heating, then radiators. The rating falls from 3.54 to 2.64, although the outdoor air is the same.",
+        "3": "Halve the temperature difference of any machine. The limit for cooling a little more than doubles.",
+        "4": "Choose the freezer and raise the difference to 100 K. The rating drops to 0.64, below the dotted line. The machine now uses more work than the heat it removes."
+      },
+      "limits": "The upright scale is logarithmic: equal steps are equal factors. The line of the real machine keeps one share of the limit at every difference. Real machines do not. At small differences most of the lift is inside the machine, between its coils and the air, and the share is lower."
+    }
+  },
+  "carnotBothWays": {
+    "aria": "A graph of pressure against volume with a closed loop of four lines, two at constant temperature and two without heat. Arrowheads show which way round the gas goes. Below it a cylinder with a piston. The body at its closed end is warm, cold or an insulating cover, and an arrow shows heat entering or leaving the gas.",
+    "insulated": "insulated",
+    "warmBody": "warm body",
+    "coldBody": "cold body",
+    "cold": "Cold side",
+    "hot": "Warm side",
+    "gas": "gas",
+    "step": "now the gas",
+    "coldHeat": "heat, cold side",
+    "warmHeat": "heat, warm side",
+    "work": "work by the gas",
+    "rating": "heat removed / work",
+    "efficiency": "work / heat taken in",
+    "direction": "run as",
+    "fridge": "Refrigerator",
+    "engine": "Engine",
+    "steps": {
+      "expandHeat": "expands, takes in heat",
+      "expandCool": "expands and cools",
+      "compressHeat": "is squeezed, gives off heat",
+      "compressWarm": "is squeezed and warms"
+    },
+    "guide": {
+      "items": {
+        "step": {
+          "label": "Now the gas",
+          "text": "What the gas is doing. Heat crosses only on the two solid lines, where the temperature stays the same."
+        },
+        "gas": {
+          "label": "Temperature of the gas",
+          "text": "The point on the loop and the gas in the cylinder."
+        },
+        "coldHeat": {
+          "label": "Heat on the cold side",
+          "text": "Heat into the gas in one lap from the cold body. A minus sign means that the gas gives it off."
+        },
+        "warmHeat": {
+          "label": "Heat on the warm side",
+          "text": "The same for the warm body."
+        },
+        "work": {
+          "label": "Work by the gas",
+          "text": "Work the gas does in one lap, the area of the loop. A minus sign means that work has to be put in."
+        },
+        "rating": {
+          "label": "What it is good for",
+          "text": "For a refrigerator, the heat removed divided by the work. For an engine, the work divided by the heat taken in."
+        },
+        "touch": {
+          "label": "What touches the cylinder",
+          "text": "The warm body, the cold body, or an insulating cover."
+        },
+        "direction": {
+          "label": "Direction",
+          "text": "Sends the gas round the same loop one way or the other."
+        },
+        "cold": {
+          "label": "Cold side",
+          "text": "Temperature of the cold body."
+        },
+        "hot": {
+          "label": "Warm side",
+          "text": "Temperature of the warm body."
+        },
+        "scrub": {
+          "label": "Time slider",
+          "text": "Moves the gas round the loop, three seconds for each step."
+        }
+      },
+      "formulas": {
+        "ratio": "Both directions exchange heat in the ratio of the temperatures.",
+        "rating": "The rating of the reversed cycle, and the efficiency of the engine.",
+        "adiabat": "On the dashed lines, with 5/3 for the gas shown."
+      },
+      "try": {
+        "1": "Run it as a refrigerator between 255 K and 298 K. The gas takes 1000 J from the cold side, gives 1169 J to the warm side, and 169 J of work go in.",
+        "2": "Choose the engine. Every number keeps its size and changes its sign, and the efficiency is 14.4 %.",
+        "3": "Stop the refrigerator while the gas touches the cold body. The gas has the temperature of that body. It has cooled on the dashed line before, while nothing touched it.",
+        "4": "Set the warm side to 350 K. The loop grows fatter, the work rises to 373 J, and the rating falls to 2.68."
+      },
+      "limits": "One amount of a one-atom gas, 0.68 mol, goes round with no friction. Its temperature on the solid lines equals that of the body it touches, so in truth the heat would take forever to cross. The lap has the same length at every setting."
+    }
+  },
+  "cryogenBoilOff": {
+    "aria": "Graph of the litres of cold liquid that a leak of heat boils away in an hour, against the boiling point of the liquid. Seven liquids are marked. Helium, the coldest, boils away far faster than all the others.",
+    "rateAxis": "litres lost per hour",
+    "temperatureAxis": "boiling point (K)",
+    "boils": "boils at",
+    "rate": "boils away",
+    "lasts": "100 litres last",
+    "hours": "{n, plural, one {# hour} other {# hours}}",
+    "days": "{n, plural, one {# day} other {# days}}",
+    "gas": "1 litre becomes",
+    "power": "least power to undo it",
+    "liquid": "Liquid",
+    "names": {
+      "He": "helium",
+      "H₂": "hydrogen",
+      "Ne": "neon",
+      "N₂": "nitrogen",
+      "Ar": "argon",
+      "O₂": "oxygen",
+      "CH₄": "methane"
+    },
+    "leak": "Heat leaking in",
+    "guide": {
+      "items": {
+        "boils": {
+          "label": "Boils at",
+          "text": "Boiling point at one atmosphere. It gives the place of the point along the graph."
+        },
+        "rate": {
+          "label": "Boils away",
+          "text": "Litres of liquid lost in an hour, the height of the point. Each mark on this axis is ten times the one below."
+        },
+        "lasts": {
+          "label": "100 litres last",
+          "text": "How long a vessel with 100 litres would take to boil dry at this rate."
+        },
+        "gas": {
+          "label": "1 litre becomes",
+          "text": "Litres of gas at 20 °C and one atmosphere that one litre of the liquid turns into. In a closed room this gas pushes out the air."
+        },
+        "power": {
+          "label": "Least power to undo it",
+          "text": "The power an ideal refrigerator needs to carry the leaking heat back out to a room at 300 K. Real machines need several times more."
+        },
+        "liquid": {
+          "label": "Liquid",
+          "text": "Seven liquids that boil below 120 K at one atmosphere. The chosen one is drawn as an open ring, with dashed lines to both axes."
+        },
+        "leak": {
+          "label": "Heat leaking in",
+          "text": "The heat that gets through the walls, the neck and the wires of the vessel each second."
+        }
+      },
+      "formulas": {
+        "rate": "Volume lost per second: the leak divided by the heat that one litre needs to boil. The density is ρ, and L the latent heat per kilogram.",
+        "power": "Least power of a refrigerator between the liquid at temperature T and a room at 300 K."
+      },
+      "try": {
+        "1": "Start with helium and a leak of 1 W: 1.4 litres go in an hour, and 100 litres last 71 hours.",
+        "2": "Choose nitrogen with the same leak. It loses 0.022 litres in an hour, 63 times less, and 100 litres last 186 days.",
+        "3": "Compare the least power. One watt at the temperature of nitrogen costs 2.9 W, at that of helium 70 W."
+      },
+      "limits": "Densities and heats of vaporisation are those of NIST at the boiling point. The figure counts only the liquid that boils. In a good vessel the cold gas is led out slowly along the neck and carries off part of the leaking heat, which matters most for helium. A real leak also depends on the temperature inside; here it is set by hand."
+    }
+  },
+  "dilutionLoop": {
+    "aria": "Diagram of a dilution refrigerator. Helium-3 goes round a closed loop: from a pump at room temperature down through a precooler, the still and a heat exchanger to the mixing chamber, where it crosses from the upper layer into the lower one, and back up through the heat exchanger and the still to the pump.",
+    "pump": "pump",
+    "room": "300 K",
+    "precooler": "precooler",
+    "still": "still",
+    "exchanger": "heat exchanger",
+    "mixer": "mixing chamber",
+    "rich": "rich in ³He",
+    "poor": "6.6% ³He",
+    "power": "cooling power",
+    "perMole": "heat per mole of ³He",
+    "pumped": "gas through the pump",
+    "temperature": "Mixing chamber",
+    "flow": "Flow of ³He",
+    "guide": {
+      "items": {
+        "power": {
+          "label": "Cooling power",
+          "text": "Heat that the mixing chamber takes up each second and still keeps its temperature."
+        },
+        "perMole": {
+          "label": "Heat per mole of ³He",
+          "text": "Heat taken up when one mole of helium-3 crosses the dashed boundary. It falls with the square of the temperature."
+        },
+        "pumped": {
+          "label": "Gas through the pump",
+          "text": "The same flow as a gas at room pressure and 0 °C. The pump works at room temperature. Nothing cold has to move except the helium."
+        },
+        "still": {
+          "label": "Still",
+          "text": "A warmer pot on the same column of liquid. At 0.7 K helium-3 evaporates from it and helium-4 hardly at all, so the pump draws almost pure helium-3."
+        },
+        "exchanger": {
+          "label": "Heat exchanger",
+          "text": "The liquid on its way down gives its heat to the colder liquid on its way up."
+        },
+        "temperature": {
+          "label": "Mixing chamber",
+          "text": "Temperature of the two layers, and of whatever is bolted to the chamber."
+        },
+        "flow": {
+          "label": "Flow of ³He",
+          "text": "Millionths of a mole that go round each second. More flow means more dots."
+        }
+      },
+      "formulas": {
+        "power": "Cooling power for a flow n of helium-3 in moles per second, at the temperature T of the mixing chamber.",
+        "without": "The same with incoming liquid at a temperature Tᵢ above that of the chamber. It cools only if Tᵢ is less than about 2.9 T."
+      },
+      "try": {
+        "1": "At 100 mK and 500 µmol/s the chamber takes up 420 µW.",
+        "2": "Go down to 10 mK. The power is now 4.2 µW, a hundred times less for a temperature ten times lower.",
+        "3": "Double the flow to 1000 µmol/s at 10 mK. The power doubles, to 8.4 µW, and the pump has to move twice as much gas."
+      },
+      "limits": "The drawing is not to scale, and the dots move at one speed everywhere, although real gas moves far faster than the liquid. The formula takes the heat exchanger as perfect. Real ones leave the liquid warmer than the chamber, and heat leaks in as well, which is what sets the lowest temperature of a real machine, a few millikelvin."
+    }
+  },
+  "heliumMixture": {
+    "aria": "Phase diagram of liquid helium-3 and helium-4 beside a vessel. Below 0.87 kelvin a mixture parts into two layers. The upper layer becomes pure helium-3 as it cools, and the lower one keeps 6.6 percent of it even at absolute zero.",
+    "shareAxis": "share of ³He",
+    "superfluid": "superfluid",
+    "normal": "normal liquid",
+    "two": "two layers",
+    "state": "liquid is",
+    "states": {
+      "normal": "one normal liquid",
+      "superfluid": "one superfluid",
+      "layers": "in two layers"
+    },
+    "upper": "³He in upper layer",
+    "lower": "³He in lower layer",
+    "part": "atoms in upper layer",
+    "none": "no layers",
+    "temperature": "Temperature",
+    "share": "Share of ³He",
+    "guide": {
+      "items": {
+        "state": {
+          "label": "Liquid is",
+          "text": "Below the long dashed line a mixture is superfluid and flows without friction. In the shaded region one liquid cannot exist, and the mixture parts into two."
+        },
+        "upper": {
+          "label": "³He in upper layer",
+          "text": "Read off at the ring where the shaded region ends towards pure helium-3. This layer is lighter and floats."
+        },
+        "lower": {
+          "label": "³He in lower layer",
+          "text": "Read off at the ring where the shaded region ends towards pure helium-4. It does not go to zero."
+        },
+        "part": {
+          "label": "Atoms in upper layer",
+          "text": "Share of all the atoms that are in the upper layer. It follows from the three shares of helium-3, since no atom is lost."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "The height of the filled dot on the graph."
+        },
+        "share": {
+          "label": "Share of ³He",
+          "text": "How many of all the atoms are helium-3. In the vessel they are the round dots, helium-4 the square ones."
+        }
+      },
+      "formulas": {
+        "lever": "Fraction of the atoms in the upper layer, from the share x of the whole and the shares in the two layers.",
+        "floor": "Share of helium-3 that stays dissolved at absolute zero."
+      },
+      "try": {
+        "1": "Start with 30% at 0.5 K. The lower layer has 22.4% helium-3, the upper one 90.8%.",
+        "2": "Warm it slowly. Above 0.60 K the layers are gone and there is one liquid.",
+        "3": "Cool to zero. The upper layer is pure helium-3. The lower one still has 6.6%.",
+        "4": "Set the share to 5% and cool again. This mixture never parts."
+      },
+      "limits": "The curves are fits to measurements at the vapour pressure, from 0.15 K upwards. Below that the lower curve is carried on to 6.6%, and the upper layer is taken as pure. Published values of the last share lie between 6.4% and 6.6%. The dots show shares of atoms. A helium-3 atom takes up more room, so a real upper layer is somewhat thicker than drawn."
+    }
+  },
+  "entropyArea": {
+    "aria": "Graph of heat capacity divided by temperature, against temperature, for a solid. The measured curve rises from zero, passes a peak and falls slowly. The area under it is the entropy. A dashed curve for a classical solid climbs without end towards absolute zero.",
+    "ratioAxis": "C/T, J/(mol·K²)",
+    "classicalTag": "classical, 3R/T",
+    "areaTag": "area = {s}",
+    "entropy": "entropy",
+    "ratio": "C/T here",
+    "heat": "heat put in",
+    "classical": "classical area",
+    "solid": "One mole of",
+    "solids": {
+      "copper": "copper",
+      "sulphur": "sulphur",
+      "quartz": "quartz"
+    },
+    "temperature": "Temperature",
+    "guide": {
+      "items": {
+        "entropy": {
+          "label": "Entropy",
+          "text": "The shaded area, from absolute zero to the chosen temperature. It counts from zero only because of the third law."
+        },
+        "ratio": {
+          "label": "C/T here",
+          "text": "Heat capacity divided by temperature, the height of the solid curve. It tells how much entropy one more kelvin adds."
+        },
+        "heat": {
+          "label": "Heat put in",
+          "text": "All the heat that warmed the solid from absolute zero. The same heat gives more entropy when it goes in at a lower temperature."
+        },
+        "classical": {
+          "label": "Classical area",
+          "text": "The area under the dashed curve, for a solid whose heat capacity stays at 3R for each mole of atoms. It is infinite: no entropy could be counted from absolute zero."
+        },
+        "solid": {
+          "label": "One mole of",
+          "text": "Copper and rhombic sulphur have one atom in each unit, quartz (SiO₂) has three."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Where the shaded area ends."
+        }
+      },
+      "formulas": {
+        "area": "Entropy at temperature T, with nothing at the lower end to add.",
+        "need": "Why the heat capacity must vanish: the area is finite only if C falls towards zero."
+      },
+      "try": {
+        "1": "With copper at 300 K the area is 33.3 J/(mol·K). Tables give 33.15 at 298.15 K.",
+        "2": "Go down to 100 K. A third of the temperature still leaves 10.0, and only 0.67 of the 5.05 kJ of heat.",
+        "3": "Choose sulphur. Its atoms are held more loosely, so the curve peaks near 40 K and not near 90 K.",
+        "4": "Choose quartz. It has three atoms in each unit, but light and tightly bound ones: 41.7 J/(mol·K) at 300 K."
+      },
+      "limits": "The curves are models fitted to the heat capacities and entropies in the NIST-JANAF tables, which start at 100 K. Below 100 K they show the general course and not single measurements. The tail that the electrons of copper add below 4 K is too small to see here."
+    }
+  },
+  "nernstTangent": {
+    "aria": "Graph of two energies against temperature for the change of monoclinic into rhombic sulphur. The heat given off and the greatest work start from the same value at absolute zero. If both start level, the work falls to zero at 369.5 kelvin, close to the measured change point of 368.4 kelvin.",
+    "energyAxis": "J/mol",
+    "heatTag": "heat U",
+    "workTag": "work A",
+    "point": "calculated change point",
+    "measured": "measured change point",
+    "heat": "heat at 300 K",
+    "work": "work at 300 K",
+    "slope": "ΔS at 300 K",
+    "left": "ΔS at absolute zero",
+    "guide": {
+      "items": {
+        "point": {
+          "label": "Calculated change point",
+          "text": "Where the work is zero. There the two crystals are in balance and neither turns into the other."
+        },
+        "measured": {
+          "label": "Measured change point",
+          "text": "The value found directly, as Planck quoted it in 1912. The dashed upright line marks it."
+        },
+        "heat": {
+          "label": "Heat at 300 K",
+          "text": "Heat given off when a mole of monoclinic sulphur turns into rhombic. This curve comes from the calorimeter and does not move."
+        },
+        "work": {
+          "label": "Work at 300 K",
+          "text": "The most work the same change can do, today called the fall in free energy. The change runs by itself while this is positive."
+        },
+        "slope": {
+          "label": "ΔS at 300 K",
+          "text": "How much more entropy the monoclinic crystal has. It is the steepness with which the work curve falls."
+        },
+        "left": {
+          "label": "ΔS at absolute zero",
+          "text": "The entropy difference left at absolute zero, which the first two laws leave open. Every setting agrees with the heat curve. Nernst's theorem allows only zero. The dotted curve then stays to show it."
+        }
+      },
+      "formulas": {
+        "helmholtz": "The link between heat and work that the first two laws give. It is satisfied for every setting of the slider.",
+        "tangent": "Nernst's hypothesis of 1906: both curves leave absolute zero level.",
+        "sulphur": "The heat measured for sulphur, in calories per gram, as Nernst and Planck used it."
+      },
+      "try": {
+        "1": "Leave the slider at zero. Both curves start level, and the work reaches zero at 369.5 K. The direct measurement gave 368.4 K.",
+        "2": "Set 0.30. The same heat now gives a change point of 284.8 K, far from the truth.",
+        "3": "Set −0.30. Now it is 479.3 K. Without the theorem, heat alone cannot tell which value is right."
+      },
+      "limits": "The heat curve is the simple formula of 1912, made from measurements with the calorimeters of that time. Modern tables give 401 J/mol at 368.3 K, where this formula gives 420. The energies here are for one mole of sulphur atoms, 32 g."
+    }
+  },
+  "pressureEnthalpy": {
+    "aria": "Graph of pressure against enthalpy for one kilogram of isobutane. Under a dome liquid and vapour exist together. The cycle is a loop of four stretches: a level one at low pressure for boiling, a rising one for the compressor, a level one at high pressure for condensing and a vertical one for the throttle",
+    "pressureAxis": "pressure (bar)",
+    "enthalpyAxis": "enthalpy (kJ/kg)",
+    "both": "liquid + vapour",
+    "heatIn": "Heat taken in",
+    "work": "Work",
+    "heatOut": "Heat given out",
+    "cop": "COP",
+    "flash": "Boils in the throttle",
+    "ratio": "Pressure ratio",
+    "cold": "Boils at",
+    "hot": "Condenses at",
+    "quality": "Compressor quality",
+    "guide": {
+      "items": {
+        "heatIn": {
+          "label": "Heat taken in",
+          "text": "From 4 to 1. The length of this level stretch on the energy axis is the heat one kilogram takes from the cold space."
+        },
+        "work": {
+          "label": "Work",
+          "text": "From 1 to 2. How far the stretch reaches along the energy axis is the work of the compressor. In full view, pointing at it drops both ends to the axis."
+        },
+        "heatOut": {
+          "label": "Heat given out",
+          "text": "From 2 to 3. It is as long as the two others together: the heat taken in and the work."
+        },
+        "cop": {
+          "label": "COP",
+          "text": "Heat taken in for each joule of work: the first length divided by the second."
+        },
+        "flash": {
+          "label": "Boils in the throttle",
+          "text": "From 3 to 4, straight down, since the throttle leaves the enthalpy as it was. The number is the share of the liquid that turns into vapour on the way and is lost for cooling."
+        },
+        "ratio": {
+          "label": "Pressure ratio",
+          "text": "The higher pressure divided by the lower. The larger it is, the harder the compressor has to work."
+        },
+        "cold": {
+          "label": "Boils at",
+          "text": "Temperature of the boiling fluid in the evaporator. It sets the lower pressure."
+        },
+        "hot": {
+          "label": "Condenses at",
+          "text": "Temperature of the condensing fluid. It sets the higher pressure."
+        },
+        "quality": {
+          "label": "Compressor quality",
+          "text": "The work of a compressor without losses, as a share of what this one needs. The refrigerator in our topic has 70 %."
+        }
+      },
+      "formulas": {
+        "cop": "With $h_4 = h_3$, two differences of enthalpy give the rating.",
+        "balance": "The three lengths: heat out is heat in plus work."
+      },
+      "try": {
+        "1": "Start at −25 °C, 40 °C and 70 %. The three lengths are 225, 117 and 341 kJ/kg, and the COP is 1.92.",
+        "2": "Set the compressor to 100 %. The rating rises to 2.75. Carnot's limit between these two temperatures is 3.8: the rest is lost in the throttle and in cooling the hot vapour.",
+        "3": "Let it condense at 55 °C. More liquid boils away in the throttle, the lower stretch gets shorter, the work longer.",
+        "4": "Bring the two temperatures together, −20 °C and 30 °C. The loop gets flat and the COP rises to 2.82 at 70 %."
+      },
+      "limits": "Isobutane, from tables of its measured properties. The vapour leaves the evaporator without being heated further, the liquid leaves the condenser without being cooled further, and pipes cost no pressure. The compressor's stretch is drawn as a straight line; only its ends are calculated."
+    }
+  },
+  "boilingPressures": {
+    "aria": "Graph of the boiling pressure of six fluids against temperature, with a logarithmic pressure axis. All curves rise. Carbon dioxide lies highest and water by far the lowest. Two upright lines mark the temperature of the evaporator and of the condenser, and a level line marks the pressure of the air",
+    "pressureAxis": "boiling pressure (bar)",
+    "temperatureAxis": "temperature (°C)",
+    "air": "air, 1 bar",
+    "fluid": "Fluid",
+    "fluids": {
+      "carbonDioxide": "carbon dioxide",
+      "ammonia": "ammonia",
+      "propane": "propane",
+      "r134a": "R-134a",
+      "isobutane": "isobutane",
+      "water": "water"
+    },
+    "low": "Pressure when boiling",
+    "high": "Pressure when condensing",
+    "ratio": "Pressure ratio",
+    "boils": "Boils in open air at",
+    "vapour": "Vapour to pump",
+    "never": "does not boil",
+    "solid": "frozen",
+    "gas": "cannot condense",
+    "cold": "Evaporator",
+    "hot": "Condenser",
+    "guide": {
+      "items": {
+        "low": {
+          "label": "Pressure when boiling",
+          "text": "The pressure in the evaporator, where the chosen curve crosses the first upright line."
+        },
+        "high": {
+          "label": "Pressure when condensing",
+          "text": "The pressure in the condenser, where the curve crosses the second one. Above its critical temperature a fluid cannot become liquid at any pressure."
+        },
+        "ratio": {
+          "label": "Pressure ratio",
+          "text": "The higher pressure divided by the lower. A large ratio means more work and hotter vapour."
+        },
+        "boils": {
+          "label": "Boils in open air at",
+          "text": "Where the curve crosses the level line of one atmosphere. If the evaporator is colder than that, its pressure is below that of the air, and a leak lets air in."
+        },
+        "vapour": {
+          "label": "Vapour to pump",
+          "text": "Litres of vapour that come off for each kilojoule of heat of boiling. It decides how big the compressor must be."
+        },
+        "fluid": {
+          "label": "Fluid",
+          "text": "The chosen curve is drawn stronger. A dot at the end of a curve is the critical point."
+        },
+        "cold": {
+          "label": "Evaporator",
+          "text": "Temperature at which the fluid boils. It must be below that of the cold space."
+        },
+        "hot": {
+          "label": "Condenser",
+          "text": "Temperature at which the fluid condenses. It must be above that of the surroundings."
+        }
+      },
+      "formulas": {
+        "volume": "Litres of vapour per kilojoule: one over the density of the vapour times its latent heat."
+      },
+      "try": {
+        "1": "Isobutane, −25 °C and 40 °C: 0.584 and 5.31 bar. These are the pressures in many kitchen refrigerators.",
+        "2": "Take ammonia at the same temperatures: 1.51 and 15.5 bar, and a third of the vapour for the same heat. It suits large plants.",
+        "3": "Take carbon dioxide. At 40 °C it is beyond its critical point and cannot condense. Lower the condenser to 25 °C: it can, at 64.3 bar.",
+        "4": "Take water and an evaporator at 5 °C. The pressure is 0.00873 bar, under a hundredth of that of the air, and each kilojoule makes 59.1 L of vapour, against 0.571 L for isobutane."
+      },
+      "limits": "Tables of measured properties. The volume counts only the heat of boiling: in a machine part of the liquid is lost in the throttle, so the compressor swallows somewhat more."
+    }
+  },
+  "leakedRefrigerant": {
+    "aria": "Graph of the share of a leaked refrigerant still in the air against the years since the leak. R-12 falls slowly over two centuries, R-134a and R-32 within decades, and propane drops to nothing at once",
+    "shareAxis": "still in the air (%)",
+    "yearsAxis": "years since the leak",
+    "yearsShort": "years",
+    "fluid": "Refrigerant",
+    "fluids": {
+      "r12": "R-12",
+      "r134a": "R-134a",
+      "r32": "R-32",
+      "propane": "propane"
+    },
+    "left": "Still in the air",
+    "lifetime": "Lifetime",
+    "warming": "Warming against CO₂",
+    "counts": "Counts as CO₂",
+    "days": "{n} days",
+    "years": "{n} years",
+    "setYears": "Time since the leak",
+    "charge": "Amount leaked",
+    "guide": {
+      "items": {
+        "left": {
+          "label": "Still in the air",
+          "text": "The share that has not been destroyed yet. The marked point of the chosen curve."
+        },
+        "lifetime": {
+          "label": "Lifetime",
+          "text": "After this time 37 % is left, after twice as long 14 %."
+        },
+        "warming": {
+          "label": "Warming against CO₂",
+          "text": "How many times more a kilogram warms the climate over 100 years than a kilogram of carbon dioxide: the global warming potential."
+        },
+        "counts": {
+          "label": "Counts as CO₂",
+          "text": "The mass of carbon dioxide that would warm as much over 100 years as the whole leak. It does not depend on the time you set."
+        },
+        "fluid": {
+          "label": "Refrigerant",
+          "text": "R-12 has two chlorine atoms, R-134a and R-32 have none. Propane has only carbon and hydrogen."
+        },
+        "setYears": {
+          "label": "Time since the leak",
+          "text": "Moves the marked point."
+        },
+        "charge": {
+          "label": "Amount leaked",
+          "text": "A kitchen refrigerator holds of the order of 100 g, a room air conditioner of the order of 1 kg."
+        }
+      },
+      "formulas": {
+        "decay": "The share left after a time t, for a lifetime τ.",
+        "equivalent": "The leak in terms of carbon dioxide: its mass times the warming potential GWP."
+      },
+      "try": {
+        "1": "Start with 100 g of R-134a. After 20 years 24 % is left. It counts as 153 kg of CO₂.",
+        "2": "Take R-12, the old Freon, and set 100 years: 38 % is still there. The same 100 g counts as 1,250 kg of CO₂.",
+        "3": "Take propane. After 13 days little more than a third is left, and 100 g counts as 2 g of CO₂.",
+        "4": "Set R-32 and 1 kg, a room air conditioner: 771 kg of CO₂."
+      },
+      "limits": "Lifetimes and warming potentials are those of the IPCC's report of 2021. The curves are plain exponentials: they leave out how slowly a gas mixes into the stratosphere. Carbon dioxide itself has no single lifetime and is not drawn."
+    }
+  },
+  "porousPlug": {
+    "aria": "Animation of a gas pressed through a porous plug in an insulated tube. One piston pushes the dense gas in, the gas behind the plug pushes another piston out. A thermometer below shows the temperature before and behind the plug",
+    "plug": "plug",
+    "gas": "Gas",
+    "gases": {
+      "nitrogen": "nitrogen",
+      "carbonDioxide": "carbon dioxide",
+      "hydrogen": "hydrogen",
+      "helium": "helium"
+    },
+    "pressure": "Pressure before the plug",
+    "out": "Behind the plug",
+    "change": "Change",
+    "pushedIn": "Work done on the gas",
+    "pushedOut": "Work done by the gas",
+    "energy": "Internal energy",
+    "guide": {
+      "items": {
+        "out": {
+          "label": "Behind the plug",
+          "text": "Temperature of the gas at 1 bar. The dot on the thermometer."
+        },
+        "change": {
+          "label": "Change",
+          "text": "From the 300 K at which the gas goes in, the upright mark on the thermometer. A minus sign means cooling."
+        },
+        "pushedIn": {
+          "label": "Work done on the gas",
+          "text": "What the first piston does on one mole: its pressure times the volume that goes in, $P_1V_1$."
+        },
+        "pushedOut": {
+          "label": "Work done by the gas",
+          "text": "What one mole does on the second piston, $P_2V_2$."
+        },
+        "energy": {
+          "label": "Internal energy",
+          "text": "The first amount less the second. No heat passes the walls, so this is all the gas gains or loses."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "Two that cool and two that warm at room temperature."
+        },
+        "pressure": {
+          "label": "Pressure before the plug",
+          "text": "Behind the plug it is always 1 bar."
+        }
+      },
+      "formulas": {
+        "balance": "No heat: the internal energy U changes by the two works.",
+        "enthalpy": "The same, sorted: the enthalpy $H = U + PV$ is equal before and behind the plug."
+      },
+      "try": {
+        "1": "Nitrogen from 40 bar comes out at 292.1 K, 7.9 K colder.",
+        "2": "Look at its bookkeeping: it even gains 57 J of internal energy. It is colder all the same, because pulling its molecules apart took more than that.",
+        "3": "Take carbon dioxide, whose molecules attract each other more strongly. From 40 bar it falls by 53.9 K.",
+        "4": "Take helium. It comes out 2.4 K warmer. Its attraction is so weak that nearly all of the gain, 25 J, goes into faster motion."
+      },
+      "limits": "Temperatures and works are those of the real gases, from tables of measured properties. The volumes are not to scale: at 40 bar the gas takes up about forty times less room before the plug than behind it. The dots are not single molecules."
+    }
+  },
+  "flaskLeak": {
+    "aria": "Cross-section of a one-litre flask with a cold liquid. Arrows show the heat coming in through the gap between the walls, as radiation and along the neck. Beside it the same three amounts and their sum stand on a logarithmic scale in watts",
+    "powerAxis": "heat (W)",
+    "gas": "Air",
+    "radiation": "Radiation",
+    "neck": "Neck",
+    "total": "Together",
+    "gone": "One litre lasts",
+    "wall": "Wall",
+    "walls": {
+      "single": "single glass",
+      "air": "double, air between",
+      "vacuum": "double, vacuum",
+      "silvered": "vacuum and silver"
+    },
+    "contents": "Inside",
+    "liquids": {
+      "nitrogen": "liquid nitrogen",
+      "helium": "liquid helium"
+    },
+    "bath": "Outside",
+    "baths": {
+      "room": "room air",
+      "nitrogen": "liquid nitrogen"
+    },
+    "never": "it does not boil",
+    "minutes": "{n} minutes",
+    "hours": "{n} hours",
+    "days": "{n} days",
+    "guide": {
+      "items": {
+        "gas": {
+          "label": "Air",
+          "text": "Heat carried by the air that touches the wall or fills the gap. In a good vacuum it is as good as zero."
+        },
+        "radiation": {
+          "label": "Radiation",
+          "text": "Heat that crosses empty space as infrared light. Dashed arrows. Silver reflects nearly all of it."
+        },
+        "neck": {
+          "label": "Neck",
+          "text": "Heat that creeps down the glass of the neck, the only bridge between warm and cold."
+        },
+        "total": {
+          "label": "Together",
+          "text": "The sum. It decides how fast the liquid boils away."
+        },
+        "gone": {
+          "label": "One litre lasts",
+          "text": "The time until a full litre has boiled away at this rate."
+        },
+        "contents": {
+          "label": "Inside",
+          "text": "Nitrogen boils at 77 K, helium at 4.2 K. A litre of helium needs 63 times less heat to boil away than a litre of nitrogen."
+        },
+        "wall": {
+          "label": "Wall",
+          "text": "Dewar's flask built up step by step."
+        },
+        "bath": {
+          "label": "Outside",
+          "text": "Either the air of a room at 300 K, or a second flask of liquid nitrogen in which the first one stands."
+        }
+      },
+      "formulas": {
+        "radiation": "Radiation between two close walls of the same emissivity ε, the share of heat rays that a surface absorbs and gives off.",
+        "time": "The time for one litre: density times latent heat times volume, over the heat that comes in each second."
+      },
+      "try": {
+        "1": "Liquid nitrogen in plain glass takes in about 130 W and is gone in 20 minutes.",
+        "2": "Add a second wall, pump out the air, then silver it. The heat falls to 56 W, 19 W and 0.51 W, and the litre lasts 3.6 days.",
+        "3": "In the silvered flask the neck lets in more than the walls: 0.28 W against 0.23 W. This is why such flasks have long, thin necks.",
+        "4": "Fill in helium. The same flask holds it for only 70 minutes. Stand it in liquid nitrogen: 7.6 hours, because the radiation is now some 200 times weaker."
+      },
+      "limits": "A calculation for a simple flask: a wall area of 0.05 m², a gap of 5 mm, emissivity 0.9 for glass and 0.02 for silver, a glass neck 10 cm long. The open mouth and the cold vapour rising past the neck are left out; they work against each other. Air next to liquid helium would freeze; it is counted here as if it stayed a gas. Arrows get thicker by powers of ten."
+    }
+  },
+  "emptyingGap": {
+    "aria": "Graph on logarithmic scales of the heat that crosses the gap of a double wall against the pressure of the air in it. From ordinary pressure down to about a thousandth of it the heat stays nearly the same. Then it falls in step with the pressure until radiation is all that is left",
+    "fluxAxis": "heat through the gap (W/m²)",
+    "pressureAxis": "pressure of the air left (Pa)",
+    "gas": "air",
+    "radiation": "radiation",
+    "total": "together",
+    "path": "Free path of a molecule",
+    "pressure": "Pressure",
+    "gap": "Width of the gap",
+    "finish": "Walls",
+    "silver": "silvered",
+    "glass": "bare glass",
+    "guide": {
+      "items": {
+        "gas": {
+          "label": "Air",
+          "text": "Heat carried by the air left in the gap, for each square metre of wall. The dotted curve."
+        },
+        "radiation": {
+          "label": "Radiation",
+          "text": "It does not care about the pressure. The dashed level line."
+        },
+        "total": {
+          "label": "Together",
+          "text": "The sum, the solid curve."
+        },
+        "path": {
+          "label": "Free path of a molecule",
+          "text": "How far a molecule would fly on average before it hits another one. Compare it with the width of the gap."
+        },
+        "pressure": {
+          "label": "Pressure",
+          "text": "From a thousandth of a pascal to $10^5$ Pa, the pressure of the air around us."
+        },
+        "gap": {
+          "label": "Width of the gap",
+          "text": "Distance between the two walls."
+        },
+        "finish": {
+          "label": "Walls",
+          "text": "Silver gives off and absorbs 2 % of heat rays, bare glass about 90 %."
+        }
+      },
+      "formulas": {
+        "dense": "Dense air: the heat depends on the width d of the gap and not on the pressure.",
+        "thin": "Thin air: molecules fly from wall to wall, and the heat grows with their number."
+      },
+      "try": {
+        "1": "Start at 100 Pa. A thousandth of the air is left, but it still carries 717 W/m² of the 737 at full pressure.",
+        "2": "Pump on to 1 Pa. The free path, 4.3 mm, is now about as wide as the gap, and the heat has fallen to 193 W/m².",
+        "3": "Go to 0.01 Pa. The air carries 2.6 W/m², less than the 4.6 of the radiation between silvered walls. Better pumping gains little from here on.",
+        "4": "Take bare glass. Radiation alone is now 374 W/m², and below 1 Pa pumping hardly helps. A vacuum without silver is half a Dewar flask."
+      },
+      "limits": "A wall at 300 K facing one at 77 K. The two known limits, dense and thin air, are joined by a simple rule. Currents in the air at high pressure are left out; in a wide gap they would raise that end of the curve."
+    }
   }
 }

@@ -163,4 +163,22 @@ export const thermodynamicsSeo: BranchTopicSeo = {
       en: "The Ising model is a lattice of up and down spins that turns magnetic below a critical temperature. See why one dimension fails and two succeed.",
     },
   },
+  "refrigerators-and-heat-pumps": {
+    title: { en: "How Refrigerators and Heat Pumps Work: COP Explained" },
+    description: {
+      en: "A refrigerator uses work to move heat from a cold place to a warm one. The coefficient of performance, Carnot's limit, and why a heat pump beats a heater.",
+    },
+  },
+  "the-approach-to-absolute-zero": {
+    title: { en: "How Cold Can It Get? The Road to Absolute Zero" },
+    description: {
+      en: "Reaching low temperatures takes a new method at each stage: expanding gases, liquid helium, magnetic cooling and laser light. How physics got to picokelvins.",
+    },
+  },
+  "the-third-law": {
+    title: { en: "The Third Law of Thermodynamics: Entropy at Absolute Zero" },
+    description: {
+      en: "The third law says the entropy of a perfect crystal goes to zero at absolute zero, and that no finite process gets there. Nernst's theorem and ice explained.",
+    },
+  },
 };

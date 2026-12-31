@@ -1176,16 +1176,16 @@
     "modified": null
   },
   "sherwood-rowland": {
-    "width": 279,
-    "height": 335,
-    "focusX": 50,
-    "focusY": 50,
+    "width": 640,
+    "height": 800,
+    "focusX": 51,
+    "focusY": 24,
     "note": null,
-    "credit": "Markus Pössel, 2008",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:F._Sherwood_Rowland.jpg",
-    "modified": null
+    "credit": "Rochester Institute of Technology, News & Events, 1975",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:F._Sherwood_Rowland_and_John_Wiley_Jones,_RIT_NandE_1975_Nov3_Complete.jpg",
+    "modified": "Cropped"
   },
   "simeon-denis-poisson": {
     "width": 960,
@@ -1666,5 +1666,41 @@
     "licenseUrl": null,
     "sourceUrl": null,
     "modified": null
+  },
+  "james-dewar": {
+    "width": 1000,
+    "height": 1120,
+    "focusX": 49,
+    "focusY": 32,
+    "note": null,
+    "credit": "Painting by René le Brun, photo Andy Mabbett",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_Dewar_portrait_by_Ren%C3%A9_le_Brun_-_Andy_Mabbett.jpg",
+    "modified": "Cropped"
+  },
+  "william-giauque": {
+    "width": 400,
+    "height": 554,
+    "focusX": 50,
+    "focusY": 28,
+    "note": null,
+    "credit": null,
+    "license": null,
+    "licenseUrl": null,
+    "sourceUrl": null,
+    "modified": null
+  },
+  "jacob-perkins": {
+    "width": 740,
+    "height": 800,
+    "focusX": 48,
+    "focusY": 38,
+    "note": null,
+    "credit": "Thomas Edwards, printed by Pendleton, Boston, 1826. Library of Congress",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacob_Perkins_LCCN2003654348.jpg",
+    "modified": "Cropped"
   }
 }

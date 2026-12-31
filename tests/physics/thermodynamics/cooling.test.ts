@@ -1,13 +1,10 @@
 import { describe, it, expect } from "vitest";
 import {
   BOHR_MAGNETON,
-  CMB_TEMPERATURE,
-  COLD_MILESTONES,
   JT_GASES,
   RESIDUAL_FIELD_DEFAULT,
   R_GAS,
   SPIN_HALF_MAX_ENTROPY,
-  coldestMilestone,
   coolsOnThrottling,
   demagnetisationCycle,
   demagnetisationFinalTemperature,
@@ -16,7 +13,6 @@ import {
   jouleThomsonCoefficient,
   jtGasByFormula,
   paramagnetEntropy,
-  recordEnvelope,
   throttlingTemperatureChange,
 } from "@/lib/physics/thermodynamics/cooling";
 
@@ -244,63 +240,5 @@ describe("the demagnetisation cycle", () => {
       "decouple",
       "demagnetise",
     ]);
-  });
-});
-
-describe("the cold-frontier timeline", () => {
-  it("runs strictly forward in time", () => {
-    for (let i = 1; i < COLD_MILESTONES.length; i++) {
-      expect(COLD_MILESTONES[i].year).toBeGreaterThanOrEqual(
-        COLD_MILESTONES[i - 1].year,
-      );
-    }
-  });
-
-  it("never reaches zero, across eleven orders of magnitude", () => {
-    for (const m of COLD_MILESTONES) {
-      expect(m.tK, m.label).toBeGreaterThan(0);
-    }
-    const coldest = coldestMilestone();
-    const warmest = COLD_MILESTONES.reduce((a, b) => (b.tK > a.tK ? b : a));
-    expect(Math.log10(warmest.tK / coldest.tK)).toBeGreaterThan(10);
-  });
-
-  it("starts at liquid oxygen in 1877 and bottoms out sub-nanokelvin", () => {
-    expect(COLD_MILESTONES[0].year).toBe(1877);
-    expect(COLD_MILESTONES[0].tK).toBe(90);
-    expect(coldestMilestone().tK).toBeLessThan(1e-9);
-  });
-
-  it("the record envelope descends monotonically and never ticks back up", () => {
-    // Individual milestones are not all records — dilution refrigeration and
-    // laser cooling both run warmer than what preceded them — but the record
-    // itself never went back up.
-    const env = recordEnvelope();
-    for (let i = 1; i < env.length; i++) {
-      expect(env[i].envelopeK, env[i].milestone.label).toBeLessThanOrEqual(
-        env[i - 1].envelopeK,
-      );
-    }
-    expect(env.at(-1)!.envelopeK).toBe(coldestMilestone().tK);
-  });
-
-  it("flags the non-record milestones rather than pretending they are records", () => {
-    const env = recordEnvelope();
-    const byLabel = (l: string) => env.find((e) => e.milestone.label === l)!;
-    expect(byLabel("Continuous millikelvin").isRecord).toBe(false); // 1965, warmer than 1956
-    expect(byLabel("Optical molasses").isRecord).toBe(false); // 1997, warmer than the 1995 BEC
-    expect(byLabel("Liquid helium").isRecord).toBe(true);
-    expect(byLabel("Bose–Einstein condensate").isRecord).toBe(true);
-    // Every record sits exactly on the envelope.
-    for (const e of env) {
-      if (e.isRecord) expect(e.envelopeK).toBe(e.milestone.tK);
-      else expect(e.envelopeK).toBeLessThan(e.milestone.tK);
-    }
-  });
-
-  it("beat the temperature of deep space by the 1930s", () => {
-    // The CMB sits at 2.725 K — laboratories passed it with liquid helium.
-    const beforeWar = COLD_MILESTONES.filter((m) => m.year <= 1933);
-    expect(Math.min(...beforeWar.map((m) => m.tK))).toBeLessThan(CMB_TEMPERATURE);
   });
 });

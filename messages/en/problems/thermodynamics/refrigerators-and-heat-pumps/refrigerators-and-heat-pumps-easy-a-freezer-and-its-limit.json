@@ -1,0 +1,60 @@
+{
+  "statement": "In each cycle a freezer takes 1500 J of heat out of a box at 255 K and uses 600 J of work. The kitchen is at 298 K. Find the heat given to the kitchen, the coefficient of performance as a freezer and as a heater of the kitchen, and the highest value possible as a freezer.",
+  "steps": {
+    "approach": {
+      "prompt": "What does the kitchen receive in one cycle?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The 1500 J from the box, since the work is used up in moving them.",
+          "why": "Work is energy too. After a full cycle none of it is stored in the machine, so it must leave as heat."
+        },
+        {
+          "id": "b",
+          "text": "900 J, the heat less the work.",
+          "why": "The work is put into the machine, not taken out of it. It adds to the heat."
+        },
+        {
+          "id": "c",
+          "text": "The heat from the box and the work together."
+        },
+        {
+          "id": "d",
+          "text": "Nothing: the freezer makes cold, not heat.",
+          "why": "Cold is not a substance that can be made. Heat is moved out of the box and has to go somewhere."
+        }
+      ]
+    },
+    "Qh": {
+      "prompt": "Find the heat given to the kitchen in one cycle.",
+      "hint": "Qh = Qc + W.",
+      "commonMistakes": [
+        "subtracted the work, getting 900 J"
+      ]
+    },
+    "cop_fridge": {
+      "prompt": "Find the coefficient of performance as a freezer.",
+      "hint": "Heat taken from the box, divided by the work.",
+      "commonMistakes": [
+        "divided the work by the heat, getting 0.4"
+      ]
+    },
+    "cop_pump": {
+      "prompt": "Find the coefficient of performance as a heater of the kitchen.",
+      "hint": "Now the heat that counts is Qh.",
+      "commonMistakes": [
+        "used the heat from the box again"
+      ]
+    },
+    "cop_max": {
+      "prompt": "Find the highest coefficient of performance possible as a freezer.",
+      "hint": "Tc/(Th − Tc), in kelvin.",
+      "commonMistakes": [
+        "put Th on top, which gives the limit of a heat pump, 6.93",
+        "used Celsius temperatures"
+      ]
+    }
+  },
+  "finalAnswerProse": "The kitchen receives 2100 J per cycle. The machine rates 2.50 as a freezer and 3.50 as a heater. The limit as a freezer is 5.93.",
+  "walkthrough": "After a full cycle the machine is back in its first state, so everything that went in has come out: Qh = 1500 + 600 = 2100 J.\n\nAs a freezer it is rated by the heat taken from the box: 1500/600 = 2.50. As a heater it is rated by the heat delivered: 2100/600 = 3.50. The difference is exactly 1, the work itself.\n\nThe limit between 255 K and 298 K is 255/(298 − 255) = 5.93. This freezer reaches 42 % of it.\n\nAn ideal machine would have needed only 1500/5.93 = 253 J of work."
+}

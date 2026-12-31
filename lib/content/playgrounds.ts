@@ -222,6 +222,7 @@ export const PLAYGROUND_LIST: readonly PlaygroundInfo[] = [
       "internal-energy-and-the-first-law",
       "work-and-pv-diagrams",
       "heat-engines-and-carnot",
+      "refrigerators-and-heat-pumps",
       "entropy-and-the-clausius-inequality",
       "the-arrow-of-time",
       "the-maxwell-boltzmann-distribution",

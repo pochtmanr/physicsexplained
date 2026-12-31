@@ -1,0 +1,66 @@
+{
+  "statement": "100 MJ of fuel can heat a house in two ways. A boiler turns 95 % of it into heat in the house. Or a power station turns 40 % of it into electricity, which drives a heat pump. The pump delivers heat at 318 K from outdoor air at 273 K and reaches 40 % of the Carnot limit. Find the pump's coefficient of performance, the heat delivered in each way, the lowest station efficiency for which the pump wins, and the outdoor temperature at which the two ways are equal.",
+  "steps": {
+    "approach": {
+      "prompt": "How can the longer way deliver more heat than the fuel contained?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The pump adds heat from the outdoor air to the energy of the electricity."
+        },
+        {
+          "id": "b",
+          "text": "It cannot: that would break the first law.",
+          "why": "The first law counts all the heat that enters the house, and part of it comes from outdoors, not from the fuel."
+        },
+        {
+          "id": "c",
+          "text": "The power station's waste heat goes to the house.",
+          "why": "It stays at the station. The 60 % that is lost there is lost here too."
+        },
+        {
+          "id": "d",
+          "text": "Electricity is worth more than heat, so its joules count more than once.",
+          "why": "A joule is a joule. What electricity can do is move other joules."
+        }
+      ]
+    },
+    "cop": {
+      "prompt": "Find the coefficient of performance of the heat pump.",
+      "hint": "40 % of Th/(Th − Tc).",
+      "commonMistakes": [
+        "used Tc on top, getting 2.43"
+      ]
+    },
+    "Q_boiler": {
+      "prompt": "How much heat does the boiler give from 100 MJ of fuel, in MJ?",
+      "hint": "95 % of it.",
+      "commonMistakes": [
+        "subtracted 95 instead of taking 95 %"
+      ]
+    },
+    "Q_pump": {
+      "prompt": "How much heat does the house get by way of the heat pump, in MJ?",
+      "hint": "First the electricity, then the coefficient of performance.",
+      "commonMistakes": [
+        "left out the losses of the power station, getting 283 MJ"
+      ]
+    },
+    "eta_min": {
+      "prompt": "What is the lowest efficiency of the power station for which the pump delivers as much as the boiler, in per cent?",
+      "hint": "The efficiency times the coefficient of performance has to be 0.95.",
+      "commonMistakes": [
+        "divided the coefficient of performance by 0.95"
+      ]
+    },
+    "T_even": {
+      "prompt": "With the 40 % station, at which outdoor temperature are the two ways equal, in kelvin?",
+      "hint": "Now the coefficient of performance has to be 0.95/0.40. Solve for Tc.",
+      "commonMistakes": [
+        "treated the coefficient of performance as fixed"
+      ]
+    }
+  },
+  "finalAnswerProse": "The pump's coefficient of performance is 2.83. The boiler gives 95 MJ, the pump 113 MJ. The pump wins if the station does better than 33.6 %, and with the 40 % station as long as it is warmer outdoors than 264 K, about −9 °C.",
+  "walkthrough": "The limit is 318/45 = 7.07, and the pump reaches 0.40 × 7.07 = 2.83.\n\nThe boiler gives 95 MJ. The station turns the 100 MJ into 40 MJ of electricity, and the pump turns those into 40 × 2.83 = 113 MJ of heat. 73 MJ of it come from the outdoor air.\n\nThe two are equal when the station's efficiency times 2.83 is 0.95, that is at 33.6 %.\n\nFor a given station the pump has to reach 0.95/0.40 = 2.375. From 0.40 × 318/(318 − Tc) = 2.375 follows 318 − Tc = 53.6 K, and Tc = 264 K.\n\nCooler heating water would move this point down. With a station of 60 %, or with electricity from wind or water, the question does not arise."
+}

@@ -1,362 +1,251 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_TALL,
-  applyDpr,
-  drawSectionTitle,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawFocusRing,
+  drawLabel,
   hexToRgba,
+  syncCanvas,
+  useSceneHover,
   useSceneSize,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
+} from "@/components/physics/_shared";
+import { ChoiceRow } from "@/components/physics/the-clausius-clapeyron-relation/choice-row";
 import {
-  CMB_TEMPERATURE,
-  COLD_MILESTONES,
-  recordEnvelope,
-  type ColdMilestone,
-} from "@/lib/physics/thermodynamics/cooling";
+  COLD_STEPS,
+  COSMIC_BACKGROUND,
+  coldestSoFar,
+  decadesBetween,
+  type ColdKind,
+} from "@/lib/physics/thermodynamics/cold-frontier";
 
-/** Which milestones actually set a record, and the envelope at each one. */
-const ENVELOPE = recordEnvelope();
+const YEAR_LOW = 1870;
+const YEAR_HIGH = 2032;
+/** Ends of the logarithmic temperature axis, K. */
+const T_HIGH = 1e3;
+const T_LOW = 1e-12;
+const TICKS: readonly (readonly [number, string])[] = [
+  [1e3, "1000 K"],
+  [1, "1 K"],
+  [1e-3, "1 mK"],
+  [1e-6, "1 µK"],
+  [1e-9, "1 nK"],
+  [1e-12, "1 pK"],
+];
+const YEAR_TICKS = [1880, 1920, 1960, 2000];
+const ROOM = 300;
+const GLYPH: Record<ColdKind, string> = { matter: "●", spins: "■", gas: "◆" };
+type Filter = "all" | ColdKind;
 
 /**
- * FIG.26a — the coldest achieved temperature, 1877 → 2015.
- *
- * A logarithmic descent across eleven orders of magnitude: 90 K (liquid
- * oxygen) down to ~5 × 10⁻¹⁰ K (optical lattices). The vertical axis is
- * log₁₀(T/K), which is the only way to show the span — and the reason the
- * curve visibly flattens toward, but never touches, the bottom.
- *
- * Reference lines mark the cosmic microwave background at 2.725 K (the
- * ambient temperature of empty space, beaten in 1908) and the T = 0 asymptote
- * the whole enterprise is aimed at and never reaches.
- *
- * Click or arrow-key through the milestones to read technique and story.
- * This scene is static — no animation — so it re-renders only on selection.
+ * FIG.29a — landmarks of cold from 1877 to 2026 on a logarithmic axis. Whole
+ * pieces of matter, the nuclear spins of a metal and clouds of atoms have
+ * their own marks and lines, because they are temperatures of different things.
  */
-
-const PAD = 16;
-/** Log-axis floor: one decade below the coldest milestone, for headroom. */
-const LOG_T_MIN = -10.6;
-const LOG_T_MAX = 2.2;
-
 export function CoolingTimelineScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const t = useTranslations("scenes.coolingTimeline");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const [selected, setSelected] = useState(3); // liquid helium, 1908
-
   const { width, height } = useSceneSize(containerRef, {
     ratio: 0.6,
-    maxHeight: SCENE_HEIGHT_TALL,
-    minHeight: 340,
+    maxHeight: 430,
+    minHeight: 330,
+    fullView: "fill",
   });
+  const [filter, setFilter] = useState<Filter>("all");
+  const [index, setIndex] = useState(COLD_STEPS.findIndex((s) => s.key === "helium"));
+  const chosen = COLD_STEPS[index]!;
+  const shown = (kind: ColdKind) => filter === "all" || filter === kind;
 
-  // Pixel positions of each milestone, recomputed with the layout so the
-  // click handler and the renderer cannot disagree.
-  const layout = useMemo(
-    () => computeLayout(width, height),
-    [width, height],
-  );
+  const u = (n: number) => n * tokens.scale;
+  const plot = { left: u(52), right: width - u(12), top: u(14), bottom: height - u(26) };
+  const toX = (year: number) =>
+    plot.left + ((year - YEAR_LOW) / (YEAR_HIGH - YEAR_LOW)) * (plot.right - plot.left);
+  const toY = (T: number) =>
+    plot.top + (Math.log10(T_HIGH / T) / Math.log10(T_HIGH / T_LOW)) * (plot.bottom - plot.top);
+  const colour: Record<ColdKind, string> = { matter: tokens.cyan, spins: tokens.magenta, gas: tokens.amber };
+
+  const nearestStep = (x: number, y: number) => {
+    let best = -1;
+    let reach = u(14);
+    COLD_STEPS.forEach((s, i) => {
+      const d = Math.hypot(x - toX(s.year), y - toY(s.kelvin));
+      if (shown(s.kind) && d < reach) {
+        best = i;
+        reach = d;
+      }
+    });
+    return best;
+  };
+
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    const i = nearestStep(x, y);
+    if (i >= 0) return COLD_STEPS[i]!.kind;
+    if (x > plot.left && Math.abs(y - toY(COSMIC_BACKGROUND)) < u(8)) return "background";
+    return null;
+  });
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
+    const ctx = syncCanvas(canvas, width, height);
     if (!ctx) return;
-    draw(ctx, tokens, width, height, layout, selected);
-  }, [tokens, width, height, layout, selected]);
+    const bounds = { width, height };
+    const small = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall } as const;
+    const line = (ax: number, ay: number, bx: number, by: number) => {
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(bx, by);
+      ctx.stroke();
+    };
 
-  const milestone = COLD_MILESTONES[selected];
+    // ---- Axes ----
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = tokens.grid;
+    for (const [T, name] of TICKS) {
+      line(plot.left, toY(T), plot.right, toY(T));
+      drawLabel(ctx, name, plot.left - u(6), toY(T), { ...small, align: "right" });
+    }
+    for (const year of YEAR_TICKS) {
+      line(toX(year), plot.top, toX(year), plot.bottom);
+      drawLabel(ctx, String(year), toX(year), plot.bottom + u(14), { ...small, align: "center" });
+    }
+    ctx.strokeStyle = tokens.axes;
+    line(plot.left, plot.top, plot.left, plot.bottom);
+
+    // ---- Empty space ----
+    const cosmic = activeKey === "background";
+    ctx.strokeStyle = cosmic ? tokens.textBright : tokens.textDim;
+    ctx.lineWidth = u(cosmic ? 2 : 1);
+    ctx.setLineDash([u(5), u(4)]);
+    line(plot.left, toY(COSMIC_BACKGROUND), plot.right, toY(COSMIC_BACKGROUND));
+    ctx.setLineDash([]);
+
+    // ---- The coldest of each kind so far, as steps ----
+    const kinds: readonly ColdKind[] = ["matter", "spins", "gas"];
+    for (const kind of kinds) {
+      if (!shown(kind)) continue;
+      const faded = kinds.includes(activeKey as ColdKind) && activeKey !== kind;
+      const marks = coldestSoFar(kind);
+      ctx.strokeStyle = hexToRgba(colour[kind], faded ? 0.2 : 0.6);
+      ctx.lineWidth = u(activeKey === kind ? 3 : 1.5);
+      ctx.beginPath();
+      marks.forEach((s, i) => {
+        if (i === 0) ctx.moveTo(toX(s.year), toY(s.kelvin));
+        else {
+          ctx.lineTo(toX(s.year), toY(marks[i - 1]!.kelvin));
+          ctx.lineTo(toX(s.year), toY(s.kelvin));
+        }
+      });
+      ctx.lineTo(toX(2026), toY(marks[marks.length - 1]!.kelvin));
+      ctx.stroke();
+      for (const s of COLD_STEPS) {
+        if (s.kind !== kind) continue;
+        const x = toX(s.year);
+        const y = toY(s.kelvin);
+        const r = u(4.5);
+        ctx.fillStyle = hexToRgba(colour[kind], faded ? 0.35 : 1);
+        ctx.beginPath();
+        if (kind === "matter") ctx.arc(x, y, r, 0, Math.PI * 2);
+        else if (kind === "spins") ctx.rect(x - r, y - r, 2 * r, 2 * r);
+        else {
+          ctx.moveTo(x, y - r * 1.35);
+          ctx.lineTo(x + r * 1.35, y);
+          ctx.lineTo(x, y + r * 1.35);
+          ctx.lineTo(x - r * 1.35, y);
+          ctx.closePath();
+        }
+        ctx.fill();
+      }
+    }
+
+    // ---- The chosen landmark ----
+    const x = toX(chosen.year);
+    const y = toY(chosen.kelvin);
+    drawFocusRing(ctx, x, y, u(10), colour[chosen.kind], tokens.scale);
+    // Early marks lie on the warm side, so their label goes below them, inside the plot.
+    const early = chosen.year < 1950;
+    const nearFloor = y > plot.bottom - u(40);
+    drawLabel(ctx, `${chosen.year} · ${chosen.value}`, early ? x : x - u(14), nearFloor ? y - u(22) : y + u(24), {
+      ...small,
+      color: tokens.textBright,
+      plate: tokens.bg1,
+      scale: tokens.scale,
+      align: early ? "left" : "right",
+    });
+  });
 
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height }}
-        className={SCENE_CANVAS_CLASS}
-        onClick={(e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          const hit = nearestMilestone(layout, x, y);
-          if (hit !== null) setSelected(hit);
-        }}
-        aria-label={`Logarithmic timeline of the coldest temperature achieved, from 90 kelvin (liquid oxygen, 1877) to about 5 × 10⁻¹⁰ kelvin (optical lattices, 2015). Currently showing ${milestone.label}, ${milestone.year}, at ${formatK(milestone.tK)}, achieved by ${milestone.technique}.`}
-      />
-
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs">
-        {COLD_MILESTONES.map((m, i) => (
-          <button
-            key={`${m.year}-${m.label}`}
-            type="button"
-            onClick={() => setSelected(i)}
-            className={`cursor-pointer border-b ${
-              i === selected
-                ? "border-[var(--color-cyan)] text-[var(--color-cyan)]"
-                : "border-transparent text-[var(--color-fg-3)] hover:text-[var(--color-fg-1)]"
-            }`}
-          >
-            {m.year}
-          </button>
-        ))}
-      </div>
-
-      <div className="mt-3 border border-[var(--color-fg-4)] p-3 font-mono text-xs">
-        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <span className="text-[var(--color-fg-0)]">{milestone.label}</span>
-          <span className="text-[var(--color-cyan)]">{formatK(milestone.tK)}</span>
-          <span className="text-[var(--color-fg-3)]">{milestone.year}</span>
-          <span className="text-[var(--color-amber)]">{milestone.technique}</span>
-          {!ENVELOPE[selected].isRecord && (
-            <span className="text-[var(--color-fg-3)]">
-              — not a record; the coldest then stood at{" "}
-              {formatK(ENVELOPE[selected].envelopeK)}
-            </span>
-          )}
-        </div>
-        <p className="mt-2 leading-relaxed text-[var(--color-fg-2)]">
-          {milestone.note}
-        </p>
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+            onClick={(e) => {
+              const box = e.currentTarget.getBoundingClientRect();
+              const i = nearestStep(e.clientX - box.left, e.clientY - box.top);
+              if (i >= 0) setIndex(i);
+            }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: t("reached"), value: <span dir="auto">{`${chosen.year}: ${t(`steps.${chosen.key}`)}`}</span>, guideKey: "reached" },
+              { label: t("temperature"), value: chosen.value, guideKey: "temperature" },
+              { label: t("whose"), value: <span dir="auto">{`${GLYPH[chosen.kind]} ${t(chosen.kind)}`}</span>, guideKey: chosen.kind },
+              {
+                label: t("decades"),
+                value: decadesBetween(ROOM, chosen.kelvin).toFixed(1),
+                guideKey: "decades",
+              },
+              { label: t("background"), value: `${COSMIC_BACKGROUND} K`, guideKey: "background" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("landmark")}
+            guideKey="landmark"
+            value={index}
+            min={0}
+            max={COLD_STEPS.length - 1}
+            step={1}
+            onChange={setIndex}
+            display={String(chosen.year)}
+          />
+          <ChoiceRow
+            guideKey="filter"
+            value={filter}
+            options={[
+              { id: "all", label: t("all") },
+              { id: "matter", label: `${GLYPH.matter} ${t("matter")}` },
+              { id: "spins", label: `${GLYPH.spins} ${t("spins")}` },
+              { id: "gas", label: `${GLYPH.gas} ${t("gas")}` },
+            ]}
+            onChange={(next: Filter) => {
+              setFilter(next);
+              // The chosen landmark is always one that is drawn.
+              if (next !== "all" && chosen.kind !== next) {
+                const last = coldestSoFar(next).at(-1);
+                setIndex(COLD_STEPS.findIndex((s) => s.key === last?.key));
+              }
+            }}
+          />
+        </SceneControlGroup>
       </div>
     </div>
   );
-}
-
-/** Human-readable temperature across eleven decades. */
-function formatK(tK: number): string {
-  if (tK >= 1) return `${tK} K`;
-  if (tK >= 1e-3) return `${(tK * 1e3).toPrecision(3)} mK`;
-  if (tK >= 1e-6) return `${(tK * 1e6).toPrecision(3)} µK`;
-  if (tK >= 1e-9) return `${(tK * 1e9).toPrecision(3)} nK`;
-  return `${(tK * 1e12).toPrecision(3)} pK`;
-}
-
-interface Layout {
-  plotX0: number;
-  plotX1: number;
-  plotY0: number;
-  plotY1: number;
-  /** Each milestone at its own temperature. */
-  points: { x: number; y: number }[];
-  /** The running-minimum record line — monotonically descending. */
-  envelope: { x: number; y: number }[];
-  ok: boolean;
-}
-
-function computeLayout(W: number, H: number): Layout {
-  const plotX0 = PAD + 44;
-  const plotX1 = W - PAD - 10;
-  const plotY0 = PAD + 24;
-  const plotY1 = H - PAD - 24;
-  const ok = plotX1 - plotX0 > 60 && plotY1 - plotY0 > 60;
-
-  const years = COLD_MILESTONES.map((m) => m.year);
-  const yearMin = Math.min(...years) - 6;
-  const yearMax = Math.max(...years) + 6;
-
-  const sx = (year: number) =>
-    plotX0 + ((year - yearMin) / (yearMax - yearMin)) * (plotX1 - plotX0);
-  const sy = (tK: number) =>
-    plotY1 -
-    ((Math.log10(tK) - LOG_T_MIN) / (LOG_T_MAX - LOG_T_MIN)) * (plotY1 - plotY0);
-
-  return {
-    plotX0,
-    plotX1,
-    plotY0,
-    plotY1,
-    ok,
-    points: COLD_MILESTONES.map((m) => ({ x: sx(m.year), y: sy(m.tK) })),
-    envelope: ENVELOPE.map((e) => ({
-      x: sx(e.milestone.year),
-      y: sy(e.envelopeK),
-    })),
-  };
-}
-
-function nearestMilestone(layout: Layout, x: number, y: number): number | null {
-  let best: number | null = null;
-  let bestD = 22; // px hit radius
-  layout.points.forEach((p, i) => {
-    const d = Math.hypot(p.x - x, p.y - y);
-    if (d < bestD) {
-      bestD = d;
-      best = i;
-    }
-  });
-  return best;
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  W: number,
-  H: number,
-  layout: Layout,
-  selected: number,
-): void {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-  if (!layout.ok) return;
-
-  const { plotX0, plotX1, plotY0, plotY1, points } = layout;
-
-  const syLog = (logT: number) =>
-    plotY1 - ((logT - LOG_T_MIN) / (LOG_T_MAX - LOG_T_MIN)) * (plotY1 - plotY0);
-
-  ctx.textAlign = "left";
-  ctx.textBaseline = "alphabetic";
-  drawSectionTitle(ctx, plotX0, PAD, "COLDEST ACHIEVED", tokens.textMute);
-
-  // ── Decade gridlines ────────────────────────────────────────────────────
-  ctx.font = FONT_HUD_SMALL;
-  for (let d = 2; d >= -10; d -= 2) {
-    const gy = syLog(d);
-    if (gy < plotY0 - 2 || gy > plotY1 + 2) continue;
-    ctx.strokeStyle = tokens.grid;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(plotX0, gy);
-    ctx.lineTo(plotX1, gy);
-    ctx.stroke();
-
-    ctx.fillStyle = tokens.textFaint;
-    ctx.textAlign = "right";
-    ctx.textBaseline = "middle";
-    ctx.fillText(decadeLabel(d), plotX0 - 6, gy);
-  }
-
-  // ── The CMB reference line: the temperature of empty space ──────────────
-  const cmbY = syLog(Math.log10(CMB_TEMPERATURE));
-  ctx.strokeStyle = hexToRgba(tokens.amber, 0.75);
-  ctx.setLineDash([4, 4]);
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(plotX0, cmbY);
-  ctx.lineTo(plotX1, cmbY);
-  ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle = tokens.amber;
-  ctx.textAlign = "right";
-  ctx.textBaseline = "bottom";
-  ctx.fillText("2.725 K — deep space (CMB)", plotX1, cmbY - 3);
-
-  // ── Axes ────────────────────────────────────────────────────────────────
-  ctx.strokeStyle = tokens.axes;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(plotX0, plotY0);
-  ctx.lineTo(plotX0, plotY1);
-  ctx.lineTo(plotX1, plotY1);
-  ctx.stroke();
-
-  ctx.fillStyle = tokens.textMute;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "top";
-  ctx.fillText("year →", (plotX0 + plotX1) / 2, plotY1 + 7);
-
-  // ── T = 0: the asymptote the curve never reaches ────────────────────────
-  ctx.strokeStyle = hexToRgba(tokens.red, 0.85);
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(plotX0, plotY1);
-  ctx.lineTo(plotX1, plotY1);
-  ctx.stroke();
-  ctx.fillStyle = tokens.red;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "bottom";
-  ctx.fillText("T = 0 — never reached", plotX0 + 4, plotY1 - 3);
-
-  // ── The descent ─────────────────────────────────────────────────────────
-  // The line is the record envelope, not a join-the-dots through every
-  // milestone: dilution refrigeration (1965) and laser cooling (1997) both run
-  // warmer than what came before, and connecting them directly would draw an
-  // upward tick that never happened. The record only ever went down.
-  ctx.strokeStyle = hexToRgba(tokens.cyan, 0.55);
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  layout.envelope.forEach((p, i) =>
-    i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y),
-  );
-  ctx.stroke();
-
-  // Non-record milestones: a faint stem down to the envelope, so the point
-  // reads as "this happened here, but the record was already lower".
-  ctx.strokeStyle = hexToRgba(tokens.textFaint, 0.6);
-  ctx.setLineDash([2, 3]);
-  ctx.lineWidth = 1;
-  ENVELOPE.forEach((e, i) => {
-    if (e.isRecord) return;
-    ctx.beginPath();
-    ctx.moveTo(points[i].x, points[i].y);
-    ctx.lineTo(layout.envelope[i].x, layout.envelope[i].y);
-    ctx.stroke();
-  });
-  ctx.setLineDash([]);
-
-  // ── Milestone markers ───────────────────────────────────────────────────
-  points.forEach((p, i) => {
-    const m = COLD_MILESTONES[i];
-    const active = i === selected;
-    const isRecord = ENVELOPE[i].isRecord;
-
-    if (active) {
-      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 16);
-      g.addColorStop(0, hexToRgba(tokens.cyan, 0.4));
-      g.addColorStop(1, hexToRgba(tokens.cyan, 0));
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 16, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    ctx.fillStyle = active ? tokens.cyan : tokens.bg;
-    ctx.strokeStyle = active
-      ? tokens.cyan
-      : isRecord
-        ? tokens.textDim
-        : hexToRgba(tokens.textFaint, 0.9);
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, active ? 5 : isRecord ? 3.2 : 2.4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    // Label the selected point, plus the final one for orientation. The first
-    // point needs no label — it sits on the axis, which is already labelled.
-    if (active || i === COLD_MILESTONES.length - 1) {
-      ctx.font = FONT_HUD_SMALL;
-      ctx.fillStyle = active ? tokens.cyan : tokens.textFaint;
-      const label = `${m.year}  ${formatK(m.tK)}`;
-      const nearRight = p.x > plotX1 - 90;
-      ctx.textAlign = nearRight ? "right" : "left";
-      // Flip the label below the marker when it would collide with the frame.
-      const nearTop = p.y - 6 < plotY0 + 10;
-      ctx.textBaseline = nearTop ? "top" : "bottom";
-      ctx.fillText(
-        label,
-        p.x + (nearRight ? -8 : 8),
-        p.y + (nearTop ? 6 : -6),
-      );
-    }
-  });
-
-  ctx.textAlign = "left";
-  ctx.textBaseline = "alphabetic";
-}
-
-/** Axis label for a decade exponent: 10² K … 10⁻¹⁰ K, in readable units. */
-function decadeLabel(d: number): string {
-  if (d === 0) return "1 K";
-  if (d === 2) return "100 K";
-  if (d === -2) return "10 mK";
-  if (d === -4) return "100 µK";
-  if (d === -6) return "1 µK";
-  if (d === -8) return "10 nK";
-  if (d === -10) return "100 pK";
-  return `1e${d} K`;
 }

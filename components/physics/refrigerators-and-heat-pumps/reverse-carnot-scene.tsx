@@ -1,474 +1,229 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
-  drawArrow,
-  drawHudReadout,
-  drawSectionTitle,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawFocusRing,
+  drawLabel,
   hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
-  useSceneTick,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
-import {
-  REAL_DEVICE_FRACTION,
-  fridgeCOPCarnot,
-  heatPumpCOPCarnot,
-  realisticCOP,
-  reverseCarnotHeats,
-  reverseCarnotPVPath,
-  reverseCarnotStates,
-  type CarnotParams,
-} from "@/lib/physics/thermodynamics/refrigeration";
+} from "@/components/physics/_shared";
+import { drawGraph, makeGraph } from "@/components/physics/engine-cycles/graph-kit";
+import { dot, drawHead, placeLabel } from "@/components/physics/work-and-pv-diagrams/pv-kit";
+import { machineCOPs, reversedCarnotAt } from "@/lib/physics/thermodynamics/heat-pump-season";
+import { BOX_K, KITCHEN_K } from "@/lib/physics/thermodynamics/refrigerants";
+
+const DURATION = 12;
+/** The gas takes in 1000 J at 255 K; every setting keeps this change of entropy. */
+const HEAT_AT_BOX = 1000;
+const DELTA_S = HEAT_AT_BOX / BOX_K;
+const T_MAX = 390;
+
+/** Two decimals below 1, one above. */
+const cop = (v: number) => v.toFixed(v < 1 ? 2 : 1);
 
 /**
- * FIG.25a — the Carnot cycle running backwards.
- *
- * LEFT: the P–V loop traced counter-clockwise, with a marker running the
- *   circuit in the refrigeration direction. Legs are coloured by role — the
- *   cold isotherm (CYAN) drinks Q_c, the hot isotherm (RED) dumps Q_h, the
- *   adiabats (fg) connect them. Heat and work arrows sit outside the loop.
- *
- * RIGHT: COP bars — the Carnot ceiling for the fridge and the heat pump, each
- *   with the ~0.5× real-device estimate drawn inside it, plus the resistive
- *   heater's COP = 1 as the line a heat pump has to beat.
- *
- * Sliders set T_c and T_h; the readouts (Q_c, W, COP) come from
- * `reverseCarnotHeats`, so the numbers and the formula cannot disagree.
+ * FIG.28a — a Carnot cycle run backwards, on a graph of temperature against
+ * entropy: heat taken in is the area below the cold leg, work the area of the
+ * loop, heat given out both together. Under it, one joule of work: ideal and real.
  */
-
-const PAD = 16;
-const GAMMA = 5 / 3;
-const N_MOLES = 1;
-const V_START = 1e-3;
-/**
- * Isothermal expansion ratio. Kept modest on purpose: a domestic fridge spans
- * only T_c/T_h ≈ 255/298, so its adiabats stretch the volume by just ~26%. A
- * large isothermal ratio would dwarf them and collapse the loop into an
- * unreadable crescent. At ~1.4 all four legs are comparable and the cycle
- * reads as the closed counter-clockwise loop it is.
- */
-const EXPANSION_RATIO = 1.4;
-
-/** Semantic scene roles, branch-wide: hot = red, cold = cyan, work = amber. */
-function roles(tokens: SceneTokens) {
-  return {
-    hot: tokens.red,
-    cold: tokens.cyan,
-    work: tokens.amber,
-    adiabat: tokens.textFaint,
-  };
-}
-
 export function ReverseCarnotScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const t = useTranslations("scenes.reverseCarnot");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const tickRef = useSceneTick(true);
-
-  // Defaults: a domestic freezer at −18 °C venting into a 25 °C kitchen.
-  const [tCold, setTCold] = useState(255);
-  const [tHot, setTHot] = useState(298);
-
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.52,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 320,
+    ratio: 0.62,
+    maxHeight: 420,
+    minHeight: 360,
+    initialWidth: 600,
+    fullView: "fill",
+  });
+  const [tCold, setTCold] = useState<number>(BOX_K);
+  const [tHot, setTHot] = useState<number>(KITCHEN_K);
+  const [percent, setPercent] = useState(40);
+
+  const heatIn = tCold * DELTA_S;
+  const heatOut = tHot * DELTA_S;
+  const work = heatOut - heatIn;
+  const m = machineCOPs(tHot, tCold, percent / 100);
+
+  // ---- Layout: bars beside the graph when there is room, else under it ----
+  const u = (n: number) => n * tokens.scale;
+  const beside = width > u(560);
+  const barsH = u(100);
+  const graphW = beside ? width * 0.58 : width;
+  const graph = makeGraph(
+    { left: u(40), top: u(28), width: graphW - u(40) - u(12), height: height - u(28) - u(34) - (beside ? 0 : barsH) },
+    { min: 0, max: 1 },
+    { min: 0, max: T_MAX },
+  );
+  const X = (s: number) => graph.x(0.14 + 0.72 * s);
+  const barLeft = beside ? graphW + u(16) : u(12);
+  const barFull = width - u(14) - barLeft;
+  const barTop = beside ? height / 2 - u(70) : height - barsH;
+  const rowGap = beside ? u(62) : u(38);
+  const barH = beside ? u(28) : u(14);
+  const rows = [
+    { key: "limits", name: t("ideal"), fridge: m.limitFridge, pump: m.limitPump, y: barTop + u(20) },
+    { key: "real", name: t("realRow"), fridge: m.fridge, pump: m.pump, y: barTop + u(20) + rowGap },
+  ] as const;
+
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    const s = reversedCarnotAt(playback.getTime() / DURATION, tHot, tCold);
+    if (Math.hypot(x - X(s.s), y - graph.y(s.T)) < u(12)) return "gas";
+    if (x >= X(0) && x <= X(1) && y <= graph.y(0)) {
+      if (y >= graph.y(tCold)) return "heatIn";
+      if (y >= graph.y(tHot)) return "work";
+    }
+    if (x < barLeft) return null;
+    for (const r of rows) if (y >= r.y && y <= r.y + u(18) + barH) return r.key;
+    return null;
   });
 
-  // Keep the reservoirs strictly ordered: the cycle is undefined at T_c ≥ T_h.
-  const tColdSafe = Math.min(tCold, tHot - 5);
-
-  const params = useMemo<CarnotParams>(
-    () => ({
-      nMoles: N_MOLES,
-      gamma: GAMMA,
-      tHot,
-      tCold: tColdSafe,
-      vStart: V_START,
-      expansionRatio: EXPANSION_RATIO,
-    }),
-    [tHot, tColdSafe],
-  );
-
-  const heats = useMemo(() => reverseCarnotHeats(params), [params]);
-  const path = useMemo(() => reverseCarnotPVPath(params, 48), [params]);
-  const corners = useMemo(() => reverseCarnotStates(params), [params]);
-
-  useEffect(() => {
+  const draw = (time: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
+    const ctx = syncCanvas(canvas, width, height);
     if (!ctx) return;
+    const bounds = { width, height };
+    const on = (...keys: string[]) => activeKey !== null && keys.includes(activeKey);
+    drawGraph(ctx, tokens, graph, { x: [], y: [0, 100, 200, 300] }, { x: t("entropy"), y: "T (K)" }, bounds);
 
-    let raf = 0;
-    const loop = () => {
-      draw(ctx, tokens, {
-        width,
-        height,
-        path,
-        corners,
-        heats,
-        tHot,
-        tCold: tColdSafe,
-        t: tickRef.current / 1000,
+    const x0 = X(0);
+    const x1 = X(1);
+    const yHot = graph.y(tHot);
+    const yCold = graph.y(tCold);
+    const y0 = graph.y(0);
+    // Heat taken in: hatched. Work: plain fill.
+    ctx.fillStyle = hexToRgba(tokens.blue, on("heatIn", "heatOut") ? 0.34 : 0.14);
+    ctx.fillRect(x0, yCold, x1 - x0, y0 - yCold);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x0, yCold, x1 - x0, y0 - yCold);
+    ctx.clip();
+    ctx.strokeStyle = hexToRgba(tokens.blue, 0.5);
+    ctx.lineWidth = u(1);
+    ctx.beginPath();
+    for (let d = 0; d < x1 - x0 + (y0 - yCold); d += u(9)) {
+      ctx.moveTo(x0 + d, y0);
+      ctx.lineTo(x0 + d - (y0 - yCold), yCold);
+    }
+    ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = hexToRgba(tokens.amber, on("work", "heatOut") ? 0.55 : 0.32);
+    ctx.fillRect(x0, yHot, x1 - x0, yCold - yHot);
+
+    const state = reversedCarnotAt(time / DURATION, tHot, tCold);
+    const legs = [
+      [x0, yHot, x0, yCold],
+      [x0, yCold, x1, yCold],
+      [x1, yCold, x1, yHot],
+      [x1, yHot, x0, yHot],
+    ] as const;
+    legs.forEach(([ax, ay, bx, by], i) => {
+      const strong = i === state.leg || (i === 1 && on("cold")) || (i === 3 && on("hot"));
+      const color = i === 1 ? tokens.blue : i === 3 ? tokens.red : tokens.textDim;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = u(strong ? 4 : 2.2);
+      ctx.setLineDash(i % 2 === 0 ? [u(6), u(4)] : []);
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(bx, by);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      if (Math.hypot(bx - ax, by - ay) > u(26))
+        drawHead(ctx, (ax + bx) / 2, (ay + by) / 2, Math.atan2(by - ay, bx - ax), u(10), color);
+    });
+
+    const label = { bounds, font: tokens.fontLabel, color: tokens.textBright, scale: tokens.scale, plate: tokens.bg };
+    const taken: { x: number; y: number; width: number; height: number }[] = [];
+    const mid = (x0 + x1) / 2;
+    const room = u(26);
+    placeLabel(
+      ctx,
+      `${t("workMark")} ${Math.round(work)} J`,
+      [{ x: mid, y: yCold - yHot > room ? (yCold + yHot) / 2 : yHot - u(14), align: "center" }],
+      label,
+      taken,
+    );
+    placeLabel(
+      ctx,
+      `${t("heatInMark")} ${Math.round(heatIn)} J`,
+      [{ x: mid, y: y0 - yCold > room ? (y0 + yCold) / 2 : yCold - u(16), align: "center" }],
+      label,
+      taken,
+    );
+
+    const gx = X(state.s);
+    const gy = graph.y(state.T);
+    dot(ctx, gx, gy, u(6.5), tokens.textBright);
+    if (on("gas")) drawFocusRing(ctx, gx, gy, u(13), tokens.textBright, tokens.scale);
+
+    // One joule of work: what arrives on the warm side.
+    drawLabel(ctx, t("perJoule"), barLeft, barTop + u(8), {
+      bounds,
+      font: tokens.fontHudSmall,
+      color: tokens.textLabel,
+      direction: "inherit",
+    });
+    const px = barFull / m.limitPump;
+    for (const r of rows) {
+      drawLabel(ctx, `${r.name} ${cop(r.fridge)} + 1 = ${cop(r.fridge + 1)}`, barLeft, r.y + u(8), {
+        bounds,
+        font: tokens.fontLabel,
+        color: on(r.key) ? tokens.textBright : tokens.textDim,
       });
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [tokens, width, height, path, corners, heats, tHot, tColdSafe, tickRef]);
+      const y = r.y + u(17);
+      ctx.fillStyle = hexToRgba(tokens.amber, 0.7);
+      ctx.fillRect(barLeft, y, px, barH);
+      ctx.fillStyle = hexToRgba(tokens.blue, on(r.key) ? 0.6 : 0.35);
+      ctx.fillRect(barLeft + px, y, r.fridge * px, barH);
+      ctx.strokeStyle = tokens.textDim;
+      ctx.lineWidth = u(on(r.key) ? 2 : 1);
+      ctx.strokeRect(barLeft, y, r.pump * px, barH);
+    }
+  };
+
+  const playback = useScenePlayback({ elementRef: containerRef, draw, duration: DURATION });
+  const now = reversedCarnotAt(playback.time / DURATION, tHot, tCold);
 
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label={`The Carnot cycle traced counter-clockwise as a refrigerator. With the cold reservoir at ${tColdSafe.toFixed(0)} kelvin and the hot reservoir at ${tHot.toFixed(0)} kelvin, the cycle lifts ${heats.qCold.toFixed(0)} joules of heat per cycle for ${heats.workIn.toFixed(0)} joules of work, a coefficient of performance of ${heats.copFridge.toFixed(2)}.`}
-      />
-
-      <div className="mt-3 flex flex-col gap-2 font-mono text-xs text-[var(--color-fg-2)]">
-        <label className="flex items-center gap-3">
-          <span className="w-44 shrink-0">
-            T_c (cold box): {tColdSafe.toFixed(0)} K ({(tColdSafe - 273.15).toFixed(0)} °C)
-          </span>
-          <input
-            type="range"
-            min={80}
-            max={320}
-            step={1}
-            value={tCold}
-            onChange={(e) => setTCold(parseFloat(e.target.value))}
-            className="flex-1"
-            style={{ accentColor: "var(--color-cyan)" }}
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas ref={canvasRef} role="img" aria-label={t("aria")} className={SCENE_CANVAS_CLASS} style={{ width, height }} />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} scrub scrubKey="scrub" />
+          <SceneReadout
+            items={[
+              { label: t("gas"), value: `${Math.round(now.T)} K`, guideKey: "gas" },
+              { label: t("heatIn"), value: `${Math.round(heatIn)} J`, color: "var(--color-blue)", guideKey: "heatIn" },
+              { label: t("work"), value: `${Math.round(work)} J`, color: "var(--color-amber)", guideKey: "work" },
+              { label: t("heatOut"), value: `${Math.round(heatOut)} J`, guideKey: "heatOut" },
+              { label: t("limits"), value: `${cop(m.limitFridge)} / ${cop(m.limitFridge + 1)}`, guideKey: "limits" },
+              { label: t("real"), value: `${cop(m.fridge)} / ${cop(m.fridge + 1)}`, guideKey: "real" },
+            ]}
           />
-        </label>
-        <label className="flex items-center gap-3">
-          <span className="w-44 shrink-0">
-            T_h (kitchen): {tHot.toFixed(0)} K ({(tHot - 273.15).toFixed(0)} °C)
-          </span>
-          <input
-            type="range"
-            min={280}
-            max={360}
-            step={1}
-            value={tHot}
-            onChange={(e) => setTHot(parseFloat(e.target.value))}
-            className="flex-1"
-            style={{ accentColor: "var(--color-red)" }}
-          />
-        </label>
-      </div>
-
-      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-[var(--color-fg-3)]">
-        {PRESETS.map((p) => (
-          <button
-            key={p.label}
-            type="button"
-            className="cursor-pointer border-b border-transparent hover:border-[var(--color-cyan)] hover:text-[var(--color-cyan)]"
-            onClick={() => {
-              setTHot(p.tHot);
-              setTCold(p.tCold);
-            }}
-          >
-            {p.label}
-          </button>
-        ))}
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider label={t("cold")} guideKey="cold" value={tCold} min={10} max={279} step={1} onChange={setTCold} display={`${tCold} K`} />
+          <SceneSlider label={t("hot")} guideKey="hot" value={tHot} min={280} max={330} step={1} onChange={setTHot} display={`${tHot} K`} />
+          <SceneSlider label={t("share")} guideKey="share" value={percent} min={20} max={100} step={5} onChange={setPercent} display={`${percent} %`} />
+        </SceneControlGroup>
       </div>
     </div>
   );
-}
-
-const PRESETS: readonly { label: string; tHot: number; tCold: number }[] = [
-  { label: "kitchen fridge", tHot: 298, tCold: 277 },
-  { label: "freezer", tHot: 298, tCold: 255 },
-  { label: "heat pump (mild)", tHot: 293, tCold: 278 },
-  { label: "heat pump (cold snap)", tHot: 293, tCold: 258 },
-  { label: "liquid nitrogen", tHot: 298, tCold: 90 },
-];
-
-interface DrawArgs {
-  width: number;
-  height: number;
-  path: readonly { v: number; p: number }[];
-  corners: readonly { v: number; p: number; t: number }[];
-  heats: ReturnType<typeof reverseCarnotHeats>;
-  tHot: number;
-  tCold: number;
-  t: number;
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  a: DrawArgs,
-): void {
-  const { width: W, height: H, path, corners, heats, tHot, tCold, t } = a;
-  const role = roles(tokens);
-
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-
-  const barsW = Math.max(150, Math.min(210, W * 0.3));
-  const plotX0 = PAD + 34;
-  const plotX1 = W - PAD - barsW - 18;
-  const plotY0 = PAD + 22;
-  const plotY1 = H - PAD - 26;
-  const plotW = plotX1 - plotX0;
-  const plotH = plotY1 - plotY0;
-  if (plotW < 40 || plotH < 40) return;
-
-  // ── P–V plot ────────────────────────────────────────────────────────────
-  const vs = path.map((q) => q.v);
-  const ps = path.map((q) => q.p);
-  const vMin = Math.min(...vs);
-  const vMax = Math.max(...vs);
-  const pMin = Math.min(...ps);
-  const pMax = Math.max(...ps);
-  const padV = (vMax - vMin) * 0.12 || 1;
-  const padP = (pMax - pMin) * 0.12 || 1;
-  const v0 = vMin - padV;
-  const v1 = vMax + padV;
-  const p0 = Math.max(0, pMin - padP);
-  const p1 = pMax + padP;
-
-  const sx = (v: number) => plotX0 + ((v - v0) / (v1 - v0)) * plotW;
-  const sy = (p: number) => plotY1 - ((p - p0) / (p1 - p0)) * plotH;
-
-  ctx.textAlign = "left";
-  drawSectionTitle(ctx, plotX0, PAD, "CARNOT, RUN BACKWARDS", tokens.textMute);
-
-  // Grid
-  ctx.strokeStyle = tokens.grid;
-  ctx.lineWidth = 1;
-  for (let i = 1; i < 4; i++) {
-    const gy = plotY0 + (plotH * i) / 4;
-    ctx.beginPath();
-    ctx.moveTo(plotX0, gy);
-    ctx.lineTo(plotX1, gy);
-    ctx.stroke();
-    const gx = plotX0 + (plotW * i) / 4;
-    ctx.beginPath();
-    ctx.moveTo(gx, plotY0);
-    ctx.lineTo(gx, plotY1);
-    ctx.stroke();
-  }
-
-  // Axes
-  ctx.strokeStyle = tokens.axes;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(plotX0, plotY0);
-  ctx.lineTo(plotX0, plotY1);
-  ctx.lineTo(plotX1, plotY1);
-  ctx.stroke();
-
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillStyle = tokens.textMute;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "top";
-  ctx.fillText("V →", (plotX0 + plotX1) / 2, plotY1 + 8);
-  ctx.save();
-  ctx.translate(plotX0 - 24, (plotY0 + plotY1) / 2);
-  ctx.rotate(-Math.PI / 2);
-  ctx.fillText("P →", 0, 0);
-  ctx.restore();
-
-  // Shaded loop interior — the work bill, as an area.
-  ctx.beginPath();
-  path.forEach((q, i) => {
-    const x = sx(q.v);
-    const y = sy(q.p);
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  });
-  ctx.closePath();
-  ctx.fillStyle = hexToRgba(role.work, 0.1);
-  ctx.fill();
-
-  // The four legs, coloured by role. The path is 4 legs × 48 samples, in
-  // refrigeration order: adiabatic expansion, cold isotherm, adiabatic
-  // compression, hot isotherm.
-  const per = path.length / 4;
-  const legColor = [role.adiabat, role.cold, role.adiabat, role.hot];
-  for (let leg = 0; leg < 4; leg++) {
-    ctx.beginPath();
-    for (let i = 0; i <= per; i++) {
-      const q = path[Math.min(path.length - 1, leg * per + i)];
-      const x = sx(q.v);
-      const y = sy(q.p);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.strokeStyle = legColor[leg];
-    ctx.lineWidth = leg % 2 === 1 ? 2.2 : 1.4;
-    ctx.stroke();
-  }
-
-  // Direction arrows along the path — the counter-clockwise tell.
-  for (const frac of [0.12, 0.37, 0.62, 0.87]) {
-    const i = Math.floor(frac * path.length);
-    const q = path[i];
-    const r = path[(i + 3) % path.length];
-    drawArrow(
-      ctx,
-      sx(q.v),
-      sy(q.p),
-      sx(r.v) + (sx(r.v) - sx(q.v)) * 6,
-      sy(r.p) + (sy(r.p) - sy(q.p)) * 6,
-      hexToRgba(tokens.textDim, 0.85),
-      1.2,
-      6,
-    );
-  }
-
-  // Corner dots
-  ctx.fillStyle = tokens.textDim;
-  for (const c of corners) {
-    ctx.beginPath();
-    ctx.arc(sx(c.v), sy(c.p), 2.6, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // Running marker — one lap every 4 s, in the refrigeration direction.
-  // Positive modulo: on the first frame the ticker can report a slightly
-  // negative t (the rAF timestamp is the frame's start, which may precede the
-  // performance.now() captured when the effect ran), and a bare `% 1` would
-  // then index path[-1].
-  const lapPhase = (((t / 4) % 1) + 1) % 1;
-  const markerIdx = Math.min(path.length - 1, Math.floor(lapPhase * path.length));
-  const m = path[markerIdx];
-  ctx.fillStyle = role.work;
-  ctx.beginPath();
-  ctx.arc(sx(m.v), sy(m.p), 4, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Heat labels on the isotherms.
-  const coldMid = path[Math.floor(per * 1.5)];
-  const hotMid = path[Math.floor(per * 3.5)];
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "middle";
-  ctx.fillStyle = role.cold;
-  ctx.fillText("Q_c in ←", sx(coldMid.v) + 6, sy(coldMid.p) + 10);
-  ctx.fillStyle = role.hot;
-  ctx.fillText("Q_h out →", sx(hotMid.v) - 6, sy(hotMid.p) - 10);
-
-  // ── COP bars ─────────────────────────────────────────────────────────────
-  const barX0 = W - PAD - barsW;
-  ctx.textAlign = "left";
-  drawSectionTitle(ctx, barX0, PAD, "COP", tokens.textMute);
-
-  const copFridge = fridgeCOPCarnot(tHot, tCold);
-  const copPump = heatPumpCOPCarnot(tHot, tCold);
-  const scaleMax = Math.max(copPump, 2) * 1.08;
-
-  const bars = [
-    { label: "fridge  Q_c/W", carnot: copFridge, color: role.cold },
-    { label: "pump  Q_h/W", carnot: copPump, color: role.hot },
-  ];
-
-  const barH = 16;
-  const gap = 44;
-  let by = plotY0 + 16;
-
-  for (const b of bars) {
-    const real = realisticCOP(b.carnot);
-    const wCarnot = (b.carnot / scaleMax) * barsW;
-    const wReal = (real / scaleMax) * barsW;
-
-    ctx.font = FONT_HUD_SMALL;
-    ctx.fillStyle = tokens.textMute;
-    ctx.textAlign = "left";
-    ctx.textBaseline = "bottom";
-    ctx.fillText(b.label, barX0, by - 3);
-
-    // Carnot ceiling — outline.
-    ctx.strokeStyle = b.color;
-    ctx.lineWidth = 1;
-    ctx.strokeRect(barX0, by, wCarnot, barH);
-    ctx.fillStyle = hexToRgba(b.color, 0.16);
-    ctx.fillRect(barX0, by, wCarnot, barH);
-
-    // Real device — filled, inside the ceiling.
-    ctx.fillStyle = hexToRgba(b.color, 0.75);
-    ctx.fillRect(barX0, by, wReal, barH);
-
-    ctx.font = FONT_HUD_SMALL;
-    ctx.fillStyle = tokens.textDim;
-    ctx.textAlign = "left";
-    ctx.textBaseline = "top";
-    ctx.fillText(
-      `${real.toFixed(1)} real · ${b.carnot.toFixed(1)} Carnot`,
-      barX0,
-      by + barH + 4,
-    );
-
-    by += gap;
-  }
-
-  // The COP = 1 line: what a resistive heater delivers, and the bar a heat
-  // pump must clear to be worth installing.
-  const oneX = barX0 + (1 / scaleMax) * barsW;
-  ctx.strokeStyle = hexToRgba(tokens.textFaint, 0.9);
-  ctx.setLineDash([3, 3]);
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(oneX, plotY0 + 10);
-  ctx.lineTo(oneX, by - gap + barH + 18);
-  ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillStyle = tokens.textFaint;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "top";
-  ctx.fillText("COP = 1 (resistive heater)", barX0, by - gap + barH + 20);
-
-  // ── HUD ──────────────────────────────────────────────────────────────────
-  let hy = by - gap + barH + 42;
-  hy = drawHudReadout(
-    ctx,
-    barX0,
-    hy,
-    "Q_c lifted ",
-    `${heats.qCold.toFixed(0)} J`,
-    tokens.textDim,
-    role.cold,
-  );
-  hy = drawHudReadout(
-    ctx,
-    barX0,
-    hy,
-    "W paid ",
-    `${heats.workIn.toFixed(0)} J`,
-    tokens.textDim,
-    role.work,
-  );
-  hy = drawHudReadout(
-    ctx,
-    barX0,
-    hy,
-    "Q_h dumped ",
-    `${heats.qHot.toFixed(0)} J`,
-    tokens.textDim,
-    role.hot,
-  );
-  drawHudReadout(
-    ctx,
-    barX0,
-    hy,
-    "real ≈ ",
-    `${(REAL_DEVICE_FRACTION * 100).toFixed(0)}% of Carnot`,
-    tokens.textDim,
-    tokens.textMute,
-  );
-
-  ctx.textBaseline = "alphabetic";
-  ctx.textAlign = "left";
 }

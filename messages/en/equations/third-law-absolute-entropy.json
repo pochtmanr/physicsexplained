@@ -4,7 +4,7 @@
   "whenToUse": "Calculating the entropies found in thermodynamic tables from measured heat capacities.",
   "whenNotTo": "Across a change of state without adding the latent heat divided by the transition temperature. For substances with residual entropy, such as ice, without adding it. With a classical heat capacity that stays constant down to zero, for which the integral diverges.",
   "commonMistakes": "Forgetting the entropy of melting and vaporisation on the way up. Using a constant heat capacity down to absolute zero. Using degrees Celsius.",
-  "validity": "Holds for a substance that is a perfect crystal at absolute zero and has no change of state between zero and T. The heat capacity must go to zero as T does.",
+  "validity": "Holds for a substance in internal equilibrium that has no change of state between zero and T. The heat capacity must go to zero as T does; any positive power of T is enough.",
   "symbols": {
     "S": "Molar entropy at temperature T.",
     "T": "Absolute temperature.",

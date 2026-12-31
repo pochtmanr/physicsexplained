@@ -1,0 +1,14 @@
+{
+  "name": "Rating of a Vapour-Compression Refrigerator",
+  "whatItSolves": "Gives the coefficient of performance of a refrigerator from the enthalpy of one kilogram of its fluid at three points of the circuit: after the evaporator, after the compressor and after the condenser.",
+  "whenToUse": "Refrigerators, freezers and heat pumps in which the fluid boils and condenses, with enthalpies read from a table or a pressure–enthalpy chart.",
+  "whenNotTo": "For absorption refrigerators, which are driven by heat and have no compressor. When heat leaks into the pipes or the compressor loses heat to the room.",
+  "commonMistakes": "Using the latent heat for the heat taken in; part of the liquid has already boiled in the throttle. Using the enthalpy after the condenser for the work. Mixing values from tables with different zero points.",
+  "validity": "Steady flow, an insulated compressor, a throttle without heat exchange, and constant pressure in the evaporator and the condenser. For the rating as a heat pump, add 1.",
+  "symbols": {
+    "COP": "Coefficient of performance as a refrigerator.",
+    "h_1": "Enthalpy per kilogram after the evaporator, entering the compressor.",
+    "h_2": "Enthalpy per kilogram after the compressor.",
+    "h_3": "Enthalpy per kilogram after the condenser; the throttle does not change it."
+  }
+}

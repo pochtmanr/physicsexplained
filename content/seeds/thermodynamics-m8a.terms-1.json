@@ -1,0 +1,111 @@
+{
+  "glossary": [
+    {
+      "slug": "refrigerator",
+      "title": "Refrigerator",
+      "subtitle": "A machine that uses work to carry heat out of a cold box into a warmer room.",
+      "definition": [
+        "A refrigerator is a machine that takes heat out of a cold space and gives it to a warmer one. Heat never flows that way by itself, so the machine uses work. The room receives the heat from the box and the work as well: Q_h = Q_c + W. An open refrigerator therefore warms a kitchen.",
+        "In most refrigerators a liquid boils at low pressure inside the box and takes in heat. A compressor squeezes the vapour until it is warmer than the kitchen, and in the coil outside it turns back into liquid and gives the heat away. A narrow tube lets the pressure drop, and the round begins again.",
+        "The least work depends on the two temperatures alone. To remove 1000 J from a freezer at −18 °C in a kitchen at 25 °C takes at least 169 J. A real machine needs about three times as much. A closed refrigerator only has to remove the heat that leaks in, so its compressor runs for a part of the time."
+      ],
+      "history": "William Cullen froze water with boiling ether around 1750. Oliver Evans described a closed circuit in 1805, and Jacob Perkins patented a machine of this kind in London in 1834. Fred Wolf's Domelre, designed in 1913, brought an electric cooling unit into the home. Baltzar von Platen and Carl Munters devised an absorption refrigerator without a pump in 1922, and the Monitor Top of General Electric, brought out in 1927, was the first to spread widely.",
+      "category": "instrument",
+      "relatedPhysicists": [
+        "jacob-perkins",
+        "albert-einstein",
+        "leo-szilard"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "refrigerators-and-heat-pumps"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-second-law"
+        }
+      ]
+    },
+    {
+      "slug": "heat-pump",
+      "title": "Heat pump",
+      "subtitle": "A machine that warms a house with heat taken from outdoor air, soil or water. It delivers more heat than the electricity it uses.",
+      "definition": [
+        "A heat pump takes heat from a cold place and delivers it to a warm one. It is built like a refrigerator, with the cold side outdoors and the warm side in the house. What arrives is the heat from outdoors plus the work of the compressor.",
+        "An electric heater turns one unit of electricity into one unit of heat. A tested heat pump with outdoor air at 0 °C and heating water at 35 °C delivers about 3.5 units, and 2.5 of them come from the air. No energy is created.",
+        "The rating falls as the lift in temperature grows. Water at 55 °C for small radiators brings it down to about 2.6, and frost lowers it further. Soil at about 10 °C is a better source than winter air. With the average electricity of the world, a heat pump releases less carbon dioxide than a gas boiler."
+      ],
+      "history": "William Thomson, later Lord Kelvin, proposed heating buildings with a reversed engine in 1852. Peter von Rittinger tried the idea at an Austrian salt works in 1857, and Heinrich Zoelly patented a heat pump using the ground in 1912. The heat pump of Zürich town hall started in 1938, took its heat from the river Limmat and ran for 63 years.",
+      "category": "instrument",
+      "relatedPhysicists": [
+        "jacob-perkins",
+        "sadi-carnot"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "refrigerators-and-heat-pumps"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "heat-engines-and-carnot"
+        }
+      ]
+    },
+    {
+      "slug": "coefficient-of-performance",
+      "title": "Coefficient of performance",
+      "subtitle": "The heat a refrigerator or heat pump moves, divided by the work it uses. It can be larger than 1.",
+      "definition": [
+        "The coefficient of performance, or COP, is the useful heat of a refrigerator or heat pump divided by the work it uses. For a refrigerator the useful heat is what leaves the cold space, Q_c/W. For a heat pump it is what reaches the warm one, Q_h/W. For the same machine the second is larger by exactly 1.",
+        "A COP above 1 creates no energy, because the work does not turn into the heat. It moves heat that was there before. The second law sets a limit: T_c/(T_h − T_c) for cooling and T_h/(T_h − T_c) for heating, with temperatures in kelvin.",
+        "For a freezer at 255 K in a kitchen at 298 K the limits are 5.9 and 6.9. A real cycle with isobutane reaches 1.9. A number without its temperatures says little, so labels give averages over a season, such as SCOP and SEER. The American EER is 3.412 times the COP."
+      ],
+      "history": "Sadi Carnot's work of 1824 bounded what an ideal engine can do between two temperatures, in either direction. The Polytechnic Society of Munich published careful trials of refrigerating machines in 1887 and 1890. James Alfred Ewing's book of 1908 on mechanical refrigeration defines the coefficient of performance as the heat extracted divided by the work.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "sadi-carnot"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "refrigerators-and-heat-pumps"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "heat-engines-and-carnot"
+        }
+      ]
+    },
+    {
+      "slug": "reverse-carnot-cycle",
+      "title": "Reverse Carnot cycle",
+      "subtitle": "Carnot's ideal engine run backwards: work goes in, and heat is carried from cold to warm. The best possible refrigerator.",
+      "definition": [
+        "The reverse Carnot cycle is the Carnot cycle of an engine run the other way round. It takes in work and carries heat from a cold body to a warm one. Every step is reversible, so each flow of heat and work keeps its size and changes its direction.",
+        "The gas expands without heat until it is as cold as the cold body, then takes in heat from it while expanding further. It is squeezed without heat until it is as warm as the warm body, then gives heat off while it is squeezed further. At no moment does heat flow from a colder body to a warmer one.",
+        "Its coefficient of performance is T_c/(T_h − T_c), the highest possible between the two temperatures. Between 255 K and 298 K it moves 1000 J for 169 J of work. Real refrigerators use the vapour-compression cycle instead, because the ideal one would be endlessly slow and a gas carries little heat."
+      ],
+      "history": "Sadi Carnot described the inverse operations of his ideal engine in 1824 and used them to prove that no engine can do better. William Thomson set out the inverse cycle step by step in 1849, and in 1852 he described a reversed engine working with air that could warm or cool a building. Alexander Kirk built a refrigerating machine with an enclosed mass of air in 1862.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "sadi-carnot"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "refrigerators-and-heat-pumps"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "heat-engines-and-carnot"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-second-law"
+        }
+      ]
+    }
+  ]
+}

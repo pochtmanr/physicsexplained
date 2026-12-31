@@ -1,0 +1,14 @@
+{
+  "name": "Doppler Cooling Limit",
+  "whatItSolves": "Gives the lowest temperature that Doppler cooling can reach with a two-level atom. The friction of the light removes energy, the random kicks of absorbed and emitted photons add it, and the two balance here.",
+  "whenToUse": "Estimating how cold laser light can make a gas from the width of its spectral line alone. For rubidium it gives 146 µK, for sodium about 240 µK.",
+  "whenNotTo": "For atoms with several ground states in suitable light, which cool below this limit. For very narrow lines, where the recoil of a single photon sets the limit. For evaporative cooling, which has no such limit.",
+  "commonMistakes": "Using the linewidth in hertz without the factor 2π. Forgetting the factor 1/2. Taking it for a law that no laser cooling can beat.",
+  "validity": "Holds for a two-level atom in weak light tuned half a linewidth below the line. At any other tuning the temperature is higher.",
+  "symbols": {
+    "T_D": "Doppler temperature.",
+    "k_B": "Boltzmann constant.",
+    "hbar": "Reduced Planck constant.",
+    "Gamma": "Natural linewidth of the transition, in radians per second: 2π times the width in hertz."
+  }
+}

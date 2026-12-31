@@ -5310,7 +5310,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "heat-pump",
     category: "instrument",
-    visualization: "ReverseCarnotScene",
+    visualization: "HeatPumpSeasonScene",
     relatedPhysicists: ["jacob-perkins", "sadi-carnot"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
@@ -5320,7 +5320,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "coefficient-of-performance",
     category: "concept",
-    visualization: "ReverseCarnotScene",
+    visualization: "RatingAgainstLiftScene",
     relatedPhysicists: ["sadi-carnot"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
@@ -5330,7 +5330,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "reverse-carnot-cycle",
     category: "concept",
-    visualization: "ReverseCarnotScene",
+    visualization: "CarnotBothWaysScene",
     relatedPhysicists: ["sadi-carnot"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
@@ -5351,7 +5351,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "cryogenics",
     category: "concept",
-    visualization: "CoolingTimelineScene",
+    visualization: "CryogenBoilOffScene",
     relatedPhysicists: ["heike-kamerlingh-onnes", "james-dewar"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
@@ -5360,6 +5360,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "joule-thomson-effect",
     category: "phenomenon",
+    visualization: "JouleThomsonInversionScene",
     relatedPhysicists: ["james-prescott-joule", "james-dewar"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
@@ -5369,6 +5370,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "dewar-flask",
     category: "instrument",
+    visualization: "FlaskLeakScene",
     relatedPhysicists: ["james-dewar", "heike-kamerlingh-onnes"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
@@ -5377,6 +5379,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "laser-cooling",
     category: "concept",
+    visualization: "DopplerCoolingScene",
     relatedPhysicists: ["steven-chu", "claude-cohen-tannoudji", "william-phillips"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
@@ -5386,7 +5389,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "third-law-of-thermodynamics",
     category: "concept",
-    visualization: "UnattainabilityScene",
+    visualization: "EntropyAreaScene",
     relatedPhysicists: ["walther-nernst", "max-planck", "william-giauque"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
@@ -5396,7 +5399,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "nernst-theorem",
     category: "concept",
-    visualization: "ThirdLawEntropyScene",
+    visualization: "NernstTangentScene",
     relatedPhysicists: ["walther-nernst", "max-planck"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
@@ -5611,6 +5614,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "refrigerant",
     category: "concept",
+    visualization: "BoilingPressuresScene",
     relatedPhysicists: ["thomas-midgley"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
@@ -5619,6 +5623,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "dilution-refrigerator",
     category: "instrument",
+    visualization: "DilutionLoopScene",
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
     ],

@@ -1,0 +1,61 @@
+{
+  "statement": "The two ends of the carbon monoxide molecule look almost alike to its neighbours in the crystal. Find the entropy per mole that would be left at absolute zero if each molecule lay either way round at random. The measured value is 4.6 J/(mol·K). To how many ways for each molecule does it correspond, and to how many arrangements of a crystal of 100 molecules? Use R = 8.314 J/(mol·K).",
+  "steps": {
+    "formula": {
+      "prompt": "Write the entropy left in a mole in terms of R and w, the number of ways for each molecule.",
+      "hint": "N molecules have wᴺ arrangements. Put this into S = k_B ln Ω and use N_A k_B = R.",
+      "commonMistakes": [
+        "left out the logarithm",
+        "wrote the logarithm to base 10"
+      ]
+    },
+    "random": {
+      "prompt": "What is it for w = 2, in J/(mol·K)?",
+      "hint": "The natural logarithm of 2 is 0.693.",
+      "commonMistakes": [
+        "used the logarithm to base 10"
+      ]
+    },
+    "ways": {
+      "prompt": "To what number w does the measured 4.6 J/(mol·K) correspond?",
+      "hint": "Solve the formula for w: w = exp(S₀/R).",
+      "commonMistakes": [
+        "divided the measured value by R and stopped",
+        "divided 4.6 by 5.76 and took the result as w"
+      ]
+    },
+    "powers": {
+      "prompt": "The number of arrangements of 100 molecules is w¹⁰⁰. What is its logarithm to base 10?",
+      "hint": "It is 100 times the logarithm of w to base 10.",
+      "commonMistakes": [
+        "gave the natural logarithm"
+      ]
+    },
+    "approach": {
+      "prompt": "Why is the measured value smaller than the one for random directions?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Because carbon monoxide breaks the third law less than it should.",
+          "why": "It does not break the law at all. The law speaks of equilibrium, and this crystal is not in equilibrium."
+        },
+        {
+          "id": "b",
+          "text": "Because the entropy went on falling while the crystal was cooled to absolute zero.",
+          "why": "Once the molecules are stuck their directions no longer change, however cold the crystal gets."
+        },
+        {
+          "id": "c",
+          "text": "Because one direction is slightly better, and some molecules found it before they stuck."
+        },
+        {
+          "id": "d",
+          "text": "Because molecules that lie the other way round count as the same arrangement.",
+          "why": "The two directions are different arrangements. If they were the same, there would be nothing left at all."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "Random directions would leave 5.76 J/(mol·K). The measured 4.6 J/(mol·K) corresponds to 1.74 ways for each molecule and to about 10²⁴ arrangements of 100 molecules.",
+  "walkthrough": "With w ways for each molecule, N molecules have wᴺ arrangements. The entropy is k_B ln wᴺ = N k_B ln w, which for a mole is S₀ = R ln w.\n\nFor w = 2 this is 8.314 × 0.693 = 5.76 J/(mol·K).\n\nThe measured value gives w = exp(4.6/8.314) = 1.74. So 100 molecules have 1.74¹⁰⁰ arrangements, and the logarithm of that to base 10 is 100 × 4.6/(8.314 × 2.303) = 24.0.\n\nThe number lies between 1, perfect order, and 2, pure chance. The two directions differ a little in energy, and before the molecules became stuck, more of them had settled in the better one."
+}

@@ -295,6 +295,14 @@ import { equipartitionTheorem } from "./equipartition-theorem";
 import { phonon } from "./phonon";
 import { debyeTemperature } from "./debye-temperature";
 import { clausiusClapeyronRelation } from "./clausius-clapeyron-relation";
+import { vapourCompressionCycle } from "./vapour-compression-cycle";
+import { refrigerant } from "./refrigerant";
+import { jouleThomsonEffect } from "./joule-thomson-effect";
+import { dewarFlask } from "./dewar-flask";
+import { cryogenics } from "./cryogenics";
+import { dilutionRefrigerator } from "./dilution-refrigerator";
+import { thirdLawOfThermodynamics } from "./third-law-of-thermodynamics";
+import { nernstTheorem } from "./nernst-theorem";
 import { vapourPressure } from "./vapour-pressure";
 import { coexistenceCurve } from "./coexistence-curve";
 import { premelting } from "./premelting";
@@ -306,6 +314,10 @@ import { renormalisationGroup } from "./renormalisation-group";
 import { orderParameter } from "./order-parameter";
 import { meanFieldTheory } from "./mean-field-theory";
 import { correlationLength } from "./correlation-length";
+import { refrigerator } from "./refrigerator";
+import { heatPump } from "./heat-pump";
+import { coefficientOfPerformance } from "./coefficient-of-performance";
+import { reverseCarnotCycle } from "./reverse-carnot-cycle";
 
 const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "aether-luminiferous": luminiferousAether,
@@ -608,6 +620,14 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   phonon,
   "debye-temperature": debyeTemperature,
   "clausius-clapeyron-relation": clausiusClapeyronRelation,
+  "vapour-compression-cycle": vapourCompressionCycle,
+  refrigerant,
+  "joule-thomson-effect": jouleThomsonEffect,
+  "dewar-flask": dewarFlask,
+  "cryogenics": cryogenics,
+  "dilution-refrigerator": dilutionRefrigerator,
+  "third-law-of-thermodynamics": thirdLawOfThermodynamics,
+  "nernst-theorem": nernstTheorem,
   "vapour-pressure": vapourPressure,
   "coexistence-curve": coexistenceCurve,
   premelting,
@@ -615,6 +635,10 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "critical-exponent": criticalExponent,
   "critical-opalescence": criticalOpalescence,
   universality,
+  refrigerator,
+  "heat-pump": heatPump,
+  "coefficient-of-performance": coefficientOfPerformance,
+  "reverse-carnot-cycle": reverseCarnotCycle,
 };
 
 /** The full article about a term; undefined if it has only its stored text. */
