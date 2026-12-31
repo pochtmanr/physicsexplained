@@ -6,7 +6,7 @@ Plan (2026-12-27): 33 topics, 146 dictionary articles, 63 scientists, two labs, 
 (`how-heat-travels`, `engine-cycles`, `bose-and-fermi-statistics`) and figures were renumbered; addresses did not change.
 Wave briefs and prompts: `.claude/thermo/` (local, not in git).
 
-"On the site" says whether readers can open the page at all: 21 topics are live at the older standard.
+"On the site" says whether readers can open the page at all. Since 2026-12-31 all 33 topics are live at the current standard and the rewrite is complete.
 
 ## Wave 1 · Temperature and Heat
 
@@ -125,11 +125,13 @@ Wave briefs and prompts: `.claude/thermo/` (local, not in git).
 
 | FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 31 | bose-einstein-condensation | — | — | — | — | — | — | — | — | no, unwritten |
-| 32 | thermodynamics-of-the-universe | — | — | — | — | — | — | — | — | no, unwritten |
-| 33 | thermodynamics-meets-life | — | — | — | — | — | — | — | — | no, unwritten |
+| 31 | bose-einstein-condensation | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | 2026-12-31 | yes, new page |
+| 32 | thermodynamics-of-the-universe | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | 2026-12-31 | yes, new page |
+| 33 | thermodynamics-meets-life | ✅ | ✅ 4 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 4 | 2026-12-31 | yes, new page |
 
 | Also in the wave | State |
 |---|---|
-| Dictionary: 6 full articles | — |
-| Scientists: Chu, Cohen-Tannoudji, Phillips, Cornell, Wieman, Ketterle, Schrödinger, Prigogine | — |
+| Dictionary: 6 full articles, 12 new figures | ✅ English and Hebrew, web and iOS; read by the lead, no review agent; published 2026-12-31 |
+| Scientists: Chu, Cohen-Tannoudji, Phillips, Cornell, Wieman, Ketterle, Schrödinger, Prigogine | ✅ English and Hebrew; published 2026-12-31; Cornell, Wieman, Ketterle, Schrödinger and Prigogine are new pages; the Prigogine portrait is public domain in the US only |
+| Final check of the whole branch | ✅ numbers (3D Ising 4.512, the 1995 density 2.6 × 10¹², stars' entropy 9.5 × 10⁷⁹ k), waiting links (16 older topics, 4 quantum pages, 21 terms), repetition (7 topics, 8 terms cut); republished 2026-12-31 |
+| Left for the owner | twelve older dictionary articles whose figures all stand on topic pages too (list in `.claude/thermo/handover.md`, `### m8b-repeat`, finding 20) |
